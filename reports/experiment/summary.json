@@ -1,0 +1,5059 @@
+{
+  "ro70-digits": {
+    "group": "ro70",
+    "rule": "digits",
+    "label": "BPE",
+    "domains": {
+      "wiki": 1237019,
+      "books": 498167,
+      "legal": 819583,
+      "web": 1057792,
+      "en": 217479,
+      "code": 282839,
+      "maths": 299479,
+      "legal_collapsed": 776969,
+      "public": 2554769,
+      "public_collapsed": 2512155
+    }
+  },
+  "ro70-hyphen": {
+    "group": "ro70",
+    "rule": "hyphen",
+    "label": "BPE",
+    "domains": {
+      "wiki": 1298782,
+      "books": 490823,
+      "legal": 847304,
+      "web": 1066852,
+      "en": 222562,
+      "code": 291037,
+      "maths": 314817,
+      "legal_collapsed": 804690,
+      "public": 2636909,
+      "public_collapsed": 2594295
+    }
+  },
+  "quota-digits": {
+    "group": "quota",
+    "rule": "digits",
+    "label": "BPE",
+    "domains": {
+      "wiki": 1235795,
+      "books": 498375,
+      "legal": 813063,
+      "web": 1060216,
+      "en": 214233,
+      "code": 282259,
+      "maths": 285458,
+      "legal_collapsed": 777813,
+      "public": 2547233,
+      "public_collapsed": 2511983
+    }
+  },
+  "quota-hyphen": {
+    "group": "quota",
+    "rule": "hyphen",
+    "label": "BPE",
+    "domains": {
+      "wiki": 1297380,
+      "books": 490916,
+      "legal": 841608,
+      "web": 1069269,
+      "en": 219299,
+      "code": 290355,
+      "maths": 300652,
+      "legal_collapsed": 806358,
+      "public": 2629904,
+      "public_collapsed": 2594654
+    }
+  },
+  "ro70-both-BPE": {
+    "group": "ro70",
+    "rule": "both",
+    "label": "BPE",
+    "cut": 0,
+    "domains": {
+      "wiki": 1230502,
+      "books": 489894,
+      "legal": 818409,
+      "web": 1049579,
+      "en": 217406,
+      "code": 282942,
+      "maths": 299894,
+      "legal_collapsed": 775795,
+      "rai108": 3865,
+      "rai108_plain": 3882,
+      "g2": 883,
+      "lab_wiki": 761660,
+      "wiki_collapsed": 1226289,
+      "books_collapsed": 489199,
+      "public": 2538805,
+      "public_collapsed": 2496191,
+      "all_collapsed": 2491283
+    },
+    "public_tpw": 1.5856124750257783,
+    "public_vs_frozen": {
+      "savings_pct": 4.286910993185334,
+      "ci95": [
+        3.8819929993039413,
+        4.735008175255832
+      ],
+      "shorter": 2580,
+      "same": 471,
+      "longer": 75,
+      "docs": 3126,
+      "delta": 113711
+    },
+    "public_vs_128k": {
+      "savings_pct": 2.170298409287874,
+      "ci95": [
+        1.7218801389823986,
+        2.6775100314525275
+      ],
+      "shorter": 1801,
+      "longer": 908,
+      "same": 417,
+      "docs": 3126,
+      "delta": 56322
+    },
+    "words_per_256": 161.45180744484117,
+    "ud_p99": 28.0,
+    "g2": 1.2543,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "inside": {
+        "n": 500,
+        "changed": 471,
+        "max_rollback": 3,
+        "fraction_changed": 0.942
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 2194,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.3349669239163634,
+        "lo": 0.3179037611268134,
+        "hi": 0.3502613817360478
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.268303402751379,
+        "lo": 0.24966642137776784,
+        "hi": 0.2871890832148304
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.26834599776999857,
+        "lo": 0.2507414760284329,
+        "hi": 0.2867580786128431
+      },
+      "neurograf-80k": {
+        "reduction": 0.20405053084094338,
+        "lo": 0.16154720350403173,
+        "hi": 0.24802027971430762
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.30108978081846693,
+          "lo": 0.2896705044484955,
+          "hi": 0.31092296537379205
+        },
+        "legal": {
+          "reduction": 0.3744935566293387,
+          "lo": 0.3352811427148371,
+          "hi": 0.3967384828141941
+        },
+        "books": {
+          "reduction": 0.37580671915072794,
+          "lo": 0.35271513287942013,
+          "hi": 0.3920336268045085
+        },
+        "curated": {
+          "reduction": 0.3406809983671071,
+          "lo": 0.3229790551628505,
+          "hi": 0.3552688878259814
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.24030972694765695,
+          "lo": 0.23297288109552317,
+          "hi": 0.24691602793851264
+        },
+        "legal": {
+          "reduction": 0.2975874444983666,
+          "lo": 0.26408658849649624,
+          "hi": 0.3149653603198349
+        },
+        "books": {
+          "reduction": 0.28358914954594516,
+          "lo": 0.27272975539253996,
+          "hi": 0.2924460167048958
+        },
+        "curated": {
+          "reduction": 0.26759605646307605,
+          "lo": 0.25471727012622036,
+          "hi": 0.2786643881065253
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.23581321843736325,
+          "lo": 0.2290846618067066,
+          "hi": 0.24176539486928095
+        },
+        "legal": {
+          "reduction": 0.2946157504098401,
+          "lo": 0.26230724161467045,
+          "hi": 0.31182091067971784
+        },
+        "books": {
+          "reduction": 0.27984519289795184,
+          "lo": 0.270901360358491,
+          "hi": 0.2905526607184066
+        },
+        "curated": {
+          "reduction": 0.26376479321853974,
+          "lo": 0.25143414217633175,
+          "hi": 0.2746298567656903
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.044469240485320194,
+          "lo": 0.041024763656740015,
+          "hi": 0.048908663617671544
+        },
+        "legal": {
+          "reduction": 0.029854852445199254,
+          "lo": 0.020687748721661903,
+          "hi": 0.03840258627613724
+        },
+        "books": {
+          "reduction": 0.04128067290789261,
+          "lo": 0.029952599677816827,
+          "hi": 0.0560897943471661
+        },
+        "curated": {
+          "reduction": 0.03933534647673553,
+          "lo": 0.034995893018130775,
+          "hi": 0.043686451087733724
+        }
+      }
+    },
+    "numeric_vocab": 1107,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 997,
+        "mean_tokens": 1.003
+      }
+    },
+    "encode_MBps": 3.780467088988436,
+    "decode_MBps": 18.10886457324553
+  },
+  "ro70-both-A": {
+    "group": "ro70",
+    "rule": "both",
+    "label": "A",
+    "cut": 64000,
+    "domains": {
+      "wiki": 1088001,
+      "books": 425473,
+      "legal": 725892,
+      "web": 863281,
+      "en": 189229,
+      "code": 268816,
+      "maths": 270633,
+      "legal_collapsed": 680877,
+      "rai108": 3280,
+      "rai108_plain": 3334,
+      "g2": 776,
+      "lab_wiki": 677620,
+      "wiki_collapsed": 1084543,
+      "books_collapsed": 424829,
+      "public": 2239366,
+      "public_collapsed": 2194351,
+      "all_collapsed": 2190249
+    },
+    "public_tpw": 1.3985976338271655,
+    "public_vs_frozen": {
+      "savings_pct": 15.575777865241902,
+      "ci95": [
+        14.531050964684656,
+        16.490076055971315
+      ],
+      "shorter": 3027,
+      "longer": 61,
+      "same": 38,
+      "docs": 3126,
+      "delta": 413150
+    },
+    "public_vs_128k": {
+      "savings_pct": 13.708808855982769,
+      "ci95": [
+        12.555362769966628,
+        14.712431639660574
+      ],
+      "shorter": 2839,
+      "longer": 212,
+      "same": 75,
+      "docs": 3126,
+      "delta": 355761
+    },
+    "words_per_256": 183.04049271088337,
+    "ud_p99": 23.0,
+    "g2": 1.1023,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 84,
+        "max_rollback": 2,
+        "fraction_changed": 0.168
+      },
+      "inside": {
+        "n": 500,
+        "changed": 466,
+        "max_rollback": 4,
+        "fraction_changed": 0.932
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 30380,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.41340415689385,
+        "lo": 0.3910489990265871,
+        "hi": 0.4338980261509998
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.3546032553921016,
+        "lo": 0.33074600540246957,
+        "hi": 0.37535843333083196
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.3546408265472184,
+        "lo": 0.33223489422730135,
+        "hi": 0.37446529255759486
+      },
+      "neurograf-80k": {
+        "reduction": 0.2979286794563426,
+        "lo": 0.2641916321417914,
+        "hi": 0.33255013468015726
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3818763881582584,
+          "lo": 0.36725488209858537,
+          "hi": 0.39471228192450936
+        },
+        "legal": {
+          "reduction": 0.451023852122164,
+          "lo": 0.3951458929979662,
+          "hi": 0.48184866467238197
+        },
+        "books": {
+          "reduction": 0.4579395965447284,
+          "lo": 0.42082015688529306,
+          "hi": 0.48614810455190416
+        },
+        "curated": {
+          "reduction": 0.4203497619469799,
+          "lo": 0.3975948120300077,
+          "hi": 0.43987460502452436
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.32812186376375607,
+          "lo": 0.31720796540708807,
+          "hi": 0.3373561915751444
+        },
+        "legal": {
+          "reduction": 0.38352715143525595,
+          "lo": 0.3293970497214772,
+          "hi": 0.41175573450463643
+        },
+        "books": {
+          "reduction": 0.3778562401240688,
+          "lo": 0.35146130600827574,
+          "hi": 0.39840172488537606
+        },
+        "curated": {
+          "reduction": 0.3560960336791106,
+          "lo": 0.3361017532622689,
+          "hi": 0.37272814105870444
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.32414510393856044,
+          "lo": 0.31373393709460284,
+          "hi": 0.3328655644707609
+        },
+        "legal": {
+          "reduction": 0.3809190421332965,
+          "lo": 0.3271472599891896,
+          "hi": 0.40979752197548003
+        },
+        "books": {
+          "reduction": 0.3746049224418774,
+          "lo": 0.3539962892053067,
+          "hi": 0.39042951128277903
+        },
+        "curated": {
+          "reduction": 0.3527277208499049,
+          "lo": 0.33351959740288317,
+          "hi": 0.36921815531155744
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.154918460072357,
+          "lo": 0.14935641537831756,
+          "hi": 0.1597176471299313
+        },
+        "legal": {
+          "reduction": 0.1485514631678857,
+          "lo": 0.110296196510835,
+          "hi": 0.1731912476549753
+        },
+        "books": {
+          "reduction": 0.16743130503289483,
+          "lo": 0.1480364145334243,
+          "hi": 0.18606993259267668
+        },
+        "curated": {
+          "reduction": 0.15541718997212417,
+          "lo": 0.1445897714649944,
+          "hi": 0.16588607623017648
+        }
+      }
+    },
+    "numeric_vocab": 625,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 515,
+        "mean_tokens": 1.485
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1088001,
+          "ids_sha256": "d83178f1e149331b878f7c12f2a42cade1d4b21c833867e4044aea6c6b742465"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 425473,
+          "ids_sha256": "e8c2ec0c5528d5eca009398bd2e48c18ad551aa91ef2f11fca2f69b119cdc638"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 725892,
+          "ids_sha256": "c36328ee800ff24aa99afeee37711140ccde9bcb5d2446a56ad1a55b128e4d40"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 863281,
+          "ids_sha256": "0f7f386ade389af93ae5f7bef1e0c08c049036629876ea072ef9ea5bd44b48a5"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 189229,
+          "ids_sha256": "92e84ae82177ee37c10fc49ff97e5eb789fb4dd1b4cd0b4fc5fca8b38895382b"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 268816,
+          "ids_sha256": "e2e8152cc3d6f1d798bdc9dc010ec98ee7792f560d687cd57d3f7b462a2691b7"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 270633,
+          "ids_sha256": "6acfc910f2156014cea196311dd8e59408c435e3ca4e538e4c7e1f6a3bf4845b"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 680877,
+          "ids_sha256": "87369d02235e623b95a51b400fb1d705a99f534d8e6689cdfe87810591d149cf"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 11469,
+          "1": 3027,
+          "2": 132,
+          "3": 4,
+          "4": 1
+        },
+        "prefix_tokens": 701846,
+        "reused": 698539,
+        "reused_pct": 99.52881401333056,
+        "extra_if_separate": 2810,
+        "full_tokens": 942374
+      }
+    },
+    "multiword_types": 22338,
+    "savings_multiword_share": 0.699665239082964,
+    "public_vs_parent": {
+      "savings_pct": 11.794485988486713,
+      "ci95": [
+        10.737100322999394,
+        12.854698984717414
+      ],
+      "shorter": 2912,
+      "longer": 164,
+      "same": 50,
+      "docs": 3126,
+      "delta": 299439
+    },
+    "web_vs_parent": {
+      "savings_pct": 17.74978348461621,
+      "ci95": [
+        17.269467394441257,
+        18.203062470063905
+      ],
+      "shorter": 1524,
+      "longer": 2,
+      "docs": 1526,
+      "delta": 186298
+    },
+    "used_tail": 18736,
+    "encode_MBps": 4.758289647285026,
+    "decode_MBps": 32.207971030524554,
+    "speed": {
+      "encode": {
+        "current": 4.758289647285026,
+        "original": 3.513618462601639,
+        "portable": 4.1643588550923525,
+        "normalized": 5.53044693423673
+      },
+      "decode": {
+        "current": 32.207971030524554,
+        "original": 8.677181863951338
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 394706,
+      "median_chars": 149.0,
+      "reused": 386259,
+      "previous": 386808,
+      "seconds": {
+        "full": [
+          0.22831020038574934,
+          0.22720340033993125,
+          0.24134720023721457,
+          0.24998879991471767,
+          0.26807420002296567
+        ],
+        "append": [
+          0.038928700145334005,
+          0.03016639966517687,
+          0.03400589991360903,
+          0.032059399876743555,
+          0.03693189984187484
+        ]
+      },
+      "speedup": 7.097215508201516
+    },
+    "package_model": "ro70-both-A"
+  },
+  "ro70-both-B": {
+    "group": "ro70",
+    "rule": "both",
+    "label": "B",
+    "cut": 80000,
+    "domains": {
+      "wiki": 1088001,
+      "books": 426005,
+      "legal": 728414,
+      "web": 872851,
+      "en": 190441,
+      "code": 267735,
+      "maths": 270471,
+      "legal_collapsed": 685768,
+      "rai108": 3318,
+      "rai108_plain": 3354,
+      "g2": 783,
+      "lab_wiki": 676066,
+      "wiki_collapsed": 1084357,
+      "books_collapsed": 425351,
+      "public": 2242420,
+      "public_collapsed": 2199774,
+      "all_collapsed": 2195476
+    },
+    "public_tpw": 1.400505011707203,
+    "public_vs_frozen": {
+      "savings_pct": 15.460641896222304,
+      "ci95": [
+        14.503773524938902,
+        16.254226019790355
+      ],
+      "shorter": 3071,
+      "longer": 29,
+      "same": 26,
+      "docs": 3126,
+      "delta": 410096
+    },
+    "public_vs_128k": {
+      "savings_pct": 13.59112675410491,
+      "ci95": [
+        12.521159844788581,
+        14.482922453529223
+      ],
+      "shorter": 2914,
+      "longer": 155,
+      "same": 57,
+      "docs": 3126,
+      "delta": 352707
+    },
+    "words_per_256": 182.79120592930852,
+    "ud_p99": 24.0,
+    "g2": 1.1122,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 72,
+        "max_rollback": 2,
+        "fraction_changed": 0.144
+      },
+      "inside": {
+        "n": 500,
+        "changed": 470,
+        "max_rollback": 4,
+        "fraction_changed": 0.94
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 17710,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.41260416988643533,
+        "lo": 0.3906566929687775,
+        "hi": 0.4321941410875798
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.3537230769585483,
+        "lo": 0.3306152027762508,
+        "hi": 0.3743445613073181
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.35376069935241194,
+        "lo": 0.3323685013282893,
+        "hi": 0.3733794221673642
+      },
+      "neurograf-80k": {
+        "reduction": 0.29697120943449706,
+        "lo": 0.2626181767735186,
+        "hi": 0.3320759947216979
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3819823968566711,
+          "lo": 0.36812429635171184,
+          "hi": 0.39424836103064487
+        },
+        "legal": {
+          "reduction": 0.4470803464092812,
+          "lo": 0.39317196299781376,
+          "hi": 0.47619745701663585
+        },
+        "books": {
+          "reduction": 0.4572735508402128,
+          "lo": 0.42346570803939687,
+          "hi": 0.4828987649589612
+        },
+        "curated": {
+          "reduction": 0.41896643439184666,
+          "lo": 0.3971215039874708,
+          "hi": 0.4371070565566818
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.3282370914064958,
+          "lo": 0.3181807814101776,
+          "hi": 0.3371430049668874
+        },
+        "legal": {
+          "reduction": 0.3790987910965602,
+          "lo": 0.326835625702221,
+          "hi": 0.40613730564745987
+        },
+        "books": {
+          "reduction": 0.37709179362287604,
+          "lo": 0.35347729730896904,
+          "hi": 0.395084430714454
+        },
+        "curated": {
+          "reduction": 0.3545593654592145,
+          "lo": 0.3357664387157271,
+          "hi": 0.370094536226667
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.3242610135988204,
+          "lo": 0.31470506760247496,
+          "hi": 0.33238795601494797
+        },
+        "legal": {
+          "reduction": 0.3764719467476012,
+          "lo": 0.3243235809181513,
+          "hi": 0.4036747847519324
+        },
+        "books": {
+          "reduction": 0.37383648095015876,
+          "lo": 0.3563784612900621,
+          "hi": 0.3871748355612137
+        },
+        "curated": {
+          "reduction": 0.35118301419640674,
+          "lo": 0.333072360796952,
+          "hi": 0.3668308608667191
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.15506339223864873,
+          "lo": 0.15016779156709625,
+          "hi": 0.1593630267243712
+        },
+        "legal": {
+          "reduction": 0.1424351825567829,
+          "lo": 0.10724543018240851,
+          "hi": 0.16437237068702149
+        },
+        "books": {
+          "reduction": 0.16640830316915,
+          "lo": 0.14842422262240362,
+          "hi": 0.18265571253761737
+        },
+        "curated": {
+          "reduction": 0.15340160437066264,
+          "lo": 0.14396574768366444,
+          "hi": 0.1624690958749252
+        }
+      }
+    },
+    "numeric_vocab": 934,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 824,
+        "mean_tokens": 1.176
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1088001,
+          "ids_sha256": "f60591f273af8391c8e2e10843f76a66ee933cc23642d43d7b338caf0b411cca"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 426005,
+          "ids_sha256": "a649e6b0d965dd6908464280c2ea544ca9f3e0294f9149da94d839c02e0f1a76"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 728414,
+          "ids_sha256": "e802766b8908f58c88be3ba413799407af4bc78aee21420963cec3ac07d87a71"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 872851,
+          "ids_sha256": "8a106cbe2c7fdc2ff3a59cb116d8b1656b58570f6c4db7a5647b523707da4d13"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 190441,
+          "ids_sha256": "7903bf2b41e352a4ad3ce4d3a82fd1d4a856c7893844ff6e043c12f231053c9a"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 267735,
+          "ids_sha256": "8e4edc5660949b0a3ed3e9c42273d30135f2a1960e451625c6687d5896add552"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 270471,
+          "ids_sha256": "ce160019e0e8886d1aae5dc6f25315f95108339d1624600183b3853520c9b984"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 685768,
+          "ids_sha256": "e3fd7becae9433b65710608a6210eb138c28534605b1dacf16c3902b4ea15428"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 11955,
+          "1": 2552,
+          "2": 122,
+          "3": 3,
+          "4": 1
+        },
+        "prefix_tokens": 704764,
+        "reused": 701955,
+        "reused_pct": 99.60142686062285,
+        "extra_if_separate": 2459,
+        "full_tokens": 946403
+      }
+    },
+    "multiword_types": 12209,
+    "savings_multiword_share": 0.7092820702402958,
+    "public_vs_parent": {
+      "savings_pct": 11.674193173559999,
+      "ci95": [
+        10.72696997643169,
+        12.597332184156361
+      ],
+      "shorter": 2990,
+      "longer": 93,
+      "same": 43,
+      "docs": 3126,
+      "delta": 296385
+    },
+    "web_vs_parent": {
+      "savings_pct": 16.837989327149273,
+      "ci95": [
+        16.415836974944654,
+        17.23180455133176
+      ],
+      "shorter": 1525,
+      "longer": 1,
+      "docs": 1526,
+      "delta": 176728
+    },
+    "used_tail": 10383,
+    "encode_MBps": 4.622271471772712,
+    "decode_MBps": 34.68264325211501,
+    "speed": {
+      "encode": {
+        "current": 4.622271471772712,
+        "original": 3.2832246328741848,
+        "portable": 3.9983402633335277,
+        "normalized": 5.194721481104603
+      },
+      "decode": {
+        "current": 34.68264325211501,
+        "original": 9.76922826797585
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 397136,
+      "median_chars": 149.0,
+      "reused": 388698,
+      "previous": 389239,
+      "seconds": {
+        "full": [
+          0.211013900116086,
+          0.21113730035722256,
+          0.22290549986064434,
+          0.21325989998877048,
+          0.2141376999206841
+        ],
+        "append": [
+          0.0317990998737514,
+          0.03067749971523881,
+          0.03469690028578043,
+          0.030270200222730637,
+          0.0311879999935627
+        ]
+      },
+      "speedup": 6.837883161241119
+    },
+    "package_model": "ro70-both-B"
+  },
+  "ro70-both-C": {
+    "group": "ro70",
+    "rule": "both",
+    "label": "C",
+    "cut": 88000,
+    "domains": {
+      "wiki": 1100086,
+      "books": 431462,
+      "legal": 739747,
+      "web": 893088,
+      "en": 193741,
+      "code": 268999,
+      "maths": 272995,
+      "legal_collapsed": 697293,
+      "rai108": 3387,
+      "rai108_plain": 3414,
+      "g2": 787,
+      "lab_wiki": 684173,
+      "wiki_collapsed": 1096380,
+      "books_collapsed": 430814,
+      "public": 2271295,
+      "public_collapsed": 2228841,
+      "all_collapsed": 2224487
+    },
+    "public_tpw": 1.4185389135690514,
+    "public_vs_frozen": {
+      "savings_pct": 14.372052798173506,
+      "ci95": [
+        13.57612351106236,
+        15.053765474094739
+      ],
+      "shorter": 3075,
+      "longer": 18,
+      "same": 33,
+      "docs": 3126,
+      "delta": 381221
+    },
+    "public_vs_128k": {
+      "savings_pct": 12.478464445092662,
+      "ci95": [
+        11.564918201523952,
+        13.260897436435672
+      ],
+      "shorter": 2881,
+      "same": 81,
+      "longer": 164,
+      "docs": 3126,
+      "delta": 323832
+    },
+    "words_per_256": 180.4673791823607,
+    "ud_p99": 24.0,
+    "g2": 1.1179,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 54,
+        "max_rollback": 2,
+        "fraction_changed": 0.108
+      },
+      "inside": {
+        "n": 500,
+        "changed": 471,
+        "max_rollback": 4,
+        "fraction_changed": 0.942
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 9974,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.40504044204128187,
+        "lo": 0.3840917727895623,
+        "hi": 0.42375032065064366
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.34540115414621975,
+        "lo": 0.3234860829769183,
+        "hi": 0.36510206374846765
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.34543926099287225,
+        "lo": 0.3250238269770426,
+        "hi": 0.36416361680100306
+      },
+      "neurograf-80k": {
+        "reduction": 0.287918509080603,
+        "lo": 0.252970952418036,
+        "hi": 0.3244036709858329
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3751300173888462,
+          "lo": 0.3618138605611264,
+          "hi": 0.3869286009460672
+        },
+        "legal": {
+          "reduction": 0.43778799242421185,
+          "lo": 0.3869760792537017,
+          "hi": 0.46493812802139756
+        },
+        "books": {
+          "reduction": 0.4503030380360583,
+          "lo": 0.41783270099367664,
+          "hi": 0.4748068965202593
+        },
+        "curated": {
+          "reduction": 0.4112886621129157,
+          "lo": 0.3906623838376345,
+          "hi": 0.4286304416671144
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.32078880135993404,
+          "lo": 0.31116472918568594,
+          "hi": 0.32913890704504023
+        },
+        "legal": {
+          "reduction": 0.3686639407789424,
+          "lo": 0.3193158512482639,
+          "hi": 0.39378308112634997
+        },
+        "books": {
+          "reduction": 0.36909146558453065,
+          "lo": 0.3473168941678235,
+          "hi": 0.38546377987800085
+        },
+        "curated": {
+          "reduction": 0.34603051875414337,
+          "lo": 0.3286447963164332,
+          "hi": 0.3604914760507677
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.31676863808641875,
+          "lo": 0.3078341114624371,
+          "hi": 0.32453681734985995
+        },
+        "legal": {
+          "reduction": 0.3659929497490042,
+          "lo": 0.31693744781256017,
+          "hi": 0.39124275372368456
+        },
+        "books": {
+          "reduction": 0.36579434326958604,
+          "lo": 0.3493880476330491,
+          "hi": 0.3776781069193297
+        },
+        "curated": {
+          "reduction": 0.3426095524162971,
+          "lo": 0.3257445556364952,
+          "hi": 0.3569785567733842
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.1456950081777585,
+          "lo": 0.1414363361129598,
+          "hi": 0.14919429969286624
+        },
+        "legal": {
+          "reduction": 0.12802296950363212,
+          "lo": 0.09775999692623938,
+          "hi": 0.14637294413840862
+        },
+        "books": {
+          "reduction": 0.1557020595261659,
+          "lo": 0.1396980509907514,
+          "hi": 0.16996136292832387
+        },
+        "curated": {
+          "reduction": 0.14221466083058165,
+          "lo": 0.13442011419413002,
+          "hi": 0.14956693272202903
+        }
+      }
+    },
+    "numeric_vocab": 1060,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 950,
+        "mean_tokens": 1.05
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1100086,
+          "ids_sha256": "cb3d66ad6ded3fa3e518406f3b2dc7532ccb5e2e13129d8527807f23112c308b"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 431462,
+          "ids_sha256": "d4333fa4f6be6a7455e11a3fcd21634c5e287231c67646f26451f56aa1e03917"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 739747,
+          "ids_sha256": "2b0ddc0b4b3198ace048ecfead4b742699c399ec9d4f7338aedb98f3b577dd6c"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 893088,
+          "ids_sha256": "4456b95588824d0b3bbd30cc97086be9c21f60ee8848ab05cd2f9d0fd58e905f"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 193741,
+          "ids_sha256": "95be94ba0d208b64abe9877a2cd1b53b3c40fe23af7f0e29de4cdfdd93bebebe"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 268999,
+          "ids_sha256": "0362ad4a2b7bf7741ac2c725d8513e7169aa57d28a7f7b70670836ba8f419fa7"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 272995,
+          "ids_sha256": "864fbc78e76617a6130a9b8d0b8029f738b6e2aeecd7e82e210b3bd008d42ce4"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 697293,
+          "ids_sha256": "1082a47520f8f6fb9ba99ba8172909c01d3b62ecf03010c70e2eade57fa0aed5"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 12435,
+          "1": 2112,
+          "2": 84,
+          "3": 2
+        },
+        "prefix_tokens": 716014,
+        "reused": 713728,
+        "reused_pct": 99.68073249964387,
+        "extra_if_separate": 2031,
+        "full_tokens": 961172
+      }
+    },
+    "multiword_types": 5956,
+    "savings_multiword_share": 0.6858033896410948,
+    "public_vs_parent": {
+      "savings_pct": 10.536847059935683,
+      "ci95": [
+        9.746928621595845,
+        11.32116124695583
+      ],
+      "shorter": 3024,
+      "longer": 55,
+      "same": 47,
+      "docs": 3126,
+      "delta": 267510
+    },
+    "web_vs_parent": {
+      "savings_pct": 14.909882914959239,
+      "ci95": [
+        14.540584429283916,
+        15.253551765802296
+      ],
+      "shorter": 1525,
+      "longer": 1,
+      "docs": 1526,
+      "delta": 156491
+    },
+    "used_tail": 5555,
+    "encode_MBps": 4.533772050211594,
+    "decode_MBps": 36.85097569780346,
+    "speed": {
+      "encode": {
+        "current": 4.533772050211594,
+        "original": 3.004005659199901,
+        "portable": 3.6479771147950557,
+        "normalized": 5.4216631479633905
+      },
+      "decode": {
+        "current": 36.85097569780346,
+        "original": 10.344729162538554
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 404104,
+      "median_chars": 149.0,
+      "reused": 395554,
+      "previous": 396085,
+      "seconds": {
+        "full": [
+          0.213994599878788,
+          0.2196084000170231,
+          0.21416590036824346,
+          0.22250419994816184,
+          0.21430020034313202
+        ],
+        "append": [
+          0.0322928000241518,
+          0.03164919978007674,
+          0.03330340003594756,
+          0.032800199929624796,
+          0.042578999884426594
+        ]
+      },
+      "speedup": 6.5335028689742325
+    },
+    "package_model": "ro70-both-C"
+  },
+  "ro70-baseline-BPE": {
+    "group": "ro70",
+    "rule": "baseline",
+    "label": "BPE",
+    "cut": 0,
+    "domains": {
+      "wiki": 1305092,
+      "books": 499049,
+      "legal": 848375,
+      "web": 1074951,
+      "en": 222652,
+      "code": 290931,
+      "maths": 314774,
+      "legal_collapsed": 805768,
+      "rai108": 4127,
+      "rai108_plain": 4146,
+      "g2": 900,
+      "lab_wiki": 824611,
+      "wiki_collapsed": 1300881,
+      "books_collapsed": 498347,
+      "public": 2652516,
+      "public_collapsed": 2609909,
+      "all_collapsed": 2604996
+    },
+    "public_tpw": 1.6566307612461286,
+    "public_vs_frozen": {
+      "savings_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "same": 3126,
+      "docs": 3126,
+      "delta": 0
+    },
+    "public_vs_128k": {
+      "savings_pct": -2.211413930801842,
+      "ci95": [
+        -2.3459351415143224,
+        -2.0864797717284245
+      ],
+      "longer": 2585,
+      "same": 541,
+      "docs": 3126,
+      "delta": -57389
+    },
+    "words_per_256": 154.53051216279184,
+    "ud_p99": 29.0,
+    "g2": 1.2784,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "inside": {
+        "n": 500,
+        "changed": 471,
+        "max_rollback": 3,
+        "fraction_changed": 0.942
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 0,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.3051806362280429,
+        "lo": 0.28506787712921955,
+        "hi": 0.3229812717497107
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.23553131046003017,
+        "lo": 0.2158718931837299,
+        "hi": 0.25386145754925904
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.23557581327470434,
+        "lo": 0.21726932602326698,
+        "hi": 0.2525478940088184
+      },
+      "neurograf-80k": {
+        "reduction": 0.16840060495551867,
+        "lo": 0.12499445678749632,
+        "hi": 0.21489163053771532
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.2585768731195567,
+          "lo": 0.2448723017822838,
+          "hi": 0.2707142099130847
+        },
+        "legal": {
+          "reduction": 0.35032698604413404,
+          "lo": 0.31180503858106756,
+          "hi": 0.3774690153610999
+        },
+        "books": {
+          "reduction": 0.3641343319765735,
+          "lo": 0.3383879851349829,
+          "hi": 0.3822958795426785
+        },
+        "curated": {
+          "reduction": 0.31058680929558,
+          "lo": 0.29031094276395275,
+          "hi": 0.3273206496411425
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.19409972518826712,
+          "lo": 0.1858447172093961,
+          "hi": 0.20155159223486663
+        },
+        "legal": {
+          "reduction": 0.2704495903925134,
+          "lo": 0.23988618734128242,
+          "hi": 0.2899859959602217
+        },
+        "books": {
+          "reduction": 0.27019229783538623,
+          "lo": 0.2573525633828547,
+          "hi": 0.2799448999956614
+        },
+        "curated": {
+          "reduction": 0.2341659525240959,
+          "lo": 0.21982815039632486,
+          "hi": 0.24653751037715732
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.18932970565177998,
+          "lo": 0.1816420723269464,
+          "hi": 0.1962328324899315
+        },
+        "legal": {
+          "reduction": 0.267363084289324,
+          "lo": 0.23748790122164964,
+          "hi": 0.2880477390309726
+        },
+        "books": {
+          "reduction": 0.2663783293610895,
+          "lo": 0.2569491169184356,
+          "hi": 0.27631645903959257
+        },
+        "curated": {
+          "reduction": 0.23015981374862804,
+          "lo": 0.21652034643142637,
+          "hi": 0.24241233594019063
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": -0.013653233428837952,
+          "lo": -0.020275251279913364,
+          "hi": -0.006576997774740967
+        },
+        "legal": {
+          "reduction": -0.007626905632205361,
+          "lo": -0.026788207801784036,
+          "hi": 0.008567264917932249
+        },
+        "books": {
+          "reduction": 0.023352663234449733,
+          "lo": 0.014077447417704225,
+          "hi": 0.03571946150032412
+        },
+        "curated": {
+          "reduction": -0.004513569823054953,
+          "lo": -0.012670381140672315,
+          "hi": 0.0022634502386752464
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "encode_MBps": 3.7955801715089152,
+    "decode_MBps": 17.159309333953377
+  },
+  "ro70-baseline-A": {
+    "group": "ro70",
+    "rule": "baseline",
+    "label": "A",
+    "cut": 64000,
+    "domains": {
+      "wiki": 1154869,
+      "books": 426632,
+      "legal": 754753,
+      "web": 880230,
+      "en": 194247,
+      "code": 276153,
+      "maths": 285367,
+      "legal_collapsed": 709776,
+      "rai108": 3534,
+      "rai108_plain": 3588,
+      "g2": 789,
+      "lab_wiki": 736205,
+      "wiki_collapsed": 1151409,
+      "books_collapsed": 425985,
+      "public": 2336254,
+      "public_collapsed": 2291277,
+      "all_collapsed": 2287170
+    },
+    "public_tpw": 1.4591091033887498,
+    "public_vs_frozen": {
+      "savings_pct": 11.923094903103316,
+      "ci95": [
+        10.892329781097772,
+        12.986138549360634
+      ],
+      "shorter": 2921,
+      "longer": 146,
+      "same": 59,
+      "docs": 3126,
+      "delta": 316262
+    },
+    "public_vs_128k": {
+      "savings_pct": 9.975349953971424,
+      "ci95": [
+        8.825647467115688,
+        11.130886992838429
+      ],
+      "shorter": 2660,
+      "longer": 350,
+      "same": 116,
+      "docs": 3126,
+      "delta": 258873
+    },
+    "words_per_256": 175.44952560808883,
+    "ud_p99": 24.0,
+    "g2": 1.1207,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 84,
+        "max_rollback": 2,
+        "fraction_changed": 0.168
+      },
+      "inside": {
+        "n": 500,
+        "changed": 466,
+        "max_rollback": 4,
+        "fraction_changed": 0.932
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 29717,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.38802460837571207,
+        "lo": 0.3633976342058086,
+        "hi": 0.41144119898638654
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.32667963781839104,
+        "lo": 0.3030018446132342,
+        "hi": 0.34734606015276615
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.326718834520237,
+        "lo": 0.30402502034798207,
+        "hi": 0.34591493443372234
+      },
+      "neurograf-80k": {
+        "reduction": 0.2675529900403053,
+        "lo": 0.2309210402905355,
+        "hi": 0.30406103171249066
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3437668310181452,
+          "lo": 0.3267295358999548,
+          "hi": 0.3590449363816518
+        },
+        "legal": {
+          "reduction": 0.4277232241122274,
+          "lo": 0.3744296402319093,
+          "hi": 0.4630736471310525
+        },
+        "books": {
+          "reduction": 0.45646459877764023,
+          "lo": 0.41789537740314187,
+          "hi": 0.48513922563565803
+        },
+        "curated": {
+          "reduction": 0.39469958211704426,
+          "lo": 0.3693958614001627,
+          "hi": 0.41634646800656516
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.2866981457022567,
+          "lo": 0.2744819285036658,
+          "hi": 0.2981555448479949
+        },
+        "legal": {
+          "reduction": 0.35736170767570385,
+          "lo": 0.3070393155556601,
+          "hi": 0.38734308991453315
+        },
+        "books": {
+          "reduction": 0.3761633279490134,
+          "lo": 0.348099770241973,
+          "hi": 0.39744712370769963
+        },
+        "curated": {
+          "reduction": 0.32760255356804246,
+          "lo": 0.3065122418381767,
+          "hi": 0.3451850346117157
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.28247620424528475,
+          "lo": 0.27084488982424837,
+          "hi": 0.2931014740208484
+        },
+        "legal": {
+          "reduction": 0.3546429003317819,
+          "lo": 0.3048861033431234,
+          "hi": 0.38567000467745105
+        },
+        "books": {
+          "reduction": 0.37290316312305216,
+          "lo": 0.3508684375880785,
+          "hi": 0.38939724762385497
+        },
+        "curated": {
+          "reduction": 0.32408518907954165,
+          "lo": 0.3039784122944924,
+          "hi": 0.3415637372212741
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.10281612549567187,
+          "lo": 0.0929213676868973,
+          "hi": 0.1111196009895733
+        },
+        "legal": {
+          "reduction": 0.11241276077977258,
+          "lo": 0.07624696683742249,
+          "hi": 0.14352804806559505
+        },
+        "books": {
+          "reduction": 0.1651658066526478,
+          "lo": 0.14436539901820866,
+          "hi": 0.1844373388674554
+        },
+        "curated": {
+          "reduction": 0.11804344363976127,
+          "lo": 0.10433617149153562,
+          "hi": 0.1304536562850298
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1154869,
+          "ids_sha256": "f49aac59232a9700daeb6b1a6f5d4946861bed3c84a498218ac1944c22ca381d"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 426632,
+          "ids_sha256": "e442d085a231d885b7cb38fb948729854fc63def23ecfa1f9734fecf9473a2bb"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 754753,
+          "ids_sha256": "061b688b2923dc687ac9404c06279c2a336cf07cfe025fe9f7f9fca1b3d35d45"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 880230,
+          "ids_sha256": "b8787577d056959a829e1dee4bdb7bcf22706e2db9568c04fe351210889abf20"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 194247,
+          "ids_sha256": "72a54d8e2bf7d3b490c0182243e592bf611ecd7eb981cc5c61ccb3ad1d55af30"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 276153,
+          "ids_sha256": "6052ba7a86b1caf75e9c946b522fd243c4d4089f888435f15afe50cf529d15f1"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 285367,
+          "ids_sha256": "e42722de82d1cea8e087b405c85443202f2a7fc239405df002db9c1985e28803"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 709776,
+          "ids_sha256": "a39331912fdf00eafa4a610867aca40193e460241e2330fed085b337cbc9769c"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 11465,
+          "1": 3030,
+          "2": 133,
+          "3": 4,
+          "4": 1
+        },
+        "prefix_tokens": 731332,
+        "reused": 728020,
+        "reused_pct": 99.54712770670503,
+        "extra_if_separate": 2808,
+        "full_tokens": 981403
+      }
+    },
+    "multiword_types": 22452,
+    "savings_multiword_share": 0.6899067430297812,
+    "public_vs_parent": {
+      "savings_pct": 11.923094903103316,
+      "ci95": [
+        10.892329781097772,
+        12.986138549360634
+      ],
+      "shorter": 2921,
+      "longer": 146,
+      "same": 59,
+      "docs": 3126,
+      "delta": 316262
+    },
+    "web_vs_parent": {
+      "savings_pct": 18.114407075299244,
+      "ci95": [
+        17.639989273089988,
+        18.571614400205974
+      ],
+      "shorter": 1524,
+      "longer": 2,
+      "docs": 1526,
+      "delta": 194721
+    },
+    "used_tail": 18788,
+    "encode_MBps": 4.502394991791435,
+    "decode_MBps": 36.75001398060222,
+    "speed": {
+      "encode": {
+        "current": 4.502394991791435,
+        "original": 3.4343920994562813,
+        "portable": 3.9688344468572807,
+        "normalized": 5.351561762696402
+      },
+      "decode": {
+        "current": 36.75001398060222,
+        "original": 10.05351723890478
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 406480,
+      "median_chars": 149.0,
+      "reused": 397766,
+      "previous": 398313,
+      "seconds": {
+        "full": [
+          0.22311010025441647,
+          0.221945199649781,
+          0.23863130016252398,
+          0.22951960004866123,
+          0.22719669993966818
+        ],
+        "append": [
+          0.03218069998547435,
+          0.03130170004442334,
+          0.03770319977775216,
+          0.03900210000574589,
+          0.03331580013036728
+        ]
+      },
+      "speedup": 6.819488022218589
+    },
+    "package_model": "ro70-baseline-A"
+  },
+  "ro70-baseline-B": {
+    "group": "ro70",
+    "rule": "baseline",
+    "label": "B",
+    "cut": 80000,
+    "domains": {
+      "wiki": 1156130,
+      "books": 427915,
+      "legal": 757840,
+      "web": 890662,
+      "en": 195753,
+      "code": 275440,
+      "maths": 285719,
+      "legal_collapsed": 715210,
+      "rai108": 3580,
+      "rai108_plain": 3620,
+      "g2": 798,
+      "lab_wiki": 736023,
+      "wiki_collapsed": 1152480,
+      "books_collapsed": 427258,
+      "public": 2341885,
+      "public_collapsed": 2299255,
+      "all_collapsed": 2294948
+    },
+    "public_tpw": 1.4626259484583277,
+    "public_vs_frozen": {
+      "savings_pct": 11.71080589146305,
+      "ci95": [
+        10.788944760103476,
+        12.621869956469489
+      ],
+      "shorter": 2998,
+      "same": 42,
+      "longer": 86,
+      "docs": 3126,
+      "delta": 310631
+    },
+    "public_vs_128k": {
+      "savings_pct": 9.758366353554182,
+      "ci95": [
+        8.76713543342845,
+        10.749383878637591
+      ],
+      "shorter": 2757,
+      "longer": 259,
+      "same": 110,
+      "docs": 3126,
+      "delta": 253242
+    },
+    "words_per_256": 175.02766190483308,
+    "ud_p99": 24.0,
+    "g2": 1.1335,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 73,
+        "max_rollback": 2,
+        "fraction_changed": 0.146
+      },
+      "inside": {
+        "n": 500,
+        "changed": 471,
+        "max_rollback": 4,
+        "fraction_changed": 0.942
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 16000,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.38654958321567534,
+        "lo": 0.36296123183240303,
+        "hi": 0.4084809553247766
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.3250567547930673,
+        "lo": 0.3019326919773988,
+        "hi": 0.34495846429880617
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.3250960459694987,
+        "lo": 0.3026126628515329,
+        "hi": 0.344353418349877
+      },
+      "neurograf-80k": {
+        "reduction": 0.2657875959037589,
+        "lo": 0.22961524212097462,
+        "hi": 0.3026756084457908
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.34315642609341424,
+          "lo": 0.32686855821543326,
+          "hi": 0.35795162049742024
+        },
+        "legal": {
+          "reduction": 0.4233419094436923,
+          "lo": 0.37226827579777155,
+          "hi": 0.45724914867798405
+        },
+        "books": {
+          "reduction": 0.4548403149043676,
+          "lo": 0.41954793950438196,
+          "hi": 0.4811139550056346
+        },
+        "curated": {
+          "reduction": 0.39264113143332,
+          "lo": 0.36820319995288264,
+          "hi": 0.4135056218307084
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.2860346575013195,
+          "lo": 0.2746611809669218,
+          "hi": 0.2967963579142092
+        },
+        "legal": {
+          "reduction": 0.35244170970382227,
+          "lo": 0.3047227121301196,
+          "hi": 0.38092095522697234
+        },
+        "books": {
+          "reduction": 0.3742990743167942,
+          "lo": 0.34957336067952716,
+          "hi": 0.39322391067803963
+        },
+        "curated": {
+          "reduction": 0.32531592540382737,
+          "lo": 0.3055298101134154,
+          "hi": 0.34188014154367286
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.2818087889434647,
+          "lo": 0.27091379393287507,
+          "hi": 0.2918920383902649
+        },
+        "legal": {
+          "reduction": 0.34970208734346286,
+          "lo": 0.30243538960282945,
+          "hi": 0.3790160479693224
+        },
+        "books": {
+          "reduction": 0.37102916691815213,
+          "lo": 0.35162245129405867,
+          "hi": 0.3854608943315435
+        },
+        "curated": {
+          "reduction": 0.32178659938164444,
+          "lo": 0.3028320316623434,
+          "hi": 0.3385760893243428
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.1019815967317017,
+          "lo": 0.09207400275674815,
+          "hi": 0.10983077862849466
+        },
+        "legal": {
+          "reduction": 0.10561744921961458,
+          "lo": 0.07282800730125893,
+          "hi": 0.13446527780963702
+        },
+        "books": {
+          "reduction": 0.16267101475121648,
+          "lo": 0.14359312647201206,
+          "hi": 0.17957303639637112
+        },
+        "curated": {
+          "reduction": 0.115044165888055,
+          "lo": 0.10238842115091407,
+          "hi": 0.126698848799203
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1156130,
+          "ids_sha256": "c9e559f59027e833a58318a2125a2ddbb818b680e24a265d03300ba4c75f06b2"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 427915,
+          "ids_sha256": "7f6f06a8c40e9fbe17be44db6180df4f626214e6f8f8f9f49e57ecd696eed192"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 757840,
+          "ids_sha256": "7dca0441a2dbfbb17276da67b1547ce1c0fcc71a282d40b86cdc09fd494369d2"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 890662,
+          "ids_sha256": "16abd23120b4d689127dd054cc2be90a0d99ab98da7987925ac1c8eaa2f341ae"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 195753,
+          "ids_sha256": "e3f03268c702e5c5535c1afd96be590ca87f851762314f4db0dd1a2b09d1d9e1"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 275440,
+          "ids_sha256": "bdeb8ce911bbe8dec3faaf4459ccef74f4f189024d2b5155e0333d074a618bb5"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 285719,
+          "ids_sha256": "589d106a409aeb40ea00514ba6bb57f3a7f3cd12f428bd3c88c9ec972eccada4"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 715210,
+          "ids_sha256": "61eaeb77bd635fbb9f05472854204adf343fb18c2f54d310b453dc58d0198904"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 11964,
+          "1": 2542,
+          "2": 123,
+          "3": 3,
+          "4": 1
+        },
+        "prefix_tokens": 735072,
+        "reused": 732271,
+        "reused_pct": 99.61894889208132,
+        "extra_if_separate": 2445,
+        "full_tokens": 986509
+      }
+    },
+    "multiword_types": 12027,
+    "savings_multiword_share": 0.6916684914443992,
+    "public_vs_parent": {
+      "savings_pct": 11.71080589146305,
+      "ci95": [
+        10.788944760103476,
+        12.621869956469489
+      ],
+      "shorter": 2998,
+      "same": 42,
+      "longer": 86,
+      "docs": 3126,
+      "delta": 310631
+    },
+    "web_vs_parent": {
+      "savings_pct": 17.14394423559772,
+      "ci95": [
+        16.729318071586707,
+        17.540567434401364
+      ],
+      "shorter": 1525,
+      "longer": 1,
+      "docs": 1526,
+      "delta": 184289
+    },
+    "used_tail": 10448,
+    "encode_MBps": 4.561487276581032,
+    "decode_MBps": 27.509583347788777,
+    "speed": {
+      "encode": {
+        "current": 4.561487276581032,
+        "original": 3.3627841531698,
+        "portable": 3.9539578846521737,
+        "normalized": 5.386142657944944
+      },
+      "decode": {
+        "current": 27.509583347788777,
+        "original": 6.918676881178897
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 409188,
+      "median_chars": 149.0,
+      "reused": 400494,
+      "previous": 401031,
+      "seconds": {
+        "full": [
+          0.2173776999115944,
+          0.22695230040699244,
+          0.2383559001609683,
+          0.23188780015334487,
+          0.2289215000346303
+        ],
+        "append": [
+          0.03823210019618273,
+          0.03115390008315444,
+          0.03560849977657199,
+          0.032022499945014715,
+          0.03409900004044175
+        ]
+      },
+      "speedup": 6.71343733725702
+    },
+    "package_model": "ro70-baseline-B"
+  },
+  "ro70-baseline-C": {
+    "group": "ro70",
+    "rule": "baseline",
+    "label": "C",
+    "cut": 88000,
+    "domains": {
+      "wiki": 1169808,
+      "books": 434206,
+      "legal": 769135,
+      "web": 911649,
+      "en": 199050,
+      "code": 276855,
+      "maths": 288115,
+      "legal_collapsed": 726670,
+      "rai108": 3647,
+      "rai108_plain": 3675,
+      "g2": 800,
+      "lab_wiki": 744905,
+      "wiki_collapsed": 1166101,
+      "books_collapsed": 433554,
+      "public": 2373149,
+      "public_collapsed": 2330684,
+      "all_collapsed": 2326325
+    },
+    "public_tpw": 1.4821519019755163,
+    "public_vs_frozen": {
+      "savings_pct": 10.532151361198194,
+      "ci95": [
+        9.748712629177739,
+        11.303718112717789
+      ],
+      "shorter": 3019,
+      "same": 50,
+      "longer": 57,
+      "docs": 3126,
+      "delta": 279367
+    },
+    "public_vs_128k": {
+      "savings_pct": 8.55364689281103,
+      "ci95": [
+        7.67216169845372,
+        9.397623534387666
+      ],
+      "shorter": 2725,
+      "longer": 286,
+      "same": 115,
+      "docs": 3126,
+      "delta": 221978
+    },
+    "words_per_256": 172.72183752474035,
+    "ud_p99": 25.0,
+    "g2": 1.1364,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 55,
+        "max_rollback": 2,
+        "fraction_changed": 0.11
+      },
+      "inside": {
+        "n": 500,
+        "changed": 471,
+        "max_rollback": 4,
+        "fraction_changed": 0.942
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 8000,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.3783600633074198,
+        "lo": 0.35553466873982653,
+        "hi": 0.3996221295567528
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.3160463099513481,
+        "lo": 0.29382038483148354,
+        "hi": 0.33576413872943667
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.31608612566222083,
+        "lo": 0.2944514526925208,
+        "hi": 0.3344882222103919
+      },
+      "neurograf-80k": {
+        "reduction": 0.255985911960412,
+        "lo": 0.21933478787563399,
+        "hi": 0.29321170350074344
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3353932837220224,
+          "lo": 0.3195936956750506,
+          "hi": 0.34948157543039016
+        },
+        "legal": {
+          "reduction": 0.4141019635288208,
+          "lo": 0.3660723672595775,
+          "hi": 0.4459337707644442
+        },
+        "books": {
+          "reduction": 0.44680693606216426,
+          "lo": 0.4123968130108012,
+          "hi": 0.4722793282325728
+        },
+        "curated": {
+          "reduction": 0.3843371963467661,
+          "lo": 0.36079627550500226,
+          "hi": 0.40426293185431017
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.2775964009327244,
+          "lo": 0.26670714430277276,
+          "hi": 0.28782728120858314
+        },
+        "legal": {
+          "reduction": 0.3420657110365858,
+          "lo": 0.29743913761089336,
+          "hi": 0.36813170820222196
+        },
+        "books": {
+          "reduction": 0.3650788536817179,
+          "lo": 0.34158027716340045,
+          "hi": 0.38278712987930985
+        },
+        "curated": {
+          "reduction": 0.3160915062846996,
+          "lo": 0.2973095215891075,
+          "hi": 0.3315474509443339
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.27332058742517285,
+          "lo": 0.2628303784098093,
+          "hi": 0.2827502399428192
+        },
+        "legal": {
+          "reduction": 0.3392821909786974,
+          "lo": 0.29516518373440204,
+          "hi": 0.36642322675463623
+        },
+        "books": {
+          "reduction": 0.36176076149313185,
+          "lo": 0.3436182627031076,
+          "hi": 0.3747570069301185
+        },
+        "curated": {
+          "reduction": 0.3125139265928919,
+          "lo": 0.29469220192509205,
+          "hi": 0.32810508691769935
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.09136804276901478,
+          "lo": 0.08219220474949018,
+          "hi": 0.0987334121588912
+        },
+        "legal": {
+          "reduction": 0.09128651979756619,
+          "lo": 0.06330593083089031,
+          "hi": 0.11612263904245024
+        },
+        "books": {
+          "reduction": 0.1503322796283485,
+          "lo": 0.13302348447035162,
+          "hi": 0.16553184492664763
+        },
+        "curated": {
+          "reduction": 0.10294486812316861,
+          "lo": 0.0916693986593472,
+          "hi": 0.11324088582242298
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1169808,
+          "ids_sha256": "afb3391d3c4c5f18078a37dd43d516fc13345be30d4c0fb131f6f9bc0e518eb3"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 434206,
+          "ids_sha256": "b4a53362684d2bc3fe379e4d307e8d5c44b5dee7aa476c7867b9d013e45be276"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 769135,
+          "ids_sha256": "0d78e8942402809872e284a62e2f2a0b3331a47862e1696f3fdcc884bd70571d"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 911649,
+          "ids_sha256": "bd2af08256334978c4acd922c6f2c63cafeff41da89cbb23db96212aea627128"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 199050,
+          "ids_sha256": "3180669fdb34557b50724e51e7d453cd4311ffb823866285ece7a61c21e4d2b8"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 276855,
+          "ids_sha256": "97b98735dc0dc9cebe3daf2ac6ba325024ef82975d0fd7558d74401460afa7fb"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 288115,
+          "ids_sha256": "8b1dd21a1a7480dbaf7e4a4b4de55c4ad9c3e2558940ed1a2383c217a8ef71d8"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 726670,
+          "ids_sha256": "1196e61257082ca3b40be1a51de9d9a1d510927bd5485c8c3546229f12c5d1ac"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 12443,
+          "1": 2102,
+          "2": 86,
+          "3": 2
+        },
+        "prefix_tokens": 747521,
+        "reused": 745241,
+        "reused_pct": 99.6949918463829,
+        "extra_if_separate": 2023,
+        "full_tokens": 1002779
+      }
+    },
+    "multiword_types": 5855,
+    "savings_multiword_share": 0.6651691721761054,
+    "public_vs_parent": {
+      "savings_pct": 10.532151361198194,
+      "ci95": [
+        9.748712629177739,
+        11.303718112717789
+      ],
+      "shorter": 3019,
+      "same": 50,
+      "longer": 57,
+      "docs": 3126,
+      "delta": 279367
+    },
+    "web_vs_parent": {
+      "savings_pct": 15.191576174169796,
+      "ci95": [
+        14.819448034330902,
+        15.544318684540771
+      ],
+      "shorter": 1525,
+      "longer": 1,
+      "docs": 1526,
+      "delta": 163302
+    },
+    "used_tail": 5596,
+    "encode_MBps": 4.686098534518072,
+    "decode_MBps": 40.46992676495955,
+    "speed": {
+      "encode": {
+        "current": 4.686098534518072,
+        "original": 3.5279180984856273,
+        "portable": 4.046130980695061,
+        "normalized": 5.241946060494438
+      },
+      "decode": {
+        "current": 40.46992676495955,
+        "original": 10.350955021345532
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 416428,
+      "median_chars": 149.0,
+      "reused": 407598,
+      "previous": 408127,
+      "seconds": {
+        "full": [
+          0.23551289970055223,
+          0.227887200191617,
+          0.23331080004572868,
+          0.23349920008331537,
+          0.2363927997648716
+        ],
+        "append": [
+          0.03584370017051697,
+          0.04009959986433387,
+          0.03949550027027726,
+          0.03514870023354888,
+          0.03689659992232919
+        ]
+      },
+      "speedup": 6.328474725987032
+    },
+    "package_model": "ro70-baseline-C"
+  },
+  "quota-both-BPE": {
+    "group": "quota",
+    "rule": "both",
+    "label": "BPE",
+    "cut": 0,
+    "domains": {
+      "wiki": 1229133,
+      "books": 489951,
+      "legal": 812255,
+      "web": 1052030,
+      "en": 214126,
+      "code": 282301,
+      "maths": 285319,
+      "legal_collapsed": 777005,
+      "rai108": 3871,
+      "rai108_plain": 3893,
+      "g2": 889,
+      "lab_wiki": 759180,
+      "wiki_collapsed": 1224926,
+      "books_collapsed": 489265,
+      "public": 2531339,
+      "public_collapsed": 2496089,
+      "all_collapsed": 2491196
+    },
+    "public_tpw": 1.5809495793963217,
+    "public_vs_frozen": {
+      "savings_pct": 4.568379606381267,
+      "ci95": [
+        3.8876890142814995,
+        5.447124687867773
+      ],
+      "shorter": 2594,
+      "same": 335,
+      "longer": 197,
+      "docs": 3126,
+      "delta": 121177
+    },
+    "public_vs_128k": {
+      "savings_pct": 2.457991458606845,
+      "ci95": [
+        1.7357144627717138,
+        3.422430424304535
+      ],
+      "shorter": 1904,
+      "same": 348,
+      "longer": 874,
+      "docs": 3126,
+      "delta": 63788
+    },
+    "words_per_256": 161.9279977908925,
+    "ud_p99": 28.0,
+    "g2": 1.2628,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "inside": {
+        "n": 500,
+        "changed": 470,
+        "max_rollback": 3,
+        "fraction_changed": 0.94
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 12403,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.336922622343789,
+        "lo": 0.31917893616105397,
+        "hi": 0.3519314162527811
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.2704551421701442,
+        "lo": 0.24979429567128364,
+        "hi": 0.29310266006729413
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.2704976119273085,
+        "lo": 0.25096862419835775,
+        "hi": 0.29255225097721893
+      },
+      "neurograf-80k": {
+        "reduction": 0.20639122212552075,
+        "lo": 0.16326650788016772,
+        "hi": 0.2497013634657811
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.301866608000921,
+          "lo": 0.29046892411541425,
+          "hi": 0.3115893319991898
+        },
+        "legal": {
+          "reduction": 0.37351796024565675,
+          "lo": 0.334854225590124,
+          "hi": 0.3956794404411792
+        },
+        "books": {
+          "reduction": 0.37572250647544436,
+          "lo": 0.35287801309537603,
+          "hi": 0.39185294193460696
+        },
+        "curated": {
+          "reduction": 0.3407040229504813,
+          "lo": 0.3232825762898317,
+          "hi": 0.3550461992447932
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.24115411015762644,
+          "lo": 0.23407066510963004,
+          "hi": 0.247472802723957
+        },
+        "legal": {
+          "reduction": 0.29649189839126755,
+          "lo": 0.263076389370707,
+          "hi": 0.31375844889882387
+        },
+        "books": {
+          "reduction": 0.28349249539062193,
+          "lo": 0.27293961955318524,
+          "hi": 0.2921634779352267
+        },
+        "curated": {
+          "reduction": 0.2676216333016318,
+          "lo": 0.2551825370997254,
+          "hi": 0.2786575894110045
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.23666259944238732,
+          "lo": 0.23015874448799678,
+          "hi": 0.24254648109428567
+        },
+        "legal": {
+          "reduction": 0.2935155693800525,
+          "lo": 0.2611396048388842,
+          "hi": 0.3106214385107128
+        },
+        "books": {
+          "reduction": 0.279748033628884,
+          "lo": 0.2707130682313976,
+          "hi": 0.2902617764496217
+        },
+        "curated": {
+          "reduction": 0.263790503851571,
+          "lo": 0.25154151980440764,
+          "hi": 0.2746375178211462
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.04553129716626447,
+          "lo": 0.0420162548865094,
+          "hi": 0.04997687864765776
+        },
+        "legal": {
+          "reduction": 0.028341726389293553,
+          "lo": 0.019227048899163268,
+          "hi": 0.036636765777294356
+        },
+        "books": {
+          "reduction": 0.04115132784466047,
+          "lo": 0.029385157598847078,
+          "hi": 0.057057025269290684
+        },
+        "curated": {
+          "reduction": 0.03936889458221238,
+          "lo": 0.03501701683950975,
+          "hi": 0.04376541543166246
+        }
+      }
+    },
+    "numeric_vocab": 1110,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 1000,
+        "mean_tokens": 1
+      }
+    },
+    "encode_MBps": 3.846634713536723,
+    "decode_MBps": 16.8895462751717
+  },
+  "quota-both-A": {
+    "group": "quota",
+    "rule": "both",
+    "label": "A",
+    "cut": 64000,
+    "domains": {
+      "wiki": 1089042,
+      "books": 425473,
+      "legal": 720752,
+      "web": 869332,
+      "en": 181419,
+      "code": 268514,
+      "maths": 242158,
+      "legal_collapsed": 684835,
+      "rai108": 3298,
+      "rai108_plain": 3374,
+      "g2": 779,
+      "lab_wiki": 675579,
+      "wiki_collapsed": 1085421,
+      "books_collapsed": 424826,
+      "public": 2235267,
+      "public_collapsed": 2199350,
+      "all_collapsed": 2195082
+    },
+    "public_tpw": 1.3960376004511754,
+    "public_vs_frozen": {
+      "savings_pct": 15.730310392095658,
+      "ci95": [
+        14.495104846746226,
+        16.88830252478033
+      ],
+      "shorter": 3002,
+      "longer": 85,
+      "same": 39,
+      "docs": 3126,
+      "delta": 417249
+    },
+    "public_vs_128k": {
+      "savings_pct": 13.866758736662987,
+      "ci95": [
+        12.537327612982065,
+        15.138148097925134
+      ],
+      "shorter": 2839,
+      "longer": 217,
+      "same": 70,
+      "docs": 3126,
+      "delta": 359860
+    },
+    "words_per_256": 183.37614969486867,
+    "ud_p99": 24.0,
+    "g2": 1.1065,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 82,
+        "max_rollback": 2,
+        "fraction_changed": 0.164
+      },
+      "inside": {
+        "n": 500,
+        "changed": 465,
+        "max_rollback": 3,
+        "fraction_changed": 0.93
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 34925,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.414477878813756,
+        "lo": 0.3910844002818201,
+        "hi": 0.4342865259367258
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.35578460817505353,
+        "lo": 0.3303325543104222,
+        "hi": 0.3795069335139022
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.35582211055884616,
+        "lo": 0.3316552824599175,
+        "hi": 0.37833564497988126
+      },
+      "neurograf-80k": {
+        "reduction": 0.2992137710148054,
+        "lo": 0.26519064690009286,
+        "hi": 0.3345456419925833
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.38137598150661156,
+          "lo": 0.36706837493987177,
+          "hi": 0.3940121506791068
+        },
+        "legal": {
+          "reduction": 0.4478326037861202,
+          "lo": 0.39242506098259744,
+          "hi": 0.4785002679904876
+        },
+        "books": {
+          "reduction": 0.4579434243936049,
+          "lo": 0.42308951104897596,
+          "hi": 0.48494095497670997
+        },
+        "curated": {
+          "reduction": 0.4190707066429893,
+          "lo": 0.39654051563368364,
+          "hi": 0.4381759366331157
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.3275779397297478,
+          "lo": 0.3171942931941817,
+          "hi": 0.3366063142820026
+        },
+        "legal": {
+          "reduction": 0.3799435386320341,
+          "lo": 0.3264780991146312,
+          "hi": 0.40809553638033536
+        },
+        "books": {
+          "reduction": 0.3778606334947653,
+          "lo": 0.35351692986749794,
+          "hi": 0.39701871562485824
+        },
+        "curated": {
+          "reduction": 0.3546751961993406,
+          "lo": 0.3352913039952201,
+          "hi": 0.37103623252235607
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.32359796048851563,
+          "lo": 0.31335542656161874,
+          "hi": 0.332240054417004
+        },
+        "legal": {
+          "reduction": 0.3773202681532143,
+          "lo": 0.32417471483220195,
+          "hi": 0.4057851268726773
+        },
+        "books": {
+          "reduction": 0.37460933877228964,
+          "lo": 0.3561449985466927,
+          "hi": 0.38929333500690344
+        },
+        "curated": {
+          "reduction": 0.3512994508563414,
+          "lo": 0.3326340325570941,
+          "hi": 0.3673348045991933
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.15423431791104436,
+          "lo": 0.14900371304668236,
+          "hi": 0.15898500432266593
+        },
+        "legal": {
+          "reduction": 0.14360191529245225,
+          "lo": 0.1056673979196946,
+          "hi": 0.1682089764830238
+        },
+        "books": {
+          "reduction": 0.16743718435395083,
+          "lo": 0.14696389770258111,
+          "hi": 0.18581572707729233
+        },
+        "curated": {
+          "reduction": 0.1535535348713276,
+          "lo": 0.14307231280532806,
+          "hi": 0.16318577705038118
+        }
+      }
+    },
+    "numeric_vocab": 908,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 798,
+        "mean_tokens": 1.202
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1089042,
+          "ids_sha256": "d3fd90f6e6454b2f836e71624a4a438c5a059664bd485c2f14bf714cdfc241ba"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 425473,
+          "ids_sha256": "e0783e096ddc9007be5439f34e177912d757e6dda130f1557329350fc8ad4ff0"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 720752,
+          "ids_sha256": "8ff3974fbaf42956b18717f070e30f88bad3dd0fe8723770e9fbf053f64a154f"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 869332,
+          "ids_sha256": "2ae69e6c8c7e0afcfb86288249be05eab9d6f6d1d06f51ffda3e0f32486b17ae"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 181419,
+          "ids_sha256": "ea4204fc10c9182f90160ce4a0e92d01f3f64106f0158e77fe0ed68059fcda16"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 268514,
+          "ids_sha256": "c47b1d596b7471dfd0aa44f26cfe02b7b380905e78551ce29436c2ba425e6ade"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 242158,
+          "ids_sha256": "f694c7441c875e205615e32c298daf5a76cce1c6453e5f4c0f7fc18f9bcc1f96"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 684835,
+          "ids_sha256": "70945746d59851d1ec498789f74025a2fe8c3ebc99985ea11123266b928bbbbd"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 11550,
+          "1": 2947,
+          "2": 132,
+          "3": 3,
+          "4": 1
+        },
+        "prefix_tokens": 704513,
+        "reused": 701289,
+        "reused_pct": 99.54237891990637,
+        "extra_if_separate": 2719,
+        "full_tokens": 945537
+      }
+    },
+    "multiword_types": 22950,
+    "savings_multiword_share": 0.6944463993083133,
+    "public_vs_parent": {
+      "savings_pct": 11.696260358648125,
+      "ci95": [
+        10.63589150260741,
+        12.755022155926824
+      ],
+      "shorter": 2896,
+      "longer": 174,
+      "same": 56,
+      "docs": 3126,
+      "delta": 296072
+    },
+    "web_vs_parent": {
+      "savings_pct": 17.36623480319003,
+      "ci95": [
+        16.895391278361007,
+        17.80777609562539
+      ],
+      "shorter": 1524,
+      "longer": 2,
+      "docs": 1526,
+      "delta": 182698
+    },
+    "used_tail": 17940,
+    "encode_MBps": 4.8470304380042695,
+    "decode_MBps": 35.11919284517264,
+    "speed": {
+      "encode": {
+        "current": 4.8470304380042695,
+        "original": 3.542462133727443,
+        "portable": 4.202633688772567,
+        "normalized": 5.498567278446837
+      },
+      "decode": {
+        "current": 35.11919284517264,
+        "original": 9.467335860389163
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 396960,
+      "median_chars": 149.0,
+      "reused": 388488,
+      "previous": 389029,
+      "seconds": {
+        "full": [
+          0.24295719992369413,
+          0.24023270001634955,
+          0.23823990020900965,
+          0.24733200017362833,
+          0.23984780022874475
+        ],
+        "append": [
+          0.03270199988037348,
+          0.032088200096040964,
+          0.04042709991335869,
+          0.031022100243717432,
+          0.03173450008034706
+        ]
+      },
+      "speedup": 7.486636810332949
+    },
+    "package_model": "quota-both-A"
+  },
+  "quota-both-B": {
+    "group": "quota",
+    "rule": "both",
+    "label": "B",
+    "cut": 80000,
+    "domains": {
+      "wiki": 1090105,
+      "books": 426974,
+      "legal": 724832,
+      "web": 878970,
+      "en": 183407,
+      "code": 266468,
+      "maths": 245446,
+      "legal_collapsed": 689457,
+      "rai108": 3340,
+      "rai108_plain": 3398,
+      "g2": 789,
+      "lab_wiki": 674692,
+      "wiki_collapsed": 1086408,
+      "books_collapsed": 426329,
+      "public": 2241911,
+      "public_collapsed": 2206536,
+      "all_collapsed": 2202194
+    },
+    "public_tpw": 1.4001871153938636,
+    "public_vs_frozen": {
+      "savings_pct": 15.479831224392237,
+      "ci95": [
+        14.382125566188966,
+        16.558229918109582
+      ],
+      "shorter": 3045,
+      "longer": 43,
+      "same": 38,
+      "docs": 3126,
+      "delta": 410605
+    },
+    "public_vs_128k": {
+      "savings_pct": 13.610740437751211,
+      "ci95": [
+        12.404738851895182,
+        14.781723466805829
+      ],
+      "shorter": 2892,
+      "longer": 160,
+      "same": 74,
+      "docs": 3126,
+      "delta": 353216
+    },
+    "words_per_256": 182.83270656150043,
+    "ud_p99": 24.0,
+    "g2": 1.1207,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 72,
+        "max_rollback": 2,
+        "fraction_changed": 0.144
+      },
+      "inside": {
+        "n": 500,
+        "changed": 469,
+        "max_rollback": 3,
+        "fraction_changed": 0.938
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 23757,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.4127375010543378,
+        "lo": 0.3906211189569784,
+        "hi": 0.43152219351705734
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.3538697733641405,
+        "lo": 0.32919500192684736,
+        "hi": 0.37699438249837236
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.353907387218213,
+        "lo": 0.33092322773819616,
+        "hi": 0.3762284923037468
+      },
+      "neurograf-80k": {
+        "reduction": 0.2971307877714713,
+        "lo": 0.2627135558480258,
+        "hi": 0.3332722247051556
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.380813451477938,
+          "lo": 0.3671932494559852,
+          "hi": 0.39294312927939745
+        },
+        "legal": {
+          "reduction": 0.44410598685605596,
+          "lo": 0.39079815714107835,
+          "hi": 0.47312852562119123
+        },
+        "books": {
+          "reduction": 0.4560256721064653,
+          "lo": 0.42261844876658805,
+          "hi": 0.4813831364658755
+        },
+        "curated": {
+          "reduction": 0.4171885131147498,
+          "lo": 0.3958244221802195,
+          "hi": 0.4352586738795784
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.32696648981908016,
+          "lo": 0.3172220729436983,
+          "hi": 0.33552321762924875
+        },
+        "legal": {
+          "reduction": 0.3757587335849166,
+          "lo": 0.3244580584354383,
+          "hi": 0.40217703985540676
+        },
+        "books": {
+          "reduction": 0.3756595547758136,
+          "lo": 0.3527701995283211,
+          "hi": 0.393442105232937
+        },
+        "curated": {
+          "reduction": 0.3525843631440696,
+          "lo": 0.3342310537788171,
+          "hi": 0.3678928104803537
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.3229828914848776,
+          "lo": 0.31363685876593905,
+          "hi": 0.3307939756072421
+        },
+        "legal": {
+          "reduction": 0.3731177584675297,
+          "lo": 0.32224491105729247,
+          "hi": 0.40001456189498796
+        },
+        "books": {
+          "reduction": 0.37239675723578936,
+          "lo": 0.3554653043222582,
+          "hi": 0.3857638769379035
+        },
+        "curated": {
+          "reduction": 0.34919768048716626,
+          "lo": 0.3316790064277737,
+          "hi": 0.3645506809015042
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.15346524238346404,
+          "lo": 0.1486377989188069,
+          "hi": 0.1575872015459694
+        },
+        "legal": {
+          "reduction": 0.13782202386237308,
+          "lo": 0.10382697634110949,
+          "hi": 0.15934245843961103
+        },
+        "books": {
+          "reduction": 0.16449164450489262,
+          "lo": 0.14622383218904,
+          "hi": 0.1808378752501132
+        },
+        "curated": {
+          "reduction": 0.15081107365120228,
+          "lo": 0.14173390342539594,
+          "hi": 0.1594005215745694
+        }
+      }
+    },
+    "numeric_vocab": 1110,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 1000,
+        "mean_tokens": 1
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1090105,
+          "ids_sha256": "74285b0d5671cfc88e40c1a64268c48fd20b66154d7256313397b4dec06d5d6c"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 426974,
+          "ids_sha256": "8f2dfb6553daa5ddd62711924d8c6d1f4094cd5672d9034a4ea8a97f2cbf4640"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 724832,
+          "ids_sha256": "f365f35cefa6240bab01f9f3f33073c3bf06500ed6e908320de670981ba11cef"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 878970,
+          "ids_sha256": "4a9e02e56144a20f743879e9fbdcf421b956b83e9d0725c868a66d72d964b7db"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 183407,
+          "ids_sha256": "87bf789c20b5f2c78d4bb33d5b6b94509123c71651af55d85b19e60bd6062d56"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 266468,
+          "ids_sha256": "47bc18256bb241d605d5dbbc85a9faf10d25044a38f8b19a633101dd8903e1a0"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 245446,
+          "ids_sha256": "a88af933ef8c7df6ca8973809bcd640fbb471ce0de02ed7796de54d77f3c18e0"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 689457,
+          "ids_sha256": "c6440e92e8f182a89d2012186d0ca15498bd52be0b4da5a77794476018c7ca7b"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 12076,
+          "1": 2426,
+          "2": 127,
+          "3": 3,
+          "4": 1
+        },
+        "prefix_tokens": 708411,
+        "reused": 705718,
+        "reused_pct": 99.61985344665737,
+        "extra_if_separate": 2356,
+        "full_tokens": 951034
+      }
+    },
+    "multiword_types": 12471,
+    "savings_multiword_share": 0.7014736816835561,
+    "public_vs_parent": {
+      "savings_pct": 11.433790574869661,
+      "ci95": [
+        10.52616184664202,
+        12.345168961570327
+      ],
+      "shorter": 2977,
+      "same": 53,
+      "longer": 96,
+      "docs": 3126,
+      "delta": 289428
+    },
+    "web_vs_parent": {
+      "savings_pct": 16.450101232854575,
+      "ci95": [
+        16.036087960482902,
+        16.844031735496092
+      ],
+      "shorter": 1526,
+      "docs": 1526,
+      "delta": 173060
+    },
+    "used_tail": 9803,
+    "encode_MBps": 4.948007882949763,
+    "decode_MBps": 40.234039145745115,
+    "speed": {
+      "encode": {
+        "current": 4.948007882949763,
+        "original": 3.5240817408984224,
+        "portable": 4.102661405484761,
+        "normalized": 5.67300651494985
+      },
+      "decode": {
+        "current": 40.234039145745115,
+        "original": 10.936015478791068
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 399010,
+      "median_chars": 149.0,
+      "reused": 390562,
+      "previous": 391098,
+      "seconds": {
+        "full": [
+          0.23409330006688833,
+          0.24670949997380376,
+          0.24471520027145743,
+          0.2388031999580562,
+          0.23424419993534684
+        ],
+        "append": [
+          0.03401170019060373,
+          0.03099579969421029,
+          0.030673500150442123,
+          0.036680299788713455,
+          0.03469889983534813
+        ]
+      },
+      "speedup": 7.021207367458489
+    },
+    "package_model": "quota-both-B"
+  },
+  "quota-both-C": {
+    "group": "quota",
+    "rule": "both",
+    "label": "C",
+    "cut": 88000,
+    "domains": {
+      "wiki": 1101840,
+      "books": 432426,
+      "legal": 734961,
+      "web": 898765,
+      "en": 187026,
+      "code": 267719,
+      "maths": 250527,
+      "legal_collapsed": 699543,
+      "rai108": 3407,
+      "rai108_plain": 3436,
+      "g2": 794,
+      "lab_wiki": 683039,
+      "wiki_collapsed": 1098121,
+      "books_collapsed": 431785,
+      "public": 2269227,
+      "public_collapsed": 2233809,
+      "all_collapsed": 2229449
+    },
+    "public_tpw": 1.4172473426928502,
+    "public_vs_frozen": {
+      "savings_pct": 14.450016512624241,
+      "ci95": [
+        13.417869671341348,
+        15.532151304586746
+      ],
+      "shorter": 3042,
+      "same": 45,
+      "longer": 39,
+      "docs": 3126,
+      "delta": 383289
+    },
+    "public_vs_128k": {
+      "savings_pct": 12.558152259985732,
+      "ci95": [
+        11.416834675196677,
+        13.731078398621383
+      ],
+      "shorter": 2878,
+      "longer": 168,
+      "same": 80,
+      "docs": 3126,
+      "delta": 325900
+    },
+    "words_per_256": 180.6318433545873,
+    "ud_p99": 24.0,
+    "g2": 1.1278,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 55,
+        "max_rollback": 2,
+        "fraction_changed": 0.11
+      },
+      "inside": {
+        "n": 500,
+        "changed": 470,
+        "max_rollback": 3,
+        "fraction_changed": 0.94
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 17729,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.4055821490260014,
+        "lo": 0.3843707383860021,
+        "hi": 0.42333300512620187
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.34599716233239797,
+        "lo": 0.3220109333843991,
+        "hi": 0.3690874597855923
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.3460352344830031,
+        "lo": 0.3236144231750656,
+        "hi": 0.36835120857131864
+      },
+      "neurograf-80k": {
+        "reduction": 0.28856685485832956,
+        "lo": 0.2532686100944025,
+        "hi": 0.3259492432697306
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3741377531741341,
+          "lo": 0.3609505589966735,
+          "hi": 0.385776755199592
+        },
+        "legal": {
+          "reduction": 0.4359738669173654,
+          "lo": 0.3849643017694149,
+          "hi": 0.4626998870797363
+        },
+        "books": {
+          "reduction": 0.44906409094968935,
+          "lo": 0.41731010837055105,
+          "hi": 0.4730740978999284
+        },
+        "curated": {
+          "reduction": 0.4099754669094393,
+          "lo": 0.38950094712576566,
+          "hi": 0.4272623821407029
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.3197102458437513,
+          "lo": 0.3102801097598029,
+          "hi": 0.32772619680551884
+        },
+        "legal": {
+          "reduction": 0.3666267682657415,
+          "lo": 0.3172787419298335,
+          "hi": 0.39172494373815536
+        },
+        "books": {
+          "reduction": 0.3676694779357601,
+          "lo": 0.3464467274444668,
+          "hi": 0.38360845330982274
+        },
+        "curated": {
+          "reduction": 0.34457175699651477,
+          "lo": 0.32715628832265975,
+          "hi": 0.35909687786563094
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.3156836987395759,
+          "lo": 0.3068017806252463,
+          "hi": 0.323116024334838
+        },
+        "legal": {
+          "reduction": 0.3639471585779115,
+          "lo": 0.3148462678262479,
+          "hi": 0.3891564875677498
+        },
+        "books": {
+          "reduction": 0.3643649243261784,
+          "lo": 0.3488679800058806,
+          "hi": 0.37619456821557395
+        },
+        "curated": {
+          "reduction": 0.3411431597599631,
+          "lo": 0.3244840318804578,
+          "hi": 0.35554414270347034
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.14433841193306007,
+          "lo": 0.1402104557996392,
+          "hi": 0.14771519659936239
+        },
+        "legal": {
+          "reduction": 0.12520930535008856,
+          "lo": 0.09490996127256102,
+          "hi": 0.14343291249239065
+        },
+        "books": {
+          "reduction": 0.15379911927770584,
+          "lo": 0.1375387970339964,
+          "hi": 0.16766881503134934
+        },
+        "curated": {
+          "reduction": 0.1403012619871815,
+          "lo": 0.13260587295457404,
+          "hi": 0.14752567226227353
+        }
+      }
+    },
+    "numeric_vocab": 1110,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 100,
+        "mean_tokens": 1
+      },
+      "3": {
+        "total": 1000,
+        "single": 1000,
+        "mean_tokens": 1
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1101840,
+          "ids_sha256": "bb5791efcc000712aa7a9fd09936c2ffe606ea746c6c34ad651f3332365cd84e"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 432426,
+          "ids_sha256": "66802ea44a7aef88cd64f9cfb04150db480a10d59f0ba70b28dab458fd22feb7"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 734961,
+          "ids_sha256": "14a923ff8c96cd84e90d2cf3fd387cf323b0fb9c29525a0856b20c6126b9b9d6"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 898765,
+          "ids_sha256": "d474c8888f11520a7634d6054590b670bf5ee8883357ccfef936519ac288dd92"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 187026,
+          "ids_sha256": "8c3cf56b079bbf948e7ec3326c9cd908f6fc308bca3ebdd7b2820e7f39855471"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 267719,
+          "ids_sha256": "744b033f186f436d06796187582085c295b41cb221c28b82100325b2237e8c15"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 250527,
+          "ids_sha256": "27f880a855ae2dd5813036890e595d7ee73cc06cc24af2e7c6a7091a932d12b4"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 699543,
+          "ids_sha256": "1d48a7b2e3e97cbeed63f5efe6ae51d7d77fa72a4dfa1b2e8c9175696016d7d1"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 12542,
+          "1": 2007,
+          "2": 82,
+          "3": 2
+        },
+        "prefix_tokens": 718518,
+        "reused": 716341,
+        "reused_pct": 99.69701524526873,
+        "extra_if_separate": 1933,
+        "full_tokens": 964307
+      }
+    },
+    "multiword_types": 6130,
+    "savings_multiword_share": 0.6791935044103015,
+    "public_vs_parent": {
+      "savings_pct": 10.354677899720265,
+      "ci95": [
+        9.537730188688304,
+        11.136572374607866
+      ],
+      "shorter": 3016,
+      "same": 60,
+      "longer": 50,
+      "docs": 3126,
+      "delta": 262112
+    },
+    "web_vs_parent": {
+      "savings_pct": 14.568500898263359,
+      "ci95": [
+        14.20657573625011,
+        14.907181468419097
+      ],
+      "shorter": 1526,
+      "docs": 1526,
+      "delta": 153265
+    },
+    "used_tail": 5256,
+    "encode_MBps": 4.726294588125769,
+    "decode_MBps": 36.96010334107848,
+    "speed": {
+      "encode": {
+        "current": 4.726294588125769,
+        "original": 3.129080762065881,
+        "portable": 3.8238718090272044,
+        "normalized": 5.563736283131082
+      },
+      "decode": {
+        "current": 36.96010334107848,
+        "original": 10.455505858810485
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 405733,
+      "median_chars": 149.0,
+      "reused": 397179,
+      "previous": 397699,
+      "seconds": {
+        "full": [
+          0.2548895999789238,
+          0.23459890019148588,
+          0.23693859996274114,
+          0.2304774997755885,
+          0.23323210002854466
+        ],
+        "append": [
+          0.032547099981456995,
+          0.03470629965886474,
+          0.03413320006802678,
+          0.030422099865972996,
+          0.030773399863392115
+        ]
+      },
+      "speedup": 7.20798167348684
+    },
+    "package_model": "quota-both-C"
+  },
+  "quota-baseline-BPE": {
+    "group": "quota",
+    "rule": "baseline",
+    "label": "BPE",
+    "cut": 0,
+    "domains": {
+      "wiki": 1303974,
+      "books": 499299,
+      "legal": 842293,
+      "web": 1077439,
+      "en": 219351,
+      "code": 290232,
+      "maths": 300777,
+      "legal_collapsed": 807061,
+      "rai108": 4126,
+      "rai108_plain": 4155,
+      "g2": 903,
+      "lab_wiki": 820607,
+      "wiki_collapsed": 1299769,
+      "books_collapsed": 498613,
+      "public": 2645566,
+      "public_collapsed": 2610334,
+      "all_collapsed": 2605443
+    },
+    "public_tpw": 1.6522901337850084,
+    "public_vs_frozen": {
+      "savings_pct": 0.2620153846385809,
+      "ci95": [
+        -0.03797017102286415,
+        0.7241219811720031
+      ],
+      "shorter": 1226,
+      "longer": 999,
+      "same": 901,
+      "docs": 3126,
+      "delta": 6950
+    },
+    "public_vs_128k": {
+      "savings_pct": -1.943604301446511,
+      "ci95": [
+        -2.3354409041384594,
+        -1.3906113124688857
+      ],
+      "longer": 2502,
+      "same": 486,
+      "shorter": 138,
+      "docs": 3126,
+      "delta": -50439
+    },
+    "words_per_256": 154.93646954942722,
+    "ud_p99": 29.0,
+    "g2": 1.2827,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "inside": {
+        "n": 500,
+        "changed": 470,
+        "max_rollback": 3,
+        "fraction_changed": 0.94
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 11086,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.30700116985657333,
+        "lo": 0.2873066162983854,
+        "hi": 0.3241535634781584
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.23753433603736984,
+        "lo": 0.21632034493771957,
+        "hi": 0.25895878519948534
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.23757872224782295,
+        "lo": 0.2174188331105783,
+        "hi": 0.25777998889554665
+      },
+      "neurograf-80k": {
+        "reduction": 0.17057952330909665,
+        "lo": 0.1273207944802569,
+        "hi": 0.21639649647244574
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.2592106455530776,
+          "lo": 0.2456859778478555,
+          "hi": 0.2711803092419427
+        },
+        "legal": {
+          "reduction": 0.34928446858619955,
+          "lo": 0.3109539479069463,
+          "hi": 0.37649684067822975
+        },
+        "books": {
+          "reduction": 0.3637949293761882,
+          "lo": 0.3385579295447333,
+          "hi": 0.38165710978270295
+        },
+        "curated": {
+          "reduction": 0.31046851057410607,
+          "lo": 0.2904231666064018,
+          "hi": 0.32736005669561286
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.19478861303088346,
+          "lo": 0.1866409571838228,
+          "hi": 0.20226650576526362
+        },
+        "legal": {
+          "reduction": 0.2692788952549272,
+          "lo": 0.2392560468321301,
+          "hi": 0.28925429472532005
+        },
+        "books": {
+          "reduction": 0.2698027523002957,
+          "lo": 0.25762588833510836,
+          "hi": 0.2790765023366114
+        },
+        "curated": {
+          "reduction": 0.23403454049151629,
+          "lo": 0.21994348961454646,
+          "hi": 0.24620526232592077
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.1900226709324745,
+          "lo": 0.18245863684981234,
+          "hi": 0.1968746789157173
+        },
+        "legal": {
+          "reduction": 0.266187436296336,
+          "lo": 0.23653307871399798,
+          "hi": 0.28757826692399024
+        },
+        "books": {
+          "reduction": 0.26598674806454314,
+          "lo": 0.25727567253243244,
+          "hi": 0.2757440550128688
+        },
+        "curated": {
+          "reduction": 0.2300277142892606,
+          "lo": 0.21661447852250482,
+          "hi": 0.24198452187195463
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": -0.012786757251867842,
+          "lo": -0.019808711506667187,
+          "hi": -0.005438581829059874
+        },
+        "legal": {
+          "reduction": -0.009243824632441777,
+          "lo": -0.02965617534018916,
+          "hi": 0.007721270117822199
+        },
+        "books": {
+          "reduction": 0.022831363434150598,
+          "lo": 0.01299204485759975,
+          "hi": 0.03634660136257206
+        },
+        "curated": {
+          "reduction": -0.004685937675332319,
+          "lo": -0.01350476726055061,
+          "hi": 0.0025257729438056264
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "encode_MBps": 4.121826302178112,
+    "decode_MBps": 17.04917388901806
+  },
+  "quota-baseline-A": {
+    "group": "quota",
+    "rule": "baseline",
+    "label": "A",
+    "cut": 64000,
+    "domains": {
+      "wiki": 1156418,
+      "books": 426432,
+      "legal": 750055,
+      "web": 886310,
+      "en": 186490,
+      "code": 275686,
+      "maths": 257122,
+      "legal_collapsed": 714146,
+      "rai108": 3553,
+      "rai108_plain": 3631,
+      "g2": 792,
+      "lab_wiki": 735080,
+      "wiki_collapsed": 1152801,
+      "books_collapsed": 425783,
+      "public": 2332905,
+      "public_collapsed": 2296996,
+      "all_collapsed": 2292730
+    },
+    "public_tpw": 1.4570174830481322,
+    "public_vs_frozen": {
+      "savings_pct": 12.049352388449307,
+      "ci95": [
+        10.854355718066252,
+        13.107305624006965
+      ],
+      "shorter": 2903,
+      "longer": 165,
+      "same": 58,
+      "docs": 3126,
+      "delta": 319611
+    },
+    "public_vs_128k": {
+      "savings_pct": 10.104399514937034,
+      "ci95": [
+        8.790053407510351,
+        11.274834600622905
+      ],
+      "shorter": 2620,
+      "longer": 377,
+      "same": 129,
+      "docs": 3126,
+      "delta": 262222
+    },
+    "words_per_256": 175.70139204125329,
+    "ud_p99": 24.0,
+    "g2": 1.125,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 84,
+        "max_rollback": 2,
+        "fraction_changed": 0.168
+      },
+      "inside": {
+        "n": 500,
+        "changed": 465,
+        "max_rollback": 3,
+        "fraction_changed": 0.93
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 34131,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.3889018698321075,
+        "lo": 0.3632567775688479,
+        "hi": 0.4112452348482999
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.3276448367620616,
+        "lo": 0.3020423565731576,
+        "hi": 0.3506311931454438
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.3276839772757729,
+        "lo": 0.3031327042762497,
+        "hi": 0.3498302724939899
+      },
+      "neurograf-80k": {
+        "reduction": 0.2686029465246409,
+        "lo": 0.23297623635960496,
+        "hi": 0.30511795742283754
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3429734755977665,
+          "lo": 0.32632867004115673,
+          "hi": 0.35802435067361615
+        },
+        "legal": {
+          "reduction": 0.42419978923893,
+          "lo": 0.3723902605588181,
+          "hi": 0.4601442078637873
+        },
+        "books": {
+          "reduction": 0.456722340601993,
+          "lo": 0.42040398121973555,
+          "hi": 0.48431195849572284
+        },
+        "curated": {
+          "reduction": 0.39322812598416856,
+          "lo": 0.36819607034750623,
+          "hi": 0.41514690460611814
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.28583579689207506,
+          "lo": 0.2741785268328355,
+          "hi": 0.29703831706258166
+        },
+        "legal": {
+          "reduction": 0.3534050659500648,
+          "lo": 0.30428497314419656,
+          "hi": 0.3837743306953032
+        },
+        "books": {
+          "reduction": 0.37645914824257853,
+          "lo": 0.350899853612331,
+          "hi": 0.3962851011035078
+        },
+        "curated": {
+          "reduction": 0.3259679877936743,
+          "lo": 0.3051743126028056,
+          "hi": 0.3432499055568641
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.28160875130398366,
+          "lo": 0.27025547396582117,
+          "hi": 0.29203651745753034
+        },
+        "legal": {
+          "reduction": 0.35066951925725964,
+          "lo": 0.30155562738016606,
+          "hi": 0.38230706782168544
+        },
+        "books": {
+          "reduction": 0.3732005293708054,
+          "lo": 0.35330219354624925,
+          "hi": 0.388673497986498
+        },
+        "curated": {
+          "reduction": 0.3224420727616826,
+          "lo": 0.3026412863639216,
+          "hi": 0.339603483559899
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.10173147186406917,
+          "lo": 0.09162868713883499,
+          "hi": 0.10984409820285157
+        },
+        "legal": {
+          "reduction": 0.10694799973489033,
+          "lo": 0.07033257470082965,
+          "hi": 0.13796644703330652
+        },
+        "books": {
+          "reduction": 0.16556168093708534,
+          "lo": 0.14355390591666972,
+          "hi": 0.1848998790650359
+        },
+        "curated": {
+          "reduction": 0.1158994497725091,
+          "lo": 0.10215209659515667,
+          "hi": 0.1287440210992732
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1156418,
+          "ids_sha256": "f12146cdc753c190716d1e5bf446da1dfe4df4b81e49058e4b05a76a872d357a"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 426432,
+          "ids_sha256": "ebf4c5349dd7ed4688f111430192d48226e67c665a9fb2eee418a8d61a0e07f0"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 750055,
+          "ids_sha256": "a0c8da78c850292a163f797a6de5b2890cc981b0101b743d5ab0df68656f8407"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 886310,
+          "ids_sha256": "29413b49c12aef0fe4dba4dd0e4cdb1b8728d6a28b69a9bab9f2016774755fb6"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 186490,
+          "ids_sha256": "ca4e13393e31953775373dab1d80e6e737b0c084c5e1df4f4d866835d56074ff"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 275686,
+          "ids_sha256": "58f61051694855c689c14761f07b165aec5078b68040e4af0f9efeb553e8baed"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 257122,
+          "ids_sha256": "c0d5894311c12f566b6809b6cdc5e2df7a6e97c578d05805a053f848271f20c7"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 714146,
+          "ids_sha256": "05c612edb5a12356522c4d52df15be889911b29be99d976948d99a5199bca0d6"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 11561,
+          "1": 2935,
+          "2": 133,
+          "3": 3,
+          "4": 1
+        },
+        "prefix_tokens": 734299,
+        "reused": 731085,
+        "reused_pct": 99.56230363925322,
+        "extra_if_separate": 2717,
+        "full_tokens": 984997
+      }
+    },
+    "multiword_types": 23130,
+    "savings_multiword_share": 0.683891759467644,
+    "public_vs_parent": {
+      "savings_pct": 11.818302775285138,
+      "ci95": [
+        10.764531904155062,
+        12.828170960228944
+      ],
+      "shorter": 2904,
+      "same": 64,
+      "longer": 158,
+      "docs": 3126,
+      "delta": 312661
+    },
+    "web_vs_parent": {
+      "savings_pct": 17.739194515884428,
+      "ci95": [
+        17.27298245119545,
+        18.185600847367702
+      ],
+      "shorter": 1524,
+      "longer": 1,
+      "same": 1,
+      "docs": 1526,
+      "delta": 191129
+    },
+    "used_tail": 17988,
+    "encode_MBps": 4.570801500450047,
+    "decode_MBps": 36.92595363739551,
+    "speed": {
+      "encode": {
+        "current": 4.570801500450047,
+        "original": 3.438951147618002,
+        "portable": 4.016937794895484,
+        "normalized": 5.357207497773605
+      },
+      "decode": {
+        "current": 36.92595363739551,
+        "original": 10.008308021749576
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 408637,
+      "median_chars": 149.0,
+      "reused": 399908,
+      "previous": 400447,
+      "seconds": {
+        "full": [
+          0.23729160008952022,
+          0.23707939963787794,
+          0.23583990009501576,
+          0.25120609998703003,
+          0.2459702999331057
+        ],
+        "append": [
+          0.031904200091958046,
+          0.0313829998485744,
+          0.034542600158602,
+          0.03023240016773343,
+          0.03571109985932708
+        ]
+      },
+      "speedup": 7.437628882892233
+    },
+    "package_model": "quota-baseline-A"
+  },
+  "quota-baseline-B": {
+    "group": "quota",
+    "rule": "baseline",
+    "label": "B",
+    "cut": 80000,
+    "domains": {
+      "wiki": 1159024,
+      "books": 428976,
+      "legal": 754521,
+      "web": 896951,
+      "en": 188546,
+      "code": 274319,
+      "maths": 260774,
+      "legal_collapsed": 719147,
+      "rai108": 3595,
+      "rai108_plain": 3648,
+      "g2": 800,
+      "lab_wiki": 735423,
+      "wiki_collapsed": 1155331,
+      "books_collapsed": 428328,
+      "public": 2342521,
+      "public_collapsed": 2307147,
+      "all_collapsed": 2302806
+    },
+    "public_tpw": 1.4630231627123238,
+    "public_vs_frozen": {
+      "savings_pct": 11.68682865626447,
+      "ci95": [
+        10.60922975291231,
+        12.64265810993802
+      ],
+      "shorter": 2969,
+      "same": 54,
+      "longer": 103,
+      "docs": 3126,
+      "delta": 309995
+    },
+    "public_vs_128k": {
+      "savings_pct": 9.733858882436197,
+      "ci95": [
+        8.560527414813425,
+        10.810828212328627
+      ],
+      "shorter": 2657,
+      "longer": 353,
+      "same": 116,
+      "docs": 3126,
+      "delta": 252606
+    },
+    "words_per_256": 174.98014148005504,
+    "ud_p99": 24.0,
+    "g2": 1.1364,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 72,
+        "max_rollback": 2,
+        "fraction_changed": 0.144
+      },
+      "inside": {
+        "n": 500,
+        "changed": 469,
+        "max_rollback": 3,
+        "fraction_changed": 0.938
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 22222,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.38638298474261845,
+        "lo": 0.3620232839640515,
+        "hi": 0.4078545332411323
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.32487345633735676,
+        "lo": 0.30034965433566485,
+        "hi": 0.3472620841932874
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.32491275818433274,
+        "lo": 0.301399397711303,
+        "hi": 0.346322818853245
+      },
+      "neurograf-80k": {
+        "reduction": 0.2655882013608991,
+        "lo": 0.22935625817530836,
+        "hi": 0.3030963061048696
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3415315293236588,
+          "lo": 0.3255778593323755,
+          "hi": 0.3560619517136623
+        },
+        "legal": {
+          "reduction": 0.4201675929457125,
+          "lo": 0.3690750992209664,
+          "hi": 0.4544743917578873
+        },
+        "books": {
+          "reduction": 0.45347504880507317,
+          "lo": 0.41870345752740523,
+          "hi": 0.4795792047904226
+        },
+        "curated": {
+          "reduction": 0.39056150871890694,
+          "lo": 0.36637693815780525,
+          "hi": 0.41147907260260663
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.2842684531494317,
+          "lo": 0.2729382701155413,
+          "hi": 0.2949276095980561
+        },
+        "legal": {
+          "reduction": 0.3488771105107237,
+          "lo": 0.3022256726748981,
+          "hi": 0.3770164194989102
+        },
+        "books": {
+          "reduction": 0.3727321054350389,
+          "lo": 0.348613013992216,
+          "hi": 0.39140988820932443
+        },
+        "curated": {
+          "reduction": 0.323005778307607,
+          "lo": 0.30318366702774047,
+          "hi": 0.3393252972059778
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.28003213065636023,
+          "lo": 0.2694226585428722,
+          "hi": 0.289912267238045
+        },
+        "legal": {
+          "reduction": 0.3461224074143109,
+          "lo": 0.2994883277200838,
+          "hi": 0.37556487303131747
+        },
+        "books": {
+          "reduction": 0.3694540090711427,
+          "lo": 0.35062923132622603,
+          "hi": 0.38369505892996747
+        },
+        "curated": {
+          "reduction": 0.3194643677223393,
+          "lo": 0.30081927565149047,
+          "hi": 0.3357426438017225
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.09976008272042347,
+          "lo": 0.09017998902534097,
+          "hi": 0.10759722750825818
+        },
+        "legal": {
+          "reduction": 0.10069416220961425,
+          "lo": 0.06820066892762178,
+          "hi": 0.12899457466749786
+        },
+        "books": {
+          "reduction": 0.16057405690790827,
+          "lo": 0.14164182558155358,
+          "hi": 0.1775454351276886
+        },
+        "curated": {
+          "reduction": 0.11201403930372644,
+          "lo": 0.09945475648415802,
+          "hi": 0.1235453107960196
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1159024,
+          "ids_sha256": "4e31c4aa5ab0bc117d0df286ca00f56dd0b7c694ce52e0d6351d9b676ba64016"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 428976,
+          "ids_sha256": "44d3dd67f5c0d2874e9850f7c026d95bc01db510a8f8e77ac5c3520f83168795"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 754521,
+          "ids_sha256": "d87e10ce4e58000b13a4b4744443d8895233f5506bcbb0443720d9929bfdf5e8"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 896951,
+          "ids_sha256": "cd38e590da3931caa1d28b6a957e70fb14e410207e66a3149759a225068cd0d4"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 188546,
+          "ids_sha256": "7ad0c77290654d49bcbbc2c50e3ccde0d7f4c4a7726441c532ef824898be9bac"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 274319,
+          "ids_sha256": "95b8d02e62ae2f637e92d1cc5b5c5ead2b65dc4b9d832242eec41e5e34ca27b4"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 260774,
+          "ids_sha256": "40376ef8d3e55bfb2b9d1ca8f2ecc7680d0bb5be9a7cddda83555aaf230b6e23"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 719147,
+          "ids_sha256": "ab9434e983da5d99dcd7faa87de596c14487be64214c8e5fb9769528f033d4f0"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 12085,
+          "1": 2418,
+          "2": 126,
+          "3": 4
+        },
+        "prefix_tokens": 739203,
+        "reused": 736521,
+        "reused_pct": 99.63717679717209,
+        "extra_if_separate": 2344,
+        "full_tokens": 991803
+      }
+    },
+    "multiword_types": 12292,
+    "savings_multiword_share": 0.6842301457265958,
+    "public_vs_parent": {
+      "savings_pct": 11.45482667981067,
+      "ci95": [
+        10.528896853629982,
+        12.346133764503085
+      ],
+      "shorter": 2975,
+      "longer": 102,
+      "same": 49,
+      "docs": 3126,
+      "delta": 303045
+    },
+    "web_vs_parent": {
+      "savings_pct": 16.751574799130164,
+      "ci95": [
+        16.339497266200965,
+        17.14555567000099
+      ],
+      "shorter": 1526,
+      "docs": 1526,
+      "delta": 180488
+    },
+    "used_tail": 9863,
+    "encode_MBps": 3.764414215918502,
+    "decode_MBps": 27.50037247287395,
+    "speed": {
+      "encode": {
+        "current": 3.764414215918502,
+        "original": 2.865548324846103,
+        "portable": 3.5204813372625985,
+        "normalized": 4.643737257536622
+      },
+      "decode": {
+        "current": 27.50037247287395,
+        "original": 7.453057302232882
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 411210,
+      "median_chars": 149.0,
+      "reused": 402507,
+      "previous": 403042,
+      "seconds": {
+        "full": [
+          0.2440570998005569,
+          0.2695403997786343,
+          0.2574209999293089,
+          0.25309319980442524,
+          0.24541960004717112
+        ],
+        "append": [
+          0.034072000067681074,
+          0.033153099939227104,
+          0.04070980008691549,
+          0.03769649984315038,
+          0.03329160017892718
+        ]
+      },
+      "speedup": 7.428187347431249
+    },
+    "package_model": "quota-baseline-B"
+  },
+  "quota-baseline-C": {
+    "group": "quota",
+    "rule": "baseline",
+    "label": "C",
+    "cut": 88000,
+    "domains": {
+      "wiki": 1171195,
+      "books": 435244,
+      "legal": 764654,
+      "web": 917079,
+      "en": 192346,
+      "code": 275756,
+      "maths": 266031,
+      "legal_collapsed": 729236,
+      "rai108": 3677,
+      "rai108_plain": 3704,
+      "g2": 804,
+      "lab_wiki": 743703,
+      "wiki_collapsed": 1167470,
+      "books_collapsed": 434599,
+      "public": 2371093,
+      "public_collapsed": 2335675,
+      "all_collapsed": 2331305
+    },
+    "public_tpw": 1.4808678257078813,
+    "public_vs_frozen": {
+      "savings_pct": 10.60966267498481,
+      "ci95": [
+        9.623476421882982,
+        11.488015414704492
+      ],
+      "shorter": 2973,
+      "same": 67,
+      "longer": 86,
+      "docs": 3126,
+      "delta": 281423
+    },
+    "public_vs_128k": {
+      "savings_pct": 8.632872302588657,
+      "ci95": [
+        7.567086345628273,
+        9.6018369047181
+      ],
+      "shorter": 2660,
+      "longer": 301,
+      "same": 165,
+      "docs": 3126,
+      "delta": 224034
+    },
+    "words_per_256": 172.87160647009628,
+    "ud_p99": 25.0,
+    "g2": 1.142,
+    "prompts": {
+      "word": {
+        "n": 500,
+        "changed": 57,
+        "max_rollback": 2,
+        "fraction_changed": 0.114
+      },
+      "inside": {
+        "n": 500,
+        "changed": 470,
+        "max_rollback": 3,
+        "fraction_changed": 0.94
+      },
+      "sentence": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "colon": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      },
+      "newline": {
+        "n": 500,
+        "changed": 0,
+        "max_rollback": 0,
+        "fraction_changed": 0.0
+      }
+    },
+    "added_types": 16262,
+    "gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "reduction": 0.3788986269247232,
+        "lo": 0.3553940023208192,
+        "hi": 0.3994373752292716
+      },
+      "google/gemma-3-4b-pt": {
+        "reduction": 0.31663885967609784,
+        "lo": 0.29272847568273463,
+        "hi": 0.3387005598948505
+      },
+      "utter-project/EuroLLM-9B": {
+        "reduction": 0.31667864089225417,
+        "lo": 0.2936904421874048,
+        "hi": 0.3378005117298827
+      },
+      "neurograf-80k": {
+        "reduction": 0.2566304955769525,
+        "lo": 0.2193089764712034,
+        "hi": 0.2954461881285134
+      }
+    },
+    "collapsed_gate": {
+      "meta-llama/Meta-Llama-3-8B": {
+        "wiki": {
+          "reduction": 0.3346130369041357,
+          "lo": 0.3191195059610983,
+          "hi": 0.3487895043367707
+        },
+        "legal": {
+          "reduction": 0.4120330541730127,
+          "lo": 0.3639964849848152,
+          "hi": 0.4433683659515981
+        },
+        "books": {
+          "reduction": 0.4454735687035076,
+          "lo": 0.4122694977206456,
+          "hi": 0.4703613842015745
+        },
+        "curated": {
+          "reduction": 0.38301923743638466,
+          "lo": 0.35982889379433836,
+          "hi": 0.40264476201753785
+        }
+      },
+      "google/gemma-3-4b-pt": {
+        "wiki": {
+          "reduction": 0.2767483007020213,
+          "lo": 0.26595684885308646,
+          "hi": 0.2867063521659464
+        },
+        "legal": {
+          "reduction": 0.33974242896153095,
+          "lo": 0.29498364302453084,
+          "hi": 0.3656749370324657
+        },
+        "books": {
+          "reduction": 0.36354849622243346,
+          "lo": 0.34093055835624,
+          "hi": 0.380585189253546
+        },
+        "curated": {
+          "reduction": 0.3146274527673698,
+          "lo": 0.29582529258587786,
+          "hi": 0.3296924810426022
+        }
+      },
+      "utter-project/EuroLLM-9B": {
+        "wiki": {
+          "reduction": 0.2724674673988501,
+          "lo": 0.262487482422477,
+          "hi": 0.2818045744346387
+        },
+        "legal": {
+          "reduction": 0.33694907980313127,
+          "lo": 0.2924401474590482,
+          "hi": 0.3635404395512123
+        },
+        "books": {
+          "reduction": 0.36022240639955716,
+          "lo": 0.34292405431217043,
+          "hi": 0.3727572439361383
+        },
+        "curated": {
+          "reduction": 0.31104221449524116,
+          "lo": 0.2933851876804897,
+          "hi": 0.32625827663594964
+        }
+      },
+      "neurograf-80k": {
+        "wiki": {
+          "reduction": 0.09030131085689974,
+          "lo": 0.08121247711075452,
+          "hi": 0.09768743597346219
+        },
+        "legal": {
+          "reduction": 0.08807769214512506,
+          "lo": 0.06061041103275311,
+          "hi": 0.11177622916599761
+        },
+        "books": {
+          "reduction": 0.14828431612717363,
+          "lo": 0.13120570610286675,
+          "hi": 0.1627972498139062
+        },
+        "curated": {
+          "reduction": 0.10102452829242847,
+          "lo": 0.09007815508687678,
+          "hi": 0.11120953526224919
+        }
+      }
+    },
+    "numeric_vocab": 10,
+    "digits": {
+      "1": {
+        "total": 10,
+        "single": 10,
+        "mean_tokens": 1
+      },
+      "2": {
+        "total": 100,
+        "single": 0,
+        "mean_tokens": 2
+      },
+      "3": {
+        "total": 1000,
+        "single": 0,
+        "mean_tokens": 3
+      }
+    },
+    "verification": {
+      "backend": "cython",
+      "vocabulary": 96000,
+      "domains": {
+        "wiki": {
+          "docs": 2759,
+          "tokens": 1171195,
+          "ids_sha256": "2cb9ee041210aa98b96bf905aa9194c309303dece4c5ef736bfc6d71d6d8c79b"
+        },
+        "books": {
+          "docs": 235,
+          "tokens": 435244,
+          "ids_sha256": "48223799518dbdfb659ed64d02c61749823d15bc9925480b1becf39b4650e4d9"
+        },
+        "legal": {
+          "docs": 132,
+          "tokens": 764654,
+          "ids_sha256": "cf95214e57885529034599cb8b5f14aba85236c96a006ce3c2d319a54b0916e2"
+        },
+        "web": {
+          "docs": 1526,
+          "tokens": 917079,
+          "ids_sha256": "5de6420b445a1312c2e1675f949b5c6b99c9080d18e252949b280a4467358bae"
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 192346,
+          "ids_sha256": "e47d60f9bf245a356e3457764574ab336f4bdf487097168de42fae602f9a0fa2"
+        },
+        "code": {
+          "docs": 299,
+          "tokens": 275756,
+          "ids_sha256": "2cd97ad0e3d60fe0dfb26deceb123b857055e9456c66a00aaa9be9c4eaa82f51"
+        },
+        "maths": {
+          "docs": 195,
+          "tokens": 266031,
+          "ids_sha256": "d398aa9ef7a34069907f1d95412672735a1fe3feeaa3350e0ae0d9a8637d4a2d"
+        },
+        "legal_collapsed": {
+          "docs": 132,
+          "tokens": 729236,
+          "ids_sha256": "b0051a89b3f6a10a5955347cf2c5ffb8a3f7abf9357e365d01fdc7e9affc71e3"
+        }
+      },
+      "streaming": {
+        "pairs": 14633,
+        "rollback": {
+          "0": 12540,
+          "1": 2010,
+          "2": 81,
+          "3": 2
+        },
+        "prefix_tokens": 749704,
+        "reused": 747526,
+        "reused_pct": 99.70948534354892,
+        "extra_if_separate": 1931,
+        "full_tokens": 1005569
+      }
+    },
+    "multiword_types": 6023,
+    "savings_multiword_share": 0.6584927823571749,
+    "public_vs_parent": {
+      "savings_pct": 10.374830943548563,
+      "ci95": [
+        9.599552737451077,
+        11.12841593668105
+      ],
+      "shorter": 3012,
+      "same": 61,
+      "longer": 53,
+      "docs": 3126,
+      "delta": 274473
+    },
+    "web_vs_parent": {
+      "savings_pct": 14.883441197135062,
+      "ci95": [
+        14.5185521468864,
+        15.227907222775839
+      ],
+      "shorter": 1526,
+      "docs": 1526,
+      "delta": 160360
+    },
+    "used_tail": 5302,
+    "encode_MBps": 4.680743622976061,
+    "decode_MBps": 37.694692207172146,
+    "speed": {
+      "encode": {
+        "current": 4.680743622976061,
+        "original": 3.264995593994837,
+        "portable": 3.860378723487896,
+        "normalized": 5.477704349999653
+      },
+      "decode": {
+        "current": 37.694692207172146,
+        "original": 10.339200040106727
+      }
+    },
+    "streaming": {
+      "prompts": 512,
+      "prefix_chars": 4096,
+      "append_chars": 80,
+      "tokens": 418057,
+      "median_chars": 149.0,
+      "reused": 409230,
+      "previous": 409747,
+      "seconds": {
+        "full": [
+          0.23906449973583221,
+          0.2408900000154972,
+          0.24139990005642176,
+          0.2290658000856638,
+          0.23707159981131554
+        ],
+        "append": [
+          0.03230830002576113,
+          0.034048200119286776,
+          0.033306199591606855,
+          0.032921799924224615,
+          0.034049300011247396
+        ]
+      },
+      "speedup": 7.1777777911376095
+    },
+    "package_model": "quota-baseline-C"
+  }
+}

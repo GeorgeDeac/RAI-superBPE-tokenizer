@@ -1,0 +1,20 @@
+{
+  "parent": "quota-both",
+  "parent_sha256": "47b95c69d6d1ac57c3d869570fda5f47f713bd54f56b3294be2f6a0ae32506b1",
+  "sample_sha256": "0e68e7b0350f54d970391f42753ec448a0f231bb6569c50050070f3dd43caa15",
+  "train_sha256": "d4274c4d225f3aab6fc5df91852ed36fc06c14153d271af35f1296507418b961",
+  "tokenizers": "0.23.3",
+  "vocab": 96000,
+  "cutoff": 64000,
+  "min_documents": 100,
+  "blocked": "\n\u000b\f\r!.:;?؟…  。！？",
+  "trainer_sha256": "18c1918f416c3b49f46109343f191e448fe4892b49c1d53d516d0fbee9b1d499",
+  "driver_sha256": "480d9201784c3639d8bf74f4a5ae26078f25b04a1bc2d082240e39aabf2471e9",
+  "seconds": 57.06475719995797,
+  "stage1_sha256": "1d6320306faedda98f3c43da9458115b09124e5cfc0c71e97b510ef8239c0f98",
+  "rules_sha256": "2ad61b8eb9c072ffb16158385e25ddfab3a5aeff8e50146afccd336e0a657c80",
+  "rules": 32000,
+  "documents": 515238,
+  "min_observed_docs": 100,
+  "replacements": 86249967
+}

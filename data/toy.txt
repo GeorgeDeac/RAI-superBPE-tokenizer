@@ -1,0 +1,20 @@
+În fiecare dimineață, Mara merge pe jos până la gară.
+În fiecare dimineață, Ana merge pe jos până la piață.
+În fiecare dimineață, Vlad merge pe jos până la școală.
+În fiecare dimineață, Radu merge pe jos până la pod.
+În fiecare seară, Mara se întoarce acasă cu trenul.
+În fiecare seară, Ana se întoarce acasă cu autobuzul.
+În fiecare seară, Vlad se întoarce acasă pe jos.
+În fiecare seară, Radu se întoarce acasă pe jos.
+Mi-a spus că s-a oprit în fața gării să ia autobuzul 123.
+Mi-a spus că s-a oprit în fața școlii să ia autobuzul 123.
+Mi-a spus că s-a oprit în fața pieței să ia autobuzul 456.
+Mi-a spus că s-a oprit în fața casei să ia autobuzul 456.
+La capătul străzii se vede o casă cu ferestre albastre.
+La capătul străzii se vede o casă cu ferestre verzi.
+La capătul străzii se vede o casă cu flori la poartă.
+La capătul străzii se vede o casă cu flori la geam.
+Pe drumul de la gară până la pod, Mara a găsit o hartă.
+Pe drumul de la gară până la pod, Ana a găsit o carte.
+Pe drumul de la gară până la pod, Vlad a găsit o cheie.
+Pe drumul de la gară până la pod, Radu a găsit o pană.

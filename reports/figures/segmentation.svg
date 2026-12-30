@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="306" viewBox="0 0 1040 306" role="img" aria-labelledby="name description">
+<title id="name">Romanian token boundaries</title><desc id="description">Și-a luat o carte de la bibliotecă în 2026.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="306" rx="18" fill="#102e40"/>
+<text x="32" y="38" text-anchor="start" font-size="15" font-weight="700" fill="#89e3c9">ROMANIAN    /    TOKEN BOUNDARIES</text>
+<text x="32" y="83" text-anchor="start" font-size="31" font-weight="600" fill="#ffffff">Și-a luat o carte de la bibliotecă în 2026.</text>
+<text x="1005" y="37" text-anchor="end" font-size="16" font-weight="400" fill="#c2d7e1">·  marks a space</text>
+<text x="32" y="138" text-anchor="start" font-size="18" font-weight="600" fill="#fff">Released BPE</text>
+<rect x="185" y="112" width="35.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="202.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">Și</text>
+<rect x="225" y="112" width="35.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="242.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">-a</text>
+<rect x="265" y="112" width="65.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="297.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·luat</text>
+<rect x="335" y="112" width="35.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="352.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·o</text>
+<rect x="375" y="112" width="75.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="412.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·carte</text>
+<rect x="455" y="112" width="45.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="477.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·de</text>
+<rect x="505" y="112" width="45.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="527.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·la</text>
+<rect x="555" y="112" width="125.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="617.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·bibliotecă</text>
+<rect x="685" y="112" width="45.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="707.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·în</text>
+<rect x="735" y="112" width="25.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="747.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·</text>
+<rect x="765" y="112" width="25.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="777.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">2</text>
+<rect x="795" y="112" width="25.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="807.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">0</text>
+<rect x="825" y="112" width="25.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="837.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">2</text>
+<rect x="855" y="112" width="25.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="867.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">6</text>
+<rect x="885" y="112" width="25.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="897.5" y="137" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">.</text>
+<text x="1006" y="138" text-anchor="end" font-size="18" font-weight="600" fill="#fff">15 IDs</text>
+<text x="32" y="199" text-anchor="start" font-size="18" font-weight="600" fill="#fff">Quota BPE</text>
+<rect x="185" y="173" width="55.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="212.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">Și-a</text>
+<rect x="245" y="173" width="65.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="277.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·luat</text>
+<rect x="315" y="173" width="35.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="332.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·o</text>
+<rect x="355" y="173" width="75.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="392.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·carte</text>
+<rect x="435" y="173" width="45.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="457.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·de</text>
+<rect x="485" y="173" width="45.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="507.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·la</text>
+<rect x="535" y="173" width="125.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="597.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·bibliotecă</text>
+<rect x="665" y="173" width="45.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="687.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·în</text>
+<rect x="715" y="173" width="25.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="727.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·</text>
+<rect x="745" y="173" width="45.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="767.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">202</text>
+<rect x="795" y="173" width="25.00" height="39" rx="6" fill="#c4d6e5"/>
+<text x="807.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">6</text>
+<rect x="825" y="173" width="25.00" height="39" rx="6" fill="#e7eff5"/>
+<text x="837.5" y="198" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">.</text>
+<text x="1006" y="199" text-anchor="end" font-size="18" font-weight="600" fill="#fff">12 IDs</text>
+<text x="32" y="260" text-anchor="start" font-size="18" font-weight="600" fill="#fff">SuperBPE B</text>
+<rect x="185" y="234" width="55.00" height="39" rx="6" fill="#9ae6cd"/>
+<text x="212.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">Și-a</text>
+<rect x="245" y="234" width="65.00" height="39" rx="6" fill="#c5f5e5"/>
+<text x="277.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·luat</text>
+<rect x="315" y="234" width="95.00" height="39" rx="6" fill="#9ae6cd"/>
+<text x="362.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·o·carte</text>
+<rect x="415" y="234" width="75.00" height="39" rx="6" fill="#c5f5e5"/>
+<text x="452.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·de·la</text>
+<rect x="495" y="234" width="125.00" height="39" rx="6" fill="#9ae6cd"/>
+<text x="557.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·bibliotecă</text>
+<rect x="625" y="234" width="55.00" height="39" rx="6" fill="#c5f5e5"/>
+<text x="652.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">·în·</text>
+<rect x="685" y="234" width="45.00" height="39" rx="6" fill="#9ae6cd"/>
+<text x="707.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">202</text>
+<rect x="735" y="234" width="25.00" height="39" rx="6" fill="#c5f5e5"/>
+<text x="747.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">6</text>
+<rect x="765" y="234" width="25.00" height="39" rx="6" fill="#9ae6cd"/>
+<text x="777.5" y="259" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">.</text>
+<text x="1006" y="260" text-anchor="end" font-size="18" font-weight="600" fill="#fff">9 IDs</text>
+</svg>

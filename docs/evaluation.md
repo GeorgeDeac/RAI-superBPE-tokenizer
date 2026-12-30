@@ -1,0 +1,67 @@
+# Reproduce the comparisons
+
+Use the repository root. The installed package alone includes the model catalog. All evaluation inputs, comparison code and reports below live in the source checkout. The commands write fresh runs under `out/` unless you choose another path.
+
+## Offline path
+
+```sh
+python -m pip install -e ".[test]"
+python -m pytest -q
+python -m benchmarks.public --check
+python -m benchmarks.linguistic --check
+python -m benchmarks.supplement --check
+python -m benchmarks.throughput
+python -m benchmarks.report --check
+```
+
+The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Limit a run with `--models ro70-baseline quota-both-B`. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the README tables, seven SVGs, offline HTML and joined metrics from the complete saved evidence. Omit its `--check` to rebuild those files.
+
+For a new tokenizer from [training](training.md), run the following. New fits should use independent training data. The command also scores the release and the package default and saves the document counts and confidence intervals.
+
+```sh
+python -m benchmarks.public --path out/super --output out/my-fit.json
+```
+
+## Replaying all 56
+
+The [external lock](../src/rai_superbpe/external.json) has 11 tokenizer JSONs. Obtain the files you have rights to use at the listed revisions. Set up `external/<key>/tokenizer.json`. The mapped Neurograf run uses the same file. Each external file must match its SHA-256 digest. The repository excludes those files from Git.
+
+```sh
+python -m benchmarks.public --external-dir external --check
+python -m benchmarks.linguistic --external-dir external --check
+python -m benchmarks.supplement --external-dir external --check
+python -m benchmarks.throughput --external-dir external
+```
+
+Use `--models` with `benchmarks.public` to score individual external files. All rows use the Tokenizers JSON export. Other libraries, templates and native model implementations may split differently. Reference files are never imported as executable code.
+
+## Evidence and definitions
+
+| Public corpus | Documents | Whitespace words | UTF-8 bytes |
+|---|---:|---:|---:|
+| Wikipedia | 2,759 | 758,588 | 5,254,853 |
+| Books | 235 | 340,450 | 2,163,009 |
+| Legal | 132 | 502,113 | 4,252,553 |
+| Total | 3,126 | 1,601,151 | 11,670,415 |
+
+- **Inputs.** Read the `text` field from [RAI’s original JSONL files](../data/public/manifest.json) in line order. Apply NFC and Romanian cedilla substitution. Preserve punctuation, case, line breaks and runs of whitespace. Each document is encoded separately without automatic special tokens or chat templates. Literal marker strings are content.
+- **Fertility.** Pooled token count divided by the sum of Python `len(text.split())` across documents. Bytes per ID divides the normalized UTF-8 byte total by all IDs. Estimated words per W256 divide 256 by fertility. Neither ratio estimates model quality. Ratios depend on whitespace conventions and domain weights.
+- **Integrity.** Decode the complete sequence with special tokens retained and compare to the normalized document. Each ordered domain digest hashes a little-endian uint32 length followed by that document's little-endian uint32 IDs for every record. [Public JSON](../reports/public.json) retains all 175,056 document lengths. Compression of lossy outputs is flagged.
+- **Sensitivity.** The collapsed view replaces each run of at least two spaces, tabs or nonbreaking spaces with one space. Newlines remain. Compare [original](../reports/figures/public.svg) and [collapsed](../reports/figures/layout.svg). This control matters because legal layouts can dominate long-document totals.
+- **Paired comparison.** Savings equal 100 × (1 − candidate tokens / reference tokens). Resample paired document indices with replacement, sum their counts in each arm, recompute the ratio and report the 2.5th and 97.5th percentiles over 1,000 draws. The [comparison table](../reports/comparison.md) uses NumPy seed 42 in wiki, books, legal order. The [curated gate](linguistic.md) preserves the separate upstream ordering, Python random generator and seed. Intervals describe document sampling variation. They exclude training variation and model selection effects.
+- **Romanian behavior.** [G2](../reports/linguistic/g2.md) uses 24 paragraphs across four domains, context-sensitive morphology and paired spelling probes. [RRT](../reports/linguistic/syntax.md) measures the token distance between syntactic dependents and heads. Neither a short arc nor a single-token number establishes reasoning ability. RAI108 uses passage, one newline and question. Its stripped counterpart removes Romanian diacritics before tokenization. Answers never enter the length comparison.
+- **CPU.** The [56-row timing](../reports/throughput.json) uses the first whole documents reaching 100,000 bytes per domain, totalling 309,695 bytes across 90 records. The test uses one mixed batch and one warm-up, followed by five timed encode/decode pairs with a fixed model shuffle. Decimal MB/s uses source bytes and median elapsed time. The machine was a Ryzen 9 3900X on Windows, Python 3.12.8 with six Rayon workers. SuperBPE used the Cython build. Measurements can reflect background load. Record your own before deployment. The older [eight-set timings](../reports/experiment/runtime.json) used a different input and control implementation.
+
+The public sample has informed repeated development decisions. The historical fits used different filtering and holdouts. External pretraining overlap is unknown. For a final pretraining decision use a new source- and date-separated set, score all models on the same bytes, and repeat training with several seeds. The results here support a compression comparison on the named samples.
+
+## Extended experiments
+
+The [archived records](../reports/experiments.md) include all four parent BPEs, three stage budgets per parent, and separate digit and hyphen ablations. The earlier archives use a `-BPE` suffix for the four parents. Select a configuration folder in [experiment](../reports/experiment/) and the subdirectory `0`, `64000`, `80000` or `88000` for detailed scores. The four `gate.json` files also include web and English diagnostics. The offline gate checks the public portion only.
+
+If the original supplemental data is available, the command below additionally verifies the **16** matrix rows against the archived per-document vectors. The optional JSONL directory must contain `web.jsonl`, `en.jsonl`, `code.jsonl` and `maths.jsonl`. The optional cleaned Wikipedia file contains one JSON string per article, in original extraction order. The sample takes the first 1,000 articles after a seed-42 shuffle. Omit either argument if that data is unavailable.
+
+```sh
+python -m benchmarks.supplement --check --extra-domains heldout --lab-wiki clean.jsonl
+```
+
+[Runtime and neural benchmarks](benchmarks.md) cover CPU, cached appends, a small model with fresh and composed embeddings, and output-head costs. The archived training runs retain metrics, learning curves and checkpoint hashes. Model binaries and generated completion text are excluded. [Historical studies](../reports/context/README.md) keep different evaluation protocols and units separate.

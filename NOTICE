@@ -1,0 +1,51 @@
+RAI SuperBPE
+
+Includes modified code and tokenizer definitions from pax-k/rai and
+benchmark and model code from ursuciprian/rai-lab, both under Apache 2.0.
+The repository adapts training, normalization, evaluation and runtime APIs,
+adds cross-word merges and repackages the data. See THIRD_PARTY.md.
+The original rai notice follows, with paths updated for this distribution.
+
+rai
+Copyright 2026-2027 rai contributors
+
+This repository's source code, configuration files, documentation, and trained
+tokenizer artifacts are licensed under the Apache License, Version 2.0
+(see `LICENSE`), EXCEPT as explicitly excluded below.
+
+================================================================================
+Third-Party Data Exclusion: data/public/{wiki,legal,books}.jsonl (CC BY-SA 4.0)
+================================================================================
+
+The committed held-out text files `data/public/wiki.jsonl`,
+`data/public/legal.jsonl`, and `data/public/books.jsonl` are EXCLUDED from
+the Apache License 2.0 and are instead licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+
+  License URI: https://creativecommons.org/licenses/by-sa/4.0/
+  Directory license file: data/public/LICENSE
+  Provenance manifest: data/public/manifest.json
+
+Attribution:
+- `data/public/wiki.jsonl`: Romanian Wikipedia contributors
+  (source: `wikimedia/wikipedia`, snapshot `20231101.ro`).
+- `data/public/legal.jsonl`: Romanian Wikisource contributors
+  (source: `wikimedia/wikisource`, snapshot `20231201.ro`, legislation pages;
+  Wikisource transcriptions under CC BY-SA 4.0; official Romanian legislation
+  is excluded from copyright under Law No. 8/1996, Art. 9).
+- `data/public/books.jsonl`: Romanian Wikisource contributors
+  (source: `wikimedia/wikisource`, snapshot `20231201.ro`, non-legislation
+  public-domain works).
+
+Modifications made to the upstream Wikimedia sources:
+- Unicode NFC normalization and Romanian cedilla-to-comma-below mapping
+  (`ş/ţ/Ş/Ţ` -> `ș/ț/Ș/Ț`);
+- Romanian personal numeric code (CNP) checking and masking;
+- Title-based partitioning separating legislation (`legal.jsonl`) from other
+  Wikisource works (`books.jsonl`);
+- Deterministic sampling and character-cap subsetting as recorded in
+  `data/public/manifest.json`.
+
+Additional exclusions from Apache 2.0 include the Romanian RRT treebank
+in data/ud and Wikipedia-derived lab and pilot controls in data/controls.
+See the accompanying attribution and CC BY-SA 4.0 terms in those folders.

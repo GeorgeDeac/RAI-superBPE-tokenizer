@@ -1,0 +1,21 @@
+{
+  "sha256": "0b057a25e384529bbba840442e2de69d96e456926220c09e03afcca5ab90df98",
+  "parts": {
+    "other.jsonl": "faf6c313beb1d5af47b8310fb84b5653fcc4618a086d2d0fd7ef61876bb03627",
+    "ro.jsonl": "47d9eb4d12c176a1cf58cda0e7b9f4994f362550c8cc095b753c2be021b0c757"
+  },
+  "actual": {
+    "ro": 1398622457,
+    "other": 599407775
+  },
+  "chars_by_source": {
+    "outputs/full/capped/000_00000.parquet": 587420768,
+    "corpora/other_full/code/train.parquet": 326862147,
+    "corpora/other_full/en_edu/train.parquet": 272545628,
+    "outputs/full/capped/000_00001.parquet": 591835656,
+    "outputs/full/capped/000_00002.parquet": 219366033
+  },
+  "documents": 506014,
+  "baseline_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+  "framing": "8-byte big-endian size followed by UTF-8 bytes"
+}

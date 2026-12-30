@@ -1,0 +1,399 @@
+{
+  "rai-150m-base": {
+    "public": {
+      "model": "rai-150m-base",
+      "window": 4096,
+      "stride": 2048,
+      "dtype": "bfloat16",
+      "device": "NVIDIA GeForce RTX 3090",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.27.1",
+      "weights": {
+        "model.safetensors": "c945b45443bcb005807c3696cd3a5eb93f6bf4ecaa54282ad9cee8dfd35dde7e"
+      },
+      "tokenizer_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+      "published_tokenizer_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+      "scope": "public domains only",
+      "for_report": false,
+      "comparisons": {
+        "wiki": {
+          "num_docs": 2759,
+          "total_bits": 5753958.240460158,
+          "total_bytes": 5254853,
+          "n_eff": 359.4125932115584,
+          "bpb": 1.0949798672693904,
+          "published_bpb": 1.094984949295651,
+          "delta_bpb": -5.082026260483374e-06,
+          "seconds": 150.61
+        },
+        "books": {
+          "num_docs": 235,
+          "total_bits": 2870852.760388397,
+          "total_bytes": 2163009,
+          "n_eff": 14.624560573293309,
+          "bpb": 1.327249567795787,
+          "published_bpb": 1.3272496002972713,
+          "delta_bpb": -3.250148439271072e-08,
+          "seconds": 40.8
+        },
+        "legal": {
+          "num_docs": 132,
+          "total_bits": 2746189.5173968985,
+          "total_bytes": 4252553,
+          "n_eff": 19.33794307865116,
+          "bpb": 0.6457743189554366,
+          "published_bpb": 0.6457754479143498,
+          "delta_bpb": -1.128958913243494e-06,
+          "seconds": 69.42
+        },
+        "legal_ws_collapsed": {
+          "num_docs": 132,
+          "total_bits": 2684314.2609321387,
+          "total_bytes": 3661030,
+          "n_eff": 15.517756596143599,
+          "bpb": 0.7332128556532284,
+          "published_bpb": 0.733207515957467,
+          "delta_bpb": 5.339695761330532e-06,
+          "seconds": 64.66
+        }
+      }
+    },
+    "extra": {
+      "model": "rai-150m-base",
+      "window": 4096,
+      "stride": 2048,
+      "dtype": "bfloat16",
+      "device": "NVIDIA GeForce RTX 3090",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.27.1",
+      "weights": {
+        "model.safetensors": "c945b45443bcb005807c3696cd3a5eb93f6bf4ecaa54282ad9cee8dfd35dde7e"
+      },
+      "tokenizer_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+      "published_tokenizer_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+      "scope": [
+        "en",
+        "code",
+        "maths",
+        "web"
+      ],
+      "for_report": false,
+      "comparisons": {
+        "en": {
+          "num_docs": 230,
+          "total_bits": 980570.9909714225,
+          "total_bytes": 1006754,
+          "n_eff": 100.57361922242512,
+          "bpb": 0.9739926446494601,
+          "published_bpb": 0.9740107836691472,
+          "delta_bpb": -1.813901968705789e-05,
+          "seconds": 14.19,
+          "input_sha256": "228849a45ce19e068a387bf787325ee40b95fe49d3e5a0346a7e955db0fff3b9",
+          "output_sha256": "bbc9f4aca69dd0a9afeaddeef83c15159dfe3bae3edd04432379c15a9753ec64"
+        },
+        "code": {
+          "num_docs": 299,
+          "total_bits": 960489.9146350584,
+          "total_bytes": 1007518,
+          "n_eff": 54.69921025809435,
+          "bpb": 0.9533228335722621,
+          "published_bpb": 0.953315384873338,
+          "delta_bpb": 7.448698924106267e-06,
+          "seconds": 20.55,
+          "input_sha256": "e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845",
+          "output_sha256": "cc37fcca21309a43befa7f6f163c703d71617881b25713a8a2792572b0ef1d4f"
+        },
+        "maths": {
+          "num_docs": 195,
+          "total_bits": 901567.3240154341,
+          "total_bytes": 1042744,
+          "n_eff": 59.0327571296371,
+          "bpb": 0.8646104163777822,
+          "published_bpb": 0.8646240560561738,
+          "delta_bpb": -1.3639678391519361e-05,
+          "seconds": 19.86,
+          "input_sha256": "86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266",
+          "output_sha256": "498a1a5341c0cd1d6b37c45b79a33b150b65dcf607b19de120acec3722cdba31"
+        },
+        "web": {
+          "num_docs": 1526,
+          "total_bits": 5055736.977077715,
+          "total_bytes": 5226924,
+          "n_eff": 490.74482118244333,
+          "bpb": 0.9672489933042292,
+          "published_bpb": 0.9672541890023082,
+          "delta_bpb": -5.195698078996891e-06,
+          "seconds": 68.72,
+          "input_sha256": "ec2e46f6769ea8b62d541e192713e63294752b338deed11d931c1d46011e6131",
+          "output_sha256": "2d1676303b7c219ef67dce0a72f1e6e835d25521fec0011aba9161ee6a5d1b1c"
+        }
+      }
+    }
+  },
+  "neurograf-560m": {
+    "public": {
+      "model": "neurograf-560m",
+      "window": 2048,
+      "stride": 1024,
+      "dtype": "bfloat16",
+      "device": "NVIDIA GeForce RTX 3090",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.27.1",
+      "weights": {
+        "model.safetensors": "5a1d4b0a51101045e1355082540e91fed8da9907bcb50cc340b7dd7584a6152e"
+      },
+      "tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "published_tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "scope": "public domains only",
+      "for_report": false,
+      "comparisons": {
+        "wiki": {
+          "num_docs": 2759,
+          "total_bits": 4984405.588768479,
+          "total_bytes": 5254853,
+          "n_eff": 359.4125932115584,
+          "bpb": 0.9485337817762893,
+          "published_bpb": 0.9484486419848482,
+          "delta_bpb": 8.513979144109118e-05,
+          "seconds": 97.14
+        },
+        "books": {
+          "num_docs": 235,
+          "total_bits": 2432922.047475427,
+          "total_bytes": 2163009,
+          "n_eff": 14.624560573293309,
+          "bpb": 1.1247859104957154,
+          "published_bpb": 1.1246690359869502,
+          "delta_bpb": 0.00011687450876518568,
+          "seconds": 28.89
+        },
+        "legal": {
+          "num_docs": 132,
+          "total_bits": 11012808.358536799,
+          "total_bytes": 4252553,
+          "n_eff": 19.33794307865116,
+          "bpb": 2.5896933814903185,
+          "published_bpb": 2.5938361240654575,
+          "delta_bpb": -0.0041427425751390246,
+          "seconds": 80.05
+        },
+        "legal_ws_collapsed": {
+          "num_docs": 132,
+          "total_bits": 2052644.639475253,
+          "total_bytes": 3661030,
+          "n_eff": 15.517756596143599,
+          "bpb": 0.5606740833796098,
+          "published_bpb": 0.5606072911132672,
+          "delta_bpb": 6.679226634254132e-05,
+          "seconds": 47.2
+        }
+      },
+      "original_weight_sha256": "5a1d4b0a51101045e1355082540e91fed8da9907bcb50cc340b7dd7584a6152e"
+    },
+    "extra": {
+      "model": "neurograf-560m",
+      "window": 2048,
+      "stride": 1024,
+      "dtype": "bfloat16",
+      "device": "NVIDIA GeForce RTX 3090",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.27.1",
+      "weights": {
+        "model.safetensors": "5a1d4b0a51101045e1355082540e91fed8da9907bcb50cc340b7dd7584a6152e"
+      },
+      "tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "published_tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "scope": [
+        "en",
+        "code",
+        "maths",
+        "web"
+      ],
+      "for_report": false,
+      "comparisons": {
+        "en": {
+          "num_docs": 230,
+          "total_bits": 1105374.6120857382,
+          "total_bytes": 1006754,
+          "n_eff": 100.57361922242512,
+          "bpb": 1.097958997019866,
+          "published_bpb": 1.0977634491273383,
+          "delta_bpb": 0.00019554789252773652,
+          "seconds": 12.7,
+          "input_sha256": "228849a45ce19e068a387bf787325ee40b95fe49d3e5a0346a7e955db0fff3b9",
+          "output_sha256": "5b80909f71a96339935506e00814de3124a60aff2279439379a7f53e85e01b3d"
+        },
+        "code": {
+          "num_docs": 299,
+          "total_bits": 1514709.2959555048,
+          "total_bytes": 1007518,
+          "n_eff": 54.69921025809435,
+          "bpb": 1.5034066845014231,
+          "published_bpb": 1.5032804216185824,
+          "delta_bpb": 0.00012626288284067755,
+          "seconds": 19.62,
+          "input_sha256": "e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845",
+          "output_sha256": "000e7b4930b0d1afd8733cf2fafa5f38837f64010061c5c7ee2633f792feaabe"
+        },
+        "maths": {
+          "num_docs": 195,
+          "total_bits": 1315248.5654435698,
+          "total_bytes": 1042744,
+          "n_eff": 59.0327571296371,
+          "bpb": 1.2613341006455754,
+          "published_bpb": 1.2612793037265395,
+          "delta_bpb": 5.479691903587103e-05,
+          "seconds": 16.84,
+          "input_sha256": "86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266",
+          "output_sha256": "70ff3a50088a79e101dd5798f31b908ee499fef8936355e77e9c9e36b78a1f1e"
+        },
+        "web": {
+          "num_docs": 1526,
+          "total_bits": 3968859.748789066,
+          "total_bytes": 5226924,
+          "n_eff": 490.74482118244333,
+          "bpb": 0.7593107817884985,
+          "published_bpb": 0.7592206458449096,
+          "delta_bpb": 9.013594358897592e-05,
+          "seconds": 54.45,
+          "input_sha256": "ec2e46f6769ea8b62d541e192713e63294752b338deed11d931c1d46011e6131",
+          "output_sha256": "14dae1e04c091c9e995481c076dd50dd4de6c66fa5a6dcec9a51660e520dc923"
+        }
+      },
+      "original_weight_sha256": "5a1d4b0a51101045e1355082540e91fed8da9907bcb50cc340b7dd7584a6152e"
+    }
+  },
+  "neurograf-1.5b": {
+    "public": {
+      "model": "neurograf-1.5b",
+      "window": 2048,
+      "stride": 1024,
+      "dtype": "bfloat16",
+      "device": "NVIDIA GeForce RTX 3090",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.27.1",
+      "weights": {
+        "model.safetensors": "cbed50e92ed02c3e853f55bc377e1d68aba913e9d69f576e2d88e44f9d991027"
+      },
+      "tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "published_tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "scope": "public domains only",
+      "for_report": false,
+      "comparisons": {
+        "wiki": {
+          "num_docs": 2759,
+          "total_bits": 4858594.761382003,
+          "total_bytes": 5254853,
+          "n_eff": 359.4125932115584,
+          "bpb": 0.9245919460319829,
+          "published_bpb": 0.9245926713018823,
+          "delta_bpb": -7.252698993598372e-07,
+          "seconds": 176.67
+        },
+        "books": {
+          "num_docs": 235,
+          "total_bits": 2250180.4140296625,
+          "total_bytes": 2163009,
+          "n_eff": 14.624560573293309,
+          "bpb": 1.0403009946004211,
+          "published_bpb": 1.0402705052460188,
+          "delta_bpb": 3.048935440230771e-05,
+          "seconds": 67.31
+        },
+        "legal": {
+          "num_docs": 132,
+          "total_bits": 8370380.235716543,
+          "total_bytes": 4252553,
+          "n_eff": 19.33794307865116,
+          "bpb": 1.9683188512210297,
+          "published_bpb": 1.9708379236035773,
+          "delta_bpb": -0.0025190723825476713,
+          "seconds": 186.14
+        },
+        "legal_ws_collapsed": {
+          "num_docs": 132,
+          "total_bits": 1857284.4989410944,
+          "total_bytes": 3661030,
+          "n_eff": 15.517756596143599,
+          "bpb": 0.5073120129966415,
+          "published_bpb": 0.5073375393429292,
+          "delta_bpb": -2.552634628771866e-05,
+          "seconds": 102.67
+        }
+      },
+      "original_weight_sha256": "cbed50e92ed02c3e853f55bc377e1d68aba913e9d69f576e2d88e44f9d991027"
+    },
+    "extra": {
+      "model": "neurograf-1.5b",
+      "window": 2048,
+      "stride": 1024,
+      "dtype": "bfloat16",
+      "device": "NVIDIA GeForce RTX 3090",
+      "torch": "2.8.0+cu126",
+      "transformers": "5.27.1",
+      "weights": {
+        "model.safetensors": "cbed50e92ed02c3e853f55bc377e1d68aba913e9d69f576e2d88e44f9d991027"
+      },
+      "tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "published_tokenizer_sha256": "bfd45a348c761da9e33b16b028d51f44a9188964436ef922e47a083c3be046f5",
+      "scope": [
+        "en",
+        "code",
+        "maths",
+        "web"
+      ],
+      "for_report": false,
+      "comparisons": {
+        "en": {
+          "num_docs": 230,
+          "total_bits": 993314.3748297516,
+          "total_bytes": 1006754,
+          "n_eff": 100.57361922242512,
+          "bpb": 0.9866505371021635,
+          "published_bpb": 0.9867134589135517,
+          "delta_bpb": -6.292181138811692e-05,
+          "seconds": 24.78,
+          "input_sha256": "228849a45ce19e068a387bf787325ee40b95fe49d3e5a0346a7e955db0fff3b9",
+          "output_sha256": "8c457cf388743a3f2632c4eceaaba363c1cc4d473cd76046f7b6911ca67aad3f"
+        },
+        "code": {
+          "num_docs": 299,
+          "total_bits": 1405665.18962375,
+          "total_bytes": 1007518,
+          "n_eff": 54.69921025809435,
+          "bpb": 1.3951762545421025,
+          "published_bpb": 1.395052979077855,
+          "delta_bpb": 0.00012327546424750757,
+          "seconds": 38.31,
+          "input_sha256": "e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845",
+          "output_sha256": "09f0dffec8f633bd35f6886592d4ef0386e1f3577572fac95996c13bb8d3623d"
+        },
+        "maths": {
+          "num_docs": 195,
+          "total_bits": 1243583.3805252397,
+          "total_bytes": 1042744,
+          "n_eff": 59.0327571296371,
+          "bpb": 1.192606603850264,
+          "published_bpb": 1.192635461102976,
+          "delta_bpb": -2.8857252711844694e-05,
+          "seconds": 35.78,
+          "input_sha256": "86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266",
+          "output_sha256": "50bd8d85c56ffc15bc6e6f86c467f4ebd27ce0f079c5b3f1165d4da7003da1bf"
+        },
+        "web": {
+          "num_docs": 1526,
+          "total_bits": 3577003.811912876,
+          "total_bytes": 5226924,
+          "n_eff": 490.74482118244333,
+          "bpb": 0.6843420359494181,
+          "published_bpb": 0.6843390350503334,
+          "delta_bpb": 3.0008990846708272e-06,
+          "seconds": 99.62,
+          "input_sha256": "ec2e46f6769ea8b62d541e192713e63294752b338deed11d931c1d46011e6131",
+          "output_sha256": "a6cda2ca9cd142bfa76699ab770a5f6e84230c27924e2ae45e7fd4694559ad31"
+        }
+      },
+      "original_weight_sha256": "cbed50e92ed02c3e853f55bc377e1d68aba913e9d69f576e2d88e44f9d991027"
+    }
+  }
+}

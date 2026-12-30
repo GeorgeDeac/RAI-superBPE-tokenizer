@@ -1,0 +1,38 @@
+{
+  "wiki": {
+    "ids_sha256": "5b8bc198497599374967c6c394d3b0406147dec5eeaf0e8dd0554b984968703c",
+    "tokens": 5082
+  },
+  "wiki_plain": {
+    "ids_sha256": "a6781793fd491956fa985cb5a350c46e9db2c4d44bba3ec13a46c854b5fd2a46",
+    "tokens": 5095
+  },
+  "books": {
+    "ids_sha256": "9a5e9aa6fd67bcffa95775ad1dfef8039dc6e5eb17f91ccd66a8216556182f19",
+    "tokens": 5377
+  },
+  "books_plain": {
+    "ids_sha256": "fad7decc66d7a26670e01bb2b93e7b4058288b27fc1cb423896a7a055392b2eb",
+    "tokens": 5358
+  },
+  "legal": {
+    "ids_sha256": "4c7e29ee013396e44882d349e5fcbfd014f92e5752d4d55de3a3f2a7debfbf7d",
+    "tokens": 4841
+  },
+  "legal_plain": {
+    "ids_sha256": "da31688f6caed148f0bbf5e4df1cc06a1af06f348278fbc0b55b8da84d24cc39",
+    "tokens": 4871
+  },
+  "web": {
+    "ids_sha256": "d3f9eb822fdd77a922b6fc8fb6a02ac2f9ecf021956ccbe2c06eee761a80327c",
+    "tokens": 4357
+  },
+  "web_plain": {
+    "ids_sha256": "c77f91cc1cee6f2d8ee66f515988e0493166be5a7e087bd8e6333c09d3caad59",
+    "tokens": 4408
+  },
+  "train": {
+    "ids_sha256": "59cdb6a5036eedfdd2163a3f8b1441ce3bde37cb07d6738e9ae8e3449c70ba63",
+    "tokens": 279694
+  }
+}

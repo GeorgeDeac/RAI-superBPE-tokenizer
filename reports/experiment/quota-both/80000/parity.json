@@ -1,0 +1,61 @@
+{
+  "backend": "cython",
+  "vocabulary": 96000,
+  "domains": {
+    "wiki": {
+      "docs": 2759,
+      "tokens": 1090105,
+      "ids_sha256": "74285b0d5671cfc88e40c1a64268c48fd20b66154d7256313397b4dec06d5d6c"
+    },
+    "books": {
+      "docs": 235,
+      "tokens": 426974,
+      "ids_sha256": "8f2dfb6553daa5ddd62711924d8c6d1f4094cd5672d9034a4ea8a97f2cbf4640"
+    },
+    "legal": {
+      "docs": 132,
+      "tokens": 724832,
+      "ids_sha256": "f365f35cefa6240bab01f9f3f33073c3bf06500ed6e908320de670981ba11cef"
+    },
+    "web": {
+      "docs": 1526,
+      "tokens": 878970,
+      "ids_sha256": "4a9e02e56144a20f743879e9fbdcf421b956b83e9d0725c868a66d72d964b7db"
+    },
+    "en": {
+      "docs": 230,
+      "tokens": 183407,
+      "ids_sha256": "87bf789c20b5f2c78d4bb33d5b6b94509123c71651af55d85b19e60bd6062d56"
+    },
+    "code": {
+      "docs": 299,
+      "tokens": 266468,
+      "ids_sha256": "47bc18256bb241d605d5dbbc85a9faf10d25044a38f8b19a633101dd8903e1a0"
+    },
+    "maths": {
+      "docs": 195,
+      "tokens": 245446,
+      "ids_sha256": "a88af933ef8c7df6ca8973809bcd640fbb471ce0de02ed7796de54d77f3c18e0"
+    },
+    "legal_collapsed": {
+      "docs": 132,
+      "tokens": 689457,
+      "ids_sha256": "c6440e92e8f182a89d2012186d0ca15498bd52be0b4da5a77794476018c7ca7b"
+    }
+  },
+  "streaming": {
+    "pairs": 14633,
+    "rollback": {
+      "0": 12076,
+      "1": 2426,
+      "2": 127,
+      "3": 3,
+      "4": 1
+    },
+    "prefix_tokens": 708411,
+    "reused": 705718,
+    "reused_pct": 99.61985344665737,
+    "extra_if_separate": 2356,
+    "full_tokens": 951034
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romanian SuperBPE · Comparison explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#153446;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1180px;margin:auto;padding:28px clamp(15px,4vw,48px)}
+header{background:#102e40;color:#fff;border-top:5px solid #68dbb7}
+h1,h2,p{margin:0 0 .45em}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.05em;line-height:1.13}
+h2{font-size:22px;letter-spacing:-.03em}header p{max-width:76ch;color:#d4e5eb}
+.eyebrow{font-weight:700;color:#8ce5cb;letter-spacing:.11em;font-size:12px;margin:6px 0 15px}
+section{background:white;border:1px solid #d5e0e4;border-radius:16px;padding:clamp(15px,3vw,26px);margin-bottom:20px}
+a{color:#00634f;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+nav a{color:#93e5d2}.controls,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:15px}
+.stats{margin:16px 0}.stats div{padding:10px 15px;border-left:3px solid #1f8d76;background:#eef8f5}
+.stats b{display:block;font-size:25px;letter-spacing:-.035em;color:#075d50}
+small,.note{color:#526b79;font-size:14px}.controls label{font-size:13px;font-weight:650;color:#395465}
+select,input{font:400 15px system-ui;width:100%;margin-top:5px;border:1px solid #b2c5cf;border-radius:7px;padding:10px;color:#153446;background:white}
+button{color:#0a6659;background:white;border:0;text-align:left;font:inherit;font-weight:600;cursor:pointer;padding:0}
+button:hover{text-decoration:underline}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc8e21}
+.scroll{overflow:auto;max-height:660px;border:1px solid #dae4e8;border-radius:10px}
+table{width:100%;border-spacing:0;white-space:nowrap;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #e0e8ec;padding:9px 12px}
+th{position:sticky;top:0;background:#e8eff2;color:#385364;font-size:13px;z-index:1}
+td:nth-child(2),th:nth-child(2){text-align:left}td:first-child{color:#60808c}td:nth-child(3){width:33%;min-width:145px}
+tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
+.bar{border-radius:3px;height:13px;background:#627f93;min-width:1px}.SuperBPE{background:#07846d}.RAI{background:#396eb2}.Historical{background:#b8752a}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;color:#415b69;font-size:13px}
+.legend span:before{content:"";display:inline-block;background:var(--ink);height:9px;width:9px;border-radius:3px;margin-right:6px}
+#caption{margin:14px 0}.red{color:#973711}.foot{padding:0 5px 16px}.foot a{margin-right:15px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats b{font-size:20px}.stats div{padding:8px}td,th{padding:8px}.controls{gap:9px}section{border-radius:11px}}
+</style></head>
+<body>
+<header><div>
+<div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
+<h1>How much Romanian fits?</h1>
+<p>Explore 56 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
+<nav><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
+</div></header>
+<main>
+<section id="compare">
+<h2>Compare two tokenizers</h2>
+<div class="controls">
+<label>Candidate<select id="candidate"></select></label>
+<label>Reference<select id="reference"></select></label>
+</div>
+<div id="stats" class="stats" aria-live="polite"></div>
+<p class="note" id="detail"></p>
+</section>
+<section id="ranking">
+<h2>Rank the configurations</h2>
+<div class="controls">
+<label>Metric<select id="metric"></select></label>
+<label>Family<select id="group"><option>All</option><option>SuperBPE</option><option>RAI BPE</option><option>Historical</option><option>External</option></select></label>
+<label>Search<input type="search" id="search" placeholder="e.g. quota, Llama, 64k"></label>
+</div>
+<div class="legend"><span style="--ink:#07846d">SuperBPE</span><span style="--ink:#396eb2">RAI BPE</span><span style="--ink:#b8752a">Historical</span><span style="--ink:#627f93">External</span></div>
+<p class="note" id="caption" aria-live="polite"></p>
+<div class="scroll"><table>
+<thead><tr><th>Rank</th><th>Choose candidate</th><th id="measure"></th><th>Value</th><th>Vocab</th><th>Lossy docs</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+</section>
+<section>
+<h2>Reading the evidence</h2>
+<p>Quota A minimizes the pooled count. Quota B keeps all 1,000 ASCII triples in single tokens. The six largest improvements all use digits and Romanian hyphen groups. Separate model runs found no consistent loss advantage for the shortest encodings.</p>
+<p class="note">Lossy docs counts differences after decoding the common normalized public text. Distinct configurations can have identical counts. The G2 sample contains 704 words. The RRT distance is a descriptive statistic. CPU rates use a separate 309,695-byte sample and exclude model inference.</p>
+</section>
+<div class="foot"><a href="comparison.md">Full table</a><a href="metrics.json">Joined metrics</a><a href="public.json">Document counts</a><a href="throughput.json">CPU timings</a></div>
+</main>
+<script type="application/json" id="evidence">__DATA__</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("evidence").textContent);
+const fields={
+ tokens:["Public tokens",0],wiki:["Wikipedia tokens",0],books:["Book tokens",0],legal:["Legal tokens",0],
+ collapsed:["Tokens after space collapse",0],fertility:["Public tokens / word",3],bpt:["UTF-8 bytes / token",3,true],
+ window:["Words per 256 tokens",1,true],triples:["Single-token triples",0,true],
+ g2:["G2 tokens / word",4],rai108:["RAI108 tokens",0],plain108:["RAI108 stripped tokens",0],
+ clitics:["Contextual clitic tokens",2],inflections:["Contextual inflection tokens",2],
+ cedilla:["Cedilla ID agreement (%)",1,true],syntax:["UD tokens",0],p99:["UD distance P99",0],
+ encode:["CPU encode MB/s",2,true],decode:["CPU decode MB/s",2,true],failures:["Lossy documents",0]
+};
+const fmt=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const option=(id,k,v)=>byId(id).add(new Option(v,k));
+for(const [k,v] of Object.entries(data)){
+ for(const id of ["candidate","reference"]) option(id,k,v.label);
+}
+for(const [k,[label,,up]] of Object.entries(fields)) option("metric",k,label+(up?" ↑":" ↓"));
+byId("candidate").value="quota-both-B";byId("reference").value="ro70-baseline";
+function show(){
+ const a=data[byId("candidate").value],b=data[byId("reference").value];
+ const change=100*(1-a.tokens/b.tokens);
+ const cards=[[fmt(a.tokens),"candidate tokens"],[fmt(Math.abs(change),2)+"%",change<0?"more tokens":"fewer tokens"],
+ [fmt(a.window,1),"words per 256 tokens"],[fmt(a.triples),"single-token triples"]];
+ byId("stats").replaceChildren(...cards.map(([n,s])=>{
+ const div=document.createElement("div"),value=document.createElement("b");value.textContent=n;
+ div.append(value,s);return div;
+ }));
+ let note="The reference uses "+fmt(b.tokens)+" tokens. The candidate uses "+fmt(a.fertility,3)+" tokens per word. ";
+ if(byId("candidate").value==="quota-both-B"){
+ const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
+ }
+ if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the loss column.";
+ byId("detail").textContent=note;
+ const key=byId("metric").value,[label,places,up]=fields[key],group=byId("group").value,q=byId("search").value.toLowerCase().trim();
+ const list=Object.entries(data).filter(([k,v])=>(group==="All"||v.group===group)&&(k+" "+v.label).toLowerCase().includes(q))
+ .sort((a,b)=>(up?-1:1)*(a[1][key]-b[1][key]));
+ const max=Math.max(1,...list.map(([,r])=>r[key]));
+ byId("caption").textContent=list.length+" results. "+(up?"Higher":"Lower")+" values rank first. Bars start at zero. Select a name to compare it above.";
+ byId("measure").textContent=label;
+ const body=byId("results");body.replaceChildren();
+ let rank=0;
+ list.forEach(([k,r],i)=>{
+ if(i===0||list[i-1][1][key]!==r[key]) rank=i+1;
+ const tr=body.insertRow();if(r===a)tr.className="chosen";
+ tr.insertCell().textContent=rank;
+ const button=document.createElement("button");button.textContent=r.label;button.title=k;
+ button.onclick=()=>{byId("candidate").value=k;show();byId("candidate").focus()};
+ tr.insertCell().append(button);
+ const bar=document.createElement("div");bar.className="bar "+r.group;bar.style.width=100*r[key]/max+"%";
+ if(r[key]>0)tr.insertCell().append(bar);else tr.insertCell();
+ tr.insertCell().textContent=fmt(r[key],places);tr.insertCell().textContent=fmt(r.vocab);
+ const bad=tr.insertCell();bad.textContent=r.failures;if(r.failures)bad.className="red";
+ });
+}
+for(const id of ["candidate","reference","metric","group","search"])byId(id).addEventListener("input",show);
+show();
+</script></body></html>

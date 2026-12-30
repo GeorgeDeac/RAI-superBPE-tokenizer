@@ -1,0 +1,20 @@
+{
+  "parent": "ro70-baseline",
+  "parent_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+  "sample_sha256": "0b057a25e384529bbba840442e2de69d96e456926220c09e03afcca5ab90df98",
+  "train_sha256": "21336b95e7e8c73f44679a11744a81d08f4c88a8ffaad0fec27499a5520074a7",
+  "tokenizers": "0.23.3",
+  "vocab": 96000,
+  "cutoff": 80000,
+  "min_documents": 100,
+  "blocked": "\n\u000b\f\r!.:;?؟…  。！？",
+  "trainer_sha256": "18c1918f416c3b49f46109343f191e448fe4892b49c1d53d516d0fbee9b1d499",
+  "driver_sha256": "480d9201784c3639d8bf74f4a5ae26078f25b04a1bc2d082240e39aabf2471e9",
+  "seconds": 75.13624040037394,
+  "stage1_sha256": "cd37b498ae3fc0e6b50abf4cab5ae303bd1990b5ed4262f3fb58a4545c759381",
+  "rules_sha256": "317fff8cc8358059add98b841b0b29a50a6c3bbe9f29820862304be2cf479132",
+  "rules": 16000,
+  "documents": 506014,
+  "min_observed_docs": 100,
+  "replacements": 75899028
+}

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="730" viewBox="0 0 1040 730" role="img" aria-labelledby="name description">
+<title id="name">Two-seed language-model screen</title><desc id="description">Bits per UTF-8 byte on the same passages. Lower is better.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="730" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Language-model loss across seeds</text>
+<text x="30" y="72" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">27.7M parameters · 1.57 MB training text · each dot is one run · lower is better</text>
+<rect x="330.0" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="330.0" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.70</text>
+<rect x="427.5" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="427.5" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.73</text>
+<rect x="525.0" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="525.0" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.76</text>
+<rect x="622.5" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="622.5" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.79</text>
+<rect x="720.0" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="720.0" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.82</text>
+<rect x="817.5" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="817.5" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.85</text>
+<rect x="915.0" y="109" width="1.00" height="592" rx="4" fill="#d0dae2"/>
+<text x="915.0" y="101" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.88</text>
+<text x="1006" y="101" text-anchor="end" font-size="14" font-weight="600" fill="#4b6477">Mean BPB</text>
+<text x="30" y="130.0" text-anchor="start" font-size="15" font-weight="600" fill="#087462">quota-baseline-C</text>
+<rect x="485.72" y="124.0" width="25.24" height="2" rx="4" fill="#087462"/>
+<circle cx="485.72" cy="125.0" r="5" fill="#087462"/>
+<circle cx="510.96" cy="125.0" r="5" fill="#087462"/>
+<text x="1006" y="130.0" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7518</text>
+<text x="30" y="156.6" text-anchor="start" font-size="15" font-weight="600" fill="#087462">ro70-baseline-C</text>
+<rect x="484.45" y="150.6" width="30.06" height="2" rx="4" fill="#087462"/>
+<circle cx="484.45" cy="151.6" r="5" fill="#087462"/>
+<circle cx="514.51" cy="151.6" r="5" fill="#087462"/>
+<text x="1006" y="156.6" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7521</text>
+<text x="30" y="183.2" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">quota-baseline-BPE</text>
+<rect x="471.81" y="177.2" width="82.41" height="2" rx="4" fill="#3466af"/>
+<circle cx="471.81" cy="178.2" r="5" fill="#3466af"/>
+<circle cx="554.22" cy="178.2" r="5" fill="#3466af"/>
+<text x="1006" y="183.2" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7563</text>
+<text x="30" y="209.8" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">ro70-baseline-BPE</text>
+<rect x="508.95" y="203.8" width="20.50" height="2" rx="4" fill="#3466af"/>
+<circle cx="508.95" cy="204.8" r="5" fill="#3466af"/>
+<circle cx="529.45" cy="204.8" r="5" fill="#3466af"/>
+<text x="1006" y="209.8" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7582</text>
+<text x="30" y="236.4" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">quota-both-BPE</text>
+<rect x="496.31" y="230.4" width="60.91" height="2" rx="4" fill="#3466af"/>
+<circle cx="496.31" cy="231.4" r="5" fill="#3466af"/>
+<circle cx="557.22" cy="231.4" r="5" fill="#3466af"/>
+<text x="1006" y="236.4" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7605</text>
+<text x="30" y="263.0" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">ro70-both-C + composition</text>
+<rect x="542.4" y="257.0" width="3.39" height="2" rx="4" fill="#a55a0c"/>
+<circle cx="542.4" cy="258.0" r="5" fill="#a55a0c"/>
+<circle cx="545.79" cy="258.0" r="5" fill="#a55a0c"/>
+<text x="1006" y="263.0" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7659</text>
+<text x="30" y="289.6" text-anchor="start" font-size="15" font-weight="600" fill="#087462">ro70-baseline-B</text>
+<rect x="542.83" y="283.6" width="5.16" height="2" rx="4" fill="#087462"/>
+<circle cx="542.83" cy="284.6" r="5" fill="#087462"/>
+<circle cx="547.99" cy="284.6" r="5" fill="#087462"/>
+<text x="1006" y="289.6" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7663</text>
+<text x="30" y="316.20000000000005" text-anchor="start" font-size="15" font-weight="600" fill="#087462">quota-baseline-B</text>
+<rect x="539.97" y="310.20000000000005" width="51.43" height="2" rx="4" fill="#087462"/>
+<circle cx="539.97" cy="311.20000000000005" r="5" fill="#087462"/>
+<circle cx="591.4" cy="311.20000000000005" r="5" fill="#087462"/>
+<text x="1006" y="316.20000000000005" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7725</text>
+<text x="30" y="342.8" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">ro70-both-B + composition</text>
+<rect x="571.29" y="336.8" width="5.87" height="2" rx="4" fill="#a55a0c"/>
+<circle cx="571.29" cy="337.8" r="5" fill="#a55a0c"/>
+<circle cx="577.16" cy="337.8" r="5" fill="#a55a0c"/>
+<text x="1006" y="342.8" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7751</text>
+<text x="30" y="369.4" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">ro70-both-BPE</text>
+<rect x="554.88" y="363.4" width="64.28" height="2" rx="4" fill="#3466af"/>
+<circle cx="554.88" cy="364.4" r="5" fill="#3466af"/>
+<circle cx="619.16" cy="364.4" r="5" fill="#3466af"/>
+<text x="1006" y="369.4" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7791</text>
+<text x="30" y="396.0" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">quota-both-C + composition</text>
+<rect x="576.26" y="390.0" width="29.07" height="2" rx="4" fill="#a55a0c"/>
+<circle cx="576.26" cy="391.0" r="5" fill="#a55a0c"/>
+<circle cx="605.33" cy="391.0" r="5" fill="#a55a0c"/>
+<text x="1006" y="396.0" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7802</text>
+<text x="30" y="422.6" text-anchor="start" font-size="15" font-weight="600" fill="#087462">ro70-baseline-A</text>
+<rect x="583.78" y="416.6" width="14.11" height="2" rx="4" fill="#087462"/>
+<circle cx="583.78" cy="417.6" r="5" fill="#087462"/>
+<circle cx="597.89" cy="417.6" r="5" fill="#087462"/>
+<text x="1006" y="422.6" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7803</text>
+<text x="30" y="449.20000000000005" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">quota-both-B + composition</text>
+<rect x="547.71" y="443.20000000000005" width="116.29" height="2" rx="4" fill="#a55a0c"/>
+<circle cx="547.71" cy="444.20000000000005" r="5" fill="#a55a0c"/>
+<circle cx="664.0" cy="444.20000000000005" r="5" fill="#a55a0c"/>
+<text x="1006" y="449.20000000000005" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7849</text>
+<text x="30" y="475.8" text-anchor="start" font-size="15" font-weight="600" fill="#087462">ro70-both-C</text>
+<rect x="591.31" y="469.8" width="35.62" height="2" rx="4" fill="#087462"/>
+<circle cx="591.31" cy="470.8" r="5" fill="#087462"/>
+<circle cx="626.93" cy="470.8" r="5" fill="#087462"/>
+<text x="1006" y="475.8" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7859</text>
+<text x="30" y="502.40000000000003" text-anchor="start" font-size="15" font-weight="600" fill="#087462">quota-both-C</text>
+<rect x="614.05" y="496.40000000000003" width="36.85" height="2" rx="4" fill="#087462"/>
+<circle cx="614.05" cy="497.40000000000003" r="5" fill="#087462"/>
+<circle cx="650.9" cy="497.40000000000003" r="5" fill="#087462"/>
+<text x="1006" y="502.40000000000003" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7931</text>
+<text x="30" y="529.0" text-anchor="start" font-size="15" font-weight="600" fill="#087462">ro70-both-B</text>
+<rect x="629.26" y="523.0" width="26.34" height="2" rx="4" fill="#087462"/>
+<circle cx="629.26" cy="524.0" r="5" fill="#087462"/>
+<circle cx="655.6" cy="524.0" r="5" fill="#087462"/>
+<text x="1006" y="529.0" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.7961</text>
+<text x="30" y="555.6" text-anchor="start" font-size="15" font-weight="600" fill="#087462">quota-baseline-A</text>
+<rect x="643.66" y="549.6" width="24.79" height="2" rx="4" fill="#087462"/>
+<circle cx="643.66" cy="550.6" r="5" fill="#087462"/>
+<circle cx="668.45" cy="550.6" r="5" fill="#087462"/>
+<text x="1006" y="555.6" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.8003</text>
+<text x="30" y="582.2" text-anchor="start" font-size="15" font-weight="600" fill="#087462">quota-both-B</text>
+<rect x="641.01" y="576.2" width="35.82" height="2" rx="4" fill="#087462"/>
+<circle cx="641.01" cy="577.2" r="5" fill="#087462"/>
+<circle cx="676.83" cy="577.2" r="5" fill="#087462"/>
+<text x="1006" y="582.2" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.8012</text>
+<text x="30" y="608.8" text-anchor="start" font-size="15" font-weight="600" fill="#087462">quota-both-A</text>
+<rect x="711.97" y="602.8" width="6.16" height="2" rx="4" fill="#087462"/>
+<circle cx="711.97" cy="603.8" r="5" fill="#087462"/>
+<circle cx="718.13" cy="603.8" r="5" fill="#087462"/>
+<text x="1006" y="608.8" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.8185</text>
+<text x="30" y="635.4000000000001" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">quota-both-A + composition</text>
+<rect x="724.02" y="629.4000000000001" width="9.38" height="2" rx="4" fill="#a55a0c"/>
+<circle cx="724.02" cy="630.4000000000001" r="5" fill="#a55a0c"/>
+<circle cx="733.4" cy="630.4000000000001" r="5" fill="#a55a0c"/>
+<text x="1006" y="635.4000000000001" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.8227</text>
+<text x="30" y="662.0" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">ro70-both-A + composition</text>
+<rect x="729.1" y="656.0" width="0.15" height="2" rx="4" fill="#a55a0c"/>
+<circle cx="729.1" cy="657.0" r="5" fill="#a55a0c"/>
+<circle cx="729.25" cy="657.0" r="5" fill="#a55a0c"/>
+<text x="1006" y="662.0" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.8228</text>
+<text x="30" y="688.6" text-anchor="start" font-size="15" font-weight="600" fill="#087462">ro70-both-A</text>
+<rect x="736.12" y="682.6" width="23.47" height="2" rx="4" fill="#087462"/>
+<circle cx="736.12" cy="683.6" r="5" fill="#087462"/>
+<circle cx="759.59" cy="683.6" r="5" fill="#087462"/>
+<text x="1006" y="688.6" text-anchor="end" font-size="15" font-weight="600" fill="#162f43">2.8286</text>
+</svg>

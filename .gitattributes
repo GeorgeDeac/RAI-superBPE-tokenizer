@@ -1,0 +1,11 @@
+* text=auto eol=lf
+src/rai_superbpe/models/** -text -diff
+data/** -text
+data/controls/*/tokenizer.json -diff
+reports/**/*.json -diff
+reports/public.json -diff
+*.md text eol=lf
+*.py text eol=lf
+*.jsonl -text -diff
+*.gz binary
+*.svg text eol=lf

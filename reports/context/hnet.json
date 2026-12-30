@@ -1,0 +1,273 @@
+{
+  "bpe64k_shortconv_s42": {
+    "sha256": "acc18c66ad78762bc7e4db08f30e3f7d01ba601af764c7de15ef34145e8481b4",
+    "comparison": {
+      "clean": {
+        "bpb": 0.9968,
+        "published_bpb": 0.9968,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "plain": {
+        "bpb": 1.4513,
+        "published_bpb": 1.4512,
+        "delta_bpb": 0.0001,
+        "fields_different": [
+          "bpb",
+          "nats_per_byte"
+        ]
+      },
+      "cedilla": {
+        "bpb": 0.9968,
+        "published_bpb": 0.9968,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "typo": {
+        "bpb": 1.1706,
+        "published_bpb": 1.1706,
+        "delta_bpb": 0.0,
+        "fields_different": []
+      }
+    },
+    "control_bpb": {
+      "normalized_clean": 0.9968,
+      "replace_marker_by_two_newlines": 1.0136,
+      "normalized_cedilla": 0.9968,
+      "remove_marker": 1.0136
+    }
+  },
+  "bpe64k_shortconv_s43": {
+    "sha256": "b56c9fc8cf4db8e1f6a033a72f892c4a8599cf52492945cb13f0e493915b8ca1",
+    "comparison": {
+      "clean": {
+        "bpb": 0.9916,
+        "published_bpb": 0.9916,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "plain": {
+        "bpb": 1.4299,
+        "published_bpb": 1.4299,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "cedilla": {
+        "bpb": 0.9916,
+        "published_bpb": 0.9916,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "typo": {
+        "bpb": 1.1656,
+        "published_bpb": 1.1656,
+        "delta_bpb": 0.0,
+        "fields_different": []
+      }
+    },
+    "control_bpb": {
+      "normalized_clean": 0.9916,
+      "replace_marker_by_two_newlines": 1.0071,
+      "normalized_cedilla": 0.9916,
+      "remove_marker": 1.0079
+    }
+  },
+  "hnet_dynamic_s42": {
+    "sha256": "8be6ebc56a87b10a73c41e35d1525a162d6791eff68b5f9bb5860801b9ccb4cd",
+    "comparison": {
+      "clean": {
+        "bpb": 1.1531,
+        "published_bpb": 1.1532,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      },
+      "plain": {
+        "bpb": 1.5432,
+        "published_bpb": 1.5432,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      },
+      "cedilla": {
+        "bpb": 1.7134,
+        "published_bpb": 1.7135,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "bpic",
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      },
+      "typo": {
+        "bpb": 1.2998,
+        "published_bpb": 1.2999,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      }
+    },
+    "control_bpb": {
+      "normalized_clean": 1.1531,
+      "replace_marker_by_two_newlines": 1.17,
+      "normalized_cedilla": 1.1531,
+      "remove_marker": 1.1744
+    }
+  },
+  "hnet_dynamic_s43": {
+    "sha256": "c1729cef028be65fd70a6a69ac8c96a0488b2a02cd4f75558f98ba999d230a3c",
+    "comparison": {
+      "clean": {
+        "bpb": 1.181,
+        "published_bpb": 1.181,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "bpic",
+          "mid_utf8_split_pct"
+        ]
+      },
+      "plain": {
+        "bpb": 1.5807,
+        "published_bpb": 1.5807,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      },
+      "cedilla": {
+        "bpb": 1.7403,
+        "published_bpb": 1.7403,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "bpic",
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      },
+      "typo": {
+        "bpb": 1.3272,
+        "published_bpb": 1.3272,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "bpic",
+          "mid_utf8_split_pct",
+          "nats_per_byte"
+        ]
+      }
+    },
+    "control_bpb": {
+      "normalized_clean": 1.181,
+      "replace_marker_by_two_newlines": 1.2019,
+      "normalized_cedilla": 1.181,
+      "remove_marker": 1.205
+    }
+  },
+  "hnet_pool_s42": {
+    "sha256": "956e8795a5f97d46d0b63d5725aa04e6ce47c79e2b60f65fe88a915e2abe7fd1",
+    "comparison": {
+      "clean": {
+        "bpb": 1.2246,
+        "published_bpb": 1.2246,
+        "delta_bpb": 0.0,
+        "fields_different": []
+      },
+      "plain": {
+        "bpb": 1.7034,
+        "published_bpb": 1.7035,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "nats_per_byte"
+        ]
+      },
+      "cedilla": {
+        "bpb": 1.7946,
+        "published_bpb": 1.7946,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "typo": {
+        "bpb": 1.3698,
+        "published_bpb": 1.3698,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      }
+    },
+    "control_bpb": {
+      "normalized_clean": 1.2246,
+      "replace_marker_by_two_newlines": 1.2516,
+      "normalized_cedilla": 1.2246,
+      "remove_marker": 1.2527
+    }
+  },
+  "hnet_space_s42": {
+    "sha256": "f082c8deaa9f1bb4e866435d3d62bebc9d5de8615b887b64a97f5dba8b4b40ba",
+    "comparison": {
+      "clean": {
+        "bpb": 1.1562,
+        "published_bpb": 1.1563,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "nats_per_byte"
+        ]
+      },
+      "plain": {
+        "bpb": 1.5442,
+        "published_bpb": 1.5443,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "nats_per_byte"
+        ]
+      },
+      "cedilla": {
+        "bpb": 1.7045,
+        "published_bpb": 1.7045,
+        "delta_bpb": 0.0,
+        "fields_different": [
+          "nats_per_byte"
+        ]
+      },
+      "typo": {
+        "bpb": 1.3037,
+        "published_bpb": 1.3038,
+        "delta_bpb": -0.0001,
+        "fields_different": [
+          "bpb",
+          "nats_per_byte"
+        ]
+      }
+    },
+    "control_bpb": {
+      "normalized_clean": 1.1562,
+      "replace_marker_by_two_newlines": 1.1802,
+      "normalized_cedilla": 1.1562,
+      "remove_marker": 1.1814
+    }
+  }
+}

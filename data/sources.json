@@ -1,0 +1,42 @@
+{
+  "rai": {
+    "url": "https://github.com/pax-k/rai.git",
+    "commit": "16431bd151066d091f3fdf2b36875141c19779f5"
+  },
+  "rai-150m-base": {
+    "url": "https://huggingface.co/rai-llm/rai-150m-base",
+    "commit": "9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a"
+  },
+  "rai-300m-ro-base": {
+    "url": "https://huggingface.co/ursuciprian/rai-300m-ro-base",
+    "commit": "854eb2ee9c4a34e61dc829d430b230149c413677"
+  },
+  "rai-diacritics-108": {
+    "url": "https://huggingface.co/datasets/ursuciprian/rai-diacritics-108",
+    "commit": "373d9a9c518624bf33efd90c04e20ca8c3d2a75f"
+  },
+  "rai-eval-results": {
+    "url": "https://huggingface.co/datasets/rai-llm/rai-eval-results",
+    "commit": "22296ff63029a6cbfbfd377a44d460184a32d81f"
+  },
+  "rai-hnet-ro-byte-ablation": {
+    "url": "https://huggingface.co/ursuciprian/rai-hnet-ro-byte-ablation",
+    "commit": "bddd5cc4a384beb31c40c22cf8bebed35ec78ac8"
+  },
+  "rai-lab": {
+    "url": "https://github.com/ursuciprian/rai-lab.git",
+    "commit": "e4485c861e30e808355e2a3860c5dc68e41a0b99"
+  },
+  "rai-tokenizer-demo": {
+    "url": "https://huggingface.co/spaces/rai-llm/rai-tokenizer-demo",
+    "commit": "7ee5d9b55265ee5c731c4edc4888971a9ea621c7"
+  },
+  "ro-leaderboard": {
+    "url": "https://huggingface.co/spaces/rai-llm/ro-leaderboard",
+    "commit": "1f68e60eb00adb3cde81c7cd727e8f1dccf7138a"
+  },
+  "UD_Romanian-RRT": {
+    "url": "https://github.com/UniversalDependencies/UD_Romanian-RRT.git",
+    "commit": "806266ab15439eee0c195779adc315f0cf6fc93a"
+  }
+}

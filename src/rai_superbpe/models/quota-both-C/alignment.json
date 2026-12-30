@@ -1,0 +1,45 @@
+{
+  "shared": 78271,
+  "replaced": 17729,
+  "rules_sha256": "e4a1347d62db0ce788157ce749b0c8f83d070a80d3bd3a8c33931aa7c04efd3c",
+  "permutation_sha256": "eb8c79a04f431ae8fe0ecb124ff1934685971673413c4d12401fbdeaa6ce2611",
+  "reference_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+  "verified": {
+    "wiki": {
+      "docs": 2759,
+      "tokens": 1101840
+    },
+    "books": {
+      "docs": 235,
+      "tokens": 432426
+    },
+    "legal": {
+      "docs": 132,
+      "tokens": 734961
+    },
+    "web": {
+      "docs": 1526,
+      "tokens": 898765
+    },
+    "en": {
+      "docs": 230,
+      "tokens": 187026
+    },
+    "code": {
+      "docs": 299,
+      "tokens": 267719
+    },
+    "maths": {
+      "docs": 195,
+      "tokens": 250527
+    },
+    "legal_collapsed": {
+      "docs": 132,
+      "tokens": 699543
+    },
+    "literals": {
+      "docs": 1,
+      "tokens": 984
+    }
+  }
+}

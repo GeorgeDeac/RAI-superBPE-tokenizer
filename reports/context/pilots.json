@@ -1,0 +1,22 @@
+{
+  "regex": {
+    "train_chars": 11998121,
+    "train_docs": 3178,
+    "excludes_at_least_first_docs": 7568,
+    "rejected_overlap_or_duplicate": 4066,
+    "shuffle_seed": 42,
+    "train_sha256": "625c2b36aaa411f965af35673be29b1cc7f8c517d2b278a0f8e44c02a9bcccbc",
+    "vocab": 32000,
+    "tokenizers": "0.23.3"
+  },
+  "regex96": {
+    "train_chars": 59940413,
+    "train_docs": 14959,
+    "excludes_at_least_first_docs": 7568,
+    "rejected_overlap_or_duplicate": 19778,
+    "shuffle_seed": 42,
+    "train_sha256": "6d3153dc60cfd351c713cc64759f9e948548f32444543abe0250860967c4aae3",
+    "vocab": 96000,
+    "tokenizers": "0.23.3"
+  }
+}

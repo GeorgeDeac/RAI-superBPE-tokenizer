@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "tolerance": 0.001,
+  "target": {
+    "ro_web": 1300000000,
+    "en_edu": 400000000,
+    "code": 200000000,
+    "maths": 100000000
+  },
+  "actual": {
+    "code": 199803484,
+    "ro_web": 1298713852,
+    "en_edu": 399601801,
+    "maths": 99901984
+  },
+  "documents": {
+    "code": 19701,
+    "ro_web": 391978,
+    "en_edu": 83940,
+    "maths": 19619
+  },
+  "oversize_skipped": {
+    "maths": 1
+  },
+  "duplicate_skipped": {
+    "en_edu": 79,
+    "ro_web": 12
+  },
+  "selected_ordered_digests": {
+    "ro_web": "c83d0eb7840dea12e9a906971915b62791d9ef502aa73f55d7e4564b4802c627",
+    "en_edu": "004372001d9b3c99397192c834afd624fa555782d77b43b878a360f0625d7170",
+    "code": "0cdddf0949f62139914a7a1e9285b3fa88c871cb89f63b0884c09f27fbc896a5",
+    "maths": "80a425cda1615f7b39485e9f3aed3daeb7ee9349ea95a1f87b1097431de73931"
+  },
+  "sha256": "0e68e7b0350f54d970391f42753ec448a0f231bb6569c50050070f3dd43caa15",
+  "additional_holdouts": {
+    "code.jsonl": "e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845",
+    "maths.jsonl": "86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266"
+  },
+  "dropped_docs": {
+    "code": 1790,
+    "en_edu": 153,
+    "maths": 3257,
+    "ro_web": 77
+  },
+  "dropped_chars": {
+    "code": 22305141,
+    "en_edu": 777155,
+    "maths": 19007835,
+    "ro_web": 609947
+  },
+  "parts_sha256": "176064abe58bc9be802a4ac82e5b466da76961dadc46da21255627972a857d5e"
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rai-superbpe"
+version = "1.0.0"
+description = "Romanian byte-level BPE, cross-word SuperBPE and exact append-only tokenization"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+dependencies = ["tokenizers==0.23.3"]
+
+[project.optional-dependencies]
+bench = ["numpy>=1.26"]
+test = ["pytest>=8", "hypothesis>=6", "numpy>=1.26"]
+native = ["Cython>=3.0", "setuptools>=75"]
+lm = ["torch>=2.6", "transformers>=5.27,<6", "safetensors>=0.5", "numpy>=1.26"]
+
+[project.scripts]
+rai-superbpe = "rai_superbpe.__main__:main"
+rai-train = "rai_superbpe.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+rai_superbpe = ["*.json", "*.jinja", "models/*/*.json", "models/*/*.tsv", "_native/*.pyx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

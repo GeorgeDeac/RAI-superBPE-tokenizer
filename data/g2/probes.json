@@ -1,0 +1,329 @@
+{
+  "domain_corpus": {
+    "news_economy": [
+      "Banca Națională a României a menținut rata dobânzii de politică monetară și a publicat noua prognoză trimestrială privind inflația, subliniind evoluția cererii interne și absorbția fondurilor europene.",
+      "Indicele de Referință pentru Creditele Consumatorilor (IRCC) rămâne principalul reper pentru creditele ipotecare noi în lei, în timp ce titlurile de stat Fidelis listate la Bursa de Valori București au atras subscrieri record.",
+      "Exporturile industriei auto și ale sectorului de servicii IT au compensat parțial deficitul comercial în ultimele două trimestre, însă investițiile în infrastructura energetică și rutieră rămân prioritare.",
+      "Producția de energie electrică din surse regenerabile și prosumatorii cu panouri fotovoltaice au schimbat profilul curbei de consum în zilele însorite, crescând nevoia de capacități de stocare în baterii.",
+      "Companiile mici și mijlocii au accelerat digitalizarea fluxurilor contabile odată cu adoptarea sistemului național RO e-Factura și a raportărilor periodice prin Spațiul Privat Virtual.",
+      "Portul Constanța și tronsoanele noi de pe Autostrada Moldovei (A7) facilitează conectarea logistică între regiunile țării și coridoarele europene de transport de mărfuri."
+    ],
+    "legislation_admin": [
+      "Constituția României garantează dreptul la protecția vieții intime, familiale și private, iar autoritățile publice au obligația de a asigura accesul neîngrădit al cetățenilor la informațiile de interes public.",
+      "Potrivit Codului Muncii, durata minimă a concediului de odihnă anual plătit este de 20 de zile lucrătoare, iar perioada de probă nu poate depăși 90 de zile calendaristice pentru funcțiile de execuție și 120 de zile pentru funcțiile de conducere.",
+      "Operatorii de date cu caracter personal au obligația legală de a notifica ANSPDCP în termen de 72 de ore de la constatarea unei încălcări a securității datelor, conform prevederilor GDPR.",
+      "În baza OUG nr. 155/2024 privind transpunerea directivei NIS2, entitățile esențiale și importante transmit către DNSC o avertizare timpurie în 24 de ore și o notificare inițială de incident în 72 de ore.",
+      "Termenul general de prescripție extinctivă prevăzut de Codul Civil este de 3 ani, dacă legea nu dispune un alt termen special pentru exercitarea dreptului material la acțiune.",
+      "Legile adoptate de Parlament și promulgate de Președintele României intră în vigoare la 3 zile de la data publicării în Monitorul Oficial al României, Partea I, sau la o dată ulterioară menționată expres."
+    ],
+    "forums_romgleza": [
+      "Salutare tuturor! Am făcut azi un benchmark rapid pe vLLM cu FP8 și Prefix Caching, iar latența TTFT a scăzut serios când refolosim același system prompt pe 16 cereri concurente.",
+      "Sincer, dacă facem fine-tuning pe un dataset SFT curat în română fără PII și fără duplicate, merită să verificăm înainte dacă tokenizerul nu fragmentează diacriticele și cliticele cu cratimă.",
+      "Știe cineva care e deadline-ul exact pentru upload XML în RO e-Factura B2B și dacă certificatul calificat eIDAS merge din prima în SPV fără erori de browser?",
+      "Am testat două modele de embeddings pentru pipeline-ul nostru de RAG juridic: când userii scriu fără diacritice sau în romgleză, unele modele pierd surprinzător de mult pe Recall@1.",
+      "Nu-și mai bate nimeni capul cu deploy manual când putem urca un proxy ușor în fața serverului de inferență care face redactare deterministă pentru CNP, IBAN și telefon în sub o milisecundă.",
+      "Hai să punem toate rezultatele într-un tabel reproductibil pe GitHub ca să luăm decizia pe date reale pentru ședința de luni, nu pe impresii sau presupuneri."
+    ],
+    "literature_classic": [
+      "A fost odată ca niciodată, pe plaiurile Moldovei și ale Bucovinei, unde pădurile bătrâne de brad se oglindeau în apele repezi ale Bistriței, iar oamenii păstrau din bătrâni graiul limpede și poveștile satului.",
+      "În serile liniștite de toamnă, când vântul foșnea prin frunzele uscate de tei și luminile orașului se aprindeau încet de-a lungul Dâmboviței, gândurile călătorului se întorceau mereu către locurile copilăriei.",
+      "Fiecare generație își caută propria voce în cărțile vechi și noi, descoperind că nuanțele unei limbi trăiesc în rostirea curată a sunetelor, în ritmul frazei și în precizia fiecărui cuvânt ales.",
+      "De pe crestele înalte ale Munților Făgăraș, privirea cuprinde văile adânci și satele risipite printre dealuri, într-o liniște neclintită ce pare să lege trecutul îndepărtat de prezent.",
+      "Într-o lume grăbită și plină de zgomot, răbdarea meșteșugarului care își șlefuiește lucrarea până la cel mai mic amănunt rămâne o lecție tăcută despre rigoare și respect față de muncă.",
+      "Pe malurile Dunării, acolo unde fluviul își desparte apele spre cele trei brațe ale Deltei, diminețile aduc mireasma stufului ud și zborul neostenit al păsărilor de apă."
+    ]
+  },
+  "cedilla_sentences": [
+    "București, Iași, Brașov, Constanța, Galați și Timișoara sunt centre universitare importante.",
+    "Țara noastră folosește diacriticele corecte cu virgulă dedesubt: ș, Ș, ț și Ț.",
+    "Școala Ardeleană și-a adus o contribuție esențială la modernizarea limbii române.",
+    "Constituționalitatea unei hotărâri guvernamentale este verificată conform procedurilor legale.",
+    "Cetățenii își pot exercita drepturile prin petiții adresate instituțiilor publice.",
+    "În piețele orașului se vând cașcaval, roșii, căpșuni și cireșe proaspete.",
+    "Mașinile noi efectuează prima inspecție tehnică periodică după trei ani de folosință.",
+    "Direcția de Sănătate Publică monitorizează calitatea apei și siguranța alimentară.",
+    "Asociațiile profesionale solicită simplificarea declarațiilor fiscale și transparență.",
+    "Peștera Scărișoara adăpostește unul dintre cele mai mari ghețare subterane din Europa.",
+    "Știința și tehnologia informației sprijină dezvoltarea educației și cercetării românești.",
+    "Președintele instanței a pronunțat soluția motivată în ședință publică.",
+    "Transportatorii rutieri transmit codul UIT înainte de plecarea mașinii în cursă și la controlul poliției.",
+    "Moștenirea culturală și tradițiile satului românesc sunt valorificate în muzeele naționale.",
+    "Soluțiile de criptare protejează confidențialitatea comunicațiilor și integritatea datelor.",
+    "Protecția mediului și împădurirea versanților reduc riscul alunecărilor de teren."
+  ],
+  "clitics_30": [
+    "și-a",
+    "mi-l",
+    "ți-o",
+    "nu-și",
+    "s-au",
+    "n-ar",
+    "l-am",
+    "într-adevăr",
+    "dintr-un",
+    "printr-o",
+    "văzându-le",
+    "spune-mi-o",
+    "amintindu-și",
+    "ducându-se",
+    "dându-i-le",
+    "ia-ți",
+    "lasă-mă",
+    "nu-l",
+    "ce-ai",
+    "c-am",
+    "i-ați",
+    "ne-am",
+    "v-ați",
+    "le-ar",
+    "m-aș",
+    "te-ai",
+    "într-însa",
+    "dintr-însul",
+    "purtându-se",
+    "uitându-mă"
+  ],
+  "inflection_paradigms": [
+    [
+      "casă",
+      [
+        "casă",
+        "casa",
+        "casei",
+        "caselor"
+      ]
+    ],
+    [
+      "țară",
+      [
+        "țară",
+        "țara",
+        "țării",
+        "țărilor"
+      ]
+    ],
+    [
+      "constituție",
+      [
+        "constituție",
+        "constituția",
+        "constituției",
+        "constituționalității"
+      ]
+    ],
+    [
+      "învățământ",
+      [
+        "învățământ",
+        "învățământul",
+        "învățământului",
+        "învățămintelor"
+      ]
+    ],
+    [
+      "copil",
+      [
+        "copil",
+        "copilul",
+        "copilului",
+        "copiilor"
+      ]
+    ],
+    [
+      "hotărâre",
+      [
+        "hotărâre",
+        "hotărârea",
+        "hotărârii",
+        "hotărârilor"
+      ]
+    ],
+    [
+      "pădure",
+      [
+        "pădure",
+        "pădurea",
+        "pădurii",
+        "pădurilor"
+      ]
+    ],
+    [
+      "dreptate",
+      [
+        "dreptate",
+        "dreptatea",
+        "dreptății",
+        "dreptăților"
+      ]
+    ],
+    [
+      "românesc",
+      [
+        "românesc",
+        "românească",
+        "românești",
+        "româneștilor"
+      ]
+    ],
+    [
+      "a lucra",
+      [
+        "lucrează",
+        "lucrăm",
+        "lucraserăm",
+        "lucrând"
+      ]
+    ],
+    [
+      "a ști",
+      [
+        "știe",
+        "știm",
+        "știuserăm",
+        "știind"
+      ]
+    ],
+    [
+      "a hotărî",
+      [
+        "hotărăște",
+        "hotărâm",
+        "hotărâserăm",
+        "hotărând"
+      ]
+    ]
+  ],
+  "minimal_pairs_20": [
+    [
+      "fată",
+      "față"
+    ],
+    [
+      "pături",
+      "paturi"
+    ],
+    [
+      "țară",
+      "tară"
+    ],
+    [
+      "măr",
+      "mar"
+    ],
+    [
+      "vară",
+      "vără"
+    ],
+    [
+      "păr",
+      "par"
+    ],
+    [
+      "cânți",
+      "canti"
+    ],
+    [
+      "rău",
+      "rau"
+    ],
+    [
+      "său",
+      "sau"
+    ],
+    [
+      "cât",
+      "cat"
+    ],
+    [
+      "făt",
+      "fat"
+    ],
+    [
+      "bătut",
+      "batut"
+    ],
+    [
+      "păsări",
+      "pasari"
+    ],
+    [
+      "mână",
+      "mana"
+    ],
+    [
+      "țânțar",
+      "tantar"
+    ],
+    [
+      "școală",
+      "scoala"
+    ],
+    [
+      "pește",
+      "peste"
+    ],
+    [
+      "coș",
+      "cos"
+    ],
+    [
+      "moș",
+      "mos"
+    ],
+    [
+      "fața",
+      "fata"
+    ]
+  ],
+  "context_sentences": [
+    "Ana și-a găsit caietul și mi-l aduce mâine.",
+    "Dacă vrei cartea, ți-o trimit prin poștă.",
+    "Matei nu-și amintește unde s-au întâlnit prima dată.",
+    "Poate că n-ar fi plecat dacă l-am fi rugat să rămână.",
+    "Era într-adevăr o fotografie dintr-un album vechi.",
+    "Am intrat printr-o poartă mică și am zâmbit văzându-le pe fete.",
+    "Dacă ai o idee, spune-mi-o acum.",
+    "El a zâmbit amintindu-și de bunici.",
+    "A ieșit în grabă, ducându-se spre gară.",
+    "A strâns cheile, dându-i-le apoi vecinei.",
+    "Te rog, ia-ți haina și lasă-mă să încui ușa.",
+    "Mai bine nu-l întreba ce-ai pierdut.",
+    "Cred c-am înțeles de ce i-ați scris.",
+    "Noi ne-am întors devreme, dar voi v-ați oprit la han.",
+    "Dacă le-ar plăcea muntele, m-aș duce cu ei.",
+    "Spune de ce te-ai răzgândit.",
+    "A deschis lada și a găsit într-însa un vas de lut.",
+    "A luat vasul și a turnat apă dintr-însul în cană.",
+    "A câștigat încrederea tuturor purtându-se frumos.",
+    "Am observat greșeala uitându-mă la hartă.",
+    "Am găsit o casă de vânzare, chiar lângă casa bunicilor.",
+    "Acoperișul casei semăna cu al caselor din vale.",
+    "Am vizitat o țară vecină înainte de a reveni în țara natală.",
+    "În nordul țării se întâlnesc granițele celor trei țări.",
+    "Reprezentanții țărilor vecine au sosit ieri.",
+    "Statul avea deja o constituție când s-a redactat constituția actuală.",
+    "Textul constituției prevede controlul constituționalității legilor.",
+    "Reforma din învățământ a schimbat învățământul primar.",
+    "Istoria învățământului merită studiată în lumina învățămintelor trecutului.",
+    "Un copil a deschis ușa, iar copilul de lângă el a intrat.",
+    "I-am citit copilului o poveste din cartea preferată a copiilor mei.",
+    "Comisia a luat o hotărâre și a publicat hotărârea în aceeași zi.",
+    "Textul hotărârii apare în registrul hotărârilor locale.",
+    "Dincolo de o pădure de fag începe pădurea de brad.",
+    "La marginea pădurii era un panou despre protecția pădurilor de munte.",
+    "Ei cereau dreptate și credeau că dreptatea va învinge.",
+    "În numele dreptății, cronicarul cerea restabilirea vechilor dreptăți.",
+    "În arhivă se păstrează o listă a dreptăților acordate târgului.",
+    "Am tradus un basm românesc și o legendă românească în franceză.",
+    "Expoziția de costume românești era dedicată româneștilor meleaguri.",
+    "Maria lucrează la muzeu, iar noi lucrăm la bibliotecă.",
+    "Înainte de mutare lucraserăm împreună ani întregi.",
+    "Am învățat meseria lucrând alături de ea.",
+    "El știe traseul, iar noi știm ora plecării.",
+    "Până atunci nu știuserăm nimic despre incident.",
+    "Am plecat liniștiți, știind că suntem în siguranță.",
+    "Gazda hotărăște meniul, iar noi hotărâm ora cinei.",
+    "Cu o zi înainte hotărâserăm să plecăm mai devreme.",
+    "Au încheiat ședința hotărând să voteze luni."
+  ]
+}

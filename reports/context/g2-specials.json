@@ -1,0 +1,300 @@
+[
+  {
+    "name": "bpe-64k-ro70",
+    "words": 704,
+    "default": {
+      "clitics": 2.533333333333333,
+      "inflections": 2.6458333333333335,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 1.3352272727272727
+    },
+    "raw": {
+      "clitics": 2.533333333333333,
+      "inflections": 2.6458333333333335,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 1.3352272727272727
+    },
+    "space": {
+      "clitics": 2.2666666666666666,
+      "inflections": 1.3958333333333333,
+      "first_id_proxy_pct": 8.333333333333332
+    },
+    "sample_default": [
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "bpe-96k-ro70",
+    "words": 704,
+    "default": {
+      "clitics": 2.533333333333333,
+      "inflections": 2.4791666666666665,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 1.2784090909090908
+    },
+    "raw": {
+      "clitics": 2.533333333333333,
+      "inflections": 2.4791666666666665,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 1.2784090909090908
+    },
+    "space": {
+      "clitics": 2.2,
+      "inflections": 1.3125,
+      "first_id_proxy_pct": 0
+    },
+    "sample_default": [
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "bpe-128k-ro70",
+    "words": 704,
+    "default": {
+      "clitics": 2.4,
+      "inflections": 2.25,
+      "first_id_proxy_pct": 75.0,
+      "tok_per_word": 1.2528409090909092
+    },
+    "raw": {
+      "clitics": 2.4,
+      "inflections": 2.25,
+      "first_id_proxy_pct": 75.0,
+      "tok_per_word": 1.2528409090909092
+    },
+    "space": {
+      "clitics": 2.1666666666666665,
+      "inflections": 1.2916666666666667,
+      "first_id_proxy_pct": 0
+    },
+    "sample_default": [
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "neurograf-80k (raw)",
+    "words": 704,
+    "default": {
+      "clitics": 2.4,
+      "inflections": 2.1875,
+      "first_id_proxy_pct": 75.0,
+      "tok_per_word": 1.3011363636363635
+    },
+    "raw": {
+      "clitics": 2.4,
+      "inflections": 2.1875,
+      "first_id_proxy_pct": 75.0,
+      "tok_per_word": 1.3011363636363635
+    },
+    "space": {
+      "clitics": 2.2,
+      "inflections": 1.2291666666666667,
+      "first_id_proxy_pct": 0
+    },
+    "sample_default": [
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "neurograf-80k (+cedilla fix)",
+    "words": 704,
+    "default": {
+      "clitics": 2.4,
+      "inflections": 2.1875,
+      "first_id_proxy_pct": 75.0,
+      "tok_per_word": 1.3011363636363635
+    },
+    "raw": {
+      "clitics": 2.4,
+      "inflections": 2.1875,
+      "first_id_proxy_pct": 75.0,
+      "tok_per_word": 1.3011363636363635
+    },
+    "space": {
+      "clitics": 2.2,
+      "inflections": 1.2291666666666667,
+      "first_id_proxy_pct": 0
+    },
+    "sample_default": [
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "llama-3.1-128k",
+    "words": 704,
+    "default": {
+      "clitics": 4.566666666666666,
+      "inflections": 5.083333333333333,
+      "first_id_proxy_pct": 100,
+      "tok_per_word": 2.231534090909091
+    },
+    "raw": {
+      "clitics": 3.566666666666667,
+      "inflections": 4.083333333333333,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 2.225852272727273
+    },
+    "space": {
+      "clitics": 3.566666666666667,
+      "inflections": 4.020833333333333,
+      "first_id_proxy_pct": 91.66666666666666
+    },
+    "sample_default": [
+      "<|begin_of_text|>",
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "mistral-tekken-131k",
+    "words": 704,
+    "default": {
+      "clitics": 4.166666666666667,
+      "inflections": 4.270833333333333,
+      "first_id_proxy_pct": 100,
+      "tok_per_word": 1.9360795454545454
+    },
+    "raw": {
+      "clitics": 3.1666666666666665,
+      "inflections": 3.2708333333333335,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 1.9303977272727273
+    },
+    "space": {
+      "clitics": 3.1333333333333333,
+      "inflections": 2.8333333333333335,
+      "first_id_proxy_pct": 83.33333333333334
+    },
+    "sample_default": [
+      "<s>",
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "qwen3-152k",
+    "words": 704,
+    "default": {
+      "clitics": 3.566666666666667,
+      "inflections": 4.083333333333333,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 2.247159090909091
+    },
+    "raw": {
+      "clitics": 3.566666666666667,
+      "inflections": 4.083333333333333,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 2.247159090909091
+    },
+    "space": {
+      "clitics": 3.566666666666667,
+      "inflections": 4.020833333333333,
+      "first_id_proxy_pct": 91.66666666666666
+    },
+    "sample_default": [
+      "ÈĻi",
+      "-a"
+    ],
+    "sample_raw": [
+      "ÈĻi",
+      "-a"
+    ]
+  },
+  {
+    "name": "salamandra-2b-256k",
+    "words": 704,
+    "default": {
+      "clitics": 4.466666666666667,
+      "inflections": 2.8333333333333335,
+      "first_id_proxy_pct": 100,
+      "tok_per_word": 1.6122159090909092
+    },
+    "raw": {
+      "clitics": 3.466666666666667,
+      "inflections": 1.8333333333333333,
+      "first_id_proxy_pct": 33.33333333333333,
+      "tok_per_word": 1.6065340909090908
+    },
+    "space": {
+      "clitics": 3.466666666666667,
+      "inflections": 1.8333333333333333,
+      "first_id_proxy_pct": 33.33333333333333
+    },
+    "sample_default": [
+      "<s>",
+      "▁și",
+      "-",
+      "a"
+    ],
+    "sample_raw": [
+      "▁și",
+      "-",
+      "a"
+    ]
+  },
+  {
+    "name": "gemma-2-256k",
+    "words": 704,
+    "default": {
+      "clitics": 4.9,
+      "inflections": 4.020833333333333,
+      "first_id_proxy_pct": 100,
+      "tok_per_word": 1.8394886363636365
+    },
+    "raw": {
+      "clitics": 3.9,
+      "inflections": 3.0208333333333335,
+      "first_id_proxy_pct": 91.66666666666666,
+      "tok_per_word": 1.8338068181818181
+    },
+    "space": {
+      "clitics": 3.8,
+      "inflections": 2.7083333333333335,
+      "first_id_proxy_pct": 83.33333333333334
+    },
+    "sample_default": [
+      "<bos>",
+      "și",
+      "-",
+      "a"
+    ],
+    "sample_raw": [
+      "și",
+      "-",
+      "a"
+    ]
+  }
+]

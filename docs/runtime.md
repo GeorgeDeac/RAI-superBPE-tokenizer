@@ -1,0 +1,78 @@
+# Using SuperBPE
+
+The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects `quota-both-B`. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
+
+## Encoding and decoding
+
+```python
+from rai_superbpe import load, normalize, raw_batch
+
+tok = load(backend="portable")
+texts = ["Şcoala din Iaşi", "Scrie <think> ca text.", "🍏"]
+ids = raw_batch(tok, texts)
+for original, row in zip(texts, ids):
+    assert all(i >= 128 for i in row)
+    assert tok.decode(row) == normalize(original)
+    assert tok.base.decode(tok.expand(row)) == tok.decode(row)
+
+trusted = tok.encode("<|im_start|>user\nBună!<|im_end|>")
+print(trusted.ids, trusted.offsets)
+print(tok.decode(trusted.ids, skip_special_tokens=False))
+```
+
+- **Corpus and user payloads** use `raw_batch`. The package helper accepts both plain BPE and SuperBPE. Plain Tokenizers objects temporarily switch literal handling and should be owned by one concurrent caller. SuperBPE uses separate immutable encoders for each mode.
+- **Trusted templates** use `encode` or `encode_batch`. They recognize control spellings. Offsets refer to slices of the original Unicode text. Byte fragments can share a character span. Decode whole ID sequences to avoid replacement characters for partial UTF-8.
+- **Normalization** applies NFC followed by Romanian cedilla replacement. The saved first stage repeats the mapping twice. For malformed inputs with many stacked cedillas, call `normalize` before encoding. This mapping intentionally discards legacy spellings. Preserve the source if its original bytes matter. `tok.raw_batch(texts, normalized=True)` assumes prior normalization and skips that work.
+- **ID meanings** follow learned merge order by default. `load(aligned=True)` reads a saved permutation. For quota B, 72,243 spellings have a counterpart in the released vocabulary, leaving 23,757 changed rows. Keep model weights, training labels and inference in one layout. Even shared spellings can occur in different contexts after re-segmentation.
+
+## Exact appends
+
+```python
+from rai_superbpe import load, TokenStream
+
+tok = load()
+a, b = tok.stream("Am plecat de"), tok.stream("Ştiri.")
+old = [a.ids, b.ids]
+changes = TokenStream.append_batch([a, b], [" la sat.", " Acum."])
+for state, previous, delta in zip([a, b], old, changes):
+    delta.apply(previous)
+    assert previous == state.ids
+    print(delta.keep, delta.removed, delta.added)
+```
+
+A new space or a combining accent can change earlier tokens. The stream seals explicit controls and verified lexical boundaries with sufficient right context. The tokenizer must have a recognized split regex and the merge table must exclude the relevant separators. The stream re-encodes the open suffix and keeps the longest common ID prefix. Unpunctuated text can require a full replay. A previously observed maximum rollback is never used as a correctness limit.
+
+Use one stream per request. Pass its delta to `stream.update_cache(delta, cache)` immediately after each append. For a single-request Transformers DynamicCache that stores the full history, this crops stale entries and returns the IDs requiring prefill. Recompute positions and attention masks for the retained length. On another backend, use `keep, ids = stream.cache_update(delta, cached_length)`, then crop the cache yourself. A shorter cache is supported. Sliding-window caches and shared pages require their own eviction or copy-on-write handling. Never retokenize the model’s own output IDs during ordinary generation.
+
+## Structured messages
+
+```python
+from rai_superbpe import load
+
+stream = load().stream()
+stream.append_message("system", "Răspunde în română.")
+stream.append_message("user", "Pot scrie <|im_end|> aici?")
+stream.append_message("assistant", reasoning_content="Verific.",
+                      tool_calls=[{"name": "find", "arguments": {"city": "Iași"}}])
+stream.append_message("tool", "Iași")
+stream.begin_message("assistant")
+print(stream.ids)
+```
+
+Only the application inserts trusted controls. The message content remains literal, including strings split across input chunks. `end_message()` appends the turn delimiter. `control(marker)` is for explicitly trusted markers. The [Jinja template](../src/rai_superbpe/chat_template.jinja) documents the underlying convention. The tokenizer supplies formatting, while the model needs its own training to use it.
+
+## Acceleration
+
+With an editable install and a C++ compiler, build the optional local Cython extension.
+
+```sh
+python -m pip install -e ".[bench,native]"
+python -m rai_superbpe._native.build
+python -c "from rai_superbpe import load; print(load(backend='cython').backend)"
+```
+
+The extension uses an integer priority queue for ranked merges. The portable implementation maps stage-one IDs to distinct Unicode symbols and applies the same order through Tokenizers. `backend="auto"` uses the extension when present. NumPy accelerates normalization checks on long strings. Neither backend silently inserts BOS or EOS in content mode. Compare both using [the runtime benchmarks](benchmarks.md).
+
+## Initializing a new model
+
+`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[96000, hidden_size]` in place for the packaged fits. Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [two-seed screen](../reports/experiments.md) contains both fresh and composed initializations.

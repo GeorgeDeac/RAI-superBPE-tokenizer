@@ -1,0 +1,72 @@
+"""Romanian BPE and SuperBPE. All shipped models are local and versioned."""
+import json
+from pathlib import Path
+
+from tokenizers import Tokenizer
+
+from .runtime import SuperBPE, _sha
+from .stream import TokenStream, TokenDelta
+from .text import normalize
+
+__all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
+           "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch"]
+DEFAULT = "quota-both-B"
+_ROOT = Path(__file__).resolve().parent
+MODELS = _ROOT / "models"
+EXTERNAL = json.loads((_ROOT / "external.json").read_bytes())
+_CHECKS = json.loads((_ROOT / "checksums.json").read_bytes())
+_NAMES = sorted({key.split("/")[0] for key in _CHECKS})
+
+
+def available():
+    """Names bundled in the installed package. No Internet or local cache required."""
+    return _NAMES.copy()
+
+
+def load_path(path, *, aligned=False, backend="auto"):
+    """Read an explicit training output folder or a single BPE tokenizer.json."""
+    path = Path(path)
+    if path.is_dir() and (path / "stage1.json").is_file():
+        return SuperBPE(path, aligned=aligned, backend=backend)
+    if aligned or backend != "auto":
+        raise ValueError("ID alignment and selectable backends require SuperBPE")
+    if path.is_dir():
+        path = path / "tokenizer.json"
+    return Tokenizer.from_file(str(path))
+
+
+def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
+    """Load a verified named model. External tokenizers must be supplied locally."""
+    if name == "bpe-96k-ro70":
+        name = "ro70-baseline"
+    name = name.removesuffix("-BPE")
+    if name in _NAMES:
+        path = MODELS / name
+        for key, digest in _CHECKS.items():
+            if key.startswith(name + "/") and _sha(MODELS / key) != digest:
+                raise ValueError(f"SHA-256 mismatch for {key}")
+    elif name in EXTERNAL:
+        if external_dir is None:
+            raise ValueError(f"Supply external_dir containing {name}/tokenizer.json")
+        path = Path(external_dir) / name / "tokenizer.json"
+        if _sha(path) != EXTERNAL[name]["sha256"]:
+            raise ValueError(f"SHA-256 mismatch for {name}")
+    else:
+        raise KeyError(f"Unknown model {name!r}. See available() or use load_path(path).")
+    return load_path(path, aligned=aligned, backend=backend)
+
+
+def raw_batch(tokenizer, texts):
+    """Encode untrusted content with either implementation, without inserted controls.
+
+    For a plain tokenizers.Tokenizer use one instance per concurrent caller.
+    SuperBPE maintains an independent literal encoder and can be shared.
+    """
+    if isinstance(tokenizer, SuperBPE):
+        return tokenizer.raw_batch(texts)
+    previous = tokenizer.encode_special_tokens
+    try:
+        tokenizer.encode_special_tokens = True
+        return [e.ids for e in tokenizer.encode_batch_fast(texts, add_special_tokens=False)]
+    finally:
+        tokenizer.encode_special_tokens = previous

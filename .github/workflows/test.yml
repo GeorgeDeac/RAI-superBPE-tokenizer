@@ -1,0 +1,23 @@
+name: Package and benchmark checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    env:
+      RAYON_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[test,native]"
+      - if: matrix.python == '3.12'
+        run: python -m rai_superbpe._native.build
+      - run: python -m pytest -q
+      - run: python -m benchmarks.public --check --models quota-both-A quota-both-B ro70-baseline
+      - run: python -m benchmarks.report --check

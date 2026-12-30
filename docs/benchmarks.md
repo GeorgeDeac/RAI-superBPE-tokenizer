@@ -1,0 +1,173 @@
+# Runtime and language-model benchmarks
+
+Run these commands from the repository root with Python 3.11 or newer. The checkout
+contains the drivers, tokenizer bundles and public Romanian documents. The drivers
+do not download data or weights.
+
+```sh
+python -m pip install -e ".[bench]"
+python -m benchmarks.runtime cpu streaming --smoke
+python -m benchmarks.runtime project --models ro70-baseline quota-both-B --cuda-json reports/experiment/cuda.json
+```
+
+The first benchmark checks encoding, decoding and incremental appends. The second
+recounts tokens on all 3,126 public documents and combines them with **archived**
+GPU timings. Both run without PyTorch. The optional Cython backend can be built
+with a C++ compiler, `python -m pip install -e ".[native]"` and
+`python -m rai_superbpe._native.build`. The timing report records the selected
+backend. Without the extension, SuperBPE uses the portable implementation.
+
+For the proxy, install a PyTorch build for your platform and Safetensors. The
+CUDA benchmark needs a BF16-capable NVIDIA GPU and a compatible PyTorch build.
+
+```sh
+python -m pip install "torch>=2.6" "safetensors>=0.5"
+python -m benchmarks.proxy --smoke --compose
+python -m benchmarks.runtime cuda --smoke
+python -m benchmarks.proxy --smoke --compose --device cuda --out out/smoke-gpu
+```
+
+The first proxy command runs on CPU. It uses two built-in training texts, one
+step, one decoder layer, 64-byte windows and seed 42. The GPU smoke test times
+one tiny shape. Smoke results check execution and have no model-quality or
+throughput interpretation. To run the regression tests, install `.[test]` and
+run `python -m pytest -q tests/test_benchmarks.py`. The proxy integration test
+skips when the optional model dependencies are missing.
+
+## What the reports cover
+
+Fresh results go under `out/benchmarks/` or `out/smoke/`. Use `--out DIR` to
+keep runs separate. [reports/experiment](../reports/experiment/) contains the
+historical experiment. Its CPU results used six Rayon workers and the Cython
+backend for SuperBPE. Its CUDA trials ran on an RTX 3090 with PyTorch
+2.8.0+cu126. The original training documents, web, English, code and maths
+samples and proxy checkpoints are absent from this distribution. File names
+in the historical proxy report identify the original runs.
+
+The default public domains are `wiki`, `books` and `legal`. Text goes through
+the package's Romanian normalization. The optional `--extra-domains DIR`
+reads local UTF-8 JSONL files named `web.jsonl`, `en.jsonl`, `code.jsonl` and
+`maths.jsonl` when present. Each line needs a nonempty `text` or `t` string.
+Streaming and the proxy use only the web supplement. Input order matters.
+Changing the corpus changes the sampled windows and aggregate rates.
+
+## CPU and streaming
+
+```sh
+python -m benchmarks.runtime cpu streaming --models quota-both quota-both-B ro70-baseline-A
+python -m benchmarks.runtime cpu streaming --extra-domains data/local/eval --out out/extended
+```
+
+Omit `--models` to use four BPE parents and their 12 SuperBPE variants.
+Report keys retain the historical `-BPE` suffix for those four parents.
+`A`, `B` and `C` retain 64k, 80k and 88k stage-one IDs respectively.
+
+* **CPU** takes complete documents through the first 200,000 UTF-8 bytes
+  per domain and adds a legal-text view with repeated horizontal spaces
+  collapsed. It shuffles model order with seed 42 and method order with
+  seed 277, discards one warm-up and keeps five measurements per method.
+  Every timed result must equal the reference IDs or decoded input.
+  `cpu.json` holds per-domain traces. `runtime.json` divides total decimal MB
+  by the sum of domain median seconds. Set `RAYON_NUM_THREADS` before launch
+  to override the default of six workers.
+* **Methods** compare the active backend with the portable offset-tracking
+  encoder and expansion decoder (`original`), portable raw IDs (`portable`)
+  and raw IDs with normalization skipped on pre-normalized inputs
+  (`normalized`). The historical BPE control uses `encode_batch` with
+  literal control strings. For the package's fast batch API across the
+  broader model catalog, see `python -m benchmarks.throughput --help`.
+* **Streaming** selects up to 512 documents of at least 4,176 characters
+  after a seeded shuffle (232). The public set supplies 442. For each
+  SuperBPE, it compares appending 80 characters to a cached 4,096-character
+  prefix with full encoding. It alternates order, verifies every ID and
+  excludes stream preparation from the timer. `streaming.json` reports
+  median full time divided by median append time, previous and reusable
+  token counts, and median characters re-encoded. This measures tokenizer
+  work only. It does not time transformer KV-cache updates.
+
+## CUDA and projections
+
+```sh
+python -m benchmarks.runtime cuda project --out out/local-gpu
+```
+
+`cuda.json` records three seeds for each fixed shape (150M, 500M and 1B)
+at a padded vocabulary of 98,304. The synthetic BF16 training step uses a
+1,024-token sequence, batch sizes 4, 2 and 1, fused AdamW, two warm-ups and
+12 timed steps. Decode uses a 512-position KV cache, concurrency 1, 4 and 16,
+four warm-ups and 32 timed steps. CUDA events measure the step and head
+forward pass. The historical peak training allocation was 9.3 GB for the
+largest shape. Allow extra device memory for the CUDA runtime and allocator.
+
+The shapes use random IDs and tied weights. Each trial is shared by all
+tokenizers. `project` requires nine successful trials and divides median
+tokens/s by each tokenizer's tokens per whitespace-delimited word. The
+`lab` ratio uses eight fixed paragraphs and four-decimal rounding. The
+`public` ratio uses full-precision pooled counts. `projection-inputs.json`
+records the GPU, timing file hash and ratios. `projection.json` contains
+**estimated words/s**, excluding tokenizer time. Use `--cuda-json` to choose
+an existing timing file explicitly.
+
+## Equal-byte language-model proxy
+
+Provide an independent Romanian training JSONL file with at least 4,096
+usable, unique windows. Keep training documents disjoint from evaluation.
+The sampler rejects exact window duplicates and exact held-out matches,
+but cannot detect all document overlap. A full run defaults to CUDA.
+`--device cpu` uses FP32 and can be slow.
+
+```sh
+python -m benchmarks.proxy --train data/local/train.jsonl --compose --out out/pair
+python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/local/eval --check-inputs
+python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/local/eval --matrix --out out/matrix
+```
+
+The first command compares `quota-both`, `quota-both-B` and its composed
+initialization on the public domains. Use `--models` and `--seeds` to select
+another subset. The second command checks the sampled counts, byte totals
+and SHA-256 digests against [the original inputs](../reports/experiment/proxy.json)
+and exits before building a model. It only succeeds with matching historical
+training and web inputs. The last command starts **44 training runs** by
+default, using seeds 42 and 73 for 16 standard models and six composed
+variants of the `-both` families. Allow about 5 GB for checkpoints.
+
+1. Seed 127 selects 64 documents per domain and a character offset per
+   document. Each window is capped at 384 UTF-8 bytes, dropping an incomplete
+   trailing character. The plain view strips Romanian diacritics. Training
+   takes the first 4,096 accepted windows of at least 350 bytes. All variants
+   receive the same windows in the same order. Their token counts can differ.
+2. Each fresh decoder has 27,724,544 parameters, a 96,000-row tied embedding,
+   four layers, width 256, four query heads, two KV heads and a 768-wide
+   SwiGLU. It uses RoPE, RMSNorm and query/key normalization. Composition
+   initializes a merged row as 0.8 times the sum of its stage-one rows divided
+   by the square root of the part count, plus 0.6 times its random row.
+   The proxy uses the original fit IDs.
+3. AdamW runs 256 batches of 16 with a 20-step warm-up, peak learning rate
+   0.002, 64-step decay, weight decay 0.1 and gradient clipping at 1. CUDA
+   uses BF16 autocast. BOS predicts the first content token. Cross-entropy
+   ignores padding and includes no EOS. Evaluation reloads the Safetensors
+   checkpoint and restores the tied output head.
+4. `proxy.json` reports total held-out bits divided by total UTF-8 bytes
+   (BPB, lower is better), plain-text BPB, and greedy digit-copy and addition
+   probes. Each probe has 64 prompts and six unconstrained generation steps.
+   Per-run summaries retain the rows, sampled-input hashes, training curve
+   and checkpoint digest. Re-running verifies the checkpoint and settings
+   before reuse. Choose a new output directory after changing inputs or code.
+5. Paired comparisons average each window's bits across seeds, then resample
+   matched windows 1,000 times with seed 42. A negative delta favors the
+   candidate. The 95% interval describes variation across windows. It does
+   not measure training-seed uncertainty. Comparisons appear when the
+   corresponding improved BPE, released BPE or uncomposed model is present.
+   This short screen cannot establish downstream quality or full-scale BPB.
+
+## Attribution
+
+The [CUDA helper](../benchmarks/cuda.py) and [proxy decoder](../benchmarks/model.py)
+adapt the timing routine, eight paragraphs and model code from
+[RAI Lab](https://github.com/ursuciprian/rai-lab/tree/e4485c861e30e808355e2a3860c5dc68e41a0b99).
+The literal BPE control and horizontal whitespace rule follow
+[RAI](https://github.com/pax-k/rai/tree/16431bd151066d091f3fdf2b36875141c19779f5)
+(Copyright 2026-2027 rai contributors). Both code sources use the
+[Apache License 2.0](../LICENSE). The [public documents](../data/public/manifest.json)
+come from Romanian Wikipedia and Wikisource contributors under
+[CC BY-SA 4.0](../data/public/LICENSE).

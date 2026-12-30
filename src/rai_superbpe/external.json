@@ -1,0 +1,57 @@
+{
+  "neurograf-80k": {
+    "url": "https://huggingface.co/spaces/rai-llm/rai-tokenizer-demo/resolve/7ee5d9b55265ee5c731c4edc4888971a9ea621c7/tokenizers/neurograf-80k/tokenizer.json",
+    "license_hint": "apache-2.0",
+    "sha256": "61fbd85090b4e263c4b826d965c49625109edc071c4ca8f7c09af534c096d46a"
+  },
+  "rai-300m-bpe-32k": {
+    "url": "https://huggingface.co/ursuciprian/rai-300m-ro-base/resolve/854eb2ee9c4a34e61dc829d430b230149c413677/tokenizer.json",
+    "license_hint": "cc-by-sa-4.0",
+    "sha256": "679916ec84af74aeaba900a5874f9e13411a62071609e8722e2fb4f9dd4fe809"
+  },
+  "llama-3.1-128k": {
+    "url": "https://huggingface.co/OpenLLM-Ro/RoLlama3.1-8b-Instruct/resolve/ab2d1665f075abc68d769dc469a8b6afee4f6d9c/tokenizer.json",
+    "license_hint": "cc-by-nc-4.0",
+    "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  "gemma-2-256k": {
+    "url": "https://huggingface.co/OpenLLM-Ro/RoGemma2-9b-Instruct/resolve/79f76c0d5c30df1d6715a05926ba7600da562704/tokenizer.json",
+    "license_hint": "cc-by-nc-4.0",
+    "sha256": "5f7eee611703c5ce5d1eee32d9cdcfe465647b8aff0c1dfb3bed7ad7dbb05060"
+  },
+  "mistral-tekken-131k": {
+    "url": "https://huggingface.co/mistralai/Mistral-Nemo-Base-2407/resolve/a4477a2f977929a969745b69bbd62e03043551a5/tokenizer.json",
+    "license_hint": "apache-2.0",
+    "sha256": "e11c71726323d33da7b8d6f6f269f1988931c0a52b7122bcdd8c05042974e0db"
+  },
+  "qwen3-152k": {
+    "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/tokenizer.json",
+    "license_hint": "apache-2.0",
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "salamandra-2b-256k": {
+    "url": "https://huggingface.co/BSC-LT/salamandra-2b/resolve/f3a6092c93948fea08ab618388d7b78c40ad63df/tokenizer.json",
+    "license_hint": "apache-2.0",
+    "sha256": "2e90b85b3e3b3ebfc6b9bafeb954b37f2435eed595738337e53f2a746d23d5a2"
+  },
+  "llama-3-8b": {
+    "url": "https://huggingface.co/NousResearch/Meta-Llama-3-8B/resolve/315b20096dc791d381d514deb5f8bd9c8d6d3061/tokenizer.json",
+    "license_hint": "other",
+    "sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7"
+  },
+  "gemma-3-4b-pt": {
+    "url": "https://huggingface.co/axolotl-mirrors/gemma-3-4b-pt/resolve/8b15dff57cf732924410f7ba4121a34d2ff1b787/tokenizer.json",
+    "license_hint": "gemma",
+    "sha256": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c"
+  },
+  "qwen2.5-7b": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B/resolve/d149729398750b98c0af14eb82c78cfe92750796/tokenizer.json",
+    "license_hint": "apache-2.0",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "eurollm-9b": {
+    "url": "https://modelscope.cn/utter-project/EuroLLM-9B/resolve/4e3a2ac771ec7aa87295c87268f5843062425a6c/tokenizer.json",
+    "license_hint": "apache-2.0",
+    "sha256": "a25fe2b15ebf63338f3a9bda8655ea6ffbb7eafe719fdd891f42a0e468aae982"
+  }
+}

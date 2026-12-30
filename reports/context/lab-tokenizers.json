@@ -1,0 +1,58 @@
+[
+  {
+    "name": "bpe_32k_aug5",
+    "tokenizer_sha256": "96da1f848ac000be7df1a81086e7f0ec4d29b27e469333c363e6ea762b33c362",
+    "intrinsic": {
+      "vocab_size": 32768,
+      "train_docs_used": 60000,
+      "train_tokens_encoded": 42763254,
+      "tokens_per_word": 1.627,
+      "bytes_per_token": 4.2342,
+      "plain_tokens_per_word": 1.702,
+      "plain_bytes_per_token": 3.9064,
+      "diacritic_strip_delta_pct": 4.62
+    }
+  },
+  {
+    "name": "bpe_32k_noaug",
+    "tokenizer_sha256": "a55c61c43f2d4b41fc369c926d6d8dcc125be2336e6914c843e6b948e1cd2080",
+    "intrinsic": {
+      "vocab_size": 32768,
+      "train_docs_used": 60000,
+      "train_tokens_encoded": 42737308,
+      "tokens_per_word": 1.626,
+      "bytes_per_token": 4.2369,
+      "plain_tokens_per_word": 1.749,
+      "plain_bytes_per_token": 3.8004,
+      "diacritic_strip_delta_pct": 7.61
+    }
+  },
+  {
+    "name": "bpe_64k_aug5",
+    "tokenizer_sha256": "e6653ac1342abe8318644c34f0790804cf1a958a5632aba5e5885f4ffe1668c8",
+    "intrinsic": {
+      "vocab_size": 64512,
+      "train_docs_used": 60000,
+      "train_tokens_encoded": 39846943,
+      "tokens_per_word": 1.519,
+      "bytes_per_token": 4.5351,
+      "plain_tokens_per_word": 1.58,
+      "plain_bytes_per_token": 4.209,
+      "diacritic_strip_delta_pct": 4.0
+    }
+  },
+  {
+    "name": "unigram_32k_aug5",
+    "tokenizer_sha256": "7ea92e808470a5962d63102f3ea423c6ebbfc1d86cd8d40525ce907daa55dbed",
+    "intrinsic": {
+      "vocab_size": 32768,
+      "train_docs_used": 60000,
+      "train_tokens_encoded": 42393092,
+      "tokens_per_word": 1.612,
+      "bytes_per_token": 4.273,
+      "plain_tokens_per_word": 1.698,
+      "plain_bytes_per_token": 3.9161,
+      "diacritic_strip_delta_pct": 5.32
+    }
+  }
+]

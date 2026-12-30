@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="732" viewBox="0 0 1040 732" role="img" aria-labelledby="name description">
+<title id="name">Romanian text at its original spacing</title><desc id="description">3,126 complete documents · 1,601,151 whitespace words · selected configurations</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="732" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Romanian text at its original spacing</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">3,126 complete documents · 1,601,151 whitespace words · selected configurations</text>
+<text x="1008" y="41" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Token count ↓</text>
+<text x="30" y="114" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE A · quota</text>
+<rect x="304" y="98" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="98" width="325.22" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="114" text-anchor="end" font-size="18" font-weight="700" fill="#087462">2,235,267</text>
+<text x="30" y="151" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE B · quota</text>
+<rect x="304" y="135" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="135" width="326.18" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="151" text-anchor="end" font-size="18" font-weight="700" fill="#087462">2,241,911</text>
+<text x="30" y="188" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE C · quota</text>
+<rect x="304" y="172" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="172" width="330.16" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="188" text-anchor="end" font-size="18" font-weight="700" fill="#087462">2,269,227</text>
+<text x="30" y="225" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Quota BPE · both</text>
+<rect x="304" y="209" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="209" width="368.29" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="225" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">2,531,339</text>
+<text x="30" y="262" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">RO70 BPE · both</text>
+<rect x="304" y="246" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="246" width="369.38" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="262" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">2,538,805</text>
+<text x="30" y="299" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">RAI 128k · RO70</text>
+<rect x="304" y="283" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="283" width="377.57" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">2,595,127</text>
+<text x="30" y="336" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">RAI 96k · released</text>
+<rect x="304" y="320" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="320" width="385.92" height="19" rx="4" fill="#3466af"/>
+<text x="1006" y="336" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">2,652,516</text>
+<text x="30" y="373" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">RAI 64k · RO70</text>
+<rect x="304" y="357" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="357" width="400.40" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="373" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">2,751,987</text>
+<text x="30" y="410" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Salamandra 2B</text>
+<rect x="304" y="394" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="394" width="441.14" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="410" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,032,028</text>
+<text x="30" y="447" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Neurograf 80k</text>
+<rect x="304" y="431" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="431" width="464.07" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="447" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,189,656</text>
+<text x="30" y="484" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">RAI Lab 300M</text>
+<rect x="304" y="468" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="468" width="488.84" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="484" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,359,883</text>
+<text x="30" y="521" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Gemma 3 4B</text>
+<rect x="304" y="505" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="505" width="504.83" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="521" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,469,751</text>
+<text x="30" y="558" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">EuroLLM 9B</text>
+<rect x="304" y="542" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="542" width="504.85" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="558" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,469,953</text>
+<text x="30" y="595" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Mistral Nemo · Tekken</text>
+<rect x="304" y="579" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="579" width="511.62" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="595" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,516,480</text>
+<text x="30" y="632" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Llama 3 8B</text>
+<rect x="304" y="616" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="616" width="555.43" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="632" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,817,562</text>
+<text x="30" y="669" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Qwen 3 8B</text>
+<rect x="304" y="653" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="304" y="653" width="572.00" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="669" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3,931,456</text>
+</svg>
