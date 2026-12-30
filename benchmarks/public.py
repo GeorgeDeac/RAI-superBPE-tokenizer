@@ -132,7 +132,9 @@ def main():
         snapshot["models"]["local"] = new
         print(f"Local fit {new['tokens']:,} tokens, {new['failures']} failed round trips")
         for name, result in snapshot["comparison"].items():
-            print(f"  vs {name}: {result['savings_pct']:+.2f}% fewer tokens")
+            delta = result["savings_pct"]
+            direction = "more" if delta < 0 else "fewer"
+            print(f"  vs {name}: {abs(delta):.2f}% {direction} tokens" if delta else f"  vs {name}: same count")
     if args.check:
         check(snapshot, json.loads((ROOT / "reports/public.json").read_bytes()))
     args.output.parent.mkdir(exist_ok=True, parents=True)
