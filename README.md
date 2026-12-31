@@ -6,6 +6,8 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
+> **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](docs/benchmarks.md#experimental-branch) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X packs three extra fields into each position, so existing models need additional embeddings, output heads, training and custom serving adapters.
+
 [Ecosystem](#ecosystem-support) · [Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
 ## What’s new since RAI BPE 96k

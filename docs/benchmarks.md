@@ -189,6 +189,25 @@ Allow about 5 GB for checkpoints.
    tokenizer with random embeddings.
    This short screen cannot establish downstream quality or full-scale BPB.
 
+## Experimental branch
+
+**SuperBPE+ X** lives on `experimental/superbpe-plus`. X learned represents
+`Cărților!` in one context position by combining a base ID with an ending,
+a spelling pattern for capitalization and spacing, and punctuation. SuperBPE B
+uses four IDs for the same text.
+
+On the [Romanian documents](../README.md#romanian-leaderboard), X learned used
+2,039,676 positions versus 2,241,911 for B. The Transformer still runs once per
+generated position, but the model must also predict the three extra fields.
+In the 117.5M model test on one RTX 3090 prompt, a cached step took 25.34 ms
+with X learned and 23.09 ms with B. Measure end-to-end speed on your workload
+before choosing X.
+
+Select `experimental/superbpe-plus` in the repository’s branch menu for the
+implementation, four variants and matched results. To read its README from a
+Git checkout without switching branches, use `git show experimental/superbpe-plus:README.md`.
+If the branch exists only on the remote, use `git show origin/experimental/superbpe-plus:README.md`.
+
 ## Attribution
 
 The [CUDA helper](../benchmarks/cuda.py) and [proxy decoder](../benchmarks/model.py)
