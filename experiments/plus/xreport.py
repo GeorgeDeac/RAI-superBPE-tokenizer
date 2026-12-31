@@ -175,26 +175,27 @@ def files(*, include_root=True):
     public = learn["public"]["vs_B"]
     delta = large["learned"]["vs_B"]["all"]
     low,high = delta["paired_windows_ci95"]
-    speeds = [coverage[k]["speed"]["encode_MB_s"] for k in ("learned","B")]
     tasks = [p for suite in runtime.values() for trials in suite.values() for t in trials for p in t["probes"].values()]
     probes = (f"Across all 30 checkpoints, the copy and addition probes returned "
               f"**{sum(p['exact'] for p in tasks):,} exact answers in {sum(p['examples'] for p in tasks):,} attempts**.")
     note = f"""**SuperBPE+ X learned used {public['savings_pct']:.2f}% fewer positions than SuperBPE B** on 3,126 Romanian documents. It shortened {public['shorter']:,}, tied on {public['same']} and lengthened {public['longer']}. It also shortened English by {learn['domains']['en']['vs_B']['savings_pct']:.2f}%, code by {learn['domains']['code']['vs_B']['savings_pct']:.2f}% and maths by {learn['domains']['maths']['vs_B']['savings_pct']:.2f}% on the separate evaluation sets."""
     lead = f"""### Results on mixed training data
 
-{note}
+**Does the saving carry over to other kinds of text?** Relative to B, X learned used **{learn['domains']['en']['vs_B']['savings_pct']:.2f}% fewer positions on English**, **{learn['domains']['code']['vs_B']['savings_pct']:.2f}% fewer on code** and **{learn['domains']['maths']['vs_B']['savings_pct']:.2f}% fewer on maths** in the separate evaluation samples.
+
+For this model test we trained on 1,556,480 bytes per run, split between Romanian (65%), English (20%), Python (10%) and maths (5%). The loss columns pool 448 held-out windows from seven sources. Compare BPB **within this table**. The Romanian-only test above uses different training and evaluation windows.
 
 {quick(coverage,groups)}
 
-FLORES counts positions for the same 2,009 Romanian–English sentence pairs, with outer whitespace removed and literal Unicode preserved. The loss columns measure **bits per UTF-8 byte (BPB)** on 448 other windows across seven sources. Lower is better. All three modifier predictions count toward X's loss.
+The FLORES columns count positions across 2,009 pairs with outer whitespace removed and literal Unicode preserved. That explains the small difference in B’s totals from the [translation leaderboard](#romanian-and-english-on-the-same-content).
 
 #### Loss by source at 117.5M parameters
 
 {domains(large)}
 
-**SuperBPE+ X learned reduced pooled loss by {abs(delta['delta_bpb']):.4f} BPB** versus B. The two seed columns show pooled scores from independent initializations. The equal-byte runs above each used 1,556,480 bytes over 256 updates, with 65% Romanian, 20% English, 10% Python and 5% maths. X learned also led a separate 27.7M trial with equal target counts. {probes} These models are early experiments.
+**X learned reduced pooled loss by {abs(delta['delta_bpb']):.4f} BPB** relative to B. The last two columns show independent training seeds. X learned also led a [separate 27.7M trial](reports/x2/proxy-fixed.json) that held the number of target positions constant. {probes}
 
-**Compute overhead.** Each X position adds three modifier predictions. The portable CPU encoder processed {speeds[0]:.2f} MB/s for X learned and {speeds[1]:.2f} MB/s for B on a shared host. On the RTX 3090, a cached 117.5M generation step took {runtime['large']['learned'][0]['timing']['median_step']:.2f} ms for X learned and {runtime['large']['B'][0]['timing']['median_step']:.2f} ms for B on one prompt. All four X variants took longer per cached step than B in this 117.5M trial. Shorter sequences alone cannot predict end-to-end speed.
+The first figure measures context positions saved. The second shows changes in model loss under three training budgets. See [CPU and GPU timings](reports/x2/README.md#cpu-encoding-and-decoding) for the cost of the extra predictions.
 
 [![Position savings on Romanian, English, code and maths](reports/x2/savings.svg)](reports/x2/savings.svg)
 

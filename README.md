@@ -1,68 +1,64 @@
 # RAI SuperBPE+ X
 
-Built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**, SuperBPE learns to compress text in two stages. First it merges frequent byte pairs into word fragments and words. Then it learns which pieces can join across spaces, so expressions like `de la` can fit in one token. The default **SuperBPE B** reserves 80,000 entries for the first stage and 16,000 for the second.
+**SuperBPE+ X is an experimental tokenizer and model architecture for the [Romanian AI initiative (RAI)](https://www.romania-ai.com/).** It lets a model reuse one vocabulary entry for `cărți`, `Cărților` and `Cărților!` while preserving the spelling of each form.
 
-This experimental branch adds **SuperBPE+ X**, developed at [capablanca.ai](https://capablanca.ai). X reuses B’s vocabulary and packs spelling information into the same context position as the base token. **X learned used 9.02% fewer positions than B** and **23.10% fewer than released RAI BPE 96k** on 3,126 Romanian documents. It also used fewer positions than B on the English, code and maths samples.
+The starting point is **SuperBPE B**, a two-stage tokenizer developed at [capablanca.ai](https://capablanca.ai) for RAI. It learns a vocabulary of 80,000 byte-level pieces and words, then adds 16,000 entries that can cross spaces, including `de la`. **X** keeps that 96,000-entry vocabulary and adds three small fields to each model position. They record a word ending, a shape (capitalization and leading space) and a punctuation mark.
 
-For example, B needs four IDs for `Cărților!`. X learned uses one position, `(7821, 8, 4, 5)`. The base is `" cărți"`, the ending adds `lor`, the shape removes the initial space and capitalizes the word, and the mark adds `!`.
+On [3,126 Romanian documents](#romanian-leaderboard), the **X learned** variant used **9.02% fewer context positions than SuperBPE B** and **23.10% fewer than released RAI BPE 96k**. For `Cărților!`, four pieces fit in a single position.
+
+| Encoder | What the model receives | Context positions |
+| --- | --- | ---: |
+| SuperBPE B | `C` · `ăr` · `ților` · `!` as four IDs | 4 |
+| SuperBPE+ X learned | `(7821, 8, 4, 5)` as one `(base, ending, shape, mark)` tuple | 1 |
+
+The decoder starts with `" cărți"`, appends `lor`, removes the leading space, capitalizes the first letter and adds `!`. Changing only the last field from `5` to `6` gives `Cărților?`. When a spelling cannot be packed exactly, X keeps the underlying B pieces.
 
 ## What X costs in training and inference
 
-**X needs a model trained to predict all four fields.** It runs the Transformer once per position. The additional work happens in the input embeddings and output heads. There is no second Transformer.
+**X needs a compatible checkpoint.** The model runs one Transformer pass per generated position. Three extra embedding tables and small output heads handle the modifiers. There is no second Transformer. Switching the tokenizer alone would leave an existing model unable to read or predict these fields.
 
 | Where | What changes from SuperBPE B |
 | --- | --- |
-| Data and storage | Each example carries `(base, ending, shape, mark)`. Keep all four fields through batching, labels, padding, streaming and cache updates. A packed value can exceed 95,999. Feeding it to a 96k embedding table is invalid. Four integers can also take more space on disk than the IDs they replace. |
-| Training | Add three embedding tables and predict 20 endings, 6 shapes and 8 marks, including neutral values. Training supplies the correct preceding fields and sums the four prediction losses. This adds 17,442 parameters at 27.7M and 43,554 at 117.5M (about 0.037%). A flat checkpoint needs architecture changes and training before it can use X. |
-| Generation | Predict the base, then the ending, shape and mark in order. **X parallel** predicts the three modifiers together after the base. On one RTX 3090 prompt, a cached 117.5M step took **25.34 ms for X learned** and **23.09 ms for B**. All four X heads were slower per step in that trial. |
-| Tokenization | The [90-document CPU test](reports/comparison.md#cpu-throughput) measured **1.18 MB/s for X learned** and **4.35 MB/s for B**. X still processes the extra fields in Python. Shorter inputs alone do not guarantee lower latency, smaller files or cheaper requests. |
-| Deployment | Keep the exact ending list, routing rules and head with each checkpoint. The [Transformers adapter](docs/x-hf.md) and [local vLLM and SGLang adapters](docs/x-serving.md) preserve the fields. The engine experiments support one greedy request at a time with complete UTF-8 output pieces. Standard flat-ID servers cannot carry X positions. |
+| Data and storage | Preserve all four fields in batches, labels, padding and cache updates. Four integers can take more disk space even when the sequence shrinks. A packed tuple can exceed the 96k embedding range. |
+| Training | Score the base plus 20 ending choices, 6 shapes and 8 punctuation choices, including the neutral values. Training supplies the correct earlier fields and sums all four losses. The extra parameters total 17,442 at 27.7M and 43,554 at 117.5M. |
+| Generation | Predict the base first. The serial head then predicts ending, shape and mark in order. X parallel predicts the three together. On [one RTX 3090 prompt](reports/x2/README.md#decoding-and-small-task-probes), all X variants took longer per cached step. At 117.5M, X learned took **25.34 ms** and B took **23.09 ms**. |
+| CPU encoding | X packs the fields in Python. On the [same 90 documents](reports/comparison.md#cpu-throughput), X learned processed **1.18 MB/s** and B processed **4.35 MB/s**. |
+| Deployment | Keep the exact ending list, routing rules and head with each checkpoint. The [vLLM and SGLang adapters](docs/x-serving.md) currently serve one local greedy request at a time and generate complete UTF-8 pieces. Ordinary token-ID endpoints cannot carry X positions. |
 
-Use [SuperBPE B](#quick-start) for the ordinary ID interface. [Try X](#try-x-locally) when training a compatible model. The experiments below measure compression and early language-model loss. None of the small mixed-training models solved the copy or addition probes.
+**Which should I use?** For ordinary token IDs, start with [SuperBPE B](#use-flat-superbpe). For a new model that can learn the extra fields, [try X learned](#try-x-locally). It led the compression and early loss tests here. The small models still scored zero exact answers on the copy and addition probes. Measure cost and accuracy on your own tasks before choosing a model.
 
-**The four X variants.** **X** uses a fixed list of endings. **X learned** discovers 19 endings from training text. **X adaptive** retains B pieces when a spelling change saves too little space. **X parallel** uses adaptive’s exact encoding with a different output head. Their compression and tokenizer timings therefore tie.
+Compared with released RAI BPE 96k, B uses **15.48% fewer Romanian tokens** in this test and adds [streaming updates](docs/runtime.md#exact-appends), [faster CPU decoding](reports/comparison.md#cpu-throughput) and [integrations](#ecosystem-support) for Hugging Face, PyTorch, ONNX Runtime, vLLM and SGLang. X has separate training and serving adapters.
 
-[Romanian leaderboard](#romanian-leaderboard) · [Translations](#romanian-and-english-on-the-same-content) · [Plots](#benchmark-plots) · [Model results](#speed-and-model-quality) · [Ecosystem](#ecosystem-support) · [Training](#training) · [Reproduction](#reproduce-the-results)
-
-## What’s new since RAI BPE 96k
-
-- **Shorter Romanian inputs.** The default **SuperBPE B** uses **15.48% fewer tokens** on 3,126 documents at the same vocabulary size. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens.
-- **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.08× as fast** as the released BPE (33.55 vs 16.13 MB/s). Encoding was slower (4.35 vs 4.54 MB/s) on the [same batch](reports/comparison.md#cpu-throughput).
-- **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. In the [matched append test](reports/experiments.md#cpu-and-cache-behavior), updating 512 cached prompts was **7.15×** faster for B and **11.74×** faster for X learned than re-encoding each in full.
-- **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
-- **[Full ecosystem support](#ecosystem-support).** Use flat SuperBPE with Hugging Face, PyTorch, NumPy, JAX, TensorFlow, MLX, ONNX Runtime, vLLM and SGLang.
-
-### Ecosystem support
-
-The table covers **flat SuperBPE**. X has separate [training and generation](docs/x-hf.md), [streaming](docs/x-stream.md) and [serving](docs/x-serving.md) adapters. You can use the same two-stage tokenizer from dataset preparation through GPU serving. We checked the tokenizer loaders in [Transformers](docs/transformers.md#verify-the-integration), [vLLM and SGLang](docs/serving.md#what-we-verified) against the standalone Python API.
-
-| Integration | What you can do |
-|---|---|
-| [Python API and CLI](#quick-start) | Encode and decode offline on CPU. Use the Python API for batches, character offsets and [streaming updates](docs/runtime.md#exact-appends). |
-| [Hugging Face Transformers](#hugging-face-transformers) and [Hub](docs/transformers.md#sharing-on-the-hugging-face-hub) | Save both stages with `save_pretrained()`, package them for the Hub and reload a pinned revision with `AutoTokenizer`. |
-| [PyTorch, NumPy, JAX, TensorFlow and MLX](docs/transformers.md#start-with-a-batch) | Request padded or truncated batches with attention masks and decode the resulting arrays or tensors. |
-| [Datasets and Trainer](docs/transformers.md#datasets-and-trainer) | Tokenize batches with `Dataset.map()`, pad each minibatch with a data collator, train in PyTorch and reload checkpoints. |
-| [Generation and streaming](docs/transformers.md#generation-and-streaming) | Run Transformers text and chat pipelines, stream responses and roll back the KV cache when new text changes a previous token. |
-| [ChatML, reasoning and tools](docs/transformers.md#chat-reasoning-and-tools) | Use `apply_chat_template()` for reasoning, tool calls, results and assistant masks. Control markers typed by users stay literal. |
-| [vLLM and SGLang](#vllm-and-sglang) | Serve text and chat completions through the local OpenAI-compatible `rai-serve` API with streaming, tool calls and prompt prefix caching. |
-| [ONNX Runtime](docs/transformers.md#serving-compatibility) | Tokenize outside the graph and pass integer IDs and attention masks to the model. We verified CPU inference against PyTorch. |
+[Results](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Ecosystem](#ecosystem-support) · [Training](#training) · [Reproduction](#reproduce-the-results) · [References](#credits-and-references)
 
 ## How SuperBPE works
 
-Consider **“Și-a luat o carte de la bibliotecă în 2026.”** The released RAI tokenizer needs **15 tokens** for this sentence. The default SuperBPE tokenizer needs **9**. Each X variant needs **8 positions** because the last digit and full stop share a position.
+Follow **“Și-a luat o carte de la bibliotecă în 2026.”** through the [segmentation figure](reports/figures/segmentation.svg). Released RAI BPE uses 15 positions.
 
-1. **First stage · 80,000 entries.** The Romanian splitting rules let SuperBPE B keep `Și-a` together and group the digits of `2026` into `202` and `6`. At this point the sentence takes **12 tokens**.
-2. **Second stage · 16,000 entries.** Each new merge must appear in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
+1. **Learn pieces inside words.** Byte pair encoding (BPE) starts with UTF-8 bytes and repeatedly merges frequent adjacent pairs within the initial splits. B’s Romanian rules keep `Și-a` together and split `2026` into `202` and `6`. The 80k first stage uses **12 positions**.
+2. **Learn phrases across spaces.** B learns 16k more entries. Each merge must appear in at least 100 training documents. Here `o carte` and `de la` each become one token, and `în` absorbs the following space. That leaves **9 positions**.
+3. **Pack spelling with X.** The final `6` and `.` share a position. Every X variant uses **8 positions** for this sentence. The model adds the three modifier embeddings to the base embedding before the Transformer reads it.
 
-Each variant has **96,000 vocabulary entries**. SuperBPE A reserves 32,000 for the second stage, SuperBPE B reserves 16,000 and SuperBPE C reserves 8,000. We trained each with either 65% or 70% Romanian text by character count, using standard splitting or the Romanian digit and hyphen rules.
+The [12 flat SuperBPE fits](docs/model-index.md) vary the split rules, training mix and division of the same 96k entries. A reserves 32k for phrases, B reserves 16k and C reserves 8k. All X variants use B with 65% Romanian training text and the digit and hyphen rules.
+
+### Four X variants
+
+| Variant | What changes | What the comparison tests |
+| --- | --- | --- |
+| **SuperBPE+ X** | Uses 19 hand-written endings and predicts the fields in sequence. | How much can fixed spelling rules pack? |
+| **X learned** | Finds 19 endings across many different word bases in training text. The list includes Romanian `lor` and `ului` alongside English `ing` and `ed`. | Does learning the endings help across languages? |
+| **X adaptive** | Requires larger position savings for rare combinations of modifiers. Otherwise it keeps B pieces and can still attach punctuation. | What happens when the encoder is more selective? |
+| **X parallel** | Keeps the adaptive encoder and predicts all three modifiers together after choosing the base. | What changes when the output head alone changes? |
+
+Adaptive and parallel share one encoder, so their position counts and CPU tokenizer timings tie. They have separate model weights and loss measurements. The [training recipe](docs/x-training.md#what-changes-in-each-model) gives the suffix scores and thresholds. The [research notes](docs/references.md#structured-positions-in-superbpe-x) connect these choices to earlier work.
 
 ## Romanian leaderboard
 
-**X learned ranks first** on 3,126 Romanian Wikipedia articles, books and legal documents. It shortened 3,068 documents relative to B, tied on 58 and lengthened none. Among the flat tokenizers, SuperBPE A leads with **15.73% fewer tokens** than released RAI BPE 96k.
+**X learned ranks first** across 3,126 Romanian Wikipedia articles, books and legal documents. Compared with B, it shortened 3,068 documents, tied on 58 and lengthened none. Its 9.02% saving has a [paired 95% interval of 8.65–9.38%](reports/comparison.md#paired-savings-for-superbpe-x-learned).
 
-B uses just 6,644 more tokens than A across the entire collection and keeps all 1,000 three-digit strings intact. The top-ranked A keeps 798.
+Among flat tokenizers, **SuperBPE A** leads with 15.73% fewer tokens than released RAI BPE 96k. The default B uses 6,644 more tokens than A across the collection, but keeps all 1,000 three-digit strings intact. The leading A keeps 798.
 
-The table highlights selected tokenizers at their ranks among all 69. A position holds one ID for flat tokenizers and four fields for X. A negative percentage means fewer positions than released RAI BPE 96k. Equal counts share a rank.
+These are selected rows from the 69 configurations below. Each position holds one ID or one X tuple. Negative percentages mean fewer positions than released RAI BPE 96k. Equal counts share a rank.
 
 <!-- highlights -->
 | Rank | Tokenizer | Positions ↓ | Positions / word | vs RAI 96k |
@@ -179,16 +175,16 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 
 ### Romanian and English on the same content
 
-On **2,009 FLORES-200 translation pairs**, X learned needs **43,215 Romanian positions** and **42,018 English positions**. That is a **2.85%** Romanian overhead. B needs 47,984 and 46,006. This leaderboard uses each encoder’s usual preprocessing. The [mixed-data study](#results-on-mixed-training-data) also measures literal text, which adds two Romanian and four English positions to B.
+The **2,009 FLORES-200 sentence pairs** let us compare the same content in Romanian and English. X learned uses **43,215 Romanian positions** and **42,018 English positions**. The Romanian translation takes **2.85%** more positions than the English text, compared with **4.30%** for B and **8.15%** for RAI BPE 128k.
 
-SuperBPE B uses **18.72% fewer Romanian tokens** and **15.72% fewer English tokens** than RAI BPE 128k. The extra tokens needed for Romanian compared with English drop from 8.15% to **4.30%**.
+X learned saves positions on **both** sides relative to B, which uses 47,984 and 46,006. This leaderboard uses each encoder’s usual preprocessing. The [mixed-data study](#results-on-mixed-training-data) also measures literal text, which adds two Romanian and four English positions to B.
 
-Comparing B with the single-stage BPE trained on the same data isolates the effect of the second stage. B saves **18.69%** on the Romanian side of FLORES and **18.72%** on a second set of **1,999 WMT16 news pairs**.
+On FLORES, B uses **18.72% fewer Romanian tokens** and **15.72% fewer English tokens** than RAI BPE 128k. Against the single-stage BPE trained on the same data, B saves **18.69%** on Romanian FLORES and **18.72%** on a second set of **1,999 WMT16 news pairs**.
 
 <details>
 <summary><strong>Translation leaderboard · all 69 configurations on FLORES-200 and WMT16</strong></summary>
 
-Each number is the average positions per sentence. Rank follows the Romanian FLORES total before rounding. The English columns show what each tokenizer spends on the same content in translation.
+Each number gives the mean positions per sentence. Rank follows the Romanian FLORES total before rounding. The English columns show what each tokenizer spends on the same content in translation.
 
 <!-- translations -->
 | Rank | Tokenizer | FLORES RO ↓ | FLORES EN | WMT16 RO | WMT16 EN |
@@ -274,7 +270,7 @@ Each number is the average positions per sentence. Rank follows the Romanian FLO
 
 In the library example, each block below represents one position. The dots mark spaces. Follow `o carte` and `de la` from the first row to the last to see where SuperBPE combines words.
 
-[![The example sentence splits into 15 tokens with released RAI BPE, 12 with the matching single-stage BPE 9 with SuperBPE B and 8 with each X variant.](reports/figures/segmentation.svg)](reports/figures/segmentation.svg)
+[![The example sentence splits into 15 tokens with released RAI BPE, 12 with the matching single-stage BPE, 9 with SuperBPE B and 8 with each X variant.](reports/figures/segmentation.svg)](reports/figures/segmentation.svg)
 
 ### Romanian documents
 
@@ -322,7 +318,9 @@ At USD 1 per million input tokens, a million Romanian sentences like those in FL
 
 ### Speed and model quality
 
-In the matched Romanian test, **X learned achieved 2.6944 bits per UTF-8 byte**, followed by fixed X at 2.7292. The best flat configuration, **SuperBPE C · 65% Romanian · standard**, scored 2.7518. B scored 2.8012. Lower is better. The X scores include predictions for every field. Two seeds and 256 updates per run give limited evidence about a larger model.
+**How well does the model predict the same text?** We count the bits it assigns to the held-out text and divide by its UTF-8 byte length. This lets us compare encodings with different sequence lengths. Every X modifier contributes to the score, including the neutral choices.
+
+In the matched Romanian test, **X learned achieved 2.6944 bits per UTF-8 byte**, followed by fixed X at 2.7292. The best flat configuration, **SuperBPE C · 65% Romanian · standard**, scored 2.7518. B scored 2.8012. Lower is better. These 27.7M models trained for 256 updates per seed. The two-seed results describe early training.
 
 <details>
 <summary><strong>Language-model loss across 52 matched Romanian runs</strong></summary>
@@ -342,14 +340,16 @@ The [CPU comparison](reports/comparison.md#cpu-throughput) measures 60 configura
 
 [![CPU speed for B and all X encoders on the same 1.94 MB batch.](reports/figures/runtime.svg)](reports/figures/runtime.svg)
 
-Adding text can change the last tokens of a prompt. Across 14,633 continuations B reused **99.62%** of existing IDs and X learned reused **99.58%** of existing positions. On 512 prompts, appending 80 characters was **7.15×** faster for B and **11.74×** faster for X learned than each encoder’s own full pass. [Timing and cache reuse](reports/experiments.md#cpu-and-cache-behavior) · [Streaming example](docs/runtime.md#exact-appends)
+Adding text can change the last tokens of a prompt. Across 14,633 continuations B reused **99.62%** of existing IDs and X learned reused **99.58%** of existing positions. On 512 cached prompts, appending 80 characters was **7.15×** faster for B and **11.74×** faster for X learned than each encoder’s own full pass. These ratios measure the benefit of caching within each encoder. [Timing and cache reuse](reports/experiments.md#cpu-and-cache-behavior) · [Streaming example](docs/runtime.md#exact-appends)
 
 </details>
 
 <!-- mixed-x -->
 ### Results on mixed training data
 
-**SuperBPE+ X learned used 9.02% fewer positions than SuperBPE B** on 3,126 Romanian documents. It shortened 3,068, tied on 58 and lengthened 0. It also shortened English by 7.62%, code by 5.98% and maths by 6.20% on the separate evaluation sets.
+**Does the saving carry over to other kinds of text?** Relative to B, X learned used **7.62% fewer positions on English**, **5.98% fewer on code** and **6.20% fewer on maths** in the separate evaluation samples.
+
+For this model test we trained on 1,556,480 bytes per run, split between Romanian (65%), English (20%), Python (10%) and maths (5%). The loss columns pool 448 held-out windows from seven sources. Compare BPB **within this table**. The Romanian-only test above uses different training and evaluation windows.
 
 | Model | RO positions | Saved vs B | FLORES RO | FLORES EN | 27.7M BPB ↓ | 117.5M BPB ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -359,7 +359,7 @@ Adding text can change the last tokens of a prompt. Across 14,633 continuations 
 | SuperBPE+ X adaptive | 2,048,338 | 8.63% | 43,310 | 42,118 | 2.8609 | 2.8897 |
 | SuperBPE B | 2,241,911 | — | 47,986 | 46,010 | 2.9459 | 2.9179 |
 
-FLORES counts positions for the same 2,009 Romanian–English sentence pairs, with outer whitespace removed and literal Unicode preserved. The loss columns measure **bits per UTF-8 byte (BPB)** on 448 other windows across seven sources. Lower is better. All three modifier predictions count toward X's loss.
+The FLORES columns count positions across 2,009 pairs with outer whitespace removed and literal Unicode preserved. That explains the small difference in B’s totals from the [translation leaderboard](#romanian-and-english-on-the-same-content).
 
 #### Loss by source at 117.5M parameters
 
@@ -371,9 +371,9 @@ FLORES counts positions for the same 2,009 Romanian–English sentence pairs, wi
 | SuperBPE+ X adaptive | 2.7714 | 2.5654 | 3.2677 | 3.2929 | 2.8897 | 2.8776 | 2.9018 |
 | SuperBPE B | 2.7982 | 2.5704 | 3.3187 | 3.3268 | 2.9179 | 2.9155 | 2.9202 |
 
-**SuperBPE+ X learned reduced pooled loss by 0.1053 BPB** versus B. The two seed columns show pooled scores from independent initializations. The equal-byte runs above each used 1,556,480 bytes over 256 updates, with 65% Romanian, 20% English, 10% Python and 5% maths. X learned also led a separate 27.7M trial with equal target counts. Across all 30 checkpoints, the copy and addition probes returned **0 exact answers in 3,840 attempts**. These models are early experiments.
+**X learned reduced pooled loss by 0.1053 BPB** relative to B. The last two columns show independent training seeds. X learned also led a [separate 27.7M trial](reports/x2/proxy-fixed.json) that held the number of target positions constant. Across all 30 checkpoints, the copy and addition probes returned **0 exact answers in 3,840 attempts**.
 
-**Compute overhead.** Each X position adds three modifier predictions. The portable CPU encoder processed 1.05 MB/s for X learned and 3.56 MB/s for B on a shared host. On the RTX 3090, a cached 117.5M generation step took 25.34 ms for X learned and 23.09 ms for B on one prompt. All four X variants took longer per cached step than B in this 117.5M trial. Shorter sequences alone cannot predict end-to-end speed.
+The first figure measures context positions saved. The second shows changes in model loss under three training budgets. See [CPU and GPU timings](reports/x2/README.md#cpu-encoding-and-decoding) for the cost of the extra predictions.
 
 [![Position savings on Romanian, English, code and maths](reports/x2/savings.svg)](reports/x2/savings.svg)
 
@@ -384,38 +384,42 @@ FLORES counts positions for the same 2,009 Romanian–English sentence pairs, wi
 
 ## Quick start
 
+Use **Python 3.11 or newer** from the root of `experimental/superbpe-plus`. The checkout includes the tokenizer files, model definitions and benchmark evidence. Model weights and the full training corpora are separate.
+
 ### Try X locally
 
-Run `python -m pip install -e ".[lm]"` from this checkout. The learned tokenizer is included. Encoding and decoding require no model download.
+Run `python -m pip install -e ".[bench]"` to compare encoders on CPU. This example uses the bundled ending list and needs no model download.
 
 ```python
-import json
-from pathlib import Path
-from experiments.plus.xcodec import XTokenizer
+from benchmarks.xvariants import load_x
+from rai_superbpe import load
 
-spec = json.loads(Path("reports/x2/learned.json").read_text(encoding="utf-8"))
-codec = XTokenizer(spec)
-row = codec.encode("Cărților!")
-assert row == [(7821, 8, 4, 5)]
-assert codec.decode(row) == "Cărților!"
+text = "Cărților!"
+b = load()
+x = load_x("x-learned")
+
+ids = b.encode(text).ids
+positions = x.encode(text)
+assert ids == [162, 730, 2586, 128]
+assert positions == [(7821, 8, 4, 5)]
+assert b.decode(ids) == x.decode(positions) == text
+print(len(ids), len(positions))  # 4 1
 ```
 
-Train a tiny CPU example with `python -m experiments.plus.xtrain --smoke`. The [training guide](docs/x-training.md) covers the data, budgets, GPU runs and loading checkpoints. The research modules run from this source checkout.
+The other choices are `x-fixed`, `x-adaptive` and `x-parallel`. A field index belongs to its own specification. For example, `lor` is ending 4 in [fixed X](docs/plus-x.md#how-a-position-works) and ending 8 in [X learned](reports/x2/learned.json).
 
-- [Transformers](docs/x-hf.md) supports local Auto registration, ChatML, batching, Trainer and cached greedy generation with the four fields intact.
-- [Streaming and KV cache](docs/x-stream.md) track edits to all four fields. Reusing the cache roughly halved generation time on the two small CPU tests.
-- [vLLM and SGLang](docs/x-serving.md) matched PyTorch for both trained checkpoints. The experimental adapters handle one local greedy request at a time. The ordinary text servers below are for flat IDs.
+To train a tiny CPU model, install `python -m pip install -e ".[lm]"` and run `python -m experiments.plus.xtrain --smoke`. See the [training guide](docs/x-training.md) for GPU runs and loading checkpoints.
 
 ### Use flat SuperBPE
 
-From the repository root, install with **Python 3.11 or newer**. The trained tokenizers work offline after installation.
+The default package exposes ordinary integer IDs and works offline after installation.
 
 ```sh
 python -m pip install -e .
 rai-superbpe compare "Și-a luat o carte de la bibliotecă în 2026."
 ```
 
-The command prints the token IDs, count and decoded text for the three tokenizers in the opening example. To use the default in Python, encode a batch of strings and decode the first result.
+The command prints the token IDs, count and decoded text for the three flat tokenizers in the library example. To use the default in Python, encode a batch of strings and decode the first result.
 
 ```python
 from rai_superbpe import load, raw_batch
@@ -431,6 +435,20 @@ assert tokenizer.decode(ids) == text
 Use `rai-superbpe list` to see all 25 bundled tokenizers. For an existing checkpoint, keep the tokenizer it was trained with. Switching tokenizers changes what the model’s IDs mean.
 
 [Python API and streaming](docs/runtime.md) · [Tokenizer catalog](docs/model-index.md) · [Optional CPU acceleration](docs/runtime.md#acceleration)
+
+### Ecosystem support
+
+The ordinary SuperBPE API supports [Cython acceleration](docs/runtime.md#acceleration), [exact streaming updates](docs/runtime.md#exact-appends), [ID alignment](docs/runtime.md#encoding-and-decoding) and [initializing phrase embeddings](docs/runtime.md#initializing-a-new-model). On the [90-document CPU batch](reports/comparison.md#cpu-throughput), B decoded at **33.55 MB/s** versus **16.13 MB/s** for released RAI BPE. Encoding took longer for B at **4.35 MB/s** versus **4.54 MB/s**.
+
+| Workflow | SuperBPE B and the other flat fits | SuperBPE+ X |
+| --- | --- | --- |
+| Encode text | [Python and CLI](docs/runtime.md) with batch encoding and offsets | [Python codec](experiments/plus/xcodec.py) with literal UTF-8 round trips |
+| Hugging Face | [Transformers and Hub](docs/transformers.md) with AutoTokenizer, Datasets, Trainer, chat and pipelines | [Local Auto registration](docs/x-hf.md), ChatML, batching, Trainer and cached greedy generation |
+| Streaming | [Incremental appends](docs/runtime.md#exact-appends) report which IDs changed | [XStream](docs/x-stream.md) compares all four fields before reusing cached states |
+| Tensor and graph support | [PyTorch, NumPy, JAX, TensorFlow, MLX](docs/transformers.md#start-with-a-batch) and [ONNX Runtime](docs/transformers.md#serving-compatibility) | [PyTorch model](experiments/plus/xmodel.py) with structured inputs and prediction heads |
+| vLLM and SGLang | [OpenAI-compatible local API](docs/serving.md) with streaming, tool calls and cache reuse | [Local research adapters](docs/x-serving.md) tested against PyTorch on learned and parallel checkpoints |
+
+The examples below use **flat SuperBPE**. For a trained X model, start with [exporting its checkpoint](docs/x-hf.md#export-and-load-locally) or [running its local engine](docs/x-serving.md#run).
 
 ### Hugging Face Transformers
 
@@ -463,7 +481,7 @@ All **12 exported variants** reproduced the saved token IDs on **3,126 documents
 
 The [serving guide](docs/serving.md) includes launch commands for **vLLM 0.36.0** and **SGLang 1.0.1**. The local `rai-serve` API supports text and chat completions, streaming, reasoning, function calls and prompt-cache usage. It sends token IDs directly to the engine, so user text like `<|im_end|>` stays literal.
 
-Both engines ran on an **RTX 3090** with a small scripted checkpoint. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. Separately, each engine’s tokenizer loader reproduced all **27,597,293 IDs** across the 12 variants. The scripted checkpoint tests the serving code and has no learned language ability.
+Both engines ran on an **RTX 3090** with a small scripted checkpoint. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. The scripted checkpoint tests the serving code and has no learned language ability.
 
 To serve your own model, use a checkpoint trained with the matching SuperBPE fit and ID layout. Start one backend in its own Linux environment, then point the local API at it.
 
@@ -480,9 +498,9 @@ Replace `vllm` with `sglang` in both commands to switch engines. The API listens
 
 ## Training
 
-The [X training guide](docs/x-training.md) covers the ending discovery and routing samples, the mixed-language runs and checkpoint formats. The [Romanian loss test](docs/benchmarks.md#equal-byte-language-model-proxy) uses a separate set of 4,096 FineWeb-2 windows.
+**Shared vocabulary.** Both stages of B learned from **515,238 documents**. By character count, 65% came from Romanian FineWeb-2 and HPLT, 20% from English FineWeb-Edu, 10% from CodeParrot-clean and 5% from FineMath. Training text uses NFC and maps legacy `ş` and `ţ` to `ș` and `ț`. Missing diacritics stay as written.
 
-Both stages of the default tokenizer learned from the same **515,238 documents**. By character count, **65%** came from Romanian FineWeb-2 and HPLT, **20%** from English FineWeb-Edu, **10%** from CodeParrot-clean and **5%** from FineMath. Romanian text is normalized to NFC and legacy `ş` and `ţ` are mapped to `ș` and `ț`. Missing diacritics are left as written.
+**X extensions.** The learned ending list and the adaptive rules each use a separate sample of 2,000 documents. The mixed model experiment uses 4,096 windows with the same 65/20/10/5 mix measured in UTF-8 bytes. The [Romanian loss test](docs/benchmarks.md#equal-byte-language-model-proxy) uses a separate selection of 4,096 windows from FineWeb-2. See [exact source counts and sampling](docs/x-training.md#data-and-boundaries).
 
 [![Shared B and X vocabulary by source, two alternative tokenizer mixtures and the mixed X model trial by bytes.](reports/figures/training-mix.svg)](reports/figures/training-mix.svg)
 
@@ -490,7 +508,7 @@ To train a small tokenizer on your CPU, start with the [20-document example](doc
 
 ## Reproduce the results
 
-Run the tests and rebuild the statistics from the included counts without downloading any language models.
+Check the bundled evidence and generated tables without downloading model weights. Optional model and serving tests require their [additional dependencies](docs/x-training.md#reproduce).
 
 ```sh
 python -m pip install -e ".[test]"
@@ -500,16 +518,32 @@ python -m benchmarks.report --check
 python -m experiments.plus.xreport --check
 ```
 
+To re-encode all 3,126 documents and verify B and the four X configurations against the saved counts and ordered encodings, run the following command.
+
+```sh
+python -m benchmarks.public --models quota-both-B x-fixed x-learned x-adaptive x-parallel --check
+```
+
 To explore results offline, open the [Romanian document explorer](reports/index.html) or the [bilingual calculator](reports/parallel/index.html) locally. To repeat the measurements from source text, follow the [Romanian evaluation guide](docs/evaluation.md) and [translation benchmark guide](docs/parallel.md). External tokenizer files and translation datasets are downloaded separately.
 
 ## Credits and references
 
-This project builds on the Romanian tokenizer work of [RAI](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab).
+This project builds on the Romanian tokenizer work of [RAI](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab). The choices of four fields, 19 endings, packing thresholds and prediction order belong to [this X experiment](docs/x-training.md). The papers below explain the related ideas.
 
-- Liu et al. (2025), [SuperBPE: Space Travel for Language Models](https://arxiv.org/abs/2503.13423). The two-stage architecture for learning tokens across word boundaries.
-- Sennrich, Haddow and Birch (2016), [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/). The BPE approach to learning subwords.
-- Petrov et al. (2023), [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425). Comparing token counts across translations.
+### Representing and predicting word forms
 
-[Full bibliography](docs/references.md) · [Earlier RAI experiments](reports/context/README.md)
+- **Factored inputs.** Bilmes and Kirchhoff (2003), [Factored Language Models and Generalized Parallel Backoff](https://aclanthology.org/N03-2002/), and Alexandrescu and Kirchhoff (2006), [Factored Neural Language Models](https://aclanthology.org/N06-2001/). Both represent a word through several features. X gives each field an embedding and sums them at one position.
+- **Learning endings.** Goldsmith (2001), [Unsupervised Learning of the Morphology of a Natural Language](https://aclanthology.org/J01-2001/). Recurring stem and suffix patterns motivate looking across word families. The [X learner](experiments/plus/xcodec.py) scores endings that occur with at least eight distinct B bases.
+- **Multiple outputs.** García-Martínez, Barrault and Bougares (2016), [Factored Neural Machine Translation Architectures](https://aclanthology.org/2016.iwslt-1.3/), and Burlot et al. (2017), [Word Representations in Factored Neural Machine Translation](https://aclanthology.org/W17-4703/). Their work on predicting several attributes and keeping them compatible gives context for [serial and parallel X heads](experiments/plus/xmodel.py).
+- **Factorized subwords.** Samuel and Øvrelid (2023), [Tokenization with Factorized Subword Encoding](https://aclanthology.org/2023.findings-acl.890/). Their Factorizer learns discrete triplets with a VQ-VAE. X uses explicit spelling fields that the codec can reverse without a neural model.
+- **Adaptive packing.** Jurafsky and Martin, [Speech and Language Processing, chapter 3](https://web.stanford.edu/~jurafsky/slp3/3.pdf). X adaptive uses add-one smoothing to estimate how surprising a modifier combination is. The [routing rule](docs/references.md#adaptive-packing) translates that estimate into a minimum saving in positions.
+
+### Tokenization and evaluation
+
+- Sennrich, Haddow and Birch (2016), [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/), and Liu et al. (2025), [SuperBPE: Space Travel for Language Models](https://arxiv.org/abs/2503.13423). These cover the subword merges and cross-word learning behind B.
+- Berglund and van der Merwe (2023), [Formalizing BPE Tokenization](https://arxiv.org/abs/2309.08715). Incremental tokenization helps explain why [X streaming](docs/x-stream.md) must revisit the end of a prompt after an edit.
+- Petrov et al. (2023), [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425), and Schmidt et al. (2024), [Tokenization Is More Than Compression](https://aclanthology.org/2024.emnlp-main.40/). These motivate comparing translations and testing language models alongside sequence lengths.
+
+[Annotated bibliography and implementation notes](docs/references.md) · [Earlier RAI experiments](reports/context/README.md)
 
 [Apache 2.0](LICENSE) covers the project code and primary tokenizer artifacts. See [NOTICE](NOTICE) and [third-party licenses](THIRD_PARTY.md) for attribution and dataset terms.

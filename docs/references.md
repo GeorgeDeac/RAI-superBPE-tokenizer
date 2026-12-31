@@ -1,6 +1,53 @@
-# Research behind RAI SuperBPE
+# Research behind RAI SuperBPE and SuperBPE+ X
 
 [Liu et al. (2025), SuperBPE: Space Travel for Language Models](https://arxiv.org/abs/2503.13423) introduced the two-stage approach. The [RAI implementation](../README.md#how-superbpe-works) applies it to Romanian, with [rules for splitting words and learning phrases](training.md#how-the-second-stage-works). The [measurements](../README.md#romanian-leaderboard) come from this repository.
+
+## Structured positions in SuperBPE+ X
+
+A *factor* is one attribute of the item at a sequence position. The X experiment asks which parts of a written form can share a position while remaining exactly reversible. These references describe related modeling choices. The field inventory, spelling rules and measured results below refer to the [RAI implementation](../README.md#four-x-variants).
+
+### What goes into a position
+
+| Earlier work | How it relates to X |
+| --- | --- |
+| Bilmes and Kirchhoff (2003). [Factored Language Models and Generalized Parallel Backoff](https://aclanthology.org/N03-2002/) | Treats words as sets of factors that can enter conditional language models. X borrows the idea of a structured position. The paper’s parallel backoff concerns probability estimation. The name **X parallel** describes simultaneous modifier predictions. |
+| Alexandrescu and Kirchhoff (2006). [Factored Neural Language Models](https://aclanthology.org/N06-2001/) | Maps word features into a continuous representation for neural prediction. The [X input layer](../experiments/plus/compositional.py) sums the embedding for the base and three modifier embeddings before the Transformer. Neutral modifiers contribute zero. |
+| Berard, Calapodescu and Roux (2019). [Naver Labs Europe’s Systems for the WMT19 Machine Translation Robustness Task](https://aclanthology.org/W19-5361/) | Section 4.1 discusses case handling and encodes capitalization with extra tokens. X stores three case states and two spacing states in a single six-way shape field. It leaves unsupported spellings as ordinary pieces. |
+| Samuel and Øvrelid (2023). [Tokenization with Factorized Subword Encoding](https://aclanthology.org/2023.findings-acl.890/) | Their Factorizer learns discrete triplets through vector quantization. The [X codec](../experiments/plus/xcodec.py) retains the existing B vocabulary and defines each field explicitly. Its `piece` method reconstructs bytes with table lookups and spelling operations. |
+
+### How X learns endings
+
+Goldsmith (2001), [Unsupervised Learning of the Morphology of a Natural Language](https://aclanthology.org/J01-2001/), examines how recurring combinations of stems and affixes reveal structure in unannotated text. X uses a narrower heuristic. It needs a reversible spelling operation on an existing B piece. A useful ending can be a fragment of a grammatical suffix or a frequent letter sequence in English.
+
+The [`discover` function](../experiments/plus/xcodec.py) tries endings of one to six letters. At least three letters must remain in a known base. If the full word also exists in the vocabulary, the base must have a lower ID. A candidate needs eight different bases. Its score grows with suffix length and with the sum of log frequencies over those bases. This gives diminishing returns to many repetitions of a single spelling. See the [19 selected endings](../reports/x2/learned.json), [training counts](../reports/x2/data.json) and [exact score](x-training.md#what-changes-in-each-model).
+
+### Adaptive packing
+
+Jurafsky and Martin explain add-one smoothing in [Speech and Language Processing, chapter 3](https://web.stanford.edu/~jurafsky/slp3/3.pdf). The [`fit_policy` function](../experiments/plus/xcodec.py) applies it to observed triples of ending, shape and mark in a separate training sample. For a triple seen `n` times among `N` positions and `K` observed triples, the estimated information content is `−log₂((n + 1) / (N + K))` bits.
+
+The following thresholds are design choices for this experiment. They determine when to pack a span. They do not measure serialized file size.
+
+| Modifier combination | Minimum number of B positions saved |
+| --- | ---: |
+| All three fields neutral | 0 |
+| Seen with at least eight bases and estimated at 11 bits or less | 1 |
+| Other combinations, including unseen ones | 2 |
+
+When the spelling change falls below the threshold, the encoder keeps the B pieces. It can still attach a standalone punctuation mark to an eligible final piece. [Adaptive lookup table](../reports/x2/adaptive.json) · [Data split and exclusions](x-training.md#data-and-boundaries)
+
+### Predicting all four fields
+
+García-Martínez, Barrault and Bougares (2016), [Factored Neural Machine Translation Architectures](https://aclanthology.org/2016.iwslt-1.3/), predict a lemma and linguistic factors from a shared model. Burlot et al. (2017), [Word Representations in Factored Neural Machine Translation](https://aclanthology.org/W17-4703/), discuss the risk that separately predicted factors can disagree. X uses a B vocabulary entry as its base and masks unsupported operations for that entry.
+
+Both X heads first predict the base from the Transformer state. Their difference is which decisions the next field can use.
+
+| Prediction | [Serial head](../experiments/plus/compositional.py) conditions on | [Parallel head](../experiments/plus/xmodel.py) conditions on |
+| --- | --- | --- |
+| Ending | State and base | State and base |
+| Shape | State, base and ending | State and base |
+| Mark | State, base, ending and shape | State and base |
+
+Training provides the correct earlier fields at each step. Generation uses the model’s choices. The model loss adds the negative log probabilities of all four fields, including neutral choices. Dividing the resulting total in bits by the number of input bytes gives a common unit for comparing X with flat B. Compare **X adaptive** and **X parallel** to isolate the output head, since both consume the same positions. [Matched Romanian runs](../reports/experiments.md#language-model-screen) · [Mixed-domain runs](../reports/x2/README.md#loss-by-source)
 
 ## Vocabulary learning and streaming
 
@@ -27,8 +74,8 @@
 
 ## The small language-model experiment
 
-The [four-layer decoder](../benchmarks/model.py) keeps the architecture fixed across tokenizers. These papers describe the components behind the [training protocol](benchmarks.md#equal-byte-language-model-proxy).
+The matched Romanian runs share a [four-layer Transformer](../benchmarks/model.py). X adds field embeddings and output heads. The [mixed-domain experiment](x-training.md#decoder-and-loss) also tests a 12-layer model. These papers describe the components behind the [training protocol](benchmarks.md#equal-byte-language-model-proxy).
 
 - **Attention.** Ainslie et al. (2023), [Grouped-query attention](https://aclanthology.org/2023.emnlp-main.298/), and Su et al. (2021), [RoFormer](https://arxiv.org/abs/2104.09864). Four query heads share two key/value heads, and rotary embeddings encode position.
 - **Normalization.** Zhang and Sennrich (2019), [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467), and Henry et al. (2020), [Query-Key Normalization for Transformers](https://aclanthology.org/2020.findings-emnlp.379/). This decoder applies RMSNorm to queries and keys within each head before the rotary transform.
-- **Feed-forward layers.** Shazeer (2020), [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202). Each decoder block uses the SwiGLU variant with a hidden width of 768.
+- **Feed-forward layers.** Shazeer (2020), [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202). The four-layer model uses SwiGLU with a hidden width of 768.
