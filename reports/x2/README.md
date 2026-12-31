@@ -95,11 +95,11 @@ All models in the two equal-byte trials see the same 1,556,480 bytes. Position c
 
 | Model | Modified positions | Encode MB/s | Decode MB/s | Prefix reuse |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE B | — | 3.56 | 29.41 | 99.620% |
-| SuperBPE+ X | 16.85% | 0.92 | 6.59 | 99.587% |
-| SuperBPE+ X learned | 23.78% | 1.05 | 6.05 | 99.582% |
-| SuperBPE+ X adaptive | 8.65% | 1.07 | 8.93 | 99.584% |
-| SuperBPE+ X parallel | 8.65% | 1.07 | 8.93 | 99.584% |
+| SuperBPE B | — | 4.12 | 34.96 | 99.620% |
+| SuperBPE+ X | 16.85% | 1.04 | 8.07 | 99.587% |
+| SuperBPE+ X learned | 23.78% | 1.24 | 6.86 | 99.582% |
+| SuperBPE+ X adaptive | 8.65% | 1.13 | 10.21 | 99.584% |
+| SuperBPE+ X parallel | 8.65% | 1.13 | 10.21 | 99.584% |
 
 The [portable CPU benchmark](coverage.json) takes the median of three passes over the normalized public documents. Modified positions use at least one nonzero field. Prefix reuse counts unchanged positions over 14,633 continuations. SuperBPE+ X parallel uses the adaptive encoder, so both rows share one measurement. The GPU measurements below time the separate decoder heads.
 
