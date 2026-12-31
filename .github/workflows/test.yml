@@ -21,3 +21,21 @@ jobs:
       - run: python -m pytest -q
       - run: python -m benchmarks.public --check --models quota-both-A quota-both-B ro70-baseline
       - run: python -m benchmarks.report --check
+
+  transformers:
+    runs-on: ubuntu-latest
+    env:
+      RAYON_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '2'
+      HF_HUB_OFFLINE: '1'
+      HF_DATASETS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e ".[test,native,integration,onnx]"
+      - run: python -m rai_superbpe._native.build
+      - run: python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py
+      - run: python -m benchmarks.hf_parity --all

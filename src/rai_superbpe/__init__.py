@@ -36,8 +36,7 @@ def load_path(path, *, aligned=False, backend="auto"):
     return Tokenizer.from_file(str(path))
 
 
-def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
-    """Load a verified named model. External tokenizers must be supplied locally."""
+def _verified_path(name, external_dir=None):
     if name == "bpe-96k-ro70":
         name = "ro70-baseline"
     name = name.removesuffix("-BPE")
@@ -54,7 +53,20 @@ def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
             raise ValueError(f"SHA-256 mismatch for {name}")
     else:
         raise KeyError(f"Unknown model {name!r}. See available() or use load_path(path).")
-    return load_path(path, aligned=aligned, backend=backend)
+    return path
+
+
+def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
+    """Load a verified named model. External tokenizers must be supplied locally."""
+    return load_path(_verified_path(name, external_dir), aligned=aligned, backend=backend)
+
+
+def __getattr__(name):
+    # Do not import Transformers (or torch) for core tokenizer calls.
+    if name == "RAISuperBPETokenizer":
+        from .tokenization_rai import RAISuperBPETokenizer
+        return RAISuperBPETokenizer
+    raise AttributeError(name)
 
 
 def raw_batch(tokenizer, texts):

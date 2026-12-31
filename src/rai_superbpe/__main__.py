@@ -18,7 +18,18 @@ def main():
     commands.add_parser("encode").add_argument("text")
     commands.add_parser("compare").add_argument("text")
     commands.add_parser("decode").add_argument("ids", type=int, nargs="+")
+    export = commands.add_parser("export-hf", help="Write a standalone Transformers tokenizer folder")
+    export.add_argument("output", help="New directory for AutoTokenizer.from_pretrained")
     args = parser.parse_args()
+    if args.cmd == "export-hf":
+        from .export_hf import export_tokenizer
+
+        try:
+            export_tokenizer(args.output, name=args.model, source=args.path, aligned=args.aligned)
+        except (OSError, ValueError, ImportError) as exc:
+            parser.error(str(exc))
+        print(f"Saved a standalone SuperBPE tokenizer in {args.output}")
+        return
     if args.cmd == "list":
         for key in available():
             print(key if args.ids_only else f"{display_name(key):50}  {key}")

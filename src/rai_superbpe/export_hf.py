@@ -1,0 +1,88 @@
+"""Build a local tokenizer-only directory for review before Hub distribution."""
+from importlib.metadata import distribution
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from . import DEFAULT, display_name
+
+
+def _notice(filename):
+    # Source checkout or an installed wheel with PEP 639 license files.
+    root = Path(__file__).resolve().parents[2]
+    if (root / "src" / "rai_superbpe").resolve() == Path(__file__).resolve().parent:
+        return (root / filename).read_bytes()
+    dist = distribution("rai-superbpe")
+    path = next(p for p in dist.files if p.as_posix().endswith(f".dist-info/licenses/{filename}"))
+    return path.locate().read_bytes()
+
+
+def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False):
+    """Export a catalog fit or a local trainer output. Never make a network request."""
+    try:
+        from .tokenization_rai import RAISuperBPETokenizer
+    except ImportError as exc:
+        raise ImportError('Install the Transformers extra with python -m pip install -e ".[hf]"') from exc
+
+    output = Path(output)
+    if output.exists():
+        raise FileExistsError(f"Choose a new export directory. {output} already exists.")
+    if source:
+        tok = RAISuperBPETokenizer(manifest_file=Path(source) / "manifest.json", aligned=aligned)
+        title = "Custom SuperBPE"
+    else:
+        tok = RAISuperBPETokenizer.from_rai(name, aligned=aligned)
+        title = display_name(name)
+    output.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=output.parent) as temp:
+        # Keep the new directory on the destination volume for an atomic rename.
+        root = Path(temp) / "tokenizer"
+        tok.save_pretrained(root)
+        # Git's automatic CRLF conversion would change the recorded digests.
+        (root / ".gitattributes").write_text(
+            "".join(f"{name} -text\n" for name in tok.vocab_files_names.values()), encoding="utf-8")
+        for filename in ("LICENSE", "NOTICE"):
+            (root / filename).write_bytes(_notice(filename))
+        (root / "README.md").write_text(_card(tok, title, source), encoding="utf-8")
+        root.rename(output)
+
+
+def _card(tok, title, source):
+    license_line = "" if source else "license: apache-2.0\n"
+    layout = "aligned" if tok.aligned else "learned merge order"
+    return f"""---
+library_name: transformers
+{license_line}tags:
+- tokenizer
+- superbpe
+language:
+- ro
+- en
+---
+
+# RAI {title}
+
+Two-stage tokenizer for the [Romanian AI initiative](https://www.romania-ai.com/).
+The first stage has {tok.engine.cutoff:,} entries. Cross-word merges expand the vocabulary
+to {len(tok):,} entries. This export uses **{layout}** IDs. Pair it only with weights
+trained for this exact vocabulary and layout. This folder contains no model weights.
+
+Install `transformers>=5.27.1,<6`, `tokenizers==0.23.3`, NumPy and Jinja2.
+Review the Python files before enabling custom code. From this directory run
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(".", trust_remote_code=True, local_files_only=True)
+ids = tok.encode("Și-a luat o carte de la bibliotecă în 2026.")
+print(ids, tok.decode(ids))
+```
+
+For Hub loading, replace `"."` with the repository ID, remove `local_files_only` and
+pin `revision` to a reviewed commit. Keep both `stage1.json` and `rules.tsv`.
+Plain text treats control spellings literally. Use `apply_chat_template` for ChatML,
+reasoning and tools. Use `tok.stream()` for incremental prompts.
+
+The implementation builds on [RAI](https://github.com/pax-k/rai) and
+[RAI Lab](https://github.com/ursuciprian/rai-lab). See [LICENSE](LICENSE) and [NOTICE](NOTICE)
+for code attribution. Verify terms for any custom training data and artifacts before sharing.
+"""

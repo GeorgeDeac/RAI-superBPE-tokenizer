@@ -1,6 +1,7 @@
 """Two-pass SuperBPE. Only tokenizers is required. NumPy and Cython are optional."""
 from contextvars import ContextVar
 import hashlib
+from importlib import import_module
 import json
 import re
 from pathlib import Path
@@ -12,7 +13,8 @@ except ImportError:
     np = None
 
 try:
-    from ._native._merge import RankedPairs
+    # Standalone Transformers exports ship the portable implementation only.
+    RankedPairs = import_module("._native._merge", __package__).RankedPairs
 except ImportError:
     RankedPairs = None
 
@@ -200,8 +202,8 @@ class SuperBPE:
         base = model.encode(text, add_special_tokens=add_special_tokens)
         return Encoding(base,self._second([base])[0],self._widths)
 
-    def encode_batch(self, texts, add_special_tokens=False):
-        model = self._raw if self.encode_special_tokens else self.base
+    def encode_batch(self, texts, add_special_tokens=False, *, literal=False):
+        model = self._raw if literal or self.encode_special_tokens else self.base
         first = model.encode_batch(texts, add_special_tokens=add_special_tokens)
         second = self._second(first)
         return [Encoding(e,ids,self._widths) for e,ids in zip(first,second,strict=True)]
@@ -254,7 +256,7 @@ class SuperBPE:
 
     def initialize_embeddings(self, weights):
         """Initialize new rows in-place, using the current layout and fresh random rows."""
-        import torch
+        torch = import_module("torch")
         if weights.ndim!=2 or len(weights)!=self.get_vocab_size():
             raise ValueError("Expected one embedding row per token")
         with torch.no_grad():

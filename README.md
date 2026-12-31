@@ -6,13 +6,14 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-[Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
+[Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
 ## What’s new since RAI BPE 96k
 
 - **Shorter Romanian inputs.** The default **SuperBPE B** uses **15.48% fewer tokens** on 3,126 documents at the same vocabulary size. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens.
 - **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.28× as fast** as the released BPE (38.62 vs 16.97 MB/s). Encoding was slower (5.10 vs 5.73 MB/s) on the [same batch](reports/comparison.md#cpu-throughput).
 - **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. B took **34 ms** to extend 512 cached prompts versus **239 ms** to re-encode them in full.
+- **Hugging Face support.** [Load and save both stages](#hugging-face-transformers) with Transformers, batch examples with Datasets, and use the same IDs in Trainer, generation and text pipelines.
 - **Chat and tools.** [Stream ChatML messages and tool calls](docs/runtime.md#structured-messages) while treating control markers typed by users as ordinary text.
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
 
@@ -326,6 +327,33 @@ assert tokenizer.decode(ids) == text
 Use `rai-superbpe list` to see all 25 bundled tokenizers. For an existing checkpoint, keep the tokenizer it was trained with. Switching tokenizers changes what the model’s IDs mean.
 
 [Python API and streaming](docs/runtime.md) · [Tokenizer catalog](docs/model-index.md) · [Optional CPU acceleration](docs/runtime.md#acceleration)
+
+### Hugging Face Transformers
+
+The optional adapter adds padding, truncation, attention masks and tensor outputs to the same two-stage encoder. Install it from the repository root with `python -m pip install -e ".[hf]"`. For PyTorch generation and training, use `".[integration]"` instead.
+
+```python
+from rai_superbpe import RAISuperBPETokenizer
+
+tok = RAISuperBPETokenizer.from_rai()  # SuperBPE B
+batch = tok(["Bună ziua!", "Ce mai faci?"], padding=True,
+            truncation=True, max_length=512, return_tensors="np")
+print(batch.input_ids, batch.attention_mask)
+tok.save_pretrained("out/my-tokenizer")
+```
+
+You can share that folder with someone who has Transformers installed. The export includes the Python implementation, so review it before enabling custom code.
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(
+    "out/my-tokenizer", trust_remote_code=True, local_files_only=True
+)
+assert len(tok.encode("Și-a luat o carte de la bibliotecă în 2026.")) == 9
+```
+
+All **12 exported variants** reproduced the saved token IDs on **3,126 documents** each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming and the limits of ONNX, vLLM and llama.cpp support. For a tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe`.
 
 ## Training
 
