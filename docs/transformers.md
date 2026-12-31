@@ -176,25 +176,12 @@ The causal LM collator ignores padding in the loss. `DataCollatorWithPadding` is
 |---|---|---|
 | Transformers | CPU generation, text and chat pipelines, streamers, cache rollback, Datasets, collators, Trainer and checkpoint reload | Use the installed adapter or a reviewed `AutoTokenizer` export. |
 | ONNX Runtime | Integer IDs and attention masks on CPU, plus a small exported [RAI decoder](../benchmarks/model.py) with PyTorch logit comparison at two sequence lengths | Tokenize outside the graph. Use `tok(text, return_tensors="np")` and supply the graph’s requested fields and dtypes. |
-| vLLM | API review only | Provide integer prompt IDs externally. A compatible checkpoint and a serving test are still required. |
+| vLLM and SGLang | Native tokenizer loaders, GPU prompt and output IDs, streaming, tools and prefix reuse | [Run the local OpenAI-compatible API](serving.md) with a checkpoint trained for the chosen fit. |
 | llama.cpp | Source review only | Pass integer IDs to a compatible converted model. Native GGUF tokenizer equivalence is unverified. |
 
-### vLLM
+### vLLM and SGLang
 
-The [LLM interface](https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/llm.py) accepts `skip_tokenizer_init=True`. Supply an unpadded [TokensPrompt](https://github.com/vllm-project/vllm/blob/main/vllm/inputs/llm.py) with `prompt_token_ids`. Set [sampling parameters](https://github.com/vllm-project/vllm/blob/main/vllm/sampling_params.py) to `detokenize=False` and choose token-ID stops. Decode each completion externally. For example, with a matching checkpoint and vLLM installed,
-
-```python
-from vllm import LLM, SamplingParams
-
-def serve(checkpoint, messages):
-    llm = LLM(model=checkpoint, skip_tokenizer_init=True)
-    ids = tok.apply_chat_template(messages, add_generation_prompt=True, return_dict=False)
-    params = SamplingParams(max_tokens=64, detokenize=False, stop_token_ids=[tok.eos_token_id, 4])
-    result = llm.generate([{"prompt_token_ids": ids}], params)[0]
-    return tok.decode(list(result.outputs[0].token_ids), skip_special_tokens=True)
-```
-
-A text-only endpoint that automatically tokenizes prompts needs a separate integration. Check that the engine preserves the IDs and does not add another BOS.
+The [serving guide](serving.md) covers separate engine environments, a shared client and a reproducible GPU check. The adapter sends one unpadded sequence of IDs per request. This preserves chat controls and the learned phrase merges. For direct use, both engines’ Hugging Face loaders also passed the [ID replay](../benchmarks/hf_parity.py). A serving stack that renders ChatML to a string and tokenizes it again loses control-token information. Use the ID path for chat.
 
 ### llama.cpp
 

@@ -1,7 +1,13 @@
 """ChatML controls come from the Jinja template. All interpolated data stays literal."""
 from uuid import uuid4
 
-from transformers.utils.chat_template_utils import _normalize_chat_messages
+try:
+    from transformers.utils.chat_template_utils import _normalize_chat_messages
+except ImportError:
+    # SGLang 1.0 pins Transformers 5.19, before the message-object helper.
+    def _normalize_chat_messages(chat):
+        messages = getattr(chat, "messages", chat)
+        return [{k: v for k, v in msg.items() if v is not None} for msg in messages]
 
 from .stream import _ROLES
 

@@ -94,6 +94,9 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         kwargs["added_tokens_decoder"] = {
             i: AddedToken(t, normalized=False, special=True) for i, t in enumerate(controls)
         }
+        # vLLM's text-prefix cache must preserve the tagged ChatML path.
+        # Encoding a rendered string would turn trusted control IDs into text.
+        kwargs["sanitize_control_tokens"] = True
         kwargs["special_tokens_pattern"] = "none"
         super().__init__(aligned=aligned, bundle_sha256=self._digests,
                          chat_template=chat_template, padding_side=padding_side,

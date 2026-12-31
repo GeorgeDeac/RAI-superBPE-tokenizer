@@ -6,7 +6,7 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-[Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
+[Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
 ## What’s new since RAI BPE 96k
 
@@ -14,6 +14,7 @@ This repository includes **12 trained SuperBPE variants** developed at [capablan
 - **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.28× as fast** as the released BPE (38.62 vs 16.97 MB/s). Encoding was slower (5.10 vs 5.73 MB/s) on the [same batch](reports/comparison.md#cpu-throughput).
 - **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. B took **34 ms** to extend 512 cached prompts versus **239 ms** to re-encode them in full.
 - **Hugging Face support.** [Load and save both stages](#hugging-face-transformers) with Transformers, batch examples with Datasets, and use the same IDs in Trainer, generation and text pipelines.
+- **vLLM and SGLang.** [Serve text and chat](#vllm-and-sglang) through the OpenAI Python client. Both engines receive the exact SuperBPE IDs, including ChatML controls, and reuse cached prompt prefixes.
 - **Chat and tools.** [Stream ChatML messages and tool calls](docs/runtime.md#structured-messages) while treating control markers typed by users as ordinary text.
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
 
@@ -353,7 +354,26 @@ tok = AutoTokenizer.from_pretrained(
 assert len(tok.encode("Și-a luat o carte de la bibliotecă în 2026.")) == 9
 ```
 
-All **12 exported variants** reproduced the saved token IDs on **3,126 documents** each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming and the limits of ONNX, vLLM and llama.cpp support. For a tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe`.
+All **12 exported variants** reproduced the saved token IDs on **3,126 documents** each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming, ONNX Runtime and llama.cpp. For a tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe`.
+
+### vLLM and SGLang
+
+The [serving guide](docs/serving.md) includes launch commands for **vLLM 0.36.0** and **SGLang 1.0.1**. The local `rai-serve` API supports text and chat completions, streaming, reasoning, function calls and prompt-cache usage. It sends token IDs directly to the engine, so user text like `<|im_end|>` stays literal.
+
+Both engines ran on an **RTX 3090** with a small scripted checkpoint. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. Separately, each engine’s tokenizer loader reproduced all **27,597,293 IDs** across the 12 variants. The scripted checkpoint tests the serving code and has no learned language ability.
+
+To serve your own model, use a checkpoint trained with the matching SuperBPE fit and ID layout. Start one backend in its own Linux environment, then point the local API at it.
+
+```sh
+# Terminal 1, in the engine environment
+python deployment/launch.py vllm /path/to/checkpoint
+
+# Terminal 2, in the tokenizer environment
+python -m pip install -e ".[serve]"
+rai-serve vllm /path/to/checkpoint
+```
+
+Replace `vllm` with `sglang` in both commands to switch engines. The API listens at `http://127.0.0.1:8000/v1`. To try it without trained weights, follow the [scripted GPU check](docs/serving.md#try-the-scripted-checkpoint).
 
 ## Training
 
