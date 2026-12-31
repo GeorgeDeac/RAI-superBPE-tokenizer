@@ -1,6 +1,6 @@
 # How earlier RAI and RAI Lab results compare
 
-[Tokenizer names](../../README.md#how-to-read-a-tokenizer-name) · [Common tokenizer leaderboard](../comparison.md) · [SuperBPE proxy](../experiments.md) · [Methods](../../docs/evaluation.md) · [Sources](../../THIRD_PARTY.md)
+[Tokenizers](../../docs/model-index.md) · [Common tokenizer leaderboard](../comparison.md) · [SuperBPE proxy](../experiments.md) · [Methods](../../docs/evaluation.md) · [Sources](../../THIRD_PARTY.md)
 
 The original studies used different texts, models and denominators. These tables preserve their units. Their architectures and language-model results should stay separate from the public tokenizer ranking. The files here archive the measured results. Full historical neural checkpoints and raw training corpora are outside this repository.
 

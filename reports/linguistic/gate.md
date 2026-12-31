@@ -1,6 +1,6 @@
 # Curated gate
 
-[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Methods](../../docs/linguistic.md) · [Naming guide](../../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](../../docs/model-index.md) · [JSON](gate.json)
+[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](gate.json)
 
 Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
 

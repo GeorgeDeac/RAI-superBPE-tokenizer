@@ -5,9 +5,9 @@ with `tokenizers==0.23.3`. The Python reference learner uses the standard
 library for stage two. Training runs on CPU and requires neither a GPU nor
 NumPy. The optional compiled learner is for large samples.
 
-See the [tokenizer naming guide](../README.md#how-to-read-a-tokenizer-name)
-for the vocabulary allocations, character mixes and split rules. For command
-arguments use the corresponding [stable IDs](model-index.md).
+See [how SuperBPE works](../README.md#how-superbpe-works) for the vocabulary
+allocations and [training data](training-data.md) for the source mixtures.
+The [model index](model-index.md) lists the IDs used in commands.
 
 ## Train and load a small model
 

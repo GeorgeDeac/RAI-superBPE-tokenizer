@@ -1,6 +1,6 @@
 # Romanian tokenizer evaluation
 
-[Names](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](model-index.md) · [Overview](../reports/linguistic/README.md) · [G2](../reports/linguistic/g2.md) · [Syntax](../reports/linguistic/syntax.md) · [Diagnostics](../reports/linguistic/diagnostics.md) · [Curated gate](../reports/linguistic/gate.md)
+[Stable IDs](model-index.md) · [Overview](../reports/linguistic/README.md) · [G2](../reports/linguistic/g2.md) · [Syntax](../reports/linguistic/syntax.md) · [Diagnostics](../reports/linguistic/diagnostics.md) · [Curated gate](../reports/linguistic/gate.md)
 
 The G2 and dependency reports compare **56 configurations**. Of these, 25 ship with the tokenizer package. The repository also contains 19 experimental controls. Eleven external tokenizers and a second run of Neurograf with the Romanian spelling normalizer complete the comparison. Several references share a vocabulary or produce identical results. The gate and runtime diagnostics focus on the 25 packaged models.
 

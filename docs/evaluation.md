@@ -15,7 +15,7 @@ python -m benchmarks.parallel_stats --check
 python -m benchmarks.report --check
 ```
 
-The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B · 65% Romanian · digits + hyphens**. The [name guide](../README.md#how-to-read-a-tokenizer-name) and [ID index](model-index.md) connect figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, [training data tables](training-data.md), [paired-corpus reports](parallel.md), twelve SVGs, both offline HTML tools and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
+The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B · 65% Romanian · digits + hyphens**. The [model index](model-index.md) maps figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, [training data tables](training-data.md), [paired-corpus reports](parallel.md), twelve SVGs, both offline HTML tools and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
 
 For a new tokenizer from [training](training.md), run the following. New fits should use independent training data. The command also scores the release and the package default and saves the document counts and confidence intervals.
 
@@ -25,7 +25,7 @@ python -m benchmarks.public --path out/super --output out/my-fit.json
 
 ## Replaying the 65 bilingual configurations
 
-The [parallel guide](parallel.md) covers FLORES-200, WMT16, the document spacing control and the matched vocabulary experiment. The statistics command above rebuilds the estimates using archived lengths. Re-encoding translations requires external corpora. The nine extra references have no entries in the 56-row speed, syntax or language-model comparisons.
+The [parallel guide](parallel.md) covers FLORES-200, WMT16, the document spacing control and the matched vocabulary experiment. The [Romanian leaderboard](../README.md#romanian-leaderboard) ranks all 65 configurations by the original token totals in the [spacing study](../reports/parallel/README.md#repeated-spaces-in-romanian-documents). The report generator checks the original 56 totals against the public benchmark and uses the same word count across all 65. The statistics command above rebuilds the estimates using archived lengths. Re-encoding translations requires external corpora. The nine extra references have no entries in the 56-row speed, syntax or language-model comparisons.
 
 ## Replaying all 56
 

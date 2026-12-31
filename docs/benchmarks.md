@@ -71,9 +71,8 @@ The first command selects three tokenizers. Each ID is a command argument.
 Omit `--models` to use four BPE parents and their 12 SuperBPE variants.
 Report keys retain the historical `-BPE` suffix for those four parents.
 SuperBPE A, SuperBPE B and SuperBPE C retain 64k, 80k and 88k stage-one IDs
-respectively. The [name guide](../README.md#how-to-read-a-tokenizer-name)
-explains the split rules and training mixes. Use the [ID index](model-index.md)
-for exact command arguments.
+respectively. See the [split rules](training.md#documents-and-vocabulary),
+[training mixes](training-data.md) and [IDs for command arguments](model-index.md).
 
 * **CPU** takes complete documents through the first 200,000 UTF-8 bytes
   per domain and adds a legal-text view with repeated horizontal spaces
@@ -151,7 +150,7 @@ and SHA-256 digests against [the original inputs](../reports/experiment/proxy.js
 and exits before building a model. It only succeeds with matching historical
 training and web inputs. The last command starts **44 training runs** by
 default, using seeds 42 and 73 for each of the 22 rows in the
-[loss chart](../README.md#how-to-read-the-loss-chart). Four BPE and twelve
+[loss chart](../reports/experiments.md#language-model-screen). Four BPE and twelve
 SuperBPE tokenizers use random embeddings. The six SuperBPE tokenizers with
 digits + hyphens also run with composed embeddings. The chart separates these
 initializations because the token sequences stay identical in each pair.

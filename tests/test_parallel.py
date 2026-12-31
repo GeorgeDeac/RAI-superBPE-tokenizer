@@ -5,7 +5,7 @@ from hashlib import sha256
 import numpy as np
 import pytest
 
-from benchmarks.common import read
+from benchmarks.common import ROOT, read
 from benchmarks.parallel import ALL, DEST, PARENT, RAI128, check, read_counts, save, score_side
 from benchmarks.parallel_inputs import LOCK, Pairs, parse_sgm, pattern_from_source, verified
 from benchmarks.parallel_stats import FOCUS, comparison, draws, label, projection
@@ -152,3 +152,27 @@ def test_saved_sweep_shares_parent_until_second_stage():
                 if int(k) <= cutoff:
                     assert row == data["models"][parent][k]
             assert rows["95872"] != data["models"][parent]["95872"]
+
+
+def test_readme_leaderboards_use_full_field_ranks():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    summary = read(DEST / "summary.json")
+
+    def rows(section):
+        body = readme.split(f"<!-- {section} -->")[1].split(f"<!-- /{section} -->")[0]
+        return [line.strip("|").split(" | ") for line in body.strip().splitlines()[2:]]
+
+    docs, translations = rows("documents"), rows("translations")
+    highlights = rows("highlights")
+    assert all(row in docs for row in highlights)
+    assert any(label(DEFAULT) in row[1] for row in highlights)
+    for ranking, totals in (
+        (docs, {label(n): r["original"] for n, r in summary["layout"]["models"].items()}),
+        (translations, {label(n): r["ro"]["tokens"] for n, r in summary["corpora"]["flores"]["models"].items()}),
+    ):
+        names = [row[1].removesuffix(" †").strip("*") for row in ranking]
+        assert len(names) == len(set(names)) == len(ALL)
+        assert set(names) == set(totals)
+        assert [totals[n] for n in names] == sorted(totals.values())
+        for row, name in zip(ranking, names, strict=True):
+            assert int(row[0]) == 1 + sum(count < totals[name] for count in totals.values())

@@ -282,7 +282,6 @@ def pages(directory, results):
         pages[key] = (PAGES[key], func(results[key]))
     try:
         methods = os.path.relpath(ROOT / "docs/linguistic.md", directory).replace(os.sep, "/")
-        guide = os.path.relpath(ROOT / "README.md", directory).replace(os.sep, "/")
         index = os.path.relpath(ROOT / "docs/model-index.md", directory).replace(os.sep, "/")
     except ValueError:  # output on a separate Windows drive
         methods = None
@@ -291,7 +290,6 @@ def pages(directory, results):
         links.extend(f"[{label}]({k}.md)" for k, label in PAGES.items() if k != stem)
         if methods:
             links.append(f"[Methods]({methods})")
-            links.append(f"[Naming guide]({guide}#how-to-read-a-tokenizer-name)")
             links.append(f"[Stable IDs]({index})")
         if stem != "README":
             links.append(f"[JSON]({stem}.json)")

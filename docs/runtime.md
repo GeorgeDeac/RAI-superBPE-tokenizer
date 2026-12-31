@@ -1,6 +1,6 @@
 # Using SuperBPE
 
-The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B · 65% Romanian · digits + hyphens** (`quota-both-B`). See the [naming guide](../README.md#how-to-read-a-tokenizer-name) and [list of stable IDs](model-index.md). `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
+The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B · 65% Romanian · digits + hyphens** (`quota-both-B`). See the [model index](model-index.md) for other available tokenizers. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
 
 ## Encoding and decoding
 
@@ -75,4 +75,4 @@ The extension uses an integer priority queue for ranked merges. The portable imp
 
 ## Initializing a new model
 
-`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[96000, hidden_size]` in place for the packaged fits. Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [loss chart](../README.md#how-to-read-the-loss-chart) explains the random and composed initializations.
+`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[96000, hidden_size]` in place for the packaged fits. Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [loss chart](../reports/experiments.md#language-model-screen) explains the random and composed initializations.

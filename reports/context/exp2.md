@@ -1,6 +1,6 @@
 # RAI Experiment 2 · bits per byte
 
-Tables excerpted from [pax-k/rai](https://github.com/pax-k/rai/blob/16431bd151066d091f3fdf2b36875141c19779f5/reports/exp2/bpb.md), Apache-2.0. The tokenizer labels follow the [naming guide](../../README.md#how-to-read-a-tokenizer-name). The measurements are unchanged. The sample counts differ by vocabulary. The 96k release is seed 0. None of these checkpoints uses SuperBPE.
+Tables excerpted from [pax-k/rai](https://github.com/pax-k/rai/blob/16431bd151066d091f3fdf2b36875141c19779f5/reports/exp2/bpb.md), Apache-2.0. The [model index](../../docs/model-index.md) lists the tokenizer files. The measurements are unchanged. The sample counts differ by vocabulary. The 96k release is seed 0. None of these checkpoints uses SuperBPE.
 
 ## Seed averages
 

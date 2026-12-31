@@ -1,6 +1,6 @@
 # What trained the RAI tokenizers?
 
-[README](../README.md#how-the-tokenizer-training-mixes-differ) · [Exact counts](#the-three-training-samples) · [Dataset versions](#source-datasets) · [Filtering](#from-raw-documents-to-the-training-pool) · [Holdouts](#what-was-held-out) · [Loss experiment](#what-trained-the-small-language-models) · [Verification](#verify-the-counts)
+[README](../README.md#training) · [Exact counts](#the-three-training-samples) · [Dataset versions](#source-datasets) · [Filtering](#from-raw-documents-to-the-training-pool) · [Holdouts](#what-was-held-out) · [Loss experiment](#what-trained-the-small-language-models) · [Verification](#verify-the-counts)
 
 **SuperBPE B · 65% Romanian · digits + hyphens** learned from **515,238 documents**. Their 1,998,021,121 characters include 711,780,738 from FineWeb-2 and 586,933,114 from HPLT 2.0. Those two Romanian sources supplied **65.00% of characters** and **76.08% of documents**. Python files tend to be longer, so 19,701 files account for about 10% of characters.
 
@@ -148,7 +148,7 @@ The [later code reader](https://github.com/pax-k/rai/blob/16431bd151066d091f3fdf
 
 ## What trained the small language models?
 
-The [loss chart](../README.md#how-to-read-the-loss-chart) covers 22 configurations and two model seeds, 42 and 73. All 44 decoders trained on the same **4,096 windows from 4,096 distinct FineWeb-2 documents**. Together the windows contain **1,571,728 UTF-8 bytes**. This experiment used a short Romanian prefix of the eligible pool. It is separate from the [Rai-150M-Base experiment](../reports/context/README.md#rai-experiment-2).
+The [loss chart](../reports/experiments.md#language-model-screen) covers 22 configurations and two model seeds, 42 and 73. All 44 decoders trained on the same **4,096 windows from 4,096 distinct FineWeb-2 documents**. Together the windows contain **1,571,728 UTF-8 bytes**. This experiment used a short Romanian prefix of the eligible pool. It is separate from the [Rai-150M-Base experiment](../reports/context/README.md#rai-experiment-2).
 
 | Training or evaluation input | Windows | UTF-8 bytes |
 |---|---:|---:|
