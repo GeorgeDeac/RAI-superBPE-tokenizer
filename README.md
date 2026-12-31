@@ -1,8 +1,10 @@
 # RAI SuperBPE+ X
 
+[![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
+
 **SuperBPE+ X is an experimental tokenizer and model architecture for the [Romanian AI initiative (RAI)](https://www.romania-ai.com/).** It lets a model reuse one vocabulary entry for `cărți`, `Cărților` and `Cărților!` while preserving the spelling of each form.
 
-The starting point is **SuperBPE B**, a two-stage tokenizer developed at [capablanca.ai](https://capablanca.ai) for RAI. It learns a vocabulary of 80,000 byte-level pieces and words, then adds 16,000 entries that can cross spaces, including `de la`. **X** keeps that 96,000-entry vocabulary and adds three small fields to each model position. They record a word ending, a shape (capitalization and leading space) and a punctuation mark.
+The starting point is **[SuperBPE B](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/main)**, a two-stage tokenizer developed at [capablanca.ai](https://capablanca.ai) for RAI. It learns a vocabulary of 80,000 byte-level pieces and words, then adds 16,000 entries that can cross spaces, including `de la`. **X** keeps that 96,000-entry vocabulary and adds three small fields to each model position. They record a word ending, a shape (capitalization and leading space) and a punctuation mark.
 
 On [3,126 Romanian documents](#romanian-leaderboard), the **X learned** variant used **9.02% fewer context positions than SuperBPE B** and **23.10% fewer than released RAI BPE 96k**. For `Cărților!`, four pieces fit in a single position.
 
@@ -14,6 +16,8 @@ On [3,126 Romanian documents](#romanian-leaderboard), the **X learned** variant 
 The decoder starts with `" cărți"`, appends `lor`, removes the leading space, capitalizes the first letter and adds `!`. Changing only the last field from `5` to `6` gives `Cărților?`. When a spelling cannot be packed exactly, X keeps the underlying B pieces.
 
 ## What X costs in training and inference
+
+The [Hugging Face release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) loads SuperBPE B by default. The [X specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/experimental/x) work with the code on this branch.
 
 **X needs a compatible checkpoint.** The model runs one Transformer pass per generated position. Three extra embedding tables and small output heads handle the modifiers. There is no second Transformer. Switching the tokenizer alone would leave an existing model unable to read or predict these fields.
 
@@ -452,7 +456,28 @@ The examples below use **flat SuperBPE**. For a trained X model, start with [exp
 
 ### Hugging Face Transformers
 
-The optional adapter adds padding, truncation, attention masks and tensor outputs to the same two-stage encoder. Install it from the repository root with `python -m pip install -e ".[hf]"`. For PyTorch generation and training, use `".[integration]"` instead.
+Load **SuperBPE B** directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer) without cloning this repository. Review the [Python files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f0b9fc94a13d943b96dd1ea63af677462414e28) before enabling custom code. Use a checkpoint trained with the same vocabulary and ID layout.
+
+```sh
+python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
+```
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(
+    "XooR/RAI-superBPE-tokenizer",
+    revision="2f0b9fc94a13d943b96dd1ea63af677462414e28",
+    trust_remote_code=True,
+)
+text = "Și-a luat o carte de la bibliotecă în 2026."
+ids = tok.encode(text)
+assert len(ids) == 9 and tok.decode(ids) == text
+```
+
+For the other 11 variants, pass a [subfolder from the catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json), for example `subfolder="variants/ro65-digits-hyphens-a"`. To run the installed implementation instead, use the local adapter below.
+
+Both APIs support padding, truncation, attention masks and tensor outputs. Install the local adapter with `python -m pip install -e ".[hf]"`. For PyTorch generation and training, use `".[integration]"` instead.
 
 ```python
 from rai_superbpe import RAISuperBPETokenizer

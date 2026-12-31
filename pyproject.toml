@@ -27,6 +27,11 @@ jax = ["jax>=0.5"]
 tf = ["tensorflow>=2.20", "numpy>=1.26,<2.5"]
 mlx = ["mlx[cpu]>=0.33", "mlx-cpu>=0.33; sys_platform == 'win32'"]
 
+[project.urls]
+Repository = "https://github.com/GeorgeDeac/RAI-superBPE-tokenizer"
+Tokenizers = "https://huggingface.co/XooR/RAI-superBPE-tokenizer"
+Issues = "https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/issues"
+
 [project.scripts]
 rai-superbpe = "rai_superbpe.__main__:main"
 rai-train = "rai_superbpe.train:main"
