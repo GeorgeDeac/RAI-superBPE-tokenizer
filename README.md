@@ -146,9 +146,9 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 | 64 | Qwen 3 8B | 3,931,456 | 2.455 | +48.22% |
 <!-- /documents -->
 
-† Lab Unigram failed to reproduce the normalized input on 332 documents. Its count includes those documents.
+† **Lab Unigram** replaced some characters, including tabs and nonbreaking spaces, with the unknown token (`<unk>`) in 332 of 3,126 documents. Its total includes those documents. All 12 SuperBPE variants preserved the exact text they received in every document.
 
-[Document counts for all 65](reports/parallel/README.md#repeated-spaces-in-romanian-documents) · [Detailed tests for the original 56](reports/comparison.md) · [Tokenizer sources](THIRD_PARTY.md)
+[How repeated spaces affect token counts](reports/parallel/README.md#repeated-spaces-in-romanian-documents) · [Romanian spelling and decoding tests for 56 of the 65 tokenizers](reports/comparison.md) · [Tokenizer sources](THIRD_PARTY.md)
 
 </details>
 
@@ -233,7 +233,7 @@ Each number is the average tokens per sentence. Rank follows the Romanian FLORES
 | 65 | Kimi K3.1 Pro | 49.95 | 26.34 | 45.16 | 26.11 |
 <!-- /translations -->
 
-† Lab Unigram failed to reproduce one normalized sentence in each language on each dataset.
+† **Lab Unigram** replaced characters with `<unk>` in four sentences, one Romanian and one English sentence from each dataset. The averages include all four.
 
 [Full results and 95% intervals](reports/parallel/README.md) · [Matched vocabulary sizes](reports/parallel/vocabulary.md) · [Reproduction method](docs/parallel.md)
 
