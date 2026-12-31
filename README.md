@@ -1,6 +1,6 @@
 # RAI SuperBPE
 
-RAI SuperBPE is a tokenizer built for the **Romanian AI initiative (RAI)**. It encodes Romanian text in fewer tokens while matching the original RAI tokenizer’s vocabulary size of 96,000 entries.
+RAI SuperBPE is a tokenizer built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. It encodes Romanian text in fewer tokens while matching the original RAI tokenizer’s vocabulary size of 96,000 entries.
 
 SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 bytes and uses byte pair encoding (BPE) to merge frequently occurring pairs into word fragments and whole words. The second learns which neighboring tokens to merge across spaces. For example, it can combine `de` and `la` into a single token for `de la`. Each such merge frees one position in the model’s context window.
 
