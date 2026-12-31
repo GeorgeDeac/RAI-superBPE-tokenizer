@@ -47,7 +47,7 @@ The second evaluation used complete windows for all 200 passages. The historical
 
 | Recipe | Clean | Stripped | Legacy cedillas | Same normalization | Marker removed |
 |---|---:|---:|---:|---:|---:|
-| BPE 64k + ShortConv | 0.9942 | 1.4406 | 0.9942 | 0.9942 | 1.0108 |
+| BPE 64k · 70% Romanian · standard + ShortConv | 0.9942 | 1.4406 | 0.9942 | 0.9942 | 1.0108 |
 | H-Net dynamic | 1.1671 | 1.5620 | 1.7269 | 1.1671 | 1.1897 |
 | H-Net fixed pooling | 1.2246 | 1.7034 | 1.7946 | 1.2246 | 1.2527 |
 | H-Net whitespace | 1.1562 | 1.5442 | 1.7045 | 1.1562 | 1.1814 |
@@ -56,7 +56,7 @@ Both models trained on normalized input. A raw H-Net byte stream sees a syntheti
 
 ## Vocabulary cost
 
-The [earlier RTX 3090 benchmark](vocab.json) used a fixed decoder body per size and measured output-head cost. The numbers below are training tokens/s. The column labels are nominal model sizes. The vocabulary changes the number of trainable parameters.
+The [earlier RTX 3090 benchmark](vocab.json) used a fixed decoder body per size and measured output-head cost. The numbers below are training tokens/s. The column labels are nominal model sizes. The vocabulary changes the number of trainable parameters. The Salamandra 2B tokenizer has 256,000 entries.
 
 | Tokenizer | 150M | 500M | 1B |
 |---|---:|---:|---:|
@@ -64,7 +64,7 @@ The [earlier RTX 3090 benchmark](vocab.json) used a fixed decoder body per size 
 | Neurograf 80k · original | 33,360 | 9,997 | 4,265 |
 | BPE 96k (released) · 70% Romanian · standard | 29,632 | 9,308 | 4,058 |
 | BPE 128k · 70% Romanian · standard | 32,296 | 8,838 | 3,838 |
-| Salamandra 2B (256k vocabulary) | 22,869 | 7,611 | 3,344 |
+| Salamandra 2B | 22,869 | 7,611 | 3,344 |
 
 All 12 SuperBPE configurations keep the vocabulary at 96k. The [new shape measurements](../experiment/cuda.json) use a padded output dimension of 98,304. Converting those token rates through fertility gives [projected word rates](../experiment/projection.json). Actual generation and time to first token require a trained model and a serving workload.
 

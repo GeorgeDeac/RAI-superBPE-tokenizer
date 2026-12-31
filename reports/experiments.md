@@ -1,6 +1,6 @@
 # SuperBPE experiment record
 
-Tokenizer names give the algorithm, Romanian share of the training characters and first-stage split rules. SuperBPE A, B and C use 64k + 32k, 80k + 16k and 88k + 8k entries respectively. The first number is the BPE prefix, the second is the number of learned second-stage entries. [Naming guide](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](../docs/model-index.md)
+For RAI fits, read the algorithm, Romanian share of training characters and first-stage split rules in order. The reference is **BPE 96k (released) · 70% Romanian · standard**. The package default is **SuperBPE B · 65% Romanian · digits + hyphens**. SuperBPE A, B and C use 64k + 32k, 80k + 16k and 88k + 8k entries respectively. The first number is the BPE prefix, the second is the number of learned second-stage entries. [Naming guide](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](../docs/model-index.md)
 
 The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.
 

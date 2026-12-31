@@ -1,6 +1,8 @@
 # Tokenizer names and stable IDs
 
-Use the ID column for commands, artifact paths and saved JSON keys. Names in charts follow the [README guide](../README.md#how-to-read-a-tokenizer-name). The 25 package entries load with `load(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. The mapped Neurograf run reuses the original file.
+Use the ID column for commands, artifact paths and saved JSON keys. Names in charts follow the [README guide](../README.md#how-to-read-a-tokenizer-name). The 25 package entries load with `load(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.
+
+The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
 
 | Tokenizer | Stable ID | Source |
 | --- | ---: | ---: |
@@ -63,7 +65,7 @@ Use the ID column for commands, artifact paths and saved JSON keys. Names in cha
 
 ## Language-model run keys
 
-Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.
+[The loss chart](../README.md#how-to-read-the-loss-chart) separates the tokenizer from the embedding initialization. Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.
 
 | Tokenizer | Embeddings | Archived key |
 | --- | ---: | ---: |

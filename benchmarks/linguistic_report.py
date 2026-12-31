@@ -51,7 +51,7 @@ def overview(results):
     ))
     yield "## Packaged models"
     yield (
-        "Ordered by G2 token count. Bold type marks the package default when included. "
+        "Ordered by G2 token count. "
         "Clitics and inflections count tokens overlapping a form in its sentence. "
         "The last two columns measure dependency distance and missed arcs in a 64-token window."
     )
@@ -283,6 +283,7 @@ def pages(directory, results):
     try:
         methods = os.path.relpath(ROOT / "docs/linguistic.md", directory).replace(os.sep, "/")
         guide = os.path.relpath(ROOT / "README.md", directory).replace(os.sep, "/")
+        index = os.path.relpath(ROOT / "docs/model-index.md", directory).replace(os.sep, "/")
     except ValueError:  # output on a separate Windows drive
         methods = None
     for stem, (title, body) in pages.items():
@@ -291,10 +292,12 @@ def pages(directory, results):
         if methods:
             links.append(f"[Methods]({methods})")
             links.append(f"[Naming guide]({guide}#how-to-read-a-tokenizer-name)")
+            links.append(f"[Stable IDs]({index})")
         if stem != "README":
             links.append(f"[JSON]({stem}.json)")
         key = ("Romanian shares refer to the tokenizer training mix by character count. "
-               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges.")
+               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. "
+               f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present.")
         documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
     return documents
 

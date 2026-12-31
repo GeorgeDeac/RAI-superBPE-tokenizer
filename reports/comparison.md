@@ -1,8 +1,8 @@
 # Matched Romanian evaluation
 
-Tokenizer names give the algorithm, Romanian share of the training characters and first-stage split rules. SuperBPE A, B and C use 64k + 32k, 80k + 16k and 88k + 8k entries respectively. The first number is the BPE prefix, the second is the number of learned second-stage entries. [Naming guide](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](../docs/model-index.md)
+For RAI fits, read the algorithm, Romanian share of training characters and first-stage split rules in order. The reference is **BPE 96k (released) · 70% Romanian · standard**. The package default is **SuperBPE B · 65% Romanian · digits + hyphens**. SuperBPE A, B and C use 64k + 32k, 80k + 16k and 88k + 8k entries respectively. The first number is the BPE prefix, the second is the number of learned second-stage entries. [Naming guide](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](../docs/model-index.md)
 
-Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released RAI 96k. A lossy document failed exact decoding against its normalized input.
+Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.
 
 | Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | B/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

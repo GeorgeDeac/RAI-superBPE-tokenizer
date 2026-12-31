@@ -2,7 +2,7 @@
 
 [Names](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](model-index.md) · [Overview](../reports/linguistic/README.md) · [G2](../reports/linguistic/g2.md) · [Syntax](../reports/linguistic/syntax.md) · [Diagnostics](../reports/linguistic/diagnostics.md) · [Curated gate](../reports/linguistic/gate.md)
 
-The G2 and dependency reports compare **56 configurations**. The first 25 ship with the tokenizer package. The repository also contains 19 experimental controls. Eleven external tokenizers and a second run of Neurograf with the Romanian spelling normalizer complete the comparison. Several references share a vocabulary or produce identical results. The gate and runtime diagnostics focus on the 25 packaged models.
+The G2 and dependency reports compare **56 configurations**. Of these, 25 ship with the tokenizer package. The repository also contains 19 experimental controls. Eleven external tokenizers and a second run of Neurograf with the Romanian spelling normalizer complete the comparison. Several references share a vocabulary or produce identical results. The gate and runtime diagnostics focus on the 25 packaged models.
 
 ## Reproduce the results
 
@@ -14,9 +14,9 @@ python -m benchmarks.linguistic --models ro70-baseline quota-both-B --check
 python -m benchmarks.linguistic --check
 ```
 
-The first run selects the released BPE and SuperBPE B · 65% Romanian · digits + hyphens. The second runs the 44 local G2 and UD configurations and all 25 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
+The first run selects **BPE 96k (released) · 70% Romanian · standard** and **SuperBPE B · 65% Romanian · digits + hyphens**. The second runs the 44 local G2 and UD configurations and all 25 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
 
-To reproduce the external rows, place each pinned tokenizer at `external/<name>/tokenizer.json` according to [external.json](../src/rai_superbpe/external.json), observing the individual licenses. The loader verifies each checksum. The mapped Neurograf row reuses the same file. To regenerate Markdown from existing results, use the second command below.
+To reproduce the external rows, place each pinned tokenizer at `external/<name>/tokenizer.json` according to [external.json](../src/rai_superbpe/external.json), observing the individual licenses. The loader verifies each checksum. **Neurograf 80k · Romanian normalization** reuses the file for **Neurograf 80k · original**. To regenerate Markdown from existing results, use the second command below.
 
 ```sh
 python -m benchmarks.linguistic --external-dir external --check
@@ -53,6 +53,6 @@ Numeric checks use 500 copy and 500 addition templates from seed 30, including z
 
 ### Curated gate
 
-The gate uses the 3,126 [public documents](../data/public/LICENSE) after package normalization, in Wikipedia, legal, books order. It reads [pinned per-document reference counts](../data/g2/README.md) so external tokenizer files are optional. A model must use at least 20% fewer tokens than **each** of Llama 3 8B, Gemma 3 4B PT and EuroLLM 9B on the pooled documents. Each domain must preserve diacritics and round-trip exactly. The local check also rejects reserved control IDs in ordinary text. Additional web and English holdouts are outside this curated decision.
+The gate uses the 3,126 [public documents](../data/public/LICENSE) after package normalization, in Wikipedia, legal, books order. It reads [pinned per-document reference counts](../data/g2/README.md) so external tokenizer files are optional. A model must use at least 20% fewer tokens than **each** of Llama 3 8B, Gemma 3 4B and EuroLLM 9B on the pooled documents. Each domain must preserve diacritics and round-trip exactly. The local check also rejects reserved control IDs in ordinary text. Additional web and English holdouts are outside this curated decision.
 
 Reduction is `1 − sum(candidate) / sum(reference)`. For each comparison, Python's seeded random generator draws 1,000 paired document resamples with replacement, using seed 0. The lower and upper endpoints are sorted zero-based indices 24 and 974. The threshold uses the point estimate. Each result also includes an independent measurement after collapsing runs of spaces, tabs or nonbreaking spaces. This layout check has no effect on the verdict.

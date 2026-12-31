@@ -10,9 +10,11 @@ python -m benchmarks.runtime cpu streaming --smoke
 python -m benchmarks.runtime project --models ro70-baseline quota-both-B --cuda-json reports/experiment/cuda.json
 ```
 
-The first benchmark checks encoding, decoding and incremental appends. The second
-recounts tokens on all 3,126 public documents and combines them with **archived**
-GPU timings. Both run without PyTorch. The optional Cython backend can be built
+The first benchmark checks encoding, decoding and incremental appends. The
+second compares **BPE 96k (released) · 70% Romanian · standard** with
+**SuperBPE B · 65% Romanian · digits + hyphens**. It recounts tokens on all
+3,126 public documents and combines them with **archived** GPU timings.
+Both run without PyTorch. The optional Cython backend can be built
 with a C++ compiler, `python -m pip install -e ".[native]"` and
 `python -m rai_superbpe._native.build`. The timing report records the selected
 backend. Without the extension, SuperBPE uses the portable implementation.
@@ -57,6 +59,14 @@ Changing the corpus changes the sampled windows and aggregate rates.
 python -m benchmarks.runtime cpu streaming --models quota-both quota-both-B ro70-baseline-A
 python -m benchmarks.runtime cpu streaming --extra-domains data/local/eval --out out/extended
 ```
+
+The first command selects three tokenizers. Each ID is a command argument.
+
+| Tokenizer | Stable ID | Measurements |
+|---|---|---|
+| BPE 96k · 65% Romanian · digits + hyphens | `quota-both` | CPU |
+| SuperBPE B · 65% Romanian · digits + hyphens | `quota-both-B` | CPU and streaming |
+| SuperBPE A · 70% Romanian · standard | `ro70-baseline-A` | CPU and streaming |
 
 Omit `--models` to use four BPE parents and their 12 SuperBPE variants.
 Report keys retain the historical `-BPE` suffix for those four parents.
@@ -125,11 +135,12 @@ python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/l
 python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/local/eval --matrix --out out/matrix
 ```
 
-The first command compares **BPE 96k** (`quota-both`) and **SuperBPE B**
-(`quota-both-B`), both with **65% Romanian · digits + hyphens**, on the public
-domains. It repeats SuperBPE B with composed embeddings.
-Use `--models` and `--seeds` to select
-another subset. The second command checks the sampled counts, byte totals
+The first command compares **BPE 96k · 65% Romanian · digits + hyphens**
+with **SuperBPE B · 65% Romanian · digits + hyphens** on the public domains.
+It repeats SuperBPE B with composed embeddings. See the
+[run index](model-index.md#language-model-run-keys) for the corresponding
+archive keys. Use `--models` and `--seeds` to select another subset.
+The second command checks the sampled counts, byte totals
 and SHA-256 digests against [the original inputs](../reports/experiment/proxy.json)
 and exits before building a model. It only succeeds with matching historical
 training and web inputs. The last command starts **44 training runs** by

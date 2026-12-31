@@ -11,7 +11,7 @@ The primary [license](LICENSE) is Apache 2.0. Preserve the [notice](NOTICE). A G
 | Romanian Reference Trees | [UD Romanian-RRT](data/ud/README.md), unchanged after decompression. Full acknowledgments in [TREEBANK.md](data/ud/TREEBANK.md). | [CC BY-SA 4.0](data/ud/LICENSE.txt) |
 | Additional tokenizer fits | [19 controls](data/controls/README.md). Historical RAI models reconstructed from source. Lab and pilot artifacts independently fitted from Romanian Wikipedia. | Apache 2.0 for early RAI fits. CC BY-SA 4.0 for Wikipedia-derived Lab and pilot controls. |
 
-The tokenizer wheel contains the 25 [primary fits](src/rai_superbpe/models/) and their [verification hashes](src/rai_superbpe/checksums.json). Evaluation data, historical controls and reports live in the source checkout. The full web, English, code, maths and Wikipedia training dumps, original neural checkpoints, compiler outputs, caches and external tokenizer JSONs are excluded. Consult each source’s current terms before obtaining or redistributing those artifacts.
+The [model index](docs/model-index.md) maps the display names in the reports to stable IDs. The tokenizer wheel contains the 25 [primary fits](src/rai_superbpe/models/) and their [verification hashes](src/rai_superbpe/checksums.json). Evaluation data, historical controls and reports live in the source checkout. The full web, English, code, maths and Wikipedia training dumps, original neural checkpoints, compiler outputs, caches and external tokenizer JSONs are excluded. Consult each source’s current terms before obtaining or redistributing those artifacts.
 
 ## External references
 

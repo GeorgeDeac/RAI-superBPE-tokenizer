@@ -1,4 +1,5 @@
 """Readable tokenizer names must agree with the files and experiment results."""
+import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -8,6 +9,31 @@ from rai_superbpe import DEFAULT, MODELS, available, display_name
 from rai_superbpe.__main__ import main
 from rai_superbpe.names import BUDGETS, RELEASE, initialization, label_for
 from rai_superbpe.train_mix import SHARES
+
+
+def test_docs_keep_legacy_names_in_code_and_paths_only():
+    # Commands, filenames and the ID index must stay copyable. Visible prose,
+    # headings and link labels should describe the tokenizer instead.
+    docs = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
+            *(ROOT / "reports").rglob("*.md"), *(ROOT / "data").rglob("*.md")]
+    legacy = re.compile(r"\b(?:quotas?|ro70|ro48|baseline|original [ABC])\b", re.I)
+    for path in docs:
+        markdown = path.read_text(encoding="utf-8")
+        prose = re.sub(r"^(`{3}|~{3}).*?^\1\s*$", "", markdown, flags=re.M | re.S)
+        prose = re.sub(r"`[^`\n]*`|\]\([^)]+\)", "", prose)
+        assert not legacy.search(prose), path.relative_to(ROOT)
+
+
+def test_report_tables_use_the_catalog():
+    reports = ROOT / "reports"
+    labels = set(map(display_name, read(reports / "metrics.json")))
+    for path in [*reports.glob("*.md"), *(reports / "linguistic").glob("*.md")]:
+        for table in path.read_text(encoding="utf-8").split("\n\n"):
+            if not table.startswith(("| Tokenizer |", "| Reference tokenizer |")):
+                continue
+            for row in table.splitlines()[2:]:
+                first = row.split("|", 2)[1].strip().strip("*")
+                assert first in labels, (path, first)
 
 
 def test_catalog_covers_the_comparison_and_legacy_ids():

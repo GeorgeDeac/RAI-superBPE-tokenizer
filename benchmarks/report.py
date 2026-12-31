@@ -23,7 +23,8 @@ SHORT = [A, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
 
 
 NAME_GUIDE = (
-    "Tokenizer names give the algorithm, Romanian share of the training characters and first-stage split rules. "
+    "For RAI fits, read the algorithm, Romanian share of training characters and first-stage split rules in order. "
+    f"The reference is **{display_name(RELEASE)}**. The package default is **{display_name(DEFAULT)}**. "
     "SuperBPE A, B and C use 64k + 32k, 80k + 16k and 88k + 8k entries respectively. "
     "The first number is the BPE prefix, the second is the number of learned second-stage entries. "
     "[Naming guide](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](../docs/model-index.md)"
@@ -91,7 +92,7 @@ def leaderboard(rows, names):
 
 
 def extended(rows):
-    contents = ["# Matched Romanian evaluation", NAME_GUIDE, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released RAI 96k. A lossy document failed exact decoding against its normalized input.""",
+    contents = ["# Matched Romanian evaluation", NAME_GUIDE, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.""",
                 leaderboard(rows, rows),
                 "## Layout sensitivity and coverage",
                 """Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces by one ASCII space. Active counts distinct IDs on the original documents. Triples counts standalone ASCII strings `000`–`999` encoded as one ID.""",
@@ -104,7 +105,7 @@ def extended(rows):
                       [[display_name(k), v["rai108"], v["plain108"], f"{v['stripped']:+.2f}%", f"{v['cedilla']:.1f}%",
                         f"{v['clitics']:.2f}", f"{v['inflections']:.2f}"] for k, v in rows.items()]),
                 "## Paired savings for the default SuperBPE B",
-                """The candidate is **SuperBPE B · 65% Romanian · digits + hyphens**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.""",
+                f"""The candidate is **{display_name(DEFAULT)}**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.""",
                 table(["Reference tokenizer", "Saved", "95% interval", "Shorter", "Tie", "Longer"],
                       [[display_name(k), f"{p['savings_pct']:+.2f}%", " to ".join(f"{n:+.2f}%" for n in p["ci95"]),
                         p["shorter"], p["same"], p["longer"]]
@@ -224,12 +225,17 @@ def model_index(rows):
         "Use the ID column for commands, artifact paths and saved JSON keys. "
         "Names in charts follow the [README guide](../README.md#how-to-read-a-tokenizer-name). "
         "The 25 package entries load with `load(id)`. Historical controls live in `data/controls`. "
-        "See [sources](../THIRD_PARTY.md) for external references. The mapped Neurograf run reuses the original file.",
+        "See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.",
+        "The BPE reference and the SuperBPE default are different tokenizers. "
+        f"**{display_name(RELEASE)}** is the reference for savings. "
+        f"**{display_name(DEFAULT)}** loads by default. "
+        f"Use **{display_name('quota-both')}** to compare the default with its own single-stage parent.",
         table(["Tokenizer", "Stable ID", "Source"], [
             [v["label"], f"`{k}`", "Package" if k in available() else v["group"]]
             for k, v in rows.items()
         ]),
         "## Language-model run keys",
+        "[The loss chart](../README.md#how-to-read-the-loss-chart) separates the tokenizer from the embedding initialization. "
         "Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` "
         "to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. "
         "The released BPE also accepts `bpe-96k-ro70`.",

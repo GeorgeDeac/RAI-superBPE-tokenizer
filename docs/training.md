@@ -145,8 +145,8 @@ documents out of model training.
 Supply `parts/ro.jsonl` and `parts/other.jsonl`. Each row has a document
 `t` and source `s`, or equivalently `text` and `source`. For example,
 `{"s":"corpora/other_full/code/train.parquet","t":"print(42)"}`. For the
-65% Romanian recipe (`--recipe quota`), the other source must be `code`, `en_edu` or `maths`, either
-as the source name or as the parent directory of the source file. The
+65% Romanian recipe (`--recipe quota`), use `code`, `en_edu` or `maths` as
+the other source name or the parent directory of the source file. The
 historical parts already exclude wiki, books, legal, web and English holdouts.
 The 65% Romanian recipe additionally screened code and maths as shown below.
 
@@ -197,8 +197,7 @@ before starting Python. For the closest reproduction use 64-bit CPython
 3.12.8 and `tokenizers==0.23.3`. To rebuild the plain BPE controls use
 each of the four variants on each mixture, keeping vocabulary size 96,000
 and minimum frequency 2. Only the released BPE (70% Romanian, standard)
-uses `--identity-template`,
-which reproduces the saved no-op post-processor and pair type IDs.
+uses `--identity-template`, which reproduces the saved no-op post-processor and pair type IDs.
 
 ~~~sh
 python -m rai_superbpe.train bpe -i out/ro70/sample.jsonl -o out/ro70-baseline --variant standard --identity-template --vocab-size 96000
@@ -224,9 +223,19 @@ parent IDs with EOS ID 1 after every document. Keep its `train.json` beside
 and encoded SHA-256. For one cutoff, substitute `--input out/quota/sample.jsonl`
 for `--cache out/cache-quota-both` to encode into temporary storage.
 
-Repeat with `ro70-baseline`, `ro70-both`, `quota-baseline` and `quota-both`,
-using the corresponding sample. Keep the alignment reference fixed at
-`ro70-baseline` (the released BPE). Each parent supplies three fits.
+To reproduce all 12 SuperBPE fits, use each of these four parents with its
+own sample. Keep the alignment reference fixed at the released BPE
+(`ro70-baseline`), even for tokenizers trained on the 65% Romanian mix.
+
+| Parent tokenizer | `--parent` ID | Input sample |
+|---|---|---|
+| BPE 96k (released) · 70% Romanian · standard | `ro70-baseline` | `out/ro70/sample.jsonl` |
+| BPE 96k · 70% Romanian · digits + hyphens | `ro70-both` | `out/ro70/sample.jsonl` |
+| BPE 96k · 65% Romanian · standard | `quota-baseline` | `out/quota/sample.jsonl` |
+| BPE 96k · 65% Romanian · digits + hyphens | `quota-both` | `out/quota/sample.jsonl` |
+
+Each SuperBPE tokenizer inherits the mix and split rules of its parent.
+The letter specifies the vocabulary allocation.
 
 | Tokenizer | Cutoff | New rules | Final size |
 |---|---:|---:|---:|

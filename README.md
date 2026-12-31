@@ -12,7 +12,7 @@
 | Which does `load()` use for new experiments? | **SuperBPE B · 65% Romanian · digits + hyphens** | 15.48% fewer tokens and all 1,000 three-digit strings intact |
 | Which gave the lowest mean loss in the small model experiment? | **SuperBPE C · 65% Romanian · standard** | 2.7518 bits per byte over two seeds with random embeddings |
 
-The default spends 6,644 more tokens than the compression leader across the full corpus and saves 410,605 against the released tokenizer. Keep the original tokenizer with existing checkpoints. Changing token IDs or boundaries changes what a model reads.
+The default spends 6,644 more tokens than the compression leader across the full corpus and saves 410,605 against **BPE 96k (released) · 70% Romanian · standard**. Keep the original tokenizer with existing checkpoints. Changing token IDs or boundaries changes what a model reads.
 
 ![Romanian token boundaries under the released BPE, the 65% Romanian BPE and SuperBPE B](reports/figures/segmentation.svg)
 
@@ -65,9 +65,9 @@ Read **SuperBPE B · 65% Romanian · digits + hyphens** from left to right. **Su
 
 The letters describe allocations. SuperBPE A has the most room for new merges. SuperBPE C retains the most first-stage spellings. All four include 128 reserved controls and a complete alphabet of 256 byte symbols within the first-stage count. The letter tells you nothing about a run's seed or its ranking.
 
-### What “quota” meant in earlier figures
+### How the tokenizer training mixes differ
 
-`quota` is the saved recipe ID for a **training sample**. “Quota BPE” meant ordinary BPE trained on the **65% Romanian** mix. The same mix trained six SuperBPE tokenizers. The percentages count **Unicode characters** in the tokenizer's training data. They do not reserve vocabulary slots, specify the language-model training mix or describe the evaluation corpus.
+The **65% Romanian** mix trained four BPE 96k tokenizers and six SuperBPE tokenizers. Older charts called ordinary BPE on this mix `Quota BPE`. The recipe ID `quota` refers to source budgets for the training sample. The Romanian shares count **Unicode characters** in the tokenizer's training data. They do not reserve vocabulary slots, specify the language-model training mix or describe the evaluation corpus.
 
 | Displayed mix | Recipe ID | How the sample was built |
 |---|---|---|
@@ -103,6 +103,8 @@ The CLI and Python APIs accept stable IDs. Use `rai-superbpe list` to see packag
 | `quota-both-B-composed` | SuperBPE B · 65% Romanian · digits + hyphens | Same tokenizer, composed model embeddings |
 
 Archived model runs sometimes append `-BPE` to a parent ID. For example, `quota-both-BPE` used `quota-both`. The suffix `-composed` identifies a language-model initialization. Use the underlying tokenizer ID with `load()`. [How to read the loss chart](#how-to-read-the-loss-chart) explains why one tokenizer can have two rows.
+
+In older reports, `Original B` with digits and hyphens corresponds to **SuperBPE B · 70% Romanian · digits + hyphens**. Its counterpart on the 65% mix is **SuperBPE B · 65% Romanian · digits + hyphens**. Both keep 80,000 first-stage entries. Check the mix and split rules before comparing two rows with the same letter.
 
 The [original experiment records](reports/experiment/) keep their original keys and field values for reproducibility. In the archived `summary.json`, `group` identifies the training mix, `rule` the first-stage split, and `label` the BPE parent or SuperBPE allocation. In the [joined metrics](reports/metrics.json), `label` gives the complete display name.
 

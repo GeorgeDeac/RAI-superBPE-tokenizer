@@ -14,7 +14,7 @@ python -m benchmarks.throughput
 python -m benchmarks.report --check
 ```
 
-The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare the released BPE with SuperBPE B · 65% Romanian · digits + hyphens. The [name guide](../README.md#how-to-read-a-tokenizer-name) and [ID index](model-index.md) connect figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, seven SVGs, offline HTML and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
+The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B · 65% Romanian · digits + hyphens**. The [name guide](../README.md#how-to-read-a-tokenizer-name) and [ID index](model-index.md) connect figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, seven SVGs, offline HTML and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
 
 For a new tokenizer from [training](training.md), run the following. New fits should use independent training data. The command also scores the release and the package default and saves the document counts and confidence intervals.
 
@@ -24,7 +24,7 @@ python -m benchmarks.public --path out/super --output out/my-fit.json
 
 ## Replaying all 56
 
-The [external lock](../src/rai_superbpe/external.json) has 11 tokenizer JSONs. Obtain the files you have rights to use at the listed revisions. Set up `external/<key>/tokenizer.json`. The mapped Neurograf run uses the same file. Each external file must match its SHA-256 digest. The repository excludes those files from Git.
+The [external lock](../src/rai_superbpe/external.json) has 11 tokenizer JSONs. Obtain the files you have rights to use at the listed revisions. Set up `external/<key>/tokenizer.json`. **Neurograf 80k · Romanian normalization** uses the same file as **Neurograf 80k · original**. Each external file must match its SHA-256 digest. The repository excludes those files from Git.
 
 ```sh
 python -m benchmarks.public --external-dir external --check
