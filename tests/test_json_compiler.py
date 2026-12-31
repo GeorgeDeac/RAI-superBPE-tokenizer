@@ -64,13 +64,49 @@ def test_compiler_preserves_vocabulary_and_boundary_examples(aligned):
     backend, stats = compile_json(engine)
     assert backend.get_vocab() == engine.get_vocab()
     assert stats["alternate_merges"] > 0
-    assert 0 < stats["unresolved_phrases"] < stats["phrase_probes"]
+    assert 0 < stats["initial_unresolved_phrases"] < stats["phrase_probes"]
+    assert stats["unreachable_after"] < stats["unreachable_before"]
+    assert stats["decisions"] > 0 and stats["completion_merges"] > 0
     assert stats["regex_chars"] < 200_000
     for sample, gold in zip(EXAMPLES, engine.encode_batch(EXAMPLES, literal=True), strict=True):
         trial = backend.encode(sample, add_special_tokens=False)
         assert trial.ids == gold.ids, repr(sample)
         assert trial.offsets == gold.offsets
         assert backend.decode(trial.ids) == normalize(sample)
+
+
+def test_stale_exports_are_rejected(exported, tmp_path):
+    from shutil import copytree
+
+    from rai_superbpe.native_json import check_export
+    from rai_superbpe.verified import VerifiedEncoder
+
+    folder, _ = exported
+    engine = load()
+    check_export(folder, engine)
+    verified = VerifiedEncoder.from_export(folder)
+    assert verified.raw_batch(EXAMPLES) == engine.raw_batch(EXAMPLES)
+    edited = copytree(folder, tmp_path / "edited")
+    (edited / "tokenizer_config.json").write_text("{}")
+    with pytest.raises(ValueError, match="Stale"):
+        check_export(edited, engine)
+
+
+def test_domain_program_must_be_explicit(tmp_path):
+    pytest.importorskip("transformers", minversion="5.27.1")
+    from rai_superbpe.boundary_fst import saved_program
+    from rai_superbpe.verified import VerifiedEncoder
+
+    engine = load()
+    record = saved_program(engine)
+    record["contextual_whitespace"] = True
+    path = tmp_path / "local.json"
+    path.write_text(json.dumps({"models": {engine.manifest["rules_sha256"]: record}}))
+    export_native_json(tmp_path / "local", allow_approximate=True, program=path)
+    with pytest.raises(ValueError, match="Stale"):
+        VerifiedEncoder.from_export(tmp_path / "local")
+    verified = VerifiedEncoder.from_export(tmp_path / "local", program=path)
+    assert verified.raw_batch(EXAMPLES) == engine.raw_batch(EXAMPLES)
 
 
 @pytest.fixture(scope="module")

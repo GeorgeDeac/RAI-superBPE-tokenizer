@@ -1,72 +1,65 @@
-# How close is a stock Hugging Face tokenizer to SuperBPE?
+# Can stock Transformers reproduce SuperBPE?
 
-The default **SuperBPE B** export reproduced all **2,241,911 IDs** and their character offsets in 3,126 Romanian documents. It still changed **10 of 299 code samples**. Use the [two-stage adapter](../../docs/native-fast.md) for checkpoints. Use the compiler to study portability and test inputs from your own domain.
+For a trained checkpoint, **use the [fast two-stage adapter](../../docs/native-fast.md)**. The stock JSON export is useful for studying portability. It loads without Python code from the repository, but its single pass can choose different tokens. A local Python verifier restores the trained IDs and character offsets. Running two encoders costs more than using the trained tokenizer directly.
 
-[Build a stock export](../../README.md#experimental-stock-transformers-export) · [Measurements](compiled.json) · [CPU timings](speed.json) · [Earlier experiment](earlier.md)
+[Export example](../../README.md#experimental-stock-transformers-export) · [Historical checks](verified.json) · [Independent stress test](stress.json) · [CPU trials](verified-speed.json) · [Previous compiler](first-compiler.md) · [First split](earlier.md)
 
-## What the compiler does
+## What changes in the compiler
 
-In the trained tokenizer, the first pass has its own word and number boundaries. The second pass can join selected neighboring pieces across those boundaries. A stock BPE has a single ordered list of merges and sees only the splits chosen before merging. Joining the lists can change the outcome even with an identical vocabulary.
+1. **Boundary decisions.** The [compiler](../../src/rai_superbpe/native_json.py) keeps the first model’s numeric grouping and the ByteLevel mapping. A prefix tree handles punctuation, indentation and hyphens. The compiler checks the priority of neighboring merges before inserting a cut.
+2. **Vocabulary-wide completion.** The [completion pass](../../src/rai_superbpe/boundary_fst.py) probes all non-control entries in the underlying byte alphabet, including incomplete UTF-8 fragments. It adds a pair only when its concatenation already has a trained ID. The order follows the original learned ranks, even when embedding rows are permuted. It skips context-dependent whitespace merges by default. Across the 12 fits this added 83 routes and reduced the number of unreachable surfaces in the unsplit BPE model from 231 to 136. These are counts of vocabulary entries, independent of how often the entries occur in a corpus.
+3. **Counterexample refinement.** The [offline fitter](../../benchmarks/refine_json.py) generates challenges from each fit’s phrase vocabulary and short continuations. It aligns disagreements by byte length, then isolates complete code points with up to six characters of context on either side. If the proposed cut breaks another example, the fitter widens the guard. It rechecks previously correct examples at every outer iteration. Equivalent suffix states share a representation in an acyclic transducer that is compiled to a stock Split regex.
+4. **Packaging.** Each [boundary program](../../src/rai_superbpe/native_rules.json) is keyed by both trained stages. The exporter checks the entire vocabulary and literal controls after reloading the saved folder. The benchmark rejects stale compiler versions, rules or edited files. Rebuilding the packaged program from scratch produced the same file hash. All 12 vocabularies and the original token IDs are unchanged.
 
-The [compiler](../../src/rai_superbpe/native_json.py) takes the vocabulary, split pattern and merge ranks from the selected fit. It uses no evaluation documents as input. The rules were developed by analyzing previous failures, so these results measure regression coverage. They do not establish parity on unseen inputs.
+The packaged rules use **zero historical documents as fitting examples**. On the [292,476 vocabulary-derived fitting probes](calibration.json), refinement reduced errors from 8,991 to 693. This measures the fit itself. Earlier compiler development used failures from the historical suite, so those results describe regression coverage.
 
-1. **Compile boundaries.** Shared prefixes go into a trie. Branches with identical continuations share a character class. The compiler tests short continuations against the first-stage model and builds guards for indentation, hyphens, digits, punctuation and line endings. On the default fit this reduced the preliminary prototype's pattern from 770,537 to **145,810 characters**.
-2. **Check competing merges.** An earlier merge on the right can take a token away from the pair to its left. The compiler looks ahead at bounded chains of competing pairs, including closing parentheses in list labels. Longer interactions and partial words can still defeat the approximation.
-3. **Add alternate paths.** The compiler probes learned whitespace and punctuation strings. When two adjacent pieces concatenate to an existing second-stage phrase, it can append that pair without changing the original ranks or allocating IDs. It repeats until no new pair remains and fails if eight passes are insufficient. The default adds **346** rules. Four spaces followed by `def` now give the trained ID `80023`, where the [earlier split](earlier.md) gave `[457, 807]`. Of 600 targeted phrase probes, 15 still fail in isolation. Some trailing-space probes qualify only when followed by a digit.
-4. **Save and reload.** The exporter validates the entire vocabulary, literal controls and both decode modes through stock Transformers before moving the folder into place. It declines to overwrite existing files. The benchmarks use learned IDs. The default also has focused tests for the aligned permutation.
+## How exact verification works
 
-## Across the 12 trained variants
+The [verifier](../../src/rai_superbpe/verified.py) always computes the real first stage, including normalization and source offsets. It expands each proposed final ID and rejects rows whose atoms differ. It checks each vocabulary entry in isolation once, then checks only adjacent pairs that could interact under the trained merge rules. A bounded cache stores the results of those pair checks.
 
-Each cell counts inputs with at least one different ID, compared with the corresponding trained tokenizer. The two Romanian columns cover the same 3,126 documents. **New RO** counts cases where the earlier split was correct and the compiler now fails. **All** covers all 23 groups, including repeated views of the same text.
+Why do pairs suffice? Consider the first merge that would cross any proposed cut. Before that merge, all operations have been internal to individual proposed tokens. Removing the rest of the sequence preserves the priorities and left-to-right order within this pair. The same crossing would occur when merging just the pair. Conversely a pair that merges across a cut cannot be two adjacent final tokens. This argument depends on the trained ranked, leftmost BPE rule. It does not rely on a fixed retokenization window.
 
-| Trained variant | Earlier RO | Compiled RO | New RO | Code | Math | All |
-|---|---:|---:|---:|---:|---:|---:|
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 87 | 0 | 0 | 10 | 0 | 10 |
-| SuperBPE A · 65% Romanian · standard | 98 | 23 | 8 | 33 | 16 | 81 |
-| SuperBPE B · 65% Romanian · standard | 70 | 0 | 0 | 10 | 0 | 10 |
-| SuperBPE C · 65% Romanian · standard | 68 | 3 | 0 | 6 | 0 | 11 |
-| SuperBPE A · 65% Romanian · digits + hyphens | 113 | 25 | 10 | 36 | 17 | 120 |
-| SuperBPE C · 65% Romanian · digits + hyphens | 82 | 0 | 0 | 7 | 0 | 7 |
-| SuperBPE A · 70% Romanian · standard | 170 | 118 | 33 | 50 | 5 | 200 |
-| SuperBPE B · 70% Romanian · standard | 98 | 22 | 11 | 22 | 1 | 49 |
-| SuperBPE C · 70% Romanian · standard | 69 | 16 | 10 | 10 | 1 | 28 |
-| SuperBPE A · 70% Romanian · digits + hyphens | 184 | 120 | 33 | 51 | 7 | 220 |
-| SuperBPE B · 70% Romanian · digits + hyphens | 117 | 22 | 10 | 24 | 1 | 51 |
-| SuperBPE C · 70% Romanian · digits + hyphens | 88 | 16 | 10 | 10 | 1 | 28 |
+Rejected rows reuse the first pass and run the complete second stage. The verifier derives offsets from the original first-pass spans even for accepted proposals. It accepts literal text. For templated chat and streaming, use the standard adapter.
 
-The public Romanian total fell from **1,244 to 365** mismatches in 37,512 comparisons. This includes **125 new failures**. Across all groups, 4,672 mismatches fell to **815 in 432,768 comparisons**, including 224 new failures. There were 815 inputs with changed offsets and zero normalized decoding failures. Three fits match every public Romanian document. Every fit has at least one code mismatch.
+## Historical and generated checks
 
-### Default SuperBPE B by domain
+The reference is the corresponding portable two-stage tokenizer. An error means **at least one different ID in an input**. Each variant saw 36,064 historical checks and 200,000 generated checks. The stock export differed on **798 of 432,768** historical checks and **11,527 of 2,400,000** generated checks. The verifier reran the second stage exactly on those rows. It returned the trained IDs and offsets throughout. All stock rows decoded to the normalized input, even when their IDs were wrong.
 
-| Input | Samples | Earlier ID differences | Compiled ID differences | Compiled offset differences |
-|---|---:|---:|---:|---:|
-| Wikipedia | 2,759 | 34 | 0 | 0 |
-| Books | 235 | 5 | 0 | 0 |
-| Legal | 132 | 48 | 0 | 0 |
-| RAI108 | 108 | 0 | 0 | 0 |
-| RAI108 stripped | 108 | 0 | 0 | 0 |
-| Indentation | 217 | 43 | 0 | 0 |
-| Hyphens | 418 | 39 | 0 | 0 |
-| Collapsed spaces | 1,056 | 22 | 0 | 0 |
-| G2 linguistic probes | 223 | 0 | 0 | 0 |
-| UD Romanian RRT | 9,524 | 3 | 0 | 0 |
-| Numeric prompts | 1,000 | 0 | 0 | 0 |
-| Append stability inputs | 5,000 | 28 | 0 | 0 |
-| Romanian web | 1,526 | 26 | 0 | 0 |
-| English | 230 | 7 | 0 | 0 |
-| Code | 299 | 102 | 10 | 10 |
-| Math | 195 | 46 | 0 | 0 |
-| Lab Wikipedia | 1,000 | 12 | 0 | 0 |
-| FLORES Romanian | 2,009 | 0 | 0 | 0 |
-| FLORES English | 2,009 | 0 | 0 | 0 |
-| FLORES Romanian, raw | 2,009 | 0 | 0 | 0 |
-| FLORES English, raw | 2,009 | 0 | 0 | 0 |
-| WMT16 Romanian | 1,999 | 0 | 0 | 0 |
-| WMT16 English | 1,999 | 0 | 0 | 0 |
+| Trained tokenizer | Earlier compiler | Stock now | Stock on code¹ | Stock on generated inputs | Verified errors² |
+|---|---:|---:|---:|---:|---:|
+| **SuperBPE B · 65% Romanian · digits + hyphens** | 10 | 10 | 10 | 368 | 0 |
+| SuperBPE A · 65% Romanian · standard | 81 | 77 | 32 | 2,615 | 0 |
+| SuperBPE B · 65% Romanian · standard | 10 | 10 | 10 | 354 | 0 |
+| SuperBPE C · 65% Romanian · standard | 11 | 11 | 6 | 253 | 0 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 120 | 117 | 36 | 2,611 | 0 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 7 | 7 | 7 | 253 | 0 |
+| SuperBPE A · 70% Romanian · standard | 200 | 195 | 48 | 1,393 | 0 |
+| SuperBPE B · 70% Romanian · standard | 49 | 49 | 22 | 705 | 0 |
+| SuperBPE C · 70% Romanian · standard | 28 | 28 | 10 | 444 | 0 |
+| SuperBPE A · 70% Romanian · digits + hyphens | 220 | 215 | 49 | 1,393 | 0 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 51 | 51 | 24 | 689 | 0 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 28 | 28 | 10 | 449 | 0 |
 
-The default changed 10 sequences in 36,064 checks, down from 415. One of those 10 had matched before. In code, 12 spans differed across the 10 samples. For instance, an indented `println` can start with one trained token for four spaces and `print`, while the compiled tokenizer emits a three-space token and a separate token for the last space and `print`. Both versions recover the same text. They select different embedding rows.
+¹ The 299 code examples per variant are included in the historical columns. ² Verified errors cover both suites. For the default B variant, all ten historical errors were in code. The three public Romanian collections still match on all 3,126 documents for this variant.
 
-The two FLORES views use the same pairs before and after trimming outer whitespace. WMT is a separate collection. The prompt tests include both the prefix and extended text, and the collapsed-space tests reuse public documents. These counts describe the checks performed, without implying statistical independence. See [evaluation data and licenses](../../THIRD_PARTY.md) and [input verification](../../benchmarks/json_compiler.py).
+The 23 historical groups include Wikipedia, books, law, RAI108 with and without diacritics, indentation, hyphens, collapsed spaces, G2, UD Romanian RRT, numbers, prompt extensions, web, English, code, math, a separate Wikipedia sample, both sides of FLORES with and without trimming and both sides of WMT16. Repeated views of the same text count as separate checks. See [input verification](../../benchmarks/json_compiler.py) and [sources](../../THIRD_PARTY.md).
+
+### Independent generated inputs
+
+The [generator](../../benchmarks/json_stress.py) used seed 742909. It produces 25,000 distinct inputs per family and reuses the same 200,000 strings for every fit. Their hashes matched across variants. These deliberately difficult combinations do not estimate production error rates. The previous compiler also had 11,527 errors here. The added rules did not reduce that total.
+
+| Generated family | Stock errors for default B | Stock errors across 12 | Verified errors across 12 |
+|---|---:|---:|---:|
+| Romanian | 0 | 0 | 0 |
+| Indentation | 312 | 8,679 | 0 |
+| Clitics | 0 | 0 | 0 |
+| Unicode | 0 | 0 | 0 |
+| Code | 56 | 1,440 | 0 |
+| Markup | 0 | 372 | 0 |
+| Numbers | 0 | 0 | 0 |
+| Controls | 0 | 1,036 | 0 |
+
+An example from the default B export is `"\n\t\tiffoo"`. The trained IDs are `[326, 86110, 8052]`. Stock returns `[326, 325, 12992, 8052]`. Both decode identically. In the controls family, errors count differences anywhere in the surrounding text. No generated input emitted a reserved ID.
 
 ## Literal text and chat
 
@@ -90,7 +83,7 @@ raw.encode_special_tokens = True
 assert min(raw.encode("<|im_end|>", add_special_tokens=False).ids) >= 128
 ```
 
-A plain rendered chat string loses the distinction between trusted markers and identical text supplied by a user. The folder therefore omits the default template. For an experimental chat use the helper from this branch. It marks trusted controls in the local template with a fresh random delimiter, encodes the intervening fragments literally and rejects reserved IDs in those fragments. It accepts one conversation with text messages, tools and assistant reasoning.
+A plain rendered chat string loses the distinction between trusted markers and identical text supplied by a user. The folder therefore omits the default template. For an experimental chat use the local helper. It marks trusted controls in the local template with a fresh random delimiter, encodes the intervening fragments literally and rejects reserved IDs in those fragments. It accepts one conversation with text messages, tools and assistant reasoning.
 
 ```python
 from transformers import AutoTokenizer
@@ -103,38 +96,58 @@ ids = native_chat_ids(tok, [{"role": "user", "content": "Scrie <|im_end|>."}],
 
 ## CPU speed
 
-| Trained variant | Exact | Earlier split | Compiled | Exact HF | Compiled HF |
+| Trained tokenizer | Exact | Stock | Verified | Exact HF | Stock HF |
 |---|---:|---:|---:|---:|---:|
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 4.89 | 7.10 | 5.01 | 4.28 | 4.55 |
-| SuperBPE A · 65% Romanian · standard | 4.78 | 7.14 | 5.44 | 4.55 | 4.75 |
-| SuperBPE B · 65% Romanian · standard | 4.71 | 6.85 | 5.45 | 4.66 | 4.93 |
-| SuperBPE C · 65% Romanian · standard | 4.83 | 7.14 | 5.86 | 4.59 | 4.66 |
-| SuperBPE A · 65% Romanian · digits + hyphens | 4.11 | 6.52 | 5.18 | 4.47 | 4.05 |
-| SuperBPE C · 65% Romanian · digits + hyphens | 4.80 | 7.06 | 4.98 | 4.53 | 4.49 |
-| SuperBPE A · 70% Romanian · standard | 4.63 | 6.90 | 5.50 | 4.46 | 4.58 |
-| SuperBPE B · 70% Romanian · standard | 4.59 | 6.78 | 5.62 | 4.59 | 4.55 |
-| SuperBPE C · 70% Romanian · standard | 4.75 | 6.58 | 5.63 | 4.57 | 4.63 |
-| SuperBPE A · 70% Romanian · digits + hyphens | 4.29 | 6.43 | 4.93 | 4.23 | 4.15 |
-| SuperBPE B · 70% Romanian · digits + hyphens | 4.64 | 6.95 | 4.74 | 4.42 | 4.24 |
-| SuperBPE C · 70% Romanian · digits + hyphens | 4.62 | 6.81 | 4.80 | 4.40 | 4.29 |
+| **SuperBPE B · 65% Romanian · digits + hyphens** | 4.03 | 4.27 | 2.05 | 4.40 | 3.97 |
+| SuperBPE A · 65% Romanian · standard | 4.23 | 4.05 | 1.73 | 4.26 | 3.40 |
+| SuperBPE B · 65% Romanian · standard | 4.41 | 4.55 | 2.07 | 4.33 | 4.18 |
+| SuperBPE C · 65% Romanian · standard | 3.89 | 4.76 | 2.10 | 4.46 | 3.86 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 4.41 | 3.99 | 1.87 | 4.52 | 3.59 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 4.39 | 4.43 | 1.92 | 4.22 | 4.15 |
+| SuperBPE A · 70% Romanian · standard | 4.10 | 3.55 | 1.61 | 4.16 | 3.17 |
+| SuperBPE B · 70% Romanian · standard | 4.28 | 4.50 | 1.94 | 4.24 | 3.96 |
+| SuperBPE C · 70% Romanian · standard | 4.43 | 4.74 | 2.06 | 3.87 | 4.14 |
+| SuperBPE A · 70% Romanian · digits + hyphens | 4.32 | 3.34 | 1.71 | 4.29 | 3.06 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 4.41 | 4.10 | 1.82 | 4.18 | 3.26 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 4.14 | 4.57 | 1.89 | 3.99 | 3.73 |
 
-The [speed benchmark](../../benchmarks/json_speed.py) uses 90 complete Romanian documents totaling 309,695 UTF-8 bytes. Each method gets one warm-up and five shuffled repeats with six Rayon threads on an AMD Ryzen 9 3900X. Values are median decimal MB/s of original text. Timings exclude loading and compilation. Both exact columns use the portable two-stage implementation. The HF columns call each Transformers tokenizer on the batch with attention masks disabled. Each wrapper must agree with its own backend. The [raw report](speed.json) records any changes from the trained IDs on this subset.
+The [timing script](../../benchmarks/json_speed.py) uses 90 complete Romanian documents totaling 309,695 bytes, one warm-up and five shuffled repeats with six Rayon threads on an AMD Ryzen 9 3900X. Values are median decimal MB/s of original text. The exact encoder uses the portable implementation. The HF columns call Transformers without attention masks. Verification includes generating the stock proposal. Timings exclude loading and compilation. [Trial data](verified-speed.json) record any changes from the trained IDs on this subset.
 
-## Reproduce the checks
+## Reproduce the results
 
-Run from the root of this branch. Use a fresh export path after any compiler change. Without `--exports`, the comparison builds temporary folders and discards them. Existing folders under `--exports` are reused.
+Use a fresh export path. The default comparison uses bundled data. For all 23 groups, add `--extra-domains PATH` for the four historical JSONL files, `--lab-wiki FILE` for the original cleaned Wikipedia stream and `--parallel-dir PATH` for the [verified FLORES and WMT archives](../parallel/README.md). Run the speed test separately.
 
 ```sh
 python -m pip install -e ".[hf,test]"
-python -m pytest -q tests/test_json_compiler.py tests/test_native_json.py
-python -m benchmarks.json_compiler --all --check --exports out/native-json/exports
-python -m benchmarks.json_speed --all --exports out/native-json/exports --repeats 5
+python -m pytest -q tests/test_verified.py tests/test_json_compiler.py tests/test_native_json.py
+python -m benchmarks.refine_json --workers 4 --out out/fit
+python -m benchmarks.json_compiler --all --check --workers 4 --exports out/stock
+python -m benchmarks.json_stress --all --workers 4 --exports out/stock
+python -m benchmarks.json_speed --all --exports out/stock --repeats 5
 ```
 
-The first comparison covers the bundled public documents, RAI108, G2, UD, prompt and synthetic checks. For the extended replay add `--extra-domains PATH` for the four historical JSONL files, `--lab-wiki FILE` for the original cleaned Wikipedia stream and `--parallel-dir PATH` for the [verified FLORES and WMT archives](../parallel/README.md). These external files are checked against recorded hashes. Use `--workers 4` to compare several fits concurrently when memory permits. Run timing separately.
+### Domain calibration
 
-### Released pipeline regression checks
+For a separate development corpus, supply one JSON object with a `text` field per line. Keep that corpus disjoint from any data used to assess generalization. Optional calibration can learn guards around whitespace tokens whose behavior depends on the next character. The program can contain short context fragments from the corpus. Keep it private for private data. The commands below write to local folders only.
 
-The [released adapter](../native-fast/README.md) passed the 12-fit public comparison through the slow and fast Transformers paths and the vLLM and SGLang tokenizer loaders. Both live GPU servers passed the scripted ID gateway tests for chat, text, streaming, reasoning, tool calls and cache reuse. These serving checks exercised the exact two-stage path.
+```sh
+python -m benchmarks.refine_json --calibration-jsonl development.jsonl --out out/domain
+python -m benchmarks.json_compiler --all --program out/domain/native_rules.json --exports out/domain-stock --output out/domain/results.json
+python -m benchmarks.json_stress --all --program out/domain/native_rules.json --exports out/domain-stock --output out/domain/stress.json
+```
 
-The separate regression run also covered the 56-tokenizer document study, linguistic checks, the 65-configuration comparison, paired statistics, CPU and streaming tests, nine CUDA trials with projections and 44 proxy runs on an RTX 3090. The proxy inputs, seeds, token counts and padding matched the saved experiment. Five checkpoint hashes differed. The largest absolute change in a two-seed mean was 0.002051 bits per byte. These reruns provide no estimate of the effect of replacing a model's tokenizer with the approximate export.
+Pass the same path as `program=` to `VerifiedEncoder.from_export`. A mismatch between the program and the export raises an error.
+
+### What happens if we fit on the test cases?
+
+As a [separate diagnostic](diagnostic.json), we allowed each fit to use all 36,064 historical inputs for refinement, including additional contextual whitespace merges. Stock Transformers then matched all **432,768 in-sample checks** after reloading the exports. That score measures memorization of local boundary conditions and cannot establish compatibility.
+
+On the same independent stress inputs as above, stock errors **increased from 11,527 to 14,867**. Both A variants trained with 65% Romanian accounted for the increase. The other ten counts stayed unchanged. Verification again restored every ID and offset. The fitted programs and their stock folders stay outside the package and the Hub.
+
+To repeat this diagnostic, replace `--calibration-jsonl development.jsonl` with `--regression` and pass the three external data options above to both the fitter and the comparison. Use fresh output paths. The stress generator is independent of the fitting pipeline.
+
+## Checks on the exact adapter
+
+The exact adapter passed the 12-variant comparison through the slow and fast Transformers paths and the vLLM and SGLang tokenizer loaders. Both live GPU servers matched 269 prompt IDs and 17 output IDs in the scripted chat. Text, streaming, reasoning, tool calls and cache reuse passed. These tests used a small fixture for integration. They do not measure model quality.
+
+The rerun also covered the 56-tokenizer document study, linguistic checks, the 65-configuration comparison, paired statistics, CPU and streaming tests, nine CUDA trials with projections and 44 proxy training runs on an RTX 3090. The proxy inputs, seeds, token counts and padding matched the saved experiment. Six checkpoint hashes differed. The largest absolute change in a two-seed mean was 0.00243 bits per byte. The original measurements remain archived. These training runs used the trained tokenizers and do not estimate the effect of replacing them with stock exports.

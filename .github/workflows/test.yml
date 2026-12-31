@@ -38,7 +38,10 @@ jobs:
       - run: python -m pip install -e ".[test,native,integration,onnx,serve]"
       - run: python -m rai_superbpe._native.build
       - run: python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py tests/test_serving.py tests/test_native_fast.py tests/test_json_compiler.py
-      - run: python -m benchmarks.json_compiler --check
+      - run: python -m benchmarks.json_compiler --check --exports out/stock
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
+      - run: python -m benchmarks.json_stress --exports out/stock --count 4096
         env:
           RAI_SUPERBPE_AUTO_REGISTER: '0'
       - run: python -m benchmarks.hf_parity --all

@@ -36,7 +36,7 @@ def test_single_file_report_uses_same_fits_and_corpus():
         assert row["stripped"] == dict(literal_mismatches=0, skip_failures=128)
 
 
-def test_compiled_measurements_and_cpu_trials():
+def test_archived_first_compiler_measurements_and_cpu_trials():
     from statistics import median
 
     folder = ROOT / "reports/native-json"

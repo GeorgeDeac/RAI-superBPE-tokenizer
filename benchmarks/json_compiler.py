@@ -13,7 +13,8 @@ import transformers
 from transformers import AutoTokenizer
 
 from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast, normalize
-from rai_superbpe.native_json import export_native_json, native_chat_ids
+from rai_superbpe.native_json import DEFAULT_PROGRAM, check_export, export_native_json, native_chat_ids
+from rai_superbpe.verified import VerifiedEncoder
 
 from . import g2, gate, robustness, syntax
 from .common import EXPERIMENT, ROOT, read, sha, texts, write
@@ -183,7 +184,7 @@ def controls(reference, tok, folder):
     return stats
 
 
-def compare(engine, old, new, samples, expected=None):
+def compare(engine, old, new, verifier, samples, expected=None):
     rows = []
     stats = {
         "samples": len(samples),
@@ -193,12 +194,20 @@ def compare(engine, old, new, samples, expected=None):
         "offset_errors": 0,
         "decode_errors": 0,
         "compiled_tokens": 0,
+        "fallback_rows": 0,
+        "verified_errors": 0,
+        "verified_offset_errors": 0,
     }
     for i in range(0, len(samples), 64):
         batch = samples[i : i + 64]
         ref = engine.encode_batch(batch, literal=True)
         prior = old.encode_batch_fast(batch, add_special_tokens=False)
         trial = new.encode_batch(batch, add_special_tokens=False)
+        checked, rejected = verifier.verify_batch(batch, [row.ids for row in trial])
+        stats["fallback_rows"] += len(rejected)
+        for gold, certified in zip(ref, checked, strict=True):
+            stats["verified_errors"] += gold.ids != certified.ids
+            stats["verified_offset_errors"] += gold.offsets != certified.offsets
         restored = new.decode_batch([item.ids for item in trial], skip_special_tokens=False)
         for gold, earlier, current, text, decoded in zip(ref, prior, trial, batch, restored, strict=True):
             ids = current.ids
@@ -213,15 +222,21 @@ def compare(engine, old, new, samples, expected=None):
                 raise ValueError("Reserved token emitted in literal text")
     if expected and digest(rows) != expected:
         raise ValueError("Reference token drift")
+    if (
+        stats["verified_errors"]
+        or stats["verified_offset_errors"]
+        or stats["fallback_rows"] != stats["after"]
+    ):
+        raise ValueError(f"Incorrect proposal verification {stats}")
     return dict(stats, trained_tokens=sum(map(len, rows)))
 
 
-def evaluate(name, folder, groups, expected):
-    info = read(folder / "compiler.json")
-    if info["model"] != name or info["aligned"]:
-        raise ValueError("Expected the requested tokenizer in learned order")
+def evaluate(name, folder, groups, expected, program=DEFAULT_PROGRAM):
     reference = RAISuperBPETokenizerFast.from_rai(name, runtime_backend="portable")
     engine = reference.engine
+    info = check_export(folder, engine, program=program)
+    if info["model"] != name or info["aligned"]:
+        raise ValueError("Expected the requested tokenizer in learned order")
     old = reload_candidate(engine)
     old.encode_special_tokens = True
     tok = AutoTokenizer.from_pretrained(folder, local_files_only=True, trust_remote_code=False)
@@ -233,25 +248,34 @@ def evaluate(name, folder, groups, expected):
         "controls": controls(reference, tok, folder),
         "groups": {},
     }
+    verifier = VerifiedEncoder(engine, tok.backend_tokenizer)
     for key, samples in groups.items():
-        row = compare(engine, old, tok.backend_tokenizer, samples, expected.get(key, {}).get("ids_sha256"))
+        row = compare(
+            engine, old, tok.backend_tokenizer, verifier, samples, expected.get(key, {}).get("ids_sha256")
+        )
         result["groups"][key] = row
         print(name, key, row["before"], "->", row["after"], "of", row["samples"], flush=True)
     return result
 
 
-def measure(name, directory, groups, expected):
+def measure(name, directory, groups, expected, program=DEFAULT_PROGRAM):
     with TemporaryDirectory() as temp:
         path = (directory or Path(temp)) / name
         if not path.exists():
-            export_native_json(path, name=name, allow_approximate=True)
-        return evaluate(name, path, groups, expected)
+            export_native_json(path, name=name, allow_approximate=True, program=program)
+        return evaluate(name, path, groups, expected, program)
 
 
 def check_result(name, result, saved):
     """Compare only the inputs requested. Optional corpora need not be installed."""
+
+    def stable(row):
+        # Serialized key order and Transformers version metadata vary between builds.
+        ignore = {"tokenizer_sha256", "config_sha256"}
+        return {k: v for k, v in row.items() if k not in ignore}
+
     for key in ("compiler", "controls"):
-        if result[key] != saved[key]:
+        if stable(result[key]) != stable(saved[key]):
             raise ValueError(f"{name} changed {key}")
     for key, row in result["groups"].items():
         if row != saved["groups"][key]:
@@ -261,6 +285,7 @@ def check_result(name, result, saved):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--program", type=Path, default=DEFAULT_PROGRAM)
     parser.add_argument("--extra-domains", type=Path)
     parser.add_argument("--lab-wiki", type=Path)
     parser.add_argument("--parallel-dir", type=Path)
@@ -271,7 +296,7 @@ def main():
     parser.add_argument(
         "--check", action="store_true", help="Compare selected results with the committed report"
     )
-    parser.add_argument("--output", type=Path, default=ROOT / "out/native-json/compiled.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "out/native-json/verified.json")
     args = parser.parse_args()
     groups, metadata = datasets(args)
     report = {
@@ -281,13 +306,13 @@ def main():
         "models": {},
     }
     expected = read(ROOT / "reports/public.json")["models"]
-    saved = read(ROOT / "reports/native-json/compiled.json")["models"] if args.check else None
+    saved = read(ROOT / "reports/native-json/verified.json")["models"] if args.check else None
     names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
     if args.workers < 1:
         parser.error("--workers must be positive")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         runs = {
-            name: pool.submit(measure, name, args.exports, groups, expected[name]["domains"])
+            name: pool.submit(measure, name, args.exports, groups, expected[name]["domains"], args.program)
             for name in sorted(names, key=lambda x: x != DEFAULT)
         }
         for name, run in runs.items():

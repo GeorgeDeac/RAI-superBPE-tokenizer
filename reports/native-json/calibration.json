@@ -1,0 +1,367 @@
+{
+  "calibration_rows": 0,
+  "models": {
+    "quota-baseline-A": {
+      "unreachable_before": 32,
+      "unreachable_after": 19,
+      "completion_merges": 9,
+      "probe_errors": 924,
+      "probes": 38670,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            924,
+            91
+          ],
+          "new": 220
+        },
+        {
+          "errors": [
+            924,
+            311,
+            108,
+            100,
+            92
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 986,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 92
+    },
+    "quota-baseline-B": {
+      "unreachable_before": 16,
+      "unreachable_after": 12,
+      "completion_merges": 4,
+      "probe_errors": 515,
+      "probes": 19817,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            515,
+            44
+          ],
+          "new": 116
+        },
+        {
+          "errors": [
+            515,
+            160,
+            53,
+            53,
+            45
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 557,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 45
+    },
+    "quota-baseline-C": {
+      "unreachable_before": 1,
+      "unreachable_after": 0,
+      "completion_merges": 1,
+      "probe_errors": 242,
+      "probes": 9973,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            242,
+            0
+          ],
+          "new": 32
+        },
+        {
+          "errors": [
+            242,
+            32,
+            0
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 258,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 0
+    },
+    "quota-both-A": {
+      "unreachable_before": 32,
+      "unreachable_after": 19,
+      "completion_merges": 9,
+      "probe_errors": 920,
+      "probes": 38618,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            920,
+            91
+          ],
+          "new": 246
+        },
+        {
+          "errors": [
+            920,
+            337,
+            126,
+            118,
+            92
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 984,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 92
+    },
+    "quota-both-B": {
+      "unreachable_before": 16,
+      "unreachable_after": 12,
+      "completion_merges": 4,
+      "probe_errors": 520,
+      "probes": 19868,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            520,
+            44
+          ],
+          "new": 108
+        },
+        {
+          "errors": [
+            520,
+            152,
+            53,
+            53,
+            45
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 560,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 45
+    },
+    "quota-both-C": {
+      "unreachable_before": 2,
+      "unreachable_after": 0,
+      "completion_merges": 2,
+      "probe_errors": 247,
+      "probes": 10037,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            247,
+            0
+          ],
+          "new": 32
+        },
+        {
+          "errors": [
+            247,
+            32,
+            0
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 263,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 0
+    },
+    "ro70-baseline-A": {
+      "unreachable_before": 35,
+      "unreachable_after": 20,
+      "completion_merges": 15,
+      "probe_errors": 1577,
+      "probes": 43831,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            1577,
+            111,
+            111,
+            111,
+            112
+          ],
+          "new": 614
+        },
+        {
+          "errors": [
+            1577,
+            725,
+            207,
+            146,
+            114
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 1668,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 114
+    },
+    "ro70-baseline-B": {
+      "unreachable_before": 25,
+      "unreachable_after": 15,
+      "completion_merges": 8,
+      "probe_errors": 834,
+      "probes": 22433,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            834,
+            74
+          ],
+          "new": 236
+        },
+        {
+          "errors": [
+            834,
+            310,
+            90,
+            82,
+            75
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 885,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 75
+    },
+    "ro70-baseline-C": {
+      "unreachable_before": 7,
+      "unreachable_after": 3,
+      "completion_merges": 4,
+      "probe_errors": 404,
+      "probes": 11405,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            404,
+            28
+          ],
+          "new": 80
+        },
+        {
+          "errors": [
+            404,
+            108,
+            36,
+            36,
+            29
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 426,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 29
+    },
+    "ro70-both-A": {
+      "unreachable_before": 34,
+      "unreachable_after": 19,
+      "completion_merges": 15,
+      "probe_errors": 1552,
+      "probes": 43782,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            1552,
+            102,
+            102,
+            102,
+            103
+          ],
+          "new": 614
+        },
+        {
+          "errors": [
+            1552,
+            716,
+            198,
+            137,
+            105
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 1643,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 105
+    },
+    "ro70-both-B": {
+      "unreachable_before": 24,
+      "unreachable_after": 14,
+      "completion_merges": 8,
+      "probe_errors": 838,
+      "probes": 22542,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            838,
+            65
+          ],
+          "new": 236
+        },
+        {
+          "errors": [
+            838,
+            301,
+            81,
+            73,
+            66
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 891,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 66
+    },
+    "ro70-both-C": {
+      "unreachable_before": 7,
+      "unreachable_after": 3,
+      "completion_merges": 4,
+      "probe_errors": 418,
+      "probes": 11500,
+      "calibration_errors": 0,
+      "rounds": [
+        {
+          "errors": [
+            418,
+            29
+          ],
+          "new": 88
+        },
+        {
+          "errors": [
+            418,
+            117,
+            37,
+            37,
+            30
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 441,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 30
+    }
+  }
+}

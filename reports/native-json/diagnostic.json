@@ -1,0 +1,672 @@
+{
+  "calibration_rows": 36064,
+  "models": {
+    "quota-baseline-A": {
+      "unreachable_before": 32,
+      "unreachable_after": 17,
+      "completion_merges": 11,
+      "probe_errors": 926,
+      "probes": 38670,
+      "calibration_errors": 82,
+      "rounds": [
+        {
+          "errors": [
+            1008,
+            92,
+            91
+          ],
+          "new": 226
+        },
+        {
+          "errors": [
+            1008,
+            318,
+            108,
+            100,
+            92
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 1212,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 92,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 4285,
+        "offset_errors": 4285,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 4285
+      }
+    },
+    "quota-baseline-B": {
+      "unreachable_before": 16,
+      "unreachable_after": 12,
+      "completion_merges": 4,
+      "probe_errors": 515,
+      "probes": 19817,
+      "calibration_errors": 10,
+      "rounds": [
+        {
+          "errors": [
+            525,
+            44
+          ],
+          "new": 118
+        },
+        {
+          "errors": [
+            525,
+            162,
+            53,
+            53,
+            45
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 574,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 45,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 354,
+        "offset_errors": 354,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 354
+      }
+    },
+    "quota-baseline-C": {
+      "unreachable_before": 1,
+      "unreachable_after": 0,
+      "completion_merges": 1,
+      "probe_errors": 242,
+      "probes": 9973,
+      "calibration_errors": 11,
+      "rounds": [
+        {
+          "errors": [
+            253,
+            0
+          ],
+          "new": 33
+        },
+        {
+          "errors": [
+            253,
+            33,
+            0
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 269,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 0,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 253,
+        "offset_errors": 253,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 253
+      }
+    },
+    "quota-both-A": {
+      "unreachable_before": 32,
+      "unreachable_after": 17,
+      "completion_merges": 11,
+      "probe_errors": 922,
+      "probes": 38618,
+      "calibration_errors": 122,
+      "rounds": [
+        {
+          "errors": [
+            1044,
+            92,
+            91
+          ],
+          "new": 252
+        },
+        {
+          "errors": [
+            1044,
+            344,
+            126,
+            118,
+            92
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 1229,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 92,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 4281,
+        "offset_errors": 4281,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 4281
+      }
+    },
+    "quota-both-B": {
+      "unreachable_before": 16,
+      "unreachable_after": 12,
+      "completion_merges": 4,
+      "probe_errors": 520,
+      "probes": 19868,
+      "calibration_errors": 10,
+      "rounds": [
+        {
+          "errors": [
+            530,
+            44
+          ],
+          "new": 110
+        },
+        {
+          "errors": [
+            530,
+            154,
+            53,
+            53,
+            45
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 577,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 45,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 368,
+        "offset_errors": 368,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 368
+      }
+    },
+    "quota-both-C": {
+      "unreachable_before": 2,
+      "unreachable_after": 0,
+      "completion_merges": 2,
+      "probe_errors": 247,
+      "probes": 10037,
+      "calibration_errors": 7,
+      "rounds": [
+        {
+          "errors": [
+            254,
+            0
+          ],
+          "new": 33
+        },
+        {
+          "errors": [
+            254,
+            33,
+            0
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 274,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 0,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 253,
+        "offset_errors": 253,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 253
+      }
+    },
+    "ro70-baseline-A": {
+      "unreachable_before": 35,
+      "unreachable_after": 20,
+      "completion_merges": 15,
+      "probe_errors": 1577,
+      "probes": 43831,
+      "calibration_errors": 195,
+      "rounds": [
+        {
+          "errors": [
+            1772,
+            111,
+            111,
+            111,
+            112
+          ],
+          "new": 621
+        },
+        {
+          "errors": [
+            1772,
+            732,
+            207,
+            146,
+            114
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 2062,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 114,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 1393,
+        "offset_errors": 1393,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 1393
+      }
+    },
+    "ro70-baseline-B": {
+      "unreachable_before": 25,
+      "unreachable_after": 15,
+      "completion_merges": 8,
+      "probe_errors": 834,
+      "probes": 22433,
+      "calibration_errors": 49,
+      "rounds": [
+        {
+          "errors": [
+            883,
+            74
+          ],
+          "new": 239
+        },
+        {
+          "errors": [
+            883,
+            313,
+            90,
+            82,
+            75
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 989,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 75,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 705,
+        "offset_errors": 705,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 705
+      }
+    },
+    "ro70-baseline-C": {
+      "unreachable_before": 7,
+      "unreachable_after": 3,
+      "completion_merges": 4,
+      "probe_errors": 404,
+      "probes": 11405,
+      "calibration_errors": 28,
+      "rounds": [
+        {
+          "errors": [
+            432,
+            28
+          ],
+          "new": 81
+        },
+        {
+          "errors": [
+            432,
+            109,
+            36,
+            36,
+            29
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 478,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 29,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 444,
+        "offset_errors": 444,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 444
+      }
+    },
+    "ro70-both-A": {
+      "unreachable_before": 34,
+      "unreachable_after": 19,
+      "completion_merges": 15,
+      "probe_errors": 1552,
+      "probes": 43782,
+      "calibration_errors": 215,
+      "rounds": [
+        {
+          "errors": [
+            1767,
+            102,
+            102,
+            102,
+            103
+          ],
+          "new": 621
+        },
+        {
+          "errors": [
+            1767,
+            723,
+            198,
+            137,
+            105
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 2064,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 105,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 1393,
+        "offset_errors": 1393,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 1393
+      }
+    },
+    "ro70-both-B": {
+      "unreachable_before": 24,
+      "unreachable_after": 14,
+      "completion_merges": 8,
+      "probe_errors": 838,
+      "probes": 22542,
+      "calibration_errors": 51,
+      "rounds": [
+        {
+          "errors": [
+            889,
+            65
+          ],
+          "new": 239
+        },
+        {
+          "errors": [
+            889,
+            304,
+            81,
+            73,
+            66
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 997,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 66,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 689,
+        "offset_errors": 689,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 689
+      }
+    },
+    "ro70-both-C": {
+      "unreachable_before": 7,
+      "unreachable_after": 3,
+      "completion_merges": 4,
+      "probe_errors": 418,
+      "probes": 11500,
+      "calibration_errors": 28,
+      "rounds": [
+        {
+          "errors": [
+            446,
+            29
+          ],
+          "new": 89
+        },
+        {
+          "errors": [
+            446,
+            118,
+            37,
+            37,
+            30
+          ],
+          "new": 0
+        }
+      ],
+      "decisions": 493,
+      "calibration_errors_after": 0,
+      "probe_errors_after": 30,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "in_sample_reload": {
+        "samples": 36064,
+        "after": 0,
+        "offset_errors": 0,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 0
+      },
+      "independent": {
+        "samples": 200000,
+        "after": 449,
+        "offset_errors": 449,
+        "decode_errors": 0,
+        "verified_errors": 0,
+        "fallback_rows": 449
+      }
+    }
+  },
+  "description": "Diagnostic only. Fitted on the historical regression suite, then evaluated on the same suite and on independent synthetic inputs.",
+  "program_sha256": "8b73b0fd5bab1cd2765ef55b1202d80f629c415caaeb47877f45eb10ed84f943",
+  "stress_seed": 742909
+}

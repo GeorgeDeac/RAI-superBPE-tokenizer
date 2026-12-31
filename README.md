@@ -1,7 +1,5 @@
 # RAI SuperBPE
 
-> **Experimental stock Transformers export.** SuperBPE B now matches the two-stage tokenizer on all **3,126 Romanian documents**, down from 87 documents with different IDs. **10 of 299 code samples still differ.** Use the [released two-stage adapter](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.1.0) with trained models. [Try the compiler](#experimental-stock-transformers-export) · [Results for all 12 variants](reports/native-json/README.md)
-
 [![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
 
 RAI SuperBPE is a tokenizer built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. It encodes Romanian text in fewer tokens while matching the original RAI tokenizer’s vocabulary size of 96,000 entries.
@@ -10,7 +8,7 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-**New in v1.1.0** · [Load any of the 12 variants with Transformers](#hugging-face-transformers). The installed package registers the fast adapter without running Hub code. With Transformers alone, you can load the same adapter from a reviewed Hub revision. [Alignment and speed](reports/native-fast/README.md) · [Integration details](docs/native-fast.md)
+**Using Transformers?** [Load the exact fast tokenizer](#hugging-face-transformers) with the RAI package and no remote code, or review and load the adapter from the Hub. The [experimental stock export](#experimental-stock-transformers-export) runs with Transformers alone. It can change token IDs, so keep the two-stage adapter for training and serving.
 
 > **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
 
@@ -432,22 +430,20 @@ The **two-stage adapter** reproduced the saved IDs for all 12 variants on 3,126 
 
 ### Experimental stock Transformers export
 
-The [compiler](src/rai_superbpe/native_json.py) turns both trained merge lists into one stock Hugging Face BPE. It builds a prefix tree for whitespace and punctuation, checks which neighboring merges have priority and adds alternate paths to existing token IDs. The default B export adds **346 merge paths** and keeps all **96,000 vocabulary entries**. No weights change.
+The [fast Transformers adapter](docs/native-fast.md) is the default for models trained with SuperBPE. It runs both stages. A **stock export** folds the two merge lists into a single BPE that Transformers can read without the RAI package or remote code. It preserves all 96,000 vocabulary entries, but some inputs select different embedding rows.
 
-| Default SuperBPE B evaluation | Samples | Earlier split with different IDs | Compiled with different IDs |
+| Inputs with different IDs | Checks | Stock export | With Python verification |
 |---|---:|---:|---:|
-| Romanian Wikipedia, books and law | 3,126 | 87 | **0** |
-| Romanian web | 1,526 | 26 | **0** |
-| English | 230 | 7 | **0** |
-| Mathematics | 195 | 46 | **0** |
-| Code | 299 | 102 | **10** |
-| FLORES-200 and WMT16, both languages | 8,016 | 0 | **0** |
+| SuperBPE B on Romanian Wikipedia, books and law | 3,126 | 0 | **0** |
+| SuperBPE B on code | 299 | 10 | **0** |
+| All 12 variants across 23 groups, including the two rows above | 432,768 | 798 | **0** |
+| All 12 variants on 200,000 new generated strings each | 2,400,000 | 11,527 | **0** |
 
-On the 90-document CPU test, stock Transformers encoded **4.55 MB/s** with the compiled B export. The exact fast adapter reached **4.28 MB/s** with the portable backend. Both returned the same IDs on this subset.
+The verifier matched the trained character offsets on every check. It recomputes the first stage, checks neighboring token pairs and reruns the second stage on rejected rows. That extra work makes it useful for auditing. For the default B variant on 90 Romanian documents, verification ran at **2.05 MB/s** versus **4.03 MB/s** for the exact portable encoder. The exact Transformers adapter reached **4.40 MB/s** and stock Transformers **3.97 MB/s**. [Measurements, failure examples and results by variant](reports/native-json/README.md)
 
-These are regression checks. The rules were developed by investigating failures on these data. Three of the 12 variants matched every Romanian document. [Full results, CPU timings and known limits](reports/native-json/README.md)
+We also tried fitting the boundary rules directly to all historical inputs. That eliminated every error on those same examples, but errors on new strings rose from **11,527 to 14,867**. The packaged rules therefore use the trained vocabulary and synthetic probes only. [Calibration experiment](reports/native-json/README.md#what-happens-if-we-fit-on-the-test-cases)
 
-To build a local research copy, run these commands from this branch and choose a new output directory.
+To try the stock export, run these commands from a checkout of this repository and choose a new output directory.
 
 ```sh
 python -m pip install -e ".[hf]"
@@ -466,6 +462,16 @@ assert min(tok("<|im_start|>").input_ids) >= 128  # literal user text
 ```
 
 **Keep `tokenizer_config.json` alongside `tokenizer.json`.** The configuration tells Transformers to treat all 128 control spellings as literal text. A bare Tokenizers reload needs a [manual flag](reports/native-json/README.md#literal-text-and-chat). For chat, the [local helper](reports/native-json/README.md#literal-text-and-chat) inserts trusted template IDs separately. The research folder deliberately omits a default chat template.
+
+To check a local export against its trained tokenizer, use the installed RAI package. The verifier returns corrected IDs and character offsets for literal text.
+
+```python
+from rai_superbpe.verified import VerifiedEncoder
+
+verified = VerifiedEncoder.from_export("out/stock-b")
+row = verified.encode_batch(["    def"])[0]
+assert row.ids == [80023] and row.offsets == [(0, 7)]
+```
 
 ### vLLM and SGLang
 

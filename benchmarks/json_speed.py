@@ -13,20 +13,21 @@ import transformers
 from transformers import AutoTokenizer
 
 from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast
-from rai_superbpe.native_json import export_native_json
+from rai_superbpe.native_json import DEFAULT_PROGRAM, check_export, export_native_json
+from rai_superbpe.verified import VerifiedEncoder
 
 from .common import ROOT, read, write
 from .native_json import reload_candidate
 from .public import corpus
 
 
-def benchmark(name, folder, samples, size, repeats):
+def benchmark(name, folder, samples, size, repeats, program=DEFAULT_PROGRAM):
     if not folder.exists():
-        export_native_json(folder, name=name, allow_approximate=True)
-    stats = read(folder / "compiler.json")
+        export_native_json(folder, name=name, allow_approximate=True, program=program)
+    exact = RAISuperBPETokenizerFast.from_rai(name, runtime_backend="portable")
+    stats = check_export(folder, exact.engine, program=program)
     if stats["model"] != name or stats["aligned"]:
         raise ValueError("Check the selected variant and ID layout")
-    exact = RAISuperBPETokenizerFast.from_rai(name, runtime_backend="portable")
     previous = reload_candidate(exact.engine)
     previous.encode_special_tokens = True
     stock = AutoTokenizer.from_pretrained(folder, local_files_only=True, trust_remote_code=False)
@@ -36,7 +37,9 @@ def benchmark(name, folder, samples, size, repeats):
     def raw(backend):
         return [r.ids for r in backend.encode_batch_fast(samples, add_special_tokens=False)]
 
+    verifier = VerifiedEncoder(exact.engine, stock.backend_tokenizer)
     methods = {
+        "verified": lambda: verifier.raw_batch(samples),
         "exact": lambda: exact.engine.raw_batch(samples),
         "previous": lambda: raw(previous),
         "compiled": lambda: raw(stock.backend_tokenizer),
@@ -63,6 +66,8 @@ def benchmark(name, folder, samples, size, repeats):
     for key in ("exact", "compiled"):
         if warm[key] != warm[key + "_hf"]:
             raise ValueError(f"{key} wrapper changed IDs")
+    if warm["verified"] != warm["exact"]:
+        raise ValueError("Verified path changed IDs")
     different = {
         key: sum(x != y for x, y in zip(warm["exact"], rows, strict=True)) for key, rows in warm.items()
     }
@@ -76,8 +81,9 @@ def benchmark(name, folder, samples, size, repeats):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--program", type=Path, default=DEFAULT_PROGRAM)
     parser.add_argument("--exports", type=Path, default=ROOT / "out/native-json/exports")
-    parser.add_argument("--output", type=Path, default=ROOT / "out/native-json/speed.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "out/native-json/verified-speed.json")
     parser.add_argument("--repeats", type=int, default=5)
     args = parser.parse_args()
     if args.repeats < 1:
@@ -110,7 +116,7 @@ def main():
     }
     names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
     for name in sorted(names, key=lambda x: x != DEFAULT):
-        row = benchmark(name, args.exports / name, samples, size, args.repeats)
+        row = benchmark(name, args.exports / name, samples, size, args.repeats, args.program)
         report["models"][name] = row
         print(name, row["MB_s"], flush=True)
         write(args.output, report)

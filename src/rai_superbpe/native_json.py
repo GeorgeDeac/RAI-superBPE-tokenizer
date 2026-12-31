@@ -1,4 +1,4 @@
-"""Experimental stock Tokenizers compiler. No text from an evaluation set is used here.
+"""Experimental stock Tokenizers compiler with a bounded offline boundary program.
 
 Splits and merge priorities interact. The bounded tests below are approximations,
 so exact checkpoint tokenization must continue to use both trained stages.
@@ -16,7 +16,10 @@ from tempfile import TemporaryDirectory
 from tokenizers import Tokenizer
 
 from . import DEFAULT, SuperBPE, display_name, load
+from .boundary_fst import DEFAULT_PROGRAM, apply_boundaries, closure, saved_program
 from .export_hf import _notice
+
+COMPILER_VERSION = 2
 
 
 def _escape(text):
@@ -313,14 +316,45 @@ def _alternate_merges(engine, spec, surfaces):
     raise ValueError("Alternate merge compilation did not converge")
 
 
-def compile_json(engine):
+def compile_json(engine, *, refine=True, program=DEFAULT_PROGRAM):
     """Build an approximate single-stage candidate and its compilation statistics."""
     if not isinstance(engine, SuperBPE):
         raise TypeError("Expected a trained two-stage SuperBPE tokenizer")
     surfaces = {i: engine.decode([idx], skip_special_tokens=False) for i, idx in enumerate(engine.perm)}
     pattern = _boundaries(engine, surfaces)
     tok, report = _alternate_merges(engine, _flat_spec(engine, pattern), surfaces)
-    return tok, dict(report, regex_chars=len(pattern))
+    if not refine:
+        return tok, dict(report, regex_chars=len(pattern))
+    record = saved_program(engine, program)
+    tok, routes = closure(engine, tok, contextual_whitespace=record.get("contextual_whitespace", False))
+    stats = apply_boundaries(engine, tok, record["decisions"], pattern)
+    report["initial_unresolved_phrases"] = report.pop("unresolved_phrases")
+    return tok, dict(
+        report,
+        **routes,
+        **stats,
+        version=COMPILER_VERSION,
+        rules_sha256=engine.manifest["rules_sha256"],
+        stage1_sha256=engine.manifest["stage1_sha256"],
+    )
+
+
+def check_export(folder, engine, *, program=DEFAULT_PROGRAM):
+    """Prevent accidentally evaluating an older compiler or boundary program."""
+    from .runtime import _sha
+
+    folder = Path(folder)
+    stats = json.loads((folder / "compiler.json").read_bytes())
+    if (
+        stats.get("version") != COMPILER_VERSION
+        or stats.get("rules_sha256") != engine.manifest["rules_sha256"]
+        or stats.get("stage1_sha256") != engine.manifest["stage1_sha256"]
+        or stats.get("program_sha256") != _sha(Path(program))
+        or stats.get("tokenizer_sha256") != _sha(folder / "tokenizer.json")
+        or stats.get("config_sha256") != _sha(folder / "tokenizer_config.json")
+    ):
+        raise ValueError("Stale or changed stock export. Rebuild in a fresh directory.")
+    return stats
 
 
 def _validate(folder, engine, controls):
@@ -341,7 +375,9 @@ def _validate(folder, engine, controls):
             raise ValueError(f"Incorrect decoding for control {i}")
 
 
-def export_native_json(output, *, name=DEFAULT, aligned=False, allow_approximate=False):
+def export_native_json(
+    output, *, name=DEFAULT, aligned=False, allow_approximate=False, program=DEFAULT_PROGRAM
+):
     """Write stock HF files to a new directory. No checkpoint is changed or uploaded."""
     if not allow_approximate:
         raise ValueError("Set allow_approximate=True to acknowledge that IDs can differ")
@@ -351,7 +387,7 @@ def export_native_json(output, *, name=DEFAULT, aligned=False, allow_approximate
     from transformers import PreTrainedTokenizerFast
 
     engine = load(name, aligned=aligned)
-    backend, stats = compile_json(engine)
+    backend, stats = compile_json(engine, program=program)
     controls = [engine.id_to_token(i) for i in range(128)]
     # AddedToken recognition and decode skipping are independent policies.
     # The former is a runtime flag in Tokenizers and is saved in HF config only.
@@ -373,10 +409,26 @@ def export_native_json(output, *, name=DEFAULT, aligned=False, allow_approximate
         _validate(folder, engine, controls)
         for filename in ("LICENSE", "NOTICE"):
             (folder / filename).write_bytes(_notice(filename))
-        meta = dict(model=name, aligned=aligned, approximate=True, **stats)
+        from .runtime import _sha
+
+        meta = dict(
+            model=name,
+            aligned=aligned,
+            approximate=True,
+            **stats,
+            program_sha256=_sha(Path(program)),
+            tokenizer_sha256=_sha(folder / "tokenizer.json"),
+            config_sha256=_sha(folder / "tokenizer_config.json"),
+        )
+        notice = ""
+        if meta["program_sha256"] != _sha(DEFAULT_PROGRAM):
+            meta["custom_program"] = True
+            notice = (
+                "**Custom calibration.** Evaluate on independent inputs before drawing conclusions.\n\n"
+            )
         (folder / "compiler.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         (folder / "README.md").write_text(
-            f"# Experimental RAI {display_name(name)}\n\n"
+            f"# Experimental RAI {display_name(name)}\n\n{notice}"
             "Approximate single-stage tokenization. IDs and offsets can differ from the trained "
             "two-stage model. Use for evaluation only. See compiler.json for the ID layout.\n\n"
             "Load this directory with AutoTokenizer.from_pretrained('.', trust_remote_code=False). "
