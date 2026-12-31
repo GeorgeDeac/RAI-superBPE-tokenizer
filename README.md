@@ -1,12 +1,14 @@
 # RAI SuperBPE
 
+[![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
+
 RAI SuperBPE is a tokenizer built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. It encodes Romanian text in fewer tokens while matching the original RAI tokenizer’s vocabulary size of 96,000 entries.
 
 SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 bytes and uses byte pair encoding (BPE) to merge frequently occurring pairs into word fragments and whole words. The second learns which neighboring tokens to merge across spaces. For example, it can combine `de` and `la` into a single token for `de la`. Each such merge frees one position in the model’s context window.
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-> **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](docs/benchmarks.md#experimental-branch) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X packs three extra fields into each position, so existing models need additional embeddings, output heads, training and custom serving adapters.
+> **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
 
 [Ecosystem](#ecosystem-support) · [Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
@@ -320,9 +322,11 @@ Adding text can change the last tokens of a prompt. Across 14,633 continuations 
 
 ## Quick start
 
-From the repository root, install with **Python 3.11 or newer**. The trained tokenizers work offline after installation.
+For a direct download, [load SuperBPE B with Transformers](#hugging-face-transformers). For the CLI and offline Python API, use **Python 3.11 or newer**.
 
 ```sh
+git clone https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git
+cd RAI-superBPE-tokenizer
 python -m pip install -e .
 rai-superbpe compare "Și-a luat o carte de la bibliotecă în 2026."
 ```
@@ -346,7 +350,28 @@ Use `rai-superbpe list` to see all 25 bundled tokenizers. For an existing checkp
 
 ### Hugging Face Transformers
 
-The optional adapter adds padding, truncation, attention masks and tensor outputs to the same two-stage encoder. Install it from the repository root with `python -m pip install -e ".[hf]"`. For PyTorch generation and training, use `".[integration]"` instead.
+Load **SuperBPE B** directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer) without cloning this repository. Review the [Python files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f0b9fc94a13d943b96dd1ea63af677462414e28) before enabling custom code. Use a checkpoint trained with the same vocabulary and ID layout.
+
+```sh
+python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
+```
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(
+    "XooR/RAI-superBPE-tokenizer",
+    revision="2f0b9fc94a13d943b96dd1ea63af677462414e28",
+    trust_remote_code=True,
+)
+text = "Și-a luat o carte de la bibliotecă în 2026."
+ids = tok.encode(text)
+assert len(ids) == 9 and tok.decode(ids) == text
+```
+
+For the other 11 variants, pass a [subfolder from the catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json), for example `subfolder="variants/ro65-digits-hyphens-a"`. To run the installed implementation instead, use the local adapter below.
+
+Both APIs support padding, truncation, attention masks and tensor outputs. Install the local adapter with `python -m pip install -e ".[hf]"`. For PyTorch generation and training, use `".[integration]"` instead.
 
 ```python
 from rai_superbpe import RAISuperBPETokenizer

@@ -66,18 +66,30 @@ Keep the directory intact. The bundle includes `stage1.json`, `rules.tsv`, `mani
 
 ### Sharing on the Hugging Face Hub
 
-The CLI builds a local package and makes no network request. Review the files and training-data terms before distribution. Upload the complete export directory to a tokenizer repository using [the Hub folder upload workflow](https://huggingface.co/docs/huggingface_hub/guides/upload). The standard `push_to_hub` and `save_pretrained(..., push_to_hub=True)` APIs also exist. The CLI export includes a more complete model card and attribution.
+The [public release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) contains all 12 SuperBPE tokenizers. The root holds the default B fit. Each other fit has a complete folder under [`variants/`](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/variants). The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json) gives the folder name and SHA-256 digests for each fit. All use learned merge-order IDs.
 
-For a **published** repository, pass its actual ID and a reviewed full commit hash. The following helper leaves the choice of repository and revision to the caller.
+Choose the [reviewed revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f0b9fc94a13d943b96dd1ea63af677462414e28) and loader for your application. `AutoTokenizer` executes Python from the Hub. The installed adapter uses the copy of the code you installed from GitHub.
 
 ```python
 from transformers import AutoTokenizer
+from rai_superbpe import RAISuperBPETokenizer
 
-def load_reviewed_tokenizer(repo_id, commit):
-    return AutoTokenizer.from_pretrained(repo_id, revision=commit, trust_remote_code=True)
+repo = "XooR/RAI-superBPE-tokenizer"
+revision = "2f0b9fc94a13d943b96dd1ea63af677462414e28"
+default = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=True)
+local = RAISuperBPETokenizer.from_pretrained(repo, revision=revision)
+variant_a = AutoTokenizer.from_pretrained(
+    repo, revision=revision, subfolder="variants/ro65-digits-hyphens-a",
+    trust_remote_code=True,
+)
+text = "Și-a luat o carte de la bibliotecă în 2026."
+assert default.encode(text) == local.encode(text)
+assert variant_a.engine.cutoff == 64_000
 ```
 
-With the package installed, `RAISuperBPETokenizer.from_pretrained(repo_id, revision=commit)` can use the installed implementation. For a cached revision add `local_files_only=True`. Tests exercise pinned Hub cache resolution and inspect the upload file set with network calls replaced locally. No public repository is required.
+Add `local_files_only=True` after caching a revision. The [experimental X specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/experimental/x) require the [SuperBPE+ X implementation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) and a model that supports four fields per position. They are separate from the 12 `AutoTokenizer` exports.
+
+To share your own fit, use `rai-superbpe export-hf` as above and review the training-data terms, license and model card. The CLI makes no network requests. Upload the complete directory with the [Hub folder upload workflow](https://huggingface.co/docs/huggingface_hub/guides/upload). The adapter also supports `push_to_hub` and `save_pretrained(..., push_to_hub=True)`.
 
 ## Generation and streaming
 

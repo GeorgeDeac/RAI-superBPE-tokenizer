@@ -203,10 +203,9 @@ In the 117.5M model test on one RTX 3090 prompt, a cached step took 25.34 ms
 with X learned and 23.09 ms with B. Measure end-to-end speed on your workload
 before choosing X.
 
-Select `experimental/superbpe-plus` in the repository’s branch menu for the
-implementation, four variants and matched results. To read its README from a
-Git checkout without switching branches, use `git show experimental/superbpe-plus:README.md`.
-If the branch exists only on the remote, use `git show origin/experimental/superbpe-plus:README.md`.
+See the [experimental branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) for all four variants and their matched results.
+The [tokenizer specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/experimental/x) accompany the branch.
+X parallel uses the adaptive tokenizer and changes the model’s output head.
 
 ## Attribution
 
