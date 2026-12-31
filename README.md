@@ -18,7 +18,7 @@ This repository includes **12 trained SuperBPE variants** developed at [capablan
 
 ### Ecosystem support
 
-You can use the same two-stage tokenizer from dataset preparation through GPU serving. We checked the tokenizer loaders in [Transformers](docs/transformers.md#verify-the-integration), [vLLM and SGLang](docs/serving.md#what-we-verified) against the standalone Python API. Each matched all **27,597,293 token IDs** across the 12 variants.
+You can use the same two-stage tokenizer from dataset preparation through GPU serving. We checked the tokenizer loaders in [Transformers](docs/transformers.md#verify-the-integration), [vLLM and SGLang](docs/serving.md#what-we-verified) against the standalone Python API.
 
 | Integration | What you can do |
 |---|---|
