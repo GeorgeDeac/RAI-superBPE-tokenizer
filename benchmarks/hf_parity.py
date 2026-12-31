@@ -33,10 +33,15 @@ def replay(name, datasets, expected, engine="transformers", fast_export=False):
             digest = hashlib.sha256()
             for start in range(0, len(texts), 64):
                 batch = texts[start:start + 64]
-                encoded = tok(batch, return_attention_mask=False)
+                aligned = engine == "fast"
+                encoded = tok(batch, return_attention_mask=False, return_offsets_mapping=aligned)
                 rows = encoded.input_ids
-                if engine == "fast" and (not encoded.is_fast or rows != tok.encode_batch_fast(batch)):
-                    raise ValueError(f"{name} alignment and ID-only paths differ")
+                if aligned:
+                    if not encoded.is_fast or rows != tok.encode_batch_fast(batch):
+                        raise ValueError(f"{name} alignment and ID-only paths differ")
+                    for ids, spans, enc in zip(rows, encoded.offset_mapping, encoded.encodings, strict=True):
+                        if enc.ids != ids or enc.offsets != spans:
+                            raise ValueError(f"{name} native alignment differs in {domain} batch {start}")
                 if tok.batch_decode(rows) != batch:
                     raise ValueError(f"{name} round trip failed in {domain} batch {start}")
                 for ids in rows:

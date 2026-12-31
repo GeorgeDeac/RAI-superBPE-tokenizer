@@ -9,7 +9,9 @@ from time import perf_counter_ns
 
 import tokenizers
 import transformers
+from unittest.mock import patch
 from rai_superbpe import MODELS, RAISuperBPETokenizer, RAISuperBPETokenizerFast
+from rai_superbpe import tokenization_rai_fast as adapter
 from .common import read, write
 from .public import ROOT, corpus
 
@@ -20,27 +22,47 @@ def benchmark(name, samples, expected, size, repeats):
     ids = slow.engine.raw_batch(samples)
     if sum(map(len, ids)) != expected:
         raise ValueError(f"{name} input drift")
+
+    def all_alignments():
+        batch = fast(samples, return_offsets_mapping=True)
+        # Include materialization, even for applications accessing every row.
+        for encoding in batch.encodings:
+            assert isinstance(encoding, tokenizers.Encoding)
+        return batch
+
+    def callback():
+        with patch.object(adapter, "_PACKED", False):
+            return fast(samples, return_offsets_mapping=True)
+
     methods = {
         "python_ids": lambda: slow(samples, return_attention_mask=False).input_ids,
         "fast_ids": lambda: fast.encode_batch_fast(samples),
+        "fast_call": lambda: fast(samples, return_attention_mask=False).input_ids,
         "python_offsets": lambda: slow(samples, return_offsets_mapping=True),
         "fast_offsets": lambda: fast(samples, return_offsets_mapping=True),
+        "full_offsets": all_alignments,
+        "callback_offsets": callback,
         "python_decode": lambda: slow.batch_decode(ids),
         "fast_decode": lambda: fast.batch_decode(ids),
     }
     reference = methods["python_offsets"]()
+    native = [e.__getstate__() for e in callback().encodings]
     timings = {k: [] for k in methods}
     rng = random.Random(42)
     for rep in range(repeats + 1):
         order = list(methods)
         rng.shuffle(order)
         for key in order:
+            result = None  # Exclude destruction of the previous result.
             start = perf_counter_ns()
             result = methods[key]()
             duration = perf_counter_ns() - start
             if key.endswith("_offsets"):
-                if result.data != reference.data or (key == "fast_offsets" and not result.is_fast):
+                if result.data != reference.data:
                     raise ValueError(f"{name} mismatched {key}")
+                if key != "python_offsets" and (
+                        not result.is_fast or [e.__getstate__() for e in result.encodings] != native):
+                    raise ValueError(f"{name} mismatched native alignments for {key}")
             elif result != (samples if key.endswith("_decode") else ids):
                 raise ValueError(f"{name} mismatched {key}")
             if rep:

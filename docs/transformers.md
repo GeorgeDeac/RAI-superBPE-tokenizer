@@ -1,6 +1,6 @@
 # Using RAI SuperBPE with Transformers
 
-On `experimental/native-fast`, the [fast adapter](native-fast.md) adds character, word and sequence lookup. After installing `.[hf]`, import `rai_superbpe` to register it. The public Hub files can then load without executing code from the repository.
+The [fast adapter](native-fast.md) adds character, word and sequence lookup. After installing `.[hf]`, import `rai_superbpe` to register it. The public Hub files can then load without executing code from the repository.
 
 ```python
 import rai_superbpe
@@ -33,7 +33,7 @@ assert tok.batch_decode(batch.input_ids, skip_special_tokens=True) == texts
 - **Vocabulary.** The default is SuperBPE B with Romanian digit and hyphen splitting. Pass an [ID from the catalog](model-index.md) to `from_rai(name)` for another fit. The shared controls include BOS 0, EOS 1, PAD 2, message start 3 and message end 4. The vocabulary is fixed. Plain text receives no automatic BOS or EOS. Add document boundaries explicitly for packed training.
 - **Batching.** Default left padding suits decoder-only generation. Select `padding_side="right"` for training. Set `max_length` to the model’s actual context budget. Single sequences support overlapping windows via `return_overflowing_tokens=True` and `stride`. Pairs concatenate the two encoded sequences with optional `token_type_ids` and no separator.
 - **Offsets.** Request `return_offsets_mapping=True` for character spans in the original strings. Several byte tokens can share one character. Padding receives `(0, 0)`. Supply complete strings because the encoder can merge across words. The fast adapter supports `word_ids()` on text batches. A group can span several words when stage two joins them.
-- **Runtime.** `tok.engine.backend` reports `portable` or `cython`. The `from_rai()` factory picks up the [optional accelerator](runtime.md#acceleration) automatically. Fast `from_pretrained()` defaults to portable. Both run the second stage. The Python adapter has `is_fast=False`. The fast adapter has `is_fast=True` and constructs Tokenizers alignment objects. The [CPU measurements](../reports/comparison.md#cpu-throughput) cover the standalone encoder and exclude tensor conversion and padding.
+- **Runtime.** `tok.engine.backend` reports `portable` or `cython`. The `from_rai()` factory picks up the [optional accelerator](runtime.md#acceleration) automatically. Fast `from_pretrained()` defaults to portable. Both run the second stage. The Python adapter has `is_fast=False`. The fast adapter has `is_fast=True`. For single sequences, including batches, word and character lookups build native alignment objects only for the rows you inspect. [Adapter measurements](../reports/native-fast/README.md#what-does-the-fast-interface-cost) include the cost of accessing every alignment. The [CPU measurements](../reports/comparison.md#cpu-throughput) cover the standalone encoder and exclude tensor conversion and padding.
 
 | `return_tensors` | Result | Installation from the checkout |
 |---|---|---|
@@ -51,7 +51,7 @@ Tensor batches require equal lengths. Use padding for unequal examples. TensorFl
 For a standalone directory with a README, license and notice, choose a **new destination**. These commands illustrate three independent exports.
 
 ```sh
-rai-superbpe export-hf out/rai-superbpe
+rai-superbpe export-hf out/rai-superbpe --fast
 rai-superbpe --model quota-both-A --aligned export-hf out/aligned-a
 rai-superbpe --path out/my-trained-fit export-hf out/custom
 ```
@@ -79,19 +79,20 @@ Keep the directory intact. The bundle includes `stage1.json`, `rules.tsv`, `mani
 
 The [public release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) contains all 12 SuperBPE tokenizers. The root holds the default B fit. Each other fit has a complete folder under [`variants/`](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/variants). The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json) gives the folder name and SHA-256 digests for each fit. All use learned merge-order IDs.
 
-Choose the [reviewed revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f0b9fc94a13d943b96dd1ea63af677462414e28) and loader for your application. Without local registration, the following example executes Python from the Hub. The installed adapter uses the local copy.
+Choose the [reviewed revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bbf3547cb4636c64a7918367da4bb427b5338c40) and loader for your application. This example uses the installed package and disables Hub code. For a Transformers-only environment, follow the [standalone instructions](../README.md#use-the-public-release-without-installing-rai).
 
 ```python
 from transformers import AutoTokenizer
 from rai_superbpe import RAISuperBPETokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "2f0b9fc94a13d943b96dd1ea63af677462414e28"
-default = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=True)
+revision = "bbf3547cb4636c64a7918367da4bb427b5338c40"
+default = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
+assert default.is_fast
 local = RAISuperBPETokenizer.from_pretrained(repo, revision=revision)
 variant_a = AutoTokenizer.from_pretrained(
     repo, revision=revision, subfolder="variants/ro65-digits-hyphens-a",
-    trust_remote_code=True,
+    trust_remote_code=False,
 )
 text = "Și-a luat o carte de la bibliotecă în 2026."
 assert default.encode(text) == local.encode(text)
@@ -216,11 +217,13 @@ Keep the full external tokenizer until a GGUF conversion reproduces the same ID 
 
 ```sh
 python -m pip install -e ".[test,integration,onnx]"
-python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py
-python -m benchmarks.hf_parity --all
+python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py tests/test_native_fast.py
 python -m benchmarks.hf_parity --engine fast --all
-python -m benchmarks.hf_parity --fast-export --all
+RAI_SUPERBPE_AUTO_REGISTER=0 python -m benchmarks.hf_parity --all
+RAI_SUPERBPE_AUTO_REGISTER=0 python -m benchmarks.hf_parity --fast-export --all
 ```
+
+The last two commands disable local registration so the tests run the exported code. In PowerShell, set `$env:RAI_SUPERBPE_AUTO_REGISTER = "0"` before those two Python commands and run `Remove-Item Env:RAI_SUPERBPE_AUTO_REGISTER` afterward.
 
 The [parity replay](../benchmarks/hf_parity.py) exports each variant, reloads it via `AutoTokenizer`, decodes all 3,126 normalized documents and compares the ordered IDs against the [saved digests](../reports/public.json). It checks **27,597,293 IDs** across the 12 fits. Omit `--all` for just the default. The [adapter tests](../tests/test_transformers.py) also compare both ID layouts, chat controls and offsets. Build the [optional extension](runtime.md#acceleration) first to compare Cython against the portable engine.
 

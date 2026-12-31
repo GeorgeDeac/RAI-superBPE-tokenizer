@@ -1,6 +1,7 @@
 """Romanian BPE and SuperBPE. All shipped models are local and versioned."""
 import json
 import os
+import sys
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -97,9 +98,20 @@ def register_transformers():
     return register()
 
 
-if os.environ.get("RAI_SUPERBPE_AUTO_REGISTER", "1") != "0" and find_spec("transformers") is not None:
+def _register_on_import(module):
+    # This callback runs only after the user imports AutoTokenizer.
     from importlib.metadata import version
     from packaging.version import Version
 
     if Version("5.27.1") <= Version(version("transformers")) < Version("6"):
-        register_transformers()
+        from .registration import register
+        register(module.AutoTokenizer)
+
+
+if os.environ.get("RAI_SUPERBPE_AUTO_REGISTER", "1") != "0":
+    _auto_module = "transformers.models.auto.tokenization_auto"
+    if _auto_module in sys.modules and hasattr(sys.modules[_auto_module], "AutoTokenizer"):
+        _register_on_import(sys.modules[_auto_module])
+    elif find_spec("wrapt") is not None and find_spec("transformers") is not None:
+        from wrapt import register_post_import_hook
+        register_post_import_hook(_register_on_import, _auto_module)

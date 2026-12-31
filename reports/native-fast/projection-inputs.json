@@ -1,5 +1,5 @@
 {
-  "cuda_sha256": "3c87baa2d439081c4ece38bd5dd8296eb0b3bea7739ec9d0477c6e7763e048b7",
+  "cuda_sha256": "143fe716e2bf1b211507a28387fb722cfee2f21542a82cd5730957027c9ba117",
   "gpu": "NVIDIA GeForce RTX 3090",
   "torch": "2.8.0+cu126",
   "tokens_per_word": {

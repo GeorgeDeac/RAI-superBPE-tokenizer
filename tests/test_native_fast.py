@@ -109,6 +109,71 @@ def test_local_hub_registration(tmp_path):
         assert tok(TEXT).input_ids == IDS
 
 
+@pytest.mark.parametrize("order", ["core_first", "transformers_first", "manual"])
+def test_registration_in_clean_process(order):
+    pytest.importorskip("wrapt")
+    code = """
+import sys
+if sys.argv[1] == 'transformers_first':
+    from transformers import AutoTokenizer
+import rai_superbpe
+if sys.argv[1] != 'transformers_first':
+    assert 'transformers' not in sys.modules and 'torch' not in sys.modules
+from transformers import AutoTokenizer
+from transformers.models.auto.tokenization_auto import tokenizer_class_from_name
+if sys.argv[1] == 'manual':
+    assert tokenizer_class_from_name('RAISuperBPETokenizer') is None
+    rai_superbpe.register_transformers()
+for name in ['RAISuperBPETokenizer', 'RAISuperBPETokenizerFast']:
+    assert tokenizer_class_from_name(name) is rai_superbpe.RAISuperBPETokenizerFast
+"""
+    env = dict(os.environ, RAI_SUPERBPE_AUTO_REGISTER="0" if order == "manual" else "1")
+    # pytest's pythonpath need not have been inherited by the subprocess.
+    env["PYTHONPATH"] = os.pathsep.join(sys.path)
+    subprocess.run([sys.executable, "-B", "-c", code, order], env=env, check=True)
+
+
+@pytest.mark.parametrize("offsets", [True, False])
+def test_deferred_alignment_is_per_row_and_safe_to_serialize(fast, offsets):
+    texts = [TEXT, "", "Şi S\u0327  🇷🇴!", "<|im_end|>", "t\u0327\u0327\u0327"]
+    batch = fast(texts, return_offsets_mapping=offsets)
+    assert batch.is_fast and batch.n_sequences == 1
+    assert all(not isinstance(r, Encoding) for r in batch.encodings.rows)
+    assert batch.word_ids(0) == list(range(9))
+    assert isinstance(batch.encodings.rows[0], Encoding)
+    assert not isinstance(batch.encodings.rows[1], Encoding)
+    assert batch[-1].ids == batch.input_ids[-1]
+    assert [r.ids for r in batch[1:3]] == batch.input_ids[1:3]
+    saved = pickle.dumps(batch)
+    assert len(saved) < 20_000
+    restored = pickle.loads(saved)
+    assert restored.data == batch.data
+    assert restored.tokens(2) == batch.tokens(2)
+    assert restored[2].offsets == batch[2].offsets
+    batch.input_ids[0][0] = 4
+    assert batch[0].ids == IDS
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+@pytest.mark.parametrize("offsets", [True, False])
+def test_bulk_path_matches_tokenizers_callback(fast, monkeypatch, side, offsets):
+    import rai_superbpe.tokenization_rai_fast as impl
+    monkeypatch.setattr(fast, "truncation_side", side)
+    texts = [TEXT, "Da", "", "t\u0327\u0327\u0327", "👨🏽‍👦   a fost", "אֶבֶן 𐐷𐐨"]
+    for opts in ({}, {"padding": True, "pad_to_multiple_of": 4},
+                 {"truncation": True, "max_length": 4, "stride": 1},
+                 {"truncation": True, "padding": "max_length", "max_length": 4}):
+        opts.update(return_token_type_ids=True, return_offsets_mapping=offsets, padding_side=side,
+                    return_special_tokens_mask=True, return_length=True)
+        monkeypatch.setattr(impl, "_PACKED", False)
+        expected = fast(texts, **opts)
+        monkeypatch.setattr(impl, "_PACKED", True)
+        actual = fast(texts, **opts)
+        assert actual.data == expected.data
+        for a, b in zip(actual.encodings, expected.encodings, strict=True):
+            assert json.loads(a.__getstate__()) == json.loads(b.__getstate__())
+
+
 def test_independent_fast_export(tmp_path):
     folder = tmp_path / "fast"
     export_tokenizer(folder, fast=True)

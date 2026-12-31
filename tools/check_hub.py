@@ -9,7 +9,7 @@ from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
 
 REPO = "XooR/RAI-superBPE-tokenizer"
-REVISION = "639799d0733a77541f09f07e14775409897bb7a5"
+REVISION = "bbf3547cb4636c64a7918367da4bb427b5338c40"
 SAMPLES = ["", "Și-a luat o carte de la bibliotecă în 2026.", "🇷🇴! Şi S\u0327", "<|im_end|>",
            " de la", " a fost", "20261231", " hello  world", "print('x')\n", "Iași-Constanța"]
 
@@ -29,6 +29,7 @@ def check(revision, offline):
         enc = tok(texts, return_offsets_mapping=True)
         assert enc.input_ids == ref.raw_batch(texts)
         assert enc.offset_mapping == [row.offsets for row in ref.encode_batch(texts, literal=True)]
+        assert enc.offset_mapping == [row.offsets for row in enc.encodings]
         assert tok.batch_decode(enc.input_ids) == [rai_superbpe.normalize(t) for t in texts]
         print(variant["id"], "matched", len(texts), "prompts", flush=True)
 

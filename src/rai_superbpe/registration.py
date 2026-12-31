@@ -1,5 +1,5 @@
 """Opt into local resolution of RAI tokenizer checkpoints in Transformers 5."""
-from transformers import AutoTokenizer, PreTrainedConfig
+from transformers import PreTrainedConfig
 
 from .tokenization_rai import RAISuperBPETokenizer
 from .tokenization_rai_fast import RAISuperBPETokenizerFast
@@ -10,8 +10,11 @@ class RAISuperBPEConfig(PreTrainedConfig):
     model_type = "rai-superbpe"
 
 
-def register():
-    AutoTokenizer.register(
+def register(auto=None):
+    if auto is None:
+        from transformers import AutoTokenizer
+        auto = AutoTokenizer
+    auto.register(
         RAISuperBPEConfig,
         tokenizer_class=RAISuperBPETokenizerFast,
         slow_tokenizer_class=RAISuperBPETokenizer,
