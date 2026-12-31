@@ -37,5 +37,33 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e ".[test,native,integration,onnx,serve]"
       - run: python -m rai_superbpe._native.build
-      - run: python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py tests/test_serving.py
+      - run: python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py tests/test_serving.py tests/test_native_fast.py
       - run: python -m benchmarks.hf_parity --all
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
+      - run: python -m benchmarks.hf_parity --all --engine fast
+      - run: python -m benchmarks.hf_parity --all --fast-export
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
+
+  distributions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python -m pip install dist/*.whl "transformers==5.27.1" jinja2
+      - run: python -I -c "from rai_superbpe import RAISuperBPETokenizerFast as F; t=F.from_rai(); assert t.is_fast and t(' de la').input_ids == [80002]"
+      - name: Check the proposed Transformers integration without the RAI package
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          python -I -m rai_superbpe export-hf out/fixture
+          python -m pip uninstall -y rai-superbpe
+          python -I tools/prepare_upstream.py out/upstream
+          git -C out/upstream apply --reverse --check rai-superbpe.patch
+          python -I tools/check_upstream.py out/upstream --checkpoint out/fixture

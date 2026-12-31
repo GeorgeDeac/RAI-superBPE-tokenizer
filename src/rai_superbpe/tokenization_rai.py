@@ -35,7 +35,7 @@ def _python_ids(ids):
     return ids
 
 
-class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
+class _RAIBundle(RAIChatMixin):
     """Two-stage tokenizer with a fixed vocabulary and literal plain-text inputs."""
 
     # Datasets fingerprints __dict__ directly. Keep the unpickleable engine
@@ -98,9 +98,13 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         # Encoding a rendered string would turn trusted control IDs into text.
         kwargs["sanitize_control_tokens"] = True
         kwargs["special_tokens_pattern"] = "none"
+        self._prepare_backend(kwargs)
         super().__init__(aligned=aligned, bundle_sha256=self._digests,
                          chat_template=chat_template, padding_side=padding_side,
                          truncation_side=truncation_side, **kwargs)
+
+    def _prepare_backend(self, kwargs):
+        """Only the fast adapter needs an additional tokenizers.Tokenizer."""
 
     @property
     def vocab_size(self):
@@ -319,6 +323,8 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         # Transformers' default includes a nonexistent added_tokens.json and
         # omits the modules copied by custom_object_save.
         code = ("tokenization_rai.py", "runtime.py", "stream.py", "rai_chat.py")
+        if self.is_fast:
+            code += ("tokenization_rai_fast.py",)
         return (*file_names, *self.save_vocabulary(save_directory),
                 *(str(Path(save_directory) / name) for name in code))
 
@@ -340,6 +346,10 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         vars(self).update(state)
         self._check_files()
         self.engine = SuperBPE(self._folder, aligned=self.aligned, backend=self.runtime_backend)
+
+
+class RAISuperBPETokenizer(_RAIBundle, PreTrainedTokenizer):
+    """Python adapter with the original ID-only batch path."""
 
 
 RAISuperBPETokenizer.register_for_auto_class("AutoTokenizer")

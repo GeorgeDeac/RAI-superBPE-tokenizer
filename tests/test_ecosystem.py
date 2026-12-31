@@ -4,14 +4,14 @@ import math
 import pytest
 
 pytest.importorskip("transformers", minversion="5.27.1")
-from rai_superbpe import RAISuperBPETokenizer
+from rai_superbpe import RAISuperBPETokenizer, RAISuperBPETokenizerFast
 
 TEXTS = ["Bună ziua!", "Și-a luat o carte de la bibliotecă în 2026."]
 
 
-@pytest.fixture(scope="module")
-def tok():
-    return RAISuperBPETokenizer.from_rai()
+@pytest.fixture(scope="module", params=[RAISuperBPETokenizer, RAISuperBPETokenizerFast])
+def tok(request):
+    return request.param.from_rai()
 
 
 def tiny_lm(tok):
@@ -73,7 +73,8 @@ def test_cached_logits_match_fresh_prefill(tok):
     assert rolled_back
 
 
-def test_dataset_collators_and_trainer(tmp_path):
+@pytest.mark.parametrize("adapter", [RAISuperBPETokenizer, RAISuperBPETokenizerFast])
+def test_dataset_collators_and_trainer(tmp_path, adapter):
     datasets = pytest.importorskip("datasets")
     pytest.importorskip("accelerate")
     torch = pytest.importorskip("torch")
@@ -82,7 +83,7 @@ def test_dataset_collators_and_trainer(tmp_path):
 
     from datasets.fingerprint import Hasher
 
-    tok = RAISuperBPETokenizer.from_rai(padding_side="right")
+    tok = adapter.from_rai(padding_side="right")
     digest = Hasher.hash(tok)
     ds = datasets.Dataset.from_dict({"text": TEXTS}).map(
         lambda rows: tok(rows["text"]), batched=True, remove_columns=["text"])

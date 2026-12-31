@@ -10,15 +10,15 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 
 from deployment.launch import command
-from rai_superbpe import RAISuperBPETokenizer
+from rai_superbpe import RAISuperBPETokenizer, RAISuperBPETokenizerFast
 from rai_superbpe.serving.backends import BackendError, ENGINES, SGLang, Step
 from rai_superbpe.serving.protocol import Reply, prepare
 from rai_superbpe.serving.server import create_app, load_checkpoint
 
 
-@pytest.fixture(scope="module")
-def tok():
-    return RAISuperBPETokenizer.from_rai()
+@pytest.fixture(scope="module", params=[RAISuperBPETokenizer, RAISuperBPETokenizerFast])
+def tok(request):
+    return request.param.from_rai()
 
 
 TOOLS = [{"type": "function", "function": {"name": "meteo", "parameters": {"type": "object"}}}]

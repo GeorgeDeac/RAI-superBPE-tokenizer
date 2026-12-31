@@ -1,5 +1,7 @@
 """Romanian BPE and SuperBPE. All shipped models are local and versioned."""
 import json
+import os
+from importlib.util import find_spec
 from pathlib import Path
 
 from tokenizers import Tokenizer
@@ -10,7 +12,8 @@ from .stream import TokenStream, TokenDelta
 from .text import normalize
 
 __all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
-           "display_name", "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch"]
+           "display_name", "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch",
+           "register_transformers"]
 DEFAULT = "quota-both-B"
 _ROOT = Path(__file__).resolve().parent
 MODELS = _ROOT / "models"
@@ -62,10 +65,13 @@ def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
 
 
 def __getattr__(name):
-    # Do not import Transformers (or torch) for core tokenizer calls.
+    # Keep Transformers optional for installations with only tokenizers.
     if name == "RAISuperBPETokenizer":
         from .tokenization_rai import RAISuperBPETokenizer
         return RAISuperBPETokenizer
+    if name == "RAISuperBPETokenizerFast":
+        from .tokenization_rai_fast import RAISuperBPETokenizerFast
+        return RAISuperBPETokenizerFast
     raise AttributeError(name)
 
 
@@ -83,3 +89,17 @@ def raw_batch(tokenizer, texts):
         return [e.ids for e in tokenizer.encode_batch_fast(texts, add_special_tokens=False)]
     finally:
         tokenizer.encode_special_tokens = previous
+
+
+def register_transformers():
+    """Resolve the public slow and fast class names without executing Hub code."""
+    from .registration import register
+    return register()
+
+
+if os.environ.get("RAI_SUPERBPE_AUTO_REGISTER", "1") != "0" and find_spec("transformers") is not None:
+    from importlib.metadata import version
+    from packaging.version import Version
+
+    if Version("5.27.1") <= Version(version("transformers")) < Version("6"):
+        register_transformers()

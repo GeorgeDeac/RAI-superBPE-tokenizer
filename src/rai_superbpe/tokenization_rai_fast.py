@@ -1,0 +1,159 @@
+"""Transformers fast API with exact SuperBPE boundaries and byte offsets.
+
+The native Encoding objects support alignment, truncation, padding and overflow.
+Tokenizers cannot serialize a custom PreTokenizer. Keep the two trained stages
+and reconstruct the bridge at load time, including in portable Hub exports.
+"""
+from threading import RLock
+
+from tokenizers import AddedToken, Token, Tokenizer, decoders, models, pre_tokenizers
+from transformers import PreTrainedTokenizerFast
+
+from .tokenization_rai import RAISuperBPETokenizer, _RAIBundle, _as_tensors
+
+
+def _slices(text, cuts, start, stop, origin=0):
+    """Bound rescanning of UTF-8 by slicing long documents in balanced pieces."""
+    if stop - start <= 64:
+        left = 0
+        for i in range(start, stop):
+            right = cuts[i] - origin
+            yield text[left:right]
+            left = right
+        return
+    mid = (start + stop) // 2
+    pivot = cuts[mid - 1]
+    yield from _slices(text[:pivot - origin], cuts, start, mid, origin)
+    yield from _slices(text[pivot - origin:], cuts, mid, stop, pivot)
+
+
+class _TwoStage:
+    """Pass the actual trained IDs to tokenizers, including split UTF-8 bytes."""
+
+    def __init__(self, engine):
+        self.engine = engine
+
+    def pre_tokenize(self, pre):
+        # The outer tokenizer has already normalized, preserving the mapping
+        # to original characters. The two trained passes see normalized text.
+        engine = self.engine
+        groups = []
+
+        def split(_, text):
+            first = engine._normalized.encode(str(text), add_special_tokens=False)
+            ids = engine._second([first])[0]
+            words, offsets = first.word_ids, first.offsets
+            cuts = []
+            start = end = 0
+            for i, idx in enumerate(ids):
+                end += engine._widths[idx]
+                if end < len(words) and words[end - 1] == words[end]:
+                    continue
+                # A cross-word merge joins the touched pre-tokenizer groups.
+                # Never cut a multi-byte character at an internal byte token.
+                cuts.append(offsets[end - 1][1])
+                groups.append(ids[start:i + 1])
+                start = i + 1
+            return list(_slices(text, cuts, 0, len(cuts)))
+
+        pre.split(split)
+        rows = iter(groups)
+
+        def emit(_):
+            row = []
+            offset = 0
+            for idx in next(rows):
+                end = offset + len(engine._pieces[idx])
+                row.append(Token(idx, engine.id_to_token(idx), (offset, end)))
+                offset = end
+            return row
+
+        pre.tokenize(emit)
+
+
+class RAISuperBPETokenizerFast(_RAIBundle, PreTrainedTokenizerFast):
+    """Fast alignment APIs over the original two-pass tokenizer."""
+
+    slow_tokenizer_class = RAISuperBPETokenizer
+    can_save_slow_tokenizer = True
+    __slots__ = ("_lock", "_tokenizer")
+
+    @classmethod
+    def convert_to_native_format(cls, trust_remote_code=False, **kwargs):
+        # The bundle is already in its trained format. Never infer a different
+        # tokenizer from a stray tokenizer.json in a model directory.
+        return kwargs
+
+    @classmethod
+    def from_pretrained(cls, *args, **kwargs):
+        kwargs.setdefault("runtime_backend", "portable")
+        return super().from_pretrained(*args, **kwargs)
+
+    def _prepare_backend(self, kwargs):
+        for key in ("tokenizer_object", "post_processor", "vocab", "merges"):
+            if kwargs.get(key) is not None:
+                raise ValueError(f"{key} cannot override the trained SuperBPE stages")
+        kwargs["split_special_tokens"] = True
+        kwargs["backend"] = "tokenizers"
+        self._build_backend(list(kwargs["added_tokens_decoder"].values()))
+
+    def _build_backend(self, controls):
+        # All input spans have tokens before WordLevel runs. The vocabulary
+        # supplies the original surfaces, conversion between IDs and pieces,
+        # and a fail-closed lookup for any accidentally unhandled span.
+        backend = Tokenizer(models.WordLevel(self.engine.get_vocab()))
+        backend.normalizer = self.engine.base.normalizer
+        backend.decoder = decoders.ByteLevel()
+        backend.add_special_tokens(controls)
+        backend.encode_special_tokens = True
+        backend.pre_tokenizer = pre_tokenizers.PreTokenizer.custom(_TwoStage(self.engine))
+        self._tokenizer = backend
+        self._lock = RLock()
+
+    def encode_batch_fast(self, texts):
+        """Return literal IDs only, skipping native alignment object construction."""
+        if isinstance(texts, str):
+            raise TypeError("Pass a batch of strings")
+        return self.engine.raw_batch(list(texts))
+
+    def encode(self, text, text_pair=None, add_special_tokens=True, **kwargs):
+        if isinstance(text, str) and text_pair is None and not kwargs:
+            return self.engine.raw_batch([text])[0]
+        return super().encode(text, text_pair=text_pair, add_special_tokens=add_special_tokens, **kwargs)
+
+    def _encode_plus(self, text, text_pair=None, *, is_split_into_words=False,
+                     return_tensors=None, **kwargs):
+        if is_split_into_words:
+            raise ValueError("Pass original strings. SuperBPE merges across words and preserves whitespace.")
+        if isinstance(text, (list, tuple)) and not text:
+            raise ValueError("An input batch must contain at least one string")
+        if kwargs.get("_rai_marker") is not None or (
+                isinstance(text, (list, tuple)) and all(isinstance(i, int) for i in text)):
+            # Use explicit template controls. Never retokenize a rendered chat.
+            return super()._encode_plus(text, text_pair, return_tensors=return_tensors, **kwargs)
+        if kwargs.get("return_overflowing_tokens") and kwargs.get("max_length") is not None:
+            if not 0 <= kwargs.get("stride", 0) < kwargs["max_length"]:
+                raise ValueError("stride must be smaller than max_length")
+        kwargs["split_special_tokens"] = True
+        kwargs.pop("sanitize_control_tokens", None)
+        extra = return_tensors in ("tf", "jax")
+        # Transformers mutates padding and truncation on the shared backend.
+        with self._lock:
+            batch = PreTrainedTokenizerFast._encode_plus(
+                self, text, text_pair, return_tensors="np" if extra else return_tensors, **kwargs)
+        if extra:
+            batch.data = _as_tensors(batch, return_tensors).data
+        return batch
+
+    def __getstate__(self):
+        state = super().__getstate__()
+        state.pop("_tokenizer", None)
+        return state
+
+    def __setstate__(self, state):
+        super().__setstate__(state)
+        self._build_backend([AddedToken(self.engine.id_to_token(i), normalized=False, special=True)
+                             for i in range(128)])
+
+
+RAISuperBPETokenizerFast.register_for_auto_class("AutoTokenizer")

@@ -11,19 +11,32 @@ from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizer, display_name
 from .public import ROOT, corpus
 
 
-def replay(name, datasets, expected, engine="transformers"):
+def replay(name, datasets, expected, engine="transformers", fast_export=False):
+    from rai_superbpe import RAISuperBPETokenizerFast
     with TemporaryDirectory() as folder:
-        RAISuperBPETokenizer.from_rai(name).save_pretrained(folder)
-        if engine == "transformers":
+        adapter = RAISuperBPETokenizerFast if fast_export else RAISuperBPETokenizer
+        adapter.from_rai(name).save_pretrained(folder)
+        if engine == "fast":
+            from rai_superbpe import register_transformers
+            register_transformers()
+            tok = AutoTokenizer.from_pretrained(folder, trust_remote_code=False, local_files_only=True)
+            if not isinstance(tok, RAISuperBPETokenizerFast) or not tok.is_fast:
+                raise ValueError("Expected registered fast tokenizer")
+        elif engine == "transformers":
             tok = AutoTokenizer.from_pretrained(folder, trust_remote_code=True, local_files_only=True)
         else:
             from .serve_loader import load_engine_tokenizer
             tok = load_engine_tokenizer(engine, folder)
+        if fast_export and not tok.is_fast:
+            raise ValueError("Engine did not load the exported fast adapter")
         for domain, texts in datasets.items():
             digest = hashlib.sha256()
             for start in range(0, len(texts), 64):
                 batch = texts[start:start + 64]
-                rows = tok(batch, return_attention_mask=False).input_ids
+                encoded = tok(batch, return_attention_mask=False)
+                rows = encoded.input_ids
+                if engine == "fast" and (not encoded.is_fast or rows != tok.encode_batch_fast(batch)):
+                    raise ValueError(f"{name} alignment and ID-only paths differ")
                 if tok.batch_decode(rows) != batch:
                     raise ValueError(f"{name} round trip failed in {domain} batch {start}")
                 for ids in rows:
@@ -38,14 +51,15 @@ def main():
     names = sorted(p.name for p in MODELS.iterdir() if (p / "stage1.json").is_file())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true", help="Check all twelve fits instead of the default")
-    parser.add_argument("--engine", choices=("transformers", "vllm", "sglang"), default="transformers")
+    parser.add_argument("--fast-export", action="store_true", help="Bundle fast code in the local test snapshot")
+    parser.add_argument("--engine", choices=("transformers", "fast", "vllm", "sglang"), default="transformers")
     args = parser.parse_args()
     datasets, meta = corpus()
     reference = json.loads((ROOT / "reports/public.json").read_bytes())
     if meta != reference["corpus"]:
         raise ValueError("Public corpus differs")
     for name in names if args.all else [DEFAULT]:
-        replay(name, datasets, reference["models"][name], args.engine)
+        replay(name, datasets, reference["models"][name], args.engine, args.fast_export)
 
 
 if __name__ == "__main__":

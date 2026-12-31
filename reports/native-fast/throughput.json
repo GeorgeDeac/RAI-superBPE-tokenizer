@@ -1,0 +1,1304 @@
+{
+  "python": "3.12.8",
+  "tokenizers": "0.23.3",
+  "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "platform": "Windows",
+  "workers": "6",
+  "repeats": 5,
+  "documents": {
+    "wiki": 69,
+    "books": 13,
+    "legal": 8
+  },
+  "source_bytes": 309695,
+  "models": {
+    "early-bpe-96k-ro70": {
+      "backend": "tokenizers",
+      "tokens": 69829,
+      "nanoseconds": {
+        "encode": [
+          65894300,
+          113549100,
+          80079300,
+          74332000,
+          70096500
+        ],
+        "decode": [
+          28704700,
+          27768400,
+          21595700,
+          20548800,
+          21561700
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.166375181617608,
+      "decode_MBps": 14.3405863204249
+    },
+    "ro70-digits": {
+      "backend": "tokenizers",
+      "tokens": 67257,
+      "nanoseconds": {
+        "encode": [
+          55451500,
+          95784900,
+          76206100,
+          69639700,
+          67627400
+        ],
+        "decode": [
+          17770900,
+          27107500,
+          24031000,
+          25234200,
+          21284100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.447104166158097,
+      "decode_MBps": 12.88731222171362
+    },
+    "salamandra-2b-256k": {
+      "backend": "tokenizers",
+      "tokens": 78687,
+      "nanoseconds": {
+        "encode": [
+          47644400,
+          44799200,
+          54473000,
+          47950100,
+          38858100
+        ],
+        "decode": [
+          100786000,
+          102426900,
+          87520900,
+          72627000,
+          70201100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 6.500134328483515,
+      "decode_MBps": 3.538526226307088
+    },
+    "quota-both-B": {
+      "backend": "cython",
+      "tokens": 58560,
+      "nanoseconds": {
+        "encode": [
+          78006400,
+          79098200,
+          87330300,
+          85629700,
+          82090000
+        ],
+        "decode": [
+          10005700,
+          11833300,
+          16193200,
+          13246600,
+          11982800
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.7726276038494335,
+      "decode_MBps": 25.84496111092566
+    },
+    "ro70-baseline-A": {
+      "backend": "cython",
+      "tokens": 60314,
+      "nanoseconds": {
+        "encode": [
+          92246400,
+          88990700,
+          83226100,
+          80353600,
+          91510400
+        ],
+        "decode": [
+          14837500,
+          14845000,
+          12040400,
+          12053100,
+          12645100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.480082750219967,
+      "decode_MBps": 24.491304932345336
+    },
+    "ro70-both-A": {
+      "backend": "cython",
+      "tokens": 58277,
+      "nanoseconds": {
+        "encode": [
+          88712300,
+          122072700,
+          116331600,
+          109214700,
+          87303600
+        ],
+        "decode": [
+          11376900,
+          16693800,
+          17391300,
+          16143200,
+          15279000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 2.8356530760053364,
+      "decode_MBps": 19.18423856484464
+    },
+    "llama-3-8b": {
+      "backend": "tokenizers",
+      "tokens": 99478,
+      "nanoseconds": {
+        "encode": [
+          72097800,
+          73239300,
+          64102900,
+          76918200,
+          59013200
+        ],
+        "decode": [
+          30085800,
+          33163400,
+          30959400,
+          27753300,
+          26397200
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.2954847443333914,
+      "decode_MBps": 10.293726608566168
+    },
+    "eurollm-9b": {
+      "backend": "tokenizers",
+      "tokens": 88761,
+      "nanoseconds": {
+        "encode": [
+          58222200,
+          56663500,
+          43591500,
+          42580400,
+          53418800
+        ],
+        "decode": [
+          74784500,
+          70874400,
+          66406300,
+          78428400,
+          66722200
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.797490771039409,
+      "decode_MBps": 4.369631347849153
+    },
+    "lab-unigram-32k-aug5": {
+      "backend": "tokenizers",
+      "tokens": 99515,
+      "nanoseconds": {
+        "encode": [
+          68119600,
+          74518400,
+          62159200,
+          63670300,
+          70248700
+        ],
+        "decode": [
+          27129500,
+          25339400,
+          29434600,
+          23869100,
+          21292000
+        ]
+      },
+      "roundtrip_failures": 9,
+      "encode_MBps": 4.546342021973118,
+      "decode_MBps": 12.221875813949817
+    },
+    "ro70-both": {
+      "backend": "tokenizers",
+      "tokens": 66607,
+      "nanoseconds": {
+        "encode": [
+          80618400,
+          97976600,
+          83370200,
+          96207600,
+          96107400
+        ],
+        "decode": [
+          31997100,
+          33906000,
+          24116100,
+          25877900,
+          29610000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.222384540628505,
+      "decode_MBps": 10.459135427220534
+    },
+    "quota-both": {
+      "backend": "tokenizers",
+      "tokens": 66490,
+      "nanoseconds": {
+        "encode": [
+          76132900,
+          86259700,
+          81271100,
+          77640100,
+          69182000
+        ],
+        "decode": [
+          25262700,
+          22059300,
+          24335000,
+          23389200,
+          26432100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.988853698024603,
+      "decode_MBps": 12.726320115060613
+    },
+    "lab-bpe-64k-aug5": {
+      "backend": "tokenizers",
+      "tokens": 94169,
+      "nanoseconds": {
+        "encode": [
+          61868500,
+          64040000,
+          64726300,
+          54662900,
+          64621700
+        ],
+        "decode": [
+          22604400,
+          30803300,
+          30018400,
+          26286500,
+          22283400
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.835961898813242,
+      "decode_MBps": 11.781522834915261
+    },
+    "pilot-96k-both": {
+      "backend": "tokenizers",
+      "tokens": 91748,
+      "nanoseconds": {
+        "encode": [
+          78781200,
+          66948900,
+          65461500,
+          68218000,
+          82015900
+        ],
+        "decode": [
+          28708200,
+          23718000,
+          30936700,
+          25714000,
+          32706100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.5397842211732975,
+      "decode_MBps": 10.78768435499265
+    },
+    "neurograf-80k": {
+      "backend": "tokenizers",
+      "tokens": 94642,
+      "nanoseconds": {
+        "encode": [
+          68273600,
+          47348100,
+          57736600,
+          64496400,
+          58102100
+        ],
+        "decode": [
+          30621900,
+          26186600,
+          27005600,
+          33880200,
+          30670700
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.330186000161784,
+      "decode_MBps": 10.113513531165603
+    },
+    "early-bpe-96k-ro48": {
+      "backend": "tokenizers",
+      "tokens": 70333,
+      "nanoseconds": {
+        "encode": [
+          54861200,
+          63031700,
+          61978400,
+          61429100,
+          80774900
+        ],
+        "decode": [
+          20568900,
+          19604300,
+          21302000,
+          21311000,
+          21477100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.996821473287468,
+      "decode_MBps": 14.538306262322786
+    },
+    "neurograf-80k-mapped": {
+      "backend": "tokenizers",
+      "tokens": 94642,
+      "nanoseconds": {
+        "encode": [
+          58733300,
+          63183500,
+          46668100,
+          48843200,
+          50344100
+        ],
+        "decode": [
+          31900100,
+          22506200,
+          22147300,
+          21425600,
+          24122300
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 6.151564930150703,
+      "decode_MBps": 13.760430459162365
+    },
+    "bpe-64k-ro70": {
+      "backend": "tokenizers",
+      "tokens": 71670,
+      "nanoseconds": {
+        "encode": [
+          74592300,
+          61142800,
+          57925900,
+          53135400,
+          64949900
+        ],
+        "decode": [
+          21558300,
+          19933000,
+          21460700,
+          20598900,
+          20080100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.065109873934461,
+      "decode_MBps": 15.034540679356665
+    },
+    "ro70-both-B": {
+      "backend": "cython",
+      "tokens": 58408,
+      "nanoseconds": {
+        "encode": [
+          56690900,
+          65338100,
+          64485900,
+          65069900,
+          54112300
+        ],
+        "decode": [
+          7489400,
+          7753600,
+          7629700,
+          8039000,
+          7432100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.802522722021403,
+      "decode_MBps": 40.59071785260233
+    },
+    "llama-3.1-128k": {
+      "backend": "tokenizers",
+      "tokens": 99478,
+      "nanoseconds": {
+        "encode": [
+          48717500,
+          47287300,
+          45296000,
+          45549100,
+          42793900
+        ],
+        "decode": [
+          28416200,
+          21469900,
+          21151500,
+          21828500,
+          20960800
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 6.799146415626215,
+      "decode_MBps": 14.424613062939278
+    },
+    "bpe-96k-ro48": {
+      "backend": "tokenizers",
+      "tokens": 69874,
+      "nanoseconds": {
+        "encode": [
+          50085700,
+          57957500,
+          51152700,
+          55917600,
+          54832000
+        ],
+        "decode": [
+          18305700,
+          18460200,
+          18419600,
+          19121800,
+          18396900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.6480704697986575,
+      "decode_MBps": 16.81334013767943
+    },
+    "early-bpe-64k-ro70": {
+      "backend": "tokenizers",
+      "tokens": 72244,
+      "nanoseconds": {
+        "encode": [
+          56475400,
+          66213500,
+          66840700,
+          66852100,
+          54543500
+        ],
+        "decode": [
+          19785600,
+          20310900,
+          18359800,
+          22616900,
+          18928300
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.677218392019754,
+      "decode_MBps": 15.652545285460132
+    },
+    "quota-both-A": {
+      "backend": "cython",
+      "tokens": 58389,
+      "nanoseconds": {
+        "encode": [
+          64591200,
+          66399700,
+          71275000,
+          66081300,
+          61539100
+        ],
+        "decode": [
+          7724000,
+          12093600,
+          8354900,
+          8408500,
+          8103000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.686575475966726,
+      "decode_MBps": 37.0674693892207
+    },
+    "pilot-96k-digits": {
+      "backend": "tokenizers",
+      "tokens": 92337,
+      "nanoseconds": {
+        "encode": [
+          61063400,
+          55330400,
+          49078200,
+          50608200,
+          54869500
+        ],
+        "decode": [
+          19907100,
+          20339100,
+          20648800,
+          22002500,
+          22219100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.644210353657314,
+      "decode_MBps": 14.998208128317383
+    },
+    "ro70-both-C": {
+      "backend": "cython",
+      "tokens": 59178,
+      "nanoseconds": {
+        "encode": [
+          68263300,
+          66901500,
+          55684300,
+          62785700,
+          54916800
+        ],
+        "decode": [
+          8424300,
+          9157400,
+          10269900,
+          7484300,
+          7437500
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.932572225841234,
+      "decode_MBps": 36.76210486331208
+    },
+    "pilot-32k-digits": {
+      "backend": "tokenizers",
+      "tokens": 99735,
+      "nanoseconds": {
+        "encode": [
+          63898100,
+          55387200,
+          57867900,
+          51370700,
+          52325200
+        ],
+        "decode": [
+          23580300,
+          21230500,
+          21199800,
+          23280200,
+          23693000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.59145434324176,
+      "decode_MBps": 13.302935541790879
+    },
+    "ro70-hyphen": {
+      "backend": "tokenizers",
+      "tokens": 68697,
+      "nanoseconds": {
+        "encode": [
+          63710700,
+          67996000,
+          59509000,
+          60613700,
+          66429400
+        ],
+        "decode": [
+          22505200,
+          20696700,
+          22621700,
+          20988900,
+          19665100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.860957421594803,
+      "decode_MBps": 14.75518011901529
+    },
+    "bpe-128k-ro48": {
+      "backend": "tokenizers",
+      "tokens": 68361,
+      "nanoseconds": {
+        "encode": [
+          117464200,
+          90220400,
+          72436400,
+          67829100,
+          69818200
+        ],
+        "decode": [
+          28800400,
+          25821500,
+          21858700,
+          22112800,
+          21806600
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.275405735238085,
+      "decode_MBps": 14.005236785933938
+    },
+    "early-bpe-128k-ro48": {
+      "backend": "tokenizers",
+      "tokens": 68784,
+      "nanoseconds": {
+        "encode": [
+          60513300,
+          64596100,
+          56861700,
+          65739000,
+          64290400
+        ],
+        "decode": [
+          20213600,
+          21563400,
+          18680900,
+          21361800,
+          18349600
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.817126662767691,
+      "decode_MBps": 15.321120433767364
+    },
+    "mistral-tekken-131k": {
+      "backend": "tokenizers",
+      "tokens": 90962,
+      "nanoseconds": {
+        "encode": [
+          63462400,
+          56896300,
+          67254200,
+          54349100,
+          55966200
+        ],
+        "decode": [
+          26411600,
+          24614500,
+          28988600,
+          25722700,
+          23006900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.44314832423198,
+      "decode_MBps": 12.039754769133879
+    },
+    "ro70-baseline-C": {
+      "backend": "cython",
+      "tokens": 61417,
+      "nanoseconds": {
+        "encode": [
+          70410100,
+          88407100,
+          74104300,
+          63632400,
+          76446000
+        ],
+        "decode": [
+          8950700,
+          11434600,
+          9864300,
+          13044500,
+          8767400
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.179177186748947,
+      "decode_MBps": 31.395537443102906
+    },
+    "lab-bpe-32k-aug5": {
+      "backend": "tokenizers",
+      "tokens": 99084,
+      "nanoseconds": {
+        "encode": [
+          58420500,
+          56976100,
+          46423300,
+          50270700,
+          49001000
+        ],
+        "decode": [
+          24351200,
+          21307400,
+          22320100,
+          21649800,
+          21307900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 6.160546799626821,
+      "decode_MBps": 14.304751083150883
+    },
+    "pilot-32k-baseline": {
+      "backend": "tokenizers",
+      "tokens": 101666,
+      "nanoseconds": {
+        "encode": [
+          60493000,
+          62926500,
+          64806600,
+          61061600,
+          58208400
+        ],
+        "decode": [
+          21798700,
+          21378200,
+          22147700,
+          23883900,
+          21777600
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.071845480629397,
+      "decode_MBps": 14.207039869350007
+    },
+    "early-bpe-128k-ro70": {
+      "backend": "tokenizers",
+      "tokens": 68327,
+      "nanoseconds": {
+        "encode": [
+          59856800,
+          61227000,
+          71726200,
+          56489600,
+          56655200
+        ],
+        "decode": [
+          18355800,
+          22668500,
+          19830400,
+          19117900,
+          19042300
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.173931783857473,
+      "decode_MBps": 16.19921644113632
+    },
+    "quota-both-C": {
+      "backend": "cython",
+      "tokens": 59254,
+      "nanoseconds": {
+        "encode": [
+          67166100,
+          61983600,
+          69245900,
+          57818200,
+          65004100
+        ],
+        "decode": [
+          8686200,
+          9392000,
+          8171000,
+          9275600,
+          8117200
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.764237948067891,
+      "decode_MBps": 35.65368055075867
+    },
+    "pilot-32k-hyphen": {
+      "backend": "tokenizers",
+      "tokens": 101180,
+      "nanoseconds": {
+        "encode": [
+          63089800,
+          64872400,
+          64050000,
+          57679100,
+          53767600
+        ],
+        "decode": [
+          22125600,
+          28954200,
+          21374800,
+          20661100,
+          21865000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.908796667607125,
+      "decode_MBps": 14.163960667733821
+    },
+    "lab-bpe-32k-noaug": {
+      "backend": "tokenizers",
+      "tokens": 98941,
+      "nanoseconds": {
+        "encode": [
+          53413200,
+          51367800,
+          48149700,
+          56269800,
+          53727400
+        ],
+        "decode": [
+          22472100,
+          22988400,
+          21686000,
+          21665700,
+          21814300
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.798098597350467,
+      "decode_MBps": 14.196880028238358
+    },
+    "qwen3-152k": {
+      "backend": "tokenizers",
+      "tokens": 101863,
+      "nanoseconds": {
+        "encode": [
+          62495600,
+          52751200,
+          51952900,
+          57601000,
+          56406000
+        ],
+        "decode": [
+          22188300,
+          24441000,
+          23104300,
+          25532900,
+          25934700
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.490462007587845,
+      "decode_MBps": 12.671126385990753
+    },
+    "quota-digits": {
+      "backend": "tokenizers",
+      "tokens": 67169,
+      "nanoseconds": {
+        "encode": [
+          63195400,
+          53853300,
+          60236100,
+          62153700,
+          70403500
+        ],
+        "decode": [
+          17546500,
+          17860400,
+          18365500,
+          19615500,
+          20735800
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.982728300970015,
+      "decode_MBps": 16.86286787726988
+    },
+    "rai-300m-bpe-32k": {
+      "backend": "tokenizers",
+      "tokens": 99013,
+      "nanoseconds": {
+        "encode": [
+          52552800,
+          58636400,
+          53155100,
+          51847900,
+          56132100
+        ],
+        "decode": [
+          24504800,
+          25246300,
+          23903800,
+          25173200,
+          23452500
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 5.826251855419329,
+      "decode_MBps": 12.638136201886978
+    },
+    "qwen2.5-7b": {
+      "backend": "tokenizers",
+      "tokens": 101863,
+      "nanoseconds": {
+        "encode": [
+          83331000,
+          104575700,
+          97475100,
+          83453800,
+          113622400
+        ],
+        "decode": [
+          30846200,
+          43373800,
+          37524500,
+          36529700,
+          36584900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.1771703747931523,
+      "decode_MBps": 8.465104455663402
+    },
+    "bpe-64k-ro48": {
+      "backend": "tokenizers",
+      "tokens": 72404,
+      "nanoseconds": {
+        "encode": [
+          91867300,
+          81230200,
+          80284700,
+          89312100,
+          120939700
+        ],
+        "decode": [
+          25684000,
+          22096100,
+          26743800,
+          29139200,
+          29181900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.46755926688545,
+      "decode_MBps": 11.580067155751987
+    },
+    "early-bpe-64k-ro48": {
+      "backend": "tokenizers",
+      "tokens": 72817,
+      "nanoseconds": {
+        "encode": [
+          74562500,
+          68779900,
+          65466900,
+          81985400,
+          66540800
+        ],
+        "decode": [
+          23433700,
+          23803800,
+          22726700,
+          24293600,
+          23690200
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.502696281907941,
+      "decode_MBps": 13.072705169226094
+    },
+    "pilot-32k-both": {
+      "backend": "tokenizers",
+      "tokens": 99242,
+      "nanoseconds": {
+        "encode": [
+          82356200,
+          73881300,
+          64196900,
+          63064000,
+          66390400
+        ],
+        "decode": [
+          23481900,
+          23797800,
+          22695500,
+          28535300,
+          22664500
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.664755747818962,
+      "decode_MBps": 13.188668719311469
+    },
+    "quota-baseline": {
+      "backend": "tokenizers",
+      "tokens": 69252,
+      "nanoseconds": {
+        "encode": [
+          69235500,
+          78613200,
+          65808500,
+          60707300,
+          85743300
+        ],
+        "decode": [
+          24133600,
+          18530800,
+          20424200,
+          21448700,
+          40027500
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.473066562673773,
+      "decode_MBps": 14.43887042105116
+    },
+    "lab-rowiki-bpe32k": {
+      "backend": "tokenizers",
+      "tokens": 99013,
+      "nanoseconds": {
+        "encode": [
+          78089400,
+          63158700,
+          74036500,
+          86489100,
+          68131300
+        ],
+        "decode": [
+          28974300,
+          31586200,
+          36208300,
+          29059900,
+          28036300
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.183004328945858,
+      "decode_MBps": 10.657125454664332
+    },
+    "pilot-96k-hyphen": {
+      "backend": "tokenizers",
+      "tokens": 93859,
+      "nanoseconds": {
+        "encode": [
+          74108600,
+          87678900,
+          80167300,
+          91334000,
+          77177000
+        ],
+        "decode": [
+          25334000,
+          33552000,
+          37849100,
+          35785300,
+          33182900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 3.863108773776839,
+      "decode_MBps": 9.230299237005246
+    },
+    "quota-baseline-A": {
+      "backend": "cython",
+      "tokens": 60450,
+      "nanoseconds": {
+        "encode": [
+          118974200,
+          113120900,
+          109052100,
+          109455900,
+          93091600
+        ],
+        "decode": [
+          16525100,
+          24333400,
+          14819000,
+          14230900,
+          13999100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 2.829404353716885,
+      "decode_MBps": 20.89850867130036
+    },
+    "gemma-3-4b-pt": {
+      "backend": "tokenizers",
+      "tokens": 88342,
+      "nanoseconds": {
+        "encode": [
+          42456000,
+          34430300,
+          36117200,
+          42112100,
+          34458200
+        ],
+        "decode": [
+          60513700,
+          59388600,
+          58678100,
+          62639300,
+          64944100
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 8.574723400485087,
+      "decode_MBps": 5.117766720593849
+    },
+    "quota-baseline-C": {
+      "backend": "cython",
+      "tokens": 61471,
+      "nanoseconds": {
+        "encode": [
+          68289400,
+          73439200,
+          68086800,
+          75566700,
+          95583500
+        ],
+        "decode": [
+          9898100,
+          9139800,
+          9735200,
+          10064000,
+          10208800
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.217025784594603,
+      "decode_MBps": 31.28832806296158
+    },
+    "quota-hyphen": {
+      "backend": "tokenizers",
+      "tokens": 68587,
+      "nanoseconds": {
+        "encode": [
+          72366500,
+          77134100,
+          76317300,
+          60755400,
+          71072000
+        ],
+        "decode": [
+          24690100,
+          22804000,
+          25934000,
+          19859200,
+          18280400
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.2795354203947955,
+      "decode_MBps": 13.580731450622698
+    },
+    "ro70-baseline": {
+      "backend": "tokenizers",
+      "tokens": 69356,
+      "nanoseconds": {
+        "encode": [
+          65461600,
+          63200000,
+          65015600,
+          62595000,
+          75036100
+        ],
+        "decode": [
+          19241700,
+          18464500,
+          18574300,
+          20530800,
+          25949300
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.763395246679258,
+      "decode_MBps": 16.094991606770712
+    },
+    "ro70-baseline-B": {
+      "backend": "cython",
+      "tokens": 60547,
+      "nanoseconds": {
+        "encode": [
+          75448600,
+          75635500,
+          72667400,
+          69788900,
+          69819300
+        ],
+        "decode": [
+          14524600,
+          10046400,
+          11195000,
+          10182700,
+          10479200
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.261814789025065,
+      "decode_MBps": 29.55330559584701
+    },
+    "gemma-2-256k": {
+      "backend": "tokenizers",
+      "tokens": 86872,
+      "nanoseconds": {
+        "encode": [
+          28158700,
+          39803400,
+          32806400,
+          34889100,
+          36320400
+        ],
+        "decode": [
+          58174000,
+          61706400,
+          56968000,
+          56591300,
+          59765000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 8.876554568618852,
+      "decode_MBps": 5.323598171004229
+    },
+    "bpe-128k-ro70": {
+      "backend": "tokenizers",
+      "tokens": 67921,
+      "nanoseconds": {
+        "encode": [
+          62923100,
+          67142300,
+          63723300,
+          54712400,
+          65488700
+        ],
+        "decode": [
+          18899900,
+          20301300,
+          19087000,
+          18588300,
+          20258000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.859996265102404,
+      "decode_MBps": 16.225441399905694
+    },
+    "quota-baseline-B": {
+      "backend": "cython",
+      "tokens": 60740,
+      "nanoseconds": {
+        "encode": [
+          65445800,
+          78264400,
+          70216600,
+          61046700,
+          71602000
+        ],
+        "decode": [
+          9258000,
+          9960600,
+          9422700,
+          9310300,
+          8120000
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.410566732083296,
+      "decode_MBps": 33.26369719557909
+    },
+    "pilot-96k-baseline": {
+      "backend": "tokenizers",
+      "tokens": 94438,
+      "nanoseconds": {
+        "encode": [
+          62754900,
+          61730800,
+          63848300,
+          52147300,
+          61979100
+        ],
+        "decode": [
+          30608100,
+          21338800,
+          22377500,
+          20337900,
+          21958900
+        ]
+      },
+      "roundtrip_failures": 0,
+      "encode_MBps": 4.996765038537184,
+      "decode_MBps": 14.103393157216436
+    }
+  }
+}

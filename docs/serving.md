@@ -119,7 +119,7 @@ The [fixture builder](../benchmarks/serve_fixture.py) writes a one-layer Llama w
 ```sh
 # Gateway environment, once, using a new directory
 .venv-gateway/bin/python -m pip install -e ".[integration]"
-.venv-gateway/bin/python -m benchmarks.serve_fixture out/fixture
+.venv-gateway/bin/python -m benchmarks.serve_fixture out/fixture --fast
 
 # Engine terminal, with the selected environment activated
 python deployment/launch.py vllm out/fixture --smoke
@@ -143,7 +143,9 @@ Both launchers ran on an NVIDIA GeForce RTX 3090 with Linux containers under Doc
 
 When replaying tokenizer-only directories, vLLM may log a missing `model_type` before it loads the tokenizer. The export intentionally omits an architecture because it contains no model weights. A trained model directory should declare its actual architecture.
 
-The native-loader check uses reviewed local Python exports with `trust_remote_code=True`. It verifies tokenizer behavior separately from serving. Both engines classify the Python adapter as a slow tokenizer. The gateway performs the encoding itself and can use [optional Cython acceleration](runtime.md#acceleration). The standard text-only chat endpoints of an arbitrary engine configuration are outside this test.
+Both engines recognized the [fast adapter](native-fast.md) in the fixture and reproduced the table above. The loader checks use reviewed local exports with `trust_remote_code=True`. vLLM wraps the loaded class for caching. SGLang can log that it skipped a fix for a missing `tokenizer.json`. Both use the complete two-stage bundle.
+
+The separate GPU test runs through the gateway, which passes IDs to the engines with their own tokenizer initialization disabled. The gateway can use [optional Cython acceleration](runtime.md#acceleration). The standard text-only chat endpoints of an arbitrary engine configuration are outside this test.
 
 ### Reproduce the checks
 
@@ -154,7 +156,7 @@ python -m pytest -q tests/test_serving.py
 
 # Inside the corresponding engine environment, from the checkout
 python benchmarks/serve_loader.py vllm out/fixture
-PYTHONPATH=src python -m benchmarks.hf_parity --all --engine vllm
+PYTHONPATH=src python -m benchmarks.hf_parity --all --engine vllm --fast-export
 ```
 
-Replace `vllm` with `sglang` for its environment. The [loader probe](../benchmarks/serve_loader.py) expects the default fit in learned ID order. The [full replay](../benchmarks/hf_parity.py) exports all variants locally and verifies the 3,126 included Romanian documents against the saved digests. It needs no GPU generation. The live test requires a running backend.
+Replace `vllm` with `sglang` for its environment. Omit `--fast` and `--fast-export` to test the original Python adapter. The [loader probe](../benchmarks/serve_loader.py) expects the default fit in learned ID order. The [full replay](../benchmarks/hf_parity.py) exports all variants locally and verifies the 3,126 included Romanian documents against the saved digests. It needs no GPU generation. The live test requires a running backend.

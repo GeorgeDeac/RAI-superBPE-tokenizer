@@ -16,10 +16,13 @@ def _notice(filename):
     return path.locate().read_bytes()
 
 
-def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False):
+def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=False):
     """Export a catalog fit or a local trainer output. Never make a network request."""
     try:
-        from .tokenization_rai import RAISuperBPETokenizer
+        if fast:
+            from .tokenization_rai_fast import RAISuperBPETokenizerFast as adapter
+        else:
+            from .tokenization_rai import RAISuperBPETokenizer as adapter
     except ImportError as exc:
         raise ImportError('Install the Transformers extra with python -m pip install -e ".[hf]"') from exc
 
@@ -27,10 +30,10 @@ def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False):
     if output.exists():
         raise FileExistsError(f"Choose a new export directory. {output} already exists.")
     if source:
-        tok = RAISuperBPETokenizer(manifest_file=Path(source) / "manifest.json", aligned=aligned)
+        tok = adapter(manifest_file=Path(source) / "manifest.json", aligned=aligned)
         title = "Custom SuperBPE"
     else:
-        tok = RAISuperBPETokenizer.from_rai(name, aligned=aligned)
+        tok = adapter.from_rai(name, aligned=aligned)
         title = display_name(name)
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=output.parent) as temp:

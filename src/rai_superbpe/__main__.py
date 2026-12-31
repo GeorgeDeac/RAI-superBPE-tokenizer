@@ -20,12 +20,14 @@ def main():
     commands.add_parser("decode").add_argument("ids", type=int, nargs="+")
     export = commands.add_parser("export-hf", help="Write a standalone Transformers tokenizer folder")
     export.add_argument("output", help="New directory for AutoTokenizer.from_pretrained")
+    export.add_argument("--fast", action="store_true", help="Include the fast alignment adapter")
     args = parser.parse_args()
     if args.cmd == "export-hf":
         from .export_hf import export_tokenizer
 
         try:
-            export_tokenizer(args.output, name=args.model, source=args.path, aligned=args.aligned)
+            export_tokenizer(args.output, name=args.model, source=args.path, aligned=args.aligned,
+                             fast=args.fast)
         except (OSError, ValueError, ImportError) as exc:
             parser.error(str(exc))
         print(f"Saved a standalone SuperBPE tokenizer in {args.output}")

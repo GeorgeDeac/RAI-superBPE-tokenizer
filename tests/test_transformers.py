@@ -9,7 +9,7 @@ import pytest
 pytest.importorskip("transformers", minversion="5.27.1")
 from transformers import AutoTokenizer
 
-from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizer, load, normalize
+from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizer, RAISuperBPETokenizerFast, load, normalize
 from rai_superbpe.__main__ import main
 from rai_superbpe.runtime import RankedPairs
 
@@ -29,16 +29,17 @@ def tok():
 def test_every_layout_and_backend(name, aligned):
     ref = load(name, aligned=aligned, backend="portable")
     expected = ref.raw_batch(CASES)
-    adapter = RAISuperBPETokenizer.from_rai(name, aligned=aligned)
-    assert adapter.engine.backend == ("cython" if RankedPairs else "portable")
-    assert adapter(CASES).input_ids == expected
-    assert adapter(CASES, return_offsets_mapping=True).input_ids == expected
-    assert adapter.batch_decode(expected) == [normalize(s) for s in CASES]
-    assert adapter.get_vocab() == ref.get_vocab()
-    for text, ids in zip(CASES, expected, strict=True):
-        stream = adapter.stream(text[:4])
-        stream.append(text[4:])
-        assert stream.ids == adapter.encode(text) == ids
+    for cls in (RAISuperBPETokenizer, RAISuperBPETokenizerFast):
+        adapter = cls.from_rai(name, aligned=aligned)
+        assert adapter.engine.backend == ("cython" if RankedPairs else "portable")
+        assert adapter(CASES).input_ids == expected
+        assert adapter(CASES, return_offsets_mapping=True).input_ids == expected
+        assert adapter.batch_decode(expected) == [normalize(s) for s in CASES]
+        assert adapter.get_vocab() == ref.get_vocab()
+        for text, ids in zip(CASES, expected, strict=True):
+            stream = adapter.stream(text[:4])
+            stream.append(text[4:])
+            assert stream.ids == adapter.encode(text) == ids
 
 
 def test_vocabulary_and_ids(tok):
