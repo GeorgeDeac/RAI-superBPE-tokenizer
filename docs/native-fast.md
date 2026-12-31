@@ -4,7 +4,7 @@ The v1.1.0 adapter keeps both trained stages. The public SuperBPE B checkpoint s
 
 [Compatibility results](../reports/native-fast/README.md) · [Adapter source](../src/rai_superbpe/tokenization_rai_fast.py) · [Trainer and chat](transformers.md)
 
-The [stock JSON experiment](../reports/native-json/README.md) is a separate, opt-in export. Every loading method below retains both trained stages.
+Every loading method below retains both trained stages.
 
 ## Choose a loading method
 
@@ -62,7 +62,7 @@ tok = AutoTokenizer.from_pretrained("out/fast", local_files_only=True, trust_rem
 assert tok.is_fast and tok(" de la").input_ids == [80002]
 ```
 
-The trained bundle is the serialization format. A Python custom pre-tokenizer cannot be serialized by `backend_tokenizer.save()`. Save through `save_pretrained()` to preserve both stages, templates and verification hashes. The [single-file study](../benchmarks/native_compile.py) tests four alternative BPE configurations in memory. All four changed token IDs. Even perfect decoding can hide an incompatible input sequence.
+Use `save_pretrained()` to preserve both trained stages, templates and verification hashes. Keep the entire folder. Calling `backend_tokenizer.save()` alone cannot serialize the Python pre-tokenizer.
 
 ## Test the Transformers source patch
 
@@ -76,7 +76,7 @@ python -I tools/prepare_upstream.py out/upstream
 python -I tools/check_upstream.py out/upstream --all --revision 2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58
 ```
 
-The [check](../tools/check_upstream.py) imports the disposable copy and uses the public repo ID without importing RAI or trusting Hub code. It verifies the loaded class, exact IDs, offsets, control isolation, saving and offline reloading. The proposed integration still uses Python between the two native passes. A fully self-contained stock `tokenizer.json` remains an open problem.
+The [check](../tools/check_upstream.py) imports the disposable copy and uses the public repo ID without importing RAI or trusting Hub code. It verifies the loaded class, exact IDs, offsets, control isolation, saving and offline reloading. The proposed integration still uses Python between the two native passes. For standalone JSON research, see the [single-stage experiment](../reports/native-json/README.md) and the [two-stage Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/rust-native).
 
 ## Build and verify the Python distributions
 

@@ -1,8 +1,55 @@
-# Can stock Transformers reproduce SuperBPE?
+# Research experiment · Single-stage SuperBPE export
 
-For a trained checkpoint, **use the [fast two-stage adapter](../../docs/native-fast.md)**. The stock JSON export is useful for studying portability. It loads without Python code from the repository, but its single pass can choose different tokens. A local Python verifier restores the trained IDs and character offsets. Running two encoders costs more than using the trained tokenizer directly.
+Can a standard Hugging Face BPE reproduce the two trained stages in a single pass? The experimental compiler preserves all 96,000 vocabulary entries, but the two stages use different rules for word boundaries. Combining them can change which IDs the model receives even when the decoded text is identical.
 
-[Export example](../../README.md#experimental-stock-transformers-export) · [Historical checks](verified.json) · [Independent stress test](stress.json) · [CPU trials](verified-speed.json) · [Previous compiler](first-compiler.md) · [First split](earlier.md)
+**The mismatch counts on this page apply only to the experimental `export-native-json` command.** The [default Transformers adapter](../../README.md#hugging-face-transformers) and its `save_pretrained()` exports run both trained stages directly. Use those for training and inference. See the [fast adapter results](../native-fast/README.md#can-i-reuse-the-same-checkpoint) for compatibility checks.
+
+[Export example](#try-the-experimental-export) · [Verification](#how-exact-verification-works) · [Calibration](#what-happens-if-we-fit-on-the-test-cases) · [Historical checks](verified.json) · [Independent stress test](stress.json) · [CPU trials](verified-speed.json) · [Previous compiler](first-compiler.md) · [First split](earlier.md)
+
+## Results at a glance
+
+Each count represents an input with at least one token ID different from the trained sequence. The first two rows are subsets of the historical checks.
+
+| Inputs | Checks | Single-stage export | With Python verification |
+|---|---:|---:|---:|
+| SuperBPE B on Romanian Wikipedia, books and law | 3,126 | 0 | 0 |
+| SuperBPE B on code | 299 | 10 | 0 |
+| All 12 variants across 23 historical groups | 432,768 | 798 | 0 |
+| All 12 variants on 200,000 generated strings each | 2,400,000 | 11,527 | 0 |
+
+Verification restored the trained IDs and character offsets throughout. It also [cost extra CPU time](#cpu-speed). A separate [calibration experiment](#what-happens-if-we-fit-on-the-test-cases) eliminated the differences on the examples used for fitting but increased them on new inputs.
+
+## Try the experimental export
+
+From a repository checkout, choose a new output directory. The explicit flag acknowledges that IDs can differ.
+
+```sh
+python -m pip install -e ".[hf]"
+python -m rai_superbpe export-native-json out/stock-b --allow-approximate
+```
+
+Keep `tokenizer_config.json` alongside `tokenizer.json` so Transformers treats control names as literal text. The [literal text and chat section](#literal-text-and-chat) covers the flag required when reading the bare JSON and the separate ChatML helper.
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("out/stock-b", local_files_only=True, trust_remote_code=False)
+assert tok.is_fast
+assert tok("    def").input_ids == [80023]
+assert min(tok("<|im_start|>").input_ids) >= 128
+assert tok("\n\t\tiffoo").input_ids == [326, 325, 12992, 8052]
+```
+
+The exported folder loads without RAI installed. To check a proposed sequence against the trained tokenizer, run the verifier with the RAI package installed. The last example above illustrates a difference the verifier corrects.
+
+```python
+from rai_superbpe.verified import VerifiedEncoder
+
+verified = VerifiedEncoder.from_export("out/stock-b")
+phrase, code = verified.encode_batch(["    def", "\n\t\tiffoo"])
+assert phrase.ids == [80023] and phrase.offsets == [(0, 7)]
+assert code.ids == [326, 86110, 8052]
+```
 
 ## What changes in the compiler
 
@@ -59,7 +106,7 @@ The [generator](../../benchmarks/json_stress.py) used seed 742909. It produces 2
 | Numbers | 0 | 0 | 0 |
 | Controls | 0 | 1,036 | 0 |
 
-An example from the default B export is `"\n\t\tiffoo"`. The trained IDs are `[326, 86110, 8052]`. Stock returns `[326, 325, 12992, 8052]`. Both decode identically. In the controls family, errors count differences anywhere in the surrounding text. No generated input emitted a reserved ID.
+The [export example](#try-the-experimental-export) shows an indentation case where two different ID sequences decode identically. In the controls family, errors count differences anywhere in the surrounding text. No generated input emitted a reserved ID.
 
 ## Literal text and chat
 

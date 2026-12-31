@@ -8,7 +8,7 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-**Using Transformers?** [Load the exact fast tokenizer](#hugging-face-transformers) with the RAI package and no remote code, or review and load the adapter from the Hub. The [experimental stock export](#experimental-stock-transformers-export) runs with Transformers alone. It can change token IDs, so keep the two-stage adapter for training and serving.
+**Using Transformers?** [Load SuperBPE B with `AutoTokenizer`](#hugging-face-transformers). The default fast tokenizer runs both trained stages and supports batching, character offsets and chat templates.
 
 > **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
 
@@ -353,34 +353,33 @@ Use `rai-superbpe list` to see all 25 bundled tokenizers. For an existing checkp
 
 ### Hugging Face Transformers
 
+Use **`RAISuperBPETokenizerFast`** for training and inference. Both loading methods below use the same two-stage tokenizer. We [verified the token IDs and decoding](reports/native-fast/README.md#can-i-reuse-the-same-checkpoint) for all 12 variants on 3,126 Romanian documents each.
+
 #### Use the installed fast adapter
 
-Install the release from GitHub, or run `python -m pip install -e ".[hf]"` in the checkout. The installed adapter reads the trained files from the Hub without executing downloaded Python.
+Install the release with the `[hf]` extra, which lets Transformers load the tokenizer without running Python code from the Hub. From a local checkout, you can use `python -m pip install -e ".[hf]"` instead.
 
 ```sh
 python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.1.0"
 ```
 
 ```python
-import rai_superbpe
+import rai_superbpe  # Registers the fast tokenizer with Transformers
 from transformers import AutoTokenizer
 
-tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer")
-assert tok.is_fast
+tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer", trust_remote_code=False)
 text = "Și-a luat o carte de la bibliotecă în 2026."
 row = tok(text)
-assert len(row.input_ids) == 9
+assert tok.is_fast and len(row.input_ids) == 9
 assert text[slice(*row.token_to_chars(3))] == " de la"
-print(row.tokens(), row.word_ids())
+assert tok.decode(row.input_ids) == text
 ```
 
-Importing `rai_superbpe` and `AutoTokenizer` works in either order. The `hf` extra registers the local adapter when Transformers loads. For an entirely offline workflow use `rai_superbpe.RAISuperBPETokenizerFast.from_rai()`. For preprocessing that only needs lists of IDs use `tok.encode_batch_fast(texts)`.
-
-The fast interface keeps both trained stages. It returns IDs, masks and requested offsets immediately. Methods like `word_ids(i)` and `token_to_chars(i, j)` build and cache the native alignment for row `i` on first access. Pairs and overflow windows use the original Tokenizers callback. [See the measured costs](reports/native-fast/README.md#what-does-the-fast-interface-cost).
+To work offline, use `tok = rai_superbpe.RAISuperBPETokenizerFast.from_rai()` to load the bundled SuperBPE B checkpoint. For preprocessing that only needs IDs, use `tok.encode_batch_fast(texts)`.
 
 #### Use the public release without installing RAI
 
-Load **SuperBPE B** directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer) without cloning this repository. Review the [Python files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58) before enabling custom code. Use a checkpoint trained with the same vocabulary and ID layout.
+You can also load the fast adapter directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer). This runs Python code from the Hub, so review the [files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58) before enabling it.
 
 ```sh
 python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
@@ -394,84 +393,25 @@ tok = AutoTokenizer.from_pretrained(
     revision="2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58",
     trust_remote_code=True,
 )
-text = "Și-a luat o carte de la bibliotecă în 2026."
-ids = tok.encode(text)
-assert tok.is_fast and len(ids) == 9 and tok.decode(ids) == text
+assert tok.is_fast and tok.encode(" de la") == [80002]
 ```
 
-For the other 11 variants, pass a [subfolder from the catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json), for example `subfolder="variants/ro65-digits-hyphens-a"`. This revision includes the fast adapter. A standard Transformers installation needs either the local RAI integration or permission to run the reviewed Hub code.
+For another variant, add its [catalog subfolder](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json) to either Hub call, for example `subfolder="variants/ro65-digits-hyphens-a"`. Match the variant and ID layout used to train your model.
 
 #### Export a tokenizer
 
-Both APIs support padding, truncation, attention masks and tensor outputs. Install the local adapter with `python -m pip install -e ".[hf]"`. For PyTorch generation and training, use `".[integration]"` instead.
+Use the `tok` from either example to prepare a batch and save both stages. Keep the whole directory when you share it.
 
 ```python
-from rai_superbpe import RAISuperBPETokenizerFast
-
-tok = RAISuperBPETokenizerFast.from_rai()  # SuperBPE B
-batch = tok(["Bună ziua!", "Ce mai faci?"], padding=True,
-            truncation=True, max_length=512, return_tensors="np")
+batch = tok(["Bună ziua!", "Ce mai faci?"], padding=True, truncation=True,
+            max_length=512, return_tensors="np")
 print(batch.input_ids, batch.attention_mask)
 tok.save_pretrained("out/my-tokenizer")
 ```
 
-You can share that folder with someone who has Transformers installed. The export includes the Python implementation, so review it before enabling custom code.
+Reload the folder with `AutoTokenizer.from_pretrained("out/my-tokenizer", local_files_only=True)` after importing the installed RAI adapter. Without RAI installed, review the exported Python files and pass `trust_remote_code=True` when reloading.
 
-```python
-from transformers import AutoTokenizer
-
-tok = AutoTokenizer.from_pretrained(
-    "out/my-tokenizer", trust_remote_code=True, local_files_only=True
-)
-assert len(tok.encode("Și-a luat o carte de la bibliotecă în 2026.")) == 9
-```
-
-The **two-stage adapter** reproduced the saved IDs for all 12 variants on 3,126 documents each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming, ONNX Runtime and llama.cpp. For a fast tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe --fast`. Omit `--fast` for the original Python adapter. Keep the whole directory.
-
-### Experimental stock Transformers export
-
-The [fast Transformers adapter](docs/native-fast.md) is the default for models trained with SuperBPE. It runs both stages. A **stock export** folds the two merge lists into a single BPE that Transformers can read without the RAI package or remote code. It preserves all 96,000 vocabulary entries, but some inputs select different embedding rows.
-
-| Inputs with different IDs | Checks | Stock export | With Python verification |
-|---|---:|---:|---:|
-| SuperBPE B on Romanian Wikipedia, books and law | 3,126 | 0 | **0** |
-| SuperBPE B on code | 299 | 10 | **0** |
-| All 12 variants across 23 groups, including the two rows above | 432,768 | 798 | **0** |
-| All 12 variants on 200,000 new generated strings each | 2,400,000 | 11,527 | **0** |
-
-The verifier matched the trained character offsets on every check. It recomputes the first stage, checks neighboring token pairs and reruns the second stage on rejected rows. That extra work makes it useful for auditing. For the default B variant on 90 Romanian documents, verification ran at **2.05 MB/s** versus **4.03 MB/s** for the exact portable encoder. The exact Transformers adapter reached **4.40 MB/s** and stock Transformers **3.97 MB/s**. [Measurements, failure examples and results by variant](reports/native-json/README.md)
-
-We also tried fitting the boundary rules directly to all historical inputs. That eliminated every error on those same examples, but errors on new strings rose from **11,527 to 14,867**. The packaged rules therefore use the trained vocabulary and synthetic probes only. [Calibration experiment](reports/native-json/README.md#what-happens-if-we-fit-on-the-test-cases)
-
-To try the stock export, run these commands from a checkout of this repository and choose a new output directory.
-
-```sh
-python -m pip install -e ".[hf]"
-python -m rai_superbpe export-native-json out/stock-b --allow-approximate
-```
-
-The resulting folder loads in stock Transformers without the RAI package or remote code.
-
-```python
-from transformers import AutoTokenizer
-
-tok = AutoTokenizer.from_pretrained("out/stock-b", local_files_only=True, trust_remote_code=False)
-assert tok.is_fast
-assert tok("    def").input_ids == [80023]
-assert min(tok("<|im_start|>").input_ids) >= 128  # literal user text
-```
-
-**Keep `tokenizer_config.json` alongside `tokenizer.json`.** The configuration tells Transformers to treat all 128 control spellings as literal text. A bare Tokenizers reload needs a [manual flag](reports/native-json/README.md#literal-text-and-chat). For chat, the [local helper](reports/native-json/README.md#literal-text-and-chat) inserts trusted template IDs separately. The research folder deliberately omits a default chat template.
-
-To check a local export against its trained tokenizer, use the installed RAI package. The verifier returns corrected IDs and character offsets for literal text.
-
-```python
-from rai_superbpe.verified import VerifiedEncoder
-
-verified = VerifiedEncoder.from_export("out/stock-b")
-row = verified.encode_batch(["    def"])[0]
-assert row.ids == [80023] and row.offsets == [(0, 7)]
-```
+For a folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe --fast`. The [integration guide](docs/transformers.md) covers PyTorch, Datasets, Trainer, generation and chat.
 
 ### vLLM and SGLang
 
@@ -512,6 +452,8 @@ python -m benchmarks.report --check
 ```
 
 To explore results offline, open the [Romanian document explorer](reports/index.html) or the [bilingual calculator](reports/parallel/index.html) locally. To repeat the measurements from source text, follow the [Romanian evaluation guide](docs/evaluation.md) and [translation benchmark guide](docs/parallel.md). External tokenizer files and translation datasets are downloaded separately.
+
+**Tokenizer research.** The [single-stage JSON experiment](reports/native-json/README.md) studies portability with standard Tokenizers. The [experimental Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/rust-native) runs both stages in a custom Tokenizers build. The default Transformers adapter works independently of both projects.
 
 ## Credits and references
 

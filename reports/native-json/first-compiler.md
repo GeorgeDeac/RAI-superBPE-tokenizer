@@ -4,7 +4,7 @@ These measurements belong to [the first compiler](https://github.com/GeorgeDeac/
 
 The default **SuperBPE B** export reproduced all **2,241,911 IDs** and their character offsets in 3,126 Romanian documents. It still changed **10 of 299 code samples**. Use the [two-stage adapter](../../docs/native-fast.md) for checkpoints. Use the compiler to study portability and test inputs from your own domain.
 
-[Build a stock export](../../README.md#experimental-stock-transformers-export) · [Measurements](compiled.json) · [CPU timings](speed.json) · [Earlier experiment](earlier.md)
+[Build a stock export](README.md#try-the-experimental-export) · [Measurements](compiled.json) · [CPU timings](speed.json) · [Earlier experiment](earlier.md)
 
 ## What the compiler does
 
