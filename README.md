@@ -1,5 +1,7 @@
 # RAI SuperBPE
 
+> **Single-file research branch.** We tested whether a stock `tokenizer.json` can replace both stages. The new candidate changes IDs in 87 of 3,126 documents for SuperBPE B and treats literal control names as reserved tokens after reloading. The candidate runs in memory only. [Results for all 12 variants](reports/native-json/README.md) · [Stable release](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.1.0)
+
 [![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
 
 RAI SuperBPE is a tokenizer built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. It encodes Romanian text in fewer tokens while matching the original RAI tokenizer’s vocabulary size of 96,000 entries.

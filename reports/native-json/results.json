@@ -1,0 +1,209 @@
+{
+  "tokenizers": "0.23.3",
+  "corpus": {
+    "wiki": {
+      "docs": 2759,
+      "chars": 5021630,
+      "words": 758588,
+      "bytes": 5254853,
+      "sha256": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513"
+    },
+    "books": {
+      "docs": 235,
+      "chars": 2009651,
+      "words": 340450,
+      "bytes": 2163009,
+      "sha256": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb"
+    },
+    "legal": {
+      "docs": 132,
+      "chars": 4075814,
+      "words": 502113,
+      "bytes": 4252553,
+      "sha256": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3"
+    }
+  },
+  "boundary_pattern": "(?<=\\s)(?=[^\\S\\r\\n]\\S)|(?<=[^\\p{N}\\p{L}\\s][^\\p{N}\\p{L}\\s])(?=\\p{L})",
+  "models": {
+    "quota-both-B": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 449,
+      "affected_documents": 58,
+      "different_documents": 87,
+      "roundtrip_failures": 0,
+      "tokens": 2242352
+    },
+    "quota-baseline-A": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 760,
+      "affected_documents": 85,
+      "different_documents": 98,
+      "roundtrip_failures": 0,
+      "tokens": 2333531
+    },
+    "quota-baseline-B": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 441,
+      "affected_documents": 58,
+      "different_documents": 70,
+      "roundtrip_failures": 0,
+      "tokens": 2343008
+    },
+    "quota-baseline-C": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 220,
+      "affected_documents": 53,
+      "different_documents": 68,
+      "roundtrip_failures": 0,
+      "tokens": 2371460
+    },
+    "quota-both-A": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 757,
+      "affected_documents": 85,
+      "different_documents": 113,
+      "roundtrip_failures": 0,
+      "tokens": 2235865
+    },
+    "quota-both-C": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 229,
+      "affected_documents": 53,
+      "different_documents": 82,
+      "roundtrip_failures": 0,
+      "tokens": 2269545
+    },
+    "ro70-baseline-A": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 1341,
+      "affected_documents": 162,
+      "different_documents": 170,
+      "roundtrip_failures": 0,
+      "tokens": 2337417
+    },
+    "ro70-baseline-B": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 735,
+      "affected_documents": 89,
+      "different_documents": 98,
+      "roundtrip_failures": 0,
+      "tokens": 2342537
+    },
+    "ro70-baseline-C": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 388,
+      "affected_documents": 60,
+      "different_documents": 69,
+      "roundtrip_failures": 0,
+      "tokens": 2373616
+    },
+    "ro70-both-A": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 1335,
+      "affected_documents": 162,
+      "different_documents": 184,
+      "roundtrip_failures": 0,
+      "tokens": 2240461
+    },
+    "ro70-both-B": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 749,
+      "affected_documents": 89,
+      "different_documents": 117,
+      "roundtrip_failures": 0,
+      "tokens": 2243026
+    },
+    "ro70-both-C": {
+      "controls": {
+        "literal_mismatches": 128,
+        "skip_failures": 0
+      },
+      "stripped": {
+        "literal_mismatches": 0,
+        "skip_failures": 128
+      },
+      "blocked_surfaces": 399,
+      "affected_documents": 60,
+      "different_documents": 88,
+      "roundtrip_failures": 0,
+      "tokens": 2271712
+    }
+  }
+}
