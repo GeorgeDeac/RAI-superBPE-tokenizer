@@ -1,6 +1,6 @@
 # Using SuperBPE
 
-The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects `quota-both-B`. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
+The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B · 65% Romanian · digits + hyphens** (`quota-both-B`). See the [naming guide](../README.md#how-to-read-a-tokenizer-name) and [list of stable IDs](model-index.md). `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
 
 ## Encoding and decoding
 
@@ -23,7 +23,7 @@ print(tok.decode(trusted.ids, skip_special_tokens=False))
 - **Corpus and user payloads** use `raw_batch`. The package helper accepts both plain BPE and SuperBPE. Plain Tokenizers objects temporarily switch literal handling and should be owned by one concurrent caller. SuperBPE uses separate immutable encoders for each mode.
 - **Trusted templates** use `encode` or `encode_batch`. They recognize control spellings. Offsets refer to slices of the original Unicode text. Byte fragments can share a character span. Decode whole ID sequences to avoid replacement characters for partial UTF-8.
 - **Normalization** applies NFC followed by Romanian cedilla replacement. The saved first stage repeats the mapping twice. For malformed inputs with many stacked cedillas, call `normalize` before encoding. This mapping intentionally discards legacy spellings. Preserve the source if its original bytes matter. `tok.raw_batch(texts, normalized=True)` assumes prior normalization and skips that work.
-- **ID meanings** follow learned merge order by default. `load(aligned=True)` reads a saved permutation. For quota B, 72,243 spellings have a counterpart in the released vocabulary, leaving 23,757 changed rows. Keep model weights, training labels and inference in one layout. Even shared spellings can occur in different contexts after re-segmentation.
+- **ID meanings** follow learned merge order by default. `load(aligned=True)` reads a saved permutation. For the default SuperBPE B tokenizer, 72,243 spellings have a counterpart in the released vocabulary, leaving 23,757 changed rows. Keep model weights, training labels and inference in one layout. Even shared spellings can occur in different contexts after re-segmentation.
 
 ## Exact appends
 
@@ -75,4 +75,4 @@ The extension uses an integer priority queue for ranked merges. The portable imp
 
 ## Initializing a new model
 
-`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[96000, hidden_size]` in place for the packaged fits. Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [two-seed screen](../reports/experiments.md) contains both fresh and composed initializations.
+`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[96000, hidden_size]` in place for the packaged fits. Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [loss chart](../README.md#how-to-read-the-loss-chart) explains the random and composed initializations.

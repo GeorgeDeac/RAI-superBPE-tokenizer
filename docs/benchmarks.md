@@ -60,7 +60,10 @@ python -m benchmarks.runtime cpu streaming --extra-domains data/local/eval --out
 
 Omit `--models` to use four BPE parents and their 12 SuperBPE variants.
 Report keys retain the historical `-BPE` suffix for those four parents.
-`A`, `B` and `C` retain 64k, 80k and 88k stage-one IDs respectively.
+SuperBPE A, SuperBPE B and SuperBPE C retain 64k, 80k and 88k stage-one IDs
+respectively. The [name guide](../README.md#how-to-read-a-tokenizer-name)
+explains the split rules and training mixes. Use the [ID index](model-index.md)
+for exact command arguments.
 
 * **CPU** takes complete documents through the first 200,000 UTF-8 bytes
   per domain and adds a legal-text view with repeated horizontal spaces
@@ -122,14 +125,20 @@ python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/l
 python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/local/eval --matrix --out out/matrix
 ```
 
-The first command compares `quota-both`, `quota-both-B` and its composed
-initialization on the public domains. Use `--models` and `--seeds` to select
+The first command compares **BPE 96k** (`quota-both`) and **SuperBPE B**
+(`quota-both-B`), both with **65% Romanian · digits + hyphens**, on the public
+domains. It repeats SuperBPE B with composed embeddings.
+Use `--models` and `--seeds` to select
 another subset. The second command checks the sampled counts, byte totals
 and SHA-256 digests against [the original inputs](../reports/experiment/proxy.json)
 and exits before building a model. It only succeeds with matching historical
 training and web inputs. The last command starts **44 training runs** by
-default, using seeds 42 and 73 for 16 standard models and six composed
-variants of the `-both` families. Allow about 5 GB for checkpoints.
+default, using seeds 42 and 73 for each of the 22 rows in the
+[loss chart](../README.md#how-to-read-the-loss-chart). Four BPE and twelve
+SuperBPE tokenizers use random embeddings. The six SuperBPE tokenizers with
+digits + hyphens also run with composed embeddings. The chart separates these
+initializations because the token sequences stay identical in each pair.
+Allow about 5 GB for checkpoints.
 
 1. Seed 127 selects 64 documents per domain and a character offset per
    document. Each window is capped at 384 UTF-8 bytes, dropping an incomplete
@@ -157,7 +166,11 @@ variants of the `-both` families. Allow about 5 GB for checkpoints.
    matched windows 1,000 times with seed 42. A negative delta favors the
    candidate. The 95% interval describes variation across windows. It does
    not measure training-seed uncertainty. Comparisons appear when the
-   corresponding improved BPE, released BPE or uncomposed model is present.
+   corresponding reference is present. In the archived JSON, `vs_improved`
+   always uses BPE 96k with the same mix and digits + hyphens. For standard
+   splits, use the standard BPE row to compare with the matching parent.
+   `vs_released` uses the released BPE. `vs_uncomposed` uses the same
+   tokenizer with random embeddings.
    This short screen cannot establish downstream quality or full-scale BPB.
 
 ## Attribution

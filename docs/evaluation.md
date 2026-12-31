@@ -14,7 +14,7 @@ python -m benchmarks.throughput
 python -m benchmarks.report --check
 ```
 
-The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Limit a run with `--models ro70-baseline quota-both-B`. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the README tables, seven SVGs, offline HTML and joined metrics from the complete saved evidence. Omit its `--check` to rebuild those files.
+The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare the released BPE with SuperBPE B · 65% Romanian · digits + hyphens. The [name guide](../README.md#how-to-read-a-tokenizer-name) and [ID index](model-index.md) connect figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, seven SVGs, offline HTML and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
 
 For a new tokenizer from [training](training.md), run the following. New fits should use independent training data. The command also scores the release and the package default and saves the document counts and confidence intervals.
 
@@ -56,7 +56,7 @@ The public sample has informed repeated development decisions. The historical fi
 
 ## Extended experiments
 
-The [archived records](../reports/experiments.md) include all four parent BPEs, three stage budgets per parent, and separate digit and hyphen ablations. The earlier archives use a `-BPE` suffix for the four parents. Select a configuration folder in [experiment](../reports/experiment/) and the subdirectory `0`, `64000`, `80000` or `88000` for detailed scores. The four `gate.json` files also include web and English diagnostics. The offline gate checks the public portion only.
+The [archived records](../reports/experiments.md) include all four parent BPEs, three stage budgets per parent, and separate digit and hyphen ablations. The earlier archives use a `-BPE` suffix for the four parents. Select a configuration folder in [experiment](../reports/experiment/) and use `0` for BPE 96k, `64000` for SuperBPE A, `80000` for SuperBPE B or `88000` for SuperBPE C. The four `gate.json` files also include web and English diagnostics. The offline gate checks the public portion only.
 
 If the original supplemental data is available, the command below additionally verifies the **16** matrix rows against the archived per-document vectors. The optional JSONL directory must contain `web.jsonl`, `en.jsonl`, `code.jsonl` and `maths.jsonl`. The optional cleaned Wikipedia file contains one JSON string per article, in original extraction order. The sample takes the first 1,000 articles after a seed-42 shuffle. Omit either argument if that data is unavailable.
 

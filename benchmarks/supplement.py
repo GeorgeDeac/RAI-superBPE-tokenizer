@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import random
 
-from rai_superbpe import EXTERNAL, available, normalize, raw_batch
+from rai_superbpe import display_name, EXTERNAL, available, normalize, raw_batch
 
 from .common import EXPERIMENT, ROOT, MATRIX, read, report_name, sha, texts, write
 from .g2 import PLAIN
@@ -44,7 +44,7 @@ def verify(name, scores, summaries):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--external-dir", type=Path)
-    parser.add_argument("--models", nargs="+")
+    parser.add_argument("--models", nargs="+", metavar="ID", help="Tokenizer IDs from docs/model-index.md")
     parser.add_argument("--extra-domains", type=Path, help="Historical web/en/code/maths JSONL directory")
     parser.add_argument("--lab-wiki", type=Path, help="Full cleaned Wikipedia JSONL from the historical lab fit")
     parser.add_argument("--check", action="store_true")
@@ -84,7 +84,7 @@ def main():
             if args.check:
                 verify(name, scores, summaries)
         record["models"][name] = scores
-        print(name, scores["rai108"]["tokens"], scores["rai108_plain"]["tokens"], flush=True)
+        print(display_name(name), scores["rai108"]["tokens"], scores["rai108_plain"]["tokens"], flush=True)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     write(args.output, record)
 

@@ -1,6 +1,6 @@
 # How earlier RAI and RAI Lab results compare
 
-[Common tokenizer leaderboard](../comparison.md) · [SuperBPE proxy](../experiments.md) · [Methods](../../docs/evaluation.md) · [Sources](../../THIRD_PARTY.md)
+[Tokenizer names](../../README.md#how-to-read-a-tokenizer-name) · [Common tokenizer leaderboard](../comparison.md) · [SuperBPE proxy](../experiments.md) · [Methods](../../docs/evaluation.md) · [Sources](../../THIRD_PARTY.md)
 
 The original studies used different texts, models and denominators. These tables preserve their units. Their architectures and language-model results should stay separate from the public tokenizer ranking. The files here archive the measured results. Full historical neural checkpoints and raw training corpora are outside this repository.
 
@@ -10,11 +10,11 @@ RAI selected 96k as the smallest vocabulary within practical equivalence on its 
 
 | Tokenizer | Seeds | Web BPB | Wiki BPB | Legal BPB | Legal, spacing collapsed |
 |---|---:|---:|---:|---:|---:|
-| RO70 64k | 2 | 0.9748 | 1.1006 | 0.6522 | 0.7372 |
-| RO70 96k | 2 | 0.9689 | 1.0996 | 0.6480 | 0.7376 |
-| RO70 128k | 1 | 0.9653 | 1.0957 | 0.6466 | 0.7354 |
+| BPE 64k · 70% Romanian · standard | 2 | 0.9748 | 1.1006 | 0.6522 | 0.7372 |
+| BPE 96k (released) · 70% Romanian · standard | 2 | 0.9689 | 1.0996 | 0.6480 | 0.7376 |
+| BPE 128k · 70% Romanian · standard | 1 | 0.9653 | 1.0957 | 0.6466 | 0.7354 |
 
-The RO70 fitting order exhausted its other-language budget on code and English before reaching maths. The quota sample reserves maths explicitly. See [source counts](mixtures.json), [RO70](ro70.json), [quotas](quota.json) and [the smaller Wikipedia fits](pilots.json).
+When fitting on the 70% Romanian sample, code and English filled the remaining 30% before the sampler reached maths. The 65% Romanian sample reserves 5% for maths. See [source counts](mixtures.json), [70% Romanian sample](ro70.json), [65% Romanian sample](quota.json) and [the smaller Wikipedia fits](pilots.json).
 
 ### Released models, replayed on an RTX 3090
 
@@ -32,14 +32,14 @@ A shared 60,000-article base supplied four tokenizer fits. Augmentation added st
 
 | Fit | IDs/word | Stripped | Change | Matched model loss, seed 42 |
 |---|---:|---:|---:|---:|
-| 32k BPE | 1.626 | 1.749 | +7.61% | 0.77608 |
-| 32k BPE, 5% augmented | 1.627 | 1.702 | +4.62% | 0.78029 |
-| 64k BPE, 5% augmented | 1.519 | 1.580 | +4.00% | 0.77645 |
-| 32k Unigram, 5% augmented | 1.612 | 1.698 | +5.32% | 0.79205 |
+| Lab BPE 32,768 · no augmentation | 1.626 | 1.749 | +7.61% | 0.77608 |
+| Lab BPE 32,768 · 5% stripped copies | 1.627 | 1.702 | +4.62% | 0.78029 |
+| Lab BPE 64,512 · 5% stripped copies | 1.519 | 1.580 | +4.00% | 0.77645 |
+| Lab Unigram 32,768 · 5% stripped copies | 1.612 | 1.698 | +5.32% | 0.79205 |
 
-Loss here is **nats per UTF-8 byte**, lower is better. The matched scorer uses 3,950 complete articles which decode exactly under all four fits. Excluding the 50 articles with Unigram unknowns can favor that arm. The three-seed matched means are 0.77528 for augmented 64k and 0.77764 for unaugmented 32k. [Intrinsic measurements](lab-tokenizers.json) · [All eight training trials](lab-models.json)
+Loss here is **nats per UTF-8 byte**, lower is better. The matched scorer uses 3,950 complete articles which decode exactly under all four fits. Excluding the 50 articles with Unigram unknowns can favor that arm. The three-seed matched means are 0.77528 for Lab BPE 64,512 with 5% stripped copies and 0.77764 for Lab BPE 32,768 without augmentation. [Intrinsic measurements](lab-tokenizers.json) · [All eight training trials](lab-models.json)
 
-The [released RAI Lab 300M](rai300m.json) produced 0.53453 clean and 0.77533 stripped nats/byte under the historical estimator. Changing window selection and charging exact content bytes produced 0.55265 and 0.74917. The original 32k tokenizer uses its own control layout. The RAI 64k/96k/128k family uses BOS 0 and EOS 1. Reusing the wrong delimiter silently changes training targets. Our cache writer enforces literal content and a single EOS per document.
+The [released RAI Lab 300M](rai300m.json) produced 0.53453 clean and 0.77533 stripped nats/byte under the historical estimator. Changing window selection and charging exact content bytes produced 0.55265 and 0.74917. The original Lab BPE 32,768 tokenizer uses its own control layout. The RAI BPE 64k/96k/128k family uses BOS 0 and EOS 1. Reusing the wrong delimiter silently changes training targets. Our cache writer enforces literal content and a single EOS per document.
 
 ## H-Net v2 · model comparison
 
@@ -58,13 +58,13 @@ Both models trained on normalized input. A raw H-Net byte stream sees a syntheti
 
 The [earlier RTX 3090 benchmark](vocab.json) used a fixed decoder body per size and measured output-head cost. The numbers below are training tokens/s. The column labels are nominal model sizes. The vocabulary changes the number of trainable parameters.
 
-| Vocab | 150M | 500M | 1B |
+| Tokenizer | 150M | 500M | 1B |
 |---|---:|---:|---:|
-| RAI 64k | 35,693 | 10,246 | 4,450 |
-| Neurograf 80k | 33,360 | 9,997 | 4,265 |
-| RAI 96k | 29,632 | 9,308 | 4,058 |
-| RAI 128k | 32,296 | 8,838 | 3,838 |
-| Salamandra 256k | 22,869 | 7,611 | 3,344 |
+| BPE 64k · 70% Romanian · standard | 35,693 | 10,246 | 4,450 |
+| Neurograf 80k · original | 33,360 | 9,997 | 4,265 |
+| BPE 96k (released) · 70% Romanian · standard | 29,632 | 9,308 | 4,058 |
+| BPE 128k · 70% Romanian · standard | 32,296 | 8,838 | 3,838 |
+| Salamandra 2B (256k vocabulary) | 22,869 | 7,611 | 3,344 |
 
 All 12 SuperBPE configurations keep the vocabulary at 96k. The [new shape measurements](../experiment/cuda.json) use a padded output dimension of 98,304. Converting those token rates through fertility gives [projected word rates](../experiment/projection.json). Actual generation and time to first token require a trained model and a serving workload.
 

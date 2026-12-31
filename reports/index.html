@@ -11,9 +11,13 @@ h1,h2,p{margin:0 0 .45em}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.05em
 h2{font-size:22px;letter-spacing:-.03em}header p{max-width:76ch;color:#d4e5eb}
 .eyebrow{font-weight:700;color:#8ce5cb;letter-spacing:.11em;font-size:12px;margin:6px 0 15px}
 section{background:white;border:1px solid #d5e0e4;border-radius:16px;padding:clamp(15px,3vw,26px);margin-bottom:20px}
+.controls label{min-width:0}#compare .controls{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.key{background:#edf5f7;border-radius:8px;padding:12px 15px;margin-bottom:16px}.key p:last-child{margin:0}
+#ranking button{min-width:165px;white-space:normal}#ranking button small{display:block;font-weight:400;font-size:13px}
+#ids{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;margin-top:8px;color:#526b79}
 a{color:#00634f;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
 nav a{color:#93e5d2}.controls,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:15px}
-.stats{margin:16px 0}.stats div{padding:10px 15px;border-left:3px solid #1f8d76;background:#eef8f5}
+.stats{margin:16px 0;grid-template-columns:repeat(4,1fr)}.stats div{padding:10px 15px;border-left:3px solid #1f8d76;background:#eef8f5}
 .stats b{display:block;font-size:25px;letter-spacing:-.035em;color:#075d50}
 small,.note{color:#526b79;font-size:14px}.controls label{font-size:13px;font-weight:650;color:#395465}
 select,input{font:400 15px system-ui;width:100%;margin-top:5px;border:1px solid #b2c5cf;border-radius:7px;padding:10px;color:#153446;background:white}
@@ -24,12 +28,27 @@ table{width:100%;border-spacing:0;white-space:nowrap;font-size:14px}
 th,td{text-align:right;border-bottom:1px solid #e0e8ec;padding:9px 12px}
 th{position:sticky;top:0;background:#e8eff2;color:#385364;font-size:13px;z-index:1}
 td:nth-child(2),th:nth-child(2){text-align:left}td:first-child{color:#60808c}td:nth-child(3){width:33%;min-width:145px}
-tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
+tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
 .bar{border-radius:3px;height:13px;background:#627f93;min-width:1px}.SuperBPE{background:#07846d}.RAI{background:#396eb2}.Historical{background:#b8752a}
 .legend{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;color:#415b69;font-size:13px}
 .legend span:before{content:"";display:inline-block;background:var(--ink);height:9px;width:9px;border-radius:3px;margin-right:6px}
 #caption{margin:14px 0}.red{color:#973711}.foot{padding:0 5px 16px}.foot a{margin-right:15px}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats b{font-size:20px}.stats div{padding:8px}td,th{padding:8px}.controls{gap:9px}section{border-radius:11px}}
+@media(max-width:915px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.stats b{font-size:20px}.stats div{padding:8px}td,th{padding:8px}.controls{gap:9px}section{border-radius:11px}#compare select{font-size:13px;padding:10px 5px}}
+@media(max-width:720px){
+  #ranking button{min-width:0}#ranking button small{font-size:12px}
+  .scroll tr{display:grid;grid-template-columns:36px 1fr auto;align-items:center;padding:5px 0;border-bottom:1px solid #e0e8ec}
+  .scroll thead{position:sticky;top:0;background:#e8eff2;z-index:2}
+  .scroll td,.scroll th{position:static;border:0;padding:4px 7px;font-size:13px}
+  .scroll :is(td,th):nth-child(3){width:auto;min-width:0;grid-column:2/-1;grid-row:2;text-align:left}
+  .scroll :is(td,th):nth-child(4){grid-column:3;grid-row:1}
+  .scroll :is(td,th):nth-child(5){grid-column:2;grid-row:3;text-align:left}
+  .scroll :is(td,th):nth-child(6){grid-column:3;grid-row:3}
+  .scroll td:nth-child(5)::before{content:"Vocab "}
+  .scroll td:nth-child(6)::after{content:" lossy"}
+  .scroll td:nth-child(n+5){font-size:12px;color:#526b79}
+  .scroll td.red{color:#973711}.bar{height:6px}
+}
 </style></head>
 <body>
 <header><div>
@@ -41,10 +60,15 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
 <main>
 <section id="compare">
 <h2>Compare two tokenizers</h2>
+<div class="key">
+<p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
+<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. All three have 96k entries. <a href="../README.md#how-to-read-a-tokenizer-name">Full naming guide</a></p>
+</div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>
 <label>Reference<select id="reference"></select></label>
 </div>
+<div id="ids"></div>
 <div id="stats" class="stats" aria-live="polite"></div>
 <p class="note" id="detail"></p>
 </section>
@@ -53,7 +77,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
 <div class="controls">
 <label>Metric<select id="metric"></select></label>
 <label>Family<select id="group"><option>All</option><option>SuperBPE</option><option>RAI BPE</option><option>Historical</option><option>External</option></select></label>
-<label>Search<input type="search" id="search" placeholder="e.g. quota, Llama, 64k"></label>
+<label>Search<input type="search" id="search" placeholder="Name or ID, e.g. SuperBPE B"></label>
 </div>
 <div class="legend"><span style="--ink:#07846d">SuperBPE</span><span style="--ink:#396eb2">RAI BPE</span><span style="--ink:#b8752a">Historical</span><span style="--ink:#627f93">External</span></div>
 <p class="note" id="caption" aria-live="polite"></p>
@@ -63,14 +87,15 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
 </section>
 <section>
 <h2>Reading the evidence</h2>
-<p>Quota A minimizes the pooled count. Quota B keeps all 1,000 ASCII triples in single tokens. The six largest improvements all use digits and Romanian hyphen groups. Separate model runs found no consistent loss advantage for the shortest encodings.</p>
+<p>With 65% Romanian and the digits + hyphens split, <strong>SuperBPE A</strong> uses the fewest public tokens and <strong>SuperBPE B</strong> preserves all 1,000 three-digit strings. The lowest mean language-model loss came from <strong>SuperBPE C · 65% Romanian · standard</strong>. The two-seed comparison is exploratory.</p>
+<p><a href="figures/quality.svg">Loss by tokenizer and seed</a> · <a href="experiments.md#language-model-screen">Embedding comparison</a> · <a href="../docs/model-index.md">Tokenizer IDs</a></p>
 <p class="note">Lossy docs counts differences after decoding the common normalized public text. Distinct configurations can have identical counts. The G2 sample contains 704 words. The RRT distance is a descriptive statistic. CPU rates use a separate 309,695-byte sample and exclude model inference.</p>
 </section>
 <div class="foot"><a href="comparison.md">Full table</a><a href="metrics.json">Joined metrics</a><a href="public.json">Document counts</a><a href="throughput.json">CPU timings</a></div>
 </main>
 <script type="application/json" id="evidence">{
   "quota-both-A": {
-    "label": "SuperBPE A · quota",
+    "label": "SuperBPE A · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -109,7 +134,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-both-A": {
-    "label": "ro70-both-A",
+    "label": "SuperBPE A · 70% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -148,7 +173,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-both-B": {
-    "label": "SuperBPE B · quota",
+    "label": "SuperBPE B · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -187,7 +212,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-both-B": {
-    "label": "ro70-both-B",
+    "label": "SuperBPE B · 70% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -226,7 +251,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-both-C": {
-    "label": "SuperBPE C · quota",
+    "label": "SuperBPE C · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -265,7 +290,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-both-C": {
-    "label": "ro70-both-C",
+    "label": "SuperBPE C · 70% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -304,7 +329,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-baseline-A": {
-    "label": "quota-baseline-A",
+    "label": "SuperBPE A · 65% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -343,7 +368,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-baseline-A": {
-    "label": "ro70-baseline-A",
+    "label": "SuperBPE A · 70% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -382,7 +407,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-baseline-B": {
-    "label": "ro70-baseline-B",
+    "label": "SuperBPE B · 70% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -421,7 +446,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-baseline-B": {
-    "label": "quota-baseline-B",
+    "label": "SuperBPE B · 65% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -460,7 +485,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-baseline-C": {
-    "label": "quota-baseline-C",
+    "label": "SuperBPE C · 65% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -499,7 +524,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-baseline-C": {
-    "label": "ro70-baseline-C",
+    "label": "SuperBPE C · 70% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -538,7 +563,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-both": {
-    "label": "Quota BPE · both",
+    "label": "BPE 96k · 65% Romanian · digits + hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -577,7 +602,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-both": {
-    "label": "RO70 BPE · both",
+    "label": "BPE 96k · 70% Romanian · digits + hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -616,7 +641,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-digits": {
-    "label": "quota-digits",
+    "label": "BPE 96k · 65% Romanian · digits",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -655,7 +680,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-digits": {
-    "label": "ro70-digits",
+    "label": "BPE 96k · 70% Romanian · digits",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -694,7 +719,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "bpe-128k-ro70": {
-    "label": "RAI 128k · RO70",
+    "label": "BPE 128k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 128000,
@@ -733,7 +758,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "bpe-128k-ro48": {
-    "label": "bpe-128k-ro48",
+    "label": "BPE 128k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 128000,
@@ -772,7 +797,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "early-bpe-128k-ro70": {
-    "label": "early-bpe-128k-ro70",
+    "label": "Early BPE 128k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 128000,
@@ -811,7 +836,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-hyphen": {
-    "label": "quota-hyphen",
+    "label": "BPE 96k · 65% Romanian · hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -850,7 +875,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-hyphen": {
-    "label": "ro70-hyphen",
+    "label": "BPE 96k · 70% Romanian · hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -889,7 +914,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "early-bpe-128k-ro48": {
-    "label": "early-bpe-128k-ro48",
+    "label": "Early BPE 128k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 128000,
@@ -928,7 +953,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "quota-baseline": {
-    "label": "quota-baseline",
+    "label": "BPE 96k · 65% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -967,7 +992,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "ro70-baseline": {
-    "label": "RAI 96k · released",
+    "label": "BPE 96k (released) · 70% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -1006,7 +1031,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "bpe-96k-ro48": {
-    "label": "bpe-96k-ro48",
+    "label": "BPE 96k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -1045,7 +1070,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "early-bpe-96k-ro70": {
-    "label": "early-bpe-96k-ro70",
+    "label": "Early BPE 96k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1084,7 +1109,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "early-bpe-96k-ro48": {
-    "label": "early-bpe-96k-ro48",
+    "label": "Early BPE 96k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1123,7 +1148,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "bpe-64k-ro70": {
-    "label": "RAI 64k · RO70",
+    "label": "BPE 64k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 64000,
@@ -1162,7 +1187,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "early-bpe-64k-ro70": {
-    "label": "early-bpe-64k-ro70",
+    "label": "Early BPE 64k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 64000,
@@ -1201,7 +1226,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "bpe-64k-ro48": {
-    "label": "bpe-64k-ro48",
+    "label": "BPE 64k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 64000,
@@ -1240,7 +1265,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "early-bpe-64k-ro48": {
-    "label": "early-bpe-64k-ro48",
+    "label": "Early BPE 64k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 64000,
@@ -1318,7 +1343,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-96k-both": {
-    "label": "pilot-96k-both",
+    "label": "Pilot BPE 96k · Wikipedia · digits + hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1357,7 +1382,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-96k-digits": {
-    "label": "pilot-96k-digits",
+    "label": "Pilot BPE 96k · Wikipedia · digits",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1396,7 +1421,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "lab-bpe-64k-aug5": {
-    "label": "lab-bpe-64k-aug5",
+    "label": "Lab BPE 64,512 · 5% stripped copies",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 64512,
@@ -1435,7 +1460,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-96k-hyphen": {
-    "label": "pilot-96k-hyphen",
+    "label": "Pilot BPE 96k · Wikipedia · hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1474,7 +1499,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "neurograf-80k": {
-    "label": "Neurograf 80k",
+    "label": "Neurograf 80k · original",
     "kind": "BPE",
     "group": "External",
     "vocab": 80192,
@@ -1513,7 +1538,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "neurograf-80k-mapped": {
-    "label": "neurograf-80k-mapped",
+    "label": "Neurograf 80k · Romanian normalization",
     "kind": "BPE",
     "group": "External",
     "vocab": 80192,
@@ -1552,7 +1577,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-96k-baseline": {
-    "label": "pilot-96k-baseline",
+    "label": "Pilot BPE 96k · Wikipedia · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1591,7 +1616,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "lab-unigram-32k-aug5": {
-    "label": "lab-unigram-32k-aug5",
+    "label": "Lab Unigram 32,768 · 5% stripped copies",
     "kind": "Unigram",
     "group": "Historical",
     "vocab": 32768,
@@ -1630,7 +1655,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "lab-rowiki-bpe32k": {
-    "label": "lab-rowiki-bpe32k",
+    "label": "Lab BPE 32,768 · full Wikipedia refit",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32768,
@@ -1669,7 +1694,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "rai-300m-bpe-32k": {
-    "label": "RAI Lab 300M",
+    "label": "RAI Lab 300M · released BPE 32,768",
     "kind": "BPE",
     "group": "External",
     "vocab": 32768,
@@ -1708,7 +1733,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "lab-bpe-32k-noaug": {
-    "label": "lab-bpe-32k-noaug",
+    "label": "Lab BPE 32,768 · no augmentation",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32768,
@@ -1747,7 +1772,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "lab-bpe-32k-aug5": {
-    "label": "lab-bpe-32k-aug5",
+    "label": "Lab BPE 32,768 · 5% stripped copies",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32768,
@@ -1786,7 +1811,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-32k-both": {
-    "label": "pilot-32k-both",
+    "label": "Pilot BPE 32k · Wikipedia · digits + hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -1825,7 +1850,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "gemma-2-256k": {
-    "label": "gemma-2-256k",
+    "label": "RoGemma 2 9B · OpenLLM-Ro",
     "kind": "BPE",
     "group": "External",
     "vocab": 256000,
@@ -1864,7 +1889,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-32k-digits": {
-    "label": "pilot-32k-digits",
+    "label": "Pilot BPE 32k · Wikipedia · digits",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -1981,7 +2006,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-32k-hyphen": {
-    "label": "pilot-32k-hyphen",
+    "label": "Pilot BPE 32k · Wikipedia · hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -2020,7 +2045,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "pilot-32k-baseline": {
-    "label": "pilot-32k-baseline",
+    "label": "Pilot BPE 32k · Wikipedia · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -2137,7 +2162,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "llama-3.1-128k": {
-    "label": "llama-3.1-128k",
+    "label": "RoLlama 3.1 8B · OpenLLM-Ro",
     "kind": "BPE",
     "group": "External",
     "vocab": 128256,
@@ -2176,7 +2201,7 @@ tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
     }
   },
   "qwen2.5-7b": {
-    "label": "qwen2.5-7b",
+    "label": "Qwen 2.5 7B",
     "kind": "BPE",
     "group": "External",
     "vocab": 151665,
@@ -2276,8 +2301,9 @@ for(const [k,[label,,up]] of Object.entries(fields)) option("metric",k,label+(up
 byId("candidate").value="quota-both-B";byId("reference").value="ro70-baseline";
 function show(){
  const a=data[byId("candidate").value],b=data[byId("reference").value];
+ byId("ids").textContent="Candidate ID "+byId("candidate").value+"  ·  Reference ID "+byId("reference").value;
  const change=100*(1-a.tokens/b.tokens);
- const cards=[[fmt(a.tokens),"candidate tokens"],[fmt(Math.abs(change),2)+"%",change<0?"more tokens":"fewer tokens"],
+ const cards=[[fmt(a.tokens),"candidate tokens"],[fmt(Math.abs(change),2)+"%",change===0?"same token count":change<0?"more tokens":"fewer tokens"],
  [fmt(a.window,1),"words per 256 tokens"],[fmt(a.triples),"single-token triples"]];
  byId("stats").replaceChildren(...cards.map(([n,s])=>{
  const div=document.createElement("div"),value=document.createElement("b");value.textContent=n;
@@ -2287,7 +2313,7 @@ function show(){
  if(byId("candidate").value==="quota-both-B"){
  const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }
- if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the loss column.";
+ if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the lossy documents column.";
  byId("detail").textContent=note;
  const key=byId("metric").value,[label,places,up]=fields[key],group=byId("group").value,q=byId("search").value.toLowerCase().trim();
  const list=Object.entries(data).filter(([k,v])=>(group==="All"||v.group===group)&&(k+" "+v.label).toLowerCase().includes(q))
@@ -2301,7 +2327,9 @@ function show(){
  if(i===0||list[i-1][1][key]!==r[key]) rank=i+1;
  const tr=body.insertRow();if(r===a)tr.className="chosen";
  tr.insertCell().textContent=rank;
- const button=document.createElement("button");button.textContent=r.label;button.title=k;
+ const button=document.createElement("button"),[title,...detail]=r.label.split(" · ");
+ button.textContent=title;button.title=k;button.setAttribute("aria-label",r.label);
+ if(detail.length){const line=document.createElement("small");line.textContent=detail.join(" · ");button.append(line)}
  button.onclick=()=>{byId("candidate").value=k;show();byId("candidate").focus()};
  tr.insertCell().append(button);
  const bar=document.createElement("div");bar.className="bar "+r.group;bar.style.width=100*r[key]/max+"%";

@@ -10,7 +10,7 @@ from time import perf_counter_ns
 os.environ.setdefault("RAYON_NUM_THREADS", "6")
 
 from tokenizers import __version__
-from rai_superbpe import raw_batch
+from rai_superbpe import display_name, raw_batch
 
 from .common import read, write
 from .public import ROOT, candidate, corpus, EXTERNAL, PATCH
@@ -38,7 +38,7 @@ def measure(tok, texts, nbytes, repeats):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models", nargs="+")
+    parser.add_argument("--models", nargs="+", metavar="ID", help="Tokenizer IDs from docs/model-index.md")
     parser.add_argument("--external-dir", type=Path)
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--output", type=Path, default=ROOT/"out/throughput.json")
@@ -70,7 +70,7 @@ def main():
         if row["tokens"] != expected:
             raise ValueError(f"{name} input drift")
         report["models"][name] = row
-        print(f"{name:28} {row['encode_MBps']:.2f} / {row['decode_MBps']:.2f} MB/s", flush=True)
+        print(f"{display_name(name):52} {row['encode_MBps']:.2f} / {row['decode_MBps']:.2f} MB/s", flush=True)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     write(args.output, report)
 

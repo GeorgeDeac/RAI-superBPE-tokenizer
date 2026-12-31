@@ -1,7 +1,7 @@
 """Render linked comparisons from the four machine-readable result files."""
 import os
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import DEFAULT, display_name
 from .common import ROOT
 from .gate import BASELINES, ORDER
 from .syntax import FAMILIES, WINDOWS
@@ -23,7 +23,7 @@ def table(columns, rows):
 
 
 def model(name):
-    label = f"`{name}`"
+    label = display_name(name)
     return f"**{label}**" if name == DEFAULT else label
 
 
@@ -34,15 +34,15 @@ def overview(results):
     total = sum(v["pass"] for v in gate.values())
     if g == u:
         yield (
-            f"**{g}** produced the shortest sequences on both benchmarks, with "
+            f"**{display_name(g)}** produced the shortest sequences on both benchmarks, with "
             f"{probes[g]['overall']['tokens']:,} tokens for {probes[g]['overall']['words']:,} G2 words "
             f"and {ud[u]['tokens']:,} tokens on Romanian-RRT. "
             f"**{total} of {len(gate)}** packaged models met the curated gate."
         )
     else:
         yield (
-            f"**{g}** used the fewest G2 tokens ({probes[g]['overall']['tokens']:,}). "
-            f"**{u}** had the shortest Romanian-RRT encoding ({ud[u]['tokens']:,} tokens). "
+            f"**{display_name(g)}** used the fewest G2 tokens ({probes[g]['overall']['tokens']:,}). "
+            f"**{display_name(u)}** had the shortest Romanian-RRT encoding ({ud[u]['tokens']:,} tokens). "
             f"**{total} of {len(gate)}** packaged models met the curated gate."
         )
     yield table(["Evaluation", "Configurations", "Data"], (
@@ -56,7 +56,7 @@ def overview(results):
         "The last two columns measure dependency distance and missed arcs in a 64-token window."
     )
     names = sorted(gate, key=lambda n: (probes[n]["overall"]["tokens"], n))
-    yield table(["Model", "G2 tokens", "Tokens/word", "Clitics", "Inflections", "UD tokens", "P99", "Missed @64"], (
+    yield table(["Tokenizer", "G2 tokens", "Tokens/word", "Clitics", "Inflections", "UD tokens", "P99", "Missed @64"], (
         [model(n), probes[n]["overall"]["tokens"], f"{probes[n]['overall']['tok_per_word']:.4f}",
          f"{probes[n]['in_sentence']['clitics_tok_per_form']:.2f}",
          f"{probes[n]['in_sentence']['inflection_tok_per_form']:.2f}", f"{ud[n]['tokens']:,}",
@@ -88,7 +88,7 @@ def g2(data):
         "counts before division. Lower tokens per word and higher bytes per token mean shorter text."
     )
     yield "[Domains](#domains) · [Forms](#forms) · [Spelling](#spelling)"
-    yield table(["Model", "Vocab", "Tokens", "Tokens/word ↓", "Bytes/token ↑", "Words/1k tokens ↑"], (
+    yield table(["Tokenizer", "Vocab", "Tokens", "Tokens/word ↓", "Bytes/token ↑", "Words/1k tokens ↑"], (
         [model(n), f"{r['vocab_size']:,}", f"{r['overall']['tokens']:,}",
          f"{r['overall']['tok_per_word']:.4f}", f"{r['overall']['bytes_per_tok']:.3f}",
          f"{r['words_per_1000_tok']:.1f}"] for n, r in rows
@@ -96,7 +96,7 @@ def g2(data):
     yield "## Domains"
     yield "Tokens per whitespace-delimited word. The mixed-language forum texts include English technical terms."
     domains = ("news_economy", "legislation_admin", "forums_romgleza", "literature_classic")
-    yield table(["Model", "News", "Administration", "Forums", "Literature"], (
+    yield table(["Tokenizer", "News", "Administration", "Forums", "Literature"], (
         [model(n), *(f"{r['by_domain'][k]['tok_per_word']:.4f}" for k in domains)] for n, r in rows
     ))
     yield "## Forms"
@@ -106,7 +106,7 @@ def g2(data):
         "overlapping token, even if it also covers a neighbouring word. The ≤2 columns give "
         "the share of clitic probes using at most two tokens."
     )
-    yield table(["Model", "Clitic alone", "≤2 alone", "Clitic in text", "≤2 in text", "Inflect. alone", "Inflect. in text"], (
+    yield table(["Tokenizer", "Clitic alone", "≤2 alone", "Clitic in text", "≤2 in text", "Inflect. alone", "Inflect. in text"], (
         [model(n), *(x for view in ("isolated", "in_sentence") for x in
                      (f"{r[view]['clitics_tok_per_form']:.2f}", f"{r[view]['clitics_le2_tok_pct']:.1f}%")),
          *(f"{r[v]['inflection_tok_per_form']:.2f}" for v in ("isolated", "in_sentence"))] for n, r in rows
@@ -118,7 +118,7 @@ def g2(data):
         "full G2 set with and without diacritics. Positive means the altered text costs more. "
         f"Distinct measures how many of {data['minimal_pairs']} minimal pairs retain different IDs."
     )
-    yield table(["Model", "Cedilla parity", "NFD parity", "Δ legacy", "Δ stripped", "Distinct"], (
+    yield table(["Tokenizer", "Cedilla parity", "NFD parity", "Δ legacy", "Δ stripped", "Distinct"], (
         [model(n), f"{r['cedilla_exact_id_match_pct']:.1f}%", f"{r['nfd_exact_id_match_pct']:.1f}%",
          f"{r['cedilla_token_inflation_pct']:+.2f}%", f"{r['overall']['strip_diac_inflation_pct']:+.2f}%",
          f"{r['minimal_pair_distinct_pct']:.1f}%"] for n, r in rows
@@ -134,7 +134,7 @@ def syntax(data):
         "word. Both endpoints can share a single token, giving distance zero."
     )
     yield "[Window misses](#window-misses) · [Relations](#relations) · [Hyphens](#hyphens)"
-    yield table(["Model", "Tokens", "Mean/sent.", "Mean dist.", "P95", "P99", "P99.9", "Max", "Dist. 0"], (
+    yield table(["Tokenizer", "Tokens", "Mean/sent.", "Mean dist.", "P95", "P99", "P99.9", "Max", "Dist. 0"], (
         [model(n), f"{r['tokens']:,}", f"{r['mean_sentence_tokens']:.2f}", f"{r['overall']['mean']:.2f}",
          *(r["overall"][k] for k in ("p95", "p99", "p99_9", "max")), f"{r['same_token_arcs']:,}"] for n, r in rows
     ))
@@ -144,12 +144,12 @@ def syntax(data):
         "with distance ≥ W. Exact counts show rare misses even when percentage coverage rounds "
         "to 100%. These are single-layer distances within sentences."
     )
-    yield table(["Model", *(f"W = {w}" for w in WINDOWS)], (
+    yield table(["Tokenizer", *(f"W = {w}" for w in WINDOWS)], (
         [model(n), *(f"{r['overall']['missed'][str(w)]:,}" for w in WINDOWS)] for n, r in rows
     ))
     yield "## Relations"
     yield "99th-percentile token distance by dependency family. Subtypes inherit the main relation."
-    yield table(["Model", "Clitics / aux.", "Nominal", "Verbal args.", "Clauses", "Other"], (
+    yield table(["Tokenizer", "Clitics / aux.", "Nominal", "Verbal args.", "Clauses", "Other"], (
         [model(n), *(r["by_family"][k]["p99"] for k in (*FAMILIES, "other"))] for n, r in rows
     ))
     yield "## Hyphens"
@@ -160,7 +160,7 @@ def syntax(data):
         f"hyphens, {a:,} fall at syntactic word boundaries and {b:,} inside a word. Crossing "
         "can reduce fragmentation while combining distinct syntactic words."
     )
-    yield table(["Model", "Between words", "Share", "Within a word", "Share"], (
+    yield table(["Tokenizer", "Between words", "Share", "Within a word", "Share"], (
         [model(n), *(x for k in groups for x in
                      (f"{r['crossed'][k]:,}", f"{r['crossed'][k]/r['hyphens'][k]:.2%}"))] for n, r in rows
     ))
@@ -178,7 +178,7 @@ def diagnostics(data):
             "attributed to final tokens containing letters on both sides of whitespace. "
             "The [curated gate](gate.md) compares complete tokenizers."
         )
-        yield table(["Model", "Stage one", "Final", "Gross savings", "Across words", "Tail types used", "Max width"], (
+        yield table(["Tokenizer", "Stage one", "Final", "Gross savings", "Across words", "Tail types used", "Max width"], (
             [model(n), f"{r['stage1_tokens']:,}", f"{r['final_tokens']:,}", f"{sum(r['savings'].values()):,}",
              f"{r['savings']['letters_across_whitespace'] / sum(r['savings'].values()):.1%}",
              f"{r['types_used']:,} / {r['rules']:,}", r["max_width"]] for n, r in tails
@@ -191,7 +191,7 @@ def diagnostics(data):
         )
         yield "### Frequent merges"
         yield "The five most frequent final stage-two tokens per model. The visible ␠ marks an ordinary space."
-        yield table(["Model", "First", "Second", "Third", "Fourth", "Fifth"], (
+        yield table(["Tokenizer", "First", "Second", "Third", "Fourth", "Fifth"], (
             [model(n), *(f"`{m['text'].replace(' ', '␠')}` {m['n']:,}" for m in r["most_used"][:5])] for n, r in tails
         ))
 
@@ -210,7 +210,7 @@ def diagnostics(data):
         return [model(name), *(f"{r['changed'] / r['n']:.1%}" for r in prompts),
                 f"{reuse:.2%}", max(r["max_rollback"] for r in prompts)]
 
-    yield table(["Model", "Word", "Inside", "Sentence", "Colon", "Newline", "Reuse", "Max"], (
+    yield table(["Tokenizer", "Word", "Inside", "Sentence", "Colon", "Newline", "Reuse", "Max"], (
         prefix_row(n, r) for n, r in sorted(models.items())
     ))
     yield "## Literal controls and numbers"
@@ -226,7 +226,7 @@ def gate(data):
     rows = sorted(data["models"].items(), key=lambda p: p[1]["tokens"])
     yield (
         f"**{sum(r['pass'] for _, r in rows)} of {len(rows)} passed.** The curated check requires "
-        f"at least {data['threshold']:.0%} fewer pooled tokens than each baseline, exact round "
+        f"at least {data['threshold']:.0%} fewer pooled tokens than each reference tokenizer, exact round "
         "trips, preserved Romanian diacritics and no emitted control IDs. This run covers "
         "Wikipedia, legal texts and books only. It makes no claim about web or English holdouts."
     )
@@ -239,13 +239,16 @@ def gate(data):
     def interval(v):
         return f"{v['reduction']:.2%} [{v['lo']:.2%}, {v['hi']:.2%}]"
 
-    yield table(["Model", "Tokens", *BASELINES, "Result"], (
+    yield table(["Tokenizer", "Tokens", *map(display_name, BASELINES), "Result"], (
         [model(n), f"{r['tokens']:,}", *(interval(r["vs"][b]["original"]["curated"]) for b in BASELINES),
          "Pass" if r["pass"] else "**Fail**"] for n, r in rows
     ))
     for name, row in rows:
         if not row["pass"]:
-            yield f"{model(name)} failed. " + ". ".join(row["fail_reasons"]) + "."
+            reasons = ". ".join(row["fail_reasons"])
+            for key in BASELINES:
+                reasons = reasons.replace(key, display_name(key))
+            yield f"{model(name)} failed. {reasons}."
 
     yield "## Domain checks"
     yield (
@@ -253,7 +256,7 @@ def gate(data):
         "Δ diacritics sums the absolute difference in letter counts by domain. The final column "
         "counts documents that emitted any control ID."
     )
-    yield table(["Model", "Wikipedia", "Legal", "Books", "Errors", "Δ diacritics", "Controls"], (
+    yield table(["Tokenizer", "Wikipedia", "Legal", "Books", "Errors", "Δ diacritics", "Controls"], (
         [model(n), *(f"{r['domains'][d]['chars_per_token']:.3f}" for d in ORDER),
          sum(d["roundtrip_failures"] for d in r["domains"].values()),
          sum(abs(d["diacritics_in"] - d["diacritics_out"]) for d in r["domains"].values()),
@@ -265,18 +268,21 @@ def gate(data):
         "Newlines remain. The table gives pooled token reductions on those same documents, "
         "outside the gate decision."
     )
-    yield table(["Model", "Collapsed tokens", *BASELINES], (
+    yield table(["Tokenizer", "Collapsed tokens", *map(display_name, BASELINES)], (
         [model(n), f"{r['collapsed_tokens']:,}",
          *(f"{r['vs'][b]['collapsed']['curated']['reduction']:.2%}" for b in BASELINES)] for n, r in rows
     ))
 
 
-def render(directory, results):
+def pages(directory, results):
+    """Generate the same linked reports for the full release or a benchmark subset."""
+    documents = {}
     pages = {"README": ("Romanian tokenizer evaluation", overview(results))}
     for key, func in (("g2", g2), ("syntax", syntax), ("diagnostics", diagnostics), ("gate", gate)):
         pages[key] = (PAGES[key], func(results[key]))
     try:
         methods = os.path.relpath(ROOT / "docs/linguistic.md", directory).replace(os.sep, "/")
+        guide = os.path.relpath(ROOT / "README.md", directory).replace(os.sep, "/")
     except ValueError:  # output on a separate Windows drive
         methods = None
     for stem, (title, body) in pages.items():
@@ -284,7 +290,15 @@ def render(directory, results):
         links.extend(f"[{label}]({k}.md)" for k, label in PAGES.items() if k != stem)
         if methods:
             links.append(f"[Methods]({methods})")
+            links.append(f"[Naming guide]({guide}#how-to-read-a-tokenizer-name)")
         if stem != "README":
             links.append(f"[JSON]({stem}.json)")
-        text = "\n\n".join([f"# {title}", " · ".join(links), *body])
-        (directory / f"{stem}.md").write_bytes((text + "\n").encode())
+        key = ("Romanian shares refer to the tokenizer training mix by character count. "
+               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges.")
+        documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
+    return documents
+
+
+def render(directory, results):
+    for path, text in pages(directory, results).items():
+        path.write_bytes((text + "\n").encode())

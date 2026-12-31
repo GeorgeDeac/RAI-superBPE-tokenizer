@@ -2,23 +2,26 @@
 import argparse
 import json
 
-from . import DEFAULT, available, load, load_path, raw_batch
+from . import DEFAULT, available, display_name, load, load_path, raw_batch
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog=f"The default is {display_name(DEFAULT)}.")
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--model", default=DEFAULT, choices=available())
+    source.add_argument("--model", default=DEFAULT, choices=available(), metavar="ID",
+                        help="Tokenizer ID from 'rai-superbpe list'")
     source.add_argument("--path", help="Directory produced by either trainer or an explicit tokenizer.json")
     parser.add_argument("--aligned", action="store_true", help="Use the saved SuperBPE permutation")
     commands = parser.add_subparsers(dest="cmd", required=True)
-    commands.add_parser("list")
+    catalog = commands.add_parser("list", help="Show tokenizer names alongside their stable IDs")
+    catalog.add_argument("--ids-only", action="store_true", help="Print one loadable ID per line")
     commands.add_parser("encode").add_argument("text")
     commands.add_parser("compare").add_argument("text")
     commands.add_parser("decode").add_argument("ids", type=int, nargs="+")
     args = parser.parse_args()
     if args.cmd == "list":
-        print("\n".join(available()))
+        for key in available():
+            print(key if args.ids_only else f"{display_name(key):50}  {key}")
         return
     tok = load_path(args.path, aligned=args.aligned) if args.path else load(args.model, aligned=args.aligned)
     if args.cmd == "decode":
@@ -34,7 +37,8 @@ def main():
     for name in dict.fromkeys(["ro70-baseline", "quota-both", args.path or args.model]):
         current = tok if name == (args.path or args.model) else load(name)
         seq = raw_batch(current, [args.text])[0]
-        results[name] = dict(count=len(seq), ids=seq, decoded=current.decode(seq, skip_special_tokens=False))
+        label = f"Local fit ({name})" if name == args.path else display_name(name)
+        results[name] = dict(label=label, count=len(seq), ids=seq, decoded=current.decode(seq, skip_special_tokens=False))
     print(json.dumps(results, ensure_ascii=False, indent=2))
 
 

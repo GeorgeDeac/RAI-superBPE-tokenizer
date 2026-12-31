@@ -221,13 +221,15 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     sample = commands.add_parser("mix", help="Draw whole documents from prefiltered RAI parts")
     sample.add_argument("--parts", type=Path, required=True, help="Directory with ro.jsonl and other.jsonl")
-    sample.add_argument("--recipe", choices=SHARES, required=True)
+    sample.add_argument("--recipe", choices=SHARES, required=True,
+                        help="Use ro70 for 70%% Romanian or quota for 65%% Romanian, "
+                             "20%% English, 10%% code and 5%% maths by character count.")
     sample.add_argument("--budget", type=int, default=2_000_000_000, help="Characters (default 2000000000)")
     sample.add_argument("--exclude", type=Path, nargs="+", default=[], help="Additional held-out files")
     sample.add_argument("--output", "-o", type=Path, required=True, help="New directory")
-    bpe = commands.add_parser("bpe", help="Train a plain RAI tokenizer.json")
+    bpe = commands.add_parser("bpe", help="Train a single-stage BPE")
     prepare = commands.add_parser("prepare", help="Cache a parent-encoded corpus for multiple cutoffs")
-    super_bpe = commands.add_parser("superbpe", help="Train a two-stage model, optionally from a parent")
+    super_bpe = commands.add_parser("superbpe", help="Train SuperBPE with a fresh or existing BPE parent")
     for sub in (bpe, prepare, super_bpe):
         sub.add_argument("--output", "-o", type=Path, required=True, help="New directory")
         source = sub.add_mutually_exclusive_group(required=True)
@@ -238,9 +240,11 @@ def main(argv: list[str] | None = None) -> None:
             sub.add_argument("--parent", required=sub is prepare, help="BPE file, folder or bundled name")
         if sub is not prepare:
             sub.add_argument("--vocab-size", "--vocab", type=int, required=True, help="Final size, including controls")
-            sub.add_argument("--variant", choices=VARIANTS, help="Fresh BPE split rule (default standard)")
+            sub.add_argument("--variant", choices=VARIANTS,
+                             help="First-stage split rule (default standard). Choose 'both' for digits + hyphens.")
             sub.add_argument("--min-frequency", type=int, default=2, help="BPE occurrence threshold (default 2)")
-            sub.add_argument("--identity-template", action="store_true", help="Reproduce RO70 standard post-processor")
+            sub.add_argument("--identity-template", action="store_true",
+                             help="Reproduce the released BPE post-processor (70%% Romanian, standard)")
     super_bpe.add_argument("--cutoff", type=int, required=True, help="Stage-one vocabulary size")
     super_bpe.add_argument("--min-documents", type=int, default=100, help="Stage-two document support (default 100)")
     super_bpe.add_argument("--align-to", help="Reference BPE file, folder or bundled name of equal size")

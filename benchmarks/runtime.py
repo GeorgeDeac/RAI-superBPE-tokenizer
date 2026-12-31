@@ -14,7 +14,7 @@ from statistics import median
 from time import perf_counter
 
 import tokenizers
-from rai_superbpe import SuperBPE, TokenStream, load, raw_batch
+from rai_superbpe import display_name, SuperBPE, TokenStream, load, raw_batch
 
 from . import cuda
 from .common import MATRIX, MODELS, PUBLIC, domains, output_dir, read, report_name, require_cuda, sha, write
@@ -114,7 +114,7 @@ def cpu(corpus, models, out, smoke):
         key = report_name(name)
         runs[key], timing = time_tokenizer(name, samples, 1 if smoke else 5)
         report["runs"][key] = timing
-        print(key, timing["backend"], timing["encode_MBps"], flush=True)
+        print(display_name(key), timing["backend"], timing["encode_MBps"], flush=True)
         write(out / "cpu.json", runs)
         write(out / "runtime.json", report)
 
@@ -167,7 +167,7 @@ def streaming(corpus, models, out, smoke):
         if name.endswith(("-A", "-B", "-C")):
             row = results[name] = time_stream(load(name), texts, 1 if smoke else 5)
             row.update(smoke=smoke, samples_sha256=digest)
-            print(name, row["prompts"], "prompts, speedup", round(row["speedup"], 2), flush=True)
+            print(display_name(name), row["prompts"], "prompts, speedup", round(row["speedup"], 2), flush=True)
             write(out / "streaming.json", results)
     if not results:
         raise ValueError("Streaming requires at least one SuperBPE model")
@@ -224,7 +224,7 @@ def project(corpus, models, out, source):
             lab=round(fertility(tok, list(cuda.RO_FERTILITY_CORPUS)), 4),
             public=fertility(tok, public),
         )
-        print(name, ratios[report_name(name)], flush=True)
+        print(display_name(name), ratios[report_name(name)], flush=True)
     table = {}
     for shape, speeds in rates.items():
         estimates = {
@@ -240,7 +240,8 @@ def project(corpus, models, out, source):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("actions", nargs="+", choices=("cpu", "streaming", "cuda", "project"))
-    parser.add_argument("--models", nargs="+", choices=MODELS, metavar="NAME", help="Defaults to the 16-model matrix")
+    parser.add_argument("--models", nargs="+", choices=MODELS, metavar="ID",
+                        help="Defaults to four BPE parents and their 12 SuperBPE tokenizers")
     parser.add_argument("--extra-domains", type=Path, help="Directory with web/en/code/maths JSONL files")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--cuda-json", type=Path, help="GPU timing input for project (default OUT/cuda.json)")

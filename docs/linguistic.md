@@ -1,6 +1,6 @@
 # Romanian tokenizer evaluation
 
-[Overview](../reports/linguistic/README.md) · [G2](../reports/linguistic/g2.md) · [Syntax](../reports/linguistic/syntax.md) · [Diagnostics](../reports/linguistic/diagnostics.md) · [Curated gate](../reports/linguistic/gate.md)
+[Names](../README.md#how-to-read-a-tokenizer-name) · [Stable IDs](model-index.md) · [Overview](../reports/linguistic/README.md) · [G2](../reports/linguistic/g2.md) · [Syntax](../reports/linguistic/syntax.md) · [Diagnostics](../reports/linguistic/diagnostics.md) · [Curated gate](../reports/linguistic/gate.md)
 
 The G2 and dependency reports compare **56 configurations**. The first 25 ship with the tokenizer package. The repository also contains 19 experimental controls. Eleven external tokenizers and a second run of Neurograf with the Romanian spelling normalizer complete the comparison. Several references share a vocabulary or produce identical results. The gate and runtime diagnostics focus on the 25 packaged models.
 
@@ -14,7 +14,7 @@ python -m benchmarks.linguistic --models ro70-baseline quota-both-B --check
 python -m benchmarks.linguistic --check
 ```
 
-The first run selects two models. The second runs the 44 local G2 and UD configurations and all 25 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
+The first run selects the released BPE and SuperBPE B · 65% Romanian · digits + hyphens. The second runs the 44 local G2 and UD configurations and all 25 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
 
 To reproduce the external rows, place each pinned tokenizer at `external/<name>/tokenizer.json` according to [external.json](../src/rai_superbpe/external.json), observing the individual licenses. The loader verifies each checksum. The mapped Neurograf row reuses the same file. To regenerate Markdown from existing results, use the second command below.
 

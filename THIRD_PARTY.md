@@ -5,7 +5,7 @@ The primary [license](LICENSE) is Apache 2.0. Preserve the [notice](NOTICE). A G
 | Material | Origin and changes | Terms |
 |---|---|---|
 | RAI controls, split rules, normalization, ChatML template, released BPE, 64k/128k controls and historical recipes | [pax-k/rai](https://github.com/pax-k/rai/tree/16431bd151066d091f3fdf2b36875141c19779f5) and [RAI tokenizer demo](https://huggingface.co/spaces/rai-llm/rai-tokenizer-demo/tree/7ee5d9b55265ee5c731c4edc4888971a9ea621c7). Training and evaluation adapted to one package with new split variants, stage-two learning and streaming. The template is included for reference. | Apache 2.0, Copyright 2026–2027 rai contributors |
-| G2 probes, syntax analysis, baseline models and hardware benchmarks | [ursuciprian/rai-lab](https://github.com/ursuciprian/rai-lab/tree/e4485c861e30e808355e2a3860c5dc68e41a0b99). Extracted fixtures and adapted the harnesses for explicit controls, contextual forms, configuration selection and paired scoring. | [Apache 2.0](data/g2/LICENSE) |
+| G2 probes, syntax analysis, reference models and hardware benchmarks | [ursuciprian/rai-lab](https://github.com/ursuciprian/rai-lab/tree/e4485c861e30e808355e2a3860c5dc68e41a0b99). Extracted fixtures and adapted the harnesses for explicit controls, contextual forms, configuration selection and paired scoring. | [Apache 2.0](data/g2/LICENSE) |
 | RAI108 | [ursuciprian/rai-diacritics-108](https://huggingface.co/datasets/ursuciprian/rai-diacritics-108/tree/373d9a9c518624bf33efd90c04e20ca8c3d2a75f), unchanged [108 examples](data/rai108/test.jsonl). | [Apache 2.0](data/rai108/LICENSE) |
 | Public Wikipedia, books and legal | [RAI held-out sets](https://github.com/pax-k/rai/tree/16431bd151066d091f3fdf2b36875141c19779f5/eval/tokenizer), unchanged. Romanian Wikipedia and Wikisource contributors. [Manifest](data/public/manifest.json) | [CC BY-SA 4.0](data/public/LICENSE) |
 | Romanian Reference Trees | [UD Romanian-RRT](data/ud/README.md), unchanged after decompression. Full acknowledgments in [TREEBANK.md](data/ud/TREEBANK.md). | [CC BY-SA 4.0](data/ud/LICENSE.txt) |
@@ -17,22 +17,22 @@ The tokenizer wheel contains the 25 [primary fits](src/rai_superbpe/models/) and
 
 [external.json](src/rai_superbpe/external.json) records the exact file URLs and SHA-256 digests. The license hints describe metadata at the time of collection. Base-model terms may still apply. The loader reads local Tokenizers JSON only and never executes model repository code. To rerun all rows, obtain each authorized JSON and place it in `external/<key>/tokenizer.json`. No secret or token belongs in Git.
 
-| Key | Identity |
-|---|---|
-| `neurograf-80k` | [Neurograf 160M Base](https://huggingface.co/Neurograf/Neurograf-160M-Base), converted by RAI to a Tokenizers JSON for comparison |
-| `neurograf-80k-mapped` | Same local file with NFC and Romanian cedilla substitution enabled for the probes |
-| `rai-300m-bpe-32k` | [ursuciprian/rai-300m-ro-base](https://huggingface.co/ursuciprian/rai-300m-ro-base), released Wikipedia tokenizer |
-| `llama-3-8b` | [NousResearch/Meta-Llama-3-8B](https://huggingface.co/NousResearch/Meta-Llama-3-8B) |
-| `llama-3.1-128k` | [OpenLLM-Ro/RoLlama3.1-8b-Instruct](https://huggingface.co/OpenLLM-Ro/RoLlama3.1-8b-Instruct) |
-| `gemma-2-256k` | [OpenLLM-Ro/RoGemma2-9b-Instruct](https://huggingface.co/OpenLLM-Ro/RoGemma2-9b-Instruct) |
-| `gemma-3-4b-pt` | [axolotl-mirrors/gemma-3-4b-pt](https://huggingface.co/axolotl-mirrors/gemma-3-4b-pt) |
-| `mistral-tekken-131k` | [mistralai/Mistral-Nemo-Base-2407](https://huggingface.co/mistralai/Mistral-Nemo-Base-2407), Tokenizers export |
-| `qwen2.5-7b` | [Qwen/Qwen2.5-7B](https://huggingface.co/Qwen/Qwen2.5-7B) |
-| `qwen3-152k` | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) |
-| `salamandra-2b-256k` | [BSC-LT/salamandra-2b](https://huggingface.co/BSC-LT/salamandra-2b) |
-| `eurollm-9b` | [utter-project/EuroLLM-9B](https://modelscope.cn/models/utter-project/EuroLLM-9B), ModelScope snapshot |
+| Tokenizer | Stable ID | Identity |
+|---|---|---|
+| Neurograf 80k · original | `neurograf-80k` | [Neurograf 160M Base](https://huggingface.co/Neurograf/Neurograf-160M-Base), converted by RAI to a Tokenizers JSON for comparison |
+| Neurograf 80k · Romanian normalization | `neurograf-80k-mapped` | Same local file with NFC and Romanian cedilla substitution enabled for the probes |
+| RAI Lab 300M · released BPE 32,768 | `rai-300m-bpe-32k` | [ursuciprian/rai-300m-ro-base](https://huggingface.co/ursuciprian/rai-300m-ro-base), released Wikipedia tokenizer |
+| Llama 3 8B | `llama-3-8b` | [NousResearch/Meta-Llama-3-8B](https://huggingface.co/NousResearch/Meta-Llama-3-8B) |
+| RoLlama 3.1 8B · OpenLLM-Ro | `llama-3.1-128k` | [OpenLLM-Ro/RoLlama3.1-8b-Instruct](https://huggingface.co/OpenLLM-Ro/RoLlama3.1-8b-Instruct) |
+| RoGemma 2 9B · OpenLLM-Ro | `gemma-2-256k` | [OpenLLM-Ro/RoGemma2-9b-Instruct](https://huggingface.co/OpenLLM-Ro/RoGemma2-9b-Instruct) |
+| Gemma 3 4B | `gemma-3-4b-pt` | [axolotl-mirrors/gemma-3-4b-pt](https://huggingface.co/axolotl-mirrors/gemma-3-4b-pt) |
+| Mistral Nemo · Tekken | `mistral-tekken-131k` | [mistralai/Mistral-Nemo-Base-2407](https://huggingface.co/mistralai/Mistral-Nemo-Base-2407), Tokenizers export |
+| Qwen 2.5 7B | `qwen2.5-7b` | [Qwen/Qwen2.5-7B](https://huggingface.co/Qwen/Qwen2.5-7B) |
+| Qwen 3 8B | `qwen3-152k` | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) |
+| Salamandra 2B | `salamandra-2b-256k` | [BSC-LT/salamandra-2b](https://huggingface.co/BSC-LT/salamandra-2b) |
+| EuroLLM 9B | `eurollm-9b` | [utter-project/EuroLLM-9B](https://modelscope.cn/models/utter-project/EuroLLM-9B), ModelScope snapshot |
 
-The Llama pair and Qwen pair each yield tied public counts. The two Neurograf policies see pre-normalized public input. The released Lab 32k tokenizer shares all learned IDs and merges with `lab-rowiki-bpe32k`. Its post-processor differs. A row is a configuration, so these ties do not represent independent replications.
+The Llama pair and Qwen pair each yield tied public counts. The two Neurograf policies see pre-normalized public input. The released RAI Lab 300M tokenizer shares all learned IDs and merges with Lab BPE 32,768 · full Wikipedia refit (`lab-rowiki-bpe32k`). Its post-processor differs. A row is a configuration, so these ties do not represent independent replications.
 
 ## Software and research
 

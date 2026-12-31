@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rai_superbpe import EXTERNAL, load, raw_batch
+from rai_superbpe import display_name, EXTERNAL, load, raw_batch
 from rai_superbpe.text import RO_DIACRITICS
 from rai_superbpe.train_bpe import N_SPECIAL
 from .common import ROOT, domains, read
@@ -85,7 +85,7 @@ def make_fixture(external_dir, destination):
     baselines = {}
     for name in BASELINES:
         tok = load(name, external_dir=external_dir)
-        print(f"Counting {name}", flush=True)
+        print(f"Counting {display_name(name)}", flush=True)
         counts, _ = count(tok, data, collapsed, check=False)
         baselines[name] = {"sha256": EXTERNAL[name]["sha256"], "counts": counts}
     fixture = {"normalized_sha256": data_hashes(data), "baselines": baselines}

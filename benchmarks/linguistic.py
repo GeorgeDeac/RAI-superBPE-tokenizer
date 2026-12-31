@@ -4,7 +4,7 @@ from pathlib import Path
 
 from tokenizers import __version__
 
-from rai_superbpe import EXTERNAL, SuperBPE, available, load
+from rai_superbpe import display_name, EXTERNAL, SuperBPE, available, load
 from . import diagnostics, g2, gate, linguistic_report, robustness, syntax
 from .common import ROOT, domains, read, sha, write
 from .public import EXTRA, PATCH, candidate
@@ -38,7 +38,7 @@ def linguistic(names, external_dir):
         tok.encode_special_tokens = True
         probe = results["g2"]["models"][name] = g2.evaluate(tok, probes)
         ud = results["syntax"]["models"][name] = syntax.evaluate(tok, sentences)
-        print(f"{name:28} G2 {probe['overall']['tokens']:5,}   UD {ud['tokens']:8,}", flush=True)
+        print(f"{display_name(name):52} G2 {probe['overall']['tokens']:5,}   UD {ud['tokens']:8,}", flush=True)
     return results
 
 
@@ -75,7 +75,7 @@ def public_checks(names):
         if audit:
             row["stage2"] = audit.result()
         results["diagnostics"]["models"][name] = row
-        print(f"{name:28} {summary['tokens']:10,}   curated gate {summary['pass']}", flush=True)
+        print(f"{display_name(name):52} {summary['tokens']:10,}   curated gate {summary['pass']}", flush=True)
     return results
 
 
@@ -92,7 +92,8 @@ def verify(results, reference=REPORTS):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models", nargs="+", choices=available(), help="Limit to these packaged models")
+    parser.add_argument("--models", nargs="+", choices=available(), metavar="ID",
+                        help="Limit to packaged tokenizer IDs from 'rai-superbpe list'")
     parser.add_argument("--external-dir", type=Path, help="Include pinned external G2 and UD references")
     parser.add_argument("--output", type=Path, default=ROOT / "out/linguistic")
     parser.add_argument("--check", action="store_true", help="Compare selected results to published JSON")

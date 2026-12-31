@@ -15,7 +15,7 @@ import tokenizers
 import torch
 from torch.nn.functional import cross_entropy
 
-from rai_superbpe import MODELS, SuperBPE, raw_batch, runtime
+from rai_superbpe import display_name, MODELS, SuperBPE, raw_batch, runtime
 
 from . import common, model
 from .common import read, report_name, sha, write
@@ -148,6 +148,7 @@ def run(out, name, tok, seed, compose, samples, meta, protocol, device, smoke):
     if tok.get_vocab_size() != config.vocab_size:
         raise ValueError("Proxy requires a 96000-token vocabulary")
     tag = f"{report_name(name)}-{seed}" + ("-composed" if compose else "")
+    run_label = f"{display_name(name)} · {'composed' if compose else 'random'} embeddings · seed {seed}"
     target = out / "proxy" / tag
     target.mkdir(exist_ok=True, parents=True)
     save = target / "model.safetensors"
@@ -168,9 +169,9 @@ def run(out, name, tok, seed, compose, samples, meta, protocol, device, smoke):
         cached = read(result)
         if cached["params"] != params or cached["sha256"] != sha(save):
             raise ValueError(f"Checkpoint or settings changed for {tag}. Choose a new --out directory")
-        print(tag, "verified", flush=True)
+        print(run_label, "verified", flush=True)
         return cached
-    print(tag, "preparing", flush=True)
+    print(run_label, "preparing", flush=True)
     groups = batches(tok, samples, protocol, device)
     torch.manual_seed(seed)
     net = RAILanguageModel(config).to(device)
@@ -194,5 +195,5 @@ def run(out, name, tok, seed, compose, samples, meta, protocol, device, smoke):
     )
     write(result, summary)
     pool = "public_web" if "web" in samples else "public"
-    print(tag, round(elapsed, 2), "s", pool, metrics[pool]["bpb"], "BPB", flush=True)
+    print(run_label, round(elapsed, 2), "s", pool, metrics[pool]["bpb"], "BPB", flush=True)
     return summary

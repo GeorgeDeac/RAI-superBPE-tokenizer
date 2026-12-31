@@ -2,13 +2,19 @@
 
 **Romanian tokenizers for pretraining.** Train a byte-level BPE, learn merges across words, and compare the result against the released RAI tokenizer and multilingual references on identical documents.
 
-[Quick start](#quick-start) · [All 56 results](#all-56-configurations) · [Training](docs/training.md) · [Offline explorer](reports/index.html) · [Evaluation](docs/evaluation.md) · [Model runs](reports/experiments.md) · [Licenses](THIRD_PARTY.md)
+[Quick start](#quick-start) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [All 56 results](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart) · [Training](docs/training.md) · [Offline explorer](reports/index.html) · [Evaluation](docs/evaluation.md) · [Licenses](THIRD_PARTY.md)
 
-**SuperBPE takes the first 12 places by public token count.** On 3,126 complete Romanian documents, **quota A** used the fewest tokens at **2,235,267**, saving **15.73%** against RAI’s released 96k BPE. All twelve SuperBPE configurations use exactly 96,000 entries and round-trip every normalized document.
+**SuperBPE takes the first 12 places by public token count.** All twelve use 96,000 vocabulary entries and decode every normalized document exactly. Three different questions lead to three different choices.
 
-**The default for new experiments is quota B.** It spends just 6,644 more tokens than A across the corpus, keeps all 1,000 ASCII triples intact and saves 410,605 tokens versus the release. Keep the original tokenizer with existing checkpoints. Changing token IDs or boundaries changes what a model reads.
+| Question | Tokenizer | Result |
+|---|---|---|
+| Which uses the fewest tokens on 3,126 Romanian documents? | **SuperBPE A · 65% Romanian · digits + hyphens** | 2,235,267 tokens, 15.73% fewer than the released BPE |
+| Which does `load()` use for new experiments? | **SuperBPE B · 65% Romanian · digits + hyphens** | 15.48% fewer tokens and all 1,000 three-digit strings intact |
+| Which gave the lowest mean loss in the small model experiment? | **SuperBPE C · 65% Romanian · standard** | 2.7518 bits per byte over two seeds with random embeddings |
 
-![Real token boundaries for a Romanian sentence across the released BPE, improved BPE and SuperBPE](reports/figures/segmentation.svg)
+The default spends 6,644 more tokens than the compression leader across the full corpus and saves 410,605 against the released tokenizer. Keep the original tokenizer with existing checkpoints. Changing token IDs or boundaries changes what a model reads.
+
+![Romanian token boundaries under the released BPE, the 65% Romanian BPE and SuperBPE B](reports/figures/segmentation.svg)
 
 ## Quick start
 
@@ -21,16 +27,16 @@ rai-superbpe compare "Și-a luat o carte de la bibliotecă în 2026."
 ```
 
 ```python
-from rai_superbpe import load, raw_batch
+from rai_superbpe import display_name, load, raw_batch
 
 text = "Și-a luat o carte de la bibliotecă în 2026."
 for name in ["ro70-baseline", "quota-both", "quota-both-B"]:
     tok = load(name)
     ids = raw_batch(tok, [text])[0]
     assert tok.decode(ids) == text
-    print(name, len(ids))  # 15, 12, 9
+    print(display_name(name), len(ids))  # 15, 12, 9
 
-tok = load()  # quota-both-B
+tok = load()  # SuperBPE B · 65% Romanian · digits + hyphens
 prompt = tok.stream("Am plecat de")
 previous = prompt.ids
 delta = prompt.append(" la școală.")
@@ -39,6 +45,81 @@ assert previous == prompt.ids == tok.raw_batch(["Am plecat de la școală."])[0]
 ```
 
 Use `raw_batch` or a stream for user text. They keep literal strings like `<|im_end|>` out of the control vocabulary. Use `tok.encode` for trusted templates and character offsets. See the [runtime guide](docs/runtime.md) for ChatML, reasoning, tools, KV updates, embedding initialization and alignment.
+
+## How to read a tokenizer name
+
+Read **SuperBPE B · 65% Romanian · digits + hyphens** from left to right. **SuperBPE B** specifies the algorithm and how it spends its vocabulary. **65% Romanian** describes the text used to learn the tokenizer. **Digits + hyphens** describes how the first stage divides text before learning merges. The same three fields appear in the plots, tables, command line and [offline explorer](reports/index.html).
+
+### What the algorithm and letter mean
+
+**BPE** stands for byte pair encoding. The tokenizer normalizes text, splits it into pieces, represents each piece as bytes and repeatedly merges frequent adjacent pairs within a piece. The released RAI tokenizer is **BPE 96k (released) · 70% Romanian · standard**. It is the reference for the “Saved” column.
+
+**SuperBPE** adds a second learning stage. We keep the beginning of a trained BPE vocabulary and expand each discarded ID back into its constituent pieces. The second stage learns new adjacent pairs within each document, now allowing merges across spaces. Frequent Romanian expressions such as ` de la` and ` a fost` can become single tokens. Some entries capture parts of words or repeated whitespace. Counting every new entry as a whole phrase would overstate the effect.
+
+| Tokenizer | First-stage entries retained | Second-stage entries learned | Final vocabulary |
+|---|---:|---:|---:|
+| BPE 96k | 96,000 | 0 | 96,000 |
+| SuperBPE A | 64,000 | 32,000 | 96,000 |
+| SuperBPE B | 80,000 | 16,000 | 96,000 |
+| SuperBPE C | 88,000 | 8,000 | 96,000 |
+
+The letters describe allocations. SuperBPE A has the most room for new merges. SuperBPE C retains the most first-stage spellings. All four include 128 reserved controls and a complete alphabet of 256 byte symbols within the first-stage count. The letter tells you nothing about a run's seed or its ranking.
+
+### What “quota” meant in earlier figures
+
+`quota` is the saved recipe ID for a **training sample**. “Quota BPE” meant ordinary BPE trained on the **65% Romanian** mix. The same mix trained six SuperBPE tokenizers. The percentages count **Unicode characters** in the tokenizer's training data. They do not reserve vocabulary slots, specify the language-model training mix or describe the evaluation corpus.
+
+| Displayed mix | Recipe ID | How the sample was built |
+|---|---|---|
+| **65% Romanian** | `quota` | Target 65% Romanian web, 20% educational English, 10% code and 5% maths. Deduplicate, screen for overlap and interleave sources to meet the targets. 515,238 documents. |
+| **70% Romanian** | `ro70` | Target 70% Romanian web and 30% other text. In source order, English and code filled the other share at approximately 13.64% and 16.36% of the total before any maths was reached. 506,014 documents. |
+| **47.5% Romanian** | `ro48` | Historical BPE comparison. The rounded ID refers to a 47.5% Romanian target. |
+
+Changing the mix also changes document selection and filtering. To isolate the effect of SuperBPE, compare it with its **parent** BPE trained on the same sample with the same split rules. To measure the total change from today's release, compare with the released BPE. [Source counts](reports/context/mixtures.json) · [65% sample manifest](reports/context/quota.json) · [Sampling procedure](docs/training.md#rebuild-the-original-document-mixtures)
+
+### What the split rules allow
+
+These are boundaries **before** the first BPE merges. A piece can still become several token IDs. NFC normalization and conversion of Romanian cedillas (`ş ţ` → `ș ț`) apply to all these fits. They preserve case and leave missing diacritics alone.
+
+| Split rules | ID fragment | `2026` before BPE | `mi-a` before BPE |
+|---|---|---|---|
+| standard | `baseline` | `2` + `0` + `2` + `6` | `mi` + `-a` |
+| digits | `digits` | `202` + `6` | `mi` + `-a` |
+| hyphens | `hyphen` | `2` + `0` + `2` + `6` | `mi-a` |
+| digits + hyphens | `both` | `202` + `6` | `mi-a` |
+
+Digit grouping takes up to three Unicode numeric characters from left to right. Hyphen joining allows letter runs linked by an ASCII hyphen. The BPE study tries all four rules. The SuperBPE study uses **standard** and **digits + hyphens** for each mix and each letter, giving 2 × 2 × 3 = 12 tokenizers.
+
+### Matching old files to the new names
+
+The CLI and Python APIs accept stable IDs. Use `rai-superbpe list` to see package names alongside them, `rai-superbpe list --ids-only` for scripts or `display_name(id)` in a notebook. The [complete index](docs/model-index.md) maps all 56 configurations and the archived training runs.
+
+| Saved ID or run key | Name in figures and tables | Interpretation |
+|---|---|---|
+| `ro70-baseline` | BPE 96k (released) · 70% Romanian · standard | Released reference |
+| `quota-both` | BPE 96k · 65% Romanian · digits + hyphens | Parent of the default SuperBPE |
+| `quota-both-B` | SuperBPE B · 65% Romanian · digits + hyphens | Default for new experiments |
+| `quota-baseline-C` | SuperBPE C · 65% Romanian · standard | `baseline` identifies the split rule even on a SuperBPE run |
+| `quota-both-B-composed` | SuperBPE B · 65% Romanian · digits + hyphens | Same tokenizer, composed model embeddings |
+
+Archived model runs sometimes append `-BPE` to a parent ID. For example, `quota-both-BPE` used `quota-both`. The suffix `-composed` identifies a language-model initialization. Use the underlying tokenizer ID with `load()`. [How to read the loss chart](#how-to-read-the-loss-chart) explains why one tokenizer can have two rows.
+
+The [original experiment records](reports/experiment/) keep their original keys and field values for reproducibility. In the archived `summary.json`, `group` identifies the training mix, `rule` the first-stage split, and `label` the BPE parent or SuperBPE allocation. In the [joined metrics](reports/metrics.json), `label` gives the complete display name.
+
+### What the other names in the ranking mean
+
+The 56 configurations are **25 packaged tokenizers**, **19 historical controls** and **12 external configurations**. The first 44 work offline from this checkout. Only the 25 packaged tokenizers ship in the Python wheel.
+
+| Label | What to compare |
+|---|---|
+| BPE 64k, 96k or 128k | The number is the vocabulary size. Match the training mix and split rules to compare sizes. The released 96k tokenizer is also the standard 70% Romanian parent. |
+| Early BPE | Earlier RAI fits used about 137 million characters. Keep them separate from the later fits on about two billion characters, even at the same vocabulary size. |
+| Pilot BPE | The eight Wikipedia pilots tested four split rules at 32k and 96k. The samples differ between sizes. Compare rules within a size. |
+| Lab BPE and Lab Unigram | Romanian Wikipedia experiments. “5% stripped copies” means extra training examples with diacritics removed. “Full Wikipedia refit” identifies a separate reproduction of the tokenizer used by RAI Lab 300M. |
+| Neurograf 80k | “Original” and “Romanian normalization” use the same tokenizer file. The second applies NFC and cedilla mapping. They tie on the already normalized public corpus. |
+| External model names | A suffix such as 8B in Llama 3 8B describes the source model size. Read the **Vocab** column for the tokenizer size. These rows compare tokenizers without running the source language models. |
+
+[Historical controls](data/controls/README.md) · [Sources and aliases](THIRD_PARTY.md) · [Earlier language-model results](reports/context/README.md)
 
 ## The compression leaderboard
 
@@ -49,17 +130,17 @@ Each model sees 2,759 Wikipedia articles, 235 book documents and 132 legal docum
 <!-- short -->
 | Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | B/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **SuperBPE A · quota** | 96,000 | 2,235,267 | 1.396 | 5.22 | 183.4 | 1.107 | 24 | +15.73% | 0 |
-| **SuperBPE B · quota** | 96,000 | 2,241,911 | 1.400 | 5.21 | 182.8 | 1.121 | 24 | +15.48% | 0 |
-| SuperBPE C · quota | 96,000 | 2,269,227 | 1.417 | 5.14 | 180.6 | 1.128 | 24 | +14.45% | 0 |
-| Quota BPE · both | 96,000 | 2,531,339 | 1.581 | 4.61 | 161.9 | 1.263 | 28 | +4.57% | 0 |
-| RO70 BPE · both | 96,000 | 2,538,805 | 1.586 | 4.60 | 161.5 | 1.254 | 28 | +4.29% | 0 |
-| RAI 128k · RO70 | 128,000 | 2,595,127 | 1.621 | 4.50 | 157.9 | 1.253 | 28 | +2.16% | 0 |
-| RAI 96k · released | 96,000 | 2,652,516 | 1.657 | 4.40 | 154.5 | 1.278 | 29 | +0.00% | 0 |
-| RAI 64k · RO70 | 64,000 | 2,751,987 | 1.719 | 4.24 | 148.9 | 1.335 | 30 | -3.75% | 0 |
+| **SuperBPE A · 65% Romanian · digits + hyphens** | 96,000 | 2,235,267 | 1.396 | 5.22 | 183.4 | 1.107 | 24 | +15.73% | 0 |
+| **SuperBPE B · 65% Romanian · digits + hyphens** | 96,000 | 2,241,911 | 1.400 | 5.21 | 182.8 | 1.121 | 24 | +15.48% | 0 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 96,000 | 2,269,227 | 1.417 | 5.14 | 180.6 | 1.128 | 24 | +14.45% | 0 |
+| BPE 96k · 65% Romanian · digits + hyphens | 96,000 | 2,531,339 | 1.581 | 4.61 | 161.9 | 1.263 | 28 | +4.57% | 0 |
+| BPE 96k · 70% Romanian · digits + hyphens | 96,000 | 2,538,805 | 1.586 | 4.60 | 161.5 | 1.254 | 28 | +4.29% | 0 |
+| BPE 128k · 70% Romanian · standard | 128,000 | 2,595,127 | 1.621 | 4.50 | 157.9 | 1.253 | 28 | +2.16% | 0 |
+| BPE 96k (released) · 70% Romanian · standard | 96,000 | 2,652,516 | 1.657 | 4.40 | 154.5 | 1.278 | 29 | +0.00% | 0 |
+| BPE 64k · 70% Romanian · standard | 64,000 | 2,751,987 | 1.719 | 4.24 | 148.9 | 1.335 | 30 | -3.75% | 0 |
 | Salamandra 2B | 256,000 | 3,032,028 | 1.894 | 3.85 | 135.2 | 1.607 | 35 | -14.31% | 0 |
-| Neurograf 80k | 80,192 | 3,189,656 | 1.992 | 3.66 | 128.5 | 1.301 | 28 | -20.25% | 0 |
-| RAI Lab 300M | 32,768 | 3,359,883 | 2.098 | 3.47 | 122.0 | 1.543 | 32 | -26.67% | 0 |
+| Neurograf 80k · original | 80,192 | 3,189,656 | 1.992 | 3.66 | 128.5 | 1.301 | 28 | -20.25% | 0 |
+| RAI Lab 300M · released BPE 32,768 | 32,768 | 3,359,883 | 2.098 | 3.47 | 122.0 | 1.543 | 32 | -26.67% | 0 |
 | Gemma 3 4B | 262,145 | 3,469,751 | 2.167 | 3.36 | 118.1 | 1.864 | 41 | -30.81% | 0 |
 | EuroLLM 9B | 128,000 | 3,469,953 | 2.167 | 3.36 | 118.1 | 1.822 | 40 | -30.82% | 0 |
 | Mistral Nemo · Tekken | 131,072 | 3,516,480 | 2.196 | 3.32 | 116.6 | 1.930 | 43 | -32.57% | 0 |
@@ -67,7 +148,20 @@ Each model sees 2,759 Wikipedia articles, 235 book documents and 132 legal docum
 | Qwen 3 8B | 151,669 | 3,931,456 | 2.455 | 2.97 | 104.3 | 2.247 | 49 | -48.22% | 0 |
 <!-- /short -->
 
-**Reading the columns** · IDs/word is fertility. B/ID is UTF-8 bytes per ID. W256 estimates words covered by 256 tokens. G2 is fertility on an independent set of 24 Romanian paragraphs. P99 measures dependency distance in tokens on Romanian RRT. Saved is the change against the released 96k tokenizer. Lossy docs counts full-document decoding failures. [Metric definitions](docs/evaluation.md)
+### Reading the columns
+
+| Column | Meaning | Example for SuperBPE B · 65% Romanian · digits + hyphens |
+|---|---|---|
+| **Vocab** and **Public IDs** | Vocab counts available entries. Public IDs counts every token emitted across the documents, including repetitions. | 96,000 entries produced 2,241,911 IDs. |
+| **IDs/word** ↓ | Fertility divides the pooled token count by the pooled whitespace word count. | 2,241,911 / 1,601,151 ≈ 1.400 tokens per word. |
+| **B/ID** ↑ | UTF-8 bytes of normalized input per emitted ID. | 11,670,415 / 2,241,911 ≈ 5.21 bytes per token. |
+| **W256** ↑ | Estimated words in 256 tokens, calculated as 256 divided by unrounded fertility. Real windows vary by text. | About 183 words versus 155 for the released BPE. |
+| **G2** ↓ | Tokens per word on 24 paragraphs across news, administration, forums and literature. | 789 IDs for 704 words, or 1.121 IDs per word. |
+| **P99** ↓ | The 99th percentile of syntactic dependency distances in the Romanian Reference Trees corpus. Distance spans the first token of the earlier word to the last token of the later one. | 24 tokens. This describes local coverage without testing attention quality. |
+| **Saved** | `100 × (1 − candidate IDs / released IDs)`. Negative values mean the sequence grew. | 15.48% fewer IDs than the release's 2,652,516. |
+| **Lossy docs** | Count of documents whose decoded text differs from the normalized input. Check this before interpreting a low token count. | 0 failures across all 3,126 documents. |
+
+The arrows show which direction means shorter text or greater coverage. The ratios depend on document lengths and whitespace. The [evaluation guide](docs/evaluation.md#evidence-and-definitions) gives the exact sampling and integrity checks.
 
 ### All 56 configurations
 
@@ -77,91 +171,94 @@ Each model sees 2,759 Wikipedia articles, 235 book documents and 132 legal docum
 <!-- all -->
 | Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | B/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`quota-both-A`** | 96,000 | 2,235,267 | 1.396 | 5.22 | 183.4 | 1.107 | 24 | +15.73% | 0 |
-| `ro70-both-A` | 96,000 | 2,239,366 | 1.399 | 5.21 | 183.0 | 1.102 | 23 | +15.58% | 0 |
-| **`quota-both-B`** | 96,000 | 2,241,911 | 1.400 | 5.21 | 182.8 | 1.121 | 24 | +15.48% | 0 |
-| `ro70-both-B` | 96,000 | 2,242,420 | 1.401 | 5.20 | 182.8 | 1.112 | 24 | +15.46% | 0 |
-| `quota-both-C` | 96,000 | 2,269,227 | 1.417 | 5.14 | 180.6 | 1.128 | 24 | +14.45% | 0 |
-| `ro70-both-C` | 96,000 | 2,271,295 | 1.419 | 5.14 | 180.5 | 1.118 | 24 | +14.37% | 0 |
-| `quota-baseline-A` | 96,000 | 2,332,905 | 1.457 | 5.00 | 175.7 | 1.125 | 24 | +12.05% | 0 |
-| `ro70-baseline-A` | 96,000 | 2,336,254 | 1.459 | 5.00 | 175.4 | 1.121 | 24 | +11.92% | 0 |
-| `ro70-baseline-B` | 96,000 | 2,341,885 | 1.463 | 4.98 | 175.0 | 1.133 | 24 | +11.71% | 0 |
-| `quota-baseline-B` | 96,000 | 2,342,521 | 1.463 | 4.98 | 175.0 | 1.136 | 24 | +11.69% | 0 |
-| `quota-baseline-C` | 96,000 | 2,371,093 | 1.481 | 4.92 | 172.9 | 1.142 | 25 | +10.61% | 0 |
-| `ro70-baseline-C` | 96,000 | 2,373,149 | 1.482 | 4.92 | 172.7 | 1.136 | 25 | +10.53% | 0 |
-| `quota-both` | 96,000 | 2,531,339 | 1.581 | 4.61 | 161.9 | 1.263 | 28 | +4.57% | 0 |
-| `ro70-both` | 96,000 | 2,538,805 | 1.586 | 4.60 | 161.5 | 1.254 | 28 | +4.29% | 0 |
-| `quota-digits` | 96,000 | 2,547,233 | 1.591 | 4.58 | 160.9 | 1.268 | 28 | +3.97% | 0 |
-| `ro70-digits` | 96,000 | 2,554,769 | 1.596 | 4.57 | 160.4 | 1.261 | 28 | +3.69% | 0 |
-| `bpe-128k-ro70` | 128,000 | 2,595,127 | 1.621 | 4.50 | 157.9 | 1.253 | 28 | +2.16% | 0 |
-| `bpe-128k-ro48` | 128,000 | 2,608,362 | 1.629 | 4.47 | 157.1 | 1.274 | 29 | +1.66% | 0 |
-| `early-bpe-128k-ro70` | 128,000 | 2,620,677 | 1.637 | 4.45 | 156.4 | 1.257 | 28 | +1.20% | 0 |
-| `quota-hyphen` | 96,000 | 2,629,904 | 1.643 | 4.44 | 155.9 | 1.277 | 29 | +0.85% | 0 |
-| `ro70-hyphen` | 96,000 | 2,636,909 | 1.647 | 4.43 | 155.4 | 1.271 | 29 | +0.59% | 0 |
-| `early-bpe-128k-ro48` | 128,000 | 2,644,439 | 1.652 | 4.41 | 155.0 | 1.278 | 29 | +0.30% | 0 |
-| `quota-baseline` | 96,000 | 2,645,566 | 1.652 | 4.41 | 154.9 | 1.283 | 29 | +0.26% | 0 |
-| `ro70-baseline` | 96,000 | 2,652,516 | 1.657 | 4.40 | 154.5 | 1.278 | 29 | +0.00% | 0 |
-| `bpe-96k-ro48` | 96,000 | 2,670,829 | 1.668 | 4.37 | 153.5 | 1.308 | 29 | -0.69% | 0 |
-| `early-bpe-96k-ro70` | 96,000 | 2,675,336 | 1.671 | 4.36 | 153.2 | 1.290 | 29 | -0.86% | 0 |
-| `early-bpe-96k-ro48` | 96,000 | 2,705,268 | 1.690 | 4.31 | 151.5 | 1.312 | 30 | -1.99% | 0 |
-| `bpe-64k-ro70` | 64,000 | 2,751,987 | 1.719 | 4.24 | 148.9 | 1.335 | 30 | -3.75% | 0 |
-| `early-bpe-64k-ro70` | 64,000 | 2,770,865 | 1.731 | 4.21 | 147.9 | 1.338 | 30 | -4.46% | 0 |
-| `bpe-64k-ro48` | 64,000 | 2,777,941 | 1.735 | 4.20 | 147.6 | 1.362 | 31 | -4.73% | 0 |
-| `early-bpe-64k-ro48` | 64,000 | 2,808,976 | 1.754 | 4.15 | 145.9 | 1.372 | 31 | -5.90% | 0 |
-| `salamandra-2b-256k` | 256,000 | 3,032,028 | 1.894 | 3.85 | 135.2 | 1.607 | 35 | -14.31% | 0 |
-| `pilot-96k-both` | 96,000 | 3,080,807 | 1.924 | 3.79 | 133.0 | 1.342 | 28 | -16.15% | 0 |
-| `pilot-96k-digits` | 96,000 | 3,096,415 | 1.934 | 3.77 | 132.4 | 1.347 | 29 | -16.74% | 0 |
-| `lab-bpe-64k-aug5` | 64,512 | 3,173,031 | 1.982 | 3.68 | 129.2 | 1.411 | 30 | -19.62% | 0 |
-| `pilot-96k-hyphen` | 96,000 | 3,179,953 | 1.986 | 3.67 | 128.9 | 1.357 | 29 | -19.88% | 0 |
-| `neurograf-80k` | 80,192 | 3,189,656 | 1.992 | 3.66 | 128.5 | 1.301 | 28 | -20.25% | 0 |
-| `neurograf-80k-mapped` | 80,192 | 3,189,656 | 1.992 | 3.66 | 128.5 | 1.301 | 28 | -20.25% | 0 |
-| `pilot-96k-baseline` | 96,000 | 3,195,479 | 1.996 | 3.65 | 128.3 | 1.359 | 29 | -20.47% | 0 |
-| `lab-unigram-32k-aug5` | 32,768 | 3,358,385 | 2.097 | 3.48 | 122.1 | 1.621 | 34 | -26.61% | 332 |
-| `lab-rowiki-bpe32k` | 32,768 | 3,359,883 | 2.098 | 3.47 | 122.0 | 1.543 | 32 | -26.67% | 0 |
-| `rai-300m-bpe-32k` | 32,768 | 3,359,883 | 2.098 | 3.47 | 122.0 | 1.543 | 32 | -26.67% | 0 |
-| `lab-bpe-32k-noaug` | 32,768 | 3,360,855 | 2.099 | 3.47 | 122.0 | 1.544 | 32 | -26.70% | 0 |
-| `lab-bpe-32k-aug5` | 32,768 | 3,363,326 | 2.101 | 3.47 | 121.9 | 1.546 | 32 | -26.80% | 0 |
-| `pilot-32k-both` | 32,000 | 3,378,168 | 2.110 | 3.45 | 121.3 | 1.544 | 32 | -27.36% | 0 |
-| `gemma-2-256k` | 256,000 | 3,378,865 | 2.110 | 3.45 | 121.3 | 1.834 | 40 | -27.38% | 0 |
-| `pilot-32k-digits` | 32,000 | 3,390,441 | 2.118 | 3.44 | 120.9 | 1.546 | 32 | -27.82% | 0 |
-| `gemma-3-4b-pt` | 262,145 | 3,469,751 | 2.167 | 3.36 | 118.1 | 1.864 | 41 | -30.81% | 0 |
-| `eurollm-9b` | 128,000 | 3,469,953 | 2.167 | 3.36 | 118.1 | 1.822 | 40 | -30.82% | 0 |
-| `pilot-32k-hyphen` | 32,000 | 3,470,240 | 2.167 | 3.36 | 118.1 | 1.555 | 33 | -30.83% | 0 |
-| `pilot-32k-baseline` | 32,000 | 3,482,555 | 2.175 | 3.35 | 117.7 | 1.558 | 33 | -31.29% | 0 |
-| `mistral-tekken-131k` | 131,072 | 3,516,480 | 2.196 | 3.32 | 116.6 | 1.930 | 43 | -32.57% | 0 |
-| `llama-3-8b` | 128,256 | 3,817,562 | 2.384 | 3.06 | 107.4 | 2.226 | 49 | -43.92% | 0 |
-| `llama-3.1-128k` | 128,256 | 3,817,562 | 2.384 | 3.06 | 107.4 | 2.226 | 49 | -43.92% | 0 |
-| `qwen2.5-7b` | 151,665 | 3,931,456 | 2.455 | 2.97 | 104.3 | 2.247 | 49 | -48.22% | 0 |
-| `qwen3-152k` | 151,669 | 3,931,456 | 2.455 | 2.97 | 104.3 | 2.247 | 49 | -48.22% | 0 |
+| **SuperBPE A · 65% Romanian · digits + hyphens** | 96,000 | 2,235,267 | 1.396 | 5.22 | 183.4 | 1.107 | 24 | +15.73% | 0 |
+| SuperBPE A · 70% Romanian · digits + hyphens | 96,000 | 2,239,366 | 1.399 | 5.21 | 183.0 | 1.102 | 23 | +15.58% | 0 |
+| **SuperBPE B · 65% Romanian · digits + hyphens** | 96,000 | 2,241,911 | 1.400 | 5.21 | 182.8 | 1.121 | 24 | +15.48% | 0 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 96,000 | 2,242,420 | 1.401 | 5.20 | 182.8 | 1.112 | 24 | +15.46% | 0 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 96,000 | 2,269,227 | 1.417 | 5.14 | 180.6 | 1.128 | 24 | +14.45% | 0 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 96,000 | 2,271,295 | 1.419 | 5.14 | 180.5 | 1.118 | 24 | +14.37% | 0 |
+| SuperBPE A · 65% Romanian · standard | 96,000 | 2,332,905 | 1.457 | 5.00 | 175.7 | 1.125 | 24 | +12.05% | 0 |
+| SuperBPE A · 70% Romanian · standard | 96,000 | 2,336,254 | 1.459 | 5.00 | 175.4 | 1.121 | 24 | +11.92% | 0 |
+| SuperBPE B · 70% Romanian · standard | 96,000 | 2,341,885 | 1.463 | 4.98 | 175.0 | 1.133 | 24 | +11.71% | 0 |
+| SuperBPE B · 65% Romanian · standard | 96,000 | 2,342,521 | 1.463 | 4.98 | 175.0 | 1.136 | 24 | +11.69% | 0 |
+| SuperBPE C · 65% Romanian · standard | 96,000 | 2,371,093 | 1.481 | 4.92 | 172.9 | 1.142 | 25 | +10.61% | 0 |
+| SuperBPE C · 70% Romanian · standard | 96,000 | 2,373,149 | 1.482 | 4.92 | 172.7 | 1.136 | 25 | +10.53% | 0 |
+| BPE 96k · 65% Romanian · digits + hyphens | 96,000 | 2,531,339 | 1.581 | 4.61 | 161.9 | 1.263 | 28 | +4.57% | 0 |
+| BPE 96k · 70% Romanian · digits + hyphens | 96,000 | 2,538,805 | 1.586 | 4.60 | 161.5 | 1.254 | 28 | +4.29% | 0 |
+| BPE 96k · 65% Romanian · digits | 96,000 | 2,547,233 | 1.591 | 4.58 | 160.9 | 1.268 | 28 | +3.97% | 0 |
+| BPE 96k · 70% Romanian · digits | 96,000 | 2,554,769 | 1.596 | 4.57 | 160.4 | 1.261 | 28 | +3.69% | 0 |
+| BPE 128k · 70% Romanian · standard | 128,000 | 2,595,127 | 1.621 | 4.50 | 157.9 | 1.253 | 28 | +2.16% | 0 |
+| BPE 128k · 47.5% Romanian · standard | 128,000 | 2,608,362 | 1.629 | 4.47 | 157.1 | 1.274 | 29 | +1.66% | 0 |
+| Early BPE 128k · 70% Romanian · standard | 128,000 | 2,620,677 | 1.637 | 4.45 | 156.4 | 1.257 | 28 | +1.20% | 0 |
+| BPE 96k · 65% Romanian · hyphens | 96,000 | 2,629,904 | 1.643 | 4.44 | 155.9 | 1.277 | 29 | +0.85% | 0 |
+| BPE 96k · 70% Romanian · hyphens | 96,000 | 2,636,909 | 1.647 | 4.43 | 155.4 | 1.271 | 29 | +0.59% | 0 |
+| Early BPE 128k · 47.5% Romanian · standard | 128,000 | 2,644,439 | 1.652 | 4.41 | 155.0 | 1.278 | 29 | +0.30% | 0 |
+| BPE 96k · 65% Romanian · standard | 96,000 | 2,645,566 | 1.652 | 4.41 | 154.9 | 1.283 | 29 | +0.26% | 0 |
+| BPE 96k (released) · 70% Romanian · standard | 96,000 | 2,652,516 | 1.657 | 4.40 | 154.5 | 1.278 | 29 | +0.00% | 0 |
+| BPE 96k · 47.5% Romanian · standard | 96,000 | 2,670,829 | 1.668 | 4.37 | 153.5 | 1.308 | 29 | -0.69% | 0 |
+| Early BPE 96k · 70% Romanian · standard | 96,000 | 2,675,336 | 1.671 | 4.36 | 153.2 | 1.290 | 29 | -0.86% | 0 |
+| Early BPE 96k · 47.5% Romanian · standard | 96,000 | 2,705,268 | 1.690 | 4.31 | 151.5 | 1.312 | 30 | -1.99% | 0 |
+| BPE 64k · 70% Romanian · standard | 64,000 | 2,751,987 | 1.719 | 4.24 | 148.9 | 1.335 | 30 | -3.75% | 0 |
+| Early BPE 64k · 70% Romanian · standard | 64,000 | 2,770,865 | 1.731 | 4.21 | 147.9 | 1.338 | 30 | -4.46% | 0 |
+| BPE 64k · 47.5% Romanian · standard | 64,000 | 2,777,941 | 1.735 | 4.20 | 147.6 | 1.362 | 31 | -4.73% | 0 |
+| Early BPE 64k · 47.5% Romanian · standard | 64,000 | 2,808,976 | 1.754 | 4.15 | 145.9 | 1.372 | 31 | -5.90% | 0 |
+| Salamandra 2B | 256,000 | 3,032,028 | 1.894 | 3.85 | 135.2 | 1.607 | 35 | -14.31% | 0 |
+| Pilot BPE 96k · Wikipedia · digits + hyphens | 96,000 | 3,080,807 | 1.924 | 3.79 | 133.0 | 1.342 | 28 | -16.15% | 0 |
+| Pilot BPE 96k · Wikipedia · digits | 96,000 | 3,096,415 | 1.934 | 3.77 | 132.4 | 1.347 | 29 | -16.74% | 0 |
+| Lab BPE 64,512 · 5% stripped copies | 64,512 | 3,173,031 | 1.982 | 3.68 | 129.2 | 1.411 | 30 | -19.62% | 0 |
+| Pilot BPE 96k · Wikipedia · hyphens | 96,000 | 3,179,953 | 1.986 | 3.67 | 128.9 | 1.357 | 29 | -19.88% | 0 |
+| Neurograf 80k · original | 80,192 | 3,189,656 | 1.992 | 3.66 | 128.5 | 1.301 | 28 | -20.25% | 0 |
+| Neurograf 80k · Romanian normalization | 80,192 | 3,189,656 | 1.992 | 3.66 | 128.5 | 1.301 | 28 | -20.25% | 0 |
+| Pilot BPE 96k · Wikipedia · standard | 96,000 | 3,195,479 | 1.996 | 3.65 | 128.3 | 1.359 | 29 | -20.47% | 0 |
+| Lab Unigram 32,768 · 5% stripped copies | 32,768 | 3,358,385 | 2.097 | 3.48 | 122.1 | 1.621 | 34 | -26.61% | 332 |
+| Lab BPE 32,768 · full Wikipedia refit | 32,768 | 3,359,883 | 2.098 | 3.47 | 122.0 | 1.543 | 32 | -26.67% | 0 |
+| RAI Lab 300M · released BPE 32,768 | 32,768 | 3,359,883 | 2.098 | 3.47 | 122.0 | 1.543 | 32 | -26.67% | 0 |
+| Lab BPE 32,768 · no augmentation | 32,768 | 3,360,855 | 2.099 | 3.47 | 122.0 | 1.544 | 32 | -26.70% | 0 |
+| Lab BPE 32,768 · 5% stripped copies | 32,768 | 3,363,326 | 2.101 | 3.47 | 121.9 | 1.546 | 32 | -26.80% | 0 |
+| Pilot BPE 32k · Wikipedia · digits + hyphens | 32,000 | 3,378,168 | 2.110 | 3.45 | 121.3 | 1.544 | 32 | -27.36% | 0 |
+| RoGemma 2 9B · OpenLLM-Ro | 256,000 | 3,378,865 | 2.110 | 3.45 | 121.3 | 1.834 | 40 | -27.38% | 0 |
+| Pilot BPE 32k · Wikipedia · digits | 32,000 | 3,390,441 | 2.118 | 3.44 | 120.9 | 1.546 | 32 | -27.82% | 0 |
+| Gemma 3 4B | 262,145 | 3,469,751 | 2.167 | 3.36 | 118.1 | 1.864 | 41 | -30.81% | 0 |
+| EuroLLM 9B | 128,000 | 3,469,953 | 2.167 | 3.36 | 118.1 | 1.822 | 40 | -30.82% | 0 |
+| Pilot BPE 32k · Wikipedia · hyphens | 32,000 | 3,470,240 | 2.167 | 3.36 | 118.1 | 1.555 | 33 | -30.83% | 0 |
+| Pilot BPE 32k · Wikipedia · standard | 32,000 | 3,482,555 | 2.175 | 3.35 | 117.7 | 1.558 | 33 | -31.29% | 0 |
+| Mistral Nemo · Tekken | 131,072 | 3,516,480 | 2.196 | 3.32 | 116.6 | 1.930 | 43 | -32.57% | 0 |
+| Llama 3 8B | 128,256 | 3,817,562 | 2.384 | 3.06 | 107.4 | 2.226 | 49 | -43.92% | 0 |
+| RoLlama 3.1 8B · OpenLLM-Ro | 128,256 | 3,817,562 | 2.384 | 3.06 | 107.4 | 2.226 | 49 | -43.92% | 0 |
+| Qwen 2.5 7B | 151,665 | 3,931,456 | 2.455 | 2.97 | 104.3 | 2.247 | 49 | -48.22% | 0 |
+| Qwen 3 8B | 151,669 | 3,931,456 | 2.455 | 2.97 | 104.3 | 2.247 | 49 | -48.22% | 0 |
 <!-- /all -->
 
-The 56 configurations include shared vocabularies and a second normalization policy for Neurograf. The lab Unigram fit has no complete byte fallback and fails on 332 public documents. Its length is not a lossless compression result. [Sources and aliases](THIRD_PARTY.md)
+Some configurations share vocabularies. Lab Unigram 32,768 lacks complete byte fallback and fails on 332 public documents. Its length is not a lossless compression result. [Sources and aliases](THIRD_PARTY.md)
 
 </details>
 
 To filter, sort or compare two models, open [reports/index.html](reports/index.html) locally after cloning. The page embeds the measurements and works without a server. [Machine-readable metrics](reports/metrics.json) · [Per-document counts and ID hashes](reports/public.json)
 
-The [Romanian spelling table](reports/comparison.md#rai108-and-romanian-spelling) also compares all 56 configurations on 108 questions with and without diacritics. Quota B uses 3,340 and 3,398 tokens respectively, compared with 4,127 and 4,146 for the released BPE.
+The [Romanian spelling table](reports/comparison.md#rai108-and-romanian-spelling) also compares all 56 configurations on 108 passage and question pairs with and without diacritics. SuperBPE B · 65% Romanian · digits + hyphens uses 3,340 and 3,398 tokens respectively, compared with 4,127 and 4,146 for the released BPE. These are input lengths. The benchmark never scores the answers.
 
 ## Choosing a 96k tokenizer
 
-| Quota family | First stage | Added rules | Public tokens | Saved vs release | Triples / 1,000 | Public docs longer than parent |
-|---|---:|---:|---:|---:|---:|---:|
-| `quota-both` | 96k | 0 | 2,531,339 | 4.57% | 1,000 | — |
-| `quota-both-A` | 64k | 32k | **2,235,267** | **15.73%** | 798 | 174 |
-| **`quota-both-B`** | 80k | 16k | **2,241,911** | **15.48%** | **1,000** | 96 |
-| `quota-both-C` | 88k | 8k | 2,269,227 | 14.45% | 1,000 | 50 |
+Here the training mix and split rules stay fixed. “Triples” counts how many strings from `000` through `999` encode as a single ID. “Longer” counts documents that need more tokens than the **matching BPE parent**. Savings use the **released BPE** as the reference.
 
-- **A for compression.** A wins on the full public set. On the smaller [G2](reports/linguistic/g2.md) and [Romanian RRT](reports/linguistic/syntax.md) sets, `ro70-both-A` leads with 776 and 209,878 tokens respectively.
-- **B for the next controlled run.** Against the release, B shortens 3,045 documents, ties on 38 and lengthens 43. Its 15.48% saving has a paired 95% interval of 14.38–16.56%. Against the improved quota parent the saving is 11.43% [10.53%, 12.35%]. After [collapsing repeated horizontal spaces](reports/figures/layout.svg) across all domains it still saves 11.60% against that parent.
-- **C for fewer prefix changes.** C keeps a larger first stage. On the [public append probe](reports/linguistic/diagnostics.md), 11.4% of word-boundary continuations changed a prior ID, compared with 14.4% for B and 16.0% for A. All three support exact rollback.
+<!-- allocation -->
+| Tokenizer | Public tokens | Saved vs release | Triples / 1,000 | Longer vs parent |
+| --- | ---: | ---: | ---: | ---: |
+| BPE 96k · 65% Romanian · digits + hyphens | 2,531,339 | 4.57% | 1,000 | — |
+| SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 15.73% | 798 | 174 |
+| **SuperBPE B · 65% Romanian · digits + hyphens** | 2,241,911 | 15.48% | 1,000 | 96 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 2,269,227 | 14.45% | 1,000 | 50 |
+<!-- /allocation -->
 
-### What changes in training
+- **SuperBPE A for compression.** The 65% Romanian version wins on the full public set. Its shorter first stage loses some three-digit entries. The second stage cannot relearn them because it excludes numeric pieces. On the smaller [G2](reports/linguistic/g2.md) and [Romanian RRT](reports/linguistic/syntax.md) sets, **SuperBPE A · 70% Romanian · digits + hyphens** leads with 776 and 209,878 tokens respectively.
+- **SuperBPE B for the next controlled run.** Against the release, it shortens 3,045 documents, ties on 38 and lengthens 43. The 15.48% saving has a paired 95% interval of 14.38–16.56%. Against the matching parent the saving is 11.43% [10.53%, 12.35%]. After [collapsing repeated horizontal spaces](reports/figures/layout.svg) across all domains it still saves 11.60% against that parent.
+- **SuperBPE C for fewer prefix changes.** On the [public append probe](reports/linguistic/diagnostics.md), 11.4% of word-boundary continuations changed a previous ID, compared with 14.4% for SuperBPE B and 16.0% for SuperBPE A. All three support exact rollback.
 
-1. **Start from RAI byte BPE.** Reserve 128 controls, cover all 256 bytes and normalize Romanian cedillas after NFC. Choose standard splitting, left-to-right digit groups of up to three, letter runs joined by hyphens, or both. The normalizer preserves case and never guesses missing accents.
-2. **Choose a mixture.** RO70 reproduces the original sample of 506,014 documents. Quota uses 515,238 documents with character targets of 65% Romanian web, 20% English, 10% code and 5% maths. The two samples also differ in overlap filtering. [Source counts](reports/context/mixtures.json) · [Quota manifest](reports/context/quota.json)
-3. **Learn stage two.** Keep an exact BPE merge prefix, then count adjacent IDs across word boundaries. Require support from at least 100 documents for the full fits. Reject controls, numbers, partial UTF-8, sentence boundaries and duplicate spellings. Equal-frequency pairs break ties by ID. The cache writes EOS 1 exactly once per document as unsigned 32-bit integers.
-4. **Account for the gain.** Quota B’s 80k prefix costs 43,819 extra tokens versus its 96k parent. The 16k rules remove 333,247 positions. Of these, 70.1% come from pieces with letters across whitespace, including ` de la` and ` a fost`. The net saving is **289,428 tokens**. [Merge diagnostics](reports/linguistic/diagnostics.md)
+### Where the default saves 289,428 tokens
+
+Starting from the 2,531,339 IDs of the matching parent, keeping only the first 80k entries costs **43,819 extra IDs**. The 16k second-stage rules then remove **333,247 positions**. The final count is 2,531,339 + 43,819 − 333,247 = **2,241,911**. Pieces containing letters across whitespace account for 70.1% of the positions removed. [Merge diagnostics](reports/linguistic/diagnostics.md)
+
+The full fits require support from at least 100 documents per rule. The learner excludes controls, numeric pieces, incomplete UTF-8, blocked sentence separators and duplicate spellings. Equal-frequency pairs break ties by ID. The cache stores unsigned 32-bit IDs with exactly one EOS (ID 1) per document. [Second-stage algorithm](docs/training.md#how-the-second-stage-works)
 
 ## Train your own
 
@@ -177,16 +274,67 @@ Text, JSONL and gzip inputs work with the Python learner. The [training guide](d
 
 ## Runtime and model evidence
 
-| Question | Measured result for quota B | Evidence |
+The following measurements apply to **SuperBPE B · 65% Romanian · digits + hyphens**. Compare rates within each row because the timing workloads differ.
+
+| Question | Result for the default tokenizer | Evidence |
 |---|---|---|
 | How fast is it on the same public batch? | Encode **5.10 MB/s** vs released BPE **5.73**. Decode **38.62 MB/s** vs **16.97**. | [All 56 CPU runs](reports/comparison.md#cpu-throughput) |
 | What did the runtime changes buy? | Earlier SuperBPE **3.52 MB/s** → portable **4.10** → compiled **4.95** → pre-normalized **5.67** on a separate eight-set workload. | [Runtime plot](reports/figures/runtime.svg) |
 | Can prompts be extended exactly? | **99.620%** of previous IDs reused on 14,633 continuations. A separate batch of 512 prompts took **34.0 ms** to extend vs **238.8 ms** to re-encode. | [Append trials](reports/experiment/streaming.json) |
 | How much text fits? | About **183 words** per 256 tokens vs **155** for the release. Syntactic P99 fell from **29** to **24** tokens. | [UD plot](reports/figures/ud.svg) |
-| Does it pass the curated gate? | All 12 SuperBPE models pass. B saves **41.27%** vs Llama 3, **35.39%** vs Gemma 3 and **35.39%** vs EuroLLM. | [Gate and intervals](reports/linguistic/gate.md) |
-| Does it improve language-model loss? | Quota B averaged **2.8012 BPB** vs **2.7605** for its parent. The lowest mean was **2.7518** for `quota-baseline-C`. | [All 44 runs](reports/experiments.md#language-model-screen) |
+| Does it pass the curated gate? | All 12 SuperBPE models pass. The default saves **41.27%** vs Llama 3 8B, **35.39%** vs Gemma 3 4B and **35.39%** vs EuroLLM 9B. | [Gate and intervals](reports/linguistic/gate.md) |
+| Does the default improve mean language-model loss? | With random embeddings it averaged **2.8012 BPB** vs **2.7605** for its matching BPE parent. Lower is better. | [All 44 runs](reports/experiments.md#language-model-screen) |
 
-**The evidence supports shorter sequences.** CPU encoding speed varies, and the 27.7M-parameter model screen used only two seeds and 1.57 MB of training text. All runs scored zero exact copying and addition answers. A fresh, matched-byte pretraining comparison on unseen text is still needed before choosing a production tokenizer. [Loss plot](reports/figures/quality.svg) · [Earlier RAI, RAI Lab and H-Net studies](reports/context/README.md)
+**Prompt stability** has two denominators. The append probe asks how often a continuation changes *any* previous ID. The reuse measurement asks how many *individual IDs* remain reusable across a separate set of continuations. Changing one token at the end of a long prefix counts as one changed prompt while preserving nearly every ID. A streaming application must remove the changed suffix from its cache before appending the replacement IDs. [Streaming API](docs/runtime.md)
+
+**The curated gate** requires at least 20% fewer pooled tokens than each of Llama 3 8B, Gemma 3 4B and EuroLLM 9B. It also checks exact decoding, preserved Romanian diacritics and zero control IDs in ordinary text. Passing applies to the public documents. Check the [domain results](reports/experiments.md) separately for English, code and maths.
+
+## How to read the loss chart
+
+**SuperBPE appears in 18 of the 22 rows.** The chart measures how well a small decoder predicts held-out text after training with each tokenizer. The compression leaderboard above counts how many IDs the tokenizer emits for a fixed text. A shorter sequence can still be harder for a model to predict.
+
+[![Language-model loss across seeds for four BPE runs, twelve SuperBPE configurations and six SuperBPE repeats with composed embeddings](reports/figures/quality.svg)](reports/figures/quality.svg)
+
+### From a row to a score
+
+1. **Find a tokenizer.** Read the first three columns together. For the default, look for **SuperBPE B**, **65% Romanian**, **digits + hyphens**. The first three fields are identical in two rows. The fourth, **Embeddings**, tells you how each decoder started.
+2. **Check the color and initialization.** The four blue rows are ordinary BPE with random embeddings. Twelve green rows cover all SuperBPE tokenizers with random embeddings. The six orange rows repeat the SuperBPE tokenizers using digits + hyphens with composed embeddings. That gives 16 distinct tokenizers, 22 training configurations and 44 trained models.
+3. **Read the dots.** Each seed sets the random starting weights for a fresh decoder. The hollow dot is seed 42 and the filled dot is seed 73. Both use the same text windows. The distance between dots shows how much these two outcomes differed. It is not a confidence interval.
+4. **Read the axis.** BPB means bits per UTF-8 byte. Add up the negative base-2 log probabilities of the correct next tokens, then divide by the number of bytes of held-out text. A model that assigns higher probability to the text needs fewer bits to encode it. Left is better. Bytes give a common denominator even when the tokenizers use different numbers of IDs.
+5. **Compare like with like.** Rows are sorted by mean BPB across the two seeds. To isolate the vocabulary allocation, hold the mix, split rules and initialization fixed. To test composition, hold the tokenizer fixed and compare the two rows seed by seed. The [full table](reports/experiments.md#language-model-screen) also gives the score after stripping diacritics, the difference from the released BPE and the number of training IDs.
+
+### What changes with composed embeddings
+
+Each token ID indexes a row of numbers called an embedding. **Random** starts every row from a fresh random vector. **Composed** starts the same way, then updates each second-stage row using the vectors of the first-stage tokens that form it. For a merge made from `n` pieces the initial vector is `0.8 × sum(piece vectors) / √n + 0.6 × fresh vector`. The tokenizer, ID sequence and training bytes stay identical. Only the starting model weights change.
+
+A separate runtime option, `load(aligned=True)`, permutes IDs so shared spellings keep their released IDs. The chart uses the original fit IDs. Even after alignment, the default replaces 23,757 vocabulary entries relative to the release. **Do not swap it into an existing checkpoint or reuse shards encoded with a different vocabulary.** [Runtime and alignment](docs/runtime.md)
+
+### Worked comparison
+
+The table shows selected rows. Each mean uses the unrounded scores in the [run archive](reports/experiment/proxy.json).
+
+<!-- loss -->
+| Tokenizer | Embeddings | Seed 42 | Seed 73 | Mean BPB ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| BPE 96k (released) · 70% Romanian · standard | Random | 2.7551 | 2.7614 | 2.7582 |
+| BPE 96k · 65% Romanian · digits + hyphens | Random | 2.7699 | 2.7512 | 2.7605 |
+| SuperBPE A · 65% Romanian · digits + hyphens | Random | 2.8175 | 2.8194 | 2.8185 |
+| SuperBPE B · 65% Romanian · digits + hyphens | Random | 2.7957 | 2.8067 | 2.8012 |
+| SuperBPE B · 65% Romanian · digits + hyphens | Composed | 2.8028 | 2.7670 | 2.7849 |
+| SuperBPE C · 65% Romanian · digits + hyphens | Random | 2.7874 | 2.7987 | 2.7931 |
+| BPE 96k · 65% Romanian · standard | Random | 2.7690 | 2.7436 | 2.7563 |
+| SuperBPE C · 65% Romanian · standard | Random | 2.7557 | 2.7479 | 2.7518 |
+<!-- /loss -->
+
+- **Default versus parent.** With random embeddings, SuperBPE B used 269,180 training IDs for the same text that took its parent 322,196 IDs. Its mean loss was higher by 0.0407 BPB. Compression alone did not predict the loss ranking.
+- **Same tokenizer, different weights.** Composition lowered the default's mean from 2.8012 to 2.7849. The loss went up for seed 42 and down for seed 73. Two seeds give limited evidence about the average effect.
+- **Lowest observed mean.** SuperBPE C with the standard split and 65% Romanian scored 2.7518 against 2.7563 for its matching parent. It won on seed 42 and lost on seed 73. This is a candidate for a larger test.
+
+### Limits of the experiment
+
+Each 27,724,544-parameter decoder trained on the same 4,096 windows containing 1,571,728 UTF-8 bytes. Evaluation pooled 64 held-out windows each from Romanian Wikipedia, books, legal text and the web. Matching bytes controls exposure to text. Token counts, padding and compute can still differ. All 44 runs scored zero exact answers on the digit-copy and addition probes. A larger matched-byte pretraining comparison on unseen text is needed before choosing a production tokenizer.
+
+[Training protocol](docs/benchmarks.md#equal-byte-language-model-proxy) · [Run keys and seeds](docs/model-index.md#language-model-run-keys) · [Earlier RAI, RAI Lab and H-Net studies](reports/context/README.md)
 
 ## Stack and reproduction
 
@@ -209,6 +357,8 @@ python -m benchmarks.report --check
 ```
 
 Remove `--models` and its names for the **44 offline configurations**. The other 12 measurements use 11 independently licensed external artifacts. Their hashes, per-document scores and intervals are included. [Replaying all 56](docs/evaluation.md) · [CPU, GPU and model commands](docs/benchmarks.md) · [Optional native build](docs/runtime.md)
+
+To rebuild the figures, comparison tables, [model index](docs/model-index.md) and offline explorer from the saved evidence, run `python -m benchmarks.report`. The [name catalog](src/rai_superbpe/names.py) supplies the display names for all of them. Use `--check` to detect stale output without writing files.
 
 The [package](src/rai_superbpe/) contains the runtime, training code and models. The [benchmarks](benchmarks/), [data](data/), [reports](reports/) and [tests](tests/) directories travel with this repository. No other checkout, proprietary service or hosted dashboard is required for the local suite.
 

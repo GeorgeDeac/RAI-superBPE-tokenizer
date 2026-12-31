@@ -2,12 +2,14 @@
 
 The benchmark loads these 19 local files by name using [checksums.json](checksums.json). Keep them separate from the package defaults. The counts in [the common comparison](../../reports/comparison.md) are fresh scores on the current three-domain corpus.
 
-| Prefix | Fits | Preparation |
+| Tokenizer and ID prefix | Fits | Preparation |
 |---|---:|---|
-| `early-bpe-` | 6 | Historical 136,668,308-character sample at RO48 and RO70, each at 64k, 96k and 128k. Rebuilt with the two-round normalizer. File hashes match the [earlier RAI study](https://github.com/pax-k/rai/tree/ca413e8/reports/tokenizer). These files are Apache 2.0. |
-| `pilot-` | 8 | Four split rules at 32k on 3,178 documents, then 96k on 14,959. The historical pilot excluded the initial 7,568 documents of the shuffled dump and screened 13-word overlap with evaluation. [Training fingerprints](../../reports/context/pilots.json) |
-| `lab-rowiki-` | 1 | Full Wikipedia BPE refit. The 32,768 IDs and 32,511 merges match the published 300M tokenizer. |
-| Other `lab-` | 4 | BPE and Metaspace Unigram fitted to a shared 60,000-article base. `aug5` adds 5% copies with Romanian diacritics stripped during tokenizer fitting. [Fit records](../../reports/context/lab-tokenizers.json) |
+| Early BPE (`early-bpe-`) | 6 | Historical 136,668,308-character sample at 47.5% and 70% Romanian, each at 64k, 96k and 128k. Rebuilt with the two-round normalizer. File hashes match the [earlier RAI study](https://github.com/pax-k/rai/tree/ca413e8/reports/tokenizer). These files are Apache 2.0. |
+| Pilot BPE (`pilot-`) | 8 | Four split rules at 32k on 3,178 documents, then 96k on 14,959. The historical pilot excluded the initial 7,568 documents of the shuffled dump and screened 13-word overlap with evaluation. [Training fingerprints](../../reports/context/pilots.json) |
+| Lab BPE 32,768 · full Wikipedia refit (`lab-rowiki-`) | 1 | Full Wikipedia BPE refit. The 32,768 IDs and 32,511 merges match the published 300M tokenizer. |
+| Lab BPE and Lab Unigram (other `lab-`) | 4 | BPE and Metaspace Unigram fitted to a shared 60,000-article base. `aug5` adds 5% copies with Romanian diacritics stripped during tokenizer fitting. [Fit records](../../reports/context/lab-tokenizers.json) |
+
+The [model index](../../docs/model-index.md) lists all 19 historical names and their exact IDs.
 
 ## Attribution
 

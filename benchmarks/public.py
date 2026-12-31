@@ -8,7 +8,7 @@ import re
 import numpy as np
 from tokenizers import __version__, normalizers
 
-from rai_superbpe import EXTERNAL, SuperBPE, available, load, load_path, normalize, raw_batch
+from rai_superbpe import display_name, EXTERNAL, SuperBPE, available, load, load_path, normalize, raw_batch
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = ROOT / "data/controls"
@@ -110,8 +110,8 @@ def check(snapshot, reference):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--external-dir", type=Path, help="Local verified <name>/tokenizer.json directories")
-    parser.add_argument("--models", nargs="+", help="Only these model names")
-    parser.add_argument("--path", type=Path, help="Score this new fit alongside the released BPE and quota B")
+    parser.add_argument("--models", nargs="+", metavar="ID", help="Tokenizer IDs from docs/model-index.md")
+    parser.add_argument("--path", type=Path, help="Score this new fit alongside the released BPE and default SuperBPE B")
     parser.add_argument("--output", type=Path, default=ROOT / "out/public.json")
     parser.add_argument("--check", action="store_true", help="Compare every selected model to the saved run")
     args = parser.parse_args()
@@ -125,7 +125,7 @@ def main():
     for name in names:
         row = score(candidate(name, args.external_dir), datasets)
         snapshot["models"][name] = row
-        print(f"{name:28} {row['tokens']:12,}   {row['failures']:4} failed round trips", flush=True)
+        print(f"{display_name(name):52} {row['tokens']:12,}   {row['failures']:4} failed round trips", flush=True)
     if args.path:
         new = score(load_path(args.path), datasets)
         snapshot["comparison"] = {name: paired(new, ref) for name, ref in snapshot["models"].items()}
@@ -134,7 +134,7 @@ def main():
         for name, result in snapshot["comparison"].items():
             delta = result["savings_pct"]
             direction = "more" if delta < 0 else "fewer"
-            print(f"  vs {name}: {abs(delta):.2f}% {direction} tokens" if delta else f"  vs {name}: same count")
+            print(f"  vs {display_name(name)}: {abs(delta):.2f}% {direction} tokens" if delta else f"  vs {display_name(name)}: same count")
     if args.check:
         check(snapshot, json.loads((ROOT / "reports/public.json").read_bytes()))
     args.output.parent.mkdir(exist_ok=True, parents=True)

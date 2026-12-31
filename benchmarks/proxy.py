@@ -137,8 +137,8 @@ def main(argv=None):
     parser.add_argument("--smoke", action="store_true", help="One tiny step using two built-in training texts")
     parser.add_argument("--check-inputs", action="store_true", help="Verify historical window hashes and exit")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--models", nargs="+", choices=MODELS, metavar="NAME",
-                       help="Defaults to quota-both and quota-both-B")
+    group.add_argument("--models", nargs="+", choices=MODELS, metavar="ID",
+                       help="Defaults to BPE 96k and SuperBPE B with 65%% Romanian, digits + hyphens")
     group.add_argument("--matrix", action="store_true", help="Run the historical 22 variants for each seed")
     parser.add_argument("--compose", action="store_true", help="Also test composed embeddings for selected SuperBPEs")
     parser.add_argument("--seeds", nargs="+", type=int, help="Defaults to 42 and 73, or 42 for --smoke")

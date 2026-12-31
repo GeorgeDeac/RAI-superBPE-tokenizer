@@ -1,6 +1,6 @@
 {
   "quota-both-A": {
-    "label": "SuperBPE A · quota",
+    "label": "SuperBPE A · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -39,7 +39,7 @@
     }
   },
   "ro70-both-A": {
-    "label": "ro70-both-A",
+    "label": "SuperBPE A · 70% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -78,7 +78,7 @@
     }
   },
   "quota-both-B": {
-    "label": "SuperBPE B · quota",
+    "label": "SuperBPE B · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -117,7 +117,7 @@
     }
   },
   "ro70-both-B": {
-    "label": "ro70-both-B",
+    "label": "SuperBPE B · 70% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -156,7 +156,7 @@
     }
   },
   "quota-both-C": {
-    "label": "SuperBPE C · quota",
+    "label": "SuperBPE C · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -195,7 +195,7 @@
     }
   },
   "ro70-both-C": {
-    "label": "ro70-both-C",
+    "label": "SuperBPE C · 70% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -234,7 +234,7 @@
     }
   },
   "quota-baseline-A": {
-    "label": "quota-baseline-A",
+    "label": "SuperBPE A · 65% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -273,7 +273,7 @@
     }
   },
   "ro70-baseline-A": {
-    "label": "ro70-baseline-A",
+    "label": "SuperBPE A · 70% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -312,7 +312,7 @@
     }
   },
   "ro70-baseline-B": {
-    "label": "ro70-baseline-B",
+    "label": "SuperBPE B · 70% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -351,7 +351,7 @@
     }
   },
   "quota-baseline-B": {
-    "label": "quota-baseline-B",
+    "label": "SuperBPE B · 65% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -390,7 +390,7 @@
     }
   },
   "quota-baseline-C": {
-    "label": "quota-baseline-C",
+    "label": "SuperBPE C · 65% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -429,7 +429,7 @@
     }
   },
   "ro70-baseline-C": {
-    "label": "ro70-baseline-C",
+    "label": "SuperBPE C · 70% Romanian · standard",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
@@ -468,7 +468,7 @@
     }
   },
   "quota-both": {
-    "label": "Quota BPE · both",
+    "label": "BPE 96k · 65% Romanian · digits + hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -507,7 +507,7 @@
     }
   },
   "ro70-both": {
-    "label": "RO70 BPE · both",
+    "label": "BPE 96k · 70% Romanian · digits + hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -546,7 +546,7 @@
     }
   },
   "quota-digits": {
-    "label": "quota-digits",
+    "label": "BPE 96k · 65% Romanian · digits",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -585,7 +585,7 @@
     }
   },
   "ro70-digits": {
-    "label": "ro70-digits",
+    "label": "BPE 96k · 70% Romanian · digits",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -624,7 +624,7 @@
     }
   },
   "bpe-128k-ro70": {
-    "label": "RAI 128k · RO70",
+    "label": "BPE 128k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 128000,
@@ -663,7 +663,7 @@
     }
   },
   "bpe-128k-ro48": {
-    "label": "bpe-128k-ro48",
+    "label": "BPE 128k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 128000,
@@ -702,7 +702,7 @@
     }
   },
   "early-bpe-128k-ro70": {
-    "label": "early-bpe-128k-ro70",
+    "label": "Early BPE 128k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 128000,
@@ -741,7 +741,7 @@
     }
   },
   "quota-hyphen": {
-    "label": "quota-hyphen",
+    "label": "BPE 96k · 65% Romanian · hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -780,7 +780,7 @@
     }
   },
   "ro70-hyphen": {
-    "label": "ro70-hyphen",
+    "label": "BPE 96k · 70% Romanian · hyphens",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -819,7 +819,7 @@
     }
   },
   "early-bpe-128k-ro48": {
-    "label": "early-bpe-128k-ro48",
+    "label": "Early BPE 128k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 128000,
@@ -858,7 +858,7 @@
     }
   },
   "quota-baseline": {
-    "label": "quota-baseline",
+    "label": "BPE 96k · 65% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -897,7 +897,7 @@
     }
   },
   "ro70-baseline": {
-    "label": "RAI 96k · released",
+    "label": "BPE 96k (released) · 70% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -936,7 +936,7 @@
     }
   },
   "bpe-96k-ro48": {
-    "label": "bpe-96k-ro48",
+    "label": "BPE 96k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 96000,
@@ -975,7 +975,7 @@
     }
   },
   "early-bpe-96k-ro70": {
-    "label": "early-bpe-96k-ro70",
+    "label": "Early BPE 96k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1014,7 +1014,7 @@
     }
   },
   "early-bpe-96k-ro48": {
-    "label": "early-bpe-96k-ro48",
+    "label": "Early BPE 96k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1053,7 +1053,7 @@
     }
   },
   "bpe-64k-ro70": {
-    "label": "RAI 64k · RO70",
+    "label": "BPE 64k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 64000,
@@ -1092,7 +1092,7 @@
     }
   },
   "early-bpe-64k-ro70": {
-    "label": "early-bpe-64k-ro70",
+    "label": "Early BPE 64k · 70% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 64000,
@@ -1131,7 +1131,7 @@
     }
   },
   "bpe-64k-ro48": {
-    "label": "bpe-64k-ro48",
+    "label": "BPE 64k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "RAI BPE",
     "vocab": 64000,
@@ -1170,7 +1170,7 @@
     }
   },
   "early-bpe-64k-ro48": {
-    "label": "early-bpe-64k-ro48",
+    "label": "Early BPE 64k · 47.5% Romanian · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 64000,
@@ -1248,7 +1248,7 @@
     }
   },
   "pilot-96k-both": {
-    "label": "pilot-96k-both",
+    "label": "Pilot BPE 96k · Wikipedia · digits + hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1287,7 +1287,7 @@
     }
   },
   "pilot-96k-digits": {
-    "label": "pilot-96k-digits",
+    "label": "Pilot BPE 96k · Wikipedia · digits",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1326,7 +1326,7 @@
     }
   },
   "lab-bpe-64k-aug5": {
-    "label": "lab-bpe-64k-aug5",
+    "label": "Lab BPE 64,512 · 5% stripped copies",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 64512,
@@ -1365,7 +1365,7 @@
     }
   },
   "pilot-96k-hyphen": {
-    "label": "pilot-96k-hyphen",
+    "label": "Pilot BPE 96k · Wikipedia · hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1404,7 +1404,7 @@
     }
   },
   "neurograf-80k": {
-    "label": "Neurograf 80k",
+    "label": "Neurograf 80k · original",
     "kind": "BPE",
     "group": "External",
     "vocab": 80192,
@@ -1443,7 +1443,7 @@
     }
   },
   "neurograf-80k-mapped": {
-    "label": "neurograf-80k-mapped",
+    "label": "Neurograf 80k · Romanian normalization",
     "kind": "BPE",
     "group": "External",
     "vocab": 80192,
@@ -1482,7 +1482,7 @@
     }
   },
   "pilot-96k-baseline": {
-    "label": "pilot-96k-baseline",
+    "label": "Pilot BPE 96k · Wikipedia · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 96000,
@@ -1521,7 +1521,7 @@
     }
   },
   "lab-unigram-32k-aug5": {
-    "label": "lab-unigram-32k-aug5",
+    "label": "Lab Unigram 32,768 · 5% stripped copies",
     "kind": "Unigram",
     "group": "Historical",
     "vocab": 32768,
@@ -1560,7 +1560,7 @@
     }
   },
   "lab-rowiki-bpe32k": {
-    "label": "lab-rowiki-bpe32k",
+    "label": "Lab BPE 32,768 · full Wikipedia refit",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32768,
@@ -1599,7 +1599,7 @@
     }
   },
   "rai-300m-bpe-32k": {
-    "label": "RAI Lab 300M",
+    "label": "RAI Lab 300M · released BPE 32,768",
     "kind": "BPE",
     "group": "External",
     "vocab": 32768,
@@ -1638,7 +1638,7 @@
     }
   },
   "lab-bpe-32k-noaug": {
-    "label": "lab-bpe-32k-noaug",
+    "label": "Lab BPE 32,768 · no augmentation",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32768,
@@ -1677,7 +1677,7 @@
     }
   },
   "lab-bpe-32k-aug5": {
-    "label": "lab-bpe-32k-aug5",
+    "label": "Lab BPE 32,768 · 5% stripped copies",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32768,
@@ -1716,7 +1716,7 @@
     }
   },
   "pilot-32k-both": {
-    "label": "pilot-32k-both",
+    "label": "Pilot BPE 32k · Wikipedia · digits + hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -1755,7 +1755,7 @@
     }
   },
   "gemma-2-256k": {
-    "label": "gemma-2-256k",
+    "label": "RoGemma 2 9B · OpenLLM-Ro",
     "kind": "BPE",
     "group": "External",
     "vocab": 256000,
@@ -1794,7 +1794,7 @@
     }
   },
   "pilot-32k-digits": {
-    "label": "pilot-32k-digits",
+    "label": "Pilot BPE 32k · Wikipedia · digits",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -1911,7 +1911,7 @@
     }
   },
   "pilot-32k-hyphen": {
-    "label": "pilot-32k-hyphen",
+    "label": "Pilot BPE 32k · Wikipedia · hyphens",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -1950,7 +1950,7 @@
     }
   },
   "pilot-32k-baseline": {
-    "label": "pilot-32k-baseline",
+    "label": "Pilot BPE 32k · Wikipedia · standard",
     "kind": "BPE",
     "group": "Historical",
     "vocab": 32000,
@@ -2067,7 +2067,7 @@
     }
   },
   "llama-3.1-128k": {
-    "label": "llama-3.1-128k",
+    "label": "RoLlama 3.1 8B · OpenLLM-Ro",
     "kind": "BPE",
     "group": "External",
     "vocab": 128256,
@@ -2106,7 +2106,7 @@
     }
   },
   "qwen2.5-7b": {
-    "label": "qwen2.5-7b",
+    "label": "Qwen 2.5 7B",
     "kind": "BPE",
     "group": "External",
     "vocab": 151665,

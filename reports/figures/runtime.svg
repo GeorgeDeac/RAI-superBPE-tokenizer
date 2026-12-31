@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="288" viewBox="0 0 1040 288" role="img" aria-labelledby="name description">
-<title id="name">Quota B · CPU encoding</title><desc id="description">Same 1.94 MB source batch · 6 workers · 5 measured repetitions per method</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="256" viewBox="0 0 1040 256" role="img" aria-labelledby="name description">
+<title id="name">SuperBPE B · 65% Romanian · digits + hyphens · CPU encoding</title><desc id="description">80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="288" rx="18" fill="#f4f7f9"/>
-<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Quota B · CPU encoding</text>
-<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Same 1.94 MB source batch · 6 workers · 5 measured repetitions per method</text>
+<rect x="0" y="0" width="1040.00" height="256" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="24" font-weight="700" fill="#162f43">SuperBPE B · 65% Romanian · digits + hyphens · CPU encoding</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method</text>
 <text x="1008" y="41" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">MB/s ↑</text>
-<text x="30" y="114" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Original with offsets</text>
-<rect x="304" y="98" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="304" y="98" width="355.33" height="19" rx="4" fill="#4b6477"/>
+<text x="30" y="114" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">SuperBPE with offsets</text>
+<rect x="316" y="98" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="98" width="347.87" height="19" rx="4" fill="#4b6477"/>
 <text x="1006" y="114" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3.52</text>
 <text x="30" y="151" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Portable</text>
-<rect x="304" y="135" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="304" y="135" width="413.66" height="19" rx="4" fill="#3466af"/>
+<rect x="316" y="135" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="135" width="404.99" height="19" rx="4" fill="#3466af"/>
 <text x="1006" y="151" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">4.10</text>
 <text x="30" y="188" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Cython</text>
-<rect x="304" y="172" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="304" y="172" width="498.90" height="19" rx="4" fill="#087462"/>
+<rect x="316" y="172" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="172" width="488.43" height="19" rx="4" fill="#087462"/>
 <text x="1006" y="188" text-anchor="end" font-size="18" font-weight="700" fill="#087462">4.95</text>
 <text x="30" y="225" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Cython · normalized input</text>
-<rect x="304" y="209" width="572.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="304" y="209" width="572.00" height="19" rx="4" fill="#a55a0c"/>
+<rect x="316" y="209" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="209" width="560.00" height="19" rx="4" fill="#a55a0c"/>
 <text x="1006" y="225" text-anchor="end" font-size="18" font-weight="700" fill="#a55a0c">5.67</text>
 </svg>

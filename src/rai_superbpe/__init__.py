@@ -4,12 +4,13 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
+from .names import display_name
 from .runtime import SuperBPE, _sha
 from .stream import TokenStream, TokenDelta
 from .text import normalize
 
 __all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
-           "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch"]
+           "display_name", "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch"]
 DEFAULT = "quota-both-B"
 _ROOT = Path(__file__).resolve().parent
 MODELS = _ROOT / "models"

@@ -69,7 +69,7 @@ def fit_bpe(texts: Iterable[str], vocab_size: int, variant: str = "standard", *,
         raise ValueError(f"BPE reached {tok.get_vocab_size()} of {vocab_size} tokens. "
                          "Add documents, lower the vocabulary size or reduce min_frequency.")
     if identity_template:
-        # Match the saved 96k RO70 standard model, including its pair type IDs.
+        # Match the released BPE 96k (70% Romanian, standard), including its pair type IDs.
         tok.post_processor = processors.TemplateProcessing(single="$A", pair="$A $B:1")
     check_vocab(tok)
     return tok
