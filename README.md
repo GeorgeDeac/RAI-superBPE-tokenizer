@@ -14,6 +14,7 @@ This repository includes **12 trained SuperBPE variants** developed at [capablan
 - **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.28× as fast** as the released BPE (38.62 vs 16.97 MB/s). Encoding was slower (5.10 vs 5.73 MB/s) on the [same batch](reports/comparison.md#cpu-throughput).
 - **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. B took **34 ms** to extend 512 cached prompts versus **239 ms** to re-encode them in full.
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
+- **[Full ecosystem support](#ecosystem-support).** Use SuperBPE with Hugging Face, PyTorch, NumPy, JAX, TensorFlow, MLX, ONNX Runtime, vLLM and SGLang.
 
 ### Ecosystem support
 
