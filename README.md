@@ -2,7 +2,9 @@
 
 **Romanian tokenizers for pretraining.** Train a byte-level BPE, learn merges across words, and compare the result against the released RAI tokenizer and multilingual references on identical documents.
 
-[Quick start](#quick-start) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [Training data](docs/training-data.md) · [All 56 results](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart) · [Training](docs/training.md) · [Offline explorer](reports/index.html) · [Evaluation](docs/evaluation.md) · [Licenses](THIRD_PARTY.md)
+[Quick start](#quick-start) · [Figures](#figure-guide) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [All 56 results](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart)
+
+[Training data](docs/training-data.md) · [Training](docs/training.md) · [Evaluation](docs/evaluation.md) · [Offline explorer](reports/index.html) · [Licenses](THIRD_PARTY.md) · [References](#references-and-further-reading)
 
 **SuperBPE takes the first 12 places by public token count.** All twelve use 96,000 vocabulary entries and decode every normalized document exactly. Three different questions lead to three different choices.
 
@@ -14,7 +16,20 @@
 
 The default spends 6,644 more tokens than the compression leader across the full corpus and saves 410,605 against **BPE 96k (released) · 70% Romanian · standard**. Keep the original tokenizer with existing checkpoints. Changing token IDs or boundaries changes what a model reads.
 
-![Romanian token boundaries under the released BPE, the 65% Romanian BPE and SuperBPE B](reports/figures/segmentation.svg)
+[![The same Romanian sentence takes 15 tokens with released BPE, 12 with the matching BPE parent and 9 with SuperBPE B.](reports/figures/segmentation.svg)](reports/figures/segmentation.svg)
+
+The parent already keeps `Și-a` intact. SuperBPE B saves three more positions by encoding `·o·carte`, `·de·la` and `·în·` as one token each. The dots mark spaces.
+
+## Figure guide
+
+Open any figure at full size or follow the details to its data and method.
+
+| Question | Figures | Details |
+|---|---|---|
+| What did the tokenizer learn, and from which texts? | [Token boundaries](reports/figures/segmentation.svg) · [Training mix](reports/figures/training-mix.svg) | [Dataset counts](docs/training-data.md#the-three-training-samples) |
+| Do the savings survive changes in formatting? | [Original spacing](reports/figures/public.svg) · [Collapsed spacing](reports/figures/layout.svg) | [All 56 comparisons](reports/comparison.md#layout-sensitivity-and-coverage) |
+| How does Romanian prose fit into a token window? | [G2 fertility](reports/figures/g2.svg) · [Dependency distances](reports/figures/ud.svg) | [Romanian probes](docs/linguistic.md#what-the-measurements-mean) |
+| How fast is encoding, and how well does a model predict the text? | [CPU throughput](reports/figures/runtime.svg) · [Loss across seeds](reports/figures/quality.svg) | [Runtime and model runs](reports/experiments.md) |
 
 ## Quick start
 
@@ -69,7 +84,7 @@ The letters describe allocations. SuperBPE A has the most room for new merges. S
 
 **The default SuperBPE B and its BPE parent learned from the same 515,238 documents.** The 65% Romanian recipe counts Unicode characters in the text supplied to the tokenizer trainer. Older figures used `Quota BPE` for ordinary BPE on this mix. The stable ID `quota` refers to source budgets. One Romanian page can contain words in other languages. Vocabulary allocation, language-model training and evaluation each have separate counts.
 
-[![The default tokenizer used 35.62% FineWeb-2, 29.38% HPLT, 20% FineWeb-Edu, 10% CodeParrot-clean and 5% FineMath by character count. Bars compare the three training mixes.](reports/figures/training-mix.svg)](docs/training-data.md)
+[![The default tokenizer used 35.62% FineWeb-2, 29.38% HPLT, 20% FineWeb-Edu, 10% CodeParrot-clean and 5% FineMath by character count. Bars compare the three training mixes.](reports/figures/training-mix.svg)](reports/figures/training-mix.svg)
 
 The two Romanian sources supplied **1,298,713,852 of 1,998,021,121 characters**. They made up 76.08% of documents. The recipe assigned a single budget to Romanian web text, so the FineWeb-2 and HPLT shares above are measured outcomes. The same sample trained four BPE 96k and six SuperBPE variants.
 
@@ -133,7 +148,16 @@ The 56 configurations are **25 packaged tokenizers**, **19 historical controls**
 
 Each model sees 2,759 Wikipedia articles, 235 book documents and 132 legal documents. The benchmark preserves spacing and disables automatic BOS/EOS. Pooled totals count 1,601,151 whitespace-delimited words and 11,670,415 UTF-8 bytes. The table shows selected rows. The [full comparison](reports/comparison.md) includes every domain, paired intervals, vocabulary usage and CPU measurements.
 
-![Pooled token counts on original Romanian text](reports/figures/public.svg)
+[![On the original Romanian text, SuperBPE A uses 2,235,267 tokens and SuperBPE B uses 2,241,911.](reports/figures/public.svg)](reports/figures/public.svg)
+
+<details>
+<summary><strong>Spacing check</strong> · Does the gain come from long runs of spaces?</summary>
+
+[![Token counts on the same documents after collapsing repeated horizontal whitespace. SuperBPE B uses 2,202,194 tokens.](reports/figures/layout.svg)](reports/figures/layout.svg)
+
+Replace each run of two or more spaces, tabs or nonbreaking spaces with one space. Keep newlines and document boundaries. The default still saves **15.46%** against the released BPE (2,202,194 vs 2,604,996 tokens), close to **15.48%** with the original spacing. [Counts for every tokenizer](reports/comparison.md#layout-sensitivity-and-coverage)
+
+</details>
 
 <!-- short -->
 | Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | B/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
@@ -170,6 +194,26 @@ Each model sees 2,759 Wikipedia articles, 235 book documents and 132 legal docum
 | **Lossy docs** | Count of documents whose decoded text differs from the normalized input. Check this before interpreting a low token count. | 0 failures across all 3,126 documents. |
 
 The arrows show which direction means shorter text or greater coverage. The ratios depend on document lengths and whitespace. The [evaluation guide](docs/evaluation.md#evidence-and-definitions) gives the exact sampling and integrity checks.
+
+### Romanian language probes
+
+<details>
+<summary><strong>G2 fertility</strong> · How many tokens do 704 Romanian words need?</summary>
+
+[![Tokens per word across news, administration, forums and literature. The default uses 1.121 tokens per word and the release uses 1.278.](reports/figures/g2.svg)](reports/figures/g2.svg)
+
+The default uses **789 tokens** and the released BPE uses **900** on the same 24 paragraphs. Each of the four domains contributes six paragraphs. The [domain table](reports/linguistic/g2.md#domains) shows how the result changes with the writing style.
+
+</details>
+
+<details>
+<summary><strong>Romanian Reference Trees</strong> · How far apart are grammatically linked words?</summary>
+
+[![The 99th percentile of dependency distances falls from 29 tokens with released BPE to 24 with SuperBPE B.](reports/figures/ud.svg)](reports/figures/ud.svg)
+
+Across **208,940 dependencies**, the 99th percentile falls from **29 to 24 tokens**. A window of width 25 covers a distance of 24 because it includes the current token. The [window coverage table](reports/linguistic/syntax.md#window-misses) counts missed dependencies at several widths. Choosing an attention window still requires a model experiment.
+
+</details>
 
 ### All 56 configurations
 
@@ -287,11 +331,15 @@ The following measurements apply to **SuperBPE B · 65% Romanian · digits + hyp
 | Question | Result for the default tokenizer | Evidence |
 |---|---|---|
 | How fast is it on the same public batch? | Encode **5.10 MB/s** vs released BPE **5.73**. Decode **38.62 MB/s** vs **16.97**. | [All 56 CPU runs](reports/comparison.md#cpu-throughput) |
-| What did the runtime changes buy? | Earlier SuperBPE **3.52 MB/s** → portable **4.10** → compiled **4.95** → pre-normalized **5.67** on a separate eight-set workload. | [Runtime plot](reports/figures/runtime.svg) |
+| What did the runtime changes buy? | Earlier SuperBPE **3.52 MB/s** → portable **4.10** → compiled **4.95** → pre-normalized **5.67** on a separate eight-set workload. | [Timing protocol](docs/benchmarks.md#cpu-and-streaming) |
 | Can prompts be extended exactly? | **99.620%** of previous IDs reused on 14,633 continuations. A separate batch of 512 prompts took **34.0 ms** to extend vs **238.8 ms** to re-encode. | [Append trials](reports/experiment/streaming.json) |
-| How much text fits? | About **183 words** per 256 tokens vs **155** for the release. Syntactic P99 fell from **29** to **24** tokens. | [UD plot](reports/figures/ud.svg) |
+| How much text fits? | About **183 words** per 256 tokens vs **155** for the release. Syntactic P99 fell from **29** to **24** tokens. | [Dependency distances](reports/linguistic/syntax.md) |
 | Does it pass the curated gate? | All 12 SuperBPE models pass. The default saves **41.27%** vs Llama 3 8B, **35.39%** vs Gemma 3 4B and **35.39%** vs EuroLLM 9B. | [Gate and intervals](reports/linguistic/gate.md) |
 | Does the default improve mean language-model loss? | With random embeddings it averaged **2.8012 BPB** vs **2.7605** for its matching BPE parent. Lower is better. | [All 44 runs](reports/experiments.md#language-model-screen) |
+
+[![SuperBPE B encodes at 3.52 MB/s with offsets, 4.10 in portable mode, 4.95 with Cython and 5.67 with Cython on normalized input.](reports/figures/runtime.svg)](reports/figures/runtime.svg)
+
+The fastest bar assumes the caller has already normalized the input. For raw text with the compiled extension, use the **4.95 MB/s** bar on this workload. [CPU and cache measurements](reports/experiments.md#cpu-and-cache-behavior)
 
 **Prompt stability** has two denominators. The append probe asks how often a continuation changes *any* previous ID. The reuse measurement asks how many *individual IDs* remain reusable across a separate set of continuations. Changing one token at the end of a long prefix counts as one changed prompt while preserving nearly every ID. A streaming application must remove the changed suffix from its cache before appending the replacement IDs. [Streaming API](docs/runtime.md)
 
@@ -374,6 +422,41 @@ The [package](src/rai_superbpe/) contains the runtime, training code and models.
 
 ## Credits and licensing
 
-Built on the Romanian tokenizer work of [RAI](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab). The two-stage approach follows [SuperBPE](https://arxiv.org/abs/2503.13423). This repository implements its own Romanian split rules, merge constraints and streaming behavior.
+Built on the Romanian tokenizer work of [RAI](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab). The [references below](#references-and-further-reading) connect the training and evaluation methods to the research behind them.
 
 [Apache 2.0](LICENSE) covers the project code and primary tokenizer artifacts. Public evaluation documents, the UD treebank and Wikipedia-derived controls have separate terms. Keep the [NOTICE](NOTICE), [attributions](THIRD_PARTY.md) and data licenses when sharing.
+
+## References and further reading
+
+**[SuperBPE: Space Travel for Language Models](https://arxiv.org/abs/2503.13423)** by Alisa Liu, Jonathan Hayase, Valentin Hofmann, Sewoong Oh, Noah A. Smith and Yejin Choi (COLM 2025). The central idea is to learn subwords first and then allow merges across whitespace.
+
+We use [Romanian split rules](#what-the-split-rules-allow) in the first stage. In the full fits, our [second-stage trainer](docs/training.md#how-the-second-stage-works) requires each merge to occur in at least 100 documents and restricts merges involving numbers or sentence boundaries. The [A, B and C allocations](#what-the-algorithm-and-letter-mean) and the measurements above come from this repository.
+
+### Vocabulary learning and streaming
+
+| Reference | Connection to this repository |
+|---|---|
+| Sennrich, Haddow and Birch (2016). [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/) | Explains how repeated pair merges learn a subword vocabulary. This is the starting point for the [BPE trainer](src/rai_superbpe/train_bpe.py). |
+| Radford et al. (2019). [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) | Section 2.2 describes byte-level BPE. The [RAI vocabulary](docs/training.md#documents-and-vocabulary) retains all 256 byte symbols before adding learned merges. |
+| Kudo (2018). [Subword Regularization](https://aclanthology.org/P18-1007/) | Introduces the unigram approach to subword segmentation. The [Lab controls](data/controls/README.md) include a Unigram tokenizer alongside three BPEs trained from the same 60,000 articles. |
+| Berglund and van der Merwe (2023). [Formalizing BPE Tokenization](https://arxiv.org/abs/2309.08715) | Covers merge order and incremental tokenization. Our [append implementation](docs/runtime.md#exact-appends) seals verified boundaries, re-encodes the open suffix and reports which cached IDs to replace. |
+| Schmidt, Tanner and Pinter (2026). [Faster Superword Tokenization](https://arxiv.org/abs/2604.05192) | Related work on accelerating **training** by aggregating candidate sequences. The [CPU figure](reports/figures/runtime.svg) measures **encoding** with an already trained vocabulary. |
+
+### Romanian data and evaluation
+
+| Reference | Connection to this repository |
+|---|---|
+| Penedo et al. (2025). [FineWeb2](https://arxiv.org/abs/2506.20920) · Burchell et al. (2025). [HPLT v2](https://arxiv.org/abs/2503.10267) | Describe the two multilingual web corpora behind the Romanian partition. The [training data guide](docs/training-data.md#source-datasets) records the configurations, filtering and measured shares. |
+| Unicode Consortium. [Unicode Normalization Forms, UAX #15](https://www.unicode.org/reports/tr15/) | Defines NFC. The [Romanian normalizer](src/rai_superbpe/text.py) also maps legacy `ş` and `ţ` to `ș` and `ț` explicitly. |
+| Barbu Mititelu and Irimia (2016). [Linguistic Data Retrievable from a Treebank](https://aclanthology.org/2016.clib-1.3/) | Describes the Romanian dependency treebank. We map [Romanian-RRT](https://universaldependencies.org/treebanks/ro_rrt/index.html) word pairs into token spans for the [window analysis](docs/linguistic.md#dependencies-and-sliding-windows). |
+| Rust et al. (2021). [How Good is Your Tokenizer?](https://aclanthology.org/2021.acl-long.243/) | Studies language-specific tokenization in multilingual models. Our [G2 probe](reports/linguistic/g2.md) counts tokens per whitespace-delimited word on four Romanian registers. |
+| Schmidt et al. (2024). [Tokenization Is More Than Compression](https://aclanthology.org/2024.emnlp-main.40/) | Tests whether shorter sequences predict better downstream results. Compare our [token counts](#the-compression-leaderboard) with [held-out loss](#how-to-read-the-loss-chart) to see how the rankings differ. |
+| Koehn (2004). [Statistical Significance Tests for Machine Translation Evaluation](https://aclanthology.org/W04-3250/) | Background on paired bootstrap resampling. Our [compression intervals](docs/evaluation.md#evidence-and-definitions) resample matched documents. The [loss comparison](docs/benchmarks.md#equal-byte-language-model-proxy) resamples matched windows after averaging over seeds. |
+
+### The small language-model experiment
+
+The [four-layer decoder](benchmarks/model.py) keeps the architecture fixed across tokenizers. These papers describe the components behind the [training protocol](docs/benchmarks.md#equal-byte-language-model-proxy).
+
+- **Attention.** Ainslie et al. (2023), [Grouped-query attention](https://aclanthology.org/2023.emnlp-main.298/), and Su et al. (2021), [RoFormer](https://arxiv.org/abs/2104.09864). Four query heads share two key/value heads, and rotary embeddings encode position.
+- **Normalization.** Zhang and Sennrich (2019), [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467), and Henry et al. (2020), [Query-Key Normalization for Transformers](https://aclanthology.org/2020.findings-emnlp.379/). This decoder applies RMSNorm to queries and keys within each head before the rotary transform.
+- **Feed-forward layers.** Shazeer (2020), [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202). Each decoder block uses the SwiGLU variant with a hidden width of 768.
