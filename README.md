@@ -2,11 +2,11 @@
 
 **Romanian tokenizers for pretraining.** Train a byte-level BPE, learn merges across words, and compare the result against the released RAI tokenizer and multilingual references on identical documents.
 
-[Quick start](#quick-start) · [Figures](#figure-guide) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [All 56 results](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart)
+[Quick start](#quick-start) · [Figures](#figure-guide) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [RO and EN · 65 configurations](#romanian-and-english-on-the-same-content) · [Romanian documents · 56 configurations](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart)
 
 [Training data](docs/training-data.md) · [Training](docs/training.md) · [Evaluation](docs/evaluation.md) · [Offline explorer](reports/index.html) · [Licenses](THIRD_PARTY.md) · [References](#references-and-further-reading)
 
-**SuperBPE takes the first 12 places by public token count.** All twelve use 96,000 vocabulary entries and decode every normalized document exactly. Three different questions lead to three different choices.
+**SuperBPE takes the first 12 places by public token count.** All twelve use 96,000 vocabulary entries and decode every normalized document exactly. On [2,009 Romanian–English translation pairs](#romanian-and-english-on-the-same-content), the default saves 18.72% of Romanian tokens and 15.72% of English tokens against RAI BPE 128k.
 
 | Question | Tokenizer | Result |
 |---|---|---|
@@ -27,6 +27,8 @@ Open any figure at full size or follow the details to its data and method.
 | Question | Figures | Details |
 |---|---|---|
 | What did the tokenizer learn, and from which texts? | [Token boundaries](reports/figures/segmentation.svg) · [Training mix](reports/figures/training-mix.svg) | [Dataset counts](docs/training-data.md#the-three-training-samples) |
+| How much does Romanian cost relative to English? | [Paired translations](reports/figures/parallel.svg) · [Savings on two corpora](reports/figures/paired-savings.svg) | [65 configurations](reports/parallel/README.md) |
+| What changes at equal vocabulary size, price or window length? | [Vocabulary sweep](reports/figures/vocabulary.svg) · [Cost and capacity](reports/figures/capacity.svg) | [Offline calculator](reports/parallel/index.html) |
 | Do the savings survive changes in formatting? | [Original spacing](reports/figures/public.svg) · [Collapsed spacing](reports/figures/layout.svg) | [All 56 comparisons](reports/comparison.md#layout-sensitivity-and-coverage) |
 | How does Romanian prose fit into a token window? | [G2 fertility](reports/figures/g2.svg) · [Dependency distances](reports/figures/ud.svg) | [Romanian probes](docs/linguistic.md#what-the-measurements-mean) |
 | How fast is encoding, and how well does a model predict the text? | [CPU throughput](reports/figures/runtime.svg) · [Loss across seeds](reports/figures/quality.svg) | [Runtime and model runs](reports/experiments.md) |
@@ -113,7 +115,7 @@ Digit grouping takes up to three Unicode numeric characters from left to right. 
 
 ### Matching old files to the new names
 
-The CLI and Python APIs accept stable IDs. Use `rai-superbpe list` to see package names alongside them, `rai-superbpe list --ids-only` for scripts or `display_name(id)` in a notebook. The [complete index](docs/model-index.md) maps all 56 configurations and the archived training runs.
+The CLI and Python APIs accept stable IDs. Use `rai-superbpe list` to see package names alongside them, `rai-superbpe list --ids-only` for scripts or `display_name(id)` in a notebook. The [complete index](docs/model-index.md) maps the 56 document comparisons, nine extra bilingual references and archived training runs.
 
 | Saved ID or run key | Name in figures and tables | Interpretation |
 |---|---|---|
@@ -131,7 +133,7 @@ The [original experiment records](reports/experiment/) keep their original keys 
 
 ### What the other names in the ranking mean
 
-The 56 configurations are **25 packaged tokenizers**, **19 historical controls** and **12 external configurations**. The first 44 work offline from this checkout. Only the 25 packaged tokenizers ship in the Python wheel.
+The Romanian document ranking covers **25 packaged tokenizers**, **19 historical controls** and **12 external configurations**. The first 44 work offline from this checkout. Only the 25 packaged tokenizers ship in the Python wheel.
 
 | Label | What to compare |
 |---|---|
@@ -143,6 +145,59 @@ The 56 configurations are **25 packaged tokenizers**, **19 historical controls**
 | External model names | A suffix such as 8B in Llama 3 8B describes the source model size. Read the **Vocab** column for the tokenizer size. These rows compare tokenizers without running the source language models. |
 
 [Historical controls](data/controls/README.md) · [Sources and aliases](THIRD_PARTY.md) · [Earlier language-model results](reports/context/README.md)
+
+## Romanian and English on the same content
+
+**SuperBPE B uses about 19% fewer Romanian tokens and 15% fewer English tokens than its own BPE parent on both datasets.** Both tokenizers have 96,000 entries, use the same 65% Romanian training mix and split digits and hyphens the same way. This comparison isolates how they spend the vocabulary.
+
+<!-- parallel -->
+| Corpus | Pairs | B · RO | B · EN | RO vs EN | Saved vs parent · RO | Saved vs parent · EN |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| FLORES-200 | 2,009 | 47,984 | 46,006 | +4.30% | 18.69% [18.31, 19.09] | 14.92% [14.51, 15.32] |
+| WMT16 news | 1,999 | 43,938 | 44,980 | -2.32% | 18.72% [18.25, 19.19] | 15.11% [14.42, 15.82] |
+<!-- /parallel -->
+
+**B · RO** and **B · EN** count all content tokens on each side. **RO vs EN** compares the translations within B. **Saved vs parent** compares B with its parent on identical text in one language. Brackets give 95% intervals from 10,000 paired resamples of whole articles. FLORES-200 covers 562 articles and WMT16 covers 93 news articles. We count each translation pair once per corpus.
+
+[![Romanian and English tokens per sentence across 18 selected configurations, plus a separate test of repeated spaces in Romanian documents.](reports/figures/parallel.svg)](reports/figures/parallel.svg)
+
+- **What happened to the 8.2% gap?** On FLORES, RAI BPE 128k uses 29.39 Romanian and 27.17 English tokens per sentence, a **+8.15%** gap. SuperBPE B uses **23.88** and **22.90**, a **+4.30%** gap. Compared with that 128k tokenizer, B saves **18.72% in Romanian** and **15.72% in English**. Against the released RAI BPE 96k, B saves **20.32% in Romanian**.
+- **Does a smaller gap always win?** A tokenizer could narrow the gap by spending more tokens on English. On FLORES, SuperBPE A with 70% Romanian and digits + hyphens uses the fewest Romanian tokens (**47,055**). Its 65% counterpart uses the fewest English tokens (**45,610**). The default B balances compression with [other requirements](#choosing-a-96k-tokenizer).
+- **Does the result depend on the text?** FLORES Romanian contains 12.62% more characters than English. B uses 7.39% fewer tokens per character in Romanian, so the sentence gap is still positive. On WMT16 the gap changes sign, while the savings against the parent stay similar. Keeping FLORES edge whitespace changes B’s gap from +4.30% to +4.50%.
+- **What does the spacing panel measure?** We collapsed runs of horizontal whitespace on the separate 3,126-document Romanian corpus. Legal texts account for 98.88% of removed characters. B’s token count falls by 1.77%, RAI BPE 128k by 1.83% and Neurograf by 18.70%. The panel uses a logarithmic scale.
+
+The bilingual study includes the existing 56 configurations and nine additional references. The 12 reference gaps from the community comparison agree to one decimal place with these reruns. The [file list](THIRD_PARTY.md#parallel-corpora-and-additional-references) records our choices where the chart used family names. Equal rounded gaps cannot establish identical revisions.
+
+<details>
+<summary><strong>How much does B save against each reference on both datasets?</strong></summary>
+
+[![Romanian and English token savings for SuperBPE B against fourteen references on FLORES-200 and WMT16.](reports/figures/paired-savings.svg)](reports/figures/paired-savings.svg)
+
+Against the ten multilingual references from Amazon Ergo through Kimi in the figure, B uses **39.69–52.19% fewer Romanian tokens** and **12.22–19.46% fewer English tokens** on FLORES. The WMT16 ranges are **39.54–51.33%** and **12.97–20.68%**. Each percentage compares two tokenizers on the same language.
+
+</details>
+
+<details>
+<summary><strong>What if every tokenizer has the same number of content entries?</strong></summary>
+
+[![WMT16 vocabulary pruning compares English and Romanian lengths and shows when SuperBPE A, B and C first diverge from their parent.](reports/figures/vocabulary.svg)](reports/figures/vocabulary.svg)
+
+We measured **379 configurations across 12 curves** without retraining. At 80,174 content entries, the 65% Romanian A, B and C variants retain 16,302, 302 and zero second-stage entries respectively. They save **18.06%, 6.70% and 0%** on Romanian news relative to the same-sized BPE parent. C still shares every retained entry with its parent. At the full 95,872 content entries plus 128 reserved controls, B saves **18.72%**. [All measured sizes and intervals](reports/parallel/vocabulary.md)
+
+</details>
+
+<details>
+<summary><strong>How do token counts translate into input cost and window capacity?</strong></summary>
+
+[![Projected cost per million Romanian sentences and sentences per 8,192 input tokens at a common price of one dollar per million tokens.](reports/figures/capacity.svg)](reports/figures/capacity.svg)
+
+At **USD 1 per million input tokens**, one million FLORES-like Romanian sentences would cost **USD 23.88** with B and **USD 29.39** with RAI BPE 128k. At 8,192 available input tokens the corresponding averages are **343.0 and 278.8 sentences**, or **23.03% more text** with B. Savings divide by the reference count. Capacity increases divide by B’s smaller count.
+
+The [offline calculator](reports/parallel/index.html) lets you compare any two configurations, change the price and reserve space for a prompt or response. Download or clone the repository and open the HTML file locally. These projections assume the same price and input budget. Cost per correct answer and effective context length require trained models and matched tasks. The [loss experiment](#how-to-read-the-loss-chart) illustrates why the distinction matters.
+
+</details>
+
+[Shareable PNG · 2080 × 2210](reports/parallel/romanian-english.png) · [All 65 results and intervals](reports/parallel/README.md) · [Calculator](reports/parallel/index.html) · [Reproduction and assumptions](docs/parallel.md) · [Raw counts](reports/parallel/counts.json.gz) · [Statistics](reports/parallel/summary.json)
 
 ## The compression leaderboard
 
@@ -403,20 +458,22 @@ Evaluation pooled 64 separate held-out windows each from Romanian Wikipedia, boo
 | Training | Simple BPE, prefix expansion, deterministic Python learner, optional large-corpus trainer, ID alignment and composed embeddings |
 | Streaming | Batched appends, stable control boundaries, ChatML, tool calls, explicit KV cropping and suffix updates |
 | Evaluation | Paired resampling, domain and whitespace sensitivity, G2, spelling, clitics, syntax, prompt stability and content-only controls |
+| Parallel texts | FLORES-200, WMT16, article bootstrap, matched vocabulary sizes and optional `tiktoken` adapters |
 | Model experiments | PyTorch, Safetensors, optional Transformers cache tests, CPU smoke runs and BF16 CUDA benchmarks |
-| Reporting | JSON evidence, generated Markdown, SVG figures and an offline HTML explorer |
+| Reporting | JSON evidence, generated Markdown, SVG figures, an offline explorer and a bilingual cost calculator |
 
 ```sh
 python -m pip install -e ".[test]"
 python -m pytest -q
 python -m benchmarks.public --models ro70-baseline quota-both-B --check
 python -m benchmarks.linguistic --models ro70-baseline quota-both-B --check
+python -m benchmarks.parallel_stats --check
 python -m benchmarks.report --check
 ```
 
 Remove `--models` and its names for the **44 offline configurations**. The other 12 measurements use 11 independently licensed external artifacts. Their hashes, per-document scores and intervals are included. [Replaying all 56](docs/evaluation.md) · [CPU, GPU and model commands](docs/benchmarks.md) · [Optional native build](docs/runtime.md)
 
-To rebuild the figures, comparison tables, [model index](docs/model-index.md) and offline explorer from the saved evidence, run `python -m benchmarks.report`. The [name catalog](src/rai_superbpe/names.py) supplies the display names for all of them. Use `--check` to detect stale output without writing files.
+The statistics command checks the bilingual results from stored token counts offline. The [parallel guide](docs/parallel.md) explains how to replay tokenization using external texts. To rebuild figures, tables, the [model index](docs/model-index.md) and both HTML tools from the saved evidence, run `python -m benchmarks.report`. The [name catalog](src/rai_superbpe/names.py) and [parallel reference list](data/parallel.json) supply the labels. Use `--check` to detect stale output without writing files.
 
 The [package](src/rai_superbpe/) contains the runtime, training code and models. The [benchmarks](benchmarks/), [data](data/), [reports](reports/) and [tests](tests/) directories travel with this repository. No other checkout, proprietary service or hosted dashboard is required for the local suite.
 
@@ -451,6 +508,8 @@ We use [Romanian split rules](#what-the-split-rules-allow) in the first stage. I
 | Barbu Mititelu and Irimia (2016). [Linguistic Data Retrievable from a Treebank](https://aclanthology.org/2016.clib-1.3/) | Describes the Romanian dependency treebank. We map [Romanian-RRT](https://universaldependencies.org/treebanks/ro_rrt/index.html) word pairs into token spans for the [window analysis](docs/linguistic.md#dependencies-and-sliding-windows). |
 | Rust et al. (2021). [How Good is Your Tokenizer?](https://aclanthology.org/2021.acl-long.243/) | Studies language-specific tokenization in multilingual models. Our [G2 probe](reports/linguistic/g2.md) counts tokens per whitespace-delimited word on four Romanian registers. |
 | Schmidt et al. (2024). [Tokenization Is More Than Compression](https://aclanthology.org/2024.emnlp-main.40/) | Tests whether shorter sequences predict better downstream results. Compare our [token counts](#the-compression-leaderboard) with [held-out loss](#how-to-read-the-loss-chart) to see how the rankings differ. |
+| [FLORES-200](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) · [WMT16 translation task](https://www.statmt.org/wmt16/translation-task.html) | Provide the [aligned translations and news](docs/parallel.md) used for the bilingual tests. |
+| Petrov et al. (2023). [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425) · Ahia et al. (2023). [Do All Languages Cost the Same?](https://aclanthology.org/2023.emnlp-main.614/) | Motivate comparing translation lengths, character counts and input costs across languages. |
 | Koehn (2004). [Statistical Significance Tests for Machine Translation Evaluation](https://aclanthology.org/W04-3250/) | Background on paired bootstrap resampling. Our [compression intervals](docs/evaluation.md#evidence-and-definitions) resample matched documents. The [loss comparison](docs/benchmarks.md#equal-byte-language-model-proxy) resamples matched windows after averaging over seeds. |
 
 ### The small language-model experiment

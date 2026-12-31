@@ -34,8 +34,26 @@ The [model index](docs/model-index.md) maps the display names in the reports to 
 
 The Llama pair and Qwen pair each yield tied public counts. The two Neurograf policies see pre-normalized public input. The released RAI Lab 300M tokenizer shares all learned IDs and merges with Lab BPE 32,768 · full Wikipedia refit (`lab-rowiki-bpe32k`). Its post-processor differs. A row is a configuration, so these ties do not represent independent replications.
 
+## Parallel corpora and additional references
+
+The [bilingual report](reports/parallel/README.md) includes token counts and numeric summaries. Obtain the translations separately under the applicable upstream terms. [FLORES-200](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Consult the [WMT16 translation task](https://www.statmt.org/wmt16/translation-task.html) for the newstest2016 data and source information. This repository excludes those archives and the external tokenizer files.
+
+The [parallel lock](data/parallel.json) gives the exact input URLs, digests and license hints. The study also uses the original Neurograf and Llama 3 files above and RAI BPE 128k. The community figure abbreviates several tokenizer families. These are the specific files used for the nine additional comparisons.
+
+| Reference | ID | Upstream tokenizer |
+|---|---|---|
+| Amazon Ergo | `ergo` | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) |
+| Gemma 4 31B IT | `gemma4` | [google/gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) |
+| Qwen4 35B A3B · compat | `qwen4` | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), compatibility export |
+| OpenAI o200k_base | `o200k` | [tiktoken](https://github.com/openai/tiktoken) split pattern and OpenAI byte ranks |
+| NemoChonk Nano 95B A7B Preview | `mistral5` | [mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview), Tekken file used for the chart’s “Mistral 5 Nano” comparison |
+| Inkling 2 Mini | `inkling` | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+| GLM 5.4 | `glm54` | [zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4) |
+| DeepSeek V4.1 Flash | `deepseek` | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) |
+| Kimi K3.1 Pro | `kimi` | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), ranks and statically parsed pattern |
+
 ## Software and research
 
-The core package uses [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers). Optional dependencies include NumPy, Cython, PyTorch, Transformers, Safetensors, pytest and Hypothesis. See [pyproject.toml](pyproject.toml). Dependency binaries are installed separately.
+The core package uses [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers). Optional dependencies include tiktoken, NumPy, Cython, PyTorch, Transformers, Safetensors, pytest and Hypothesis. See [pyproject.toml](pyproject.toml). Dependency binaries are installed separately.
 
 [SuperBPE](https://arxiv.org/abs/2503.13423) motivates learning beyond word boundaries. [H-Net](https://arxiv.org/abs/2507.07955) appears in the [historical comparisons](reports/context/README.md). Token counts here do not benchmark language models mentioned only as architecture references.

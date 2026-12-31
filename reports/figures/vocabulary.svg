@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="658" viewBox="0 0 1040 658" role="img" aria-labelledby="name description">
+<title id="name">Matched vocabulary budgets on WMT16</title><desc id="description">Left, English and Romanian tokens per sentence. Right, Romanian savings against the same BPE parent.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="658" rx="18" fill="#f4f7f9"/>
+<text x="25" y="41" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">What changes at the same vocabulary size?</text>
+<text x="25" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">WMT16 news   /   1,999 pairs   /   remove learned entries, retain the alphabet and exclude special IDs from the budget</text>
+<text x="25" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">A    Tokens per sentence</text>
+<text x="542" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">B    Romanian savings over the parent</text>
+<text x="25" y="150" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Romanian ↓</text>
+<text x="542" y="150" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">SuperBPE · 65% Romanian · digits + hyphens</text>
+<rect x="277.00" y="141.00" width="8" height="8" fill="white" stroke="#162f43" stroke-width="2.3"/>
+<text x="293" y="150" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">32,000</text>
+<circle cx="396.00" cy="145" r="4" fill="#162f43"/>
+<text x="408" y="150" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">80,174</text>
+<path d="M80.50 175.00 L80.50 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="80.5" y="558" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">22</text>
+<path d="M174.50 175.00 L174.50 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="174.5" y="558" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">26</text>
+<path d="M268.50 175.00 L268.50 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="268.5" y="558" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">30</text>
+<path d="M362.50 175.00 L362.50 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="362.5" y="558" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">34</text>
+<path d="M456.50 175.00 L456.50 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="456.5" y="558" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">38</text>
+<path d="M57.00 535.00 L504.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="540.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">20</text>
+<path d="M57.00 478.75 L504.00 478.75" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="483.75" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">25</text>
+<path d="M57.00 422.50 L504.00 422.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="427.5" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">30</text>
+<path d="M57.00 366.25 L504.00 366.25" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="371.25" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">35</text>
+<path d="M57.00 310.00 L504.00 310.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="315.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">40</text>
+<path d="M57.00 253.75 L504.00 253.75" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="258.75" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">45</text>
+<path d="M57.00 197.50 L504.00 197.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="44" y="202.5" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">50</text>
+<path d="M57.00 523.75 L503.50 310.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="446" y="297" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">RO = EN</text>
+<polyline points="286.11,202.93 278.85,207.89 273.26,213.36 267.95,216.06 262.38,220.15 258.24,224.35 253.99,227.24 249.56,232.03 246.29,235.70 243.07,238.58 240.36,241.58 237.84,244.69 235.99,247.54 233.83,250.54 231.75,254.27 229.76,256.71 228.10,259.52 227.90,259.84 226.04,262.48 224.79,264.38 223.32,266.01 221.90,268.43 220.43,270.54 219.50,272.49 218.09,274.54 217.09,275.87 216.96,276.23" fill="none" stroke-width="3" stroke="#a55a0c" stroke-linejoin="round"/>
+<path d="M246.92 202.93 L329.00 202.93" fill="none" stroke="#a55a0c" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M286.11 234.92 L286.11 169.56" fill="none" stroke="#a55a0c" stroke-width="1.4" stroke-dasharray="none"/>
+<rect x="281.11" y="197.93" width="10" height="10" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<path d="M182.85 276.23 L253.95 276.23" fill="none" stroke="#a55a0c" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M216.96 303.17 L216.96 247.75" fill="none" stroke="#a55a0c" stroke-width="1.4" stroke-dasharray="none"/>
+<circle cx="216.96" cy="276.23" r="5" fill="#a55a0c"/>
+<text x="309" y="232" text-anchor="start" font-size="15" font-weight="650" fill="#a55a0c">Amazon Ergo</text>
+<polyline points="459.64,426.27 451.49,428.35 440.70,430.88 429.46,433.16 421.59,434.83 412.80,436.32 406.71,437.91 398.97,439.10 393.37,440.27 387.46,441.26 381.71,442.28 376.20,443.40 371.12,444.26 366.18,445.22 361.48,446.27 355.83,447.04 353.07,447.70 352.41,447.76 348.02,448.52 344.24,449.17 340.68,449.78 336.72,450.34 332.50,450.99 328.95,451.57 325.23,452.13 322.86,452.52 322.58,452.58" fill="none" stroke-width="3" stroke="#8051a4" stroke-linejoin="round"/>
+<path d="M413.05 426.27 L509.84 426.27" fill="none" stroke="#8051a4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M459.64 445.41 L459.64 405.83" fill="none" stroke="#8051a4" stroke-width="1.4" stroke-dasharray="none"/>
+<rect x="454.64" y="421.27" width="10" height="10" fill="white" stroke="#8051a4" stroke-width="2.3"/>
+<path d="M282.66 452.58 L365.49 452.58" fill="none" stroke="#8051a4" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M322.58 469.55 L322.58 434.34" fill="none" stroke="#8051a4" stroke-width="1.4" stroke-dasharray="none"/>
+<circle cx="322.58" cy="452.58" r="5" fill="#8051a4"/>
+<text x="328" y="476" text-anchor="start" font-size="15" font-weight="650" fill="#8051a4">Neurograf 80k</text>
+<polyline points="285.22,413.54 280.11,416.13 275.31,418.33 271.07,420.25 266.76,422.16 261.93,423.86 257.28,425.68 254.17,427.40 251.00,428.71 248.24,430.19 245.04,431.61 241.77,432.81 238.64,433.89 235.83,434.97 233.27,435.87 230.48,436.92 228.67,437.73 228.49,437.88 226.75,438.62 225.09,439.58 222.89,440.37 220.92,441.30 219.50,441.98 217.81,442.55 216.22,443.26 214.99,443.71 214.78,443.81" fill="none" stroke-width="3" stroke="#3466af" stroke-linejoin="round"/>
+<path d="M245.88 413.54 L327.58 413.54" fill="none" stroke="#3466af" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M285.22 433.41 L285.22 392.13" fill="none" stroke="#3466af" stroke-width="1.4" stroke-dasharray="none"/>
+<rect x="280.22" y="408.54" width="10" height="10" fill="white" stroke="#3466af" stroke-width="2.3"/>
+<path d="M180.64 443.81 L251.70 443.81" fill="none" stroke="#3466af" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M214.78 461.38 L214.78 424.96" fill="none" stroke="#3466af" stroke-width="1.4" stroke-dasharray="none"/>
+<circle cx="214.78" cy="443.81" r="5" fill="#3466af"/>
+<text x="240" y="379" text-anchor="start" font-size="15" font-weight="650" fill="#3466af">RAI BPE 128k</text>
+<polyline points="257.56,420.26 252.59,422.50 248.00,424.91 243.45,426.91 239.53,428.68 236.68,430.55 232.14,432.29 228.85,433.94 226.18,435.31 223.32,436.99 220.64,438.32 218.10,439.78 215.36,441.18 213.59,442.04 210.94,443.27 208.87,444.35 207.36,445.28 174.77,464.53 144.73,484.01 133.12,490.33 124.51,494.98 118.39,498.45 113.95,501.39 110.29,503.83 106.27,505.76 103.58,507.03 103.11,507.21" fill="none" stroke-width="3" stroke="#087462" stroke-linejoin="round"/>
+<path d="M220.38 420.26 L297.51 420.26" fill="none" stroke="#087462" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M257.56 439.49 L257.56 399.60" fill="none" stroke="#087462" stroke-width="1.4" stroke-dasharray="none"/>
+<rect x="252.56" y="415.26" width="10" height="10" fill="white" stroke="#087462" stroke-width="2.3"/>
+<path d="M74.08 507.21 L134.35 507.21" fill="none" stroke="#087462" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M103.11 521.43 L103.11 492.08" fill="none" stroke="#087462" stroke-width="1.4" stroke-dasharray="none"/>
+<circle cx="103.11" cy="507.21" r="5" fill="#087462"/>
+<text x="109" y="529" text-anchor="start" font-size="15" font-weight="650" fill="#087462">SuperBPE A · 65%</text>
+<text x="280" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">English tokens per sentence →</text>
+<path d="M575.00 535.00 L972.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="565" y="540.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">0%</text>
+<path d="M575.00 452.50 L972.00 452.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="565" y="457.5" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">5%</text>
+<path d="M575.00 370.00 L972.00 370.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="565" y="375.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">10%</text>
+<path d="M575.00 287.50 L972.00 287.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="565" y="292.5" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">15%</text>
+<path d="M575.00 205.00 L972.00 205.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="565" y="210.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">20%</text>
+<path d="M596.94 175.00 L596.94 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="596.940954180444" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">63,872</text>
+<path d="M690.71 175.00 L690.71 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="690.705715635333" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">71,872</text>
+<path d="M784.47 175.00 L784.47 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="784.470477090222" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">79,872</text>
+<path d="M878.24 175.00 L878.24 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="878.2352385451111" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">87,872</text>
+<path d="M972.00 175.00 L972.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="972.0" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">95,872</text>
+<polyline points="596.94,535.00 599.80,438.19 623.32,341.38 646.85,312.35 670.38,291.24 693.91,277.64 717.43,265.68 740.96,256.75 764.49,249.61 784.47,245.29 788.01,245.01 878.24,226.58 903.18,222.78 926.62,219.99 950.06,217.22 972.00,214.33 972.00,196.48 950.06,199.01 926.62,201.75 903.18,204.74 878.24,208.86 788.01,228.93 784.47,229.25 764.49,234.13 740.96,241.45 717.43,251.01 693.91,264.18 670.38,278.71 646.85,300.86 623.32,329.85 599.80,430.87 596.94,535.00" fill="#08746228" stroke-width="0" stroke="none" stroke-linejoin="round"/>
+<polyline points="596.94,535.00 599.80,434.45 623.32,335.65 646.85,306.62 670.38,284.93 693.91,270.78 717.43,258.40 740.96,249.13 764.49,241.86 784.47,237.34 788.01,237.04 878.24,217.75 903.18,213.93 926.62,211.02 950.06,208.26 972.00,205.61" fill="none" stroke-width="2.6" stroke="#087462" stroke-linejoin="round"/>
+<circle cx="596.94" cy="535.0" r="3" fill="#087462"/>
+<circle cx="599.80" cy="434.45" r="3" fill="#087462"/>
+<circle cx="623.32" cy="335.65" r="3" fill="#087462"/>
+<circle cx="646.85" cy="306.62" r="3" fill="#087462"/>
+<circle cx="670.38" cy="284.93" r="3" fill="#087462"/>
+<circle cx="693.91" cy="270.78" r="3" fill="#087462"/>
+<circle cx="717.43" cy="258.4" r="3" fill="#087462"/>
+<circle cx="740.96" cy="249.13" r="3" fill="#087462"/>
+<circle cx="764.49" cy="241.86" r="3" fill="#087462"/>
+<circle cx="784.47" cy="237.34" r="3" fill="#087462"/>
+<circle cx="788.01" cy="237.04" r="3" fill="#087462"/>
+<circle cx="878.24" cy="217.75" r="3" fill="#087462"/>
+<circle cx="903.18" cy="213.93" r="3" fill="#087462"/>
+<circle cx="926.62" cy="211.02" r="3" fill="#087462"/>
+<circle cx="950.06" cy="208.26" r="3" fill="#087462"/>
+<circle cx="972.00" cy="205.61" r="3" fill="#087462"/>
+<text x="984" y="210.61048350000004" text-anchor="start" font-size="17" font-weight="700" fill="#087462">A</text>
+<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,428.66 878.24,271.77 903.18,258.19 926.62,247.89 950.06,239.96 972.00,233.87 972.00,218.38 950.06,224.37 926.62,233.03 903.18,244.17 878.24,258.37 788.01,420.41 784.47,535.00 764.49,535.00 740.96,535.00 717.43,535.00 693.91,535.00 670.38,535.00 646.85,535.00 623.32,535.00 599.80,535.00 596.94,535.00" fill="#3466af28" stroke-width="0" stroke="none" stroke-linejoin="round"/>
+<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,424.47 878.24,264.98 903.18,251.18 926.62,240.48 950.06,232.16 972.00,226.18" fill="none" stroke-width="2.6" stroke="#3466af" stroke-linejoin="round"/>
+<circle cx="596.94" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="599.80" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="623.32" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="646.85" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="670.38" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="693.91" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="717.43" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="740.96" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="764.49" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="784.47" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="788.01" cy="424.47" r="3" fill="#3466af"/>
+<circle cx="878.24" cy="264.98" r="3" fill="#3466af"/>
+<circle cx="903.18" cy="251.18" r="3" fill="#3466af"/>
+<circle cx="926.62" cy="240.48" r="3" fill="#3466af"/>
+<circle cx="950.06" cy="232.16" r="3" fill="#3466af"/>
+<circle cx="972.00" cy="226.18" r="3" fill="#3466af"/>
+<text x="984" y="231.183987" text-anchor="start" font-size="17" font-weight="700" fill="#3466af">B</text>
+<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,535.00 878.24,535.00 903.18,338.96 926.62,307.61 950.06,284.56 972.00,269.27 972.00,256.16 950.06,271.65 926.62,295.64 903.18,327.85 878.24,535.00 788.01,535.00 784.47,535.00 764.49,535.00 740.96,535.00 717.43,535.00 693.91,535.00 670.38,535.00 646.85,535.00 623.32,535.00 599.80,535.00 596.94,535.00" fill="#8051a428" stroke-width="0" stroke="none" stroke-linejoin="round"/>
+<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,535.00 878.24,535.00 903.18,333.40 926.62,301.61 950.06,278.14 972.00,262.75" fill="none" stroke-width="2.6" stroke="#8051a4" stroke-linejoin="round"/>
+<circle cx="596.94" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="599.80" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="623.32" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="646.85" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="670.38" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="693.91" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="717.43" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="740.96" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="764.49" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="784.47" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="788.01" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="878.24" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="903.18" cy="333.4" r="3" fill="#8051a4"/>
+<circle cx="926.62" cy="301.61" r="3" fill="#8051a4"/>
+<circle cx="950.06" cy="278.14" r="3" fill="#8051a4"/>
+<circle cx="972.00" cy="262.75" r="3" fill="#8051a4"/>
+<text x="984" y="267.7522935" text-anchor="start" font-size="17" font-weight="700" fill="#8051a4">C</text>
+<text x="771" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Content entries retained</text>
+<text x="25" y="618" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">A, B and C first share their parent’s BPE merges. Cross-word rules begin after 63,872, 79,872 and 87,872 content entries.</text>
+<text x="25" y="641" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Points are measured prefixes. Connecting segments guide the eye. Whiskers and shading show 95% article bootstrap intervals.</text>
+</svg>

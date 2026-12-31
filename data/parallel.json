@@ -1,0 +1,73 @@
+{
+  "archives": {
+    "flores": {
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6"
+    },
+    "wmt": {
+      "url": "https://data.statmt.org/wmt16/translation-task/test.tgz",
+      "sha256": "fd10618635ec3d08f4dbdeebc9ea11d623969daff1f712a45351a934d035036a"
+    }
+  },
+  "references": {
+    "ergo": {
+      "name": "Amazon Ergo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/resolve/6c3135eb42c8ef2ae46eb693e1a503f57432ff26/tokenizer.json",
+      "sha256": "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282",
+      "terms": "other"
+    },
+    "gemma4": {
+      "name": "Gemma 4 31B IT",
+      "url": "https://huggingface.co/google/gemma-4-31B-it/resolve/842da3794eaa0b77d5f08bae87a17459d91ff475/tokenizer.json",
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "terms": "apache-2.0"
+    },
+    "qwen4": {
+      "name": "Qwen4 35B A3B · compat",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer-compat/tokenizer.json",
+      "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+      "terms": "apache-2.0"
+    },
+    "mistral5": {
+      "name": "NemoChonk Nano 95B A7B Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/001e8a39c5a0559a4da5683056bcc5547f0a2a18/tekken.json",
+      "sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c",
+      "terms": "other"
+    },
+    "inkling": {
+      "name": "Inkling 2 Mini",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c/tokenizer.json",
+      "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "terms": "apache-2.0"
+    },
+    "glm54": {
+      "name": "GLM 5.4",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/resolve/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/tokenizer.json",
+      "sha256": "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d",
+      "terms": "other"
+    },
+    "deepseek": {
+      "name": "DeepSeek V4.1 Flash",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+      "terms": "mit"
+    },
+    "kimi": {
+      "name": "Kimi K3.1 Pro",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/c51ef0766d2cef8b78c972f97710245f9866c939/tiktoken.model",
+      "sha256": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+      "terms": "other",
+      "pattern_source": {
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/c51ef0766d2cef8b78c972f97710245f9866c939/tokenization_kimi.py",
+        "sha256": "204ee39fbf13a6d6608b0d3ca1b4b04a14ac5f0a062a7fdee02e61f5d936f9c6",
+        "terms": "other"
+      }
+    },
+    "o200k": {
+      "name": "OpenAI o200k_base",
+      "url": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken",
+      "sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+      "terms": "see tiktoken"
+    }
+  }
+}

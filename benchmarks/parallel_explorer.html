@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAI SuperBPE · Input costs and context</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f7;color:#152f43;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:24px auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+a{color:#006453;font-weight:600}
+h1,h2,p{margin:0 0 .45em}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.16;letter-spacing:-.04em}
+h2{font-size:18px}
+header{margin:18px 0}
+p,small{color:#506677}
+section,form{padding:20px;border:1px solid #d5e0e6;border-radius:14px;background:white;margin:14px 0}
+label{display:block;color:#365267;font-weight:650;font-size:14px;min-width:0}
+select,input{font:inherit;font-weight:450;color:#172e42;padding:9px 7px;border-radius:6px;border:1px solid #aebfca;background:white;width:100%;margin-top:4px}
+.pair,.inputs,.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inputs{margin-top:14px;grid-template-columns:2fr repeat(3,minmax(0,1fr))}
+.scores{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scores div{background:#deefe9;color:#115e50;padding:12px 16px;border-radius:10px;font-size:14px}
+strong{font-size:clamp(22px,3vw,34px);line-height:1.35;display:block}
+#warning{color:#963d19;font-weight:600}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:12px 7px;text-align:right;border-bottom:1px solid #d5e0e6;white-space:nowrap}
+th{font-size:13px;color:#4a6274}
+tr>:first-child{text-align:left}
+.track{display:block;height:8px;border-radius:4px;background:#edf2f6;width:120px}
+.track i{display:block;height:100%;border-radius:4px;background:#2c66ae}
+.en .track i{background:#aa5b08}
+small{display:block;margin-top:12px}
+@media(max-width:800px){.inputs{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.scores{gap:6px}.scores div{padding:10px}}
+@media(max-width:490px){.inputs{grid-template-columns:1fr}.scores{grid-template-columns:1fr}.scores div{display:flex;gap:14px;align-items:center}strong{min-width:100px}section,form{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">Romanian documents</a><a href="../figures/parallel.svg">Translation pairs</a><a href="../figures/vocabulary.svg">Matched vocabulary</a><a href="README.md">Results</a><a href="../../docs/parallel.md">Method</a></nav>
+<header><h1>How much text fits?</h1>
+<p>Compare the same translated sentences across 65 tokenizer configurations. Adjust the common token price and the space left for input.</p></header>
+<form id="settings">
+<div class="pair">
+<label>Candidate<select id="candidate"></select></label>
+<label>Reference<select id="reference"></select></label>
+</div>
+<div class="inputs">
+<label>Paired sentences<select id="dataset"><option value="flores">FLORES-200 · trimmed</option><option value="wmt">WMT16 · news</option><option value="raw">FLORES-200 · original</option></select></label>
+<label>USD / 1M input tokens<input id="rate" type="number" step="any" min="0" max="1000000" value="1" required></label>
+<label>Window in tokens<input id="window" type="number" step="1" min="1" max="1000000000" value="8192" required></label>
+<label>Reserved tokens<input id="reserve" type="number" step="1" min="0" max="1000000000" value="0" required></label>
+</div>
+</form>
+<p id="warning" role="alert"></p>
+<div id="results" aria-live="polite">
+<div class="scores">
+<div><strong id="ro"></strong>Romanian tokens saved</div>
+<div><strong id="en"></strong>English tokens saved</div>
+<div><strong id="gain"></strong>More Romanian text per window</div>
+</div>
+<section>
+<h2 id="scope"></h2>
+<p id="gap"></p>
+<div class="scroll"><table>
+<thead><tr><th>Input</th><th>Total tokens</th><th>Mean per sentence</th><th>95% interval</th><th>USD / 1M sentences</th><th>Sentences / window</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<small>Intervals resample whole articles 10,000 times. Negative savings mean more tokens. Both sides use the same price and input budget.</small>
+</section>
+</div>
+<p>Cost covers sentence content only. Reserved tokens leave room for a template or a response. Capacity divides the remaining window by the mean length, so fractional values are expected. These estimates cannot predict answer quality or long-context recall.</p>
+<noscript>Enable JavaScript or open the results table linked above.</noscript>
+</main>
+<script type="application/json" id="evidence">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("evidence").textContent);
+for(const [id,value] of [["candidate",data.candidate],["reference",data.reference]]){
+  const menu=$(id);
+  for(const [key,name] of Object.entries(data.labels)) menu.add(new Option(name,key));
+  menu.value=value;
+}
+const fmt=(x,n=0)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>(x>0?"+":"")+fmt(x,2)+"%";
+function show(){
+  const price=$("rate").valueAsNumber,available=$("window").valueAsNumber-$("reserve").valueAsNumber;
+  const valid=$("settings").checkValidity() && available>0;
+  $("results").hidden=!valid;
+  $("warning").textContent=valid?"":"Use a nonnegative price, a positive whole window and fewer reserved tokens than the window.";
+  if(!valid) return;
+  const set=data.corpora[$("dataset").value],a=set.rows[$("candidate").value],b=set.rows[$("reference").value];
+  const largest=Math.max(a.ro.tokens,b.ro.tokens,a.en.tokens,b.en.tokens);
+  $("scope").textContent=fmt(set.n)+" pairs from "+set.articles+" articles · "+fmt(available)+" available tokens";
+  $("gap").textContent="Romanian relative to English within each tokenizer is "+pct(a.gap)+" for the candidate and "+pct(b.gap)+" for the reference.";
+  for(const lang of ["ro","en"]) $(lang).textContent=pct(100*(1-a[lang].tokens/b[lang].tokens));
+  $("gain").textContent=pct(100*(b.ro.tokens/a.ro.tokens-1));
+  $("rows").replaceChildren();
+  let errors=0;
+  for(const lang of ["ro","en"]){
+    for(const [name,entry] of [["Candidate",a],["Reference",b]]){
+      const row=$("rows").insertRow(),x=entry[lang],mean=x.tokens/set.n;
+      row.className=lang;
+      errors+=x.failures;
+      row.insertCell().textContent=name+" · "+lang.toUpperCase();
+      const cell=row.insertCell();
+      cell.textContent=fmt(x.tokens);
+      const track=cell.appendChild(document.createElement("span"));
+      track.className="track";
+      track.appendChild(document.createElement("i")).style.width=100*x.tokens/largest+"%";
+      for(const field of [fmt(mean,2),fmt(x.mean[1],2)+"–"+fmt(x.mean[2],2),"$"+fmt(price*mean,2),fmt(available/mean,1)])
+        row.insertCell().textContent=field;
+    }
+  }
+  if(errors) $("warning").textContent="At least one selection fails the normalized round trip on this corpus. Check the results table before using its savings.";
+}
+$("settings").addEventListener("input",show);
+$("settings").addEventListener("submit",event=>event.preventDefault());
+show();
+</script>
+</body>
+</html>

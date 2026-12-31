@@ -63,6 +63,22 @@ The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (
 | Qwen 2.5 7B | `qwen2.5-7b` | External |
 | Qwen 3 8B | `qwen3-152k` | External |
 
+## Additional paired references
+
+These nine references expand the 56-row document study to [65 bilingual configurations](../reports/parallel/README.md). Use these IDs with `python -m benchmarks.parallel --models`. See the [source lock](../data/parallel.json) for exact revisions.
+
+| Tokenizer | Stable ID |
+| --- | ---: |
+| Amazon Ergo | `ergo` |
+| Gemma 4 31B IT | `gemma4` |
+| Qwen4 35B A3B · compat | `qwen4` |
+| NemoChonk Nano 95B A7B Preview | `mistral5` |
+| Inkling 2 Mini | `inkling` |
+| GLM 5.4 | `glm54` |
+| DeepSeek V4.1 Flash | `deepseek` |
+| Kimi K3.1 Pro | `kimi` |
+| OpenAI o200k_base | `o200k` |
+
 ## Language-model run keys
 
 [The loss chart](../README.md#how-to-read-the-loss-chart) separates the tokenizer from the embedding initialization. Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.

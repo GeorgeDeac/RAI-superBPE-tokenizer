@@ -9,7 +9,8 @@ from rai_superbpe import DEFAULT, EXTERNAL, available, display_name
 from rai_superbpe.names import RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
 from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
-from . import linguistic_report, training_data
+from . import linguistic_report, parallel_report, training_data
+from .parallel_inputs import REFS
 from .public import DOMAINS, EXTRA, PATCH, paired
 
 REPORTS = ROOT / "reports"
@@ -234,6 +235,11 @@ def model_index(rows):
             [v["label"], f"`{k}`", "Package" if k in available() else v["group"]]
             for k, v in rows.items()
         ]),
+        "## Additional paired references",
+        "These nine references expand the 56-row document study to [65 bilingual configurations](../reports/parallel/README.md). "
+        "Use these IDs with `python -m benchmarks.parallel --models`. "
+        "See the [source lock](../data/parallel.json) for exact revisions.",
+        table(["Tokenizer", "Stable ID"], [[v["name"], f"`{k}`"] for k, v in REFS.items()]),
         "## Language-model run keys",
         "[The loss chart](../README.md#how-to-read-the-loss-chart) separates the tokenizer from the embedding initialization. "
         "Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` "
@@ -266,7 +272,9 @@ def render():
     template = Path(__file__).with_name("explorer.html").read_text(encoding="utf-8")
     page = template.replace("__DATA__", metrics.replace("<", r"\u003c"))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    parallel = read(REPORTS / "parallel/summary.json")
     for section, content in (
+        ("parallel", parallel_report.headline(parallel, table)),
         ("short", leaderboard(rows, [k for k in rows if k in SHORT])),
         ("all", leaderboard(rows, rows)),
         ("allocation", allocation_table(rows)),
@@ -279,6 +287,7 @@ def render():
     directory = REPORTS / "linguistic"
     data = {k: read(directory / f"{k}.json") for k in linguistic_report.PAGES}
     return {**linguistic_report.pages(directory, data),
+            **parallel_report.outputs(parallel, REPORTS / "parallel", table),
             guide: training, REPORTS / "figures/training-mix.svg": training_data.chart(sources["mixes"]),
             ROOT / "docs/model-index.md": model_index(rows),
             ROOT / "README.md": readme, REPORTS / "metrics.json": metrics, REPORTS / "index.html": page,
