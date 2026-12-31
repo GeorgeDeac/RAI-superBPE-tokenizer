@@ -78,16 +78,8 @@ def benchmark(name, folder, samples, size, repeats, program=DEFAULT_PROGRAM):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true")
-    parser.add_argument("--program", type=Path, default=DEFAULT_PROGRAM)
-    parser.add_argument("--exports", type=Path, default=ROOT / "out/native-json/exports")
-    parser.add_argument("--output", type=Path, default=ROOT / "out/native-json/verified-speed.json")
-    parser.add_argument("--repeats", type=int, default=5)
-    args = parser.parse_args()
-    if args.repeats < 1:
-        parser.error("Provide at least one repeat")
+def speed_corpus():
+    """Use whole documents through 100 kB per domain in both JSON benchmarks."""
     data, meta = corpus()
     if meta != read(ROOT / "reports/public.json")["corpus"]:
         raise ValueError("Corpus drift")
@@ -100,7 +92,20 @@ def main():
             if total >= 100_000:
                 break
         counts[domain] = n
-    size = sum(len(t.encode()) for t in samples)
+    return samples, counts, sum(len(t.encode()) for t in samples)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--program", type=Path, default=DEFAULT_PROGRAM)
+    parser.add_argument("--exports", type=Path, default=ROOT / "out/native-json/exports")
+    parser.add_argument("--output", type=Path, default=ROOT / "out/native-json/verified-speed.json")
+    parser.add_argument("--repeats", type=int, default=5)
+    args = parser.parse_args()
+    if args.repeats < 1:
+        parser.error("Provide at least one repeat")
+    samples, counts, size = speed_corpus()
     report = {
         "documents": counts,
         "source_bytes": size,

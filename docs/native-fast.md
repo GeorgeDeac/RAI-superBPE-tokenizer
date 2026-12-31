@@ -6,6 +6,8 @@ The v1.1.0 adapter keeps both trained stages. The public SuperBPE B checkpoint s
 
 The [stock JSON experiment](../reports/native-json/README.md) is a separate, opt-in export. Every loading method below retains both trained stages.
 
+The [native Rust export](rust-native.md) is another way to keep both stages. It runs in a SuperBPE-enabled build of Tokenizers and has its own [accuracy and CPU measurements](../reports/rust-native/README.md).
+
 ## Choose a loading method
 
 | Environment | What to use | Executes downloaded Python? |

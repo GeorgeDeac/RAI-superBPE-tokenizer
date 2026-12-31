@@ -1,5 +1,7 @@
 # Using RAI SuperBPE with Transformers
 
+For exported two-stage JSON files from this branch, follow the [Rust build and loading guide](rust-native.md). Those files use a compatible Tokenizers wheel. The instructions below cover the standard RAI checkpoints.
+
 The [fast adapter](native-fast.md) adds character, word and sequence lookup. After installing `.[hf]`, import `rai_superbpe` to register it. The public Hub files can then load without executing code from the repository.
 
 ```python

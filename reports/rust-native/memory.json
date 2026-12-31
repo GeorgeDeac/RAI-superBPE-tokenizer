@@ -1,0 +1,49 @@
+{
+  "samples": {
+    "portable": [
+      {
+        "before": 475529216,
+        "after": 632303616,
+        "delta": 156774400,
+        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+      },
+      {
+        "before": 475561984,
+        "after": 622641152,
+        "delta": 147079168,
+        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+      },
+      {
+        "before": 476200960,
+        "after": 624214016,
+        "delta": 148013056,
+        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+      }
+    ],
+    "rust": [
+      {
+        "before": 475537408,
+        "after": 533889024,
+        "delta": 58351616,
+        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+      },
+      {
+        "before": 475668480,
+        "after": 532172800,
+        "delta": 56504320,
+        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+      },
+      {
+        "before": 475086848,
+        "after": 532905984,
+        "delta": 57819136,
+        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+      }
+    ]
+  },
+  "median_delta_bytes": {
+    "portable": 148013056,
+    "rust": 57819136
+  },
+  "platform": "win32"
+}

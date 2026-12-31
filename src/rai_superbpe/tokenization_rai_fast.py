@@ -19,7 +19,7 @@ from .tokenization_rai import RAISuperBPETokenizer, _RAIBundle, _as_tensors
 # Encoding has no public constructor for an already tokenized row. Use its
 # in-memory state format only on tested versions, never with external state.
 # Other versions go through the public Tokenizers callback below.
-_PACKED = tokenizers.__version__ in {"0.23.2", "0.23.3"}
+_PACKED = tokenizers.__version__ in {"0.23.2", "0.23.3", "0.23.3+superbpe.1"}
 
 
 def _pack(engine, ids, first):

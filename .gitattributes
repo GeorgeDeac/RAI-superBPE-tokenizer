@@ -9,3 +9,4 @@ reports/public.json -diff
 *.jsonl -text -diff
 *.gz binary
 *.svg text eol=lf
+native/hf/*.patch text eol=lf -whitespace

@@ -25,7 +25,20 @@ def main():
     native.add_argument("output", help="New directory for AutoTokenizer.from_pretrained")
     native.add_argument("--allow-approximate", action="store_true", required=True,
                         help="Acknowledge this is a research approximation of the two trained stages")
+    rust = commands.add_parser("export-rust", help="Export both stages for SuperBPE-enabled Tokenizers")
+    rust.add_argument("output", help="New directory for AutoTokenizer.from_pretrained")
     args = parser.parse_args()
+    if args.cmd == "export-rust":
+        from .rust_native import export_rust
+
+        if args.path:
+            parser.error("Use a bundled SuperBPE model for this experiment")
+        try:
+            export_rust(args.output, name=args.model, aligned=args.aligned)
+        except (OSError, ValueError, TypeError, ImportError) as exc:
+            parser.error(str(exc))
+        print(f"Saved {args.output}. Loading requires SuperBPE-enabled Tokenizers.")
+        return
     if args.cmd == "export-native-json":
         from .native_json import export_native_json
 

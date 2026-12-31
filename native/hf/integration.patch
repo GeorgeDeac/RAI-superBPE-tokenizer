@@ -1,0 +1,407 @@
+diff --git a/bindings/node/src/models.rs b/bindings/node/src/models.rs
+index d4188ee..10ff26f 100644
+--- a/bindings/node/src/models.rs
++++ b/bindings/node/src/models.rs
+@@ -93,6 +93,27 @@ impl tk::Model for Model {
+       .tokenize(sequence)
+   }
+ 
++  fn encode_pretokenized(
++    &self,
++    input: tk::PreTokenizedString,
++    word_idx: Option<u32>,
++    type_id: u32,
++    kind: tk::OffsetType,
++  ) -> tk::Result<tk::Encoding> {
++    let model = self.model.as_ref().ok_or("Uninitialized Model")?;
++    model
++      .read()
++      .unwrap()
++      .encode_pretokenized(input, word_idx, type_id, kind)
++  }
++
++  fn literal_special_tokens(&self) -> bool {
++    self
++      .model
++      .as_ref()
++      .is_some_and(|m| m.read().unwrap().literal_special_tokens())
++  }
++
+   /// See [`tk::Model::tokenize_in_pretokenized`] for the lock-once rationale.
+   fn tokenize_in_pretokenized(
+     &self,
+diff --git a/bindings/python/py_src/tokenizers/models/__init__.py b/bindings/python/py_src/tokenizers/models/__init__.py
+index 5adfc8e..c57cb9d 100644
+--- a/bindings/python/py_src/tokenizers/models/__init__.py
++++ b/bindings/python/py_src/tokenizers/models/__init__.py
+@@ -4,6 +4,7 @@ from .. import models
+ 
+ BPE = models.BPE
+ Model = models.Model
++SuperBPE = models.SuperBPE
+ Unigram = models.Unigram
+ WordLevel = models.WordLevel
+ WordPiece = models.WordPiece
+diff --git a/bindings/python/py_src/tokenizers/models/__init__.pyi b/bindings/python/py_src/tokenizers/models/__init__.pyi
+index a4c8066..d2f73c8 100644
+--- a/bindings/python/py_src/tokenizers/models/__init__.pyi
++++ b/bindings/python/py_src/tokenizers/models/__init__.pyi
+@@ -7,6 +7,20 @@ from typing import Any, final
+ 
+ from tokenizers import Token
+ 
++@final
++class SuperBPE(Model):
++    """Run a second ranked pair list across first-pass BPE splits."""
++
++    def __init__(
++        self,
++        base: BPE,
++        pairs: Sequence[tuple[int, int]],
++        *,
++        id_map: Sequence[int] | None = None,
++        reserved: int = 0,
++        literal_special_tokens: bool = False,
++    ) -> None: ...
++
+ @final
+ class BPE(Model):
+     """
+diff --git a/bindings/python/src/models.rs b/bindings/python/src/models.rs
+index 2386b52..9075c3c 100644
+--- a/bindings/python/src/models.rs
++++ b/bindings/python/src/models.rs
+@@ -10,6 +10,7 @@ use pyo3::prelude::*;
+ use pyo3::types::*;
+ use serde::{Deserialize, Serialize};
+ use tk::models::bpe::{BpeBuilder, Merges, BPE};
++use tk::models::superbpe::SuperBPE;
+ use tk::models::unigram::Unigram;
+ use tk::models::wordlevel::WordLevel;
+ use tk::models::wordpiece::{WordPiece, WordPieceBuilder};
+@@ -38,6 +39,7 @@ impl PyModel {
+         let base = self.clone();
+         Ok(match *self.model.as_ref().read().unwrap() {
+             ModelWrapper::BPE(_) => Py::new(py, (PyBPE {}, base))?.into_any(),
++            ModelWrapper::SuperBPE(_) => Py::new(py, (PySuperBPE {}, base))?.into_any(),
+             ModelWrapper::WordPiece(_) => Py::new(py, (PyWordPiece {}, base))?.into_any(),
+             ModelWrapper::WordLevel(_) => Py::new(py, (PyWordLevel {}, base))?.into_any(),
+             ModelWrapper::Unigram(_) => Py::new(py, (PyUnigram {}, base))?.into_any(),
+@@ -52,6 +54,23 @@ impl Model for PyModel {
+         self.model.read().unwrap().tokenize(tokens)
+     }
+ 
++    fn encode_pretokenized(
++        &self,
++        input: PreTokenizedString,
++        word_idx: Option<u32>,
++        type_id: u32,
++        kind: tk::OffsetType,
++    ) -> tk::Result<tk::Encoding> {
++        self.model
++            .read()
++            .unwrap()
++            .encode_pretokenized(input, word_idx, type_id, kind)
++    }
++
++    fn literal_special_tokens(&self) -> bool {
++        self.model.read().unwrap().literal_special_tokens()
++    }
++
+     /// See [`Model::tokenize_in_pretokenized`] for the lock-once rationale.
+     fn tokenize_in_pretokenized(&self, pretokenized: &mut PreTokenizedString) -> tk::Result<()> {
+         let guard = self.model.read().unwrap();
+@@ -1004,6 +1023,45 @@ impl PyUnigram {
+     }
+ }
+ 
++/// Run a second ranked pair list across first-pass BPE splits.
++#[pyclass(extends=PyModel, module = "tokenizers.models", name = "SuperBPE")]
++pub struct PySuperBPE {}
++
++#[pymethods]
++impl PySuperBPE {
++    #[new]
++    #[pyo3(signature = (base=None, pairs=None, *, id_map=None, reserved=0, literal_special_tokens=false))]
++    fn new(
++        base: Option<PyRef<'_, PyModel>>,
++        pairs: Option<Vec<(u32, u32)>>,
++        id_map: Option<Vec<u32>>,
++        reserved: u32,
++        literal_special_tokens: bool,
++    ) -> PyResult<PyClassInitializer<Self>> {
++        // Pickle calls the no-argument constructor before restoring the model.
++        let base = match base {
++            Some(m) => match &*m.model.read().unwrap() {
++                ModelWrapper::BPE(bpe) => bpe.clone(),
++                _ => return Err(exceptions::PyTypeError::new_err("Expected a BPE base")),
++            },
++            None if pairs.is_none() && id_map.is_none() && reserved == 0 => BPE::builder()
++                .vocab_and_merges(AHashMap::from([(String::from("a"), 0)]), vec![])
++                .build()
++                .map_err(|e| exceptions::PyValueError::new_err(e.to_string()))?,
++            None => return Err(exceptions::PyTypeError::new_err("Expected a BPE base")),
++        };
++        let model = SuperBPE::new(
++            base,
++            pairs.unwrap_or_default(),
++            id_map,
++            reserved,
++            literal_special_tokens,
++        )
++        .map_err(|e| exceptions::PyValueError::new_err(e.to_string()))?;
++        Ok(PyClassInitializer::<PyModel>::from(PyModel::from(model)).add_subclass(PySuperBPE {}))
++    }
++}
++
+ /// Models Module
+ #[pymodule(gil_used = false)]
+ pub mod models {
+@@ -1012,6 +1070,8 @@ pub mod models {
+     #[pymodule_export]
+     pub use super::PyModel;
+     #[pymodule_export]
++    pub use super::PySuperBPE;
++    #[pymodule_export]
+     pub use super::PyUnigram;
+     #[pymodule_export]
+     pub use super::PyWordLevel;
+diff --git a/tokenizers/src/models/bpe/serialization.rs b/tokenizers/src/models/bpe/serialization.rs
+index 98cf549..13ec5bc 100644
+--- a/tokenizers/src/models/bpe/serialization.rs
++++ b/tokenizers/src/models/bpe/serialization.rs
+@@ -128,7 +128,7 @@ impl<'de> Visitor<'de> for BPEVisitor {
+                 }
+                 "vocab" => vocab = Some(map.next_value()?),
+                 "merges" => merges = Some(map.next_value()?),
+-                "type" => match map.next_value()? {
++                "type" => match map.next_value::<String>()?.as_str() {
+                     "BPE" => {}
+                     u => {
+                         return Err(serde::de::Error::invalid_value(
+diff --git a/tokenizers/src/models/mod.rs b/tokenizers/src/models/mod.rs
+index 041e3b6..5bc5f8a 100644
+--- a/tokenizers/src/models/mod.rs
++++ b/tokenizers/src/models/mod.rs
+@@ -1,6 +1,7 @@
+ //! Popular tokenizer models.
+ 
+ pub mod bpe;
++pub mod superbpe;
+ pub mod unigram;
+ pub mod wordlevel;
+ pub mod wordpiece;
+@@ -12,6 +13,7 @@ use std::path::{Path, PathBuf};
+ use serde::{Deserialize, Deserializer, Serialize, Serializer};
+ 
+ use crate::models::bpe::{BpeTrainer, BPE};
++use crate::models::superbpe::SuperBPE;
+ use crate::models::unigram::{Unigram, UnigramTrainer};
+ use crate::models::wordlevel::{WordLevel, WordLevelTrainer};
+ use crate::models::wordpiece::{WordPiece, WordPieceTrainer};
+@@ -61,6 +63,7 @@ impl Serialize for OrderedVocabIter<'_> {
+ #[serde(untagged)]
+ pub enum ModelWrapper {
+     BPE(BPE),
++    SuperBPE(SuperBPE),
+     // WordPiece must stay before WordLevel here for deserialization (for retrocompatibility
+     // with the versions not including the "type"), since WordLevel is a subset of WordPiece
+     WordPiece(WordPiece),
+@@ -83,6 +86,7 @@ impl<'de> Deserialize<'de> for ModelWrapper {
+         #[derive(Deserialize)]
+         pub enum EnumType {
+             BPE,
++            SuperBPE,
+             WordPiece,
+             WordLevel,
+             Unigram,
+@@ -112,6 +116,9 @@ impl<'de> Deserialize<'de> for ModelWrapper {
+                 EnumType::BPE => ModelWrapper::BPE(
+                     serde_json::from_value(model.rest).map_err(serde::de::Error::custom)?,
+                 ),
++                EnumType::SuperBPE => ModelWrapper::SuperBPE(
++                    serde_json::from_value(model.rest).map_err(serde::de::Error::custom)?,
++                ),
+                 EnumType::WordPiece => ModelWrapper::WordPiece(
+                     serde_json::from_value(model.rest).map_err(serde::de::Error::custom)?,
+                 ),
+@@ -138,16 +145,36 @@ impl<'de> Deserialize<'de> for ModelWrapper {
+ impl_enum_from!(WordLevel, ModelWrapper, WordLevel);
+ impl_enum_from!(WordPiece, ModelWrapper, WordPiece);
+ impl_enum_from!(BPE, ModelWrapper, BPE);
++impl_enum_from!(SuperBPE, ModelWrapper, SuperBPE);
+ impl_enum_from!(Unigram, ModelWrapper, Unigram);
+ 
+ impl Model for ModelWrapper {
+     type Trainer = TrainerWrapper;
+ 
++    fn encode_pretokenized(
++        &self,
++        mut input: crate::PreTokenizedString,
++        word_idx: Option<u32>,
++        type_id: u32,
++        kind: crate::OffsetType,
++    ) -> Result<crate::Encoding> {
++        if let Self::SuperBPE(model) = self {
++            return model.encode_pretokenized(input, word_idx, type_id, kind);
++        }
++        self.tokenize_in_pretokenized(&mut input)?;
++        input.into_encoding(word_idx, type_id, kind)
++    }
++
++    fn literal_special_tokens(&self) -> bool {
++        matches!(self, Self::SuperBPE(model) if model.literal_special_tokens())
++    }
++
+     fn tokenize(&self, tokens: &str) -> Result<Vec<Token>> {
+         match self {
+             Self::WordLevel(t) => t.tokenize(tokens),
+             Self::WordPiece(t) => t.tokenize(tokens),
+             Self::BPE(t) => t.tokenize(tokens),
++            Self::SuperBPE(t) => t.tokenize(tokens),
+             Self::Unigram(t) => t.tokenize(tokens),
+         }
+     }
+@@ -157,6 +184,7 @@ impl Model for ModelWrapper {
+             Self::WordLevel(t) => t.token_to_id(token),
+             Self::WordPiece(t) => t.token_to_id(token),
+             Self::BPE(t) => t.token_to_id(token),
++            Self::SuperBPE(t) => t.token_to_id(token),
+             Self::Unigram(t) => t.token_to_id(token),
+         }
+     }
+@@ -166,6 +194,7 @@ impl Model for ModelWrapper {
+             Self::WordLevel(t) => t.id_to_token(id),
+             Self::WordPiece(t) => t.id_to_token(id),
+             Self::BPE(t) => t.id_to_token(id),
++            Self::SuperBPE(t) => t.id_to_token(id),
+             Self::Unigram(t) => t.id_to_token(id),
+         }
+     }
+@@ -175,6 +204,7 @@ impl Model for ModelWrapper {
+             Self::WordLevel(t) => t.get_vocab(),
+             Self::WordPiece(t) => t.get_vocab(),
+             Self::BPE(t) => t.get_vocab(),
++            Self::SuperBPE(t) => t.get_vocab(),
+             Self::Unigram(t) => t.get_vocab(),
+         }
+     }
+@@ -184,6 +214,7 @@ impl Model for ModelWrapper {
+             Self::WordLevel(t) => t.get_vocab_size(),
+             Self::WordPiece(t) => t.get_vocab_size(),
+             Self::BPE(t) => t.get_vocab_size(),
++            Self::SuperBPE(t) => t.get_vocab_size(),
+             Self::Unigram(t) => t.get_vocab_size(),
+         }
+     }
+@@ -193,6 +224,7 @@ impl Model for ModelWrapper {
+             Self::WordLevel(t) => t.save(folder, name),
+             Self::WordPiece(t) => t.save(folder, name),
+             Self::BPE(t) => t.save(folder, name),
++            Self::SuperBPE(t) => t.save(folder, name),
+             Self::Unigram(t) => t.save(folder, name),
+         }
+     }
+@@ -202,6 +234,7 @@ impl Model for ModelWrapper {
+             Self::WordLevel(t) => t.get_trainer().into(),
+             Self::WordPiece(t) => t.get_trainer().into(),
+             Self::BPE(t) => t.get_trainer().into(),
++            Self::SuperBPE(t) => t.get_trainer().into(),
+             Self::Unigram(t) => t.get_trainer().into(),
+         }
+     }
+@@ -212,6 +245,7 @@ impl ModelWrapper {
+         match self {
+             Self::Unigram(model) => model.clear_cache(),
+             Self::BPE(model) => model.clear_cache(),
++            Self::SuperBPE(model) => model.base.clear_cache(),
+             _ => (),
+         }
+     }
+@@ -219,6 +253,7 @@ impl ModelWrapper {
+         match self {
+             Self::Unigram(model) => model.resize_cache(capacity),
+             Self::BPE(model) => model.resize_cache(capacity),
++            Self::SuperBPE(model) => model.base.resize_cache(capacity),
+             _ => (),
+         }
+     }
+diff --git a/tokenizers/src/tokenizer/mod.rs b/tokenizers/src/tokenizer/mod.rs
+index 0d689ee..3fbd85e 100644
+--- a/tokenizers/src/tokenizer/mod.rs
++++ b/tokenizers/src/tokenizer/mod.rs
+@@ -86,6 +86,24 @@ pub trait Model {
+     /// Get an instance of a Trainer capable of training this Model
+     fn get_trainer(&self) -> <Self as Model>::Trainer;
+ 
++    /// Models with a trained second pass may combine tokens across splits here,
++    /// before the tokenizer truncates sequences or applies a pair template.
++    fn encode_pretokenized(
++        &self,
++        mut input: PreTokenizedString,
++        word_idx: Option<u32>,
++        type_id: u32,
++        kind: OffsetType,
++    ) -> Result<Encoding> {
++        self.tokenize_in_pretokenized(&mut input)?;
++        input.into_encoding(word_idx, type_id, kind)
++    }
++
++    /// Initial policy for literal special-token spellings, including after reload.
++    fn literal_special_tokens(&self) -> bool {
++        false
++    }
++
+     /// Tokenize every pre-token within a `PreTokenizedString` in one call.
+     ///
+     /// The default calls `self.tokenize()` per pre-token, which is correct
+@@ -350,6 +368,10 @@ where
+         let model = self
+             .model
+             .ok_or_else(|| Box::new(BuilderError("Model missing.".into())))?;
++        let mut added_vocabulary = self.added_vocabulary;
++        if model.literal_special_tokens() {
++            added_vocabulary.set_encode_special_tokens(true);
++        }
+         Ok(TokenizerImpl {
+             normalizer: self.normalizer,
+             pre_tokenizer: self.pre_tokenizer,
+@@ -357,7 +379,7 @@ where
+ 
+             post_processor: self.post_processor,
+             decoder: self.decoder,
+-            added_vocabulary: self.added_vocabulary,
++            added_vocabulary,
+             truncation: self.truncation,
+             padding: self.padding,
+         })
+@@ -550,6 +572,8 @@ where
+ {
+     /// Instantiate a new Tokenizer, with the given Model
+     pub fn new(model: M) -> Self {
++        let mut added_vocabulary = AddedVocabulary::new();
++        added_vocabulary.set_encode_special_tokens(model.literal_special_tokens());
+         Self {
+             normalizer: None,
+             pre_tokenizer: None,
+@@ -557,7 +581,7 @@ where
+             post_processor: None,
+             decoder: None,
+ 
+-            added_vocabulary: AddedVocabulary::new(),
++            added_vocabulary,
+ 
+             truncation: None,
+             padding: None,
+@@ -1165,9 +1189,8 @@ where
+         word_idx: Option<u32>,
+         offsets_type: OffsetType,
+     ) -> Result<Encoding> {
+-        let mut pretokenized: PreTokenizedString = pretokenized.into();
+-        self.model.tokenize_in_pretokenized(&mut pretokenized)?;
+-        pretokenized.into_encoding(word_idx, type_id, offsets_type)
++        self.model
++            .encode_pretokenized(pretokenized.into(), word_idx, type_id, offsets_type)
+     }
+ }
+ 

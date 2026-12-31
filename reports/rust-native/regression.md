@@ -1,0 +1,53 @@
+# Reproducing the Rust evaluation
+
+Run the [build steps](../../docs/rust-native.md) first. Use a fresh directory for exports after changing any checkpoint, wheel or model definition. Set `RAYON_NUM_THREADS=6` for the CPU timing runs. This reference host used an AMD Ryzen 9 3900X and an NVIDIA RTX 3090.
+
+## Native tokenizer
+
+```sh
+python -m pip install psutil
+python -m pytest -q tests native/hf/test_superbpe.py
+python -m benchmarks.rust_native --all --workers 4 --exports out/rust/exports
+python -m benchmarks.rust_speed --all --exports out/rust/exports --repeats 9 --output out/rust/speed.json
+python -m benchmarks.rust_memory --exports out/rust/exports
+python -m benchmarks.rust_report --check
+```
+
+The first benchmark command works with the bundled data. To reproduce the full 23 groups, pass the same optional inputs as for the [stock compiler](../native-json/README.md). The runner verifies corpus hashes and writes each result after the corresponding variant succeeds. The report generator compares input counts and stress hashes against the stock record. The `--check` command above checks the committed tables. To render a new report from local measurements, run the following with the three data directories available.
+
+```sh
+python -m benchmarks.rust_native --all --workers 4 --exports out/rust/exports --extra-domains data/local/eval --lab-wiki data/local/clean.jsonl --parallel-dir out/parallel-inputs
+python -m benchmarks.rust_report --directory out/rust
+```
+
+The [stock controls](../native-json/README.md#historical-and-generated-checks) used Tokenizers 0.23.3. We rebuilt the offline refinement program from all 12 vocabularies and reproduced the saved rules byte for byte. The early split and merge experiments, historical compiler checks and generated stress results reproduced the published numbers. All 12 Rust variants used the same stress strings, with no verifier in the execution path. The default B export is 7,344,298 bytes for the standalone JSON.
+
+## Regression coverage
+
+- The original 190 repository tests passed in the unchanged environment. **All 199 tests passed** with the Rust build, including seven RAI integration checks and the two independent binding tests. This run included the optional tensor, ONNX, Datasets, Trainer and serving dependencies.
+- Rust library checks with the parity-aware BPE feature passed on Windows and Linux (221 tests per platform). The Linux Tokenizers `make test` target passed 260 tests including documentation, with three ignored by upstream. The Python binding and serialization suite passed 176 upstream cases with `RUN_SLOW=1`, plus two binding tests included in the contribution patch. These suites overlap.
+- The [public and linguistic comparisons](../comparison.md) and extended-domain checks matched the published data. The [paired RO–EN runs](../parallel/README.md) reproduced the 65-tokenizer comparison, spacing checks, vocabulary sweep and paired statistics. We reran the [CPU, streaming, CUDA and model projections](../../docs/benchmarks.md) and the existing adapter and JSON timing suites. Timings depend on the machine and other workloads.
+- The wheel and source distribution passed strict Twine checks. The installed package loaded all 12 existing Hub checkpoints online and offline. Those snapshots use the standard RAI adapter. A separate clean-environment check loaded, decoded, saved and reloaded the new B export without the RAI package.
+- The [Transformers parity runner](../../benchmarks/hf_parity.py) replayed the 3,126 public documents with the original Python adapter, fast export and registered fast class. To exercise native JSON in a compatible engine environment, run the same runner with `--rust-exports` and the folder created above.
+
+```sh
+python -m benchmarks.hf_parity --all --engine vllm --rust-exports out/rust/exports
+python -m benchmarks.hf_parity --all --engine sglang --rust-exports out/rust/exports
+```
+
+### Serving checks
+
+| Linux environment | Transformers | Standard fast adapter | Rust export with remote code disabled | Reused prefix |
+|---|---|---|---|---:|
+| vLLM 0.36.0 | 5.27.1 | 12 / 12 | 12 / 12 | 256 tokens |
+| SGLang 1.0.1 | 5.19.0 | 12 / 12 | 12 / 12 | 268 tokens |
+
+Both engine loaders reproduced the public document ID digests and decoded every document. The Rust runs also checked all 128 control spellings through the engine loaders. Each isolated environment first used its stock Tokenizers wheel (0.23.3 for vLLM, 0.23.2 for SGLang), then installed the local Linux wheel with `--no-deps`. The loaders can log model-configuration probes for a tokenizer-only folder. The parity checks verify which model actually loaded.
+
+The [live GPU tests](../../benchmarks/serve_check.py) ran separately against the scripted fixture with token-ID input and the existing RAI gateway. Both passed text and chat completions, reasoning, tools, server-sent events and corrected-prefix reuse. Prefix reuse is a property of that serving test. These measurements do not benchmark native Rust prompt streaming or end-to-end inference latency.
+
+## Model training rerun
+
+The existing [44 proxy training runs](../experiments.md) use the original tokenizer pipeline. Their role here is to check the earlier results independently of the Rust export. All 22 configurations used the same two seeds, input hashes, token counts and padded positions as the [saved experiment](../experiment/proxy.json). Of the 44 trained model checkpoints, 39 reproduced the same SHA-256. Five changed, four also differed on auxiliary probes. The largest absolute change in a two-seed mean was 0.00243 bits per byte. [Changed checkpoints and measurements](proxy-changes.json)
+
+This rerun does not establish a model-quality gain from changing tokenizer implementations. The Rust benchmark compares token IDs on identical text. It leaves the model weights and the tokenizer training recipe unchanged.

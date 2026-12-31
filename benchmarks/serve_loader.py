@@ -4,12 +4,12 @@ from importlib.metadata import version
 from pathlib import Path
 
 
-def load_engine_tokenizer(engine, folder):
+def load_engine_tokenizer(engine, folder, *, trust_remote_code=True):
     if engine == "vllm":
         from vllm.tokenizers import get_tokenizer
-        return get_tokenizer(str(folder), trust_remote_code=True, tokenizer_mode="hf")
+        return get_tokenizer(str(folder), trust_remote_code=trust_remote_code, tokenizer_mode="hf")
     from sglang.srt.hf_transformers.processor import get_text_tokenizer
-    return get_text_tokenizer(str(folder), trust_remote_code=True)
+    return get_text_tokenizer(str(folder), trust_remote_code=trust_remote_code)
 
 
 def check(engine, folder):

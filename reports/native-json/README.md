@@ -1,5 +1,7 @@
 # Can stock Transformers reproduce SuperBPE?
 
+This report studies the stock single-stage BPE format. The [two-stage Rust experiment](../rust-native/README.md) runs the same checks with a new Tokenizers model type.
+
 For a trained checkpoint, **use the [fast two-stage adapter](../../docs/native-fast.md)**. The stock JSON export is useful for studying portability. It loads without Python code from the repository, but its single pass can choose different tokens. A local Python verifier restores the trained IDs and character offsets. Running two encoders costs more than using the trained tokenizer directly.
 
 [Export example](../../README.md#experimental-stock-transformers-export) · [Historical checks](verified.json) · [Independent stress test](stress.json) · [CPU trials](verified-speed.json) · [Previous compiler](first-compiler.md) · [First split](earlier.md)

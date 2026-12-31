@@ -8,6 +8,8 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
+> **Experimental Rust branch.** Both stages now run inside Hugging Face Tokenizers. The [standalone export](#native-rust-export) matched the trained IDs and character offsets in **2,832,768 comparisons** across all 12 variants without Python fallback. It requires a [SuperBPE-enabled Tokenizers wheel](docs/rust-native.md). The public Hub checkpoints and the default adapter on `main` are unchanged.
+
 **Using Transformers?** [Load the exact fast tokenizer](#hugging-face-transformers) with the RAI package and no remote code, or review and load the adapter from the Hub. The [experimental stock export](#experimental-stock-transformers-export) runs with Transformers alone. It can change token IDs, so keep the two-stage adapter for training and serving.
 
 > **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
@@ -428,16 +430,39 @@ assert len(tok.encode("Și-a luat o carte de la bibliotecă în 2026.")) == 9
 
 The **two-stage adapter** reproduced the saved IDs for all 12 variants on 3,126 documents each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming, ONNX Runtime and llama.cpp. For a fast tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe --fast`. Omit `--fast` for the original Python adapter. Keep the whole directory.
 
+### Native Rust export
+
+The new Rust model preserves the boundary rules of each stage. The first BPE runs within the saved pre-tokenizer splits. The second merges the resulting IDs across those splits in learned rank order, before padding and truncation. It carries the original character spans through each merge. The model uses the same vocabulary and output head as the corresponding trained SuperBPE variant.
+
+After [building the compatible Tokenizers wheel](docs/rust-native.md), export one checkpoint with `python -m rai_superbpe export-rust out/romanian`. The output contains a standalone `tokenizer.json` and a standard Transformers configuration. Applications using that wheel need neither the RAI package nor remote code.
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("out/romanian", trust_remote_code=False)
+assert tok.is_fast
+assert tok.encode(" de la") == [80002]
+assert tok("Și-a luat o carte de la bibliotecă în 2026.").input_ids == [
+    75751, 2782, 82522, 80002, 34338, 80089, 1841, 149, 141
+]
+```
+
+The regular Tokenizers 0.23.3 wheel cannot read this model type. The Rust build preserves all 128 control spellings as literal text by default, including when a program opens the JSON directly. Insert trusted chat delimiters by ID. The [integration guide](docs/rust-native.md#chat-and-streaming) explains chat, tools, streaming and the optional ID permutation.
+
+On 90 Romanian documents, default B encoded IDs **29% faster** and returned Transformers offsets **37% faster** than the portable adapter. Its retained memory increase fell from 141.2 to 55.1 MiB. Decoding was **10% slower** for B. Across all variants, median decoding throughput increased by 2%.
+
+[Full parity, CPU throughput and memory results](reports/rust-native/README.md) · [Rust implementation](native/hf/superbpe.rs) · [Prepare the upstream patch](tools/prepare_rust.py)
+
 ### Experimental stock Transformers export
 
 The [fast Transformers adapter](docs/native-fast.md) is the default for models trained with SuperBPE. It runs both stages. A **stock export** folds the two merge lists into a single BPE that Transformers can read without the RAI package or remote code. It preserves all 96,000 vocabulary entries, but some inputs select different embedding rows.
 
-| Inputs with different IDs | Checks | Stock export | With Python verification |
-|---|---:|---:|---:|
-| SuperBPE B on Romanian Wikipedia, books and law | 3,126 | 0 | **0** |
-| SuperBPE B on code | 299 | 10 | **0** |
-| All 12 variants across 23 groups, including the two rows above | 432,768 | 798 | **0** |
-| All 12 variants on 200,000 new generated strings each | 2,400,000 | 11,527 | **0** |
+| Inputs with different IDs | Checks | Stock export | Stock with Python verification | Two-stage Rust |
+|---|---:|---:|---:|---:|
+| SuperBPE B on Romanian Wikipedia, books and law | 3,126 | 0 | 0 | **0** |
+| SuperBPE B on code | 299 | 10 | 0 | **0** |
+| All 12 variants across 23 groups, including the two rows above | 432,768 | 798 | 0 | **0** |
+| All 12 variants on 200,000 generated strings each | 2,400,000 | 11,527 | 0 | **0** |
 
 The verifier matched the trained character offsets on every check. It recomputes the first stage, checks neighboring token pairs and reruns the second stage on rejected rows. That extra work makes it useful for auditing. For the default B variant on 90 Romanian documents, verification ran at **2.05 MB/s** versus **4.03 MB/s** for the exact portable encoder. The exact Transformers adapter reached **4.40 MB/s** and stock Transformers **3.97 MB/s**. [Measurements, failure examples and results by variant](reports/native-json/README.md)
 

@@ -3,6 +3,41 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  rust-superbpe:
+    runs-on: ubuntu-latest
+    env:
+      RAYON_NUM_THREADS: '4'
+      RAI_SUPERBPE_AUTO_REGISTER: '0'
+      HF_HUB_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[test,hf]" "maturin==1.17.3" "transformers==5.27.1"
+      - run: python tools/prepare_rust.py out/tokenizers
+      - run: git -C out/tokenizers apply --reverse --check superbpe.patch
+      - run: cargo test --manifest-path out/tokenizers/tokenizers/Cargo.toml --lib --features parity-aware-bpe
+      - run: maturin build --release --locked --manifest-path out/tokenizers/bindings/python/Cargo.toml --out out/wheels
+      - run: python -m pip install --no-deps --force-reinstall out/wheels/*.whl
+      - run: python -c "from tokenizers.models import SuperBPE"
+      - run: python -m pytest -q tests/test_rust_native.py native/hf/test_superbpe.py
+      - run: python -m benchmarks.rust_native --all --count 256 --workers 2 --exports out/exports
+      - run: python -m pip uninstall -y rai-superbpe
+      - run: python -I tools/check_rust.py out/exports/quota-both-B
+      - run: python -m benchmarks.rust_report --check
+        env:
+          PYTHONPATH: src
+      - name: Save tested Linux wheel, review patch and default tokenizer
+        uses: actions/upload-artifact@v4
+        with:
+          name: experimental-superbpe-linux-x86_64
+          retention-days: 14
+          path: |
+            out/wheels/*.whl
+            out/tokenizers/superbpe.patch
+            out/exports/quota-both-B/
+
   test:
     runs-on: ubuntu-latest
     strategy:

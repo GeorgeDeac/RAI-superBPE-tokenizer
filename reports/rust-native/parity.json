@@ -1,0 +1,2119 @@
+{
+  "corpus": {
+    "wiki": {
+      "docs": 2759,
+      "chars": 5021630,
+      "words": 758588,
+      "bytes": 5254853,
+      "sha256": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513"
+    },
+    "books": {
+      "docs": 235,
+      "chars": 2009651,
+      "words": 340450,
+      "bytes": 2163009,
+      "sha256": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb"
+    },
+    "legal": {
+      "docs": 132,
+      "chars": 4075814,
+      "words": 502113,
+      "bytes": 4252553,
+      "sha256": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3"
+    }
+  },
+  "seed": 742909,
+  "count": 200000,
+  "tokenizers": "0.23.3+superbpe.1",
+  "transformers": "5.27.1",
+  "models": {
+    "quota-baseline-A": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1156418,
+          "ids_sha256": "f12146cdc753c190716d1e5bf446da1dfe4df4b81e49058e4b05a76a872d357a"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 426432,
+          "ids_sha256": "ebf4c5349dd7ed4688f111430192d48226e67c665a9fb2eee418a8d61a0e07f0"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 750055,
+          "ids_sha256": "a0c8da78c850292a163f797a6de5b2890cc981b0101b743d5ab0df68656f8407"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3553,
+          "ids_sha256": "1e7bf2ab0d677ed691fe507ec2f7199efbacf60e998d37381b8acc6acb1695da"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3631,
+          "ids_sha256": "cd9d093477cc0bf89ccf0956742f432209bd181099bac8cae7cbeef02236699d"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 552,
+          "ids_sha256": "e7bc123d9bbce05f04b0b77e507577d4153ff6e5e668035b6df40d01c73d85b2"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1079,
+          "ids_sha256": "3b4a03ae28ba983ff8cb5f06b69c46025a6f133d6a872cc8448fc3fc02bf005f"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1549252,
+          "ids_sha256": "229da4e5c9136315cdef7c38d5803e070eade60bd97d73b350851d1e852d7e65"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2966,
+          "ids_sha256": "f0d54b94cb9067043000ee3fb73b8086830f6405a4689db2ea58b832a920f9c6"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 215435,
+          "ids_sha256": "688d45b4f7b474cfafc91d1dbc8b45e3f4f72aad75bf151361a3ad23684105e5"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 23451,
+          "ids_sha256": "e593b17fdf6838fb10fc0c0ae6c9d0c9a8b5690f9f5f8923f061070276271f40"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 120281,
+          "ids_sha256": "787bc141795d4f07cfb90c025f0b033ec88470c7965cfa1c00a0b0cefdc08eb1"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 886310,
+          "ids_sha256": "29413b49c12aef0fe4dba4dd0e4cdb1b8728d6a28b69a9bab9f2016774755fb6"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 186490,
+          "ids_sha256": "ca4e13393e31953775373dab1d80e6e737b0c084c5e1df4f4d866835d56074ff"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 275686,
+          "ids_sha256": "58f61051694855c689c14761f07b165aec5078b68040e4af0f9efeb553e8baed"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 257122,
+          "ids_sha256": "c0d5894311c12f566b6809b6cdc5e2df7a6e97c578d05805a053f848271f20c7"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 735080,
+          "ids_sha256": "e49f3d96f69a2c53347b70365a1d7add2d0e06a5e1a5bda5d069fbaaa2c55f84"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 48233,
+          "ids_sha256": "68e1758125a4d6a90c7783017dd227b9970801ec24752cdfd8fab43989f6e457"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 46454,
+          "ids_sha256": "9960961ae0e64cb4cea712195054cdfc4b9dd8ffd5edc32242275a2dc304d8ec"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 48325,
+          "ids_sha256": "b241850c432f1f0853fb8dc5f5962839588020a51d184e7fd4eea0ac4f2a05a7"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 46454,
+          "ids_sha256": "9960961ae0e64cb4cea712195054cdfc4b9dd8ffd5edc32242275a2dc304d8ec"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 44078,
+          "ids_sha256": "4bc2b5839218612773928a5d7ebfa6d0f05305ca6a7276f37e63c8d31c9426a0"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 45273,
+          "ids_sha256": "57c177745aab246dbb0a1fddd74c3c2f82c697384c374a5332babf1b16a224cd"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 220044
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 155041
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 173151
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 634810
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 184534
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 217295
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 378111
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 307262
+        }
+      },
+      "json_bytes": 6704808,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "quota-both-B": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1090105,
+          "ids_sha256": "74285b0d5671cfc88e40c1a64268c48fd20b66154d7256313397b4dec06d5d6c"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 426974,
+          "ids_sha256": "8f2dfb6553daa5ddd62711924d8c6d1f4094cd5672d9034a4ea8a97f2cbf4640"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 724832,
+          "ids_sha256": "f365f35cefa6240bab01f9f3f33073c3bf06500ed6e908320de670981ba11cef"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3340,
+          "ids_sha256": "c39e71dc87da57a9ef16bbfb61cd8d5eefec92595ef4ea7551abfbb2a76f4117"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3398,
+          "ids_sha256": "1effd7c3eb3927be5d84341751fa30a56414c8b04ebcc67b998de31bed486260"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 558,
+          "ids_sha256": "213aaf1445d315e7446ebff7d85291d76c36813a9df5b091c749fbcf27cfd469"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1092,
+          "ids_sha256": "f902f765c8f13d4a778901ab32fa57d749792e28467eb3328cb484be962cf280"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1482535,
+          "ids_sha256": "db0ce6bbc930ccd8a4fd1a949f97c359f84d362b8a4e046cc9d6f5db17a39ac2"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2941,
+          "ids_sha256": "cc133b8438a53dbb5d14b882429ef041e2d4b51ae9220df7a8dbfd083244dd83"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 212926,
+          "ids_sha256": "97847109db731c980ecdf50e4b0ec4f6ee8277b5ca4ef7ea5d4cad60f34a0971"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 11496,
+          "ids_sha256": "78f27259d371a53f83fb3c52b18cd5a02f39583faa7401a2f0ee29e0c2d7e28e"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 114074,
+          "ids_sha256": "2f91d497ccff2dd242536353d7bab4e4880eede25eaf44750fe46585b3d7a66a"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 878970,
+          "ids_sha256": "4a9e02e56144a20f743879e9fbdcf421b956b83e9d0725c868a66d72d964b7db"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 183407,
+          "ids_sha256": "87bf789c20b5f2c78d4bb33d5b6b94509123c71651af55d85b19e60bd6062d56"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 266468,
+          "ids_sha256": "47bc18256bb241d605d5dbbc85a9faf10d25044a38f8b19a633101dd8903e1a0"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 245446,
+          "ids_sha256": "a88af933ef8c7df6ca8973809bcd640fbb471ce0de02ed7796de54d77f3c18e0"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 674692,
+          "ids_sha256": "e8837669a5abb2b588930c5de292b65c566244c0df1f5cb397cae120002936f2"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 47984,
+          "ids_sha256": "ca20fca6c208ee5ea97c5b36a0bc949fd407d341ace48f1a2e5b25e9517db0d0"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 46006,
+          "ids_sha256": "d917726d47f084ab925bf74e1ef19a84a84a0cd7bf25ba57b0558674b0bfb067"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 48075,
+          "ids_sha256": "22369f7ec73fe685bccdc07512c8c99a8ccb5bf50e130ea123b6e97d5572910c"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 46006,
+          "ids_sha256": "d917726d47f084ab925bf74e1ef19a84a84a0cd7bf25ba57b0558674b0bfb067"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 43938,
+          "ids_sha256": "a16cc7197071fdd934364433dda1390ec9a7b7332c8619d4b4832d203d3f5349"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 44980,
+          "ids_sha256": "3e8f01d7b69980e9348d09f1c6a9eff98fdf4f29bdb9fb86a204d5da17c6713a"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 223470
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 155381
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 161147
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 604402
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 164832
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 211020
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 236859
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 287721
+        }
+      },
+      "json_bytes": 7344298,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "quota-baseline-B": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1159024,
+          "ids_sha256": "4e31c4aa5ab0bc117d0df286ca00f56dd0b7c694ce52e0d6351d9b676ba64016"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 428976,
+          "ids_sha256": "44d3dd67f5c0d2874e9850f7c026d95bc01db510a8f8e77ac5c3520f83168795"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 754521,
+          "ids_sha256": "d87e10ce4e58000b13a4b4744443d8895233f5506bcbb0443720d9929bfdf5e8"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3595,
+          "ids_sha256": "97b5ae77d5d62c2398019bcc8d7debe10bf6e54d92ac7277768393ac32ed8a2f"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3648,
+          "ids_sha256": "8c068a2a3dd7711cf6c58ebb13c1cfc7a1e2fb254de128c7e5043bbabcaba979"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 551,
+          "ids_sha256": "ce4e05e3657110d36f798d9632592c562679eaee39a5cb9cd2baed9bcf57489f"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1117,
+          "ids_sha256": "a13ac65d560ca70a0006abb4d09edaf597a7de5a72a95e5e906e0f045ab8fded"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1556871,
+          "ids_sha256": "c8159f75cbf882cfe5994300bd2f851eaf47576b746aa5019544739046f6a62f"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2969,
+          "ids_sha256": "b3a81ffae2dd5edbcb6cc0f6a01a706dcd4d93e0339e54407b9322ca56543492"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 216973,
+          "ids_sha256": "d601e54c0f380f885952fadc37e1ebb34d60c4e64dabd6b995d344c940b4b776"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 23451,
+          "ids_sha256": "6b58c532c2c023660177ca730d5217571080f7da0e7708477489ac695df102de"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 120139,
+          "ids_sha256": "b0dad6ce91408509f333891ab53a3d592182cf1b59fe8d24c3ba9feab6ed97ed"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 896951,
+          "ids_sha256": "cd38e590da3931caa1d28b6a957e70fb14e410207e66a3149759a225068cd0d4"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 188546,
+          "ids_sha256": "7ad0c77290654d49bcbbc2c50e3ccde0d7f4c4a7726441c532ef824898be9bac"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 274319,
+          "ids_sha256": "95b8d02e62ae2f637e92d1cc5b5c5ead2b65dc4b9d832242eec41e5e34ca27b4"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 260774,
+          "ids_sha256": "40376ef8d3e55bfb2b9d1ca8f2ecc7680d0bb5be9a7cddda83555aaf230b6e23"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 735423,
+          "ids_sha256": "e5ab1c0a4c1d814c9c43433eee7dcfd4dd8d05e9e887704c988246e82cf46c4a"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 48854,
+          "ids_sha256": "b88f61bee833aeeb0afeeb318d1b657b936cb269b4801c03343466717f5070f7"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 46866,
+          "ids_sha256": "48c47577c83ac8d22939697145c27c658580a3b621314cc24c4ce9c8dc95b29f"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 48945,
+          "ids_sha256": "c4fe7b5ec5f2ae4b45e48e485f2961b403aa8370aa081f4383f50dff0371e6a0"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 46866,
+          "ids_sha256": "48c47577c83ac8d22939697145c27c658580a3b621314cc24c4ce9c8dc95b29f"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 44748,
+          "ids_sha256": "8d869995ce5dec50f1b18fff7bd3b445ad930ec608fa9889f687979441c1080e"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 45765,
+          "ids_sha256": "21f9654a5de28dbce8d2cce51811b5a2a9f7e3e1a6ae6fe96711f1887a5dbaf3"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 223470
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 155297
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 171682
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 598482
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 179693
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 210768
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 376784
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 307584
+        }
+      },
+      "json_bytes": 7356482,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "quota-baseline-C": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1171195,
+          "ids_sha256": "2cb9ee041210aa98b96bf905aa9194c309303dece4c5ef736bfc6d71d6d8c79b"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 435244,
+          "ids_sha256": "48223799518dbdfb659ed64d02c61749823d15bc9925480b1becf39b4650e4d9"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 764654,
+          "ids_sha256": "cf95214e57885529034599cb8b5f14aba85236c96a006ce3c2d319a54b0916e2"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3677,
+          "ids_sha256": "5d64b04c2fc8a46e55132f90765bfcb383598dbabe6cad51b38a8eed6fc6d1a9"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3704,
+          "ids_sha256": "10c2decaa7bdfb2758ee9730a85f8e27d0a6ba304a1444461a4e56dade033b96"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 557,
+          "ids_sha256": "43efb56e8306199b538ce9e55e0b0b1f491bbb932f9020082739cbb97047b9e1"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1142,
+          "ids_sha256": "7aca40dd729b3bc425aa17f92f97c569f6ed2a6fbe0df747abf11c37901df7c7"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1575558,
+          "ids_sha256": "1a3becea7b090931380d881020479f33dac25c159a2b475ae1f16c4be2d23139"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2990,
+          "ids_sha256": "fc9e75118276629ebe8867778a6d67f7b835cdcb7bf6eb16d7edb02cbcf68579"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 221179,
+          "ids_sha256": "64294d89459a4fb8a2ee64b01800dcad02adf541f54df4c537d156aac83f10f7"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 23451,
+          "ids_sha256": "72cd78b439d422a3f47aee4c03fd1b960749dd76a5244797a92da5c1f2b99524"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 121413,
+          "ids_sha256": "fc29e92b77ef45d98cdb016b7c0192465966e40f0dd8efe4a1bcc6fc6fff41c4"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 917079,
+          "ids_sha256": "5de6420b445a1312c2e1675f949b5c6b99c9080d18e252949b280a4467358bae"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 192346,
+          "ids_sha256": "e47d60f9bf245a356e3457764574ab336f4bdf487097168de42fae602f9a0fa2"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 275756,
+          "ids_sha256": "2cd97ad0e3d60fe0dfb26deceb123b857055e9456c66a00aaa9be9c4eaa82f51"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 266031,
+          "ids_sha256": "d398aa9ef7a34069907f1d95412672735a1fe3feeaa3350e0ae0d9a8637d4a2d"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 743703,
+          "ids_sha256": "5809835c23b74198123c1b7b0e3652ff474a3dcabb6f5c2407cb46ce265c25aa"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 49972,
+          "ids_sha256": "5ffc29226ba7cd5f18222363acb70a36741c81b385f6d14a57d8b353d20bdd5c"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 47735,
+          "ids_sha256": "8231c0e8804f22705587e51b87a64a5e9662296cb3614baa16e75dee912ab6e8"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 50063,
+          "ids_sha256": "1e99768e18ccb4fd491d792d70f1a747934e6dab27ca9b41172ec5fb3b3fed1c"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 47735,
+          "ids_sha256": "8231c0e8804f22705587e51b87a64a5e9662296cb3614baa16e75dee912ab6e8"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 45979,
+          "ids_sha256": "7630bd4298f38fc17ade81049393961bb426f8e4ff7112c444e526761897b90a"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 46708,
+          "ids_sha256": "23a62a080bc50bf71cc362b5baef3a4ffe586e99e511398e5fd3c97335bb65ba"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 223576
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 156430
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 172430
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 592127
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 179936
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 211026
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 376959
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 307333
+        }
+      },
+      "json_bytes": 7684989,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "quota-both-A": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1089042,
+          "ids_sha256": "d3fd90f6e6454b2f836e71624a4a438c5a059664bd485c2f14bf714cdfc241ba"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 425473,
+          "ids_sha256": "e0783e096ddc9007be5439f34e177912d757e6dda130f1557329350fc8ad4ff0"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 720752,
+          "ids_sha256": "8ff3974fbaf42956b18717f070e30f88bad3dd0fe8723770e9fbf053f64a154f"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3298,
+          "ids_sha256": "ebdfa999c61de953d29136e2708db31a111f4c61426b0c2724f2a2a603fd9c5c"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3374,
+          "ids_sha256": "f304b5df7bd4deacafe73498e6a11753b8b4bb3e3d331bead557f96476d60aab"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 552,
+          "ids_sha256": "bf5a6db8f10b045a3ffa83ee3269c4be47a2f1588fe909a8caff341e2e2ea6b6"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1057,
+          "ids_sha256": "3fe7a372ec0f16c1f7350f100a9cd678bec97e962692733a4c0980b3986ed4e6"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1476608,
+          "ids_sha256": "4f923a455eab7b6c3d083c28f822fabc05520acfd4b1a9827314838d5600d6fe"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2942,
+          "ids_sha256": "9d13ff7de87b8c6409b6efdaebb0dae9a8ddadc2638666683e10e8b8cf406a94"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 211468,
+          "ids_sha256": "c666f41bec93ed608deff5c05caca345315971c48f056307acfb69dbabc8f3c9"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 12468,
+          "ids_sha256": "d10d5485c8a728fa170aa2925099015970a00d5d47eea97fc79b11b9354de2ce"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 114476,
+          "ids_sha256": "0953d761bb73e6eeeef32744a91bac4c621ef3985840a5dc5348ad95b99c168b"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 869332,
+          "ids_sha256": "2ae69e6c8c7e0afcfb86288249be05eab9d6f6d1d06f51ffda3e0f32486b17ae"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 181419,
+          "ids_sha256": "ea4204fc10c9182f90160ce4a0e92d01f3f64106f0158e77fe0ed68059fcda16"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 268514,
+          "ids_sha256": "c47b1d596b7471dfd0aa44f26cfe02b7b380905e78551ce29436c2ba425e6ade"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 242158,
+          "ids_sha256": "f694c7441c875e205615e32c298daf5a76cce1c6453e5f4c0f7fc18f9bcc1f96"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 675579,
+          "ids_sha256": "8e42c19ca2c24001ccbc9571ba92b148f08608e3e001770cfc07a554d17f98f5"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 47397,
+          "ids_sha256": "764c87e516725e46e2fa2d1507f581c545d7adbca59dd3e20e8a0c143785ebe9"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 45610,
+          "ids_sha256": "3c8a0b26a47280ae53ce4a82fc99f052edc270f3c5dc150fe71af41aae4539b8"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 47489,
+          "ids_sha256": "25c388ce1e178258b19713651d3b1167cea8c4ec989f5c1aaf32fde1fd2c83e6"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 45610,
+          "ids_sha256": "3c8a0b26a47280ae53ce4a82fc99f052edc270f3c5dc150fe71af41aae4539b8"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 43264,
+          "ids_sha256": "870e3977f43347518b3d210f0ebc5674f28d75640adbb99aaabaaddd48c432b2"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 44496,
+          "ids_sha256": "4932128e948c5d5bae7c23313a6d86e7374bfce3bf352451079bdb9f42d5a929"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 219958
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 155026
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 163050
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 635755
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 171030
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 217295
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 251669
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 287237
+        }
+      },
+      "json_bytes": 6694744,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "ro70-baseline-A": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1154869,
+          "ids_sha256": "f49aac59232a9700daeb6b1a6f5d4946861bed3c84a498218ac1944c22ca381d"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 426632,
+          "ids_sha256": "e442d085a231d885b7cb38fb948729854fc63def23ecfa1f9734fecf9473a2bb"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 754753,
+          "ids_sha256": "061b688b2923dc687ac9404c06279c2a336cf07cfe025fe9f7f9fca1b3d35d45"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3534,
+          "ids_sha256": "c9a453439ea75170931f3bfb2cca381bfab525dbba4ddb6a7e59029d719063c2"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3588,
+          "ids_sha256": "8220ea66ab1c8007746ba2a09a01a049aa259fcb79b4e6ecb895104a7c435dfe"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 546,
+          "ids_sha256": "e070159cf12886e0e12f306799f9dfdf3f56fadf468b576a1cf8d8d01bb418d3"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1071,
+          "ids_sha256": "640685f154f7e4e14d7cc57c576462f81c0de10bb6602a5b0a913aa5a8c266d7"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1545719,
+          "ids_sha256": "c1aba53b9c857166a8a36b07324db0c91948852e2426575737c856c3329d1548"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2945,
+          "ids_sha256": "40ea7e1ab73e9ddfc058885dc1850d15ebef15a716ebbacba869cb7de597121e"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 213858,
+          "ids_sha256": "b81412c28d816ba16b89120c274f3eda6c22a4a173c031df244e79320b88b068"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 22951,
+          "ids_sha256": "b42d3a9e578f333e3997961012f2894d0ec46b59c1eda5ebeef127c2b20ea015"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 120086,
+          "ids_sha256": "a745b379a1180f6976c53c923f3bf90f204525777b3fc1c4dffd628945ce1201"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 880230,
+          "ids_sha256": "b8787577d056959a829e1dee4bdb7bcf22706e2db9568c04fe351210889abf20"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 194247,
+          "ids_sha256": "72a54d8e2bf7d3b490c0182243e592bf611ecd7eb981cc5c61ccb3ad1d55af30"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 276153,
+          "ids_sha256": "6052ba7a86b1caf75e9c946b522fd243c4d4089f888435f15afe50cf529d15f1"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 285367,
+          "ids_sha256": "e42722de82d1cea8e087b405c85443202f2a7fc239405df002db9c1985e28803"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 736205,
+          "ids_sha256": "ccb28613a99dd8dece9edcc0d8143604ea1e76c36829b77930131e03c587286c"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 47902,
+          "ids_sha256": "0ae26ce704c3c0e9d366d1a1c8ff8f195e60f7fdcea3993c47dfecacac441b11"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 48468,
+          "ids_sha256": "a851b5a5c5fa7caae489abc06945c0b619c7d4210d4e60625c38695f1b9f6d36"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 47994,
+          "ids_sha256": "d82498f60b39fb509914d0a69d95aa8384cae4b2c797af31d276188af21f7427"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 48468,
+          "ids_sha256": "a851b5a5c5fa7caae489abc06945c0b619c7d4210d4e60625c38695f1b9f6d36"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 43919,
+          "ids_sha256": "962f6987a0152d93c31f70bf65e521751734bc1f2b942c830d09ac18db46820e"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 47125,
+          "ids_sha256": "8d1ac1e25d199b83d66d4c1e7cc125ecc3c2f44912aeeedd49a0694dbd1eb845"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 219321
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 152890
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 171051
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 682529
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 183558
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 225391
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 377372
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 330025
+        }
+      },
+      "json_bytes": 6706208,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "quota-both-C": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1101840,
+          "ids_sha256": "bb5791efcc000712aa7a9fd09936c2ffe606ea746c6c34ad651f3332365cd84e"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 432426,
+          "ids_sha256": "66802ea44a7aef88cd64f9cfb04150db480a10d59f0ba70b28dab458fd22feb7"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 734961,
+          "ids_sha256": "14a923ff8c96cd84e90d2cf3fd387cf323b0fb9c29525a0856b20c6126b9b9d6"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3407,
+          "ids_sha256": "0193628ae55b9b7e589198a1dc495b5ef6e2901cccf58e0b6a4e925c2b8c8427"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3436,
+          "ids_sha256": "0f0d7568d3df1f4f3a09581b487de5101348b2a917ee785c183954ad516dda4f"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 557,
+          "ids_sha256": "1140323b524e8cf9ee7e0d8386b2b2c87539c88db8f05d7bd8007ab2426b32f0"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1117,
+          "ids_sha256": "95998705935dc83f4cc8da452423d11e3e9710ed069d072fdceffbadf36e29b6"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1500709,
+          "ids_sha256": "41c724003935f5c6f8c4d8c0c0e29adf270f7ca811eb49ade0e4dcecd23ccfea"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2961,
+          "ids_sha256": "dd6acabf12d560274bf86bfd2b83fbbda72859bdf8298008bd309a037375f3b5"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 216972,
+          "ids_sha256": "3ab6e6de746d9746a991064513846157fe0afe206bde23e9d0bd4629ee955eef"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 11496,
+          "ids_sha256": "e4ab789ead90dbcdec27cb9e3faae0711edb2de49b554a69dff8f53e15203480"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 115296,
+          "ids_sha256": "9f658242ca0a9f73263cf0697f93fbab09514b133e093b735611725d0b2e9e50"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 898765,
+          "ids_sha256": "d474c8888f11520a7634d6054590b670bf5ee8883357ccfef936519ac288dd92"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 187026,
+          "ids_sha256": "8c3cf56b079bbf948e7ec3326c9cd908f6fc308bca3ebdd7b2820e7f39855471"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 267719,
+          "ids_sha256": "744b033f186f436d06796187582085c295b41cb221c28b82100325b2237e8c15"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 250527,
+          "ids_sha256": "27f880a855ae2dd5813036890e595d7ee73cc06cc24af2e7c6a7091a932d12b4"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 683039,
+          "ids_sha256": "824bf4904bd823645f0fdeec5901bc89c7e65fa34dbad2d97c70b75d8e681fd2"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 49094,
+          "ids_sha256": "27ab45a87ec0928621dc120c375efb9f72b7278e3815c8ed6fe0a7e142183b83"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 46877,
+          "ids_sha256": "ebcf6a4c8a8ba0b7a926d620f2261195538bfb8f2fd0029a5a3ebb9cd31e28fc"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 49185,
+          "ids_sha256": "a1303f720587ea7594e52c56280c56e670736b598c882a468b29be838a086481"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 46877,
+          "ids_sha256": "ebcf6a4c8a8ba0b7a926d620f2261195538bfb8f2fd0029a5a3ebb9cd31e28fc"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 45136,
+          "ids_sha256": "7202dd7e3526697be56b50dfb3bdb977ea27a369d23f632f7bec4f056c1df54c"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 45892,
+          "ids_sha256": "1b624e694d5134c8c0daa8fa77b0bf4368e2fddfef6a18111c68dc1ce53529c8"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 223576
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 156482
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 160764
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 592127
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 165075
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 211026
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 237034
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 287308
+        }
+      },
+      "json_bytes": 7672688,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "ro70-baseline-B": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1156130,
+          "ids_sha256": "c9e559f59027e833a58318a2125a2ddbb818b680e24a265d03300ba4c75f06b2"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 427915,
+          "ids_sha256": "7f6f06a8c40e9fbe17be44db6180df4f626214e6f8f8f9f49e57ecd696eed192"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 757840,
+          "ids_sha256": "7dca0441a2dbfbb17276da67b1547ce1c0fcc71a282d40b86cdc09fd494369d2"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3580,
+          "ids_sha256": "93321e18d69287f4fe59dc897935979fb7ec010bda963cb079389b2eef586ddf"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3620,
+          "ids_sha256": "161551b956fe265f5fca9d2cc135cc020d75cea108b647fb8e3900a4d1885f07"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 548,
+          "ids_sha256": "c79f3d38ea8ded2760e45a2aef5d68eb69902ee8f4cb1358ff1dde595a2f33bc"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1122,
+          "ids_sha256": "6e055bd92dbaf273abb543fef62c525812ad716ea93341ab490ab4bde410a980"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1551535,
+          "ids_sha256": "c2d2a89f1116a87d8056cf6095aa008b341b79a856804f072756fd0796f0a8c7"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2958,
+          "ids_sha256": "c76310e01504a9797910c38bf6888f6cb332851ad234fa97a78c2f049d0fb4d5"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 215735,
+          "ids_sha256": "a23977a635262815895e30aaf678ac41fbf9182a69e43cc03568dd41c8f406c2"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 23451,
+          "ids_sha256": "a9faf612a304a1602d849cc704806968dfea261ddf353accf66d66b1499092e6"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 120019,
+          "ids_sha256": "46caf54df29c9f67ea3879e4e91eb7f0444344be5359cf976adbca979ddafcd3"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 890662,
+          "ids_sha256": "16abd23120b4d689127dd054cc2be90a0d99ab98da7987925ac1c8eaa2f341ae"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 195753,
+          "ids_sha256": "e3f03268c702e5c5535c1afd96be590ca87f851762314f4db0dd1a2b09d1d9e1"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 275440,
+          "ids_sha256": "bdeb8ce911bbe8dec3faaf4459ccef74f4f189024d2b5155e0333d074a618bb5"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 285719,
+          "ids_sha256": "589d106a409aeb40ea00514ba6bb57f3a7f3cd12f428bd3c88c9ec972eccada4"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 736023,
+          "ids_sha256": "09929cb4b62590d80e2f84291d327c0faba03d6561b76d05636223b2714c9474"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 48510,
+          "ids_sha256": "5fb9281f60857bab1d5a7b8cc7b0081349cc5a9898f39b5157beab451e776c41"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 48710,
+          "ids_sha256": "007c248865ba2f4c3242e9be7cbb6ceae2ce683a41cf8f0d992c65709d504f09"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 48601,
+          "ids_sha256": "87dfb07302e7b157ef454ead020036bb9e2e07f3ecfc3e192b9dd3467da59f99"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 48710,
+          "ids_sha256": "007c248865ba2f4c3242e9be7cbb6ceae2ce683a41cf8f0d992c65709d504f09"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 44602,
+          "ids_sha256": "6ec0f1361f2d66eb2a274cc87bc4bcb5874fb6a1950b63b02b6502e60994ab6c"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 47515,
+          "ids_sha256": "d438cab71d968d5acc21bb10035074ae8d1b290adff3e90fcee41519cd818002"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 221604
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 151465
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 170247
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 649952
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 183917
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 222299
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 376392
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 307372
+        }
+      },
+      "json_bytes": 7358211,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "ro70-baseline-C": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1169808,
+          "ids_sha256": "afb3391d3c4c5f18078a37dd43d516fc13345be30d4c0fb131f6f9bc0e518eb3"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 434206,
+          "ids_sha256": "b4a53362684d2bc3fe379e4d307e8d5c44b5dee7aa476c7867b9d013e45be276"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 769135,
+          "ids_sha256": "0d78e8942402809872e284a62e2f2a0b3331a47862e1696f3fdcc884bd70571d"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3647,
+          "ids_sha256": "2d11e46c862137b42136a10b150e64aac8a6f7520b456712ad59a32df1d5a877"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3675,
+          "ids_sha256": "8465f79dd1465038b7dee80abebfe1ba3a8135c162cfc5be62205fa2a6bf55d7"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 557,
+          "ids_sha256": "45e5c443ddab8158ec710faa2c88dd37db3ca5eee78fcbdb1e0e525ad70a3446"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1158,
+          "ids_sha256": "faed88d171f684e8563adebe48b566095bab2921510ac0f4ad85d76ea95b7f18"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1571987,
+          "ids_sha256": "9696e5b25e1934962ae92d9982f34fb904ed0487107401b0674511b13aea3b9b"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2976,
+          "ids_sha256": "18c7c2adae6f429771914617b2a306c08630bc877600c190fa482d4e710904fa"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 220013,
+          "ids_sha256": "3a6596594bd1135918e4b753be2bf9b14cd4816858c1af26bcd98a95fbd9e58a"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 23451,
+          "ids_sha256": "4b2bbdc0db3068ac6a87fb1fcd34416d40ecafd446e96659a945a5ad81381834"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 121504,
+          "ids_sha256": "c43f0354a24d4f88107447d370b38b5dd877253538512ffed33f61f67378de30"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 911649,
+          "ids_sha256": "bd2af08256334978c4acd922c6f2c63cafeff41da89cbb23db96212aea627128"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 199050,
+          "ids_sha256": "3180669fdb34557b50724e51e7d453cd4311ffb823866285ece7a61c21e4d2b8"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 276855,
+          "ids_sha256": "97b98735dc0dc9cebe3daf2ac6ba325024ef82975d0fd7558d74401460afa7fb"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 288115,
+          "ids_sha256": "8b1dd21a1a7480dbaf7e4a4b4de55c4ad9c3e2558940ed1a2383c217a8ef71d8"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 744905,
+          "ids_sha256": "f2434160567381b241a925c59824df79415356a42fd6f1202928f1c2693dec28"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 49719,
+          "ids_sha256": "6bba44edc6ac179b9deaf448d94514993662619c1a4ce04e09ac2ca3db53d672"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 49434,
+          "ids_sha256": "9dc6da712adce2a7382b189ed8738e621d52f4b9dd1687a9e7c2800ffd2b960f"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 49810,
+          "ids_sha256": "a453aab2a8be9903aa17c22eab02bd226a39ae964230880d1238ffd10963bca1"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 49434,
+          "ids_sha256": "9dc6da712adce2a7382b189ed8738e621d52f4b9dd1687a9e7c2800ffd2b960f"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 45789,
+          "ids_sha256": "fb7afd06a6f9007314a1397836e070f4f36c6e2e7c53aeed2aad39c9937eeb20"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 48302,
+          "ids_sha256": "3e137faad02f3cca685406415ae085ee38424d9ef15cf5f67c54cda33fee6647"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 222012
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 151318
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 172697
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 610339
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 181702
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 222915
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 377335
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 310775
+        }
+      },
+      "json_bytes": 7685135,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "ro70-both-A": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1088001,
+          "ids_sha256": "d83178f1e149331b878f7c12f2a42cade1d4b21c833867e4044aea6c6b742465"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 425473,
+          "ids_sha256": "e8c2ec0c5528d5eca009398bd2e48c18ad551aa91ef2f11fca2f69b119cdc638"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 725892,
+          "ids_sha256": "c36328ee800ff24aa99afeee37711140ccde9bcb5d2446a56ad1a55b128e4d40"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3280,
+          "ids_sha256": "f6ec523d7e6a87c4bd06bbc7931305f63b7b555f0cb097fa89f496c59f1f26f7"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3334,
+          "ids_sha256": "9c791576d1f9cbf49a1ed5a863232cf983ca4f58c2351c0d020794e4c3b6d15e"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 546,
+          "ids_sha256": "2310b7888d8aa93b3b324b4b6a08ee7c1abaf7f9eb21c7bf9b0621c41473500a"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1054,
+          "ids_sha256": "760d290b28eeee4120cc7f3a165edcff84c212d78a59c8af75aced7cf1820bad"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1473685,
+          "ids_sha256": "7513ec2e7b89a42860966c3713c8a686e07748628770d009da91d6d47a8a7752"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2920,
+          "ids_sha256": "45561874aa4e9001c45825b8053f5f4b3838888ca5c9f48ef027a0d77149d824"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 209878,
+          "ids_sha256": "f626f15d1cdeea43b010c87d5ff9ff0235c577b0a476f96b67fd34714808c62a"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 13421,
+          "ids_sha256": "24d01bd25967d591f7a03aaf048b711ac3bc163f8f153202711d3b250c1aaac4"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 114227,
+          "ids_sha256": "a3d319ec795d84a0a8f93f1649329e90f6be9cdf82f6ce32c0964e7d3b0e84bc"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 863281,
+          "ids_sha256": "0f7f386ade389af93ae5f7bef1e0c08c049036629876ea072ef9ea5bd44b48a5"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 189229,
+          "ids_sha256": "92e84ae82177ee37c10fc49ff97e5eb789fb4dd1b4cd0b4fc5fca8b38895382b"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 268816,
+          "ids_sha256": "e2e8152cc3d6f1d798bdc9dc010ec98ee7792f560d687cd57d3f7b462a2691b7"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 270633,
+          "ids_sha256": "6acfc910f2156014cea196311dd8e59408c435e3ca4e538e4c7e1f6a3bf4845b"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 677620,
+          "ids_sha256": "2214a41ac4b295f618205291411f3fb25df7a021b0295e2b426ff93b17e1d6e9"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 47055,
+          "ids_sha256": "575f8d04c4f990be82ce44f157d060f187920430179504953419a3d9888ebc1c"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 47620,
+          "ids_sha256": "525eb61ab41115467108f8f3d27bc34922b60949364309ca8d1e5dd6bc49343c"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 47147,
+          "ids_sha256": "a9e4ec6f794c41c6799d1a3b54f5567dfb555bdd45815a1c8001e3f8413bb1f9"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 47620,
+          "ids_sha256": "525eb61ab41115467108f8f3d27bc34922b60949364309ca8d1e5dd6bc49343c"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 43124,
+          "ids_sha256": "c062bf4ee696efde469ce24f5b359b35a25ae2aaf0cd94c474bb1b49b2dd0db5"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 46317,
+          "ids_sha256": "0778952a7d96efbd2dd9ccd5506feb4d67afca3c13866762981cf3a7c8ffca4d"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 219321
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 152892
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 162530
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 682529
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 171998
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 225391
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 269231
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 310000
+        }
+      },
+      "json_bytes": 6698690,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "ro70-both-B": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1088001,
+          "ids_sha256": "f60591f273af8391c8e2e10843f76a66ee933cc23642d43d7b338caf0b411cca"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 426005,
+          "ids_sha256": "a649e6b0d965dd6908464280c2ea544ca9f3e0294f9149da94d839c02e0f1a76"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 728414,
+          "ids_sha256": "e802766b8908f58c88be3ba413799407af4bc78aee21420963cec3ac07d87a71"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3318,
+          "ids_sha256": "784b56df7fe7c11e082612369ce8e76ddf567a04745e20edb74cb7de39568f56"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3354,
+          "ids_sha256": "9bd16a306705e6075da8c63d0a3312c2cccc2e5095d2abbd7334cd730a7c1beb"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 548,
+          "ids_sha256": "f71d75ad920b3d0a5c2e8b59982aab6e08450961f0cacfdd7a80c206af0fe17d"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1089,
+          "ids_sha256": "a1595aa07c0bbe5aa6d8ceaf683f2bc71936b5a9d4943e138c192f68081a8164"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1477836,
+          "ids_sha256": "f63f6b52bbf7f9f126d2e3d7bf397127fe474d08cd99edec36a83b33503b46e6"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2920,
+          "ids_sha256": "8e140d30b2087efef69551d1598665db419d2dfd25074db2267ed83d35adc14b"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 211537,
+          "ids_sha256": "58c18cc08b9ee870c9b8ff431a58ec2517726ae8181452cdfd17d05ff251afc8"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 12371,
+          "ids_sha256": "ac21aaea47cb796e3ee12aef708dd8e56cca80c414a18f853d692fc0543e7d4b"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 114004,
+          "ids_sha256": "39db523201bfda358bfc34934585930ecca1002c485b9efc1bc4ea50812fe303"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 872851,
+          "ids_sha256": "8a106cbe2c7fdc2ff3a59cb116d8b1656b58570f6c4db7a5647b523707da4d13"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 190441,
+          "ids_sha256": "7903bf2b41e352a4ad3ce4d3a82fd1d4a856c7893844ff6e043c12f231053c9a"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 267735,
+          "ids_sha256": "8e4edc5660949b0a3ed3e9c42273d30135f2a1960e451625c6687d5896add552"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 270471,
+          "ids_sha256": "ce160019e0e8886d1aae5dc6f25315f95108339d1624600183b3853520c9b984"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 676066,
+          "ids_sha256": "181b55f7e4105023f523aebe99c9df60680d670dd2dacbb78b40c60c89bd3fe7"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 47617,
+          "ids_sha256": "451465cdeb7f2fd0aca174550d96a246af2a38f411c32de6bb602106b8b8dac0"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 47862,
+          "ids_sha256": "5d9b761df69d4b3860e5c5cfcb30cc18bb25987413c50d7d247bf504a968eabb"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 47708,
+          "ids_sha256": "b00116a215635c570ebda1b3ebe81828ec0cd1d2080743e7fe4ea8417e854a96"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 47862,
+          "ids_sha256": "5d9b761df69d4b3860e5c5cfcb30cc18bb25987413c50d7d247bf504a968eabb"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 43731,
+          "ids_sha256": "5d3511a4bc38990944076363894f89663cc0df298daca87bf495a96ca6d4cf8e"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 46712,
+          "ids_sha256": "54cbdf763bb7d728e6d4da92d2044fba1213969ba7c3c10ac8e9a1904686ad31"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 221476
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 150901
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 159911
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 661811
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 168416
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 221266
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 248131
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 287347
+        }
+      },
+      "json_bytes": 7347459,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    },
+    "ro70-both-C": {
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "tokens": 1100086,
+          "ids_sha256": "cb3d66ad6ded3fa3e518406f3b2dc7532ccb5e2e13129d8527807f23112c308b"
+        },
+        "books": {
+          "samples": 235,
+          "tokens": 431462,
+          "ids_sha256": "d4333fa4f6be6a7455e11a3fcd21634c5e287231c67646f26451f56aa1e03917"
+        },
+        "legal": {
+          "samples": 132,
+          "tokens": 739747,
+          "ids_sha256": "2b0ddc0b4b3198ace048ecfead4b742699c399ec9d4f7338aedb98f3b577dd6c"
+        },
+        "rai108": {
+          "samples": 108,
+          "tokens": 3387,
+          "ids_sha256": "dad5031b385fbc16f8dd44150b69951787aeab707d046e1a2ccba1d395bbc752"
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "tokens": 3414,
+          "ids_sha256": "7cd9e8bbb2248759cdba47c97f6fa301e391c0c285e89c6a2d57f41b537c21cc"
+        },
+        "indent": {
+          "samples": 217,
+          "tokens": 556,
+          "ids_sha256": "04cc30c7612b86fb6891b76853b7ea1d7fa649f61ea516fe7999c4079240f3b6"
+        },
+        "hyphen": {
+          "samples": 418,
+          "tokens": 1124,
+          "ids_sha256": "3845967e7d94c3dab3fa8dfed1a461b2279a9facda83bda04df7c5a9c8009fa2"
+        },
+        "collapsed": {
+          "samples": 1056,
+          "tokens": 1497059,
+          "ids_sha256": "18c6647a30b6d4245e485f8629d15e6cafe6c2271ff7e012690d3a0822c8b5bb"
+        },
+        "g2": {
+          "samples": 223,
+          "tokens": 2939,
+          "ids_sha256": "edee55aabaaf4c573e5b57b674acbd4ba1f7007d5bd8bf7bb7c840113b860bda"
+        },
+        "ud": {
+          "samples": 9524,
+          "tokens": 215661,
+          "ids_sha256": "8375ea25bda234b321f4aeace1312a9d3f0abae385d352bc739f8bbaadcb0538"
+        },
+        "numeric": {
+          "samples": 1000,
+          "tokens": 11753,
+          "ids_sha256": "bee5ced2f15b2ccef6d8335630dbff9f801568f49f7b91c21b739348ac653332"
+        },
+        "prompts": {
+          "samples": 5000,
+          "tokens": 115418,
+          "ids_sha256": "9634ae07f6484b8a3ab34037630f348be64fa3157f23e11c58cc5444c7e10b6c"
+        },
+        "web": {
+          "samples": 1526,
+          "tokens": 893088,
+          "ids_sha256": "4456b95588824d0b3bbd30cc97086be9c21f60ee8848ab05cd2f9d0fd58e905f"
+        },
+        "en": {
+          "samples": 230,
+          "tokens": 193741,
+          "ids_sha256": "95be94ba0d208b64abe9877a2cd1b53b3c40fe23af7f0e29de4cdfdd93bebebe"
+        },
+        "code": {
+          "samples": 299,
+          "tokens": 268999,
+          "ids_sha256": "0362ad4a2b7bf7741ac2c725d8513e7169aa57d28a7f7b70670836ba8f419fa7"
+        },
+        "maths": {
+          "samples": 195,
+          "tokens": 272995,
+          "ids_sha256": "864fbc78e76617a6130a9b8d0b8029f738b6e2aeecd7e82e210b3bd008d42ce4"
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "tokens": 684173,
+          "ids_sha256": "78a5af0dece4df6fb2d8a9ed6e55fcb6ba6d02c3180e896c8dafe364c3562ad2"
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "tokens": 48800,
+          "ids_sha256": "09e82f30af39393b46a8982be4e430dbf0d6366259651ae84262d5291817952a"
+        },
+        "flores_en": {
+          "samples": 2009,
+          "tokens": 48616,
+          "ids_sha256": "9ea94661b897ddfe2e12a87d1f0fea7dbc448e64e69e8e1bb112497914847151"
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "tokens": 48891,
+          "ids_sha256": "d9155195c97a3897658661579d998f35aafeee128745548295d9dd45c3013d52"
+        },
+        "raw_en": {
+          "samples": 2009,
+          "tokens": 48616,
+          "ids_sha256": "9ea94661b897ddfe2e12a87d1f0fea7dbc448e64e69e8e1bb112497914847151"
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "tokens": 44927,
+          "ids_sha256": "d862a81688ad54c27b88b999fa04e83939ffba072b41a3ae1aa0dfa3d60b78e5"
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "tokens": 47518,
+          "ids_sha256": "a9dc98799bd3a1ce994219e913d05a6dfbab214b52ec2f7b59164217090410c5"
+        }
+      },
+      "stress": {
+        "romanian": {
+          "samples": 25000,
+          "tokens": 222012
+        },
+        "indentation": {
+          "samples": 25000,
+          "tokens": 151318
+        },
+        "clitics": {
+          "samples": 25000,
+          "tokens": 159515
+        },
+        "unicode": {
+          "samples": 25000,
+          "tokens": 608667
+        },
+        "code": {
+          "samples": 25000,
+          "tokens": 167287
+        },
+        "markup": {
+          "samples": 25000,
+          "tokens": 221648
+        },
+        "numbers": {
+          "samples": 25000,
+          "tokens": 239536
+        },
+        "controls": {
+          "samples": 25000,
+          "tokens": 289567
+        }
+      },
+      "json_bytes": 7674475,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "aligned_controls": {
+        "cases": 128,
+        "bare_json_errors": 0,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "stress_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "mismatches": 0
+    }
+  }
+}
