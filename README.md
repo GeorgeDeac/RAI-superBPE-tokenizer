@@ -6,17 +6,29 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-[Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
+[Ecosystem](#ecosystem-support) · [Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
 ## What’s new since RAI BPE 96k
 
 - **Shorter Romanian inputs.** The default **SuperBPE B** uses **15.48% fewer tokens** on 3,126 documents at the same vocabulary size. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens.
 - **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.28× as fast** as the released BPE (38.62 vs 16.97 MB/s). Encoding was slower (5.10 vs 5.73 MB/s) on the [same batch](reports/comparison.md#cpu-throughput).
 - **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. B took **34 ms** to extend 512 cached prompts versus **239 ms** to re-encode them in full.
-- **Hugging Face support.** [Load and save both stages](#hugging-face-transformers) with Transformers, batch examples with Datasets, and use the same IDs in Trainer, generation and text pipelines.
-- **vLLM and SGLang.** [Serve text and chat](#vllm-and-sglang) through the OpenAI Python client. Both engines receive the exact SuperBPE IDs, including ChatML controls, and reuse cached prompt prefixes.
-- **Chat and tools.** [Stream ChatML messages and tool calls](docs/runtime.md#structured-messages) while treating control markers typed by users as ordinary text.
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
+
+### Ecosystem support
+
+You can use the same two-stage tokenizer from dataset preparation through GPU serving. We checked the tokenizer loaders in [Transformers](docs/transformers.md#verify-the-integration), [vLLM and SGLang](docs/serving.md#what-we-verified) against the standalone Python API. Each matched all **27,597,293 token IDs** across the 12 variants.
+
+| Integration | What you can do |
+|---|---|
+| [Python API and CLI](#quick-start) | Encode and decode offline on CPU. Use the Python API for batches, character offsets and [streaming updates](docs/runtime.md#exact-appends). |
+| [Hugging Face Transformers](#hugging-face-transformers) and [Hub](docs/transformers.md#sharing-on-the-hugging-face-hub) | Save both stages with `save_pretrained()`, package them for the Hub and reload a pinned revision with `AutoTokenizer`. |
+| [PyTorch, NumPy, JAX, TensorFlow and MLX](docs/transformers.md#start-with-a-batch) | Request padded or truncated batches with attention masks and decode the resulting arrays or tensors. |
+| [Datasets and Trainer](docs/transformers.md#datasets-and-trainer) | Tokenize batches with `Dataset.map()`, pad each minibatch with a data collator, train in PyTorch and reload checkpoints. |
+| [Generation and streaming](docs/transformers.md#generation-and-streaming) | Run Transformers text and chat pipelines, stream responses and roll back the KV cache when new text changes a previous token. |
+| [ChatML, reasoning and tools](docs/transformers.md#chat-reasoning-and-tools) | Use `apply_chat_template()` for reasoning, tool calls, results and assistant masks. Control markers typed by users stay literal. |
+| [vLLM and SGLang](#vllm-and-sglang) | Serve text and chat completions through the local OpenAI-compatible `rai-serve` API with streaming, tool calls and prompt prefix caching. |
+| [ONNX Runtime](docs/transformers.md#serving-compatibility) | Tokenize outside the graph and pass integer IDs and attention masks to the model. We verified CPU inference against PyTorch. |
 
 ## How SuperBPE works
 
