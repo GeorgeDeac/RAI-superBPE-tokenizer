@@ -6,6 +6,14 @@ This repository includes **12 trained SuperBPE variants**, the original RAI byte
 
 [Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
+## What’s new since RAI BPE 96k
+
+- **Shorter Romanian inputs.** The default **SuperBPE B** uses **15.48% fewer tokens** on 3,126 documents at the same vocabulary size. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens.
+- **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.28× as fast** as the released BPE (38.62 vs 16.97 MB/s). Encoding was slower (5.10 vs 5.73 MB/s) on the [same batch](reports/comparison.md#cpu-throughput).
+- **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. B took **34 ms** to extend 512 cached prompts versus **239 ms** to re-encode them in full.
+- **Chat and tools.** [Stream ChatML messages and tool calls](docs/runtime.md#structured-messages) while treating control markers typed by users as ordinary text.
+- **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
+
 ## How SuperBPE works
 
 Consider **“Și-a luat o carte de la bibliotecă în 2026.”** The released RAI tokenizer needs **15 tokens** for this sentence. The default SuperBPE tokenizer needs **9**.
@@ -19,7 +27,7 @@ Each variant has **96,000 vocabulary entries**. SuperBPE A reserves 32,000 for t
 
 **SuperBPE takes the first 12 places** on 3,126 Romanian Wikipedia articles, books and legal documents. SuperBPE A leads with **15.73% fewer tokens** than the released RAI BPE 96k.
 
-**SuperBPE B is the default.** It saves **15.48%** and keeps all 1,000 three-digit strings from `000` to `999` as single tokens. The top-ranked A keeps 798.
+B uses just 6,644 more tokens than A across the entire collection and keeps all 1,000 three-digit strings intact. The top-ranked A keeps 798.
 
 The table highlights selected tokenizers at their ranks among all 65. A negative percentage means fewer tokens than the released RAI tokenizer.
 
@@ -283,11 +291,11 @@ All 44 models trained on the same 4,096 Romanian text samples. The two dots on e
 <details>
 <summary><strong>CPU speed and streaming prompts</strong></summary>
 
-On the same public batch, B encoded **5.10 MB/s** and decoded **38.62 MB/s**. The released RAI BPE reached **5.73 MB/s** and **16.97 MB/s** respectively. The chart below uses a separate workload to compare implementations of B.
+The [CPU comparison](reports/comparison.md#cpu-throughput) measures 56 tokenizers on the same batch of 90 documents. The chart below uses a separate workload to compare implementations of B. The fastest path assumes the input has already been normalized.
 
 [![CPU speed for SuperBPE B with offsets, portable encoding, Cython and pre-normalized input.](reports/figures/runtime.svg)](reports/figures/runtime.svg)
 
-Adding text can change the last tokens of a prompt. The streaming API identifies the suffix to replace. Across 14,633 continuations it reused **99.62%** of existing token IDs. [CPU results](reports/comparison.md#cpu-throughput) · [Streaming example](docs/runtime.md#exact-appends)
+Adding text can change the last tokens of a prompt. Across 14,633 continuations the streaming API reused **99.62%** of existing token IDs. In a separate [timing test](reports/experiments.md#cpu-and-cache-behavior), appending 80 characters to each of 512 prompts was **7.02× faster** than re-encoding each prompt in full. [Streaming example](docs/runtime.md#exact-appends)
 
 </details>
 
