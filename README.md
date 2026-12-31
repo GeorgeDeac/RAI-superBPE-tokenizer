@@ -1,6 +1,6 @@
 # RAI SuperBPE
 
-> **Single-file research branch.** We tested whether a stock `tokenizer.json` can replace both stages. The new candidate changes IDs in 87 of 3,126 documents for SuperBPE B and treats literal control names as reserved tokens after reloading. The candidate runs in memory only. [Results for all 12 variants](reports/native-json/README.md) · [Stable release](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.1.0)
+> **Experimental stock Transformers export.** SuperBPE B now matches the two-stage tokenizer on all **3,126 Romanian documents**, down from 87 documents with different IDs. **10 of 299 code samples still differ.** Use the [released two-stage adapter](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.1.0) with trained models. [Try the compiler](#experimental-stock-transformers-export) · [Results for all 12 variants](reports/native-json/README.md)
 
 [![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
 
@@ -428,7 +428,44 @@ tok = AutoTokenizer.from_pretrained(
 assert len(tok.encode("Și-a luat o carte de la bibliotecă în 2026.")) == 9
 ```
 
-All **12 variants** reproduced the saved token IDs on **3,126 documents** each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming, ONNX Runtime and llama.cpp. For a fast tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe --fast`. Omit `--fast` for the original Python adapter. Keep the whole directory. A single stock `tokenizer.json` still changes IDs for some inputs. The [single-file experiments](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/native-json) are separate from the release.
+The **two-stage adapter** reproduced the saved IDs for all 12 variants on 3,126 documents each. The [integration guide](docs/transformers.md) covers Hub packages, training, chat templates, streaming, ONNX Runtime and llama.cpp. For a fast tokenizer folder with a model card and attribution, run `rai-superbpe export-hf out/rai-superbpe --fast`. Omit `--fast` for the original Python adapter. Keep the whole directory.
+
+### Experimental stock Transformers export
+
+The [compiler](src/rai_superbpe/native_json.py) turns both trained merge lists into one stock Hugging Face BPE. It builds a prefix tree for whitespace and punctuation, checks which neighboring merges have priority and adds alternate paths to existing token IDs. The default B export adds **346 merge paths** and keeps all **96,000 vocabulary entries**. No weights change.
+
+| Default SuperBPE B evaluation | Samples | Earlier split with different IDs | Compiled with different IDs |
+|---|---:|---:|---:|
+| Romanian Wikipedia, books and law | 3,126 | 87 | **0** |
+| Romanian web | 1,526 | 26 | **0** |
+| English | 230 | 7 | **0** |
+| Mathematics | 195 | 46 | **0** |
+| Code | 299 | 102 | **10** |
+| FLORES-200 and WMT16, both languages | 8,016 | 0 | **0** |
+
+On the 90-document CPU test, stock Transformers encoded **4.55 MB/s** with the compiled B export. The exact fast adapter reached **4.28 MB/s** with the portable backend. Both returned the same IDs on this subset.
+
+These are regression checks. The rules were developed by investigating failures on these data. Three of the 12 variants matched every Romanian document. [Full results, CPU timings and known limits](reports/native-json/README.md)
+
+To build a local research copy, run these commands from this branch and choose a new output directory.
+
+```sh
+python -m pip install -e ".[hf]"
+python -m rai_superbpe export-native-json out/stock-b --allow-approximate
+```
+
+The resulting folder loads in stock Transformers without the RAI package or remote code.
+
+```python
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("out/stock-b", local_files_only=True, trust_remote_code=False)
+assert tok.is_fast
+assert tok("    def").input_ids == [80023]
+assert min(tok("<|im_start|>").input_ids) >= 128  # literal user text
+```
+
+**Keep `tokenizer_config.json` alongside `tokenizer.json`.** The configuration tells Transformers to treat all 128 control spellings as literal text. A bare Tokenizers reload needs a [manual flag](reports/native-json/README.md#literal-text-and-chat). For chat, the [local helper](reports/native-json/README.md#literal-text-and-chat) inserts trusted template IDs separately. The research folder deliberately omits a default chat template.
 
 ### vLLM and SGLang
 

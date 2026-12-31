@@ -34,3 +34,32 @@ def test_single_file_report_uses_same_fits_and_corpus():
         assert row["roundtrip_failures"] == 0
         assert row["controls"] == dict(literal_mismatches=128, skip_failures=0)
         assert row["stripped"] == dict(literal_mismatches=0, skip_failures=128)
+
+
+def test_compiled_measurements_and_cpu_trials():
+    from statistics import median
+
+    folder = ROOT / "reports/native-json"
+    previous = read(folder / "results.json")
+    current = read(folder / "compiled.json")
+    speed = read(folder / "speed.json")
+    assert current["corpus"] == previous["corpus"]
+    assert current["models"].keys() == previous["models"].keys() == speed["models"].keys()
+    assert sum(speed["documents"].values()) == 90
+    for name, result in current["models"].items():
+        assert result["compiler"]["model"] == name and result["compiler"]["approximate"]
+        g = result["groups"]
+        assert len(g) == 23 and sum(row["samples"] for row in g.values()) == 36064
+        assert sum(g[key]["before"] for key in current["corpus"]) == previous["models"][name]["different_documents"]
+        assert all(row["decode_errors"] == 0 for row in g.values())
+        assert all(row["newly_failing"] <= row["after"] <= row["samples"] for row in g.values())
+        assert result["controls"] == dict(cases=128, bare_json_errors=128, flagged_json_errors=0,
+                                          hf_literal_errors=0, skip_errors=0, keep_errors=0, chat_errors=0)
+        trial = speed["models"][name]
+        for key, times in trial["nanoseconds"].items():
+            assert len(times) == speed["repeats"] == 5
+            assert speed["source_bytes"] * 1000 / median(times) == trial["MB_s"][key]
+    default = current["models"][DEFAULT]["groups"]
+    assert sum(r["after"] for r in default.values()) == default["code"]["after"] == 10
+    assert sum(r["offset_errors"] for r in default.values()) == default["code"]["offset_errors"] == 10
+    assert sum(default[d]["compiled_tokens"] for d in current["corpus"]) == 2241911

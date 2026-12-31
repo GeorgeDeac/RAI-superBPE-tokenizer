@@ -21,7 +21,23 @@ def main():
     export = commands.add_parser("export-hf", help="Write a standalone Transformers tokenizer folder")
     export.add_argument("output", help="New directory for AutoTokenizer.from_pretrained")
     export.add_argument("--fast", action="store_true", help="Include the fast alignment adapter")
+    native = commands.add_parser("export-native-json", help="Experimental stock Transformers export (IDs can differ)")
+    native.add_argument("output", help="New directory for AutoTokenizer.from_pretrained")
+    native.add_argument("--allow-approximate", action="store_true", required=True,
+                        help="Acknowledge this is a research approximation of the two trained stages")
     args = parser.parse_args()
+    if args.cmd == "export-native-json":
+        from .native_json import export_native_json
+
+        if args.path:
+            parser.error("Use a bundled SuperBPE model for this experiment")
+        try:
+            export_native_json(args.output, name=args.model, aligned=args.aligned,
+                               allow_approximate=args.allow_approximate)
+        except (OSError, ValueError, TypeError, ImportError) as exc:
+            parser.error(str(exc))
+        print(f"Saved an approximate tokenizer in {args.output}. IDs can differ from the trained model.")
+        return
     if args.cmd == "export-hf":
         from .export_hf import export_tokenizer
 
