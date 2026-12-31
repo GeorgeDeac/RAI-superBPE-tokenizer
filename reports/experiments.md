@@ -67,7 +67,7 @@ Same-run encoding and direct decoding in MB/s. The original implementation retai
 
 ## Language-model screen
 
-The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See [how to read the loss chart](../README.md#how-to-read-the-loss-chart).
+The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See [how to read the loss chart](../README.md#how-to-read-the-loss-chart).
 
 ![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)
 

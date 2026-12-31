@@ -9,7 +9,7 @@ The benchmark loads these 19 local files by name using [checksums.json](checksum
 | Lab BPE 32,768 · full Wikipedia refit (`lab-rowiki-`) | 1 | Full Wikipedia BPE refit. The 32,768 IDs and 32,511 merges match the published 300M tokenizer. |
 | Lab BPE and Lab Unigram (other `lab-`) | 4 | BPE and Metaspace Unigram fitted to a shared 60,000-article base. `aug5` adds 5% copies with Romanian diacritics stripped during tokenizer fitting. [Fit records](../../reports/context/lab-tokenizers.json) |
 
-The [model index](../../docs/model-index.md) lists all 19 historical names and their exact IDs.
+The [model index](../../docs/model-index.md) lists all 19 historical names and their exact IDs. The [training data guide](../../docs/training-data.md#other-tokenizer-controls) gives the early character allocations and Wikipedia split sizes.
 
 ## Attribution
 

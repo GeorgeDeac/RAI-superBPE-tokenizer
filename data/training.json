@@ -1,0 +1,186 @@
+{
+  "pipeline_commit": "16431bd151066d091f3fdf2b36875141c19779f5",
+  "pipeline_seed": null,
+  "fetch_other_commit": "6860cc1082e8b57fd97c84b04c234f85679650c5",
+  "packages": {
+    "datatrove": "0.11.0",
+    "tokenizers": "0.23.3",
+    "transformers": "5.27.1",
+    "huggingface-hub": "2.8.0",
+    "pyarrow": "27.0.0",
+    "numpy": "2.5.5",
+    "fasttext-numpy2-wheel": "0.9.2"
+  },
+  "sources": {
+    "fineweb2": {
+      "dataset": "HuggingFaceFW/fineweb-2",
+      "config": "ron_Latn",
+      "split": "train",
+      "field": "text",
+      "revision_observed": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "tasks": 4,
+      "limit_per_task": 125000,
+      "shuffle_files": true
+    },
+    "hplt2": {
+      "dataset": "HPLT/HPLT2.0_cleaned",
+      "config": "ron_Latn",
+      "split": "train",
+      "field": "text",
+      "revision_observed": "d1324a5283f762ee62c2a5c81de08fc6450ea540",
+      "tasks": 4,
+      "limit_per_task": 125000,
+      "shuffle_files": true
+    },
+    "en_edu": {
+      "dataset": "HuggingFaceFW/fineweb-edu",
+      "licence": "ODC-By 1.0",
+      "seed": 0,
+      "train_docs": 138546,
+      "train_chars": 660000463,
+      "heldout_docs": 230,
+      "heldout_chars": 1001867,
+      "field": "text",
+      "config": "sample-10BT",
+      "split": "train",
+      "cached_card_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "shuffle_buffer": 10000,
+      "train_parquet_sha256": "fb7deeaa4c42c4173e9734dafe65f405b4827bc6165fdfb57a25ab41a11a547e"
+    },
+    "code": {
+      "dataset": "codeparrot/codeparrot-clean",
+      "options": {
+        "data_files": [
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0000.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0001.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0002.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0003.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0004.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0005.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0006.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0007.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0008.parquet",
+          "hf://datasets/codeparrot/codeparrot-clean@refs%2Fconvert%2Fparquet/default/partial-train/0009.parquet"
+        ]
+      },
+      "licence": "per file; permissive only (MIT, Apache-2.0, BSD, ISC, ...)",
+      "seed": 0,
+      "train_docs": 32125,
+      "train_chars": 330000045,
+      "heldout_docs": 107,
+      "heldout_chars": 1009590,
+      "license_allowlist": [
+        "mit",
+        "apache-2.0",
+        "bsd-3-clause",
+        "bsd-2-clause",
+        "isc",
+        "unlicense",
+        "cc0-1.0"
+      ],
+      "field": "content",
+      "config": "default",
+      "split": "partial-train",
+      "cached_card_revision": null,
+      "shuffle_buffer": 10000,
+      "train_parquet_sha256": "4aa749a30c97e75b8ac804562745b556b54f0ec37aea42ebb27ef0250bb13281"
+    },
+    "maths": {
+      "dataset": "HuggingFaceTB/finemath",
+      "licence": "ODC-By 1.0",
+      "seed": 0,
+      "train_docs": 31890,
+      "train_chars": 165017572,
+      "heldout_docs": 195,
+      "heldout_chars": 1028659,
+      "field": "text",
+      "config": "finemath-4plus",
+      "split": "train",
+      "cached_card_revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+      "shuffle_buffer": 10000,
+      "train_parquet_sha256": "7cc52013712e67cec153e20addd3213280634061de789c1133064e72dfc24070"
+    }
+  },
+  "matches_upstream_parquet_sha256": {
+    "outputs/full/capped/000_00000.parquet": false,
+    "outputs/full/capped/000_00001.parquet": false,
+    "outputs/full/capped/000_00002.parquet": false,
+    "outputs/full/capped/000_00003.parquet": false,
+    "corpora/other_full/code/train.parquet": true,
+    "corpora/other_full/en_edu/train.parquet": true,
+    "corpora/other_full/maths/train.parquet": true
+  },
+  "eligible": {
+    "ro": {
+      "docs": 697716,
+      "chars": 2320497993,
+      "by_source": {
+        "outputs/full/capped/000_00000.parquet": 587420768,
+        "outputs/full/capped/000_00001.parquet": 591835656,
+        "outputs/full/capped/000_00002.parquet": 585882684,
+        "outputs/full/capped/000_00003.parquet": 555358885
+      },
+      "dropped_docs": {
+        "heldout": 40426,
+        "non_latin": 1889,
+        "stop_words": 1360,
+        "lid": 85
+      },
+      "dropped_chars": {
+        "heldout": 200531159,
+        "non_latin": 9175961,
+        "stop_words": 963228,
+        "lid": 278800
+      }
+    },
+    "other": {
+      "docs": 201874,
+      "chars": 1145288264,
+      "by_source": {
+        "corpora/other_full/code/train.parquet": 326862147,
+        "corpora/other_full/en_edu/train.parquet": 656985697,
+        "corpora/other_full/maths/train.parquet": 161440420
+      },
+      "dropped_docs": {
+        "heldout": 687
+      },
+      "dropped_chars": {
+        "heldout": 9729816
+      }
+    }
+  },
+  "parts_sha256": {
+    "other.jsonl": "faf6c313beb1d5af47b8310fb84b5653fcc4618a086d2d0fd7ef61876bb03627",
+    "ro.jsonl": "47d9eb4d12c176a1cf58cda0e7b9f4994f362550c8cc095b753c2be021b0c757"
+  },
+  "holdout_sha256": {
+    "books.jsonl": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb",
+    "legal.jsonl": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3",
+    "wiki.jsonl": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513",
+    "en.jsonl": "228849a45ce19e068a387bf787325ee40b95fe49d3e5a0346a7e955db0fff3b9",
+    "web.jsonl": "ec2e46f6769ea8b62d541e192713e63294752b338deed11d931c1d46011e6131",
+    "code.jsonl": "e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845",
+    "maths.jsonl": "86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266"
+  },
+  "later_probe_checks": {
+    "ro48": {
+      "matching_docs": {
+        "fineweb2": 39,
+        "hplt2": 5,
+        "code": 1790,
+        "en_edu": 153,
+        "maths": 1377
+      },
+      "exact_docs": 0
+    },
+    "ro70": {
+      "matching_docs": {
+        "fineweb2": 45,
+        "hplt2": 9,
+        "code": 1790,
+        "en_edu": 65
+      },
+      "exact_docs": 0
+    }
+  }
+}

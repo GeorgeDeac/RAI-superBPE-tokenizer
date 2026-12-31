@@ -2,7 +2,7 @@
 
 **Romanian tokenizers for pretraining.** Train a byte-level BPE, learn merges across words, and compare the result against the released RAI tokenizer and multilingual references on identical documents.
 
-[Quick start](#quick-start) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [All 56 results](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart) · [Training](docs/training.md) · [Offline explorer](reports/index.html) · [Evaluation](docs/evaluation.md) · [Licenses](THIRD_PARTY.md)
+[Quick start](#quick-start) · [Tokenizer names](#how-to-read-a-tokenizer-name) · [Training data](docs/training-data.md) · [All 56 results](#all-56-configurations) · [Choosing a tokenizer](#choosing-a-96k-tokenizer) · [Loss chart](#how-to-read-the-loss-chart) · [Training](docs/training.md) · [Offline explorer](reports/index.html) · [Evaluation](docs/evaluation.md) · [Licenses](THIRD_PARTY.md)
 
 **SuperBPE takes the first 12 places by public token count.** All twelve use 96,000 vocabulary entries and decode every normalized document exactly. Three different questions lead to three different choices.
 
@@ -67,15 +67,21 @@ The letters describe allocations. SuperBPE A has the most room for new merges. S
 
 ### How the tokenizer training mixes differ
 
-The **65% Romanian** mix trained four BPE 96k tokenizers and six SuperBPE tokenizers. Older charts called ordinary BPE on this mix `Quota BPE`. The recipe ID `quota` refers to source budgets for the training sample. The Romanian shares count **Unicode characters** in the tokenizer's training data. They do not reserve vocabulary slots, specify the language-model training mix or describe the evaluation corpus.
+**The default SuperBPE B and its BPE parent learned from the same 515,238 documents.** The 65% Romanian recipe counts Unicode characters in the text supplied to the tokenizer trainer. Older figures used `Quota BPE` for ordinary BPE on this mix. The stable ID `quota` refers to source budgets. One Romanian page can contain words in other languages. Vocabulary allocation, language-model training and evaluation each have separate counts.
+
+[![The default tokenizer used 35.62% FineWeb-2, 29.38% HPLT, 20% FineWeb-Edu, 10% CodeParrot-clean and 5% FineMath by character count. Bars compare the three training mixes.](reports/figures/training-mix.svg)](docs/training-data.md)
+
+The two Romanian sources supplied **1,298,713,852 of 1,998,021,121 characters**. They made up 76.08% of documents. The recipe assigned a single budget to Romanian web text, so the FineWeb-2 and HPLT shares above are measured outcomes. The same sample trained four BPE 96k and six SuperBPE variants.
 
 | Displayed mix | Recipe ID | How the sample was built |
 |---|---|---|
-| **65% Romanian** | `quota` | Target 65% Romanian web, 20% educational English, 10% code and 5% maths. Deduplicate, screen for overlap and interleave sources to meet the targets. 515,238 documents. |
-| **70% Romanian** | `ro70` | Target 70% Romanian web and 30% other text. In source order, English and code filled the other share at approximately 13.64% and 16.36% of the total before any maths was reached. 506,014 documents. |
-| **47.5% Romanian** | `ro48` | Historical BPE comparison. The rounded ID refers to a 47.5% Romanian target. |
+| **65% Romanian** | `quota` | Target 65% Romanian web, 20% educational English, 10% code and 5% maths. Screen for overlap, deduplicate and interleave sources to meet the targets. 515,238 documents. |
+| **70% Romanian** | `ro70` | Target 70% Romanian web and 30% other text. Python came first (16.36%), then English (13.64%). The stream filled before maths. 506,014 documents. |
+| **47.5% Romanian** | `ro48` | Historical BPE comparison. The remaining 52.5% included Python (16.36%), English (32.88%) and maths (3.26%). 469,255 documents. |
 
-Changing the mix also changes document selection and filtering. To isolate the effect of SuperBPE, compare it with its **parent** BPE trained on the same sample with the same split rules. To measure the total change from today's release, compare with the released BPE. [Source counts](reports/context/mixtures.json) · [65% sample manifest](reports/context/quota.json) · [Sampling procedure](docs/training.md#rebuild-the-original-document-mixtures)
+Changing the mix also changes document selection and filtering. To isolate the effect of SuperBPE, compare it with its **parent** BPE trained on the same sample with the same split rules. To measure the total change from today's release, compare with the released BPE.
+
+[Counts by dataset, source versions and exclusions](docs/training-data.md) · [Machine-readable counts](reports/context/training-sources.json) · [Rebuild the samples](docs/training.md#rebuild-the-original-document-mixtures)
 
 ### What the split rules allow
 
@@ -334,7 +340,9 @@ The table shows selected rows. Each mean uses the unrounded scores in the [run a
 
 ### Limits of the experiment
 
-Each 27,724,544-parameter decoder trained on the same 4,096 windows containing 1,571,728 UTF-8 bytes. Evaluation pooled 64 held-out windows each from Romanian Wikipedia, books, legal text and the web. Matching bytes controls exposure to text. Token counts, padding and compute can still differ. All 44 runs scored zero exact answers on the digit-copy and addition probes. A larger matched-byte pretraining comparison on unseen text is needed before choosing a production tokenizer.
+**All 44 decoders trained on FineWeb-2 only.** Each 27,724,544-parameter decoder saw the same 4,096 windows containing 1,571,728 UTF-8 bytes. The sampler took the first eligible windows in the Romanian training pool. The 65% tokenizer had seen 2,300 of their source documents during fitting. The 70% tokenizer had seen all 4,096. This shared training material makes it harder to attribute a difference between recipes to the Romanian percentage alone. [Source trace and overlap](docs/training-data.md#what-trained-the-small-language-models)
+
+Evaluation pooled 64 separate held-out windows each from Romanian Wikipedia, books, legal text and the web. Matching bytes controls exposure to text. Token counts, padding and compute can still differ. All 44 runs scored zero exact answers on the digit-copy and addition probes. A larger matched-byte pretraining comparison on unseen text is needed before choosing a production tokenizer.
 
 [Training protocol](docs/benchmarks.md#equal-byte-language-model-proxy) · [Run keys and seeds](docs/model-index.md#language-model-run-keys) · [Earlier RAI, RAI Lab and H-Net studies](reports/context/README.md)
 

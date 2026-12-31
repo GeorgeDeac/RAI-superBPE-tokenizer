@@ -55,14 +55,14 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
 <h1>How much Romanian fits?</h1>
 <p>Explore 56 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
-<nav><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
+<nav><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="figures/training-mix.svg">Training mix</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
 </div></header>
 <main>
 <section id="compare">
 <h2>Compare two tokenizers</h2>
 <div class="key">
 <p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
-<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. All three have 96k entries. <a href="../README.md#how-to-read-a-tokenizer-name">Full naming guide</a></p>
+<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. All three have 96k entries. <a href="../README.md#how-to-read-a-tokenizer-name">Full naming guide</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
 </div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>

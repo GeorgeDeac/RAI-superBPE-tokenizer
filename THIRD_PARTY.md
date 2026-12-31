@@ -1,6 +1,6 @@
 # Sources, attribution and distribution
 
-The primary [license](LICENSE) is Apache 2.0. Preserve the [notice](NOTICE). A Git checkout also contains data under separate terms. The [source lock](data/sources.json) records the exact revisions used during the study.
+The primary [license](LICENSE) is Apache 2.0. Preserve the [notice](NOTICE). A Git checkout also contains data under separate terms. The [source lock](data/sources.json) records repository and artifact revisions. The [training data guide](docs/training-data.md#source-datasets) and [input record](data/training.json) distinguish observed dataset versions from the original unpinned streams. The five training corpora remain external. Consult their database, packaging and underlying content terms before reuse.
 
 | Material | Origin and changes | Terms |
 |---|---|---|

@@ -9,7 +9,7 @@ from rai_superbpe import DEFAULT, EXTERNAL, available, display_name
 from rai_superbpe.names import RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
 from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
-from . import linguistic_report
+from . import linguistic_report, training_data
 from .public import DOMAINS, EXTRA, PATCH, paired
 
 REPORTS = ROOT / "reports"
@@ -180,7 +180,7 @@ def experiments():
              """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.""",
              table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Reuse"], timing),
              "## Language-model screen",
-             """The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See [how to read the loss chart](../README.md#how-to-read-the-loss-chart).""",
+             """The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See [how to read the loss chart](../README.md#how-to-read-the-loss-chart).""",
              "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",
              loss_table(proxy),
              """[Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 model results](experiment/proxy.json) · [Reproduction](../docs/benchmarks.md)"""]
@@ -245,8 +245,23 @@ def model_index(rows):
     ])
 
 
+def replace_section(text, section, content):
+    start, end = f"<!-- {section} -->", f"<!-- /{section} -->"
+    before, body = text.split(start)
+    _, after = body.split(end)
+    return before + start + "\n" + content + "\n" + end + after
+
+
 def render():
     rows = metric_rows()
+    sources = read(REPORTS / "context/training-sources.json")
+    training_data.validate(sources)
+    guide = ROOT / "docs/training-data.md"
+    training = guide.read_text(encoding="utf-8")
+    for key, mix in sources["mixes"].items():
+        counts = table(["Dataset", "Documents", "Characters", "UTF-8 bytes", "Character share"],
+                       training_data.table_rows(mix["sources"]))
+        training = replace_section(training, training_data.section(key), counts)
     metrics = json.dumps(rows, indent=2, ensure_ascii=False, allow_nan=False)
     template = Path(__file__).with_name("explorer.html").read_text(encoding="utf-8")
     page = template.replace("__DATA__", metrics.replace("<", r"\u003c"))
@@ -260,13 +275,11 @@ def render():
             "quota-baseline-BPE", "quota-baseline-C",
         ])),
     ):
-        start, end = f"<!-- {section} -->", f"<!-- /{section} -->"
-        before, body = readme.split(start)
-        _, after = body.split(end)
-        readme = before + start + "\n" + content + "\n" + end + after
+        readme = replace_section(readme, section, content)
     directory = REPORTS / "linguistic"
     data = {k: read(directory / f"{k}.json") for k in linguistic_report.PAGES}
     return {**linguistic_report.pages(directory, data),
+            guide: training, REPORTS / "figures/training-mix.svg": training_data.chart(sources["mixes"]),
             ROOT / "docs/model-index.md": model_index(rows),
             ROOT / "README.md": readme, REPORTS / "metrics.json": metrics, REPORTS / "index.html": page,
             REPORTS / "comparison.md": extended(rows), REPORTS / "experiments.md": experiments(),

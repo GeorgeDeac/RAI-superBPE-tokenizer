@@ -40,7 +40,7 @@ def window(text, rng, width):
     return text[start:start + width].encode()[:width].decode(errors="ignore")
 
 
-def sample_inputs(corpus, training, protocol):
+def sample_inputs(corpus, training, protocol, *, on_accept=None):
     rng = random.Random(127)
     samples = {}
     for domain, docs in corpus.items():
@@ -55,6 +55,8 @@ def sample_inputs(corpus, training, protocol):
     for doc in training:
         s = window(doc, rng, protocol.width)
         if len(s.encode()) >= protocol.min_bytes and s not in seen:
+            if on_accept is not None:
+                on_accept(doc, s)
             train.append(s)
             seen.add(s)
         if len(train) == target:

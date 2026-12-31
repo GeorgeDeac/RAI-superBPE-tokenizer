@@ -123,7 +123,13 @@ an existing timing file explicitly.
 
 ## Equal-byte language-model proxy
 
-Provide an independent Romanian training JSONL file with at least 4,096
+The archived runs used the first 4,096 eligible windows from the Romanian
+partition. All came from FineWeb-2. Of those source documents, 2,300 also
+trained the 65% tokenizer family and 4,096 trained the 70% family. See
+[training data and overlap](training-data.md#what-trained-the-small-language-models).
+Use the historical `parts/ro.jsonl` and the matching `web.jsonl` for `--check-inputs`.
+
+For new experiments, provide an independent Romanian training JSONL file with at least 4,096
 usable, unique windows. Keep training documents disjoint from evaluation.
 The sampler rejects exact window duplicates and exact held-out matches,
 but cannot detect all document overlap. A full run defaults to CUDA.

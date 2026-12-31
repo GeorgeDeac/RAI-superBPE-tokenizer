@@ -1,0 +1,117 @@
+{
+  "capped_parquet_sha256": {
+    "000_00000.parquet": "90e47a022b8d4a9dc84e6626566216b5061b1452b51d6cd18a2159a1dd15a4e7",
+    "000_00001.parquet": "82b2fe935ad7c2b6dc735a8d7aee2c323236f23cc3c8b0a28fc0de946b2eb648",
+    "000_00002.parquet": "03e1758621c283cda70ca85a1f5b495602bcb69d2e3d691819be7ea8fe6c533d",
+    "000_00003.parquet": "3a0c75f380cc05901611e105f5346578a08fdd8d27db36bd16fbe3fed18ddc36"
+  },
+  "mixes": {
+    "quota": {
+      "sources": {
+        "fineweb2": {
+          "documents": 224092,
+          "characters": 711780738,
+          "utf8_bytes": 739980397
+        },
+        "hplt2": {
+          "documents": 167886,
+          "characters": 586933114,
+          "utf8_bytes": 608804533
+        },
+        "en_edu": {
+          "documents": 83940,
+          "characters": 399601801,
+          "utf8_bytes": 401613707
+        },
+        "code": {
+          "documents": 19701,
+          "characters": 199803484,
+          "utf8_bytes": 199954415
+        },
+        "maths": {
+          "documents": 19619,
+          "characters": 99901984,
+          "utf8_bytes": 101287770
+        }
+      },
+      "framed_sha256": "ccd341fa5fa61273247aeca0397ae7b434909ccf3e07d83efd34918280f179ee",
+      "shared_proxy_parents": 2300
+    },
+    "ro70": {
+      "sources": {
+        "fineweb2": {
+          "documents": 265093,
+          "characters": 860469022,
+          "utf8_bytes": 893769889
+        },
+        "hplt2": {
+          "documents": 151964,
+          "characters": 538153435,
+          "utf8_bytes": 558415550
+        },
+        "en_edu": {
+          "documents": 56888,
+          "characters": 272545628,
+          "utf8_bytes": 273883646
+        },
+        "code": {
+          "documents": 32069,
+          "characters": 326862147,
+          "utf8_bytes": 327099237
+        },
+        "maths": {
+          "documents": 0,
+          "characters": 0,
+          "utf8_bytes": 0
+        }
+      },
+      "framed_sha256": "0b057a25e384529bbba840442e2de69d96e456926220c09e03afcca5ab90df98",
+      "shared_proxy_parents": 4096
+    },
+    "ro48": {
+      "sources": {
+        "fineweb2": {
+          "documents": 198501,
+          "characters": 641102989,
+          "utf8_bytes": 665782190
+        },
+        "hplt2": {
+          "documents": 87665,
+          "characters": 307994985,
+          "utf8_bytes": 319607303
+        },
+        "en_edu": {
+          "documents": 138162,
+          "characters": 656985697,
+          "utf8_bytes": 660296694
+        },
+        "code": {
+          "documents": 32069,
+          "characters": 326862147,
+          "utf8_bytes": 327099237
+        },
+        "maths": {
+          "documents": 12858,
+          "characters": 65114334,
+          "utf8_bytes": 65975511
+        }
+      },
+      "framed_sha256": "cd44a769d47be10971f678fd479c4b9b095746b9d8eb3d6ba04b3ffa38f4d38e",
+      "shared_proxy_parents": 4096
+    }
+  },
+  "proxy": {
+    "sources": {
+      "fineweb2": {
+        "windows": 4096,
+        "utf8_bytes": 1571728
+      },
+      "hplt2": {
+        "windows": 0,
+        "utf8_bytes": 0
+      }
+    },
+    "distinct_parents": 4096,
+    "train_sha256": "73b0220ecf93c02be5a2f3e7d2235ff0389df95cb71b86ad0633cac8f30915a6"
+  }
+}

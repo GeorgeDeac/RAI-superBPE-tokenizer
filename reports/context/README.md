@@ -14,7 +14,7 @@ RAI selected 96k as the smallest vocabulary within practical equivalence on its 
 | BPE 96k (released) · 70% Romanian · standard | 2 | 0.9689 | 1.0996 | 0.6480 | 0.7376 |
 | BPE 128k · 70% Romanian · standard | 1 | 0.9653 | 1.0957 | 0.6466 | 0.7354 |
 
-When fitting on the 70% Romanian sample, code and English filled the remaining 30% before the sampler reached maths. The 65% Romanian sample reserves 5% for maths. See [source counts](mixtures.json), [70% Romanian sample](ro70.json), [65% Romanian sample](quota.json) and [the smaller Wikipedia fits](pilots.json).
+When fitting on the 70% Romanian sample, code and English filled the remaining 30% before the sampler reached maths. The 65% Romanian sample reserves 5% for maths. See [the full dataset breakdown](../../docs/training-data.md), [the source trace](training-sources.json), [source counts](mixtures.json), [70% Romanian sample](ro70.json), [65% Romanian sample](quota.json) and [the smaller Wikipedia fits](pilots.json).
 
 ### Released models, replayed on an RTX 3090
 

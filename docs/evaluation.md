@@ -14,7 +14,7 @@ python -m benchmarks.throughput
 python -m benchmarks.report --check
 ```
 
-The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B · 65% Romanian · digits + hyphens**. The [name guide](../README.md#how-to-read-a-tokenizer-name) and [ID index](model-index.md) connect figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, seven SVGs, offline HTML and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
+The first evaluation scores **44 local configurations**, including the 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B · 65% Romanian · digits + hyphens**. The [name guide](../README.md#how-to-read-a-tokenizer-name) and [ID index](model-index.md) connect figure labels to command arguments. The linguistic command accepts primary package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, five linguistic pages, [training data tables](training-data.md), eight SVGs, offline HTML and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
 
 For a new tokenizer from [training](training.md), run the following. New fits should use independent training data. The command also scores the release and the package default and saves the document counts and confidence intervals.
 
@@ -36,6 +36,8 @@ python -m benchmarks.throughput --external-dir external
 Use `--models` with `benchmarks.public` to score individual external files. All rows use the Tokenizers JSON export. Other libraries, templates and native model implementations may split differently. Reference files are never imported as executable code.
 
 ## Evidence and definitions
+
+See [what was held out](training-data.md#what-was-held-out) for the source snapshots, overlap tests and differences between the three fitting samples.
 
 | Public corpus | Documents | Whitespace words | UTF-8 bytes |
 |---|---:|---:|---:|

@@ -135,6 +135,11 @@ still assigns new meanings to 23,757 rows relative to the released BPE.
 
 ## Rebuild the original document mixtures
 
+The [training data guide](training-data.md) traces the selected documents to
+five datasets and compares every sample by document count, character share and
+UTF-8 bytes. See [versions and acquisition](training-data.md#source-datasets)
+before preparing the two input partitions.
+
 The original multi-gigabyte training data and supplementary holdouts are
 external inputs. The repository includes trained models, the small example
 and the code to mix already filtered documents. Exact reproduction starts
@@ -175,7 +180,7 @@ maths. It visits source names alphabetically for deduplication and breaks
 equal deficits alphabetically. The rank is SHA-256 over `b"42\0"` followed
 by the binary SHA-256 digest of the UTF-8 text.
 
-Compare these SHA-256 values with the resulting `manifest.json` files.
+Compare these SHA-256 values with the resulting `manifest.json` files. The [source trace](training-data.md#verify-the-counts) also reconstructs the historical 47.5% sample.
 The 70% Romanian digest uses framed documents. The historical 65% Romanian
 digest covers the exact source-labelled JSONL bytes, including LF endings.
 New model manifests use the framed sample digest for either recipe.
@@ -186,6 +191,7 @@ New model manifests use the framed sample digest for either recipe.
 | `parts/other.jsonl` | `faf6c313beb1d5af47b8310fb84b5653fcc4618a086d2d0fd7ef61876bb03627` |
 | `heldout/code.jsonl` | `e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845` |
 | `heldout/maths.jsonl` | `86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266` |
+| 47.5% Romanian `sample_sha256` (ordered reconstruction) | `cd44a769d47be10971f678fd479c4b9b095746b9d8eb3d6ba04b3ffa38f4d38e` |
 | 70% Romanian `sample_sha256` | `0b057a25e384529bbba840442e2de69d96e456926220c09e03afcca5ab90df98` |
 | 65% Romanian `sample_sha256` | `ccd341fa5fa61273247aeca0397ae7b434909ccf3e07d83efd34918280f179ee` |
 | 65% Romanian `sha256` | `0e68e7b0350f54d970391f42753ec448a0f231bb6569c50050070f3dd43caa15` |
