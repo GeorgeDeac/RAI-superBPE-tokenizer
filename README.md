@@ -1,8 +1,10 @@
 # RAI SuperBPE
 
-RAI SuperBPE is a two-stage tokenizer built for the Romanian language models of the **Romanian AI initiative (RAI)**. A tokenizer turns text into the sequence of numbers a model reads. Within a sentence, SuperBPE can represent expressions like `de la` and `a fost` with a single token each. That leaves room for more text in the same context window.
+RAI SuperBPE is a tokenizer built for the **Romanian AI initiative (RAI)**. It encodes Romanian text in fewer tokens while matching the original RAI tokenizer’s vocabulary size of 96,000 entries.
 
-This repository includes **12 trained SuperBPE variants**, the original RAI byte pair encoding (BPE) tokenizer, and the code to train and compare them. You can try them locally with Python and a CPU.
+SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 bytes and uses byte pair encoding (BPE) to merge frequently occurring pairs into word fragments and whole words. The second learns which neighboring tokens to merge across spaces. For example, it can combine `de` and `la` into a single token for `de la`. Each such merge frees one position in the model’s context window.
+
+This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
 [Leaderboards](#romanian-leaderboard) · [Plots](#benchmark-plots) · [Quick start](#quick-start) · [Training](#training) · [Reproduce the results](#reproduce-the-results)
 
@@ -18,8 +20,8 @@ This repository includes **12 trained SuperBPE variants**, the original RAI byte
 
 Consider **“Și-a luat o carte de la bibliotecă în 2026.”** The released RAI tokenizer needs **15 tokens** for this sentence. The default SuperBPE tokenizer needs **9**.
 
-1. **Learn pieces of words.** Byte-level BPE starts with individual bytes and repeatedly joins neighboring pairs that occur often. The Romanian splitting rules let it keep `Și-a` together and group the digits of `2026` into `202` and `6`. The single-stage BPE trained with these rules uses **12 tokens** for the example.
-2. **Learn across spaces.** SuperBPE sets aside part of the vocabulary for a second round of merges. Here, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
+1. **First stage · 80,000 entries.** The Romanian splitting rules let SuperBPE B keep `Și-a` together and group the digits of `2026` into `202` and `6`. At this point the sentence takes **12 tokens**.
+2. **Second stage · 16,000 entries.** Each new merge must appear in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
 
 Each variant has **96,000 vocabulary entries**. SuperBPE A reserves 32,000 for the second stage, SuperBPE B reserves 16,000 and SuperBPE C reserves 8,000. We trained each with either 65% or 70% Romanian text by character count, using standard splitting or the Romanian digit and hyphen rules.
 
