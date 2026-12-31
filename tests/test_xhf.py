@@ -1,7 +1,10 @@
 """CPU contract for the structured X adapter, using real local Transformers APIs."""
 from dataclasses import asdict
 import math
+import os
 import pickle
+import subprocess
+import sys
 
 import pytest
 
@@ -15,6 +18,7 @@ from benchmarks.model import ModelConfig
 from experiments.plus.compositional import Position
 from experiments.plus.xcodec import XTokenizer
 from experiments.plus.xhf import XConfig, XForCausalLM, XHFTokenizer, export_checkpoint, register
+from experiments.plus.xhf.portable import export_portable
 from experiments.plus.xmodel import XModel, save_checkpoint
 
 CFG = ModelConfig(seq_len=16, n_layer=1, n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
@@ -131,6 +135,65 @@ def test_native_export_loss_gradients_and_reload(tok, tmp_path, parallel):
     prompt = rows[0][1:]
     generated = hf.generate(torch.tensor([ids[0]]), max_new_tokens=3)
     assert [tokenizer.unpack(i) for i in generated[0, 1:].tolist()] == net.generate(prompt, 3)
+
+
+def test_standalone_transformers_and_native_checkpoint(tmp_path, tok):
+    """The installed Auto classes must never satisfy the portable test by accident."""
+    native, source, bundle = (tmp_path / name for name in ("native", "hf", "rai_x_bundle"))
+    save_checkpoint(native, XModel(CFG, tok.engine.codec, parallel=True), compact=True)
+    export_checkpoint(native, source)
+    export_portable(source, bundle)
+    assert (source / "model.safetensors").read_bytes() == (bundle / "model.safetensors").read_bytes()
+    code = '''
+import sys
+from pathlib import Path
+
+class ForbidCheckout:
+    def find_spec(self, fullname, path, target=None):
+        if fullname.split(".")[0] in {"rai_superbpe", "experiments", "benchmarks"}:
+            raise AssertionError("Imported the local project: " + fullname)
+
+sys.meta_path.insert(0, ForbidCheckout())
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+torch.set_num_threads(1)
+options = dict(trust_remote_code=True, local_files_only=True)
+net, report = AutoModelForCausalLM.from_pretrained("rai_x_bundle", output_loading_info=True, **options)
+assert not any(report.values()), report
+tok = AutoTokenizer.from_pretrained("rai_x_bundle", **options)
+sys.path.insert(0, str(Path.cwd()))
+from rai_x_bundle.modeling_rai_x import load_native
+original, original_tok = load_native("native")
+text = "Cărților! Şi S\\u0327 😄"
+assert tok.encode(text) == original_tok.encode(text)
+assert tok.decode(tok.encode(text)) == text
+assert tok.spec == net.config.tokenizer_spec
+ids = torch.tensor([[0, *tok.encode("Cărților!")]])
+with torch.no_grad():
+    expected = original.generate(ids, max_new_tokens=3)
+    assert torch.equal(net.generate(ids, max_new_tokens=3), expected)
+    torch.testing.assert_close(net(ids, labels=ids).loss, original(ids, labels=ids).loss)
+    assert torch.equal(net.model.allowed, original.model.allowed)
+    assert torch.equal(net.model.complete, original.model.complete)
+for folder, model, tokenizer in [("again", net, tok), ("converted", original, original_tok)]:
+    model.save_pretrained(folder)
+    tokenizer.save_pretrained(folder)
+    assert AutoTokenizer.from_pretrained(folder, **options).encode(text) == tok.encode(text)
+    saved = AutoModelForCausalLM.from_pretrained(folder, **options)
+    assert saved.config.model == net.config.model
+    assert torch.equal(saved.generate(ids, max_new_tokens=3), expected)
+
+manifest = Path("again/manifest.json")
+manifest.write_bytes(manifest.read_bytes() + b" ")
+try:
+    AutoTokenizer.from_pretrained("again", **options)
+except ValueError as exc:
+    assert "original SuperBPE B vocabulary" in str(exc)
+else:
+    raise AssertionError("Accepted a modified vocabulary manifest")
+'''
+    subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], cwd=tmp_path, check=True,
+                   env={**os.environ, "HF_HOME": str(tmp_path / "cache"), "HF_HUB_OFFLINE": "1"})
 
 
 def test_batch_cache_streamer_and_rollover(tok, model):

@@ -14,6 +14,10 @@ from ..xstream import cached_hidden
 from .tokenizer import pack, unpack
 
 
+def _layout(config):
+    return XTokenizer(config.tokenizer_spec)
+
+
 class XConfig(PreTrainedConfig):
     model_type = "rai-superbpe-x"
 
@@ -51,7 +55,7 @@ class XForCausalLM(PreTrainedModel, GenerationMixin):
     def __init__(self, config, *, native=None):
         super().__init__(config)
         if native is None:
-            native = XModel(ModelConfig(**config.model), XTokenizer(config.tokenizer_spec), config.parallel)
+            native = XModel(ModelConfig(**config.model), _layout(config), config.parallel)
         self.model = native
         config.tokenizer_spec = native.spec
         self.sizes = (native.cfg.vocab_size, *native.sizes)

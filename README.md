@@ -1,6 +1,6 @@
 # RAI SuperBPE+ X
 
-[![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
+[![Hugging Face X checkpoints](https://img.shields.io/badge/Hugging%20Face-X%20checkpoints-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/README.md) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
 
 **SuperBPE+ X is an experimental tokenizer and model architecture for the [Romanian AI initiative (RAI)](https://www.romania-ai.com/).** It lets a model reuse one vocabulary entry for `cărți`, `Cărților` and `Cărților!` while preserving the spelling of each form.
 
@@ -17,7 +17,7 @@ The decoder starts with `" cărți"`, appends `lor`, removes the leading space, 
 
 ## What X costs in training and inference
 
-The [Hugging Face release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) loads SuperBPE B by default. The [X specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/experimental/x) work with the code on this branch.
+You can [try X learned directly in Transformers](#load-x-from-hugging-face) without cloning this repository or installing RAI. The [experimental Hugging Face branch](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/README.md) includes all 24 X checkpoints. The [default release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) loads SuperBPE B.
 
 **X needs a compatible checkpoint.** The model runs one Transformer pass per generated position. Three extra embedding tables and small output heads handle the modifiers. There is no second Transformer. Switching the tokenizer alone would leave an existing model unable to read or predict these fields.
 
@@ -388,11 +388,37 @@ The first figure measures context positions saved. The second shows changes in m
 
 ## Quick start
 
-Use **Python 3.11 or newer** from the root of `experimental/superbpe-plus`. The checkout includes the tokenizer files, model definitions and benchmark evidence. Model weights and the full training corpora are separate.
+Use **Python 3.11 or newer**. For a trained model, load the tokenizer and decoder together from the Hub. To compare encoders without downloading model weights, use the [local example](#try-x-locally).
+
+### Load X from Hugging Face
+
+The example loads **X learned, 117.5M parameters, seed 42**. This research checkpoint was trained for 256 steps. Use it to test encoding and greedy generation. Review the [pinned Python code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/d3fbb2fe15183b05231f3afc59a583d1e2752498) before enabling `trust_remote_code=True`, which lets Transformers run the X implementation downloaded from the Hub.
+
+```sh
+python -m pip install "torch>=2.6" "transformers==5.27.1" "tokenizers==0.23.3" "huggingface-hub>=2.4,<3" numpy jinja2 safetensors
+```
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+repo = "XooR/RAI-superBPE-tokenizer"
+options = dict(revision="d3fbb2fe15183b05231f3afc59a583d1e2752498", trust_remote_code=True)
+tok = AutoTokenizer.from_pretrained(repo, **options)
+assert tok.unpack(tok.encode("Cărților!")[0]) == (7821, 8, 4, 5)
+
+model = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float32, **options).eval()
+batch = tok("Cărților! În fiecare dimineață,", return_tensors="pt")
+with torch.inference_mode():
+    output = model.generate(**batch, max_new_tokens=5)
+print(tok.decode(output[0]))
+```
+
+For tokenization alone, stop after the assertion. Keep the revision pinned to select X. See [offline use and other checkpoints](docs/x-hf.md#load-from-the-hub) for the other model sizes, heads and seeds.
 
 ### Try X locally
 
-Run `python -m pip install -e ".[bench]"` to compare encoders on CPU. This example uses the bundled ending list and needs no model download.
+From the root of the `experimental/superbpe-plus` checkout, run `python -m pip install -e ".[bench]"` to compare encoders on CPU. This example uses the bundled ending list and needs no model download.
 
 ```python
 from benchmarks.xvariants import load_x
@@ -447,12 +473,12 @@ The ordinary SuperBPE API supports [Cython acceleration](docs/runtime.md#acceler
 | Workflow | SuperBPE B and the other flat fits | SuperBPE+ X |
 | --- | --- | --- |
 | Encode text | [Python and CLI](docs/runtime.md) with batch encoding and offsets | [Python codec](experiments/plus/xcodec.py) with literal UTF-8 round trips |
-| Hugging Face | [Transformers and Hub](docs/transformers.md) with AutoTokenizer, Datasets, Trainer, chat and pipelines | [Local Auto registration](docs/x-hf.md), ChatML, batching, Trainer and cached greedy generation |
+| Hugging Face | [Transformers and Hub](docs/transformers.md) with AutoTokenizer, Datasets, Trainer, chat and pipelines | [Direct Hub loading or local registration](docs/x-hf.md), ChatML, batching, Trainer and cached greedy generation |
 | Streaming | [Incremental appends](docs/runtime.md#exact-appends) report which IDs changed | [XStream](docs/x-stream.md) compares all four fields before reusing cached states |
 | Tensor and graph support | [PyTorch, NumPy, JAX, TensorFlow, MLX](docs/transformers.md#start-with-a-batch) and [ONNX Runtime](docs/transformers.md#serving-compatibility) | [PyTorch model](experiments/plus/xmodel.py) with structured inputs and prediction heads |
 | vLLM and SGLang | [OpenAI-compatible local API](docs/serving.md) with streaming, tool calls and cache reuse | [Local research adapters](docs/x-serving.md) tested against PyTorch on learned and parallel checkpoints |
 
-The examples below use **flat SuperBPE**. For a trained X model, start with [exporting its checkpoint](docs/x-hf.md#export-and-load-locally) or [running its local engine](docs/x-serving.md#run).
+The examples below use **flat SuperBPE**. For a trained X model, [load it from the Hub](#load-x-from-hugging-face), [export a local checkpoint](docs/x-hf.md#export-and-load-locally) or [run the local engine](docs/x-serving.md#run).
 
 ### Hugging Face Transformers
 

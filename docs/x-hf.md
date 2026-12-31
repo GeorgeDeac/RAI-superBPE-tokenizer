@@ -2,9 +2,33 @@
 
 Use this adapter with the [SuperBPE+ X decoder](../experiments/plus/xmodel.py) and its matching [codec](../experiments/plus/xcodec.py). It supports the original, learned and adaptive specs, with serial or parallel modifier heads. The [standard SuperBPE adapter](transformers.md) remains the entry point for flat B checkpoints.
 
-Run from the checkout root with `python -m pip install -e ".[lm,hf]"`. Add the `integration` extra for Trainer. The CPU tests use Transformers 5.27.1. The X modules and the installed SuperBPE B catalog are required at load time.
+## Load from the Hub
+
+The [Transformers quick start](../README.md#load-x-from-hugging-face) downloads **X learned, 117.5M, seed 42** with its tokenizer, vocabulary and model code. The only installation is the standard Python dependencies in that example. The revision is important. Leaving it out selects the flat SuperBPE B tokenizer on `main`.
+
+The Auto classes use `trust_remote_code=True` to execute [the pinned implementation](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/d3fbb2fe15183b05231f3afc59a583d1e2752498). Review it before running. For environments that disallow Hub code, use [local registration](#export-and-load-locally).
+
+**Choose another checkpoint.** The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/checkpoints.json) lists all 24 native two-file checkpoints. Use the [selective download example](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/README.md#run-any-of-the-24-checkpoints-without-a-git-checkout) to fetch the shared Python code, vocabulary and one checkpoint with `snapshot_download`. Importing the downloaded `load_native` function runs that code and returns the same Transformers interface. Only the branch root is packaged for direct `from_pretrained` loading.
+
+**Save for offline use.** After either download, keep the model and tokenizer together. Each one saves part of the implementation. To load this copy in a fresh process, run the second block with the same standard dependencies.
+
+```python
+model.save_pretrained("local_x")
+tok.save_pretrained("local_x")
+```
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+options = dict(trust_remote_code=True, local_files_only=True)
+tok = AutoTokenizer.from_pretrained("local_x", **options)
+model = AutoModelForCausalLM.from_pretrained("local_x", **options).eval()
+assert tok.spec == model.config.tokenizer_spec
+```
 
 ## Export and load locally
+
+Run from the checkout root with `python -m pip install -e ".[lm,hf]"`. Add the `integration` extra for Trainer. The CPU tests use Transformers 5.27.1. This path uses the installed SuperBPE B catalog.
 
 Use a native X checkpoint directory containing `config.json` and `model.safetensors`. For a small CPU example, run `python -m experiments.plus.xtrain --smoke` to create `out/x2/smoke/parallel-42`. Choose a separate HF destination.
 
@@ -32,6 +56,16 @@ assert tok.batch_decode(batch.input_ids, skip_special_tokens=True) == texts
 ```
 
 The same directory works with `XConfig.from_pretrained`, `XHFTokenizer.from_pretrained` and `XForCausalLM.from_pretrained`. To open a native checkpoint directly, use `model = XForCausalLM.from_checkpoint(source)` and `tok = XHFTokenizer(model.config.tokenizer_spec, model_max_length=model.config.max_position_embeddings)`. To save a new pair, call `model.save_pretrained(folder)` and `tok.save_pretrained(folder)`. Keep `x_spec.json`, the tokenizer settings and the ChatML template together with the model files. A compact native checkpoint loads into the native CPU model in FP32 before export.
+
+### Package a local export for sharing
+
+To let another user load the export without installing RAI, run the [portable exporter](../experiments/plus/xhf/portable.py) on the Transformers directory above. Choose a new destination.
+
+```sh
+python -m experiments.plus.xhf.portable out/xhf/parallel-42 out/xhf/portable-parallel-42
+```
+
+The exporter bundles the frozen B vocabulary, both tokenization stages, the X decoder and Auto class mappings. It checks the specification and mask shapes, then copies the existing Transformers weights byte for byte. It runs locally and uploads nothing. Use the [offline loading example](#load-from-the-hub) with the new path and include the project license and notice when distributing the bundle.
 
 ## Packed IDs and training
 

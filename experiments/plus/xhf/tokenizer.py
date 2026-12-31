@@ -8,7 +8,8 @@ from types import SimpleNamespace
 from tokenizers import AddedToken
 from transformers import BatchEncoding, PreTrainedTokenizer
 
-from rai_superbpe import DEFAULT, tokenization_rai
+from rai_superbpe import DEFAULT
+from rai_superbpe.tokenization_rai import RAISuperBPETokenizer
 from ..compositional import Position
 from ..xcodec import XTokenizer
 from ..xstream import XStream
@@ -85,7 +86,7 @@ class _PackedEngine:
         return out
 
 
-class XHFTokenizer(tokenization_rai.RAISuperBPETokenizer):
+class XHFTokenizer(RAISuperBPETokenizer):
     """RAI's HF tokenizer interface with X's literal codec and a local spec."""
 
     _auto_class = None  # Local registration only. No copied Python modules.
@@ -96,6 +97,9 @@ class XHFTokenizer(tokenization_rai.RAISuperBPETokenizer):
         if name not in (None, DEFAULT):
             raise ValueError("X requires the default SuperBPE B vocabulary")
         return cls(**kwargs)
+
+    def _codec(self, spec):
+        return XTokenizer(spec)
 
     def __init__(self, spec=None, *, x_spec_file=None, chat_template=None,
                  padding_side="left", truncation_side="right", **kwargs):
@@ -108,7 +112,7 @@ class XHFTokenizer(tokenization_rai.RAISuperBPETokenizer):
             spec = saved
         elif spec is None and kwargs.get("name_or_path"):
             raise ValueError("Missing x_spec.json in X tokenizer directory")
-        self.engine = _PackedEngine(XTokenizer(spec))
+        self.engine = _PackedEngine(self._codec(spec))
         self.spec = self.engine.codec.spec
         controls = [self.engine.id_to_token(i) for i in range(128)]
         for idx, token in kwargs.pop("added_tokens_decoder", {}).items():
@@ -125,7 +129,8 @@ class XHFTokenizer(tokenization_rai.RAISuperBPETokenizer):
             added_tokens_decoder={i: AddedToken(t, normalized=False, special=True) for i, t in enumerate(controls)},
         )
         if chat_template is None:
-            template = Path(tokenization_rai.__file__).with_name("chat_template.jinja")
+            from inspect import getfile
+            template = Path(getfile(RAISuperBPETokenizer)).with_name("chat_template.jinja")
             chat_template = template.read_text(encoding="utf-8")
         # The parent constructor would open a second B bundle and install
         # its standalone Hub export settings. X uses the installed catalog.
@@ -177,4 +182,4 @@ class XHFTokenizer(tokenization_rai.RAISuperBPETokenizer):
 
     def __setstate__(self, state):
         vars(self).update(state)
-        self.engine = _PackedEngine(XTokenizer(self.spec))
+        self.engine = _PackedEngine(self._codec(self.spec))
