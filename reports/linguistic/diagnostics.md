@@ -1,12 +1,14 @@
 # Merges and robustness
 
-[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](diagnostics.json)
+[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](diagnostics.json) · [X coverage](../x2/coverage.json) · [X packing and gate](x.json)
 
 Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
 
+One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
+
 ## Second-stage savings
 
-Each merge replaces two IDs with one. **Gross savings** compare final IDs to the shorter-vocabulary stage-one encoder. **Across words** counts those savings attributed to final tokens containing letters on both sides of whitespace. The [curated gate](gate.md) compares complete tokenizers.
+For flat SuperBPE, each merge replaces two IDs with one. **Gross savings** compare final IDs to the shorter-vocabulary stage-one encoder. **Across words** counts those savings attributed to final tokens containing letters on both sides of whitespace. The [curated gate](gate.md) compares complete tokenizers.
 
 | Tokenizer | Stage one | Final | Gross savings | Across words | Tail types used | Max width |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -44,9 +46,33 @@ The five most frequent final stage-two tokens per model. The visible ␠ marks a
 | SuperBPE C · 65% Romanian · standard | `,␠` 3,939 | `,␠în` 3,598 | `␠a␠fost` 2,889 | `␠de␠la` 2,683 | `␠din␠` 2,517 |
 | SuperBPE C · 70% Romanian · standard | `,␠` 3,935 | `,␠în` 3,590 | `␠a␠fost` 2,876 | `␠de␠la` 2,684 | `␠din␠` 2,519 |
 
+## Structured X packing
+
+X starts from the 2,241,911 final IDs of **SuperBPE B · 65% Romanian · digits + hyphens** on the same documents. It packs whole spans into tuples, so there is no additional ranked merge table. Each packed position covers at least two B IDs. The table counts these positions, their distinct tuple types and their maximum width in B IDs. Modified positions include all tuples with a nonzero modifier, even those covering just one B ID.
+
+| Tokenizer | B IDs | Positions | Positions saved | Packed | Types | Max width | Modified |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X | 2,241,911 | 2,058,032 | 183,879 | 170,057 | 49,930 | 7 | 346,834 |
+| SuperBPE+ X learned | 2,241,911 | 2,039,676 | 202,235 | 185,945 | 56,751 | 7 | 485,032 |
+| SuperBPE+ X adaptive | 2,241,911 | 2,048,338 | 193,573 | 177,283 | 53,951 | 7 | 177,283 |
+| SuperBPE+ X parallel | 2,241,911 | 2,048,338 | 193,573 | 177,283 | 53,951 | 7 | 177,283 |
+
+### Frequent packed spans
+
+The five most frequent tuples covering multiple B IDs, shown as decoded text and occurrence count.
+
+| Tokenizer | First | Second | Third | Fourth | Fifth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X | `1.` 3,830 | `2.` 3,408 | `3.` 2,799 | `4.` 2,139 | `Art.` 1,720 |
+| SuperBPE+ X learned | `1.` 3,830 | `2.` 3,408 | `3.` 2,799 | `4.` 2,139 | `Art.` 1,720 |
+| SuperBPE+ X adaptive | `1.` 3,830 | `2.` 3,408 | `3.` 2,799 | `4.` 2,139 | `Art.` 1,720 |
+| SuperBPE+ X parallel | `1.` 3,830 | `2.` 3,408 | `3.` 2,799 | `4.` 2,139 | `Art.` 1,720 |
+
 ## Prefix stability
 
-Each percentage is the fraction of appends that change at least one previous ID. The prefix has at most 120 characters and the continuation adds 40. Reuse pools unchanged prefix IDs across all five groups. Max is the largest rollback in tokens.
+Each boundary column gives the fraction of appends that change at least one previous position. The prefix has at most 120 characters and the continuation adds 40. Reuse pools unchanged positions across all five groups. Max is the largest rollback in positions.
+
+For X, a change to any tuple field ends the reusable prefix at that position.
 
 Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 
@@ -77,7 +103,45 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | SuperBPE C · 70% Romanian · digits + hyphens | 11.4% | 95.8% | 0.0% | 0.0% | 0.0% | 98.60% | 4 |
 | BPE 96k · 70% Romanian · digits | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.93% | 4 |
 | BPE 96k · 70% Romanian · hyphens | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.98% | 4 |
+| SuperBPE+ X | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.30% | 4 |
+| SuperBPE+ X learned | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.31% | 4 |
+| SuperBPE+ X adaptive | 14.4% | 96.0% | 0.0% | 0.0% | 0.0% | 98.32% | 4 |
+| SuperBPE+ X parallel | 14.4% | 96.0% | 0.0% | 0.0% | 0.0% | 98.32% | 4 |
 
 ## Literal controls and numbers
 
-Every model encoded all 128 control strings as content and decoded 1,000 numeric templates exactly. SuperBPE also preserved the digit groups produced by each stage-one model. These checks test tokenization only. The tokenizer never has to predict or calculate a result.
+Every packaged model encoded all 128 control strings as content and decoded 1,000 numeric templates exactly. Flat SuperBPE also preserved the digit groups produced by each stage-one model. These checks test tokenization only. The tokenizer never has to predict or calculate a result.
+
+X control checks examine the base ID. Each string from 000 to 999 fits in one position for all four X configurations. The table compares digit groups against stage one for flat SuperBPE and against B for X. A dash means there is no second stage to check.
+
+| Tokenizer | Literal controls | Templates | Template positions | Group changes | Round-trip errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BPE 128k · 47.5% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| BPE 128k · 70% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| BPE 64k · 47.5% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| BPE 64k · 70% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| BPE 96k · 47.5% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| BPE 96k · 65% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| SuperBPE A · 65% Romanian · standard | 128 | 1,000 | 23,451 | 0 | 0 |
+| SuperBPE B · 65% Romanian · standard | 128 | 1,000 | 23,451 | 0 | 0 |
+| SuperBPE C · 65% Romanian · standard | 128 | 1,000 | 23,451 | 0 | 0 |
+| BPE 96k · 65% Romanian · digits + hyphens | 128 | 1,000 | 12,996 | — | 0 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 128 | 1,000 | 12,468 | 0 | 0 |
+| **SuperBPE B · 65% Romanian · digits + hyphens** | 128 | 1,000 | 11,496 | 0 | 0 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 128 | 1,000 | 11,496 | 0 | 0 |
+| BPE 96k · 65% Romanian · digits | 128 | 1,000 | 12,996 | — | 0 |
+| BPE 96k · 65% Romanian · hyphens | 128 | 1,000 | 24,951 | — | 0 |
+| BPE 96k (released) · 70% Romanian · standard | 128 | 1,000 | 24,951 | — | 0 |
+| SuperBPE A · 70% Romanian · standard | 128 | 1,000 | 22,951 | 0 | 0 |
+| SuperBPE B · 70% Romanian · standard | 128 | 1,000 | 23,451 | 0 | 0 |
+| SuperBPE C · 70% Romanian · standard | 128 | 1,000 | 23,451 | 0 | 0 |
+| BPE 96k · 70% Romanian · digits + hyphens | 128 | 1,000 | 13,006 | — | 0 |
+| SuperBPE A · 70% Romanian · digits + hyphens | 128 | 1,000 | 13,421 | 0 | 0 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 128 | 1,000 | 12,371 | 0 | 0 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 128 | 1,000 | 11,753 | 0 | 0 |
+| BPE 96k · 70% Romanian · digits | 128 | 1,000 | 12,998 | — | 0 |
+| BPE 96k · 70% Romanian · hyphens | 128 | 1,000 | 24,951 | — | 0 |
+| SuperBPE+ X | 128 | 1,000 | 9,996 | 0 | 0 |
+| SuperBPE+ X learned | 128 | 1,000 | 9,996 | 0 | 0 |
+| SuperBPE+ X adaptive | 128 | 1,000 | 9,996 | 0 | 0 |
+| SuperBPE+ X parallel | 128 | 1,000 | 9,996 | 0 | 0 |

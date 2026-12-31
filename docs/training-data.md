@@ -146,9 +146,15 @@ The [later code reader](https://github.com/pax-k/rai/blob/16431bd151066d091f3fdf
 - **65% Romanian.** The extra check removed 5,277 candidate documents containing 42,700,078 characters before sampling. The breakdown was 77 Romanian, 153 English, 1,790 Python and 3,257 maths documents.
 - **70% and 47.5% Romanian.** A retrospective check flagged 1,909 and 3,364 selected documents respectively. No flagged document was a byte-for-byte copy of an entire probe document. A shared license header can trigger the filter. Interpret scores on code and maths with this difference in mind.
 
+## What trained the X extensions
+
+All X variants reuse the default 96k SuperBPE B vocabulary. The fixed variant uses hand-written endings. The learned variants discover 19 endings on a 2,000-document sample. The adaptive and parallel encoders also use a separate 2,000-document sample for routing. Both samples allocate 1,300 documents to Romanian web, 400 to English, 200 to Python and 100 to maths. Actual bytes differ by fold.
+
+The separate mixed model experiment targets 65% Romanian, 20% English, 10% Python and 5% maths by UTF-8 **bytes** across 4,096 windows. This differs from the base tokenizer’s character shares and the ending samples’ document shares. The [X source table](x-training.md#data-and-boundaries) and [fold counts and digests](../reports/x2/data.json) give the exact selections. The next section describes the Romanian-only comparison.
+
 ## What trained the small language models?
 
-The [loss chart](../reports/experiments.md#language-model-screen) covers 22 configurations and two model seeds, 42 and 73. All 44 decoders trained on the same **4,096 windows from 4,096 distinct FineWeb-2 documents**. Together the windows contain **1,571,728 UTF-8 bytes**. This experiment used a short Romanian prefix of the eligible pool. It is separate from the [Rai-150M-Base experiment](../reports/context/README.md#rai-experiment-2).
+The [loss chart](../reports/experiments.md#language-model-screen) covers 22 flat configurations and four X configurations with seeds 42 and 73. All 52 decoders trained on the same **4,096 windows from 4,096 distinct FineWeb-2 documents**. Together the windows contain **1,571,728 UTF-8 bytes**. This experiment used a short Romanian prefix of the eligible pool. It is separate from the [Rai-150M-Base experiment](../reports/context/README.md#rai-experiment-2).
 
 | Training or evaluation input | Windows | UTF-8 bytes |
 |---|---:|---:|
@@ -160,7 +166,7 @@ The [loss chart](../reports/experiments.md#language-model-screen) covers 22 conf
 | Pooled clean evaluation | 256 | 93,176 |
 | Same evaluation windows with diacritics stripped | 256 | 89,483 |
 
-The [sampler](../benchmarks/proxy.py) uses seed 127 for text selection. It samples 64 documents per evaluation domain in the order shown, chooses a character offset per text and caps each window at 384 UTF-8 bytes, dropping a partial final code point. It then reads the Romanian partition in order and takes the first 4,096 distinct training windows of at least 350 bytes that differ from every clean and stripped evaluation window. The 256 updates use 16 windows each. [Training protocol](benchmarks.md#equal-byte-language-model-proxy) · [Window digests](../reports/experiment/proxy.json)
+The [sampler](../benchmarks/proxy.py) uses seed 127 for text selection. It samples 64 documents per evaluation domain in the order shown, chooses a character offset per text and caps each window at 384 UTF-8 bytes, dropping a partial final code point. It then reads the Romanian partition in order and takes the first 4,096 distinct training windows of at least 350 bytes that differ from every clean and stripped evaluation window. The 256 updates use 16 windows each. [Training protocol](benchmarks.md#equal-byte-language-model-proxy) · [Flat window digests](../reports/experiment/proxy.json) · [X window digests](../reports/structured/proxy.json)
 
 **Why this matters.** The tokenizer and decoder fits drew on the same training pool. Exact full-document matching found 2,300 of the 4,096 decoder training documents in the 65% tokenizer sample and all 4,096 in the 70% sample. The 47.5% sample also contains all 4,096, although it has no row in the loss chart. This measures shared training material. It gives no evidence that evaluation passages were used for training. A broader experiment should stratify the decoder training sample by source and control overlap with tokenizer training across recipes.
 

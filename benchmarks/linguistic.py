@@ -91,12 +91,16 @@ def verify(results, reference=REPORTS):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Reports with all packaged models include the published structured X rows. "
+               "Use python -m benchmarks.xlinguistic --check to repeat the X packing and gate checks.",
+    )
     parser.add_argument("--models", nargs="+", choices=available(), metavar="ID",
                         help="Limit to packaged tokenizer IDs from 'rai-superbpe list'")
     parser.add_argument("--external-dir", type=Path, help="Include pinned external G2 and UD references")
     parser.add_argument("--output", type=Path, default=ROOT / "out/linguistic")
-    parser.add_argument("--check", action="store_true", help="Compare selected results to published JSON")
+    parser.add_argument("--check", action="store_true", help="Compare selected flat results to published JSON")
     parser.add_argument("--render-only", action="store_true", help="Read JSON in --output and regenerate Markdown")
     args = parser.parse_args()
     if args.render_only:
@@ -111,7 +115,7 @@ def main():
         results.update(public_checks(args.models or available()))
         if args.check:
             verify(results)
-            print("Selected rows and metadata match the published reports.")
+            print("Selected flat rows and metadata match the published reports.")
         args.output.mkdir(parents=True, exist_ok=True)
         for topic, data in results.items():
             write(args.output / f"{topic}.json", data)

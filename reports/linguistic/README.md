@@ -1,23 +1,27 @@
 # Romanian tokenizer evaluation
 
-[Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md)
+[Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [X coverage](../x2/coverage.json) · [X packing and gate](x.json)
 
 Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
 
-**SuperBPE A · 70% Romanian · digits + hyphens** produced the shortest sequences on both benchmarks, with 776 tokens for 704 G2 words and 209,878 tokens on Romanian-RRT. **24 of 25** packaged models met the curated gate.
+One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
 
-| Evaluation | Configurations | Data |
-| --- | ---: | ---: |
-| [Romanian G2](g2.md) | 56 | [JSON](g2.json) |
-| [Dependency distances](syntax.md) | 56 | [JSON](syntax.json) |
-| [Merges and robustness](diagnostics.md) | 25 | [JSON](diagnostics.json) |
-| [Curated gate](gate.md) | 25 | [JSON](gate.json) |
+**SuperBPE A · 70% Romanian · digits + hyphens** used the fewest flat IDs on both benchmarks, with 776 tokens for 704 G2 words and 209,878 tokens on Romanian-RRT. **24 of 25** packaged models met the curated gate.
 
-## Packaged models
+**SuperBPE+ X learned** used 735 positions on G2 and 191,077 on Romanian-RRT. It missed 28 arcs at width 64, compared with 40 for its SuperBPE B base.
 
-Ordered by G2 token count. Clitics and inflections count tokens overlapping a form in its sentence. The last two columns measure dependency distance and missed arcs in a 64-token window.
+| Evaluation | Flat | Structured | Flat data |
+| --- | ---: | ---: | ---: |
+| [Romanian G2](g2.md) | 56 | 4 | [JSON](g2.json) |
+| [Dependency distances](syntax.md) | 56 | 4 | [JSON](syntax.json) |
+| [Merges and robustness](diagnostics.md) | 25 | 4 | [JSON](diagnostics.json) |
+| [Curated gate](gate.md) | 25 | 4 | [JSON](gate.json) |
 
-| Tokenizer | G2 tokens | Tokens/word | Clitics | Inflections | UD tokens | P99 | Missed @64 |
+## Packaged models and structured X
+
+Packaged models are ordered by G2 token count. Clitics and inflections count positions overlapping a form in its sentence. The last two columns measure dependency distance and missed arcs in a 64-position window.
+
+| Tokenizer | G2 positions | Pos./word | Clitics | Inflections | UD positions | P99 | Missed @64 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 70% Romanian · digits + hyphens | 776 | 1.1023 | 1.57 | 1.38 | 209,878 | 23 | 42 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 779 | 1.1065 | 1.60 | 1.40 | 211,468 | 24 | 40 |
@@ -44,7 +48,11 @@ Ordered by G2 token count. Clitics and inflections count tokens overlapping a fo
 | BPE 96k · 47.5% Romanian · standard | 921 | 1.3082 | 2.23 | 1.35 | 260,343 | 29 | 122 |
 | BPE 64k · 70% Romanian · standard | 940 | 1.3352 | 2.27 | 1.40 | 266,183 | 30 | 133 |
 | BPE 64k · 47.5% Romanian · standard | 959 | 1.3622 | 2.30 | 1.52 | 271,527 | 31 | 138 |
+| SuperBPE+ X | 747 | 1.0611 | 1.43 | 1.29 | 193,307 | 22 | 31 |
+| SuperBPE+ X learned | 735 | 1.0440 | 1.43 | 1.31 | 191,077 | 22 | 28 |
+| SuperBPE+ X adaptive | 737 | 1.0469 | 1.50 | 1.31 | 191,571 | 22 | 28 |
+| SuperBPE+ X parallel | 737 | 1.0469 | 1.50 | 1.31 | 191,571 | 22 | 28 |
 
 **SuperBPE B · 65% Romanian · digits + hyphens** uses 14.98% fewer UD tokens than BPE 96k · 65% Romanian · digits + hyphens. Their clitic means are 1.50 and 1.43 respectively. A shorter sentence can still leave a particular word split across more pieces.
 
-G2 uses a small set of written examples. UD pools three treebank splits to measure token distances. Neither measures model accuracy. A configuration can share the same vocabulary or output as another reference.
+G2 uses a small set of written examples. UD pools three treebank splits to measure distances in positions. Neither measures model accuracy. A configuration can share the same vocabulary or output as another reference.

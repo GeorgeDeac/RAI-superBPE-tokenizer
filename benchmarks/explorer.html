@@ -29,7 +29,7 @@ th,td{text-align:right;border-bottom:1px solid #e0e8ec;padding:9px 12px}
 th{position:sticky;top:0;background:#e8eff2;color:#385364;font-size:13px;z-index:1}
 td:nth-child(2),th:nth-child(2){text-align:left}td:first-child{color:#60808c}td:nth-child(3){width:33%;min-width:145px}
 tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{color:#065144}
-.bar{border-radius:3px;height:13px;background:#627f93;min-width:1px}.SuperBPE{background:#07846d}.RAI{background:#396eb2}.Historical{background:#b8752a}
+.bar{border-radius:3px;height:13px;background:#627f93;min-width:1px}.X{background:#79439c}.SuperBPE{background:#07846d}.RAI{background:#396eb2}.Historical{background:#b8752a}
 .legend{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0;color:#415b69;font-size:13px}
 .legend span:before{content:"";display:inline-block;background:var(--ink);height:9px;width:9px;border-radius:3px;margin-right:6px}
 #caption{margin:14px 0}.red{color:#973711}.foot{padding:0 5px 16px}.foot a{margin-right:15px}
@@ -54,15 +54,15 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <header><div>
 <div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
 <h1>How much Romanian fits?</h1>
-<p>Explore 56 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
+<p>Explore 60 configurations on the same 3,126 documents. Compare the number of positions with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
 <nav><a href="parallel/index.html">RO / EN calculator</a><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="figures/training-mix.svg">Training mix</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
 </div></header>
 <main>
 <section id="compare">
 <h2>Compare two tokenizers</h2>
 <div class="key">
-<p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
-<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. All three have 96k entries. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
+<p>One position holds a token ID or, for SuperBPE+ X, a base ID plus an ending, shape and punctuation. The vocabulary column counts base entries only. Adaptive and parallel use the same encoder. Fewer positions can still cost more time and storage.</p>
+<p><a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
 </div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>
@@ -76,22 +76,22 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <h2>Rank the configurations</h2>
 <div class="controls">
 <label>Metric<select id="metric"></select></label>
-<label>Family<select id="group"><option>All</option><option>SuperBPE</option><option>RAI BPE</option><option>Historical</option><option>External</option></select></label>
+<label>Family<select id="group"><option>All</option><option>SuperBPE+ X</option><option>SuperBPE</option><option>RAI BPE</option><option>Historical</option><option>External</option></select></label>
 <label>Search<input type="search" id="search" placeholder="Name or ID, e.g. SuperBPE B"></label>
 </div>
-<div class="legend"><span style="--ink:#07846d">SuperBPE</span><span style="--ink:#396eb2">RAI BPE</span><span style="--ink:#b8752a">Historical</span><span style="--ink:#627f93">External</span></div>
+<div class="legend"><span style="--ink:#79439c">SuperBPE+ X</span><span style="--ink:#07846d">SuperBPE</span><span style="--ink:#396eb2">RAI BPE</span><span style="--ink:#b8752a">Historical</span><span style="--ink:#627f93">External</span></div>
 <p class="note" id="caption" aria-live="polite"></p>
 <div class="scroll"><table>
-<thead><tr><th>Rank</th><th>Choose candidate</th><th id="measure"></th><th>Value</th><th>Vocab</th><th>Lossy docs</th></tr></thead>
+<thead><tr><th>Rank</th><th>Choose candidate</th><th id="measure"></th><th>Value</th><th>Base vocab</th><th>Lossy docs</th></tr></thead>
 <tbody id="results"></tbody></table></div>
 </section>
 <section>
 <h2>Reading the evidence</h2>
-<p>With 65% Romanian and the digits + hyphens split, <strong>SuperBPE A</strong> uses the fewest public tokens and <strong>SuperBPE B</strong> preserves all 1,000 three-digit strings. The lowest mean language-model loss came from <strong>SuperBPE C · 65% Romanian · standard</strong>. The two-seed comparison is exploratory.</p>
+<p><strong>SuperBPE+ X learned</strong> used the fewest positions and had the lowest mean loss on the matched two-seed Romanian test. Among flat encoders, SuperBPE A leads on length and SuperBPE C on mean loss. X needs a model trained with extra embeddings and output heads.</p>
 <p><a href="figures/quality.svg">Loss by tokenizer and seed</a> · <a href="experiments.md#language-model-screen">Embedding comparison</a> · <a href="../docs/model-index.md">Tokenizer IDs</a></p>
 <p class="note">Lossy docs counts differences after decoding the common normalized public text. Distinct configurations can have identical counts. The G2 sample contains 704 words. The RRT distance is a descriptive statistic. CPU rates use a separate 309,695-byte sample and exclude model inference.</p>
 </section>
-<div class="foot"><a href="comparison.md">Full table</a><a href="metrics.json">Joined metrics</a><a href="public.json">Document counts</a><a href="throughput.json">CPU timings</a></div>
+<div class="foot"><a href="comparison.md">Full table</a><a href="metrics.json">Joined metrics</a><a href="public.json">Flat counts</a><a href="structured/public.json">X counts</a><a href="structured/throughput.json">CPU timings</a></div>
 </main>
 <script type="application/json" id="evidence">__DATA__</script>
 <script>
@@ -99,12 +99,12 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 const byId=id=>document.getElementById(id);
 const data=JSON.parse(byId("evidence").textContent);
 const fields={
- tokens:["Public tokens",0],wiki:["Wikipedia tokens",0],books:["Book tokens",0],legal:["Legal tokens",0],
- collapsed:["Tokens after space collapse",0],fertility:["Public tokens / word",3],bpt:["UTF-8 bytes / token",3,true],
- window:["Words per 256 tokens",1,true],triples:["Single-token triples",0,true],
- g2:["G2 tokens / word",4],rai108:["RAI108 tokens",0],plain108:["RAI108 stripped tokens",0],
- clitics:["Contextual clitic tokens",2],inflections:["Contextual inflection tokens",2],
- cedilla:["Cedilla ID agreement (%)",1,true],syntax:["UD tokens",0],p99:["UD distance P99",0],
+ tokens:["Public positions",0],wiki:["Wikipedia positions",0],books:["Book positions",0],legal:["Legal positions",0],
+ collapsed:["Positions after space collapse",0],fertility:["Public positions / word",3],bpt:["UTF-8 bytes / position",3,true],
+ window:["Words per 256 positions",1,true],triples:["Single-position triples",0,true],
+ g2:["G2 positions / word",4],rai108:["RAI108 positions",0],plain108:["RAI108 stripped positions",0],
+ clitics:["Contextual clitic positions",2],inflections:["Contextual inflection positions",2],
+ cedilla:["Cedilla encoding agreement (%)",1,true],syntax:["UD positions",0],p99:["UD distance P99",0],
  encode:["CPU encode MB/s",2,true],decode:["CPU decode MB/s",2,true],failures:["Lossy documents",0]
 };
 const fmt=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -113,20 +113,20 @@ for(const [k,v] of Object.entries(data)){
  for(const id of ["candidate","reference"]) option(id,k,v.label);
 }
 for(const [k,[label,,up]] of Object.entries(fields)) option("metric",k,label+(up?" ↑":" ↓"));
-byId("candidate").value="quota-both-B";byId("reference").value="ro70-baseline";
+byId("candidate").value="x-learned";byId("reference").value="quota-both-B";
 function show(){
  const a=data[byId("candidate").value],b=data[byId("reference").value];
  byId("ids").textContent="Candidate ID "+byId("candidate").value+"  ·  Reference ID "+byId("reference").value;
  const change=100*(1-a.tokens/b.tokens);
- const cards=[[fmt(a.tokens),"candidate tokens"],[fmt(Math.abs(change),2)+"%",change===0?"same token count":change<0?"more tokens":"fewer tokens"],
- [fmt(a.window,1),"words per 256 tokens"],[fmt(a.triples),"single-token triples"]];
+ const cards=[[fmt(a.tokens),"candidate positions"],[fmt(Math.abs(change),2)+"%",change===0?"same position count":change<0?"more positions":"fewer positions"],
+ [fmt(a.window,1),"words per 256 positions"],[fmt(a.triples),"single-position triples"]];
  byId("stats").replaceChildren(...cards.map(([n,s])=>{
  const div=document.createElement("div"),value=document.createElement("b");value.textContent=n;
  div.append(value,s);return div;
  }));
- let note="The reference uses "+fmt(b.tokens)+" tokens. The candidate uses "+fmt(a.fertility,3)+" tokens per word. ";
- if(byId("candidate").value==="quota-both-B"){
- const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
+ let note="The reference uses "+fmt(b.tokens)+" positions. The candidate uses "+fmt(a.fertility,3)+" positions per word. ";
+ const p={"quota-both-B":b.default_vs_row,"x-learned":b.learned_vs_row}[byId("candidate").value];
+ if(p){note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }
  if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the lossy documents column.";
  byId("detail").textContent=note;
@@ -147,7 +147,7 @@ function show(){
  if(detail.length){const line=document.createElement("small");line.textContent=detail.join(" · ");button.append(line)}
  button.onclick=()=>{byId("candidate").value=k;show();byId("candidate").focus()};
  tr.insertCell().append(button);
- const bar=document.createElement("div");bar.className="bar "+r.group;bar.style.width=100*r[key]/max+"%";
+ const bar=document.createElement("div");bar.className="bar "+(r.group==="SuperBPE+ X"?"X":r.group);bar.style.width=100*r[key]/max+"%";
  if(r[key]>0)tr.insertCell().append(bar);else tr.insertCell();
  tr.insertCell().textContent=fmt(r[key],places);tr.insertCell().textContent=fmt(r.vocab);
  const bad=tr.insertCell();bad.textContent=r.failures;if(r.failures)bad.className="red";

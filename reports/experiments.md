@@ -1,8 +1,8 @@
 # SuperBPE experiment record
 
-The package loads **SuperBPE B · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
+The package loads **SuperBPE B · 65% Romanian · digits + hyphens** by default. One model position holds a token ID in the flat models or four fields in [SuperBPE+ X](../README.md#what-x-costs-in-training-and-inference). The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
 
-The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.
+The archived experiment extends beyond the three public corpora. Each column gives pooled position counts. A position is one token ID or one four-field X tuple. Lower is shorter. X adaptive and parallel share an encoder. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.
 
 | Tokenizer | Public | Web | English | Code | Maths | RAI108 | Stripped |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -26,10 +26,14 @@ The archived experiment extends beyond the three public corpora. Each column giv
 | SuperBPE A · 65% Romanian · standard | 2,332,905 | 886,310 | 186,490 | 275,686 | 257,122 | 3,553 | 3,631 |
 | SuperBPE B · 65% Romanian · standard | 2,342,521 | 896,951 | 188,546 | 274,319 | 260,774 | 3,595 | 3,648 |
 | SuperBPE C · 65% Romanian · standard | 2,371,093 | 917,079 | 192,346 | 275,756 | 266,031 | 3,677 | 3,704 |
+| SuperBPE+ X | 2,058,032 | 812,879 | 171,271 | 251,915 | 231,261 | 3,025 | 3,093 |
+| SuperBPE+ X learned | 2,039,676 | 804,624 | 169,435 | 250,533 | 230,223 | 2,997 | 3,036 |
+| SuperBPE+ X adaptive | 2,048,338 | 807,140 | 169,835 | 251,364 | 230,701 | 2,999 | 3,043 |
+| SuperBPE+ X parallel | 2,048,338 | 807,140 | 169,835 | 251,364 | 230,701 | 2,999 | 3,043 |
 
 ## What stage two changes
 
-Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.
+Savings compare each configuration against its own 96k BPE. X starts from B, so the X rows include both stages and the structured extension. The last two columns describe flat merges only. [X field usage and savings over B](x2/README.md). Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.
 
 | Tokenizer | Saved | 95% interval (%) | Longer | Triples | Changed / 500 | Tail used | Phrase share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,8 +49,24 @@ Savings compare each configuration against its own 96k BPE. Longer counts docume
 | SuperBPE A · 65% Romanian · standard | 11.82% | 10.76–12.83 | 158 | 0 | 84 | 17,988 | 68.4% |
 | SuperBPE B · 65% Romanian · standard | 11.45% | 10.53–12.35 | 102 | 0 | 72 | 9,863 | 68.4% |
 | SuperBPE C · 65% Romanian · standard | 10.37% | 9.60–11.13 | 53 | 0 | 57 | 5,302 | 65.8% |
+| SuperBPE+ X | 18.70% | 17.75–19.53 | 8 | 1000 | 72 | — | — |
+| SuperBPE+ X learned | 19.42% | 18.50–20.24 | 7 | 1000 | 72 | — | — |
+| SuperBPE+ X adaptive | 19.08% | 18.14–19.92 | 8 | 1000 | 72 | — | — |
+| SuperBPE+ X parallel | 19.08% | 18.14–19.92 | 8 | 1000 | 72 | — | — |
 
 ## CPU and cache behavior
+
+The [matched sample](structured/runtime.json) compares B and X on the same 1.94 MB batch with six workers. The accelerated path uses Cython for B and Python for X packing. Decode uses that path. Append measures the speedup for extending 512 prompts by 80 characters. Reuse measures unchanged positions on 14,633 continuations. Adaptive and parallel share CPU work. [All 60 on 90 documents](comparison.md#cpu-throughput).
+
+| Tokenizer | Portable MB/s | Accelerated MB/s | Decode MB/s | Append | Reuse |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE B · 65% Romanian · digits + hyphens | 3.93 | 4.51 | 33.67 | 7.15× | 99.620% |
+| SuperBPE+ X | 0.96 | 0.94 | 6.43 | 14.61× | 99.587% |
+| SuperBPE+ X learned | 1.04 | 1.19 | 5.42 | 11.74× | 99.582% |
+| SuperBPE+ X adaptive | 0.93 | 0.99 | 8.05 | 13.61× | 99.584% |
+| SuperBPE+ X parallel | 0.93 | 0.99 | 8.05 | 13.61× | 99.584% |
+
+### Earlier flat implementation study
 
 Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.
 
@@ -67,12 +87,16 @@ Same-run encoding and direct decoding in MB/s. The original implementation retai
 
 ## Language-model screen
 
-The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).
+The chart ranks 26 configurations by mean bits per UTF-8 byte (BPB). Lower is better. Both seeds saw the same 4,096 FineWeb-2 windows and 256 updates. [Sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). Four rows use BPE, twelve use SuperBPE and six repeat SuperBPE with composed initial embeddings. The four X models add 17,442 parameters and score all four fields jointly. Training positions and padding vary. See the [matched protocol](../docs/benchmarks.md#equal-byte-language-model-proxy). The separate [mixed-domain trials](x2/README.md) use different windows and budgets.
 
-![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)
+![Two seeds per BPE, SuperBPE and SuperBPE+ X configuration](figures/quality.svg)
 
-| Tokenizer | Embeddings | Seed 42 | Seed 73 | Mean BPB ↓ | Stripped | Δ vs released | Training IDs |
+| Tokenizer | Embeddings | Seed 42 | Seed 73 | Mean BPB ↓ | Stripped | Δ vs released | Training positions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | Structured | 2.7010 | 2.6877 | 2.6944 | 2.8110 | -0.0638 | 246,890 |
+| SuperBPE+ X | Structured | 2.7442 | 2.7142 | 2.7292 | 2.8526 | -0.0290 | 249,458 |
+| SuperBPE+ X parallel | Structured | 2.7341 | 2.7414 | 2.7377 | 2.8546 | -0.0205 | 247,781 |
+| SuperBPE+ X adaptive | Structured | 2.7415 | 2.7365 | 2.7390 | 2.8552 | -0.0192 | 247,781 |
 | SuperBPE C · 65% Romanian · standard | Random | 2.7557 | 2.7479 | 2.7518 | 2.8686 | -0.0064 | 281,174 |
 | SuperBPE C · 70% Romanian · standard | Random | 2.7475 | 2.7568 | 2.7521 | 2.8724 | -0.0061 | 279,694 |
 | BPE 96k · 65% Romanian · standard | Random | 2.7690 | 2.7436 | 2.7563 | 2.8719 | -0.0019 | 330,254 |
@@ -96,4 +120,4 @@ The chart and table rank 22 training configurations by mean bits per UTF-8 byte 
 | SuperBPE A · 70% Romanian · digits + hyphens | Composed | 2.8228 | 2.8228 | 2.8228 | 2.9506 | +0.0646 | 264,484 |
 | SuperBPE A · 70% Romanian · digits + hyphens | Random | 2.8250 | 2.8322 | 2.8286 | 2.9567 | +0.0704 | 264,484 |
 
-[Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 model results](experiment/proxy.json) · [Reproduction](../docs/benchmarks.md)
+[Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 flat runs](experiment/proxy.json) · [8 X runs](structured/proxy.json) · [Reproduction](../docs/benchmarks.md)

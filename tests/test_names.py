@@ -38,7 +38,7 @@ def test_report_tables_use_the_catalog():
 
 def test_catalog_covers_the_comparison_and_legacy_ids():
     metrics = read(ROOT / "reports/metrics.json")
-    assert len(set(map(display_name, metrics))) == len(metrics) == 56
+    assert len(set(map(display_name, metrics))) == len(metrics) == 60
     assert display_name(DEFAULT) == "SuperBPE B · 65% Romanian · digits + hyphens"
     assert display_name("quota-baseline-C") == "SuperBPE C · 65% Romanian · standard"
     assert display_name("bpe-96k-ro70") == display_name(RELEASE) == display_name("ro70-baseline-BPE")
@@ -76,9 +76,12 @@ def test_superbpe_names_match_parent_recipes_and_vocabulary_budgets():
 
 def test_loss_plot_and_table_match_archived_runs():
     trials = read(EXPERIMENT / "proxy.json")["models"]
+    assert len(trials) == 22
+    structured = read(ROOT / "reports/structured/proxy.json")["models"]
+    trials.update(structured)
     figure = ET.parse(ROOT / "reports/figures/quality.svg")
     plotted = figure.findall("{*}g")
-    assert len(plotted) == len(trials) == 22
+    assert len(plotted) == len(trials) == 26
     report = (ROOT / "reports/experiments.md").read_text(encoding="utf-8")
     counts = Counter()
     for group, key in zip(plotted, sorted(trials, key=lambda k: trials[k]["mean_bpb"]), strict=True):
@@ -89,11 +92,15 @@ def test_loss_plot_and_table_match_archived_runs():
         assert len(group.findall("{*}circle")) == 2
         fields = [node.text for node in group.findall("{*}text")]
         mean = f"{(scores[42] + scores[73]) / 2:.4f}"
-        assert " · ".join(fields[:3]) == name
+        if key in structured:
+            assert fields[:3] == [name, label_for(DEFAULT).mixture, label_for(DEFAULT).split]
+        else:
+            assert " · ".join(fields[:3]) == name
         assert fields[3:] == [init, mean]
         assert f"| {name} | {init} | {scores[42]:.4f} | {scores[73]:.4f} | {mean} |" in report
         counts[name.split()[0], init] += 1
-    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 12, ("SuperBPE", "Composed"): 6}
+    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 12, ("SuperBPE", "Composed"): 6,
+                      ("SuperBPE+", "Structured"): 4}
 
 
 def test_cli_lists_descriptions_and_preserves_id_only_output(monkeypatch, capsys):

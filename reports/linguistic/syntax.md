@@ -1,14 +1,16 @@
 # Dependency distances
 
-[Overview](README.md) · [Romanian G2](g2.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](syntax.json)
+[Overview](README.md) · [Romanian G2](g2.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](syntax.json) · [X coverage](../x2/coverage.json) · [X packing and gate](x.json)
 
 Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
 
-Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 non-root arcs in the pinned splits. Distance runs from the first token of the earlier word to the last token of the later word. Both endpoints can share a single token, giving distance zero.
+One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
+
+Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 non-root arcs in the pinned splits. Distance runs from the first position of the earlier word to the last position of the later word. Both endpoints can share a position, giving distance zero.
 
 [Window misses](#window-misses) · [Relations](#relations) · [Hyphens](#hyphens)
 
-| Tokenizer | Tokens | Mean/sent. | Mean dist. | P95 | P99 | P99.9 | Max | Dist. 0 |
+| Tokenizer | Positions | Mean/sent. | Mean dist. | P95 | P99 | P99.9 | Max | Dist. 0 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 70% Romanian · digits + hyphens | 209,878 | 22.04 | 3.20 | 12 | 23 | 42 | 130 | 20,818 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 211,468 | 22.20 | 3.23 | 12 | 24 | 42 | 133 | 20,314 |
@@ -66,10 +68,14 @@ Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 n
 | RoLlama 3.1 8B · OpenLLM-Ro | 422,682 | 44.38 | 7.50 | 25 | 49 | 89 | 309 | 121 |
 | Qwen 2.5 7B | 428,115 | 44.95 | 7.62 | 25 | 49 | 90 | 312 | 120 |
 | Qwen 3 8B | 428,115 | 44.95 | 7.62 | 25 | 49 | 90 | 312 | 120 |
+| SuperBPE+ X | 193,307 | 20.30 | 3.01 | 11 | 22 | 40 | 128 | 17,970 |
+| SuperBPE+ X learned | 191,077 | 20.06 | 2.96 | 11 | 22 | 40 | 126 | 17,988 |
+| SuperBPE+ X adaptive | 191,571 | 20.11 | 2.97 | 11 | 22 | 40 | 126 | 17,988 |
+| SuperBPE+ X parallel | 191,571 | 20.11 | 2.97 | 11 | 22 | 40 | 126 | 17,988 |
 
 ## Window misses
 
-A causal sliding window of W tokens includes the current token. The table counts arcs with distance ≥ W. Exact counts show rare misses even when percentage coverage rounds to 100%. These are single-layer distances within sentences.
+A causal sliding window of W positions includes the current position. The table counts arcs with distance ≥ W. Exact counts show rare misses even when percentage coverage rounds to 100%. These are single-layer distances within sentences.
 
 | Tokenizer | W = 16 | W = 32 | W = 64 | W = 128 | W = 256 | W = 512 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -129,10 +135,14 @@ A causal sliding window of W tokens includes the current token. The table counts
 | RoLlama 3.1 8B · OpenLLM-Ro | 20,691 | 6,735 | 734 | 50 | 1 | 0 |
 | Qwen 2.5 7B | 21,099 | 6,937 | 788 | 51 | 1 | 0 |
 | Qwen 3 8B | 21,099 | 6,937 | 788 | 51 | 1 | 0 |
+| SuperBPE+ X | 5,452 | 515 | 31 | 1 | 0 | 0 |
+| SuperBPE+ X learned | 5,306 | 496 | 28 | 0 | 0 | 0 |
+| SuperBPE+ X adaptive | 5,341 | 499 | 28 | 0 | 0 | 0 |
+| SuperBPE+ X parallel | 5,341 | 499 | 28 | 0 | 0 | 0 |
 
 ## Relations
 
-99th-percentile token distance by dependency family. Subtypes inherit the main relation.
+99th-percentile distance in positions by dependency family. Subtypes inherit the main relation.
 
 | Tokenizer | Clitics / aux. | Nominal | Verbal args. | Clauses | Other |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -192,10 +202,14 @@ A causal sliding window of W tokens includes the current token. The table counts
 | RoLlama 3.1 8B · OpenLLM-Ro | 9 | 16 | 39 | 54 | 65 |
 | Qwen 2.5 7B | 9 | 16 | 39 | 55 | 66 |
 | Qwen 3 8B | 9 | 16 | 39 | 55 | 66 |
+| SuperBPE+ X | 4 | 8 | 18 | 25 | 29 |
+| SuperBPE+ X learned | 4 | 7 | 17 | 25 | 29 |
+| SuperBPE+ X adaptive | 4 | 7 | 17 | 25 | 29 |
+| SuperBPE+ X parallel | 4 | 7 | 17 | 25 | 29 |
 
 ## Hyphens
 
-A token crosses a hyphen when it covers both surrounding letters. Among letter-flanked hyphens, 3,140 fall at syntactic word boundaries and 469 inside a word. Crossing can reduce fragmentation while combining distinct syntactic words.
+A position crosses a hyphen when it covers both surrounding letters. Among letter-flanked hyphens, 3,140 fall at syntactic word boundaries and 469 inside a word. Crossing can reduce fragmentation while combining distinct syntactic words.
 
 | Tokenizer | Between words | Share | Within a word | Share |
 | --- | ---: | ---: | ---: | ---: |
@@ -255,3 +269,7 @@ A token crosses a hyphen when it covers both surrounding letters. Among letter-f
 | RoLlama 3.1 8B · OpenLLM-Ro | 0 | 0.00% | 0 | 0.00% |
 | Qwen 2.5 7B | 0 | 0.00% | 0 | 0.00% |
 | Qwen 3 8B | 0 | 0.00% | 0 | 0.00% |
+| SuperBPE+ X | 2,695 | 85.83% | 96 | 20.47% |
+| SuperBPE+ X learned | 2,695 | 85.83% | 96 | 20.47% |
+| SuperBPE+ X adaptive | 2,695 | 85.83% | 96 | 20.47% |
+| SuperBPE+ X parallel | 2,695 | 85.83% | 96 | 20.47% |

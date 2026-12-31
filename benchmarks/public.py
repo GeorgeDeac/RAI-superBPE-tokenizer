@@ -108,6 +108,9 @@ def check(snapshot, reference):
 
 
 def main():
+    from .xcomparison import DEST, documents, with_aliases
+    from .xvariants import X_KEYS, coverage_key, load_x
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--external-dir", type=Path, help="Local verified <name>/tokenizer.json directories")
     parser.add_argument("--models", nargs="+", metavar="ID", help="Tokenizer IDs from docs/model-index.md")
@@ -122,8 +125,15 @@ def main():
         args.models = ["ro70-baseline", "quota-both-B"]
     names = args.models or [*available(), *EXTRA, *([*EXTERNAL, PATCH] if args.external_dir else [])]
     snapshot = dict(tokenizers=__version__, corpus=metadata, models={})
+    measured = {}
     for name in names:
-        row = score(candidate(name, args.external_dir), datasets)
+        if name in X_KEYS:
+            encoder = coverage_key(name)
+            if encoder not in measured:
+                measured[encoder] = documents(load_x(name), datasets)
+            row = measured[encoder]
+        else:
+            row = score(candidate(name, args.external_dir), datasets)
         snapshot["models"][name] = row
         print(f"{display_name(name):52} {row['tokens']:12,}   {row['failures']:4} failed round trips", flush=True)
     if args.path:
@@ -134,9 +144,15 @@ def main():
         for name, result in snapshot["comparison"].items():
             delta = result["savings_pct"]
             direction = "more" if delta < 0 else "fewer"
-            print(f"  vs {display_name(name)}: {abs(delta):.2f}% {direction} tokens" if delta else f"  vs {display_name(name)}: same count")
+            print(f"  vs {display_name(name)}: {abs(delta):.2f}% {direction} positions" if delta else f"  vs {display_name(name)}: same count")
     if args.check:
-        check(snapshot, json.loads((ROOT / "reports/public.json").read_bytes()))
+        reference = json.loads((ROOT / "reports/public.json").read_bytes())
+        if measured:
+            structured = json.loads((DEST / "public.json").read_bytes())
+            if structured["corpus"] != reference["corpus"]:
+                raise ValueError("X corpus differs")
+            reference["models"].update(with_aliases(structured))
+        check(snapshot, reference)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     args.output.write_bytes((json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"))+"\n").encode())
     print(f"Scored {len(snapshot['models'])} entries")

@@ -2,12 +2,22 @@
 
 [Project](../../README.md) · [Method and replay](../../docs/parallel.md) · [Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)
 
-How many input tokens do translations of the same sentence take? The paired tests encode each side separately, without a template or added control tokens. **B** below means **SuperBPE B · 65% Romanian · digits + hyphens**. Its single-stage parent is **BPE 96k · 65% Romanian · digits + hyphens**. Both have 96,000 entries.
+How many input positions do translations of the same sentence take? The paired tests encode each side separately, without a template or added control tokens. **B** below means **SuperBPE B · 65% Romanian · digits + hyphens**. Its single-stage parent is **BPE 96k · 65% Romanian · digits + hyphens**. Both have 96,000 entries.
 
-| Corpus | Pairs | B · RO | B · EN | RO vs EN | Saved vs parent · RO | Saved vs parent · EN |
+A flat token occupies one position. [SuperBPE+ X](../../docs/plus-x.md) packs a B base ID and three modifiers into one structured position. X uses fixed endings, X learned uses learned endings and X adaptive adds a fallback policy. X parallel changes the prediction head and shares X adaptive’s encoding. The 69 configurations include 68 encoders. X has no assumed token price.
+
+| Corpus | Configuration | RO | EN | RO vs EN | Saved vs parent · RO | Saved vs parent · EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| FLORES-200 | 2,009 | 47,984 | 46,006 | +4.30% | 18.69% [18.31, 19.09] | 14.92% [14.51, 15.32] |
-| WMT16 news | 1,999 | 43,938 | 44,980 | -2.32% | 18.72% [18.25, 19.19] | 15.11% [14.42, 15.82] |
+| FLORES-200 | SuperBPE B | 47,984 | 46,006 | +4.30% | 18.69% [18.31, 19.09] | 14.92% [14.51, 15.32] |
+| FLORES-200 | SuperBPE+ X | 43,590 | 42,564 | +2.41% | 26.14% [25.77, 26.50] | 21.28% [20.87, 21.68] |
+| FLORES-200 | SuperBPE+ X learned | 43,215 | 42,018 | +2.85% | 26.77% [26.40, 27.14] | 22.29% [21.90, 22.68] |
+| FLORES-200 | SuperBPE+ X adaptive | 43,310 | 42,118 | +2.83% | 26.61% [26.24, 26.98] | 22.11% [21.71, 22.50] |
+| FLORES-200 | SuperBPE+ X parallel | 43,310 | 42,118 | +2.83% | 26.61% [26.24, 26.98] | 22.11% [21.71, 22.50] |
+| WMT16 news | SuperBPE B | 43,938 | 44,980 | -2.32% | 18.72% [18.25, 19.19] | 15.11% [14.42, 15.82] |
+| WMT16 news | SuperBPE+ X | 40,468 | 41,830 | -3.26% | 25.14% [24.64, 25.62] | 21.06% [20.34, 21.78] |
+| WMT16 news | SuperBPE+ X learned | 40,132 | 41,354 | -2.95% | 25.76% [25.28, 26.23] | 21.95% [21.28, 22.63] |
+| WMT16 news | SuperBPE+ X adaptive | 40,225 | 41,450 | -2.96% | 25.59% [25.11, 26.06] | 21.77% [21.09, 22.47] |
+| WMT16 news | SuperBPE+ X parallel | 40,225 | 41,450 | -2.96% | 25.59% [25.11, 26.06] | 21.77% [21.09, 22.47] |
 
 The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. Brackets give 95% percentile intervals over 10,000 paired resamples of articles. A small language gap can also come from expensive English. Check both lengths.
 
@@ -15,18 +25,22 @@ The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold th
 
 ## Reading the tables
 
-ID counts are totals and means are tokens per sentence. The language gap is `100 × (RO tokens / EN tokens − 1)`. **Per char** compares tokens per Unicode character in the same way. **Changed** counts decoded strings differing from their input. **Failed** counts differences that remain after NFC and Romanian cedilla mapping on both sides. Treat any row with failures as a diagnostic. No sentences were dropped. Ties can reflect shared vocabularies.
+Counts are total positions and means are positions per sentence. The language gap is `100 × (RO positions / EN positions − 1)`. **Per char** compares positions per Unicode character in the same way. **Changed** counts decoded strings differing from their input. **Failed** counts differences that remain after NFC and Romanian cedilla mapping on both sides. Treat any row with failures as a diagnostic. No sentences were dropped. Ties can reflect shared vocabularies.
 
-![SuperBPE B savings against named references on each corpus](../figures/paired-savings.svg)
+![Position savings for X against B and for B against other references](../figures/paired-savings.svg)
 
-**Fewer IDs** measures B against each reference in that language, `100 × (1 − B / reference)`. **More text** is the corresponding increase in nominal capacity, `100 × (reference / B − 1)`. Negative numbers indicate a disadvantage for B. These are ratios of pooled totals.
+**Fewer positions** measures `100 × (1 − candidate / reference)`. **More text** is the corresponding nominal capacity gain, `100 × (reference / candidate − 1)`. Negative values favor the reference. These use pooled totals. X preserves literal input bytes. B applies its default normalization, changing one string per side on FLORES. The [X audit](../x2/coverage.json) also measures literal B.
 
 ## FLORES-200
 
 2,009 pairs from 562 articles. The Romanian side has 289,613 characters and the English side has 257,160 (+12.62% for Romanian). Ordered by Romanian count.
 
-| Configuration | RO IDs | EN IDs | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
+| Configuration | RO positions | EN positions | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | 43,215 | 42,018 | 21.51 | 20.91 | +2.85% [2.19, 3.53] | -8.68% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X adaptive | 43,310 | 42,118 | 21.56 | 20.96 | +2.83% [2.17, 3.51] | -8.69% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X parallel | 43,310 | 42,118 | 21.56 | 20.96 | +2.83% [2.17, 3.51] | -8.69% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X | 43,590 | 42,564 | 21.70 | 21.19 | +2.41% [1.77, 3.08] | -9.07% | 0 / 0 | 0 / 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 47,055 | 47,620 | 23.42 | 23.70 | -1.19% [-1.78, -0.58] | -12.26% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 47,397 | 45,610 | 23.59 | 22.70 | +3.92% [3.28, 4.57] | -7.73% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47,617 | 47,862 | 23.70 | 23.82 | -0.51% [-1.09, 0.09] | -11.66% | 1 / 1 | 0 / 0 |
@@ -93,10 +107,23 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | Qwen 3 8B | 100,092 | 53,876 | 49.82 | 26.82 | +85.78% [84.15, 87.46] | +64.96% | 0 / 0 | 0 / 0 |
 | Kimi K3.1 Pro | 100,354 | 52,921 | 49.95 | 26.34 | +89.63% [88.00, 91.32] | +68.38% | 0 / 0 | 0 / 0 |
 
+### X savings against SuperBPE B on FLORES-200
+
+| Candidate | Fewer RO positions | Fewer EN positions | More RO text | More EN text |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE+ X | 9.16% [8.91, 9.40] | 7.48% [7.27, 7.69] | 10.08% [9.78, 10.38] | 8.09% [7.84, 8.33] |
+| SuperBPE+ X learned | 9.94% [9.67, 10.20] | 8.67% [8.43, 8.91] | 11.04% [10.71, 11.36] | 9.49% [9.20, 9.78] |
+| SuperBPE+ X adaptive | 9.74% [9.47, 10.00] | 8.45% [8.22, 8.69] | 10.79% [10.46, 11.12] | 9.23% [8.95, 9.52] |
+| SuperBPE+ X parallel | 9.74% [9.47, 10.00] | 8.45% [8.22, 8.69] | 10.79% [10.46, 11.12] | 9.23% [8.95, 9.52] |
+
 ### SuperBPE B savings on FLORES-200
 
-| Reference | Fewer RO IDs | Fewer EN IDs | More RO text | More EN text |
+| Reference | Fewer RO positions | Fewer EN positions | More RO text | More EN text |
 | --- | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | -11.04% [-11.36, -10.71] | -9.49% [-9.78, -9.20] | -9.94% [-10.20, -9.67] | -8.67% [-8.91, -8.43] |
+| SuperBPE+ X adaptive | -10.79% [-11.12, -10.46] | -9.23% [-9.52, -8.95] | -9.74% [-10.00, -9.47] | -8.45% [-8.69, -8.22] |
+| SuperBPE+ X parallel | -10.79% [-11.12, -10.46] | -9.23% [-9.52, -8.95] | -9.74% [-10.00, -9.47] | -8.45% [-8.69, -8.22] |
+| SuperBPE+ X | -10.08% [-10.38, -9.78] | -8.09% [-8.33, -7.84] | -9.16% [-9.40, -8.91] | -7.48% [-7.69, -7.27] |
 | SuperBPE A · 70% Romanian · digits + hyphens | -1.97% [-2.23, -1.72] | 3.39% [3.15, 3.63] | -1.94% [-2.18, -1.69] | 3.51% [3.25, 3.77] |
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.24% [-1.46, -1.02] | -0.87% [-1.08, -0.65] | -1.22% [-1.44, -1.01] | -0.86% [-1.07, -0.65] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.77% [-0.91, -0.63] | 3.88% [3.68, 4.09] | -0.76% [-0.91, -0.62] | 4.03% [3.82, 4.27] |
@@ -166,8 +193,12 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 
 1,999 pairs from 93 articles. The Romanian side has 264,377 characters and the English side has 246,591 (+7.21% for Romanian). Ordered by Romanian count.
 
-| Configuration | RO IDs | EN IDs | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
+| Configuration | RO positions | EN positions | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | 40,132 | 41,354 | 20.08 | 20.69 | -2.95% [-3.97, -1.89] | -9.48% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X adaptive | 40,225 | 41,450 | 20.12 | 20.74 | -2.96% [-3.96, -1.88] | -9.48% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X parallel | 40,225 | 41,450 | 20.12 | 20.74 | -2.96% [-3.96, -1.88] | -9.48% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X | 40,468 | 41,830 | 20.24 | 20.93 | -3.26% [-4.31, -2.15] | -9.76% | 0 / 0 | 0 / 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 43,124 | 46,317 | 21.57 | 23.17 | -6.89% [-7.96, -5.81] | -13.16% | 0 / 0 | 0 / 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 43,264 | 44,496 | 21.64 | 22.26 | -2.77% [-3.85, -1.67] | -9.31% | 0 / 0 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 43,731 | 46,712 | 21.88 | 23.37 | -6.38% [-7.42, -5.30] | -12.68% | 0 / 0 | 0 / 0 |
@@ -234,10 +265,23 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | Qwen 3 8B | 89,816 | 53,121 | 44.93 | 26.57 | +69.08% [64.60, 73.63] | +57.70% | 0 / 0 | 0 / 0 |
 | Kimi K3.1 Pro | 90,272 | 52,199 | 45.16 | 26.11 | +72.94% [68.29, 77.69] | +61.30% | 0 / 0 | 0 / 0 |
 
+### X savings against SuperBPE B on WMT16 news
+
+| Candidate | Fewer RO positions | Fewer EN positions | More RO text | More EN text |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE+ X | 7.90% [7.57, 8.24] | 7.00% [6.66, 7.36] | 8.57% [8.19, 8.97] | 7.53% [7.14, 7.94] |
+| SuperBPE+ X learned | 8.66% [8.32, 9.01] | 8.06% [7.72, 8.42] | 9.48% [9.07, 9.90] | 8.77% [8.36, 9.19] |
+| SuperBPE+ X adaptive | 8.45% [8.11, 8.79] | 7.85% [7.51, 8.20] | 9.23% [8.83, 9.64] | 8.52% [8.11, 8.94] |
+| SuperBPE+ X parallel | 8.45% [8.11, 8.79] | 7.85% [7.51, 8.20] | 9.23% [8.83, 9.64] | 8.52% [8.11, 8.94] |
+
 ### SuperBPE B savings on WMT16 news
 
-| Reference | Fewer RO IDs | Fewer EN IDs | More RO text | More EN text |
+| Reference | Fewer RO positions | Fewer EN positions | More RO text | More EN text |
 | --- | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | -9.48% [-9.90, -9.07] | -8.77% [-9.19, -8.36] | -8.66% [-9.01, -8.32] | -8.06% [-8.42, -7.72] |
+| SuperBPE+ X adaptive | -9.23% [-9.64, -8.83] | -8.52% [-8.94, -8.11] | -8.45% [-8.79, -8.11] | -7.85% [-8.20, -7.51] |
+| SuperBPE+ X parallel | -9.23% [-9.64, -8.83] | -8.52% [-8.94, -8.11] | -8.45% [-8.79, -8.11] | -7.85% [-8.20, -7.51] |
+| SuperBPE+ X | -8.57% [-8.97, -8.19] | -7.53% [-7.94, -7.14] | -7.90% [-8.24, -7.57] | -7.00% [-7.36, -6.66] |
 | SuperBPE A · 70% Romanian · digits + hyphens | -1.89% [-2.26, -1.51] | 2.89% [2.58, 3.22] | -1.85% [-2.21, -1.49] | 2.97% [2.64, 3.33] |
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.56% [-1.84, -1.28] | -1.09% [-1.41, -0.75] | -1.53% [-1.81, -1.26] | -1.08% [-1.39, -0.75] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.47% [-0.66, -0.28] | 3.71% [3.44, 4.00] | -0.47% [-0.65, -0.28] | 3.85% [3.56, 4.16] |
@@ -309,6 +353,10 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 
 | Configuration | Dev · 997 | Devtest · 1,012 | RO source · 999 | EN source · 1,000 | FLORES untrimmed |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | +2.85% | +2.85% | -4.21% | -1.75% | +3.07% |
+| SuperBPE+ X adaptive | +2.84% | +2.82% | -4.20% | -1.76% | +3.05% |
+| SuperBPE+ X parallel | +2.84% | +2.82% | -4.20% | -1.76% | +3.05% |
+| SuperBPE+ X | +2.39% | +2.43% | -4.28% | -2.27% | +2.62% |
 | SuperBPE A · 70% Romanian · digits + hyphens | -0.80% | -1.55% | -7.92% | -5.91% | -0.99% |
 | SuperBPE A · 65% Romanian · digits + hyphens | +4.25% | +3.60% | -3.83% | -1.76% | +4.12% |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.33% | -0.68% | -7.71% | -5.10% | -0.32% |
@@ -377,8 +425,12 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 
 ### FLORES with original edge whitespace
 
-| Configuration | RO IDs | EN IDs | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
+| Configuration | RO positions | EN positions | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SuperBPE+ X learned | 43,306 | 42,018 | 21.56 | 20.91 | +3.07% [2.41, 3.75] | -8.51% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X adaptive | 43,401 | 42,118 | 21.60 | 20.96 | +3.05% [2.39, 3.73] | -8.53% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X parallel | 43,401 | 42,118 | 21.60 | 20.96 | +3.05% [2.39, 3.73] | -8.53% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X | 43,681 | 42,564 | 21.74 | 21.19 | +2.62% [1.98, 3.29] | -8.90% | 0 / 0 | 0 / 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 47,147 | 47,620 | 23.47 | 23.70 | -0.99% [-1.59, -0.38] | -12.12% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 47,489 | 45,610 | 23.64 | 22.70 | +4.12% [3.49, 4.77] | -7.58% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47,708 | 47,862 | 23.75 | 23.82 | -0.32% [-0.90, 0.28] | -11.52% | 1 / 1 | 0 / 0 |
@@ -449,8 +501,12 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 
 These are 3,126 separate Romanian documents from the [public comparison](../comparison.md). Collapsing repeated spaces, tabs and nonbreaking spaces removed 576,881 characters. Legal documents contributed 570,416 of them (98.88%). Intervals resample documents.
 
-| Configuration | Original IDs | Collapsed IDs | Saved [95%] |
+| Configuration | Original positions | Collapsed positions | Saved [95%] |
 | --- | ---: | ---: | ---: |
+| SuperBPE+ X learned | 2,039,676 | 2,000,141 | 1.94% [1.34, 2.58] |
+| SuperBPE+ X adaptive | 2,048,338 | 2,008,799 | 1.93% [1.34, 2.56] |
+| SuperBPE+ X parallel | 2,048,338 | 2,008,799 | 1.93% [1.34, 2.56] |
+| SuperBPE+ X | 2,058,032 | 2,018,483 | 1.92% [1.33, 2.55] |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 2,195,082 | 1.80% [1.25, 2.39] |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 2,190,249 | 2.19% [1.25, 3.44] |
 | SuperBPE B · 65% Romanian · digits + hyphens | 2,241,911 | 2,202,194 | 1.77% [1.22, 2.36] |
@@ -517,12 +573,12 @@ These are 3,126 separate Romanian documents from the [public comparison](../comp
 | Qwen 2.5 7B | 3,931,456 | 3,890,897 | 1.03% [0.69, 1.40] |
 | Qwen 3 8B | 3,931,456 | 3,890,897 | 1.03% [0.69, 1.40] |
 
-## What the token counts buy
+## Nominal capacity and illustrative flat-token cost
 
 ![Illustrative input cost and capacity](../figures/capacity.svg)
 
-At a common price of USD 1 per million input tokens the mean count equals the cost in USD per million sentences. Divide the available window by the mean count for nominal sentences per window. The [calculator](index.html) accepts other budgets and prices. It excludes output cost, cache discounts and per-request fees. Answer accuracy and recall require model evaluations.
+At USD 1 per million flat input tokens the mean count equals the cost in USD per million sentences. Structured positions require a compatible model and have no price here. Divide the available positions by the mean count for nominal sentences per window. The [calculator](index.html) accepts other budgets and prices. It excludes output cost, cache discounts and per-request fees. Answer accuracy and recall require model evaluations.
 
 ## Measurement files
 
-[Aligned sentence lengths](counts.json.gz) · [Document lengths](spacing.json.gz) · [Vocabulary sweep](sweep.json.gz) · [Statistics](summary.json) · [Source lock](../../data/parallel.json)
+[Aligned sentence lengths](counts.json.gz) · [Document lengths](spacing.json.gz) · [Vocabulary sweep](sweep.json.gz) · [X sentences](x-counts.json.gz) · [X documents](x-spacing.json.gz) · [X sweep](x-sweep.json.gz) · [Statistics](summary.json) · [Source lock](../../data/parallel.json)

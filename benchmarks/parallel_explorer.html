@@ -41,7 +41,7 @@ small{display:block;margin-top:12px}
 <main>
 <nav><a href="../index.html">Romanian documents</a><a href="../figures/parallel.svg">Translation pairs</a><a href="../figures/vocabulary.svg">Matched vocabulary</a><a href="README.md">Results</a><a href="../../docs/parallel.md">Method</a></nav>
 <header><h1>How much text fits?</h1>
-<p>Compare the same translated sentences across 65 tokenizer configurations. Adjust the common token price and the space left for input.</p></header>
+<p>Compare 69 configurations on the same translations. Each position holds one flat token or an X base ID with three modifiers. X adaptive and X parallel share an encoder.</p></header>
 <form id="settings">
 <div class="pair">
 <label>Candidate<select id="candidate"></select></label>
@@ -49,29 +49,29 @@ small{display:block;margin-top:12px}
 </div>
 <div class="inputs">
 <label>Paired sentences<select id="dataset"><option value="flores">FLORES-200 · trimmed</option><option value="wmt">WMT16 · news</option><option value="raw">FLORES-200 · original</option></select></label>
-<label>USD / 1M input tokens<input id="rate" type="number" step="any" min="0" max="1000000" value="1" required></label>
-<label>Window in tokens<input id="window" type="number" step="1" min="1" max="1000000000" value="8192" required></label>
-<label>Reserved tokens<input id="reserve" type="number" step="1" min="0" max="1000000000" value="0" required></label>
+<label>USD / 1M flat tokens<input id="rate" type="number" step="any" min="0" max="1000000" value="1" required></label>
+<label>Window in positions<input id="window" type="number" step="1" min="1" max="1000000000" value="8192" required></label>
+<label>Reserved positions<input id="reserve" type="number" step="1" min="0" max="1000000000" value="0" required></label>
 </div>
 </form>
 <p id="warning" role="alert"></p>
 <div id="results" aria-live="polite">
 <div class="scores">
-<div><strong id="ro"></strong>Romanian tokens saved</div>
-<div><strong id="en"></strong>English tokens saved</div>
+<div><strong id="ro"></strong>Romanian positions saved</div>
+<div><strong id="en"></strong>English positions saved</div>
 <div><strong id="gain"></strong>More Romanian text per window</div>
 </div>
 <section>
 <h2 id="scope"></h2>
 <p id="gap"></p>
 <div class="scroll"><table>
-<thead><tr><th>Input</th><th>Total tokens</th><th>Mean per sentence</th><th>95% interval</th><th>USD / 1M sentences</th><th>Sentences / window</th></tr></thead>
+<thead><tr><th>Input</th><th>Total positions</th><th>Mean per sentence</th><th>95% interval</th><th>USD / 1M sentences</th><th>Sentences / window</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
-<small>Intervals resample whole articles 10,000 times. Negative savings mean more tokens. Both sides use the same price and input budget.</small>
+<small>Intervals resample whole articles 10,000 times. Negative savings mean more positions. The price applies to flat tokens only. X requires a compatible model and has no assumed price.</small>
 </section>
 </div>
-<p>Cost covers sentence content only. Reserved tokens leave room for a template or a response. Capacity divides the remaining window by the mean length, so fractional values are expected. These estimates cannot predict answer quality or long-context recall.</p>
+<p>Cost covers sentence content only. Reserved positions leave room for a template or a response. Nominal capacity divides the remaining window by the mean length. These estimates cannot predict answer quality or long-context recall.</p>
 <noscript>Enable JavaScript or open the results table linked above.</noscript>
 </main>
 <script type="application/json" id="evidence">__DATA__</script>
@@ -87,21 +87,24 @@ for(const [id,value] of [["candidate",data.candidate],["reference",data.referenc
 const fmt=(x,n=0)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
 const pct=x=>(x>0?"+":"")+fmt(x,2)+"%";
 function show(){
+  const candidate=$("candidate").value,reference=$("reference").value;
+  const structured=key=>data.structured.includes(key);
+  $("rate").disabled=structured(candidate)&&structured(reference);
   const price=$("rate").valueAsNumber,available=$("window").valueAsNumber-$("reserve").valueAsNumber;
   const valid=$("settings").checkValidity() && available>0;
   $("results").hidden=!valid;
-  $("warning").textContent=valid?"":"Use a nonnegative price, a positive whole window and fewer reserved tokens than the window.";
+  $("warning").textContent=valid?"":"Use a nonnegative price, a positive whole window and fewer reserved positions than the window.";
   if(!valid) return;
-  const set=data.corpora[$("dataset").value],a=set.rows[$("candidate").value],b=set.rows[$("reference").value];
+  const set=data.corpora[$("dataset").value],a=set.rows[candidate],b=set.rows[reference];
   const largest=Math.max(a.ro.tokens,b.ro.tokens,a.en.tokens,b.en.tokens);
-  $("scope").textContent=fmt(set.n)+" pairs from "+set.articles+" articles · "+fmt(available)+" available tokens";
+  $("scope").textContent=fmt(set.n)+" pairs from "+set.articles+" articles · "+fmt(available)+" available positions";
   $("gap").textContent="Romanian relative to English within each tokenizer is "+pct(a.gap)+" for the candidate and "+pct(b.gap)+" for the reference.";
   for(const lang of ["ro","en"]) $(lang).textContent=pct(100*(1-a[lang].tokens/b[lang].tokens));
   $("gain").textContent=pct(100*(b.ro.tokens/a.ro.tokens-1));
   $("rows").replaceChildren();
   let errors=0;
   for(const lang of ["ro","en"]){
-    for(const [name,entry] of [["Candidate",a],["Reference",b]]){
+    for(const [name,key,entry] of [["Candidate",candidate,a],["Reference",reference,b]]){
       const row=$("rows").insertRow(),x=entry[lang],mean=x.tokens/set.n;
       row.className=lang;
       errors+=x.failures;
@@ -111,7 +114,8 @@ function show(){
       const track=cell.appendChild(document.createElement("span"));
       track.className="track";
       track.appendChild(document.createElement("i")).style.width=100*x.tokens/largest+"%";
-      for(const field of [fmt(mean,2),fmt(x.mean[1],2)+"–"+fmt(x.mean[2],2),"$"+fmt(price*mean,2),fmt(available/mean,1)])
+      const cost=structured(key)?"Unpriced":"$"+fmt(price*mean,2);
+      for(const field of [fmt(mean,2),fmt(x.mean[1],2)+"–"+fmt(x.mean[2],2),cost,fmt(available/mean,1)])
         row.insertCell().textContent=field;
     }
   }

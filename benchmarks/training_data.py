@@ -86,10 +86,10 @@ def chart(mixes):
     total = totals(rows)
     caption = " · ".join(f'{name} {rows[s]["characters"] / total["characters"]:.2%}'
                          for s, (name, _, _) in DATASETS.items())
-    figure = Chart(640, "Tokenizer training data by source",
+    figure = Chart(845, "Tokenizer training data by source",
                    f"65% Romanian mix. {caption}. Bars compare all three samples by character count.")
     label = figure.label
-    label(32, 44, "What trained the default tokenizer?", 27, INK, 700)
+    label(32, 44, "The shared 96k vocabulary of SuperBPE B and SuperBPE+ X", 27, INK, 700)
     label(32, 76, f'{total["characters"]:,} Unicode characters   /   {total["documents"]:,} whole documents',
           18, MUTED)
     label(367, 122, "Dataset", 16, MUTED, 600)
@@ -139,4 +139,19 @@ def chart(mixes):
                 x += w
     label(32, 619, f'FineMath supplied {maths["quota"]:.2%} of the default mix, {maths["ro70"]:.0%} '
           f'of the 70% mix and {maths["ro48"]:.2%} of the 47.5% mix.', 17, MUTED)
+    folds = read(ROOT / "reports/x2/data.json")["folds"]
+    figure.box(32, 646, 976, 1, "#ccd8de", 0)
+    label(32, 685, "SuperBPE+ X · learning endings and training the model", 22, INK, 700)
+    label(32, 715, f'Discovery and routing each use {folds["discovery"]["n"]:,} documents at 65 / 20 / 10 / 5% by document count.', 16, MUTED)
+    train = folds["training"]
+    label(32, 748, f'Mixed model trial · {train["n"]:,} windows · {train["bytes"]:,} UTF-8 bytes · shares below by byte count', 16, MUTED)
+    x = 32
+    for key, name, color in [("ro_web", "Romanian", PINE), ("en_edu", "English", BLUE),
+                             ("code", "Python", "#b35914"), ("maths", "Maths", "#794a9e")]:
+        share = train["source_bytes"][key] / train["bytes"]
+        w = 976 * share
+        figure.box(round(x, 2), 764, w, 28, color, 0)
+        label(round(x+w/2, 2), 784, f"{share:.0%}", 15, "#fff", 600, "middle")
+        label(round(x+w/2, 2), 817, name, 15, INK, 600, "middle")
+        x += w
     return figure.svg()

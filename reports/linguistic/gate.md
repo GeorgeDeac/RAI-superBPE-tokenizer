@@ -1,14 +1,18 @@
 # Curated gate
 
-[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](gate.json)
+[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](gate.json) · [X coverage](../x2/coverage.json) · [X packing and gate](x.json)
 
 Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
 
-**24 of 25 passed.** The curated check requires at least 20% fewer pooled tokens than each reference tokenizer, exact round trips, preserved Romanian diacritics and no emitted control IDs. This run covers Wikipedia, legal texts and books only. It makes no claim about web or English holdouts.
+One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
 
-Each cell gives the point reduction and a 95% paired interval from 1,000 document resamples. Only the point estimate enters the threshold test. Positive values mean fewer tokens.
+**24 of 25 flat tokenizers passed.** The curated check requires at least 20% fewer pooled tokens than each reference tokenizer, exact round trips, preserved Romanian diacritics and no emitted control IDs. This run covers Wikipedia, legal texts and books only. It makes no claim about web or English holdouts.
 
-| Tokenizer | Tokens | Llama 3 8B | Gemma 3 4B | EuroLLM 9B | Result |
+Each cell gives the point reduction and a 95% paired interval from 1,000 document resamples. Only the point estimate enters the threshold test. Positive values mean fewer positions.
+
+The flat-ID threshold does not apply to structured X (—). Its reductions compare sequence lengths against the same references using the same paired draws. The integrity checks below still apply, with reserved IDs checked in the base field.
+
+| Tokenizer | Positions | Llama 3 8B | Gemma 3 4B | EuroLLM 9B | Flat gate |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 41.45% [39.11%, 43.43%] | 35.58% [33.03%, 37.95%] | 35.58% [33.17%, 37.83%] | Pass |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 41.34% [39.10%, 43.39%] | 35.46% [33.07%, 37.54%] | 35.46% [33.22%, 37.45%] | Pass |
@@ -35,12 +39,16 @@ Each cell gives the point reduction and a 95% paired interval from 1,000 documen
 | BPE 96k · 47.5% Romanian · standard | 2,670,829 | 30.04% [28.10%, 31.78%] | 23.03% [20.90%, 25.16%] | 23.03% [21.01%, 25.06%] | Pass |
 | BPE 64k · 70% Romanian · standard | 2,751,987 | 27.91% [25.78%, 29.85%] | 20.69% [18.63%, 22.57%] | 20.69% [18.78%, 22.44%] | Pass |
 | BPE 64k · 47.5% Romanian · standard | 2,777,941 | 27.23% [25.17%, 29.04%] | 19.94% [17.71%, 22.20%] | 19.94% [17.82%, 22.10%] | **Fail** |
+| SuperBPE+ X | 2,058,032 | 46.09% [44.09%, 47.77%] | 40.69% [38.51%, 42.87%] | 40.69% [38.53%, 42.74%] | — |
+| SuperBPE+ X learned | 2,039,676 | 46.57% [44.58%, 48.20%] | 41.22% [39.05%, 43.40%] | 41.22% [39.09%, 43.26%] | — |
+| SuperBPE+ X adaptive | 2,048,338 | 46.34% [44.33%, 48.00%] | 40.97% [38.79%, 43.17%] | 40.97% [38.83%, 43.03%] | — |
+| SuperBPE+ X parallel | 2,048,338 | 46.34% [44.33%, 48.00%] | 40.97% [38.79%, 43.17%] | 40.97% [38.83%, 43.03%] | — |
 
 BPE 64k · 47.5% Romanian · standard failed. Below 20% reduction against Gemma 3 4B. Below 20% reduction against EuroLLM 9B.
 
 ## Domain checks
 
-Domain columns give characters per token. Errors count failed document round trips. Δ diacritics sums the absolute difference in letter counts by domain. The final column counts documents that emitted any control ID.
+Domain columns give characters per position. Errors count failed document round trips. Δ diacritics sums the absolute difference in letter counts by domain. The final column counts documents that emitted any control ID.
 
 | Tokenizer | Wikipedia | Legal | Books | Errors | Δ diacritics | Controls |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,12 +77,16 @@ Domain columns give characters per token. Errors count failed document round tri
 | BPE 96k · 47.5% Romanian · standard | 3.824 | 4.788 | 3.970 | 0 | 0 | 0 |
 | BPE 64k · 70% Romanian · standard | 3.700 | 4.648 | 3.881 | 0 | 0 | 0 |
 | BPE 64k · 47.5% Romanian · standard | 3.667 | 4.619 | 3.821 | 0 | 0 | 0 |
+| SuperBPE+ X | 4.971 | 6.209 | 5.135 | 0 | 0 | 0 |
+| SuperBPE+ X learned | 5.017 | 6.250 | 5.198 | 0 | 0 | 0 |
+| SuperBPE+ X adaptive | 4.992 | 6.224 | 5.185 | 0 | 0 | 0 |
+| SuperBPE+ X parallel | 4.992 | 6.224 | 5.185 | 0 | 0 | 0 |
 
 ## Layout sensitivity
 
-Runs of at least two spaces, tabs or nonbreaking spaces become one ordinary space. Newlines remain. The table gives pooled token reductions on those same documents, outside the gate decision.
+Runs of at least two spaces, tabs or nonbreaking spaces become one ordinary space. Newlines remain. The table gives pooled position reductions on those same documents, outside the gate decision.
 
-| Tokenizer | Collapsed tokens | Llama 3 8B | Gemma 3 4B | EuroLLM 9B |
+| Tokenizer | Collapsed positions | Llama 3 8B | Gemma 3 4B | EuroLLM 9B |
 | --- | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,195,082 | 41.91% | 35.47% | 35.13% |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,190,249 | 42.03% | 35.61% | 35.27% |
@@ -101,3 +113,7 @@ Runs of at least two spaces, tabs or nonbreaking spaces become one ordinary spac
 | BPE 96k · 47.5% Romanian · standard | 2,630,923 | 30.37% | 22.65% | 22.25% |
 | BPE 64k · 70% Romanian · standard | 2,701,874 | 28.49% | 20.57% | 20.15% |
 | BPE 64k · 47.5% Romanian · standard | 2,736,561 | 27.58% | 19.55% | 19.13% |
+| SuperBPE+ X | 2,018,483 | 46.58% | 40.66% | 40.35% |
+| SuperBPE+ X learned | 2,000,141 | 47.07% | 41.20% | 40.89% |
+| SuperBPE+ X adaptive | 2,008,799 | 46.84% | 40.94% | 40.64% |
+| SuperBPE+ X parallel | 2,008,799 | 46.84% | 40.94% | 40.64% |

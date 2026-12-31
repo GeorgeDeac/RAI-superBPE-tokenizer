@@ -10,6 +10,7 @@ BUDGETS = {"A": (64, 32), "B": (80, 16), "C": (88, 8)}
 SPLITS = {"baseline": "standard", "digits": "digits", "hyphen": "hyphens", "both": "digits + hyphens"}
 MIXES = {"quota": "65% Romanian", "ro70": "70% Romanian", "ro48": "47.5% Romanian"}
 RELEASE = "ro70-baseline"
+X_KEYS = ("x-fixed", "x-learned", "x-adaptive", "x-parallel")
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,10 @@ class Label:
 
 def _catalog():
     labels = {
+        "x-fixed": Label("SuperBPE+ X"),
+        "x-learned": Label("SuperBPE+ X learned"),
+        "x-adaptive": Label("SuperBPE+ X adaptive"),
+        "x-parallel": Label("SuperBPE+ X parallel"),
         "lab-bpe-32k-aug5": Label("Lab BPE 32,768", "5% stripped copies"),
         "lab-bpe-32k-noaug": Label("Lab BPE 32,768", "no augmentation"),
         "lab-bpe-64k-aug5": Label("Lab BPE 64,512", "5% stripped copies"),
@@ -77,6 +82,8 @@ def label_for(name: str) -> Label:
 
 def initialization(name: str) -> str:
     """Embedding initialization for a language-model run."""
+    if name in X_KEYS:
+        return "Structured"
     return "Composed" if name.endswith("-composed") else "Random"
 
 

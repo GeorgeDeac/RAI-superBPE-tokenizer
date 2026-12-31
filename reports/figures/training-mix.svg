@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="name description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="845" viewBox="0 0 1040 845" role="img" aria-labelledby="name description">
 <title id="name">Tokenizer training data by source</title><desc id="description">65% Romanian mix. FineWeb-2 35.62% · HPLT 2.0 29.38% · FineWeb-Edu 20.00% · CodeParrot-clean 10.00% · FineMath 5.00%. Bars compare all three samples by character count.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="640" rx="18" fill="#f4f7f9"/>
-<text x="32" y="44" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">What trained the default tokenizer?</text>
+<rect x="0" y="0" width="1040.00" height="845" rx="18" fill="#f4f7f9"/>
+<text x="32" y="44" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">The shared 96k vocabulary of SuperBPE B and SuperBPE+ X</text>
 <text x="32" y="76" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">1,998,021,121 Unicode characters   /   515,238 whole documents</text>
 <text x="367" y="122" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Dataset</text>
 <text x="782" y="122" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Characters</text>
@@ -107,4 +107,20 @@
 <rect x="982.09" y="554" width="25.91" height="31" rx="0" fill="#794a9e"/>
 </g>
 <text x="32" y="619" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">FineMath supplied 5.00% of the default mix, 0% of the 70% mix and 3.26% of the 47.5% mix.</text>
+<rect x="32" y="646" width="976.00" height="1" rx="0" fill="#ccd8de"/>
+<text x="32" y="685" text-anchor="start" font-size="22" font-weight="700" fill="#162f43">SuperBPE+ X · learning endings and training the model</text>
+<text x="32" y="715" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Discovery and routing each use 2,000 documents at 65 / 20 / 10 / 5% by document count.</text>
+<text x="32" y="748" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Mixed model trial · 4,096 windows · 1,556,480 UTF-8 bytes · shares below by byte count</text>
+<rect x="32" y="764" width="634.40" height="28" rx="0" fill="#087462"/>
+<text x="349.2" y="784" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">65%</text>
+<text x="349.2" y="817" text-anchor="middle" font-size="15" font-weight="600" fill="#162f43">Romanian</text>
+<rect x="666.4" y="764" width="195.20" height="28" rx="0" fill="#3466af"/>
+<text x="764.0" y="784" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">20%</text>
+<text x="764.0" y="817" text-anchor="middle" font-size="15" font-weight="600" fill="#162f43">English</text>
+<rect x="861.6" y="764" width="97.60" height="28" rx="0" fill="#b35914"/>
+<text x="910.4" y="784" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">10%</text>
+<text x="910.4" y="817" text-anchor="middle" font-size="15" font-weight="600" fill="#162f43">Python</text>
+<rect x="959.2" y="764" width="48.80" height="28" rx="0" fill="#794a9e"/>
+<text x="983.6" y="784" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">5%</text>
+<text x="983.6" y="817" text-anchor="middle" font-size="15" font-weight="600" fill="#162f43">Maths</text>
 </svg>

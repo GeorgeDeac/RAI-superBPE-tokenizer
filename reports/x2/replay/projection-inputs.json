@@ -1,0 +1,71 @@
+{
+  "cuda_sha256": "42e60e72a56033c598fa0a2c0dd3e427ad41b91c136b69ea8478350e1e8ac051",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.8.0+cu126",
+  "tokens_per_word": {
+    "ro70-both-BPE": {
+      "lab": 1.262,
+      "public": 1.5856124750257783
+    },
+    "ro70-both-A": {
+      "lab": 1.0575,
+      "public": 1.3985976338271655
+    },
+    "ro70-both-B": {
+      "lab": 1.0895,
+      "public": 1.400505011707203
+    },
+    "ro70-both-C": {
+      "lab": 1.1118,
+      "public": 1.4185389135690514
+    },
+    "ro70-baseline-BPE": {
+      "lab": 1.2812,
+      "public": 1.6566307612461286
+    },
+    "ro70-baseline-A": {
+      "lab": 1.0767,
+      "public": 1.4591091033887498
+    },
+    "ro70-baseline-B": {
+      "lab": 1.1086,
+      "public": 1.4626259484583277
+    },
+    "ro70-baseline-C": {
+      "lab": 1.1278,
+      "public": 1.4821519019755163
+    },
+    "quota-both-BPE": {
+      "lab": 1.2716,
+      "public": 1.5809495793963217
+    },
+    "quota-both-A": {
+      "lab": 1.0799,
+      "public": 1.3960376004511754
+    },
+    "quota-both-B": {
+      "lab": 1.0927,
+      "public": 1.4001871153938636
+    },
+    "quota-both-C": {
+      "lab": 1.1246,
+      "public": 1.4172473426928502
+    },
+    "quota-baseline-BPE": {
+      "lab": 1.2875,
+      "public": 1.6522901337850084
+    },
+    "quota-baseline-A": {
+      "lab": 1.0958,
+      "public": 1.4570174830481322
+    },
+    "quota-baseline-B": {
+      "lab": 1.1118,
+      "public": 1.4630231627123238
+    },
+    "quota-baseline-C": {
+      "lab": 1.1438,
+      "public": 1.4808678257078813
+    }
+  }
+}

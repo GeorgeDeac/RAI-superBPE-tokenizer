@@ -1,5 +1,7 @@
 # Using RAI SuperBPE with Transformers
 
+This guide uses ordinary token IDs. For four-field positions, follow the [SuperBPE+ X guide](x-hf.md).
+
 Use `RAISuperBPETokenizer` when your application expects a Hugging Face tokenizer. The adapter runs [the same two stages](../README.md#how-superbpe-works) as the [standalone API](runtime.md). It works with all 12 SuperBPE variants and new fits from `rai-train superbpe`.
 
 **Match the model to the tokenizer.** Both the original RAI BPE and SuperBPE B have 96,000 entries. Their IDs have different meanings. A checkpoint trained with the original BPE still needs that BPE. The [alignment option](runtime.md#encoding-and-decoding) preserves some IDs for migration, but the changed rows still need training.

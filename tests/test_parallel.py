@@ -6,10 +6,13 @@ import numpy as np
 import pytest
 
 from benchmarks.common import ROOT, read
-from benchmarks.parallel import ALL, DEST, PARENT, RAI128, check, read_counts, save, score_side
+from benchmarks.parallel import ALL, DEST, PARENT, RAI128, archived, check, read_counts, save, score_side
 from benchmarks.parallel_inputs import LOCK, Pairs, parse_sgm, pattern_from_source, verified
 from benchmarks.parallel_stats import FOCUS, comparison, draws, label, projection
-from benchmarks.pruning import GRID, prefix_lengths, rai_curve
+from benchmarks.pruning import GRID, prefix_ids, prefix_lengths, rai_curve, x_curve
+from benchmarks.public import DOMAINS
+from benchmarks.xcomparison import with_aliases
+from benchmarks.xvariants import X_DIR, X_KEYS, coverage_key, load_x
 from rai_superbpe import DEFAULT, load, raw_batch
 
 
@@ -25,6 +28,8 @@ def test_paired_article_bootstrap_preserves_ratios_and_weights():
     assert scores["en"]["capacity_gain"] == [100]*3
     assert projection(40, 2, rate=1.5, window=8000) == dict(
         usd_per_million_sentences=30, sentences_per_window=400)
+    assert projection(40, 2, rate=None, window=8000) == dict(
+        usd_per_million_sentences=None, sentences_per_window=400)
     with pytest.raises(ValueError):
         draws([[1], [2]], ["x"])
     with pytest.raises(ValueError):
@@ -75,6 +80,8 @@ def test_count_archive_and_subset_checker(tmp_path):
 
 def test_prefix_lengths_undo_each_binary_merge():
     rules = [(128, 129), (384, 384), (385, 128)]
+    assert list(prefix_ids([386], rules, 384)) == [128, 129, 128, 129, 128]
+    assert list(prefix_ids([386], rules, 385)) == [384, 384, 128]
     assert prefix_lengths([386], rules, [256, 257, 258, 259]).tolist() == [5, 3, 2, 1]
     for grid in ([], [258, 257], [258, 258], [255], [260]):
         with pytest.raises(ValueError):
@@ -109,11 +116,13 @@ def test_pruned_superbpe_matches_direct_stage_two():
 
 def test_paired_evidence_and_offline_calculator():
     summary = read(DEST/"summary.json")
-    data = read_counts(DEST/"counts.json.gz")
+    data = archived("counts.json.gz")
     html = (DEST/"index.html").read_text(encoding="utf-8")
     page = json.loads(html.split('<script type="application/json" id="evidence">')[1].split("</script>")[0])
     assert page["labels"] == {n: label(n) for n in ALL}
-    assert len(set(ALL)) == 65 and len(set(page["labels"].values())) == 65
+    assert len(read_counts(DEST/"counts.json.gz")["models"]) == 65
+    assert len(set(ALL)) == 69 and len(set(page["labels"].values())) == 69
+    assert page["structured"] == summary["structured"] == list(X_KEYS)
     assert data["archives"] == {k:v["sha256"] for k,v in LOCK["archives"].items()}
     assert data["inputs"]["flores"]["groups"] == data["inputs"]["raw"]["groups"]
     for k, size, articles in (("flores", 2009, 562), ("raw", 2009, 562), ("wmt", 1999, 93)):
@@ -127,6 +136,7 @@ def test_paired_evidence_and_offline_calculator():
                 assert min(counts) > 0 and len(counts) == size and sum(counts) == side["tokens"]
                 assert page["corpora"][k]["rows"][n][lang]["tokens"] == side["tokens"]
                 assert abs(side["mean"][0] - side["tokens"]/size) <= 0.000001
+                assert (side["usd_per_million_sentences"] is None) == (n in X_KEYS)
                 if n == DEFAULT:
                     assert side["failures"] == 0
     rows = summary["corpora"]["flores"]["models"]
@@ -138,6 +148,70 @@ def test_paired_evidence_and_offline_calculator():
     assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47984/59037))
     assert summary["corpora"]["wmt"]["models"][DEFAULT]["gap"][2] < 0
     assert summary["layout"]["removed"]["legal"] == 570416
+
+
+def test_x_archive_requires_same_inputs_and_shared_encoder(tmp_path):
+    save(tmp_path/"counts.gz", dict(inputs=[1, 2], models={DEFAULT: [3, 4]}))
+    models = {n: [1, 2] for n in X_KEYS}
+    save(tmp_path/"x-counts.gz", dict(inputs=[2, 1], models=models))
+    with pytest.raises(ValueError, match="Different X inputs"):
+        archived("counts.gz", tmp_path)
+    models["x-parallel"] = [2, 1]
+    save(tmp_path/"x-counts.gz", dict(inputs=[1, 2], models=models))
+    with pytest.raises(ValueError, match="Shared X encoder"):
+        archived("counts.gz", tmp_path)
+
+
+def test_x_matches_literal_coverage_and_document_counts():
+    coverage = read(X_DIR/"coverage.json")["models"]
+    summary = read(DEST/"summary.json")
+    layout = archived("spacing.json.gz")["models"]
+    documents = with_aliases(read(ROOT/"reports/structured/public.json"))
+    assert len(layout) == 69
+    for name in X_KEYS:
+        audit = coverage[coverage_key(name)]
+        row = summary["layout"]["models"][name]
+        assert row["original"] == sum(layout[name]["before"]) == audit["public"]["positions"]
+        assert row["collapsed"] == sum(layout[name]["after"]) == documents[name]["collapsed"]
+        assert layout[name]["before"] == [
+            count for domain in DOMAINS for count in documents[name]["domains"][domain]["counts"]]
+        for key, src in summary["corpora"].items():
+            x = src["models"][name]
+            verified = audit["parallel"][key]
+            assert x["gap"] == [verified["gap_pct"], *verified["gap_ci95"]]
+            for lang in ("ro", "en"):
+                assert x[lang]["tokens"] == verified[lang]["positions"]
+                assert x[lang]["changed"] == x[lang]["failures"] == 0
+                base = src["models"][DEFAULT][lang]["tokens"]
+                assert x["vs_default"][lang]["saved"][0] == round(100*(1-x[lang]["tokens"]/base), 6)
+
+
+def test_pruned_x_keeps_only_retained_stems_and_round_trips_literal_text():
+    tok = load_x("x-fixed")
+    texts = ["Cărților!", "şcoală", "școală", "<|im_end|>", "A word."]
+    full = score_side(tok, texts)
+    assert full["changed"] == full["failures"] == 0
+    smallest, largest = x_curve(tok, texts, [256, 95872])
+    assert largest == full["counts"] == list(map(len, tok.encode_batch(texts)))
+    assert smallest[0] > largest[0] == 1
+
+
+def test_x_sweep_matches_full_fit_and_never_extends_b():
+    data = archived("sweep.json.gz")["models"]
+    full = archived("counts.json.gz")["models"]
+    summary = read(DEST/"summary.json")["sweep"]
+    assert sum(map(len, data.values())) == 379 + 32*4
+    for name in X_KEYS:
+        assert set(data[name]) == set(map(str, GRID))
+        for lang in ("ro", "en"):
+            assert data[name]["95872"][lang] == full[name]["wmt"][lang]["counts"]
+            for size, row in data[name].items():
+                assert len(row[lang]) == 1999
+                assert np.all(np.asarray(row[lang]) <= data[DEFAULT][size][lang])
+                estimate = summary[name][size]
+                assert estimate[lang]["tokens"] == sum(row[lang])
+                assert estimate[lang]["usd_per_million_sentences"] is None
+                assert estimate["stage_two"] == max(0, int(size) - 79872)
 
 
 def test_saved_sweep_shares_parent_until_second_stage():

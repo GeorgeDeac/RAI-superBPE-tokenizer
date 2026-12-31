@@ -1,24 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="256" viewBox="0 0 1040 256" role="img" aria-labelledby="name description">
-<title id="name">SuperBPE B · 65% Romanian · digits + hyphens · CPU encoding</title><desc id="description">80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="462" viewBox="0 0 1040 462" role="img" aria-labelledby="name description">
+<title id="name">CPU encoding · SuperBPE B and structured X</title><desc id="description">Decimal MB/s over the same mixed sample with and without Cython for B.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="256" rx="18" fill="#f4f7f9"/>
-<text x="30" y="43" text-anchor="start" font-size="24" font-weight="700" fill="#162f43">SuperBPE B · 65% Romanian · digits + hyphens · CPU encoding</text>
-<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method</text>
+<rect x="0" y="0" width="1040.00" height="462" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="24" font-weight="700" fill="#162f43">CPU encoding · SuperBPE B and structured X</text>
 <text x="1008" y="41" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">MB/s ↑</text>
-<text x="30" y="114" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">SuperBPE with offsets</text>
-<rect x="316" y="98" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="98" width="347.87" height="19" rx="4" fill="#4b6477"/>
-<text x="1006" y="114" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3.52</text>
-<text x="30" y="151" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Portable</text>
-<rect x="316" y="135" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="135" width="404.99" height="19" rx="4" fill="#3466af"/>
-<text x="1006" y="151" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">4.10</text>
-<text x="30" y="188" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Cython</text>
-<rect x="316" y="172" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="172" width="488.43" height="19" rx="4" fill="#087462"/>
-<text x="1006" y="188" text-anchor="end" font-size="18" font-weight="700" fill="#087462">4.95</text>
-<text x="30" y="225" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Cython · normalized input</text>
-<rect x="316" y="209" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="209" width="560.00" height="19" rx="4" fill="#a55a0c"/>
-<text x="1006" y="225" text-anchor="end" font-size="18" font-weight="700" fill="#a55a0c">5.67</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">1.94 MB · six workers · five repetitions · X packs fields in Python on both paths</text>
+<text x="310" y="115" text-anchor="start" font-size="17" font-weight="600" fill="#4b6477">Portable</text>
+<text x="684" y="115" text-anchor="start" font-size="17" font-weight="600" fill="#4b6477">Cython for B</text>
+<text x="30" y="157" text-anchor="start" font-size="17" font-weight="650" fill="#087462">SuperBPE B</text>
+<rect x="310" y="141" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="310" y="141" width="190.29" height="18" rx="4" fill="#087462"/>
+<text x="630" y="157" text-anchor="end" font-size="18" font-weight="700" fill="#087462">3.93</text>
+<rect x="684" y="141" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="684" y="141" width="217.91" height="18" rx="4" fill="#087462"/>
+<text x="1004" y="157" text-anchor="end" font-size="18" font-weight="700" fill="#087462">4.51</text>
+<text x="30" y="199" text-anchor="start" font-size="17" font-weight="650" fill="#79439c">SuperBPE+ X</text>
+<rect x="310" y="183" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="310" y="183" width="46.64" height="18" rx="4" fill="#79439c"/>
+<text x="630" y="199" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">0.96</text>
+<rect x="684" y="183" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="684" y="183" width="45.52" height="18" rx="4" fill="#79439c"/>
+<text x="1004" y="199" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">0.94</text>
+<text x="30" y="241" text-anchor="start" font-size="17" font-weight="650" fill="#79439c">SuperBPE+ X learned</text>
+<rect x="310" y="225" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="310" y="225" width="50.25" height="18" rx="4" fill="#79439c"/>
+<text x="630" y="241" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">1.04</text>
+<rect x="684" y="225" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="684" y="225" width="57.56" height="18" rx="4" fill="#79439c"/>
+<text x="1004" y="241" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">1.19</text>
+<text x="30" y="283" text-anchor="start" font-size="17" font-weight="650" fill="#79439c">SuperBPE+ X adaptive</text>
+<rect x="310" y="267" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="310" y="267" width="44.83" height="18" rx="4" fill="#79439c"/>
+<text x="630" y="283" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">0.93</text>
+<rect x="684" y="267" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="684" y="267" width="47.93" height="18" rx="4" fill="#79439c"/>
+<text x="1004" y="283" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">0.99</text>
+<text x="30" y="325" text-anchor="start" font-size="17" font-weight="650" fill="#79439c">SuperBPE+ X parallel</text>
+<rect x="310" y="309" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="310" y="309" width="44.83" height="18" rx="4" fill="#79439c"/>
+<text x="630" y="325" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">0.93</text>
+<rect x="684" y="309" width="250.00" height="18" rx="4" fill="#e0e8ed"/>
+<rect x="684" y="309" width="47.93" height="18" rx="4" fill="#79439c"/>
+<text x="1004" y="325" text-anchor="end" font-size="18" font-weight="700" fill="#79439c">0.99</text>
+<rect x="30" y="355" width="977.00" height="1" rx="0" fill="#ccd8de"/>
+<text x="30" y="390" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE B controls</text>
+<text x="310" y="390" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">With offsets   3.39 MB/s</text>
+<text x="684" y="390" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Already normalized   5.17 MB/s</text>
+<text x="30" y="430" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Adaptive and parallel share one encoder. The output head only affects model execution.</text>
 </svg>

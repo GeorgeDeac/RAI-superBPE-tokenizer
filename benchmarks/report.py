@@ -8,17 +8,19 @@ from pathlib import Path
 from rai_superbpe import DEFAULT, EXTERNAL, available, display_name
 from rai_superbpe.names import RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
-from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
+from .figures import bars, encoding_speed, quality, segments, BLUE, PINE, PLUM, MUTED
 from . import linguistic_report, parallel_report, training_data
 from .parallel_inputs import REFS
 from .parallel_stats import PARENT, RAI128, label
+from .xcomparison import DEST, with_aliases
+from .xvariants import X_KEYS, X_DIR, coverage_key
 from .public import DOMAINS, EXTRA, PATCH, paired
 
 REPORTS = ROOT / "reports"
 FROZEN = RELEASE
 A = "quota-both-A"
 C = "quota-both-C"
-SHORT = [A, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
+SHORT = [*X_KEYS, A, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
          "bpe-64k-ro70", "neurograf-80k", "rai-300m-bpe-32k",
          "eurollm-9b", "gemma-3-4b-pt", "llama-3-8b", "qwen3-152k",
          "mistral-tekken-131k", "salamandra-2b-256k"]
@@ -26,6 +28,7 @@ SHORT = [A, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
 
 COMPARISON = (
     f"The package loads **{display_name(DEFAULT)}** by default. "
+    "One model position holds a token ID in the flat models or four fields in [SuperBPE+ X](../README.md#what-x-costs-in-training-and-inference). "
     f"The released RAI reference is **{display_name(RELEASE)}**. "
     "[Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)"
 )
@@ -36,15 +39,38 @@ def table(header, rows, *, left=1):
         header, ["---"] * left + ["---:"] * (len(header) - left), *rows])
 
 
+def matched_proxy():
+    flat = read(REPORTS / "experiment/proxy.json")
+    x = read(DEST / "proxy.json")
+    if (flat["inputs"] != x["inputs"] or x["pool"] != "public_web"
+            or set(x["models"]) != set(X_KEYS) or len(flat["models"]) != 22):
+        raise ValueError("Mismatched language-model evaluation")
+    return {**flat["models"], **x["models"]}
+
+
 def metric_rows(snapshot):
     g2, ud, cpu = [read(REPORTS / (s + ".json"))["models"] for s in (
-        "linguistic/g2", "linguistic/syntax", "throughput")]
+        "linguistic/g2", "linguistic/syntax", "structured/throughput")]
     experiments = read(REPORTS / "experiment/summary.json")
     questions = read(REPORTS / "rai108.json")["models"]
-    rows, models = {}, snapshot["models"]
+    rows, models = {}, snapshot["models"].copy()
     expected = set(available()) | set(EXTRA) | set(EXTERNAL) | {PATCH}
-    if not expected == set(models) == set(g2) == set(ud) == set(cpu) == set(questions):
+    if (not expected == set(models) == set(g2) == set(ud) == set(questions)
+            or (expected | set(X_KEYS)) != set(cpu)):
         raise ValueError("Inconsistent tokenizer rosters")
+    structured = read(DEST / "public.json")
+    coverage = read(X_DIR / "coverage.json")["models"]
+    if structured["corpus"] != snapshot["corpus"] or set(with_aliases(structured)) != set(X_KEYS):
+        raise ValueError("Mismatched X document counts")
+    for key, row in with_aliases(structured).items():
+        source = coverage[coverage_key(key)]
+        for domain, result in row["domains"].items():
+            if (source["domains"][domain]["ids_sha256"] != result["ids_sha256"]
+                    or sum(result["counts"]) != source["domains"][domain]["positions"]):
+                raise ValueError(f"{key} encoding differs on {domain}")
+        models[key], g2[key], ud[key] = row, source["g2"], source["syntax"]
+        questions[key] = {d: {"tokens": source["domains"][d]["positions"]}
+                          for d in ("rai108", "rai108_plain")}
     words, nbytes = (sum(r[k] for r in snapshot["corpus"].values()) for k in ("words", "bytes"))
     for name in sorted(models, key=lambda n: (models[n]["tokens"], n)):
         r, g, u, c = models[name], g2[name], ud[name], cpu[name]
@@ -61,9 +87,9 @@ def metric_rows(snapshot):
                         raise ValueError(f"ID drift for {name} on {domain}")
         rows[name] = dict(
             label=display_name(name), kind=r["kind"],
-            group=("SuperBPE" if r["kind"] == "SuperBPE" else "Historical" if name in EXTRA else
+            group=(r["kind"] if r["kind"] in ("SuperBPE", "SuperBPE+ X") else "Historical" if name in EXTRA else
                    "External" if name in EXTERNAL or name == PATCH else "RAI BPE"),
-            vocab=r["vocab"], active=r["active"], tokens=r["tokens"], failures=r["failures"],
+            vocab=r["vocab"], active=r["active"], distinct=r.get("distinct_tuples", r["active"]), tokens=r["tokens"], failures=r["failures"],
             **{d: r["domains"][d]["tokens"] for d in DOMAINS},
             collapsed=r["collapsed"], fertility=r["tokens"]/words, bpt=nbytes/r["tokens"],
             window=256*words/r["tokens"], triples=r["triples"],
@@ -72,7 +98,8 @@ def metric_rows(snapshot):
             cedilla=g["cedilla_exact_id_match_pct"], clitics=g["in_sentence"]["clitics_tok_per_form"],
             inflections=g["in_sentence"]["inflection_tok_per_form"], syntax=u["tokens"],
             p99=u["overall"]["p99"], encode=c["encode_MBps"], decode=c["decode_MBps"],
-            vs_release=100*(1-r["tokens"]/models[FROZEN]["tokens"]), default_vs_row=paired(models[DEFAULT], r))
+            vs_release=100*(1-r["tokens"]/models[FROZEN]["tokens"]),
+            default_vs_row=paired(models[DEFAULT], r), learned_vs_row=paired(models["x-learned"], r))
     return rows
 
 
@@ -81,41 +108,48 @@ def leaderboard(rows, names):
     for name in names:
         d = rows[name]
         label = d["label"]
-        if name in (DEFAULT, A):
+        if name in (DEFAULT, A, "x-learned"):
             label = f"**{label}**"
         data.append([label, f"{d['vocab']:,}", f"{d['tokens']:,}", f"{d['fertility']:.3f}",
                      f"{d['bpt']:.2f}", f"{d['window']:.1f}", f"{d['g2']:.3f}", d["p99"],
                      f"{d['vs_release']:+.2f}%", d["failures"]])
-    return table(["Tokenizer", "Vocab", "Public IDs ↓", "IDs/word ↓", "B/ID ↑", "W256 ↑",
+    return table(["Tokenizer", "Base vocab", "Positions ↓", "Pos/word ↓", "Bytes/pos ↑", "W256 ↑",
                   "G2 ↓", "P99 ↓", "Saved", "Lossy docs"], data)
 
 
+def savings(rows, field):
+    return table(["Reference tokenizer", "Saved", "95% interval", "Shorter", "Tie", "Longer"],
+                 [[display_name(k), f"{p['savings_pct']:+.2f}%", " to ".join(f"{n:+.2f}%" for n in p["ci95"]),
+                   p["shorter"], p["same"], p["longer"]]
+                  for k, p in ((n, v[field]) for n, v in rows.items())])
+
+
 def extended(rows):
-    contents = ["# Matched Romanian evaluation", COMPARISON, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.""",
+    contents = ["# Matched Romanian evaluation", COMPARISON,
+                """Every row uses the same documents, spacing and RAI normalization. One position holds a token ID or, for X, a base ID plus ending, shape and punctuation. Base vocabulary excludes those three extra fields. X adaptive and parallel share segmentation and CPU measurements. W256 estimates words per 256 positions. P99 measures dependency distance in positions on Romanian RRT. G2 is positions per word across 704 words. Saved compares positions with the released BPE reference. A lossy document failed exact decoding against its normalized input.""",
                 leaderboard(rows, rows),
                 "## Layout sensitivity and coverage",
-                """Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces by one ASCII space. Active counts distinct IDs on the original documents. Triples counts standalone ASCII strings `000`–`999` encoded as one ID.""",
-                table(["Tokenizer", "Wiki", "Books", "Legal", "Collapsed", "Active", "Triples", "UD tokens"],
-                      [[display_name(k), *[f"{v[t]:,}" for t in (*DOMAINS, "collapsed", "active", "triples", "syntax")]]
+                """Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces by one ASCII space. Active counts distinct base IDs. Distinct also includes modifiers for X. Triples counts standalone ASCII strings `000`–`999` encoded in one position.""",
+                table(["Tokenizer", "Wiki", "Books", "Legal", "Collapsed", "Active", "Distinct", "Triples", "UD positions"],
+                      [[display_name(k), *[f"{v[t]:,}" for t in (*DOMAINS, "collapsed", "active", "distinct", "triples", "syntax")]]
                        for k, v in rows.items()]),
                 "## RAI108 and Romanian spelling",
                 """The first two columns compare 108 passage and question pairs before and after removing diacritics. G2 stripped shows the percent change on a different 24-paragraph sample. Cedilla gives exact ID agreement for the G2 legacy spellings. [RAI108 counts](rai108.json) · [G2 details](linguistic/g2.md#spelling)""",
                 table(["Tokenizer", "RAI108", "Stripped", "G2 stripped", "Cedilla", "Clitics", "Inflections"],
                       [[display_name(k), v["rai108"], v["plain108"], f"{v['stripped']:+.2f}%", f"{v['cedilla']:.1f}%",
                         f"{v['clitics']:.2f}", f"{v['inflections']:.2f}"] for k, v in rows.items()]),
+                "## Paired savings for SuperBPE+ X learned",
+                """Savings equal `100 × (1 − candidate positions / reference positions)`. Positive values mean the candidate used fewer positions. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the candidate’s length relative to that reference. These intervals describe document variation only.""",
+                savings(rows, "learned_vs_row"),
                 "## Paired savings for the default SuperBPE B",
-                f"""The candidate is **{display_name(DEFAULT)}**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.""",
-                table(["Reference tokenizer", "Saved", "95% interval", "Shorter", "Tie", "Longer"],
-                      [[display_name(k), f"{p['savings_pct']:+.2f}%", " to ".join(f"{n:+.2f}%" for n in p["ci95"]),
-                        p["shorter"], p["same"], p["longer"]]
-                       for k, p in ((n, v["default_vs_row"]) for n, v in rows.items())]),
+                savings(rows, "default_vs_row"),
                 "## CPU throughput",
-                """Decimal MB/s of original UTF-8 input. Warm-up followed by five repetitions in each direction on one mixed batch. Each method uses a fresh tokenizer instance per configuration. Timing excludes loading and includes materializing all outputs. Serialization, model inference and concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. See [measurements](throughput.json) and [protocol](../docs/evaluation.md).""",
+                """Decimal MB/s of original UTF-8 input. Warm-up followed by five repetitions in each direction on one mixed batch. Each method uses a fresh tokenizer instance per configuration. Timing excludes loading and includes materializing all outputs. Serialization, model inference and concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. See [measurements](structured/throughput.json) and [protocol](../docs/evaluation.md).""",
                 table(["Tokenizer", "Backend", "Encode MB/s ↑", "Decode MB/s ↑", "Lossy sample docs"],
                       [[display_name(k), v["backend"], f"{v['encode_MBps']:.2f}", f"{v['decode_MBps']:.2f}",
                         v["roundtrip_failures"]] for k, v in sorted(
-                            read(REPORTS/"throughput.json")["models"].items(), key=lambda p:-p[1]["encode_MBps"])]),
-                "[G2 and UD breakdown](linguistic/README.md) · [Raw public evidence](public.json) · [All joined metrics](metrics.json)"]
+                            read(DEST/"throughput.json")["models"].items(), key=lambda p:-p[1]["encode_MBps"])]),
+                "[G2 and UD breakdown](linguistic/README.md) · [Flat counts](public.json) · [X counts](structured/public.json) · [X probes](x2/coverage.json) · [All joined metrics](metrics.json)"]
     return "\n\n".join(contents)
 
 
@@ -130,7 +164,7 @@ def ranked(counts):
 
 def ranked_title(key, failures):
     title = label(key)
-    if key == DEFAULT:
+    if key in (DEFAULT, "x-learned"):
         title = f"**{title}**"
     return title + (" †" if failures else "")
 
@@ -146,11 +180,11 @@ def readme_tables(rows, parallel, corpus):
             or any(counts[k] != r["tokens"] for k, r in rows.items())):
         raise ValueError("Inconsistent inputs for the README leaderboards")
     words = sum(d["words"] for d in corpus.values())
-    highlights = {A, DEFAULT, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
+    highlights = {*X_KEYS, A, DEFAULT, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
                   PARENT, RAI128, RELEASE, "bpe-64k-ro70", "neurograf-80k",
                   "rai-300m-bpe-32k", "o200k", "gemma4", "eurollm-9b", "mistral-tekken-131k",
                   "deepseek", "llama-3-8b", "qwen3-152k"}
-    header = ["Rank", "Tokenizer", "Tokens ↓", "Tokens / word", "vs RAI 96k"]
+    header = ["Rank", "Tokenizer", "Positions ↓", "Positions / word", "vs RAI 96k"]
     documents = {}
     for key, rank in ranked(counts):
         total = counts[key]
@@ -173,7 +207,7 @@ def readme_tables(rows, parallel, corpus):
 
 def loss_table(proxy):
     header = ["Tokenizer", "Embeddings", "Seed 42", "Seed 73", "Mean BPB ↓",
-              "Stripped", "Δ vs released", "Training IDs"]
+              "Stripped", "Δ vs released", "Training positions"]
     keys = sorted(proxy, key=lambda k: proxy[k]["mean_bpb"])
     rows = []
     for key in keys:
@@ -187,14 +221,16 @@ def loss_table(proxy):
     return table(header, rows)
 
 
-def experiments():
+def experiments(rows):
     stats = read(REPORTS/"experiment/summary.json")
-    proxy = read(REPORTS/"experiment/proxy.json")["models"]
+    proxy = matched_proxy()
     matrix = []
     for k, v in stats.items():
         name = k.removesuffix("-BPE")
         matrix.append([display_name(name)] + [f"{v['domains'][d]:,}" if d in v["domains"] else "—"
                                          for d in ("public", "web", "en", "code", "maths", "rai108", "rai108_plain")])
+    coverage = read(X_DIR / "coverage.json")["models"]
+    runtime = with_aliases(read(DEST / "runtime.json"))
     timing, effects = [], []
     for k, v in stats.items():
         if "speed" not in v:
@@ -206,60 +242,77 @@ def experiments():
         effects.append([display_name(k), f"{parent['savings_pct']:.2f}%", "–".join(f"{n:.2f}" for n in parent["ci95"]),
                         parent["longer"], v["digits"]["3"]["single"], v["prompts"]["word"]["changed"],
                         f"{v['used_tail']:,}", f"{v['savings_multiword_share']:.1%}"])
+    structured = with_aliases(read(DEST / "public.json"))
+    bpe = read(REPORTS / "public.json")["models"][PARENT]
+    matched = []
+    for key in (DEFAULT, *X_KEYS):
+        sample = runtime[key]
+        speed, stream = sample["timing"], sample["stream"]
+        if key == DEFAULT:
+            reuse = stats[key]["verification"]["streaming"]["reused_pct"]
+        else:
+            rec = coverage[coverage_key(key)]
+            counts = [rec["domains"][d]["positions"] for d in ("web", "en", "code", "maths", "rai108", "rai108_plain")]
+            matrix.append([display_name(key), f"{rows[key]['tokens']:,}", *(f"{v:,}" for v in counts)])
+            parent = paired(structured[key], bpe)
+            effects.append([display_name(key), f"{parent['savings_pct']:.2f}%",
+                            "–".join(f"{n:.2f}" for n in parent["ci95"]), parent["longer"], rows[key]["triples"],
+                            rec["prompts"]["word"]["changed"], "—", "—"])
+            reuse = rec["prompts"]["extended"]["reused_pct"]
+        matched.append([display_name(key), *(f"{speed['encode_MBps'][m]:.2f}" for m in ("portable", "current")),
+                        f"{speed['decode_MBps']['current']:.2f}", f"{stream['speedup']:.2f}×", f"{reuse:.3f}%"])
     parts = ["# SuperBPE experiment record", COMPARISON,
-             """The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.""",
+             """The archived experiment extends beyond the three public corpora. Each column gives pooled position counts. A position is one token ID or one four-field X tuple. Lower is shorter. X adaptive and parallel share an encoder. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.""",
              table(["Tokenizer", "Public", "Web", "English", "Code", "Maths", "RAI108", "Stripped"], matrix),
              "## What stage two changes",
-             """Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.""",
+             """Savings compare each configuration against its own 96k BPE. X starts from B, so the X rows include both stages and the structured extension. The last two columns describe flat merges only. [X field usage and savings over B](x2/README.md). Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.""",
              table(["Tokenizer", "Saved", "95% interval (%)", "Longer", "Triples", "Changed / 500", "Tail used", "Phrase share"], effects),
              "## CPU and cache behavior",
+             """The [matched sample](structured/runtime.json) compares B and X on the same 1.94 MB batch with six workers. The accelerated path uses Cython for B and Python for X packing. Decode uses that path. Append measures the speedup for extending 512 prompts by 80 characters. Reuse measures unchanged positions on 14,633 continuations. Adaptive and parallel share CPU work. [All 60 on 90 documents](comparison.md#cpu-throughput).""",
+             table(["Tokenizer", "Portable MB/s", "Accelerated MB/s", "Decode MB/s", "Append", "Reuse"], matched),
+             "### Earlier flat implementation study",
              """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.""",
              table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Reuse"], timing),
              "## Language-model screen",
-             """The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
-             "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",
+             """The chart ranks 26 configurations by mean bits per UTF-8 byte (BPB). Lower is better. Both seeds saw the same 4,096 FineWeb-2 windows and 256 updates. [Sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). Four rows use BPE, twelve use SuperBPE and six repeat SuperBPE with composed initial embeddings. The four X models add 17,442 parameters and score all four fields jointly. Training positions and padding vary. See the [matched protocol](../docs/benchmarks.md#equal-byte-language-model-proxy). The separate [mixed-domain trials](x2/README.md) use different windows and budgets.""",
+             "![Two seeds per BPE, SuperBPE and SuperBPE+ X configuration](figures/quality.svg)",
              loss_table(proxy),
-             """[Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 model results](experiment/proxy.json) · [Reproduction](../docs/benchmarks.md)"""]
+             """[Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 flat runs](experiment/proxy.json) · [8 X runs](structured/proxy.json) · [Reproduction](../docs/benchmarks.md)"""]
     return "\n\n".join(parts)
 
 
 def figures(rows):
     focused = sorted(SHORT, key=lambda n: rows[n]["tokens"])
-    prompt = read(REPORTS / "experiment/summary.json")[DEFAULT]["speed"]["encode"]
+    runtime = with_aliases(read(DEST / "runtime.json"))
     def bar_group(names, key):
-        return [(label_for(n), rows[n][key], PINE if rows[n]["group"] == "SuperBPE" else
+        return [(label_for(n), rows[n][key], PLUM if n in X_KEYS else PINE if rows[n]["group"] == "SuperBPE" else
                  BLUE if rows[n]["group"] == "RAI BPE" else MUTED) for n in names]
     return {
         "segmentation": segments(),
         "public": bars("Romanian text at its original spacing",
                        "3,126 complete documents · 1,601,151 whitespace words · selected configurations",
-                       bar_group(focused, "tokens"), ",", "Token count ↓"),
+                       bar_group(focused, "tokens"), ",", "Positions ↓"),
         "layout": bars("After collapsing repeated horizontal spaces",
                        "Same 3,126 documents · runs of spaces, tabs and NBSP reduced to one space",
                        bar_group(sorted(focused, key=lambda n: rows[n]["collapsed"]), "collapsed"),
-                       ",", "Token count ↓"),
+                       ",", "Positions ↓"),
         "g2": bars("G2 · four Romanian registers", "24 paragraphs · 704 words · content only",
                    bar_group(sorted([*focused, "ro70-both-A"], key=lambda n: rows[n]["g2"]), "g2"),
-                   ".3f", "IDs per word ↓"),
+                   ".3f", "Positions / word ↓"),
         "ud": bars("Romanian RRT · syntactic distance",
                    "99th percentile of dependency distances · a proxy for local coverage",
-                   bar_group(sorted([*focused, "ro70-both-A"], key=lambda n: rows[n]["p99"]), "p99"), ".0f", "Tokens ↓"),
-        "runtime": bars(f"{display_name(DEFAULT)} · CPU encoding",
-                        "80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method",
-                        [(name, prompt[k], color) for k, name, color in [
-                            ("original", "SuperBPE with offsets", MUTED), ("portable", "Portable", BLUE),
-                            ("current", "Cython", PINE), ("normalized", "Cython · normalized input", GOLD)]],
-                        ".2f", "MB/s ↑"),
-        "quality": quality(read(REPORTS / "experiment/proxy.json")["models"]),
+                   bar_group(sorted([*focused, "ro70-both-A"], key=lambda n: rows[n]["p99"]), "p99"), ".0f", "Positions ↓"),
+        "runtime": encoding_speed(runtime),
+        "quality": quality(matched_proxy()),
     }
 
 
 def model_index(rows):
-    proxy = read(REPORTS / "experiment/proxy.json")["models"]
+    proxy = matched_proxy()
     return "\n\n".join([
         "# Tokenizer names and stable IDs",
         "Use the ID column for commands, artifact paths and saved JSON keys. "
-        "The 25 package entries load with `load(id)`. Historical controls live in `data/controls`. "
+        "The 25 package entries load with `load(id)`. Load the X configurations from this checkout with `benchmarks.xvariants.load_x(id)`. Historical controls live in `data/controls`. "
         "See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.",
         "The BPE reference and the SuperBPE default are different tokenizers. "
         f"**{display_name(RELEASE)}** is the reference for savings. "
@@ -270,14 +323,14 @@ def model_index(rows):
             for k, v in rows.items()
         ]),
         "## Additional paired references",
-        "These nine references expand the 56-row document study to [65 bilingual configurations](../reports/parallel/README.md). "
+        "These nine references expand the 60-row document study to [69 bilingual configurations](../reports/parallel/README.md). "
         "Use these IDs with `python -m benchmarks.parallel --models`. "
         "See the [source lock](../data/parallel.json) for exact revisions.",
         table(["Tokenizer", "Stable ID"], [[v["name"], f"`{k}`"] for k, v in REFS.items()]),
         "## Language-model run keys",
         "[The loss chart](../reports/experiments.md#language-model-screen) separates the tokenizer from the embedding initialization. "
         "Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` "
-        "to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. "
+        "to six runs that change the embedding initialization. X uses separate base and modifier embeddings. Use the plain tokenizer ID for encoding. "
         "The released BPE also accepts `bpe-96k-ro70`.",
         table(["Tokenizer", "Embeddings", "Archived key"], [
             [label_for(k).text, initialization(k), f"`{k}`"] for k in proxy
@@ -317,7 +370,7 @@ def render():
             guide: training, REPORTS / "figures/training-mix.svg": training_data.chart(sources["mixes"]),
             ROOT / "docs/model-index.md": model_index(rows),
             ROOT / "README.md": readme, REPORTS / "metrics.json": metrics, REPORTS / "index.html": page,
-            REPORTS / "comparison.md": extended(rows), REPORTS / "experiments.md": experiments(),
+            REPORTS / "comparison.md": extended(rows), REPORTS / "experiments.md": experiments(rows),
             **{REPORTS / "figures" / (name+".svg"): svg for name, svg in figures(rows).items()}}
 
 

@@ -1,11 +1,15 @@
 """Dependency-free SVG figures for Git hosts, including the actual segmentation."""
 from html import escape
+import math
+
+from .xvariants import X_KEYS, load_x
 
 from rai_superbpe import DEFAULT, display_name, load, raw_batch
 from rai_superbpe.names import BUDGETS, Label, RELEASE, initialization, label_for
 
 INK = "#162f43"
 MUTED = "#4b6477"
+PLUM = "#79439c"
 PINE = "#087462"
 BLUE = "#3466af"
 GOLD = "#a55a0c"
@@ -40,23 +44,28 @@ def budget_key():
 
 def segments():
     sentence = "Și-a luat o carte de la bibliotecă în 2026."
-    chart = Chart(392, "Romanian token boundaries", sentence, "#102e40")
+    chart = Chart(760, "Romanian token boundaries", sentence, "#102e40")
     chart.label(32, 38, "ROMANIAN    /    TOKEN BOUNDARIES", 15, "#89e3c9", 700)
     chart.label(32, 83, sentence, 31, "#ffffff", 600)
-    chart.label(1005, 37, "·  marks a space inside a token", 16, "#c2d7e1", 400, "end")
-    for j, name in enumerate((RELEASE, "quota-both", DEFAULT)):
-        tok = load(name)
-        ids = raw_batch(tok, [sentence])[0]
-        parts = [tok.decode([i]) for i in ids]
+    chart.label(1005, 37, "·  marks a space inside a position", 16, "#c2d7e1", 400, "end")
+    for j, name in enumerate((RELEASE, "quota-both", DEFAULT, *X_KEYS)):
+        if name in X_KEYS:
+            tok = load_x(name)
+            parts = [tok.piece(pos).decode() for pos in tok.encode(sentence)]
+        else:
+            tok = load(name)
+            parts = [tok.decode([i]) for i in raw_batch(tok, [sentence])[0]]
         if "".join(parts) != sentence:
             raise ValueError("Illustration needs byte-complete tokens")
         x, y = 32, 138 + j*91
         heading = display_name(name) + ("   (80k + 16k)" if name == DEFAULT else "")
         chart.label(32, y-12, heading, 18, "#fff", 600)
-        chart.label(1006, y-12, f"{len(ids)} tokens", 18, "#fff", 600, "end")
+        chart.label(1006, y-12, f"{len(parts)} positions", 18, "#fff", 600, "end")
         for i, piece in enumerate(parts):
             w = len(piece)*11 + 24
             colors = ["#9ae6cd", "#c5f5e5"] if name == DEFAULT else ["#c4d6e5", "#e7eff5"]
+            if name in X_KEYS:
+                colors = ["#d9bcef", "#eedafb"]
             chart.box(x, y, w, 39, colors[i % 2], 6)
             chart.label(x+w/2, y+25, piece.replace(" ", "·"), 17, INK, 500, "middle")
             x += w+5
@@ -88,18 +97,48 @@ def bars(title, subtitle, entries, fmt, unit):
     return chart.svg()
 
 
+def encoding_speed(runtime):
+    """The same five configurations on two CPU paths, with the original B controls."""
+    chart = Chart(462, "CPU encoding · SuperBPE B and structured X",
+                  "Decimal MB/s over the same mixed sample with and without Cython for B.")
+    chart.label(30, 43, "CPU encoding · SuperBPE B and structured X", 24, INK, 700)
+    chart.label(1008, 41, "MB/s ↑", 16, MUTED, 600, "end")
+    chart.label(30, 73, "1.94 MB · six workers · five repetitions · X packs fields in Python on both paths", 16, MUTED)
+    methods = ((310, "portable", "Portable"), (684, "current", "Cython for B"))
+    for x, _, title in methods:
+        chart.label(x, 115, title, 17, MUTED, 600)
+    rates = {k: v["timing"]["encode_MBps"] for k, v in runtime.items()}
+    ceiling = max(value for row in rates.values() for value in row.values())
+    for i, key in enumerate((DEFAULT, *X_KEYS)):
+        y = 152 + i*42
+        color = PINE if key == DEFAULT else PLUM
+        chart.label(30, y+5, label_for(key).title, 17, color, 650)
+        for x, method, _ in methods:
+            value = rates[key][method]
+            chart.box(x, y-11, 250, 18, "#e0e8ed")
+            chart.box(x, y-11, 250*value/ceiling, 18, color)
+            chart.label(x+320, y+5, f"{value:.2f}", 18, color, 700, "end")
+    chart.box(30, 355, 977, 1, "#ccd8de", 0)
+    chart.label(30, 390, "SuperBPE B controls", 17, INK, 650)
+    control = rates[DEFAULT]
+    chart.label(310, 390, f'With offsets   {control["original"]:.2f} MB/s', 17, MUTED)
+    chart.label(684, 390, f'Already normalized   {control["normalized"]:.2f} MB/s', 17, MUTED)
+    chart.label(30, 430, "Adaptive and parallel share one encoder. The output head only affects model execution.", 16, MUTED)
+    return chart.svg()
+
+
 def quality(proxy):
     """Show the tokenizer, data mix, split and embedding choice as separate fields."""
     start, step = 217, 34
     bottom = start + step*len(proxy)
     chart = Chart(bottom+14, "Language-model loss across seeds",
-                  "BPE and SuperBPE on the same passages. Each row has two seeds and their mean.")
+                  "BPE, SuperBPE and SuperBPE+ X on the same passages. Each row has two seeds and their mean.")
     chart.label(26, 40, "Language-model loss across seeds", 26, INK, 700)
     chart.label(1014, 39, "Bits per UTF-8 byte ↓", 16, MUTED, 600, "end")
     chart.label(26, 70, "27.7M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better",
                 16, MUTED)
     chart.label(26, 99, budget_key(), 15, PINE, 600)
-    for x, color, name in [(26, BLUE, "BPE"), (118, PINE, "SuperBPE"), (256, GOLD, "SuperBPE with composed embeddings")]:
+    for x, color, name in [(26, BLUE, "BPE"), (118, PINE, "SuperBPE"), (256, GOLD, "SuperBPE · composed"), (492, PLUM, "SuperBPE+ X")]:
         chart.box(x, 122, 13, 13, color)
         chart.label(x+21, 134, name, 15, INK, 600)
 
@@ -111,25 +150,31 @@ def quality(proxy):
         dot(pos, 129, INK, seed == 73)
         chart.label(pos+13, 134, f"Seed {seed}", 15, INK)
 
-    for x, text in [(26, "Tokenizer"), (196, "Training mix"), (334, "Split rules"), (488, "Embeddings")]:
+    for x, text in [(26, "Tokenizer"), (216, "Base mix"), (345, "Split rules"), (488, "Embeddings")]:
         chart.label(x, 180, text, 15, MUTED, 600)
     chart.label(1014, 180, "Mean BPB", 15, MUTED, 600, "end")
 
-    def position(value):
-        return round(619 + (value - 2.74)*2770, 2)
+    values = [run["bpb"] for row in proxy.values() for run in row["runs"]]
+    step_bpb = 0.04
+    low, high = math.floor(min(values)/step_bpb), math.ceil(max(values)/step_bpb)
 
-    for tick in range(274, 285, 2):
-        x = position(tick/100)
+    def position(value):
+        return round(619 + (value/step_bpb - low)*277/max(1, high-low), 2)
+
+    for tick in range(low, high+1):
+        x = position(tick*step_bpb)
         chart.box(x, 191, 1, bottom-209, "#d0dae2")
-        chart.label(x, 180, f"{tick/100:.2f}", 14, MUTED, 400, "middle")
+        chart.label(x, 180, f"{tick*step_bpb:.2f}", 14, MUTED, 400, "middle")
     for i, (name, row) in enumerate(sorted(proxy.items(), key=lambda item: item[1]["mean_bpb"])):
         y = start + step*i
         model, init = label_for(name), initialization(name)
-        color = GOLD if init == "Composed" else (PINE if model.title.startswith("SuperBPE") else BLUE)
+        color = PLUM if name in X_KEYS else GOLD if init == "Composed" else (
+            PINE if model.title.startswith("SuperBPE") else BLUE)
+        base = label_for(DEFAULT) if name in X_KEYS else model
         chart.items.append(f'<g><title>{escape(model.text)} · {init.lower()} embeddings</title>')
         chart.label(26, y+5, model.title, 15, color, 700)
-        chart.label(196, y+5, model.mixture, 15)
-        chart.label(334, y+5, model.split, 15)
+        chart.label(216, y+5, base.mixture, 15)
+        chart.label(345, y+5, base.split, 15)
         chart.label(488, y+5, init, 15, color, 600)
         values = {r["seed"]: position(r["bpb"]) for r in row["runs"]}
         left, right = values[42], values[73]

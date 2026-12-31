@@ -13,11 +13,12 @@ from rai_superbpe import EXTERNAL, SuperBPE, available, normalize, raw_batch
 from .common import ROOT, read
 from .parallel_inputs import LOCK, REFS, corpora, reference, verified
 from .public import COLLAPSE, EXTRA, PATCH, candidate, corpus
+from .xvariants import X_KEYS, load_x
 
 DEST = ROOT / "reports" / "parallel"
 PARENT = "quota-both"
 RAI128 = "bpe-128k-ro70"
-LOCAL = (*available(), *EXTRA)
+LOCAL = (*available(), *EXTRA, *X_KEYS)
 ALL = (*LOCAL, *EXTERNAL, PATCH, *REFS)
 
 
@@ -31,6 +32,21 @@ def save(path, data):
 def read_counts(path):
     with gzip.open(path, "rt", encoding="utf-8") as file:
         return json.load(file)
+
+
+def archived(filename, directory=DEST):
+    """Keep the original controls byte-stable and join X only on identical inputs."""
+    data = read_counts(directory / filename)
+    extra = read_counts(directory / ("x-" + filename))
+    models = extra.pop("models")
+    if extra != {k: v for k, v in data.items() if k != "models"}:
+        raise ValueError(f"Different X inputs for {filename}")
+    if set(models) != set(X_KEYS) or models.keys() & data["models"].keys():
+        raise ValueError(f"Unexpected X roster for {filename}")
+    if models["x-parallel"] != models["x-adaptive"]:
+        raise ValueError(f"Shared X encoder mismatch for {filename}")
+    data["models"].update(models)
+    return data
 
 
 def identify(pairs):
@@ -47,7 +63,15 @@ def identify(pairs):
 def encode(tok, batch):
     if isinstance(tok, (SuperBPE, Tokenizer)):
         return raw_batch(tok, batch)
-    return tok.encode_ordinary_batch(batch, num_threads=4)
+    if hasattr(tok, "encode_ordinary_batch"):
+        return tok.encode_ordinary_batch(batch, num_threads=4)
+    return tok.encode_batch(batch)  # X preserves the literal input bytes.
+
+
+def tokenizer(name, folder, external_dir, download):
+    if name in X_KEYS:
+        return load_x(name)
+    return reference(name, folder, download) if name in REFS else candidate(name, external_dir)
 
 
 def score_side(tok, texts):
@@ -67,7 +91,7 @@ def measure(sets, names, folder, external_dir=None, download=False):
     data = dict(inputs={k: identify(pairs) for k, pairs in sets.items()}, models={},
                 archives={k: v["sha256"] for k, v in LOCK["archives"].items()})
     for i, name in enumerate(names, 1):
-        tok = reference(name, folder, download) if name in REFS else candidate(name, external_dir)
+        tok = tokenizer(name, folder, external_dir, download)
         result = {k: {lang: score_side(tok, getattr(pairs, lang)) for lang in ("ro", "en")}
                   for k, pairs in sets.items()}
         data["models"][name] = result
@@ -99,12 +123,19 @@ def spacing(names, folder, external_dir=None, download=False):
     removed = {k: sum(len(t) - len(COLLAPSE.sub(" ", t)) for t in docs) for k, docs in sets.items()}
     result = dict(inputs=meta, removed=removed, models={})
     for i, name in enumerate(names, 1):
-        tok = reference(name, folder, download) if name in REFS else candidate(name, external_dir)
+        tok = tokenizer(name, folder, external_dir, download)
 
         def sizes(rows):
-            return [len(ids) for j in range(0, len(rows), 64) for ids in encode(tok, rows[j:j+64])]
+            lengths = []
+            for j in range(0, len(rows), 64):
+                batch = rows[j:j+64]
+                for text, ids in zip(batch, encode(tok, batch), strict=True):
+                    if name in X_KEYS and tok.decode(ids) != text:
+                        raise ValueError(f"Layout round trip failed for {name}")
+                    lengths.append(len(ids))
+            return lengths
 
-        saved = public["models"].get(name)
+        saved = None if name in X_KEYS else public["models"].get(name)
         before = ([v for k in sets for v in saved["domains"][k]["counts"]] if saved else sizes(original))
         after = before.copy()
         for idx, n in zip(changed, sizes([flat[j] for j in changed]), strict=True):
@@ -123,7 +154,9 @@ def main(argv=None):
     parser.add_argument("--download", action="store_true", help="Fetch missing pinned archives and selected references")
     parser.add_argument("--external-dir", type=Path, help="Include the original external tokenizer files")
     parser.add_argument("--extended", action="store_true", help="Also include nine newer references, requires tiktoken")
-    parser.add_argument("--models", nargs="+", choices=ALL, help="Override the full-size comparison roster")
+    roster = parser.add_mutually_exclusive_group()
+    roster.add_argument("--models", nargs="+", choices=ALL, help="Override the full-size comparison roster")
+    roster.add_argument("--x-only", action="store_true", help="Reproduce just the four X configurations")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--spacing", action="store_true", help="Run the independent public whitespace control")
     mode.add_argument("--sweep", action="store_true", help="Run the independent WMT matched-vocabulary sweep")
@@ -134,7 +167,9 @@ def main(argv=None):
         parser.error("Use a separate output directory for --check")
     if args.sweep and args.models:
         parser.error("The matched sweep uses a fixed roster")
-    if args.sweep:
+    if args.x_only:
+        names = X_KEYS
+    elif args.sweep:
         names = ["neurograf-80k"] if args.external_dir else []
     else:
         names = args.models or [*LOCAL, *([*EXTERNAL, PATCH] if args.external_dir else []),
@@ -146,21 +181,26 @@ def main(argv=None):
         for key in sorted(original):
             verified(args.external_dir / key / "tokenizer.json", EXTERNAL[key], True)
     sets = {} if args.spacing else corpora(args.inputs, args.download)
+    parts = {}
     if args.sweep:
-        from .pruning import sweep
-        data = sweep(sets["wmt"], args.inputs, args.external_dir, args.extended, args.download)
-        file = "sweep.json.gz"
+        from .pruning import sweep, x_sweep
+        if not args.x_only:
+            parts["sweep.json.gz"] = sweep(sets["wmt"], args.inputs, args.external_dir, args.extended, args.download)
+        parts["x-sweep.json.gz"] = x_sweep(sets["wmt"])
     else:
-        if args.spacing:
-            data = spacing(names, args.inputs, args.external_dir, args.download)
-            file = "spacing.json.gz"
-        else:
-            data = measure(sets, names, args.inputs, args.external_dir, args.download)
-            file = "counts.json.gz"
+        data = (spacing(names, args.inputs, args.external_dir, args.download) if args.spacing else
+                measure(sets, names, args.inputs, args.external_dir, args.download))
+        filename = "spacing.json.gz" if args.spacing else "counts.json.gz"
+        for prefix in ("", "x-"):
+            models = {k: v for k, v in data["models"].items() if (k in X_KEYS) == bool(prefix)}
+            if models:
+                parts[prefix + filename] = dict(data, models=models)
+    for filename, part in parts.items():
+        if args.check:
+            check(part, read_counts(DEST / filename))
+        save(args.out / filename, part)
     if args.check:
-        check(data, read_counts(DEST / file))
         print("Matched the saved measurements.")
-    save(args.out / file, data)
 
 
 if __name__ == "__main__":

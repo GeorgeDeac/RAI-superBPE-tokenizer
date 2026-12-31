@@ -1,0 +1,1862 @@
+{
+  "inputs": {
+    "wiki": {
+      "n": 64,
+      "nbytes": 20699,
+      "sha256": "715a118b30bf665c6fe34cc1529f842e3ad8cc7f7cc1f043de8d06a05c07853b"
+    },
+    "wiki_plain": {
+      "n": 64,
+      "nbytes": 19908,
+      "sha256": "a11f8fd3c4671284c6ee9803c71072ee2e60e79e5c52577ea27fccf32014196a"
+    },
+    "books": {
+      "n": 64,
+      "nbytes": 23341,
+      "sha256": "9460ff7b280281c0c74002ea1562a86197e7e83c460f1a80eb73e49bb2229d9e"
+    },
+    "books_plain": {
+      "n": 64,
+      "nbytes": 21770,
+      "sha256": "f65a7c6f818816ebaa937449dd6049a9901cd592ed1efb817be695ce7951cfd3"
+    },
+    "legal": {
+      "n": 64,
+      "nbytes": 24573,
+      "sha256": "4be0033a346e6da8298a96b112555707eaee652cfcba022e842c2326ed213992"
+    },
+    "legal_plain": {
+      "n": 64,
+      "nbytes": 23897,
+      "sha256": "b3aaa844ae95e2f294f2a4402bbc059bcf2dcc3ccfe73189ff6c283534147124"
+    },
+    "web": {
+      "n": 64,
+      "nbytes": 24563,
+      "sha256": "cbe1d9071b14940fc4b68270e2e66b3b96390e41c9773ed7cb3678d17da0a95b"
+    },
+    "web_plain": {
+      "n": 64,
+      "nbytes": 23908,
+      "sha256": "ef48def0e1e00d6133cb0a0a6ee1b90943375b2bd756e726c9dc12d1906c8971"
+    },
+    "train": {
+      "n": 4096,
+      "nbytes": 1571728,
+      "sha256": "73b0220ecf93c02be5a2f3e7d2235ff0389df95cb71b86ad0633cac8f30915a6"
+    }
+  },
+  "pool": "public_web",
+  "models": {
+    "ro70-both-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.788971731884599,
+          "plain": 2.9084110822082803,
+          "domains": {
+            "wiki": 3.1528292001597817,
+            "books": 3.164783894704679,
+            "legal": 2.542030438041347,
+            "web": 2.3722787784749473
+          },
+          "tokens": 321647,
+          "padded_positions": 422016,
+          "seconds": 12.499052700120956,
+          "sha256": "182b517e828a8be48a0cd6133389145e0197dde84f36c3998a7b17b1bf3c73e8",
+          "file": "proxy/ro70-both-BPE-42/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7691940399619956,
+          "plain": 2.8862942047156896,
+          "domains": {
+            "wiki": 3.129612427739321,
+            "books": 3.1476114831474633,
+            "legal": 2.525537352299284,
+            "web": 2.349637554025463
+          },
+          "tokens": 321647,
+          "padded_positions": 422016,
+          "seconds": 13.224671999923885,
+          "sha256": "6a6307717aa4c257b118f1856e9d46c53b8298b998ab1b9fad94057846ef0cdb",
+          "file": "proxy/ro70-both-BPE-73/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.779082885923297,
+      "mean_plain": 2.8973526434619847,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": 0.0,
+        "paired_windows_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.020868435279236375,
+        "paired_windows_ci95": [
+          0.014582175217220423,
+          0.027832629845917306
+        ]
+      }
+    },
+    "ro70-both-A": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.8249597305317953,
+          "plain": 2.952826971739018,
+          "domains": {
+            "wiki": 3.2011625812690845,
+            "books": 3.229139634130607,
+            "legal": 2.5778906758044604,
+            "web": 2.3710348005356146
+          },
+          "tokens": 264484,
+          "padded_positions": 382208,
+          "seconds": 17.716819500084966,
+          "sha256": "0accbc8f3839078039a4b1e250d520f2f4683994e7f1c31a90eb05846da23c76",
+          "file": "proxy/ro70-both-A-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.8321815958836525,
+          "plain": 2.9605398533175893,
+          "domains": {
+            "wiki": 3.2060110026315582,
+            "books": 3.2340447957243925,
+            "legal": 2.5920353384139982,
+            "web": 2.375532576913829
+          },
+          "tokens": 264484,
+          "padded_positions": 382208,
+          "seconds": 14.238114700186998,
+          "sha256": "61794bbff85efb48d7de17734dd70bb2194f7b4af7a57d65ae88d0c1029ae7f2",
+          "file": "proxy/ro70-both-A-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.828570663207724,
+      "mean_plain": 2.956683412528304,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": 0.049487777284426916,
+        "paired_windows_ci95": [
+          0.036212217124683574,
+          0.06510019348457735
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.07035621256366328,
+        "paired_windows_ci95": [
+          0.055720314623827746,
+          0.08818185378053772
+        ]
+      }
+    },
+    "ro70-both-A-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.822800743348788,
+          "plain": 2.9513028859843606,
+          "domains": {
+            "wiki": 3.2011048619671505,
+            "books": 3.2240548387395305,
+            "legal": 2.5763174157762254,
+            "web": 2.369299380186461
+          },
+          "tokens": 264484,
+          "padded_positions": 382208,
+          "seconds": 17.602473699953407,
+          "sha256": "c53d5c03697a373ac164bfd72ce4e42491faac4c93fa71cb6a2f91070d42cbce",
+          "file": "proxy/ro70-both-A-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.822847435922333,
+          "plain": 2.949806510879787,
+          "domains": {
+            "wiki": 3.202658926945643,
+            "books": 3.2279797406330415,
+            "legal": 2.572625070812,
+            "web": 2.368131114663207
+          },
+          "tokens": 264484,
+          "padded_positions": 382208,
+          "seconds": 17.634115899913013,
+          "sha256": "d828da9f573812d14d0dcdd025d22a2392d2b547d73e47731224ccec2fe9582d",
+          "file": "proxy/ro70-both-A-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.82282408963556,
+      "mean_plain": 2.950554698432074,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": 0.043741203712263185,
+        "paired_windows_ci95": [
+          0.03034986148938469,
+          0.05968261172642791
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.06460963899149956,
+        "paired_windows_ci95": [
+          0.049775645671936736,
+          0.08248992846661472
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "ro70-both-A",
+        "delta_bpb": -0.005746573572163725,
+        "paired_windows_ci95": [
+          -0.007360859592458394,
+          -0.004090538169371955
+        ]
+      }
+    },
+    "ro70-both-B": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.792080175051439,
+          "plain": 2.915130159108814,
+          "domains": {
+            "wiki": 3.1719108746662013,
+            "books": 3.201135111442086,
+            "legal": 2.5235696305730073,
+            "web": 2.351915809454746
+          },
+          "tokens": 267520,
+          "padded_positions": 381696,
+          "seconds": 13.255768599919975,
+          "sha256": "04b89b86feedebb563e8326865c9ad38b088903168214028c8f53ffce6cce6af",
+          "file": "proxy/ro70-both-B-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.8001855703441683,
+          "plain": 2.923941138175741,
+          "domains": {
+            "wiki": 3.176961858107161,
+            "books": 3.210169918827371,
+            "legal": 2.53378160178835,
+            "web": 2.35960452002334
+          },
+          "tokens": 267520,
+          "padded_positions": 381696,
+          "seconds": 17.164016800001264,
+          "sha256": "0711ccb4019e21e9a8a87e62f6b7b9f641ea0a5a65212035e32f53c96235ca19",
+          "file": "proxy/ro70-both-B-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.796132872697804,
+      "mean_plain": 2.9195356486422774,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": 0.0170499867745063,
+        "paired_windows_ci95": [
+          0.007827705815692,
+          0.02701654298314608
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.03791842205374268,
+        "paired_windows_ci95": [
+          0.02709189504755151,
+          0.049676699486895515
+        ]
+      }
+    },
+    "ro70-both-B-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.774244337748335,
+          "plain": 2.8958050036547553,
+          "domains": {
+            "wiki": 3.13366258026561,
+            "books": 3.1994324534602305,
+            "legal": 2.507860881463096,
+            "web": 2.3338228363275286
+          },
+          "tokens": 267520,
+          "padded_positions": 381696,
+          "seconds": 14.242889699991792,
+          "sha256": "5fde40b4c3dcb7b96de9ff83ddd6ab3a5c96a213e1f0f852869885fbf36d9e6c",
+          "file": "proxy/ro70-both-B-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7760479291254443,
+          "plain": 2.8963687894264782,
+          "domains": {
+            "wiki": 3.142670058497645,
+            "books": 3.189576738936785,
+            "legal": 2.511653217881011,
+            "web": 2.3386454878001905
+          },
+          "tokens": 267520,
+          "padded_positions": 381696,
+          "seconds": 17.02116459980607,
+          "sha256": "d6083219a89cca1ca3cc0cf35f6c79d49561ea97a2b57557301884e345e46bd7",
+          "file": "proxy/ro70-both-B-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 3,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7751461334368894,
+      "mean_plain": 2.896086896540617,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": -0.003936752486407669,
+        "paired_windows_ci95": [
+          -0.013791980754709469,
+          0.006507122553059151
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.016931682792828705,
+        "paired_windows_ci95": [
+          0.006637440195215952,
+          0.028393251111672388
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "ro70-both-B",
+        "delta_bpb": -0.020986739260913972,
+        "paired_windows_ci95": [
+          -0.023750309025132674,
+          -0.01810767407066999
+        ]
+      }
+    },
+    "ro70-both-C": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.791361762631006,
+          "plain": 2.9129235096595707,
+          "domains": {
+            "wiki": 3.158530887051792,
+            "books": 3.194786119058242,
+            "legal": 2.5385440387776113,
+            "web": 2.3515184339861137
+          },
+          "tokens": 273830,
+          "padded_positions": 385280,
+          "seconds": 17.275292500387877,
+          "sha256": "17eb39156ea9e3da3045883a35dd90b537245c8ca877fc7969e88d06d283c578",
+          "file": "proxy/ro70-both-C-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7804021930563922,
+          "plain": 2.9012985140765437,
+          "domains": {
+            "wiki": 3.155343256924218,
+            "books": 3.1854297092294184,
+            "legal": 2.516049172432208,
+            "web": 2.3440261168361975
+          },
+          "tokens": 273830,
+          "padded_positions": 385280,
+          "seconds": 11.904994799755514,
+          "sha256": "5ab6559ad32e93781da1d8032b86a8e1be2b166323111eab1e1fa9338fe6e965",
+          "file": "proxy/ro70-both-C-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.785881977843699,
+      "mean_plain": 2.907111011868057,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": 0.006799091920401815,
+        "paired_windows_ci95": [
+          -0.0005848360569671018,
+          0.015080123850304083
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.02766752719963819,
+        "paired_windows_ci95": [
+          0.018772083196984462,
+          0.037749586133596774
+        ]
+      }
+    },
+    "ro70-both-C-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7653531524096158,
+          "plain": 2.887061537808035,
+          "domains": {
+            "wiki": 3.1244634303894165,
+            "books": 3.173602851801283,
+            "legal": 2.504544651141189,
+            "web": 2.3357096815088405
+          },
+          "tokens": 273830,
+          "padded_positions": 385280,
+          "seconds": 17.503431799821556,
+          "sha256": "265b8037dc4fff827091475549c765ff4e716aa5151aeda2cac5433708fe113a",
+          "file": "proxy/ro70-both-C-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7663961145057554,
+          "plain": 2.88850954523246,
+          "domains": {
+            "wiki": 3.1342811569353954,
+            "books": 3.1632468668101117,
+            "legal": 2.5124458106882384,
+            "web": 2.333329099602069
+          },
+          "tokens": 273830,
+          "padded_positions": 385280,
+          "seconds": 15.528196199797094,
+          "sha256": "20369965ae28902e4fbc968dc06dda6743b71228baf407a5cf3dc5a010b9683e",
+          "file": "proxy/ro70-both-C-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 30,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7658746334576856,
+      "mean_plain": 2.8877855415202474,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": -0.013208252465611628,
+        "paired_windows_ci95": [
+          -0.020667143010724053,
+          -0.004867206548673413
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.0076601828136247455,
+        "paired_windows_ci95": [
+          -0.0002907949339733358,
+          0.016726261267233217
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "ro70-both-C",
+        "delta_bpb": -0.020007344386013443,
+        "paired_windows_ci95": [
+          -0.022391565112249538,
+          -0.017534331437170356
+        ]
+      }
+    },
+    "ro70-baseline-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7550608269688808,
+          "plain": 2.872411043065762,
+          "domains": {
+            "wiki": 3.088797257967807,
+            "books": 3.1492885481420703,
+            "legal": 2.5114867183503256,
+            "web": 2.342882629921842
+          },
+          "tokens": 329772,
+          "padded_positions": 443008,
+          "seconds": 17.66657240036875,
+          "sha256": "f45cbd579ca942f9a8d9172ff5d7d2eb06d0fd4b589d2857ec1bdb7dd935fd73",
+          "file": "proxy/ro70-baseline-BPE-42/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7613680743192406,
+          "plain": 2.878547629505766,
+          "domains": {
+            "wiki": 3.098598104340579,
+            "books": 3.1582067384250814,
+            "legal": 2.502218244475531,
+            "web": 2.359346868377108
+          },
+          "tokens": 329772,
+          "padded_positions": 443008,
+          "seconds": 18.604400699958205,
+          "sha256": "a3cabdf9b65ff7035ff73ead3c0f2c8d38cb3fb06f49ee7c8ac518c7f91e33e3",
+          "file": "proxy/ro70-baseline-BPE-73/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7582144506440605,
+      "mean_plain": 2.875479336285764,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": -0.020868435279236375,
+        "paired_windows_ci95": [
+          -0.027832629845917306,
+          -0.014582175217220425
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.0,
+        "paired_windows_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ro70-baseline-A": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7824265459535034,
+          "plain": 2.908026533959605,
+          "domains": {
+            "wiki": 3.1254511927828945,
+            "books": 3.2084180064172263,
+            "legal": 2.5275509416648676,
+            "web": 2.3435438516889313
+          },
+          "tokens": 269871,
+          "padded_positions": 397312,
+          "seconds": 10.757318200077862,
+          "sha256": "d12e9eb8063cb62853b3fb087939dfad1afbb29aa55c8e1ed16afe07c0510523",
+          "file": "proxy/ro70-baseline-A-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7798017217219875,
+          "plain": 2.9047659981046405,
+          "domains": {
+            "wiki": 3.129128347933477,
+            "books": 3.186701632407015,
+            "legal": 2.530736907891142,
+            "web": 2.347937007274018
+          },
+          "tokens": 269871,
+          "padded_positions": 397312,
+          "seconds": 8.869274700060487,
+          "sha256": "5b0c2c37fea817db04c78b1be0c1931d254a21f3b995ffe0021df07a0ab20aa3",
+          "file": "proxy/ro70-baseline-A-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7811141338377454,
+      "mean_plain": 2.9063962660321225,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": 0.002031247914448159,
+        "paired_windows_ci95": [
+          -0.011985297788905414,
+          0.018174613460722702
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.022899683193684527,
+        "paired_windows_ci95": [
+          0.010016590338062086,
+          0.038928407632476486
+        ]
+      }
+    },
+    "ro70-baseline-B": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.763495247650325,
+          "plain": 2.8851331284771415,
+          "domains": {
+            "wiki": 3.1055870405700654,
+            "books": 3.1766035088345363,
+            "legal": 2.5092419560826342,
+            "web": 2.337018359149186
+          },
+          "tokens": 273146,
+          "padded_positions": 396928,
+          "seconds": 9.418192599900067,
+          "sha256": "8318f70cc2c3c3a321ca8536bd7ec2e5a7bb738306342ab0aacc6cbe4a9f7444",
+          "file": "proxy/ro70-baseline-B-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 21,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7670725519960837,
+          "plain": 2.887681248709929,
+          "domains": {
+            "wiki": 3.105503728747462,
+            "books": 3.1900721805389924,
+            "legal": 2.5142396940615406,
+            "web": 2.3328601414855075
+          },
+          "tokens": 273146,
+          "padded_positions": 396928,
+          "seconds": 15.019057099707425,
+          "sha256": "97efe490d62f8ce76c5298fbaeaadef8a5d5502a3ee738f64e01444fdf7de844",
+          "file": "proxy/ro70-baseline-B-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7652838998232045,
+      "mean_plain": 2.886407188593535,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": -0.01379898610009281,
+        "paired_windows_ci95": [
+          -0.02433061770876828,
+          -0.002083759933782778
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.007069449179143563,
+        "paired_windows_ci95": [
+          -0.0013848175462444611,
+          0.017462163530116388
+        ]
+      }
+    },
+    "ro70-baseline-C": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.747112807422739,
+          "plain": 2.867222097879904,
+          "domains": {
+            "wiki": 3.0830454750778915,
+            "books": 3.1695736464125703,
+            "legal": 2.485487105685463,
+            "web": 2.3243142745942746
+          },
+          "tokens": 279694,
+          "padded_positions": 402432,
+          "seconds": 15.293303099926561,
+          "sha256": "b82af3383fb5d4bb6370c2743f6ba071d5f198e20b1f102d05ad723db31fe17e",
+          "file": "proxy/ro70-baseline-C-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.756773452503228,
+          "plain": 2.876880896881922,
+          "domains": {
+            "wiki": 3.0981015005352583,
+            "books": 3.162448655339888,
+            "legal": 2.5125045212665515,
+            "web": 2.328015005719586
+          },
+          "tokens": 279694,
+          "padded_positions": 402432,
+          "seconds": 13.888512599747628,
+          "sha256": "b243934bd4cc23f824baee3a50d3b39e9da9f5522d027cc1da2b8ece400b9819",
+          "file": "proxy/ro70-baseline-C-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7519431299629833,
+      "mean_plain": 2.8720514973809133,
+      "vs_improved": {
+        "reference": "ro70-both-BPE",
+        "delta_bpb": -0.027139755960313674,
+        "paired_windows_ci95": [
+          -0.036600030347479384,
+          -0.01710858003871746
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.006271320681077302,
+        "paired_windows_ci95": [
+          -0.01335282034082904,
+          0.001774625118345572
+        ]
+      }
+    },
+    "quota-both-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.769912936243294,
+          "plain": 2.8836810904127037,
+          "domains": {
+            "wiki": 3.116719242539338,
+            "books": 3.1449565728853415,
+            "legal": 2.5229687644980836,
+            "web": 2.3683220017243514
+          },
+          "tokens": 322196,
+          "padded_positions": 423808,
+          "seconds": 14.371309000067413,
+          "sha256": "a8b637ef058e4db556b8844d1687caa6c4c16580edaa67ea6203be1d37a1817b",
+          "file": "proxy/quota-both-BPE-42/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.751172642016874,
+          "plain": 2.86434434686861,
+          "domains": {
+            "wiki": 3.0886725624947604,
+            "books": 3.1325396280908344,
+            "legal": 2.5061357995487543,
+            "web": 2.349507236897182
+          },
+          "tokens": 322196,
+          "padded_positions": 423808,
+          "seconds": 13.54367409972474,
+          "sha256": "6ffc44a52e756bb45da9cd63db84f81556d72cb66926045a5376c0b6dd1b5208",
+          "file": "proxy/quota-both-BPE-73/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.760542789130084,
+      "mean_plain": 2.8740127186406568,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.0,
+        "paired_windows_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.002328338486023002,
+        "paired_windows_ci95": [
+          -0.009049804750874205,
+          0.011944961200051537
+        ]
+      }
+    },
+    "quota-both-A": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.81752956307723,
+          "plain": 2.9417681551202217,
+          "domains": {
+            "wiki": 3.1948646430976595,
+            "books": 3.2237303389766807,
+            "legal": 2.549619697641108,
+            "web": 2.3815794752113297
+          },
+          "tokens": 266154,
+          "padded_positions": 383616,
+          "seconds": 13.367857400327921,
+          "sha256": "fb4993ed0f1060e436d33488bc0bc6e4ef5df2271a2360b2999a13b814e1775f",
+          "file": "proxy/quota-both-A-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.819425571879699,
+          "plain": 2.9445538311987347,
+          "domains": {
+            "wiki": 3.1902732359853085,
+            "books": 3.2223270706569775,
+            "legal": 2.559175761614359,
+            "web": 2.384414331614575
+          },
+          "tokens": 266154,
+          "padded_positions": 383616,
+          "seconds": 12.971423199865967,
+          "sha256": "fb2be49cca64bac8c781e3357226b04a0322e035c38cdb186dc72193722976d7",
+          "file": "proxy/quota-both-A-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.818477567478465,
+      "mean_plain": 2.943160993159478,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.05793477834838083,
+        "paired_windows_ci95": [
+          0.04643154772162535,
+          0.0699538119971638
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.060263116834403836,
+        "paired_windows_ci95": [
+          0.04678859620450702,
+          0.07430008922758854
+        ]
+      }
+    },
+    "quota-both-A-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.82412216737317,
+          "plain": 2.9493900953835146,
+          "domains": {
+            "wiki": 3.1861642751136525,
+            "books": 3.228206697312415,
+            "legal": 2.574825800145957,
+            "web": 2.3844492052122837
+          },
+          "tokens": 266154,
+          "padded_positions": 383616,
+          "seconds": 13.281633500009775,
+          "sha256": "f16b40837b3b6c79f2483ca36cd65aaf52c16d4a523482e5a9ed84e9f855e5f1",
+          "file": "proxy/quota-both-A-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.8212356953784963,
+          "plain": 2.946532623529782,
+          "domains": {
+            "wiki": 3.188929356389331,
+            "books": 3.2256850637386063,
+            "legal": 2.568311678011556,
+            "web": 2.3800826636886065
+          },
+          "tokens": 266154,
+          "padded_positions": 383616,
+          "seconds": 13.127996100112796,
+          "sha256": "9776880aa2d00c0d15153046f4a34c4aa4ff390a57f8616776fe1eeef0e9e75b",
+          "file": "proxy/quota-both-A-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.822678931375833,
+      "mean_plain": 2.9479613594566483,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.06213614224574942,
+        "paired_windows_ci95": [
+          0.05063522033186403,
+          0.07423219038359612
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.06446448073177241,
+        "paired_windows_ci95": [
+          0.051478348718756665,
+          0.07865127424793308
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-A",
+        "delta_bpb": 0.004201363897368579,
+        "paired_windows_ci95": [
+          0.0013138455558770244,
+          0.00726073030653335
+        ]
+      }
+    },
+    "quota-both-B": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.795694857649077,
+          "plain": 2.9146770899799295,
+          "domains": {
+            "wiki": 3.161004104687501,
+            "books": 3.203064726103315,
+            "legal": 2.5248887838794807,
+            "web": 2.3716652784731442
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 14.301677899900824,
+          "sha256": "c49f55f95e489dab0b51fd8ef4fe02a578acfd8a9717e75ee0cb57833fed6682",
+          "file": "proxy/quota-both-B-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.8067176920318886,
+          "plain": 2.927496666496607,
+          "domains": {
+            "wiki": 3.1727254791538764,
+            "books": 3.2060615200441536,
+            "legal": 2.549736201444948,
+            "web": 2.3758959965110074
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 14.44744830019772,
+          "sha256": "42185a88d8c244a4bbe59e9f12ed9ec9515b4b81d7c92f8552be4d67ef49fa98",
+          "file": "proxy/quota-both-B-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.801206274840483,
+      "mean_plain": 2.921086878238268,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.040663485710398926,
+        "paired_windows_ci95": [
+          0.03115786700861983,
+          0.05111518558567887
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.04299182419642193,
+        "paired_windows_ci95": [
+          0.030706765723423256,
+          0.05622431678042994
+        ]
+      }
+    },
+    "quota-both-B-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.8027681777151465,
+          "plain": 2.923410353269119,
+          "domains": {
+            "wiki": 3.168737402103252,
+            "books": 3.208175597368193,
+            "legal": 2.5401507821825406,
+            "web": 2.371855247808033
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 14.622378500178456,
+          "sha256": "b5bde80b89697b398a14faef1b4cc81d9f3893db1be4179578e8003aa89955a4",
+          "file": "proxy/quota-both-B-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7669873924837103,
+          "plain": 2.883749863207914,
+          "domains": {
+            "wiki": 3.112338020809502,
+            "books": 3.1754069159590292,
+            "legal": 2.505807845927708,
+            "web": 2.349148864794408
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 13.9823539997451,
+          "sha256": "67843ea1db1167a45ceae346bef8a1b3189de1cd59fd6687f8ecb520d6e17851",
+          "file": "proxy/quota-both-B-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 3,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7848777850994284,
+      "mean_plain": 2.9035801082385166,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.024334995969344648,
+        "paired_windows_ci95": [
+          0.015076760419344104,
+          0.03467552624437578
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.026663334455367647,
+        "paired_windows_ci95": [
+          0.014600723417117099,
+          0.038807975087739054
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-B",
+        "delta_bpb": -0.01632848974105428,
+        "paired_windows_ci95": [
+          -0.018670754448564433,
+          -0.014011349431933861
+        ]
+      }
+    },
+    "quota-both-C": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7874000308274036,
+          "plain": 2.905556381419556,
+          "domains": {
+            "wiki": 3.1345403492723833,
+            "books": 3.194092693969772,
+            "legal": 2.5280582377556047,
+            "web": 2.3678557967865563
+          },
+          "tokens": 275355,
+          "padded_positions": 386688,
+          "seconds": 11.503532299771905,
+          "sha256": "2872dda136b0b9854fed7a195991b7e6a5afd5363ce5d91e67804ed789bf2a35",
+          "file": "proxy/quota-both-C-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.798739794077286,
+          "plain": 2.9156972197755473,
+          "domains": {
+            "wiki": 3.15203801010591,
+            "books": 3.1995869771568257,
+            "legal": 2.545352172479971,
+            "web": 2.3736044340510194
+          },
+          "tokens": 275355,
+          "padded_positions": 386688,
+          "seconds": 13.582957400009036,
+          "sha256": "0fd110bda6e9da10aa550884dc1513886ab0f8b8f1da484fe17e1885b5f87980",
+          "file": "proxy/quota-both-C-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.793069912452345,
+      "mean_plain": 2.9106268005975515,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.03252712332226104,
+        "paired_windows_ci95": [
+          0.0248201789157907,
+          0.04107675750007782
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.03485546180828404,
+        "paired_windows_ci95": [
+          0.024372206553504805,
+          0.04571384523081686
+        ]
+      }
+    },
+    "quota-both-C-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.784716780396348,
+          "plain": 2.9027986679061284,
+          "domains": {
+            "wiki": 3.1400062582612094,
+            "books": 3.1841761357407923,
+            "legal": 2.5338467338361665,
+            "web": 2.3567035873296986
+          },
+          "tokens": 275355,
+          "padded_positions": 386688,
+          "seconds": 14.281349600292742,
+          "sha256": "828ed79e3338bd1fea2e17ba0c7fc3ef85855854a3e814a6f35f9bbb455be5ba",
+          "file": "proxy/quota-both-C-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7757730961536944,
+          "plain": 2.8938541738887937,
+          "domains": {
+            "wiki": 3.1163391663813185,
+            "books": 3.183285692939164,
+            "legal": 2.5244429504254153,
+            "web": 2.352974865553595
+          },
+          "tokens": 275355,
+          "padded_positions": 386688,
+          "seconds": 15.94369800016284,
+          "sha256": "bd00f52484275654c3d776e109e68c54729c62569fa0a9066c092106984b46c1",
+          "file": "proxy/quota-both-C-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.780244938275021,
+      "mean_plain": 2.898326420897461,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.019702149144937214,
+        "paired_windows_ci95": [
+          0.012147174375301224,
+          0.028141678444349335
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.022030487630960216,
+        "paired_windows_ci95": [
+          0.0113444734671791,
+          0.03336850351083075
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-C",
+        "delta_bpb": -0.012824974177323825,
+        "paired_windows_ci95": [
+          -0.015049484959227519,
+          -0.010483777890352663
+        ]
+      }
+    },
+    "quota-baseline-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7689899716418624,
+          "plain": 2.8845769001554418,
+          "domains": {
+            "wiki": 3.0788237982109488,
+            "books": 3.1798504380092374,
+            "legal": 2.5131099741054057,
+            "web": 2.373459892165778
+          },
+          "tokens": 330254,
+          "padded_positions": 443392,
+          "seconds": 15.65433289995417,
+          "sha256": "e86fa3170e1385d5e3575f74de45aaca37c1536c7422aaf2e4ebb61eb94551b3",
+          "file": "proxy/quota-baseline-BPE-42/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 15,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7436338477979456,
+          "plain": 2.8592001795741386,
+          "domains": {
+            "wiki": 3.065391536511769,
+            "books": 3.131598965087813,
+            "legal": 2.4972815104569026,
+            "web": 2.350280421267442
+          },
+          "tokens": 330254,
+          "padded_positions": 443392,
+          "seconds": 13.728563399985433,
+          "sha256": "103582ce0733654fb81514679d765c5afe6c7a90dd564bd03feb1b57a67240ab",
+          "file": "proxy/quota-baseline-BPE-73/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.756311909719904,
+      "mean_plain": 2.8718885398647904,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": -0.004230879410179756,
+        "paired_windows_ci95": [
+          -0.010657523058174277,
+          0.0013860951002695064
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.0019025409241567545,
+        "paired_windows_ci95": [
+          -0.01213972514657237,
+          0.006388754667845906
+        ]
+      }
+    },
+    "quota-baseline-A": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.804137745895672,
+          "plain": 2.929097460368999,
+          "domains": {
+            "wiki": 3.152438233567435,
+            "books": 3.2179154191191928,
+            "legal": 2.540674590623428,
+            "web": 2.381006355164769
+          },
+          "tokens": 271498,
+          "padded_positions": 399488,
+          "seconds": 13.861465900205076,
+          "sha256": "14546d9079bd61d4721141162bce20828d309be94d163fb62051310c540e7ac6",
+          "file": "proxy/quota-baseline-A-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 15,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7965117357556917,
+          "plain": 2.918470426061522,
+          "domains": {
+            "wiki": 3.1308702729041133,
+            "books": 3.2207943887413766,
+            "legal": 2.5408186150108527,
+            "web": 2.36737353163929
+          },
+          "tokens": 271498,
+          "padded_positions": 399488,
+          "seconds": 13.554696399718523,
+          "sha256": "358fd020224c6cfdcea69c9cc152595df00a0bf66f670baaa12c23a9728fcda2",
+          "file": "proxy/quota-baseline-A-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 15,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.800324740825682,
+      "mean_plain": 2.923783943215261,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.03978195169559776,
+        "paired_windows_ci95": [
+          0.02792394618304449,
+          0.052209066018211875
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.04211029018162077,
+        "paired_windows_ci95": [
+          0.030173317655716087,
+          0.05444151824782503
+        ]
+      }
+    },
+    "quota-baseline-B": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7804298940909566,
+          "plain": 2.8992882323704006,
+          "domains": {
+            "wiki": 3.1114172345871363,
+            "books": 3.205651066475073,
+            "legal": 2.516860112295158,
+            "web": 2.361120603797429
+          },
+          "tokens": 274830,
+          "padded_positions": 398592,
+          "seconds": 14.717209000140429,
+          "sha256": "8edee641bb57ddc306e68567be66d93cfd5424c59b94a518b498566fb2acc68b",
+          "file": "proxy/quota-baseline-B-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 15,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.764607522815484,
+          "plain": 2.881556817168712,
+          "domains": {
+            "wiki": 3.1038020983838357,
+            "books": 3.174819243025417,
+            "legal": 2.5024397851733844,
+            "web": 2.3512421983832077
+          },
+          "tokens": 274830,
+          "padded_positions": 398592,
+          "seconds": 15.825411300174892,
+          "sha256": "e1a2f7f498aba9c7834926b56b3ff52fae553d4adb72a84335fa66fd8585fe40",
+          "file": "proxy/quota-baseline-B-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7725187084532203,
+      "mean_plain": 2.8904225247695563,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.011975919323136634,
+        "paired_windows_ci95": [
+          0.00203141852760869,
+          0.023417454414274407
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.014304257809159634,
+        "paired_windows_ci95": [
+          0.004292433902405355,
+          0.025103975624312238
+        ]
+      }
+    },
+    "quota-baseline-C": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7556785963292363,
+          "plain": 2.873181651053117,
+          "domains": {
+            "wiki": 3.081581256182598,
+            "books": 3.159436409029391,
+            "legal": 2.508973630392687,
+            "web": 2.3441780005314827
+          },
+          "tokens": 281174,
+          "padded_positions": 403968,
+          "seconds": 16.083611400332302,
+          "sha256": "2748ee29fcde6cb5355120651267c8af84ce1bb0a463372a442ed47044ef70fc",
+          "file": "proxy/quota-baseline-C-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7479151697033806,
+          "plain": 2.863985871822514,
+          "domains": {
+            "wiki": 3.071671505466554,
+            "books": 3.158409792220138,
+            "legal": 2.4987070766865687,
+            "web": 2.3343257503155437
+          },
+          "tokens": 281174,
+          "padded_positions": 403968,
+          "seconds": 15.653011499904096,
+          "sha256": "e8d14c6583da91b9d418d6f2b41fd0827000de96eda0b60e0e3bd6f331ca3cff",
+          "file": "proxy/quota-baseline-C-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7517968830163086,
+      "mean_plain": 2.8685837614378156,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": -0.00874590611377536,
+        "paired_windows_ci95": [
+          -0.017424824439656643,
+          0.0011765345248495407
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.0064175676277523595,
+        "paired_windows_ci95": [
+          -0.016223022771542167,
+          0.0033607116544302454
+        ]
+      }
+    }
+  },
+  "smoke": false,
+  "matches_historical_inputs": true
+}

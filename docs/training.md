@@ -1,5 +1,7 @@
 # Training RAI BPE and SuperBPE
 
+This guide uses ordinary token IDs. For four-field positions, follow the [SuperBPE+ X guide](x-training.md).
+
 The small run below works offline after installation. Use Python 3.11 or newer
 with `tokenizers==0.23.3`. The Python reference learner uses the standard
 library for stage two. Training runs on CPU and requires neither a GPU nor

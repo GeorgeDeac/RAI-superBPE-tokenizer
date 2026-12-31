@@ -1,5 +1,7 @@
 # Serving SuperBPE with vLLM and SGLang
 
+This guide uses ordinary token IDs. For four-field positions, follow the [SuperBPE+ X guide](x-serving.md).
+
 One local API works with either inference engine. The client sends text or structured messages. [RAI SuperBPE](../README.md) runs both stages, inserts trusted ChatML controls and sends the exact token IDs to the GPU. The server decodes the generated IDs and streams text, reasoning and function calls back to the client.
 
 **Checkpoint requirement.** Use a text decoder trained with the same fit and ID layout as its tokenizer. Put the tokenizer in the checkpoint directory with `tok.save_pretrained(checkpoint)` at training time. The gateway checks the file digests, vocabulary size and configured special IDs. Only the training record can establish that every embedding row has the right meaning. Keep the original BPE with an existing BPE checkpoint.

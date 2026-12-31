@@ -1,10 +1,211 @@
 {
+  "x-learned": {
+    "label": "SuperBPE+ X learned",
+    "kind": "SuperBPE+ X",
+    "group": "SuperBPE+ X",
+    "vocab": 96000,
+    "active": 50846,
+    "distinct": 120402,
+    "tokens": 2039676,
+    "failures": 0,
+    "wiki": 1000880,
+    "books": 386628,
+    "legal": 652168,
+    "collapsed": 2000141,
+    "fertility": 1.2738811017824052,
+    "bpt": 5.721700407319594,
+    "window": 200.96067022409443,
+    "triples": 1000,
+    "g2": 1.044,
+    "stripped": 1.22,
+    "rai108": 2997,
+    "plain108": 3036,
+    "cedilla": 100.0,
+    "clitics": 1.43,
+    "inflections": 1.31,
+    "syntax": 191077,
+    "p99": 22,
+    "encode": 1.1769501032745735,
+    "decode": 5.6971642491192895,
+    "vs_release": 23.10410191682162,
+    "default_vs_row": {
+      "savings_pct": -9.915055136207918,
+      "ci95": [
+        -10.349185366733058,
+        -9.472462769562632
+      ],
+      "shorter": 0,
+      "same": 58,
+      "longer": 3068
+    },
+    "learned_vs_row": {
+      "savings_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "shorter": 0,
+      "same": 3126,
+      "longer": 0
+    }
+  },
+  "x-adaptive": {
+    "label": "SuperBPE+ X adaptive",
+    "kind": "SuperBPE+ X",
+    "group": "SuperBPE+ X",
+    "vocab": 96000,
+    "active": 62409,
+    "distinct": 113666,
+    "tokens": 2048338,
+    "failures": 0,
+    "wiki": 1005901,
+    "books": 387557,
+    "legal": 654880,
+    "collapsed": 2008799,
+    "fertility": 1.2792909600656028,
+    "bpt": 5.697504513415266,
+    "window": 200.1108488931026,
+    "triples": 1000,
+    "g2": 1.0469,
+    "stripped": 1.36,
+    "rai108": 2999,
+    "plain108": 3043,
+    "cedilla": 100.0,
+    "clitics": 1.5,
+    "inflections": 1.31,
+    "syntax": 191571,
+    "p99": 22,
+    "encode": 1.203315874545398,
+    "decode": 10.349869329536872,
+    "vs_release": 22.777544037434648,
+    "default_vs_row": {
+      "savings_pct": -9.450246980722898,
+      "ci95": [
+        -9.885320271655822,
+        -9.017788166429996
+      ],
+      "shorter": 0,
+      "same": 82,
+      "longer": 3044
+    },
+    "learned_vs_row": {
+      "savings_pct": 0.4228794271257996,
+      "ci95": [
+        0.38586607303690235,
+        0.4627488832635551
+      ],
+      "shorter": 2011,
+      "same": 1115,
+      "longer": 0
+    }
+  },
+  "x-parallel": {
+    "label": "SuperBPE+ X parallel",
+    "kind": "SuperBPE+ X",
+    "group": "SuperBPE+ X",
+    "vocab": 96000,
+    "active": 62409,
+    "distinct": 113666,
+    "tokens": 2048338,
+    "failures": 0,
+    "wiki": 1005901,
+    "books": 387557,
+    "legal": 654880,
+    "collapsed": 2008799,
+    "fertility": 1.2792909600656028,
+    "bpt": 5.697504513415266,
+    "window": 200.1108488931026,
+    "triples": 1000,
+    "g2": 1.0469,
+    "stripped": 1.36,
+    "rai108": 2999,
+    "plain108": 3043,
+    "cedilla": 100.0,
+    "clitics": 1.5,
+    "inflections": 1.31,
+    "syntax": 191571,
+    "p99": 22,
+    "encode": 1.203315874545398,
+    "decode": 10.349869329536872,
+    "vs_release": 22.777544037434648,
+    "default_vs_row": {
+      "savings_pct": -9.450246980722898,
+      "ci95": [
+        -9.885320271655822,
+        -9.017788166429996
+      ],
+      "shorter": 0,
+      "same": 82,
+      "longer": 3044
+    },
+    "learned_vs_row": {
+      "savings_pct": 0.4228794271257996,
+      "ci95": [
+        0.38586607303690235,
+        0.4627488832635551
+      ],
+      "shorter": 2011,
+      "same": 1115,
+      "longer": 0
+    }
+  },
+  "x-fixed": {
+    "label": "SuperBPE+ X",
+    "kind": "SuperBPE+ X",
+    "group": "SuperBPE+ X",
+    "vocab": 96000,
+    "active": 55495,
+    "distinct": 113218,
+    "tokens": 2058032,
+    "failures": 0,
+    "wiki": 1010159,
+    "books": 391385,
+    "legal": 656488,
+    "collapsed": 2018483,
+    "fertility": 1.2853453546854732,
+    "bpt": 5.670667414306483,
+    "window": 199.1682617179908,
+    "triples": 1000,
+    "g2": 1.0611,
+    "stripped": 1.34,
+    "rai108": 3025,
+    "plain108": 3093,
+    "cedilla": 100.0,
+    "clitics": 1.43,
+    "inflections": 1.29,
+    "syntax": 193307,
+    "p99": 22,
+    "encode": 1.0731801471288935,
+    "decode": 7.519278021113561,
+    "vs_release": 22.412079700932996,
+    "default_vs_row": {
+      "savings_pct": -8.934700723798272,
+      "ci95": [
+        -9.340078576810141,
+        -8.532421962569007
+      ],
+      "shorter": 0,
+      "same": 78,
+      "longer": 3048
+    },
+    "learned_vs_row": {
+      "savings_pct": 0.8919200478904155,
+      "ci95": [
+        0.8124055988059792,
+        0.9782043830897466
+      ],
+      "shorter": 1754,
+      "same": 1243,
+      "longer": 129
+    }
+  },
   "quota-both-A": {
     "label": "SuperBPE A · 65% Romanian · digits + hyphens",
     "kind": "SuperBPE",
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 61930,
+    "distinct": 61930,
     "tokens": 2235267,
     "failures": 0,
     "wiki": 1089042,
@@ -24,8 +225,8 @@
     "inflections": 1.4,
     "syntax": 211468,
     "p99": 24,
-    "encode": 4.406443727652624,
-    "decode": 31.929294595541993,
+    "encode": 3.911475699706982,
+    "decode": 31.15205101897117,
     "vs_release": 15.730310392095658,
     "default_vs_row": {
       "savings_pct": -0.2972351848794741,
@@ -36,6 +237,16 @@
       "shorter": 1153,
       "same": 551,
       "longer": 1422
+    },
+    "learned_vs_row": {
+      "savings_pct": 8.750229838314617,
+      "ci95": [
+        8.340441943876293,
+        9.187280502529166
+      ],
+      "shorter": 3003,
+      "same": 88,
+      "longer": 35
     }
   },
   "ro70-both-A": {
@@ -44,6 +255,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 62779,
+    "distinct": 62779,
     "tokens": 2239366,
     "failures": 0,
     "wiki": 1088001,
@@ -63,8 +275,8 @@
     "inflections": 1.38,
     "syntax": 209878,
     "p99": 23,
-    "encode": 4.527261218564848,
-    "decode": 35.91582780535325,
+    "encode": 4.520896895026495,
+    "decode": 37.81472075020147,
     "vs_release": 15.575777865241902,
     "default_vs_row": {
       "savings_pct": -0.11364823793877932,
@@ -75,6 +287,16 @@
       "shorter": 1091,
       "same": 404,
       "longer": 1631
+    },
+    "learned_vs_row": {
+      "savings_pct": 8.917256044791245,
+      "ci95": [
+        8.1851331981586,
+        9.797701180804427
+      ],
+      "shorter": 2975,
+      "same": 83,
+      "longer": 68
     }
   },
   "quota-both-B": {
@@ -83,6 +305,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 62000,
+    "distinct": 62000,
     "tokens": 2241911,
     "failures": 0,
     "wiki": 1090105,
@@ -102,8 +325,8 @@
     "inflections": 1.35,
     "syntax": 212926,
     "p99": 24,
-    "encode": 5.098078271662655,
-    "decode": 38.61918894652833,
+    "encode": 4.351195017330596,
+    "decode": 33.554905466168265,
     "vs_release": 15.479831224392237,
     "default_vs_row": {
       "savings_pct": 0.0,
@@ -114,6 +337,16 @@
       "shorter": 0,
       "same": 3126,
       "longer": 0
+    },
+    "learned_vs_row": {
+      "savings_pct": 9.020652470147116,
+      "ci95": [
+        8.6528269297076,
+        9.378578853357373
+      ],
+      "shorter": 3068,
+      "same": 58,
+      "longer": 0
     }
   },
   "ro70-both-B": {
@@ -122,6 +355,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 62634,
+    "distinct": 62634,
     "tokens": 2242420,
     "failures": 0,
     "wiki": 1088001,
@@ -141,8 +375,8 @@
     "inflections": 1.35,
     "syntax": 211537,
     "p99": 24,
-    "encode": 4.1566953134751845,
-    "decode": 30.57115781368765,
+    "encode": 4.263299106165708,
+    "decode": 34.301932768455444,
     "vs_release": 15.460641896222304,
     "default_vs_row": {
       "savings_pct": 0.022698691592115683,
@@ -153,6 +387,16 @@
       "shorter": 840,
       "same": 613,
       "longer": 1673
+    },
+    "learned_vs_row": {
+      "savings_pct": 9.041303591655447,
+      "ci95": [
+        8.451839935460717,
+        9.757934866187592
+      ],
+      "shorter": 3001,
+      "same": 72,
+      "longer": 53
     }
   },
   "quota-both-C": {
@@ -161,6 +405,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 61146,
+    "distinct": 61146,
     "tokens": 2269227,
     "failures": 0,
     "wiki": 1101840,
@@ -180,8 +425,8 @@
     "inflections": 1.33,
     "syntax": 216972,
     "p99": 24,
-    "encode": 4.123394952254656,
-    "decode": 35.27719873788288,
+    "encode": 3.571354438145495,
+    "decode": 28.036845917074054,
     "vs_release": 14.450016512624241,
     "default_vs_row": {
       "savings_pct": 1.2037579316657165,
@@ -192,6 +437,16 @@
       "shorter": 1931,
       "same": 585,
       "longer": 610
+    },
+    "learned_vs_row": {
+      "savings_pct": 10.115823582215445,
+      "ci95": [
+        9.742363531067884,
+        10.425832530407737
+      ],
+      "shorter": 3061,
+      "same": 53,
+      "longer": 12
     }
   },
   "ro70-both-C": {
@@ -200,6 +455,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 61618,
+    "distinct": 61618,
     "tokens": 2271295,
     "failures": 0,
     "wiki": 1100086,
@@ -219,8 +475,8 @@
     "inflections": 1.31,
     "syntax": 215661,
     "p99": 24,
-    "encode": 4.353335760482543,
-    "decode": 38.55284451636997,
+    "encode": 4.281730527282129,
+    "decode": 31.31902026617046,
     "vs_release": 14.372052798173506,
     "default_vs_row": {
       "savings_pct": 1.293711296859279,
@@ -231,6 +487,16 @@
       "shorter": 1672,
       "same": 579,
       "longer": 875
+    },
+    "learned_vs_row": {
+      "savings_pct": 10.197662566949695,
+      "ci95": [
+        9.599817735382707,
+        10.86700851002955
+      ],
+      "shorter": 3054,
+      "same": 42,
+      "longer": 30
     }
   },
   "quota-baseline-A": {
@@ -239,6 +505,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 61485,
+    "distinct": 61485,
     "tokens": 2332905,
     "failures": 0,
     "wiki": 1156418,
@@ -258,8 +525,8 @@
     "inflections": 1.4,
     "syntax": 215435,
     "p99": 24,
-    "encode": 5.093022758630897,
-    "decode": 36.86274743194505,
+    "encode": 3.92258314566609,
+    "decode": 33.10157226990455,
     "vs_release": 12.049352388449307,
     "default_vs_row": {
       "savings_pct": 3.9004588699496967,
@@ -270,6 +537,16 @@
       "shorter": 2436,
       "same": 310,
       "longer": 380
+    },
+    "learned_vs_row": {
+      "savings_pct": 12.56926450069763,
+      "ci95": [
+        11.87881683311547,
+        13.330709993572063
+      ],
+      "shorter": 3060,
+      "same": 43,
+      "longer": 23
     }
   },
   "ro70-baseline-A": {
@@ -278,6 +555,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 62430,
+    "distinct": 62430,
     "tokens": 2336254,
     "failures": 0,
     "wiki": 1154869,
@@ -297,8 +575,8 @@
     "inflections": 1.38,
     "syntax": 213858,
     "p99": 24,
-    "encode": 4.424296451219808,
-    "decode": 37.17916396552138,
+    "encode": 4.043886738004923,
+    "decode": 29.733193801724305,
     "vs_release": 11.923094903103316,
     "default_vs_row": {
       "savings_pct": 4.038216734995426,
@@ -309,6 +587,16 @@
       "shorter": 2351,
       "same": 276,
       "longer": 499
+    },
+    "learned_vs_row": {
+      "savings_pct": 12.694595707487288,
+      "ci95": [
+        11.669419604606338,
+        13.886122043496853
+      ],
+      "shorter": 3046,
+      "same": 44,
+      "longer": 36
     }
   },
   "ro70-baseline-B": {
@@ -317,6 +605,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 62106,
+    "distinct": 62106,
     "tokens": 2341885,
     "failures": 0,
     "wiki": 1156130,
@@ -336,8 +625,8 @@
     "inflections": 1.33,
     "syntax": 215735,
     "p99": 24,
-    "encode": 5.2832206842196845,
-    "decode": 37.04884497134859,
+    "encode": 4.104584432280553,
+    "decode": 32.120372963274114,
     "vs_release": 11.71080589146305,
     "default_vs_row": {
       "savings_pct": 4.2689542825544375,
@@ -348,6 +637,16 @@
       "shorter": 2359,
       "same": 348,
       "longer": 419
+    },
+    "learned_vs_row": {
+      "savings_pct": 12.904519222762856,
+      "ci95": [
+        12.025884880099063,
+        13.919118286533912
+      ],
+      "shorter": 3056,
+      "same": 42,
+      "longer": 28
     }
   },
   "quota-baseline-B": {
@@ -356,6 +655,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 61406,
+    "distinct": 61406,
     "tokens": 2342521,
     "failures": 0,
     "wiki": 1159024,
@@ -375,8 +675,8 @@
     "inflections": 1.35,
     "syntax": 216973,
     "p99": 24,
-    "encode": 4.725880756946638,
-    "decode": 37.12345516224542,
+    "encode": 4.390787845104908,
+    "decode": 32.128703626857,
     "vs_release": 11.68682865626447,
     "default_vs_row": {
       "savings_pct": 4.294945488215474,
@@ -387,6 +687,16 @@
       "shorter": 2508,
       "same": 508,
       "longer": 110
+    },
+    "learned_vs_row": {
+      "savings_pct": 12.928165852088414,
+      "ci95": [
+        12.307192901341194,
+        13.61746867851246
+      ],
+      "shorter": 3082,
+      "same": 43,
+      "longer": 1
     }
   },
   "quota-baseline-C": {
@@ -395,6 +705,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 60535,
+    "distinct": 60535,
     "tokens": 2371093,
     "failures": 0,
     "wiki": 1171195,
@@ -414,8 +725,8 @@
     "inflections": 1.33,
     "syntax": 221179,
     "p99": 25,
-    "encode": 5.189668087131527,
-    "decode": 37.60579456728959,
+    "encode": 4.346370784955728,
+    "decode": 30.709086942725687,
     "vs_release": 10.60966267498481,
     "default_vs_row": {
       "savings_pct": 5.448204688723724,
@@ -426,6 +737,16 @@
       "shorter": 2692,
       "same": 279,
       "longer": 155
+    },
+    "learned_vs_row": {
+      "savings_pct": 13.977393548038819,
+      "ci95": [
+        13.386731676446715,
+        14.561566322948025
+      ],
+      "shorter": 3080,
+      "same": 36,
+      "longer": 10
     }
   },
   "ro70-baseline-C": {
@@ -434,6 +755,7 @@
     "group": "SuperBPE",
     "vocab": 96000,
     "active": 60940,
+    "distinct": 60940,
     "tokens": 2373149,
     "failures": 0,
     "wiki": 1169808,
@@ -453,8 +775,8 @@
     "inflections": 1.31,
     "syntax": 220013,
     "p99": 25,
-    "encode": 4.7815386705656575,
-    "decode": 37.86743128240243,
+    "encode": 3.605628457099081,
+    "decode": 24.63273016504275,
     "vs_release": 10.532151361198194,
     "default_vs_row": {
       "savings_pct": 5.530120527619631,
@@ -465,6 +787,16 @@
       "shorter": 2676,
       "same": 223,
       "longer": 227
+    },
+    "learned_vs_row": {
+      "savings_pct": 14.051920043789924,
+      "ci95": [
+        13.199110538342543,
+        15.04951810819813
+      ],
+      "shorter": 3075,
+      "same": 35,
+      "longer": 16
     }
   },
   "quota-both": {
@@ -473,6 +805,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 59318,
+    "distinct": 59318,
     "tokens": 2531339,
     "failures": 0,
     "wiki": 1229133,
@@ -492,8 +825,8 @@
     "inflections": 1.31,
     "syntax": 250429,
     "p99": 28,
-    "encode": 5.146794876056132,
-    "decode": 16.716325263811296,
+    "encode": 5.476994307158761,
+    "decode": 15.643689889275034,
     "vs_release": 4.568379606381267,
     "default_vs_row": {
       "savings_pct": 11.433790574869661,
@@ -504,6 +837,16 @@
       "shorter": 2977,
       "same": 53,
       "longer": 96
+    },
+    "learned_vs_row": {
+      "savings_pct": 19.42304053309335,
+      "ci95": [
+        18.50167226518218,
+        20.24157208018112
+      ],
+      "shorter": 3118,
+      "same": 1,
+      "longer": 7
     }
   },
   "ro70-both": {
@@ -512,6 +855,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 59535,
+    "distinct": 59535,
     "tokens": 2538805,
     "failures": 0,
     "wiki": 1230502,
@@ -531,8 +875,8 @@
     "inflections": 1.31,
     "syntax": 249911,
     "p99": 28,
-    "encode": 5.131767762632439,
-    "decode": 16.03283237473015,
+    "encode": 5.192591760462897,
+    "decode": 17.40612512154134,
     "vs_release": 4.286910993185334,
     "default_vs_row": {
       "savings_pct": 11.694241976047781,
@@ -543,6 +887,16 @@
       "shorter": 2965,
       "same": 54,
       "longer": 107
+    },
+    "learned_vs_row": {
+      "savings_pct": 19.65999751851757,
+      "ci95": [
+        18.605793187839414,
+        20.624671063433166
+      ],
+      "shorter": 3111,
+      "same": 9,
+      "longer": 6
     }
   },
   "quota-digits": {
@@ -551,6 +905,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 59221,
+    "distinct": 59221,
     "tokens": 2547233,
     "failures": 0,
     "wiki": 1235795,
@@ -570,8 +925,8 @@
     "inflections": 1.31,
     "syntax": 252927,
     "p99": 28,
-    "encode": 4.637034286458653,
-    "decode": 17.13720499128462,
+    "encode": 4.114017375594464,
+    "decode": 16.276692472236675,
     "vs_release": 3.9691749267487975,
     "default_vs_row": {
       "savings_pct": 11.986418203595829,
@@ -582,6 +937,16 @@
       "shorter": 2986,
       "same": 46,
       "longer": 94
+    },
+    "learned_vs_row": {
+      "savings_pct": 19.92581754397811,
+      "ci95": [
+        18.995890230270515,
+        20.76710473516417
+      ],
+      "shorter": 3118,
+      "same": 1,
+      "longer": 7
     }
   },
   "ro70-digits": {
@@ -590,6 +955,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 59375,
+    "distinct": 59375,
     "tokens": 2554769,
     "failures": 0,
     "wiki": 1237019,
@@ -609,8 +975,8 @@
     "inflections": 1.31,
     "syntax": 252474,
     "p99": 28,
-    "encode": 5.659465366509751,
-    "decode": 17.666672371205767,
+    "encode": 5.389355459573091,
+    "decode": 16.905025737321026,
     "vs_release": 3.6850673096788134,
     "default_vs_row": {
       "savings_pct": 12.246038682949422,
@@ -621,6 +987,16 @@
       "shorter": 2976,
       "same": 50,
       "longer": 100
+    },
+    "learned_vs_row": {
+      "savings_pct": 20.16201856214789,
+      "ci95": [
+        19.101752231031796,
+        21.119557072568174
+      ],
+      "shorter": 3111,
+      "same": 8,
+      "longer": 7
     }
   },
   "bpe-128k-ro70": {
@@ -629,6 +1005,7 @@
     "group": "RAI BPE",
     "vocab": 128000,
     "active": 70454,
+    "distinct": 70454,
     "tokens": 2595127,
     "failures": 0,
     "wiki": 1273021,
@@ -648,8 +1025,8 @@
     "inflections": 1.29,
     "syntax": 250869,
     "p99": 28,
-    "encode": 5.254197318059665,
-    "decode": 16.346280725645126,
+    "encode": 4.4033549641981695,
+    "decode": 15.439897098927615,
     "vs_release": 2.163568476118527,
     "default_vs_row": {
       "savings_pct": 13.610740437751211,
@@ -660,6 +1037,16 @@
       "shorter": 2892,
       "same": 74,
       "longer": 160
+    },
+    "learned_vs_row": {
+      "savings_pct": 21.40361531439502,
+      "ci95": [
+        20.284804243229654,
+        22.538831411013387
+      ],
+      "shorter": 3088,
+      "same": 11,
+      "longer": 27
     }
   },
   "bpe-128k-ro48": {
@@ -668,6 +1055,7 @@
     "group": "RAI BPE",
     "vocab": 128000,
     "active": 66008,
+    "distinct": 66008,
     "tokens": 2608362,
     "failures": 0,
     "wiki": 1280039,
@@ -687,8 +1075,8 @@
     "inflections": 1.29,
     "syntax": 253798,
     "p99": 29,
-    "encode": 4.902882726281111,
-    "decode": 16.19362597714973,
+    "encode": 4.493288975232104,
+    "decode": 15.318013423881055,
     "vs_release": 1.664608243644905,
     "default_vs_row": {
       "savings_pct": 14.049085211331857,
@@ -699,6 +1087,16 @@
       "shorter": 2914,
       "same": 66,
       "longer": 146
+    },
+    "learned_vs_row": {
+      "savings_pct": 21.802418529329902,
+      "ci95": [
+        20.88545616902605,
+        22.60952188124719
+      ],
+      "shorter": 3084,
+      "same": 16,
+      "longer": 26
     }
   },
   "early-bpe-128k-ro70": {
@@ -707,6 +1105,7 @@
     "group": "Historical",
     "vocab": 128000,
     "active": 68084,
+    "distinct": 68084,
     "tokens": 2620677,
     "failures": 0,
     "wiki": 1283651,
@@ -726,8 +1125,8 @@
     "inflections": 1.25,
     "syntax": 252139,
     "p99": 28,
-    "encode": 5.896503927892799,
-    "decode": 16.91536717917907,
+    "encode": 4.303100449908435,
+    "decode": 14.551763672159494,
     "vs_release": 1.2003320620874725,
     "default_vs_row": {
       "savings_pct": 14.452982950588723,
@@ -738,6 +1137,16 @@
       "shorter": 2916,
       "same": 65,
       "longer": 145
+    },
+    "learned_vs_row": {
+      "savings_pct": 22.16988205719361,
+      "ci95": [
+        20.80345895547664,
+        23.766808714824307
+      ],
+      "shorter": 3090,
+      "same": 13,
+      "longer": 23
     }
   },
   "quota-hyphen": {
@@ -746,6 +1155,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 58699,
+    "distinct": 58699,
     "tokens": 2629904,
     "failures": 0,
     "wiki": 1297380,
@@ -765,8 +1175,8 @@
     "inflections": 1.31,
     "syntax": 254418,
     "p99": 29,
-    "encode": 5.804096855204468,
-    "decode": 17.438468858569877,
+    "encode": 4.5326614484846,
+    "decode": 14.443247427969144,
     "vs_release": 0.852473651431318,
     "default_vs_row": {
       "savings_pct": 14.753124068407065,
@@ -777,6 +1187,16 @@
       "shorter": 3064,
       "same": 32,
       "longer": 30
+    },
+    "learned_vs_row": {
+      "savings_pct": 22.442948487853553,
+      "ci95": [
+        21.541168076518964,
+        23.240441485764787
+      ],
+      "shorter": 3120,
+      "same": 1,
+      "longer": 5
     }
   },
   "ro70-hyphen": {
@@ -785,6 +1205,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 58900,
+    "distinct": 58900,
     "tokens": 2636909,
     "failures": 0,
     "wiki": 1298782,
@@ -804,8 +1225,8 @@
     "inflections": 1.31,
     "syntax": 253960,
     "p99": 29,
-    "encode": 4.809249685926234,
-    "decode": 16.781089135735574,
+    "encode": 4.405478415367786,
+    "decode": 14.864242208985884,
     "vs_release": 0.5883847637488282,
     "default_vs_row": {
       "savings_pct": 14.979584050871686,
@@ -816,6 +1237,16 @@
       "shorter": 3035,
       "same": 48,
       "longer": 43
+    },
+    "learned_vs_row": {
+      "savings_pct": 22.64898030231608,
+      "ci95": [
+        21.58434541047743,
+        23.724190862155996
+      ],
+      "shorter": 3113,
+      "same": 7,
+      "longer": 6
     }
   },
   "early-bpe-128k-ro48": {
@@ -824,6 +1255,7 @@
     "group": "Historical",
     "vocab": 128000,
     "active": 63329,
+    "distinct": 63329,
     "tokens": 2644439,
     "failures": 0,
     "wiki": 1289550,
@@ -843,8 +1275,8 @@
     "inflections": 1.29,
     "syntax": 255635,
     "p99": 29,
-    "encode": 5.447533442977634,
-    "decode": 14.818580704432248,
+    "encode": 4.25965762638197,
+    "decode": 12.985550878016873,
     "vs_release": 0.3045033470109093,
     "default_vs_row": {
       "savings_pct": 15.221678397573168,
@@ -855,6 +1287,16 @@
       "shorter": 2958,
       "same": 52,
       "longer": 116
+    },
+    "learned_vs_row": {
+      "savings_pct": 22.869236159351757,
+      "ci95": [
+        21.487482978975862,
+        24.491669271243918
+      ],
+      "shorter": 3085,
+      "same": 10,
+      "longer": 31
     }
   },
   "quota-baseline": {
@@ -863,6 +1305,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 58581,
+    "distinct": 58581,
     "tokens": 2645566,
     "failures": 0,
     "wiki": 1303974,
@@ -882,8 +1325,8 @@
     "inflections": 1.31,
     "syntax": 256905,
     "p99": 29,
-    "encode": 5.102000471164254,
-    "decode": 16.06176905323756,
+    "encode": 4.340468054928761,
+    "decode": 13.611231974825188,
     "vs_release": 0.2620153846385809,
     "default_vs_row": {
       "savings_pct": 15.257793606358716,
@@ -894,6 +1337,16 @@
       "shorter": 3064,
       "same": 31,
       "longer": 31
+    },
+    "learned_vs_row": {
+      "savings_pct": 22.90209354066389,
+      "ci95": [
+        22.02853340199642,
+        23.682525429721675
+      ],
+      "shorter": 3120,
+      "same": 1,
+      "longer": 5
     }
   },
   "ro70-baseline": {
@@ -902,6 +1355,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 58743,
+    "distinct": 58743,
     "tokens": 2652516,
     "failures": 0,
     "wiki": 1305092,
@@ -921,8 +1375,8 @@
     "inflections": 1.31,
     "syntax": 256491,
     "p99": 29,
-    "encode": 5.7311656827729145,
-    "decode": 16.96521991596685,
+    "encode": 4.537589192832339,
+    "decode": 16.129947916666666,
     "vs_release": 0.0,
     "default_vs_row": {
       "savings_pct": 15.479831224392237,
@@ -933,6 +1387,16 @@
       "shorter": 3045,
       "same": 38,
       "longer": 43
+    },
+    "learned_vs_row": {
+      "savings_pct": 23.10410191682162,
+      "ci95": [
+        22.08146913401445,
+        24.16995938279261
+      ],
+      "shorter": 3113,
+      "same": 6,
+      "longer": 7
     }
   },
   "bpe-96k-ro48": {
@@ -941,6 +1405,7 @@
     "group": "RAI BPE",
     "vocab": 96000,
     "active": 54689,
+    "distinct": 54689,
     "tokens": 2670829,
     "failures": 0,
     "wiki": 1313333,
@@ -960,8 +1425,8 @@
     "inflections": 1.35,
     "syntax": 260343,
     "p99": 29,
-    "encode": 5.164105138009061,
-    "decode": 14.268700039162386,
+    "encode": 4.578713149413052,
+    "decode": 15.457699026703269,
     "vs_release": -0.6904011135088428,
     "default_vs_row": {
       "savings_pct": 16.059358349036945,
@@ -972,6 +1437,16 @@
       "shorter": 3045,
       "same": 46,
       "longer": 35
+    },
+    "learned_vs_row": {
+      "savings_pct": 23.631351913581888,
+      "ci95": [
+        22.77627507064562,
+        24.397113288754834
+      ],
+      "shorter": 3114,
+      "same": 5,
+      "longer": 7
     }
   },
   "early-bpe-96k-ro70": {
@@ -980,6 +1455,7 @@
     "group": "Historical",
     "vocab": 96000,
     "active": 57033,
+    "distinct": 57033,
     "tokens": 2675336,
     "failures": 0,
     "wiki": 1314394,
@@ -999,8 +1475,8 @@
     "inflections": 1.29,
     "syntax": 257510,
     "p99": 29,
-    "encode": 5.101496210467708,
-    "decode": 17.07352706062661,
+    "encode": 5.252878359216516,
+    "decode": 15.677981117270358,
     "vs_release": -0.8603152629428124,
     "default_vs_row": {
       "savings_pct": 16.20076880062915,
@@ -1011,6 +1487,16 @@
       "shorter": 3055,
       "same": 33,
       "longer": 38
+    },
+    "learned_vs_row": {
+      "savings_pct": 23.760006219779495,
+      "ci95": [
+        22.51229371692357,
+        25.196178488790345
+      ],
+      "shorter": 3118,
+      "same": 2,
+      "longer": 6
     }
   },
   "early-bpe-96k-ro48": {
@@ -1019,6 +1505,7 @@
     "group": "Historical",
     "vocab": 96000,
     "active": 52654,
+    "distinct": 52654,
     "tokens": 2705268,
     "failures": 0,
     "wiki": 1322815,
@@ -1038,8 +1525,8 @@
     "inflections": 1.33,
     "syntax": 261712,
     "p99": 30,
-    "encode": 5.353654615419189,
-    "decode": 16.77927073738961,
+    "encode": 4.533159049558167,
+    "decode": 15.108915721429442,
     "vs_release": -1.9887533194898666,
     "default_vs_row": {
       "savings_pct": 17.127951833237965,
@@ -1050,6 +1537,16 @@
       "shorter": 3066,
       "same": 26,
       "longer": 34
+    },
+    "learned_vs_row": {
+      "savings_pct": 24.6035512932545,
+      "ci95": [
+        23.341537359157613,
+        26.07895413931122
+      ],
+      "shorter": 3112,
+      "same": 5,
+      "longer": 9
     }
   },
   "bpe-64k-ro70": {
@@ -1058,6 +1555,7 @@
     "group": "RAI BPE",
     "vocab": 64000,
     "active": 43916,
+    "distinct": 43916,
     "tokens": 2751987,
     "failures": 0,
     "wiki": 1357290,
@@ -1077,8 +1575,8 @@
     "inflections": 1.4,
     "syntax": 266183,
     "p99": 30,
-    "encode": 4.654596883158264,
-    "decode": 15.227781192378611,
+    "encode": 4.725722107184221,
+    "decode": 14.668520193815155,
     "vs_release": -3.750062205091309,
     "default_vs_row": {
       "savings_pct": 18.534825927593413,
@@ -1089,6 +1587,16 @@
       "shorter": 3120,
       "same": 6,
       "longer": 0
+    },
+    "learned_vs_row": {
+      "savings_pct": 25.883516164865604,
+      "ci95": [
+        24.901710436372607,
+        26.941356960299274
+      ],
+      "shorter": 3126,
+      "same": 0,
+      "longer": 0
     }
   },
   "early-bpe-64k-ro70": {
@@ -1097,6 +1605,7 @@
     "group": "Historical",
     "vocab": 64000,
     "active": 43074,
+    "distinct": 43074,
     "tokens": 2770865,
     "failures": 0,
     "wiki": 1367068,
@@ -1116,8 +1625,8 @@
     "inflections": 1.38,
     "syntax": 266995,
     "p99": 30,
-    "encode": 4.680823729453996,
-    "decode": 15.740053670536096,
+    "encode": 4.459867742697335,
+    "decode": 15.67917172944512,
     "vs_release": -4.461763849869338,
     "default_vs_row": {
       "savings_pct": 19.089851003206583,
@@ -1128,6 +1637,16 @@
       "shorter": 3116,
       "same": 7,
       "longer": 3
+    },
+    "learned_vs_row": {
+      "savings_pct": 26.388474357285542,
+      "ci95": [
+        25.281566141605904,
+        27.6787997441281
+      ],
+      "shorter": 3124,
+      "same": 0,
+      "longer": 2
     }
   },
   "bpe-64k-ro48": {
@@ -1136,6 +1655,7 @@
     "group": "RAI BPE",
     "vocab": 64000,
     "active": 40540,
+    "distinct": 40540,
     "tokens": 2777941,
     "failures": 0,
     "wiki": 1369555,
@@ -1155,8 +1675,8 @@
     "inflections": 1.52,
     "syntax": 271527,
     "p99": 31,
-    "encode": 5.045601767373964,
-    "decode": 15.801813385581697,
+    "encode": 4.845033096005794,
+    "decode": 15.056761552859955,
     "vs_release": -4.728529441481211,
     "default_vs_row": {
       "savings_pct": 19.295946170203038,
@@ -1167,6 +1687,16 @@
       "shorter": 3123,
       "same": 2,
       "longer": 1
+    },
+    "learned_vs_row": {
+      "savings_pct": 26.57597839550948,
+      "ci95": [
+        25.761403708812157,
+        27.30731722590391
+      ],
+      "shorter": 3125,
+      "same": 0,
+      "longer": 1
     }
   },
   "early-bpe-64k-ro48": {
@@ -1175,6 +1705,7 @@
     "group": "Historical",
     "vocab": 64000,
     "active": 39326,
+    "distinct": 39326,
     "tokens": 2808976,
     "failures": 0,
     "wiki": 1377292,
@@ -1194,8 +1725,8 @@
     "inflections": 1.56,
     "syntax": 272776,
     "p99": 31,
-    "encode": 4.727107046204898,
-    "decode": 15.375583358157085,
+    "encode": 4.654114231269781,
+    "decode": 15.436126202462244,
     "vs_release": -5.898550659072366,
     "default_vs_row": {
       "savings_pct": 20.187605732480453,
@@ -1206,6 +1737,16 @@
       "shorter": 3121,
       "same": 2,
       "longer": 3
+    },
+    "learned_vs_row": {
+      "savings_pct": 27.387204447457016,
+      "ci95": [
+        26.21755903438703,
+        28.768809260614635
+      ],
+      "shorter": 3125,
+      "same": 0,
+      "longer": 1
     }
   },
   "salamandra-2b-256k": {
@@ -1214,6 +1755,7 @@
     "group": "External",
     "vocab": 256000,
     "active": 46842,
+    "distinct": 46842,
     "tokens": 3032028,
     "failures": 0,
     "wiki": 1460314,
@@ -1233,8 +1775,8 @@
     "inflections": 1.83,
     "syntax": 306141,
     "p99": 35,
-    "encode": 10.27051316915281,
-    "decode": 5.328251025408099,
+    "encode": 9.257670508896116,
+    "decode": 5.516240844709168,
     "vs_release": -14.307623403591151,
     "default_vs_row": {
       "savings_pct": 26.0590271593798,
@@ -1245,6 +1787,16 @@
       "shorter": 3024,
       "same": 23,
       "longer": 79
+    },
+    "learned_vs_row": {
+      "savings_pct": 32.72898535237802,
+      "ci95": [
+        31.579252571246425,
+        33.68759178862655
+      ],
+      "shorter": 3068,
+      "same": 9,
+      "longer": 49
     }
   },
   "pilot-96k-both": {
@@ -1253,6 +1805,7 @@
     "group": "Historical",
     "vocab": 96000,
     "active": 69914,
+    "distinct": 69914,
     "tokens": 3080807,
     "failures": 0,
     "wiki": 1190956,
@@ -1272,8 +1825,8 @@
     "inflections": 1.29,
     "syntax": 252724,
     "p99": 28,
-    "encode": 5.058466493856077,
-    "decode": 14.380206350238204,
+    "encode": 5.014036939655731,
+    "decode": 13.447226274836737,
     "vs_release": -16.146594403200588,
     "default_vs_row": {
       "savings_pct": 27.22974856912491,
@@ -1284,6 +1837,16 @@
       "shorter": 2427,
       "same": 119,
       "longer": 580
+    },
+    "learned_vs_row": {
+      "savings_pct": 33.79410005235641,
+      "ci95": [
+        30.3180890516269,
+        37.46347880784325
+      ],
+      "shorter": 2840,
+      "same": 45,
+      "longer": 241
     }
   },
   "pilot-96k-digits": {
@@ -1292,6 +1855,7 @@
     "group": "Historical",
     "vocab": 96000,
     "active": 69898,
+    "distinct": 69898,
     "tokens": 3096415,
     "failures": 0,
     "wiki": 1198792,
@@ -1311,8 +1875,8 @@
     "inflections": 1.29,
     "syntax": 255041,
     "p99": 29,
-    "encode": 4.65460387884909,
-    "decode": 11.704536006107471,
+    "encode": 5.405082290521319,
+    "decode": 12.739198038699486,
     "vs_release": -16.73501686700476,
     "default_vs_row": {
       "savings_pct": 27.59655924674179,
@@ -1323,6 +1887,16 @@
       "shorter": 2456,
       "same": 117,
       "longer": 553
+    },
+    "learned_vs_row": {
+      "savings_pct": 34.12782201352209,
+      "ci95": [
+        30.706880333239326,
+        37.736744233891535
+      ],
+      "shorter": 2859,
+      "same": 39,
+      "longer": 228
     }
   },
   "lab-bpe-64k-aug5": {
@@ -1331,6 +1905,7 @@
     "group": "Historical",
     "vocab": 64512,
     "active": 54391,
+    "distinct": 54391,
     "tokens": 3173031,
     "failures": 0,
     "wiki": 1220579,
@@ -1350,8 +1925,8 @@
     "inflections": 1.33,
     "syntax": 265385,
     "p99": 30,
-    "encode": 6.427421062025511,
-    "decode": 14.93636148796921,
+    "encode": 6.039517844849946,
+    "decode": 14.543836497776358,
     "vs_release": -19.623444307216253,
     "default_vs_row": {
       "savings_pct": 29.344812578257194,
@@ -1362,6 +1937,16 @@
       "shorter": 2548,
       "same": 71,
       "longer": 507
+    },
+    "learned_vs_row": {
+      "savings_pct": 35.71837148770371,
+      "ci95": [
+        32.68609660082846,
+        38.92448061384067
+      ],
+      "shorter": 2903,
+      "same": 32,
+      "longer": 191
     }
   },
   "pilot-96k-hyphen": {
@@ -1370,6 +1955,7 @@
     "group": "Historical",
     "vocab": 96000,
     "active": 69364,
+    "distinct": 69364,
     "tokens": 3179953,
     "failures": 0,
     "wiki": 1259638,
@@ -1389,8 +1975,8 @@
     "inflections": 1.29,
     "syntax": 256740,
     "p99": 29,
-    "encode": 5.212053383597839,
-    "decode": 13.6756646957259,
+    "encode": 5.493393453585663,
+    "decode": 13.49480591916058,
     "vs_release": -19.884404090305207,
     "default_vs_row": {
       "savings_pct": 29.498612086405053,
@@ -1401,6 +1987,16 @@
       "shorter": 2700,
       "same": 72,
       "longer": 354
+    },
+    "learned_vs_row": {
+      "savings_pct": 35.858297276720755,
+      "ci95": [
+        32.59915015164048,
+        39.372666975816905
+      ],
+      "shorter": 2910,
+      "same": 36,
+      "longer": 180
     }
   },
   "neurograf-80k": {
@@ -1409,6 +2005,7 @@
     "group": "External",
     "vocab": 80192,
     "active": 59913,
+    "distinct": 59913,
     "tokens": 3189656,
     "failures": 0,
     "wiki": 1288564,
@@ -1428,8 +2025,8 @@
     "inflections": 1.23,
     "syntax": 249882,
     "p99": 28,
-    "encode": 6.778001015512834,
-    "decode": 13.975910682696126,
+    "encode": 6.346664207473896,
+    "decode": 12.783210259754734,
     "vs_release": -20.250207727304947,
     "default_vs_row": {
       "savings_pct": 29.71307877714713,
@@ -1440,6 +2037,16 @@
       "shorter": 3093,
       "same": 11,
       "longer": 22
+    },
+    "learned_vs_row": {
+      "savings_pct": 36.053417672626765,
+      "ci95": [
+        32.87208801357934,
+        39.47968239715913
+      ],
+      "shorter": 3119,
+      "same": 1,
+      "longer": 6
     }
   },
   "neurograf-80k-mapped": {
@@ -1448,6 +2055,7 @@
     "group": "External",
     "vocab": 80192,
     "active": 59913,
+    "distinct": 59913,
     "tokens": 3189656,
     "failures": 0,
     "wiki": 1288564,
@@ -1467,8 +2075,8 @@
     "inflections": 1.23,
     "syntax": 249880,
     "p99": 28,
-    "encode": 6.084978878082326,
-    "decode": 13.638865890394067,
+    "encode": 5.783157053436711,
+    "decode": 14.136289358128156,
     "vs_release": -20.250207727304947,
     "default_vs_row": {
       "savings_pct": 29.71307877714713,
@@ -1479,6 +2087,16 @@
       "shorter": 3093,
       "same": 11,
       "longer": 22
+    },
+    "learned_vs_row": {
+      "savings_pct": 36.053417672626765,
+      "ci95": [
+        32.87208801357934,
+        39.47968239715913
+      ],
+      "shorter": 3119,
+      "same": 1,
+      "longer": 6
     }
   },
   "pilot-96k-baseline": {
@@ -1487,6 +2105,7 @@
     "group": "Historical",
     "vocab": 96000,
     "active": 69310,
+    "distinct": 69310,
     "tokens": 3195479,
     "failures": 0,
     "wiki": 1267451,
@@ -1506,8 +2125,8 @@
     "inflections": 1.29,
     "syntax": 259066,
     "p99": 29,
-    "encode": 5.3945468385563915,
-    "decode": 14.434765180752093,
+    "encode": 3.8086260562436283,
+    "decode": 10.608790674253141,
     "vs_release": -20.4697351495712,
     "default_vs_row": {
       "savings_pct": 29.84115996381137,
@@ -1518,6 +2137,16 @@
       "shorter": 2710,
       "same": 72,
       "longer": 344
+    },
+    "learned_vs_row": {
+      "savings_pct": 36.16994510056239,
+      "ci95": [
+        32.94197739354093,
+        39.627578517505235
+      ],
+      "shorter": 2914,
+      "same": 36,
+      "longer": 176
     }
   },
   "lab-unigram-32k-aug5": {
@@ -1526,6 +2155,7 @@
     "group": "Historical",
     "vocab": 32768,
     "active": 25782,
+    "distinct": 25782,
     "tokens": 3358385,
     "failures": 332,
     "wiki": 1302666,
@@ -1545,8 +2175,8 @@
     "inflections": 1.71,
     "syntax": 296826,
     "p99": 34,
-    "encode": 6.283744985807069,
-    "decode": 16.67555110436253,
+    "encode": 7.1051985564536295,
+    "decode": 14.148883193304185,
     "vs_release": -26.611300365388946,
     "default_vs_row": {
       "savings_pct": 33.24437192281409,
@@ -1557,6 +2187,16 @@
       "shorter": 2537,
       "same": 58,
       "longer": 531
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.266165135920986,
+      "ci95": [
+        36.625732224992184,
+        42.11595967607069
+      ],
+      "shorter": 2839,
+      "same": 42,
+      "longer": 245
     }
   },
   "lab-rowiki-bpe32k": {
@@ -1565,6 +2205,7 @@
     "group": "Historical",
     "vocab": 32768,
     "active": 30640,
+    "distinct": 30640,
     "tokens": 3359883,
     "failures": 0,
     "wiki": 1310074,
@@ -1584,8 +2225,8 @@
     "inflections": 1.6,
     "syntax": 287195,
     "p99": 32,
-    "encode": 5.834066449526127,
-    "decode": 13.63754458584702,
+    "encode": 5.3360913060109105,
+    "decode": 11.43093896141765,
     "vs_release": -26.667775048293763,
     "default_vs_row": {
       "savings_pct": 33.274134843385916,
@@ -1596,6 +2237,16 @@
       "shorter": 2902,
       "same": 48,
       "longer": 176
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.293243246863064,
+      "ci95": [
+        36.71498112141311,
+        42.09440664624449
+      ],
+      "shorter": 3040,
+      "same": 10,
+      "longer": 76
     }
   },
   "rai-300m-bpe-32k": {
@@ -1604,6 +2255,7 @@
     "group": "External",
     "vocab": 32768,
     "active": 30640,
+    "distinct": 30640,
     "tokens": 3359883,
     "failures": 0,
     "wiki": 1310074,
@@ -1623,8 +2275,8 @@
     "inflections": 1.6,
     "syntax": 287195,
     "p99": 32,
-    "encode": 5.687287779204061,
-    "decode": 14.140613941765482,
+    "encode": 6.472664724348229,
+    "decode": 14.401471326798237,
     "vs_release": -26.667775048293763,
     "default_vs_row": {
       "savings_pct": 33.274134843385916,
@@ -1635,6 +2287,16 @@
       "shorter": 2902,
       "same": 48,
       "longer": 176
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.293243246863064,
+      "ci95": [
+        36.71498112141311,
+        42.09440664624449
+      ],
+      "shorter": 3040,
+      "same": 10,
+      "longer": 76
     }
   },
   "lab-bpe-32k-noaug": {
@@ -1643,6 +2305,7 @@
     "group": "Historical",
     "vocab": 32768,
     "active": 30514,
+    "distinct": 30514,
     "tokens": 3360855,
     "failures": 0,
     "wiki": 1310167,
@@ -1662,8 +2325,8 @@
     "inflections": 1.62,
     "syntax": 287411,
     "p99": 32,
-    "encode": 4.851925369696989,
-    "decode": 13.171168412501967,
+    "encode": 6.202136437188586,
+    "decode": 12.597984778036766,
     "vs_release": -26.704419502087838,
     "default_vs_row": {
       "savings_pct": 33.29343277231538,
@@ -1674,6 +2337,16 @@
       "shorter": 2900,
       "same": 43,
       "longer": 183
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.310800376689855,
+      "ci95": [
+        36.71194712631775,
+        42.09755799030289
+      ],
+      "shorter": 3031,
+      "same": 12,
+      "longer": 83
     }
   },
   "lab-bpe-32k-aug5": {
@@ -1682,6 +2355,7 @@
     "group": "Historical",
     "vocab": 32768,
     "active": 30485,
+    "distinct": 30485,
     "tokens": 3363326,
     "failures": 0,
     "wiki": 1310953,
@@ -1701,8 +2375,8 @@
     "inflections": 1.62,
     "syntax": 287899,
     "p99": 32,
-    "encode": 6.6539687041417706,
-    "decode": 14.812768745844753,
+    "encode": 6.7135560960593805,
+    "decode": 13.626923398469641,
     "vs_release": -26.797576338842056,
     "default_vs_row": {
       "savings_pct": 33.34244138094255,
@@ -1713,6 +2387,16 @@
       "shorter": 2902,
       "same": 43,
       "longer": 181
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.355388089052326,
+      "ci95": [
+        36.77802031617509,
+        42.14400212410047
+      ],
+      "shorter": 3033,
+      "same": 10,
+      "longer": 83
     }
   },
   "pilot-32k-both": {
@@ -1721,6 +2405,7 @@
     "group": "Historical",
     "vocab": 32000,
     "active": 29346,
+    "distinct": 29346,
     "tokens": 3378168,
     "failures": 0,
     "wiki": 1336816,
@@ -1740,8 +2425,8 @@
     "inflections": 1.52,
     "syntax": 286695,
     "p99": 32,
-    "encode": 5.523698601306304,
-    "decode": 13.72706762584826,
+    "encode": 4.714872717695293,
+    "decode": 12.0567224028186,
     "vs_release": -27.35712056025299,
     "default_vs_row": {
       "savings_pct": 33.63530173750979,
@@ -1752,6 +2437,16 @@
       "shorter": 3062,
       "same": 20,
       "longer": 44
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.62183053063081,
+      "ci95": [
+        36.82292349530837,
+        42.59649685871889
+      ],
+      "shorter": 3103,
+      "same": 5,
+      "longer": 18
     }
   },
   "gemma-2-256k": {
@@ -1760,6 +2455,7 @@
     "group": "External",
     "vocab": 256000,
     "active": 48847,
+    "distinct": 48847,
     "tokens": 3378865,
     "failures": 0,
     "wiki": 1585770,
@@ -1779,8 +2475,8 @@
     "inflections": 2.71,
     "syntax": 353740,
     "p99": 40,
-    "encode": 10.279069458688891,
-    "decode": 5.404280566437777,
+    "encode": 8.630255707151775,
+    "decode": 5.387217979717153,
     "vs_release": -27.38339749882752,
     "default_vs_row": {
       "savings_pct": 33.648991599250046,
@@ -1791,6 +2487,16 @@
       "shorter": 3009,
       "same": 12,
       "longer": 105
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.63428547751982,
+      "ci95": [
+        37.82327550943933,
+        41.25969663282348
+      ],
+      "shorter": 3074,
+      "same": 7,
+      "longer": 45
     }
   },
   "pilot-32k-digits": {
@@ -1799,6 +2505,7 @@
     "group": "Historical",
     "vocab": 32000,
     "active": 29361,
+    "distinct": 29361,
     "tokens": 3390441,
     "failures": 0,
     "wiki": 1343589,
@@ -1818,8 +2525,8 @@
     "inflections": 1.52,
     "syntax": 288789,
     "p99": 32,
-    "encode": 5.036641057500277,
-    "decode": 13.815924481838703,
+    "encode": 4.641120360865298,
+    "decode": 13.085906964755791,
     "vs_release": -27.819813339485975,
     "default_vs_row": {
       "savings_pct": 33.87553418567083,
@@ -1830,6 +2537,16 @@
       "shorter": 3064,
       "same": 20,
       "longer": 42
+    },
+    "learned_vs_row": {
+      "savings_pct": 39.8403924445227,
+      "ci95": [
+        37.07613222855312,
+        42.767193681694
+      ],
+      "shorter": 3103,
+      "same": 5,
+      "longer": 18
     }
   },
   "gemma-3-4b-pt": {
@@ -1838,6 +2555,7 @@
     "group": "External",
     "vocab": 262145,
     "active": 43516,
+    "distinct": 43516,
     "tokens": 3469751,
     "failures": 0,
     "wiki": 1618866,
@@ -1857,8 +2575,8 @@
     "inflections": 2.81,
     "syntax": 359501,
     "p99": 41,
-    "encode": 10.184554874820362,
-    "decode": 5.173828059741388,
+    "encode": 7.971618828459421,
+    "decode": 4.717594764710542,
     "vs_release": -30.80980472879333,
     "default_vs_row": {
       "savings_pct": 35.38697733641405,
@@ -1869,6 +2587,16 @@
       "shorter": 3030,
       "same": 6,
       "longer": 90
+    },
+    "learned_vs_row": {
+      "savings_pct": 41.21549356135353,
+      "ci95": [
+        39.027210805995416,
+        43.275949956173164
+      ],
+      "shorter": 3094,
+      "same": 1,
+      "longer": 31
     }
   },
   "eurollm-9b": {
@@ -1877,6 +2605,7 @@
     "group": "External",
     "vocab": 128000,
     "active": 33925,
+    "distinct": 33925,
     "tokens": 3469953,
     "failures": 0,
     "wiki": 1609532,
@@ -1896,8 +2625,8 @@
     "inflections": 2.65,
     "syntax": 350021,
     "p99": 40,
-    "encode": 8.887125655712302,
-    "decode": 5.342147933485131,
+    "encode": 8.377652379973382,
+    "decode": 5.214299905376691,
     "vs_release": -30.817420139972775,
     "default_vs_row": {
       "savings_pct": 35.3907387218213,
@@ -1908,6 +2637,16 @@
       "shorter": 3075,
       "same": 4,
       "longer": 47
+    },
+    "learned_vs_row": {
+      "savings_pct": 41.21891564525514,
+      "ci95": [
+        39.164542072823515,
+        43.181159821667045
+      ],
+      "shorter": 3085,
+      "same": 6,
+      "longer": 35
     }
   },
   "pilot-32k-hyphen": {
@@ -1916,6 +2655,7 @@
     "group": "Historical",
     "vocab": 32000,
     "active": 29246,
+    "distinct": 29246,
     "tokens": 3470240,
     "failures": 0,
     "wiki": 1401889,
@@ -1935,8 +2675,8 @@
     "inflections": 1.52,
     "syntax": 290076,
     "p99": 33,
-    "encode": 5.118773325752292,
-    "decode": 11.910292551043561,
+    "encode": 4.352014367359787,
+    "decode": 11.72589658932574,
     "vs_release": -30.828240055856405,
     "default_vs_row": {
       "savings_pct": 35.39608211535802,
@@ -1947,6 +2687,16 @@
       "shorter": 3078,
       "same": 12,
       "longer": 36
+    },
+    "learned_vs_row": {
+      "savings_pct": 41.223777029830785,
+      "ci95": [
+        38.619915572053486,
+        44.11780089632669
+      ],
+      "shorter": 3103,
+      "same": 4,
+      "longer": 19
     }
   },
   "pilot-32k-baseline": {
@@ -1955,6 +2705,7 @@
     "group": "Historical",
     "vocab": 32000,
     "active": 29248,
+    "distinct": 29248,
     "tokens": 3482555,
     "failures": 0,
     "wiki": 1408570,
@@ -1974,8 +2725,8 @@
     "inflections": 1.52,
     "syntax": 292184,
     "p99": 33,
-    "encode": 5.08538728057932,
-    "decode": 12.820783500374652,
+    "encode": 4.836770041215506,
+    "decode": 13.834316090413651,
     "vs_release": -31.292516237413825,
     "default_vs_row": {
       "savings_pct": 35.624534285890675,
@@ -1986,6 +2737,16 @@
       "shorter": 3078,
       "same": 13,
       "longer": 35
+    },
+    "learned_vs_row": {
+      "savings_pct": 41.43162132399919,
+      "ci95": [
+        38.84500182484724,
+        44.29367098585266
+      ],
+      "shorter": 3103,
+      "same": 4,
+      "longer": 19
     }
   },
   "mistral-tekken-131k": {
@@ -1994,6 +2755,7 @@
     "group": "External",
     "vocab": 131072,
     "active": 34182,
+    "distinct": 34182,
     "tokens": 3516480,
     "failures": 0,
     "wiki": 1635328,
@@ -2013,8 +2775,8 @@
     "inflections": 2.83,
     "syntax": 373629,
     "p99": 43,
-    "encode": 5.576914765646947,
-    "decode": 14.618667069469291,
+    "encode": 5.2167328945839095,
+    "decode": 12.354640145848542,
     "vs_release": -32.57149061494822,
     "default_vs_row": {
       "savings_pct": 36.24559218309218,
@@ -2025,6 +2787,16 @@
       "shorter": 3064,
       "same": 8,
       "longer": 54
+    },
+    "learned_vs_row": {
+      "savings_pct": 41.99665574665574,
+      "ci95": [
+        40.12351944992626,
+        43.58979866513586
+      ],
+      "shorter": 3082,
+      "same": 7,
+      "longer": 37
     }
   },
   "llama-3-8b": {
@@ -2033,6 +2805,7 @@
     "group": "External",
     "vocab": 128256,
     "active": 31131,
+    "distinct": 31131,
     "tokens": 3817562,
     "failures": 0,
     "wiki": 1758452,
@@ -2052,8 +2825,8 @@
     "inflections": 3.85,
     "syntax": 422682,
     "p99": 49,
-    "encode": 6.248524602071307,
-    "decode": 13.665466451333916,
+    "encode": 5.016319092933792,
+    "decode": 11.996753812720561,
     "vs_release": -43.92229867793447,
     "default_vs_row": {
       "savings_pct": 41.273750105433784,
@@ -2064,6 +2837,16 @@
       "shorter": 3098,
       "same": 5,
       "longer": 23
+    },
+    "learned_vs_row": {
+      "savings_pct": 46.57124101717274,
+      "ci95": [
+        44.68662862220882,
+        48.24118363971648
+      ],
+      "shorter": 3115,
+      "same": 2,
+      "longer": 9
     }
   },
   "llama-3.1-128k": {
@@ -2072,6 +2855,7 @@
     "group": "External",
     "vocab": 128256,
     "active": 31131,
+    "distinct": 31131,
     "tokens": 3817562,
     "failures": 0,
     "wiki": 1758452,
@@ -2091,8 +2875,8 @@
     "inflections": 3.85,
     "syntax": 422682,
     "p99": 49,
-    "encode": 5.030848354104667,
-    "decode": 12.572311239754638,
+    "encode": 5.418008652858715,
+    "decode": 12.238442053182956,
     "vs_release": -43.92229867793447,
     "default_vs_row": {
       "savings_pct": 41.273750105433784,
@@ -2103,6 +2887,16 @@
       "shorter": 3098,
       "same": 5,
       "longer": 23
+    },
+    "learned_vs_row": {
+      "savings_pct": 46.57124101717274,
+      "ci95": [
+        44.68662862220882,
+        48.24118363971648
+      ],
+      "shorter": 3115,
+      "same": 2,
+      "longer": 9
     }
   },
   "qwen2.5-7b": {
@@ -2111,6 +2905,7 @@
     "group": "External",
     "vocab": 151665,
     "active": 29122,
+    "distinct": 29122,
     "tokens": 3931456,
     "failures": 0,
     "wiki": 1837471,
@@ -2130,8 +2925,8 @@
     "inflections": 3.85,
     "syntax": 428115,
     "p99": 49,
-    "encode": 6.008548301980506,
-    "decode": 14.108790232568735,
+    "encode": 5.1528664010049665,
+    "decode": 13.328125941418993,
     "vs_release": -48.21610878124769,
     "default_vs_row": {
       "savings_pct": 42.97504537759039,
@@ -2142,6 +2937,16 @@
       "shorter": 3107,
       "same": 5,
       "longer": 14
+    },
+    "learned_vs_row": {
+      "savings_pct": 48.119068355337056,
+      "ci95": [
+        46.39129984948935,
+        49.65367631859645
+      ],
+      "shorter": 3116,
+      "same": 2,
+      "longer": 8
     }
   },
   "qwen3-152k": {
@@ -2150,6 +2955,7 @@
     "group": "External",
     "vocab": 151669,
     "active": 29122,
+    "distinct": 29122,
     "tokens": 3931456,
     "failures": 0,
     "wiki": 1837471,
@@ -2169,8 +2975,8 @@
     "inflections": 3.85,
     "syntax": 428115,
     "p99": 49,
-    "encode": 5.055997257277195,
-    "decode": 12.184417699755679,
+    "encode": 4.824578485179409,
+    "decode": 12.620676726965977,
     "vs_release": -48.21610878124769,
     "default_vs_row": {
       "savings_pct": 42.97504537759039,
@@ -2181,6 +2987,16 @@
       "shorter": 3107,
       "same": 5,
       "longer": 14
+    },
+    "learned_vs_row": {
+      "savings_pct": 48.119068355337056,
+      "ci95": [
+        46.39129984948935,
+        49.65367631859645
+      ],
+      "shorter": 3116,
+      "same": 2,
+      "longer": 8
     }
   }
 }

@@ -118,7 +118,9 @@ tokens/s by each tokenizer's tokens per whitespace-delimited word. The
 `public` ratio uses full-precision pooled counts. `projection-inputs.json`
 records the GPU, timing file hash and ratios. `projection.json` contains
 **estimated words/s**, excluding tokenizer time. Use `--cuda-json` to choose
-an existing timing file explicitly.
+an existing timing file explicitly. These projections assume one flat ID prediction per step.
+For X, use the [measured structured generation timings](../reports/x2/README.md#decoding-and-small-task-probes).
+The three additional predictions change the work per step.
 
 ## Equal-byte language-model proxy
 
@@ -149,19 +151,42 @@ The second command checks the sampled counts, byte totals
 and SHA-256 digests against [the original inputs](../reports/experiment/proxy.json)
 and exits before building a model. It only succeeds with matching historical
 training and web inputs. The last command starts **44 training runs** by
-default, using seeds 42 and 73 for each of the 22 rows in the
+default, using seeds 42 and 73 for each of the 22 flat rows in the
 [loss chart](../reports/experiments.md#language-model-screen). Four BPE and twelve
 SuperBPE tokenizers use random embeddings. The six SuperBPE tokenizers with
 digits + hyphens also run with composed embeddings. The chart separates these
 initializations because the token sequences stay identical in each pair.
-Allow about 5 GB for checkpoints.
+Allow about 5 GB for flat checkpoints.
+
+The chart also includes **eight X runs** from [the structured runner](../benchmarks/xproxy.py).
+Use a CPU smoke test for the code path, or supply the same training partition and held-out web file to reproduce the full GPU experiment.
+
+```sh
+python -m benchmarks.xproxy --smoke
+python -m benchmarks.xproxy --train data/local/train.jsonl --extra-domains data/local/eval --out out/x-proxy
+```
+
+The second command checks the [original window hashes](../reports/experiment/proxy.json)
+before training. Each X model uses 27,741,986 parameters and the same Transformer,
+full batches, update schedule, Romanian windows and seeds as the flat models.
+The input for each position adds three modifier embeddings. Training uses teacher
+forcing and averages joint negative log likelihood over real positions. The runner
+saves FP32 weights, reloads them and scores all four fields including neutral choices.
+The greedy X probes mask incomplete UTF-8 pieces. These constraints differ from flat
+generation. All 52 runs scored zero exact copy and addition answers.
+
+[Eight X results](../reports/structured/proxy.json) link to per-run summaries with
+the position totals, input hashes, window losses and checkpoint digests. The extra
+weights need approximately 0.9 GB locally. The [mixed-domain trials](x-training.md)
+use different windows, batching and checkpoint precision. Their means stay in
+a separate chart.
 
 1. Seed 127 selects 64 documents per domain and a character offset per
    document. Each window is capped at 384 UTF-8 bytes, dropping an incomplete
    trailing character. The plain view strips Romanian diacritics. Training
    takes the first 4,096 accepted windows of at least 350 bytes. All variants
    receive the same windows in the same order. Their token counts can differ.
-2. Each fresh decoder has 27,724,544 parameters, a 96,000-row tied embedding,
+2. Each fresh flat decoder has 27,724,544 parameters, a 96,000-row tied embedding,
    four layers, width 256, four query heads, two KV heads and a 768-wide
    SwiGLU. It uses RoPE, RMSNorm and query/key normalization. Composition
    initializes a merged row as 0.8 times the sum of its stage-one rows divided
@@ -174,7 +199,7 @@ Allow about 5 GB for checkpoints.
    checkpoint and restores the tied output head.
 4. `proxy.json` reports total held-out bits divided by total UTF-8 bytes
    (BPB, lower is better), plain-text BPB, and greedy digit-copy and addition
-   probes. Each probe has 64 prompts and six unconstrained generation steps.
+   probes. Each flat probe has 64 prompts and six unconstrained generation steps.
    Per-run summaries retain the rows, sampled-input hashes, training curve
    and checkpoint digest. Re-running verifies the checkpoint and settings
    before reuse. Choose a new output directory after changing inputs or code.

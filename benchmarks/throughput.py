@@ -14,24 +14,28 @@ from rai_superbpe import display_name, raw_batch
 
 from .common import read, write
 from .public import ROOT, candidate, corpus, EXTERNAL, PATCH
+from .xvariants import X_KEYS, load_x
 
 
-def measure(tok, texts, nbytes, repeats):
-    gold = raw_batch(tok, texts)
+def measure(tok, texts, nbytes, repeats, *, structured=False):
+    encode = tok.encode_batch if structured else lambda batch: raw_batch(tok, batch)
+    decode = tok.decode if structured else lambda row: tok.decode(row, skip_special_tokens=False)
+    gold = encode(texts)
     n = sum(map(len, gold))
-    decoded = [tok.decode(ids, skip_special_tokens=False) for ids in gold]
+    decoded = [decode(ids) for ids in gold]
     timings = {"encode": [], "decode": []}
     for _ in range(repeats):
         start = perf_counter_ns()
-        encoded = raw_batch(tok, texts)
+        encoded = encode(texts)
         middle = perf_counter_ns()
-        out = [tok.decode(ids, skip_special_tokens=False) for ids in gold]
+        out = [decode(ids) for ids in gold]
         end = perf_counter_ns()
         if encoded != gold or out != decoded:
             raise ValueError("Non-deterministic tokenization or decoding")
         timings["encode"].append(middle - start)
         timings["decode"].append(end - middle)
-    return dict(backend=getattr(tok, "backend", "tokenizers"), tokens=n, nanoseconds=timings,
+    backend = "X + " + tok.b.backend if structured else getattr(tok, "backend", "tokenizers")
+    return dict(backend=backend, tokens=n, nanoseconds=timings,
                 roundtrip_failures=sum(t != d for t, d in zip(texts, decoded, strict=True)),
                 **{f"{k}_MBps": nbytes*1000/median(v) for k, v in timings.items()})
 
@@ -47,6 +51,11 @@ def main():
         parser.error("--repeats must be positive")
     datasets, meta = corpus()
     records = read(ROOT/"reports/public.json")
+    from .xcomparison import DEST, with_aliases
+    structured = read(DEST/"public.json")
+    if structured["corpus"] != records["corpus"]:
+        raise ValueError("Mismatched X corpus")
+    records["models"].update(with_aliases(structured))
     if meta != records["corpus"]:
         raise ValueError("Unexpected corpus")
     texts, counts = [], {}
@@ -64,8 +73,13 @@ def main():
                   documents=counts, source_bytes=nbytes, models={})
     names = args.models or [k for k in records["models"] if args.external_dir or (k not in EXTERNAL and k != PATCH)]
     random.Random(42).shuffle(names)
+    measured = {}
     for name in names:
-        row = measure(candidate(name, args.external_dir), texts, nbytes, args.repeats)
+        key = structured["aliases"].get(name, name)
+        if key not in measured:
+            tok = load_x(key, "auto") if key in X_KEYS else candidate(key, args.external_dir)
+            measured[key] = measure(tok, texts, nbytes, args.repeats, structured=key in X_KEYS)
+        row = measured[key]
         expected = sum(sum(records["models"][name]["domains"][d]["counts"][:n]) for d, n in counts.items())
         if row["tokens"] != expected:
             raise ValueError(f"{name} input drift")

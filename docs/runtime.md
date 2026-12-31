@@ -1,5 +1,7 @@
 # Using SuperBPE
 
+This guide uses ordinary token IDs. For four-field positions, follow the [SuperBPE+ X guide](x-stream.md).
+
 The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B · 65% Romanian · digits + hyphens** (`quota-both-B`). See the [model index](model-index.md) for other available tokenizers. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
 
 For `AutoTokenizer`, tensor batches, chat templates and generation, see the [Transformers integration](transformers.md). Both APIs share the same two-stage encoder.

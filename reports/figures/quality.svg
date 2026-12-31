@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="979" viewBox="0 0 1040 979" role="img" aria-labelledby="name description">
-<title id="name">Language-model loss across seeds</title><desc id="description">BPE and SuperBPE on the same passages. Each row has two seeds and their mean.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1115" viewBox="0 0 1040 1115" role="img" aria-labelledby="name description">
+<title id="name">Language-model loss across seeds</title><desc id="description">BPE, SuperBPE and SuperBPE+ X on the same passages. Each row has two seeds and their mean.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="979" rx="18" fill="#f4f7f9"/>
+<rect x="0" y="0" width="1040.00" height="1115" rx="18" fill="#f4f7f9"/>
 <text x="26" y="40" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Language-model loss across seeds</text>
 <text x="1014" y="39" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Bits per UTF-8 byte ↓</text>
 <text x="26" y="70" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">27.7M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better</text>
@@ -11,246 +11,286 @@
 <rect x="118" y="122" width="13.00" height="13" rx="4" fill="#087462"/>
 <text x="139" y="134" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE</text>
 <rect x="256" y="122" width="13.00" height="13" rx="4" fill="#a55a0c"/>
-<text x="277" y="134" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE with composed embeddings</text>
+<text x="277" y="134" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE · composed</text>
+<rect x="492" y="122" width="13.00" height="13" rx="4" fill="#79439c"/>
+<text x="513" y="134" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE+ X</text>
 <circle cx="773" cy="129" r="4" stroke="#162f43" stroke-width="2" fill="#f4f7f9"/>
 <text x="786" y="134" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">Seed 42</text>
 <circle cx="901" cy="129" r="4" stroke="#162f43" stroke-width="2" fill="#162f43"/>
 <text x="914" y="134" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">Seed 73</text>
 <text x="26" y="180" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokenizer</text>
-<text x="196" y="180" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Training mix</text>
-<text x="334" y="180" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Split rules</text>
+<text x="216" y="180" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Base mix</text>
+<text x="345" y="180" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Split rules</text>
 <text x="488" y="180" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Embeddings</text>
 <text x="1014" y="180" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">Mean BPB</text>
-<rect x="619.0" y="191" width="1.00" height="756" rx="4" fill="#d0dae2"/>
-<text x="619.0" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.74</text>
-<rect x="674.4" y="191" width="1.00" height="756" rx="4" fill="#d0dae2"/>
-<text x="674.4" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.76</text>
-<rect x="729.8" y="191" width="1.00" height="756" rx="4" fill="#d0dae2"/>
-<text x="729.8" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.78</text>
-<rect x="785.2" y="191" width="1.00" height="756" rx="4" fill="#d0dae2"/>
-<text x="785.2" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.80</text>
-<rect x="840.6" y="191" width="1.00" height="756" rx="4" fill="#d0dae2"/>
-<text x="840.6" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.82</text>
-<rect x="896.0" y="191" width="1.00" height="756" rx="4" fill="#d0dae2"/>
+<rect x="619.0" y="191" width="1.00" height="892" rx="4" fill="#d0dae2"/>
+<text x="619.0" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.68</text>
+<rect x="688.25" y="191" width="1.00" height="892" rx="4" fill="#d0dae2"/>
+<text x="688.25" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.72</text>
+<rect x="757.5" y="191" width="1.00" height="892" rx="4" fill="#d0dae2"/>
+<text x="757.5" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.76</text>
+<rect x="826.75" y="191" width="1.00" height="892" rx="4" fill="#d0dae2"/>
+<text x="826.75" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.80</text>
+<rect x="896.0" y="191" width="1.00" height="892" rx="4" fill="#d0dae2"/>
 <text x="896.0" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.84</text>
+<g><title>SuperBPE+ X learned · structured embeddings</title>
+<text x="26" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#79439c">SuperBPE+ X learned</text>
+<text x="216" y="222" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="222" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="222" text-anchor="start" font-size="15" font-weight="600" fill="#79439c">Structured</text>
+<line x1="655.43" y1="212" x2="632.32" y2="222" stroke="#79439c" stroke-width="2"/>
+<circle cx="655.43" cy="212" r="4" stroke="#79439c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="632.32" cy="222" r="4" stroke="#79439c" stroke-width="2" fill="#79439c"/>
+<text x="1014" y="222" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.6944</text>
+</g>
+<g><title>SuperBPE+ X · structured embeddings</title>
+<text x="26" y="256" text-anchor="start" font-size="15" font-weight="700" fill="#79439c">SuperBPE+ X</text>
+<text x="216" y="256" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="256" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="256" text-anchor="start" font-size="15" font-weight="600" fill="#79439c">Structured</text>
+<line x1="730.16" y1="246" x2="678.25" y2="256" stroke="#79439c" stroke-width="2"/>
+<circle cx="730.16" cy="246" r="4" stroke="#79439c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="678.25" cy="256" r="4" stroke="#79439c" stroke-width="2" fill="#79439c"/>
+<text x="1014" y="256" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7292</text>
+</g>
+<g><title>SuperBPE+ X parallel · structured embeddings</title>
+<text x="26" y="290" text-anchor="start" font-size="15" font-weight="700" fill="#79439c">SuperBPE+ X parallel</text>
+<text x="216" y="290" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="290" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="290" text-anchor="start" font-size="15" font-weight="600" fill="#79439c">Structured</text>
+<line x1="712.6" y1="280" x2="725.33" y2="290" stroke="#79439c" stroke-width="2"/>
+<circle cx="712.6" cy="280" r="4" stroke="#79439c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="725.33" cy="290" r="4" stroke="#79439c" stroke-width="2" fill="#79439c"/>
+<text x="1014" y="290" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7377</text>
+</g>
+<g><title>SuperBPE+ X adaptive · structured embeddings</title>
+<text x="26" y="324" text-anchor="start" font-size="15" font-weight="700" fill="#79439c">SuperBPE+ X adaptive</text>
+<text x="216" y="324" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="324" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="324" text-anchor="start" font-size="15" font-weight="600" fill="#79439c">Structured</text>
+<line x1="725.52" y1="314" x2="716.74" y2="324" stroke="#79439c" stroke-width="2"/>
+<circle cx="725.52" cy="314" r="4" stroke="#79439c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="716.74" cy="324" r="4" stroke="#79439c" stroke-width="2" fill="#79439c"/>
+<text x="1014" y="324" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7390</text>
+</g>
 <g><title>SuperBPE C · 65% Romanian · standard · random embeddings</title>
-<text x="26" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
-<text x="196" y="222" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="222" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="222" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="662.43" y1="212" x2="640.93" y2="222" stroke="#087462" stroke-width="2"/>
-<circle cx="662.43" cy="212" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="640.93" cy="222" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="222" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7518</text>
+<text x="26" y="358" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
+<text x="216" y="358" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="358" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="358" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="750.02" y1="348" x2="736.58" y2="358" stroke="#087462" stroke-width="2"/>
+<circle cx="750.02" cy="348" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="736.58" cy="358" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="358" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7518</text>
 </g>
 <g><title>SuperBPE C · 70% Romanian · standard · random embeddings</title>
-<text x="26" y="256" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
-<text x="196" y="256" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="256" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="256" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="639.84" y1="246" x2="665.46" y2="256" stroke="#087462" stroke-width="2"/>
-<circle cx="639.84" cy="246" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="665.46" cy="256" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="256" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7521</text>
+<text x="26" y="392" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
+<text x="216" y="392" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="392" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="392" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="735.9" y1="382" x2="751.91" y2="392" stroke="#087462" stroke-width="2"/>
+<circle cx="735.9" cy="382" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="751.91" cy="392" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="392" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7521</text>
 </g>
 <g><title>BPE 96k · 65% Romanian · standard · random embeddings</title>
-<text x="26" y="290" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k</text>
-<text x="196" y="290" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="290" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="290" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
-<line x1="699.3" y1="280" x2="629.07" y2="290" stroke="#3466af" stroke-width="2"/>
-<circle cx="699.3" cy="280" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="629.07" cy="290" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
-<text x="1014" y="290" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7563</text>
+<text x="26" y="426" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k</text>
+<text x="216" y="426" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="426" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="426" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
+<line x1="773.06" y1="416" x2="729.17" y2="426" stroke="#3466af" stroke-width="2"/>
+<circle cx="773.06" cy="416" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="729.17" cy="426" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
+<text x="1014" y="426" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7563</text>
 </g>
 <g><title>BPE 96k (released) · 70% Romanian · standard · random embeddings</title>
-<text x="26" y="324" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k (released)</text>
-<text x="196" y="324" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="324" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="324" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
-<line x1="660.72" y1="314" x2="678.19" y2="324" stroke="#3466af" stroke-width="2"/>
-<circle cx="660.72" cy="314" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="678.19" cy="324" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
-<text x="1014" y="324" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7582</text>
+<text x="26" y="460" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k (released)</text>
+<text x="216" y="460" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="460" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="460" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
+<line x1="748.95" y1="450" x2="759.87" y2="460" stroke="#3466af" stroke-width="2"/>
+<circle cx="748.95" cy="450" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="759.87" cy="460" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
+<text x="1014" y="460" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7582</text>
 </g>
 <g><title>BPE 96k · 65% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="358" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k</text>
-<text x="196" y="358" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="358" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="358" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
-<line x1="701.86" y1="348" x2="649.95" y2="358" stroke="#3466af" stroke-width="2"/>
-<circle cx="701.86" cy="348" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="649.95" cy="358" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
-<text x="1014" y="358" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7605</text>
+<text x="26" y="494" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k</text>
+<text x="216" y="494" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="494" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="494" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
+<line x1="774.66" y1="484" x2="742.22" y2="494" stroke="#3466af" stroke-width="2"/>
+<circle cx="774.66" cy="484" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="742.22" cy="494" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
+<text x="1014" y="494" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7605</text>
 </g>
 <g><title>SuperBPE C · 70% Romanian · digits + hyphens · composed embeddings</title>
-<text x="26" y="392" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE C</text>
-<text x="196" y="392" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="392" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="392" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
-<line x1="689.23" y1="382" x2="692.12" y2="392" stroke="#a55a0c" stroke-width="2"/>
-<circle cx="689.23" cy="382" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="692.12" cy="392" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
-<text x="1014" y="392" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7659</text>
+<text x="26" y="528" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE C</text>
+<text x="216" y="528" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="528" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="528" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
+<line x1="766.77" y1="518" x2="768.57" y2="528" stroke="#a55a0c" stroke-width="2"/>
+<circle cx="766.77" cy="518" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="768.57" cy="528" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
+<text x="1014" y="528" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7659</text>
 </g>
 <g><title>SuperBPE B · 70% Romanian · standard · random embeddings</title>
-<text x="26" y="426" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
-<text x="196" y="426" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="426" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="426" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="689.6" y1="416" x2="693.99" y2="426" stroke="#087462" stroke-width="2"/>
-<circle cx="689.6" cy="416" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="693.99" cy="426" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="426" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7663</text>
+<text x="26" y="562" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="216" y="562" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="562" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="562" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="767.0" y1="552" x2="769.74" y2="562" stroke="#087462" stroke-width="2"/>
+<circle cx="767.0" cy="552" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="769.74" cy="562" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="562" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7663</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · standard · random embeddings</title>
-<text x="26" y="460" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
-<text x="196" y="460" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="460" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="460" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="730.99" y1="450" x2="687.16" y2="460" stroke="#087462" stroke-width="2"/>
-<circle cx="730.99" cy="450" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="687.16" cy="460" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="460" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7725</text>
+<text x="26" y="596" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="216" y="596" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="596" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="596" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="792.87" y1="586" x2="765.48" y2="596" stroke="#087462" stroke-width="2"/>
+<circle cx="792.87" cy="586" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="765.48" cy="596" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="596" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7725</text>
 </g>
 <g><title>SuperBPE B · 70% Romanian · digits + hyphens · composed embeddings</title>
-<text x="26" y="494" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE B</text>
-<text x="196" y="494" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="494" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="494" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
-<line x1="713.86" y1="484" x2="718.85" y2="494" stroke="#a55a0c" stroke-width="2"/>
-<circle cx="713.86" cy="484" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="718.85" cy="494" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
-<text x="1014" y="494" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7751</text>
+<text x="26" y="630" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE B</text>
+<text x="216" y="630" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="630" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="630" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
+<line x1="782.16" y1="620" x2="785.28" y2="630" stroke="#a55a0c" stroke-width="2"/>
+<circle cx="782.16" cy="620" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="785.28" cy="630" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
+<text x="1014" y="630" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7751</text>
 </g>
 <g><title>BPE 96k · 70% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="528" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k</text>
-<text x="196" y="528" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="528" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="528" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
-<line x1="754.65" y1="518" x2="699.87" y2="528" stroke="#3466af" stroke-width="2"/>
-<circle cx="754.65" cy="518" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="699.87" cy="528" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
-<text x="1014" y="528" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7791</text>
+<text x="26" y="664" text-anchor="start" font-size="15" font-weight="700" fill="#3466af">BPE 96k</text>
+<text x="216" y="664" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="664" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="664" text-anchor="start" font-size="15" font-weight="600" fill="#3466af">Random</text>
+<line x1="807.66" y1="654" x2="773.42" y2="664" stroke="#3466af" stroke-width="2"/>
+<circle cx="807.66" cy="654" r="4" stroke="#3466af" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="773.42" cy="664" r="4" stroke="#3466af" stroke-width="2" fill="#3466af"/>
+<text x="1014" y="664" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7791</text>
 </g>
 <g><title>SuperBPE C · 65% Romanian · digits + hyphens · composed embeddings</title>
-<text x="26" y="562" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE C</text>
-<text x="196" y="562" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="562" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="562" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
-<line x1="742.87" y1="552" x2="718.09" y2="562" stroke="#a55a0c" stroke-width="2"/>
-<circle cx="742.87" cy="552" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="718.09" cy="562" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
-<text x="1014" y="562" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7802</text>
+<text x="26" y="698" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE C</text>
+<text x="216" y="698" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="698" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="698" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
+<line x1="800.29" y1="688" x2="784.81" y2="698" stroke="#a55a0c" stroke-width="2"/>
+<circle cx="800.29" cy="688" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="784.81" cy="698" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
+<text x="1014" y="698" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7802</text>
 </g>
 <g><title>SuperBPE A · 70% Romanian · standard · random embeddings</title>
-<text x="26" y="596" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
-<text x="196" y="596" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="596" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="596" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="736.52" y1="586" x2="724.5" y2="596" stroke="#087462" stroke-width="2"/>
-<circle cx="736.52" cy="586" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="724.5" cy="596" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="596" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7803</text>
+<text x="26" y="732" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
+<text x="216" y="732" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="732" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="732" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="796.33" y1="722" x2="788.81" y2="732" stroke="#087462" stroke-width="2"/>
+<circle cx="796.33" cy="722" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="788.81" cy="732" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="732" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7803</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · composed embeddings</title>
-<text x="26" y="630" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE B</text>
-<text x="196" y="630" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="630" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="630" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
-<line x1="792.87" y1="620" x2="693.76" y2="630" stroke="#a55a0c" stroke-width="2"/>
-<circle cx="792.87" cy="620" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="693.76" cy="630" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
-<text x="1014" y="630" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7849</text>
+<text x="26" y="766" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE B</text>
+<text x="216" y="766" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="766" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="766" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
+<line x1="831.54" y1="756" x2="769.6" y2="766" stroke="#a55a0c" stroke-width="2"/>
+<circle cx="831.54" cy="756" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="769.6" cy="766" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
+<text x="1014" y="766" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7849</text>
 </g>
 <g><title>SuperBPE C · 70% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="664" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
-<text x="196" y="664" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="664" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="664" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="761.27" y1="654" x2="730.91" y2="664" stroke="#087462" stroke-width="2"/>
-<circle cx="761.27" cy="654" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="730.91" cy="664" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="664" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7859</text>
+<text x="26" y="800" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
+<text x="216" y="800" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="800" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="800" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="811.8" y1="790" x2="792.82" y2="800" stroke="#087462" stroke-width="2"/>
+<circle cx="811.8" cy="790" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="792.82" cy="800" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="800" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7859</text>
 </g>
 <g><title>SuperBPE C · 65% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="698" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
-<text x="196" y="698" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="698" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="698" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="750.3" y1="688" x2="781.71" y2="698" stroke="#087462" stroke-width="2"/>
-<circle cx="750.3" cy="688" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="781.71" cy="698" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="698" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7931</text>
+<text x="26" y="834" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE C</text>
+<text x="216" y="834" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="834" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="834" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="804.94" y1="824" x2="824.57" y2="834" stroke="#087462" stroke-width="2"/>
+<circle cx="804.94" cy="824" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="824.57" cy="834" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="834" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7931</text>
 </g>
 <g><title>SuperBPE B · 70% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="732" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
-<text x="196" y="732" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="732" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="732" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="763.26" y1="722" x2="785.71" y2="732" stroke="#087462" stroke-width="2"/>
-<circle cx="763.26" cy="722" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="785.71" cy="732" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="732" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7961</text>
+<text x="26" y="868" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="216" y="868" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="868" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="868" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="813.04" y1="858" x2="827.07" y2="868" stroke="#087462" stroke-width="2"/>
+<circle cx="813.04" cy="858" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="827.07" cy="868" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="868" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.7961</text>
 </g>
 <g><title>SuperBPE A · 65% Romanian · standard · random embeddings</title>
-<text x="26" y="766" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
-<text x="196" y="766" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="766" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
-<text x="488" y="766" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="796.66" y1="756" x2="775.54" y2="766" stroke="#087462" stroke-width="2"/>
-<circle cx="796.66" cy="756" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="775.54" cy="766" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="766" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8003</text>
+<text x="26" y="902" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
+<text x="216" y="902" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="902" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">standard</text>
+<text x="488" y="902" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="833.91" y1="892" x2="820.71" y2="902" stroke="#087462" stroke-width="2"/>
+<circle cx="833.91" cy="892" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="820.71" cy="902" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="902" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8003</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="800" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
-<text x="196" y="800" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="800" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="800" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="773.27" y1="790" x2="803.81" y2="800" stroke="#087462" stroke-width="2"/>
-<circle cx="773.27" cy="790" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="803.81" cy="800" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="800" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8012</text>
+<text x="26" y="936" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="216" y="936" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="936" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="936" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="819.3" y1="926" x2="838.38" y2="936" stroke="#087462" stroke-width="2"/>
+<circle cx="819.3" cy="926" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="838.38" cy="936" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="936" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8012</text>
 </g>
 <g><title>SuperBPE A · 65% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="834" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
-<text x="196" y="834" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="834" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="834" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="833.76" y1="824" x2="839.01" y2="834" stroke="#087462" stroke-width="2"/>
-<circle cx="833.76" cy="824" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="839.01" cy="834" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="834" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8185</text>
+<text x="26" y="970" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
+<text x="216" y="970" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="970" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="970" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="857.1" y1="960" x2="860.38" y2="970" stroke="#087462" stroke-width="2"/>
+<circle cx="857.1" cy="960" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="860.38" cy="970" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="970" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8185</text>
 </g>
 <g><title>SuperBPE A · 65% Romanian · digits + hyphens · composed embeddings</title>
-<text x="26" y="868" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE A</text>
-<text x="196" y="868" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
-<text x="334" y="868" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="868" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
-<line x1="852.02" y1="858" x2="844.02" y2="868" stroke="#a55a0c" stroke-width="2"/>
-<circle cx="852.02" cy="858" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="844.02" cy="868" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
-<text x="1014" y="868" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8227</text>
+<text x="26" y="1004" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE A</text>
+<text x="216" y="1004" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">65% Romanian</text>
+<text x="345" y="1004" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="1004" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
+<line x1="868.51" y1="994" x2="863.51" y2="1004" stroke="#a55a0c" stroke-width="2"/>
+<circle cx="868.51" cy="994" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="863.51" cy="1004" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
+<text x="1014" y="1004" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8227</text>
 </g>
 <g><title>SuperBPE A · 70% Romanian · digits + hyphens · composed embeddings</title>
-<text x="26" y="902" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE A</text>
-<text x="196" y="902" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="902" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="902" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
-<line x1="848.36" y1="892" x2="848.49" y2="902" stroke="#a55a0c" stroke-width="2"/>
-<circle cx="848.36" cy="892" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="848.49" cy="902" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
-<text x="1014" y="902" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8228</text>
+<text x="26" y="1038" text-anchor="start" font-size="15" font-weight="700" fill="#a55a0c">SuperBPE A</text>
+<text x="216" y="1038" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="1038" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="1038" text-anchor="start" font-size="15" font-weight="600" fill="#a55a0c">Composed</text>
+<line x1="866.22" y1="1028" x2="866.3" y2="1038" stroke="#a55a0c" stroke-width="2"/>
+<circle cx="866.22" cy="1028" r="4" stroke="#a55a0c" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="866.3" cy="1038" r="4" stroke="#a55a0c" stroke-width="2" fill="#a55a0c"/>
+<text x="1014" y="1038" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8228</text>
 </g>
 <g><title>SuperBPE A · 70% Romanian · digits + hyphens · random embeddings</title>
-<text x="26" y="936" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
-<text x="196" y="936" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
-<text x="334" y="936" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
-<text x="488" y="936" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
-<line x1="854.34" y1="926" x2="874.34" y2="936" stroke="#087462" stroke-width="2"/>
-<circle cx="854.34" cy="926" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
-<circle cx="874.34" cy="936" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
-<text x="1014" y="936" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8286</text>
+<text x="26" y="1072" text-anchor="start" font-size="15" font-weight="700" fill="#087462">SuperBPE A</text>
+<text x="216" y="1072" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">70% Romanian</text>
+<text x="345" y="1072" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">digits + hyphens</text>
+<text x="488" y="1072" text-anchor="start" font-size="15" font-weight="600" fill="#087462">Random</text>
+<line x1="869.96" y1="1062" x2="882.46" y2="1072" stroke="#087462" stroke-width="2"/>
+<circle cx="869.96" cy="1062" r="4" stroke="#087462" stroke-width="2" fill="#f4f7f9"/>
+<circle cx="882.46" cy="1072" r="4" stroke="#087462" stroke-width="2" fill="#087462"/>
+<text x="1014" y="1072" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">2.8286</text>
 </g>
 </svg>

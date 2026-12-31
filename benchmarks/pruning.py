@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from bisect import bisect_right
+from copy import copy
 import json
 
 import numpy as np
@@ -13,6 +14,7 @@ from rai_superbpe.train_bpe import MIN_VOCAB, N_SPECIAL, prefix
 from .parallel import PARENT, RAI128, identify
 from .parallel_inputs import reference
 from .public import candidate
+from .xvariants import X_KEYS, load_x
 
 GRID = sorted(set(np.rint(np.linspace(32000, 80174, 25)).astype(int).tolist())
               | {63872, 79872, 87872, 90000, 92000, 94000, 95872})
@@ -67,6 +69,51 @@ def rai_curve(tok, texts, grid):
     if not np.array_equal(lens[0], list(map(len, raw_batch(small, texts)))):
         raise ValueError("Pruned IDs disagree with the direct first-stage fit")
     return lens
+
+
+def prefix_ids(ids, rules, cutoff):
+    """Undo merges in order, preserving the actual operands needed by X."""
+    stack = ids[::-1]
+    while stack:
+        token = stack.pop()
+        if token < cutoff:
+            yield token
+        else:
+            left, right = rules[token - MIN_VOCAB]
+            stack.extend((right, left))
+
+
+def x_curve(tok, texts, grid):
+    """Apply frozen X modifiers to each pruned B encoding and stem inventory."""
+    rules = rai_rules(tok.b)
+    rows = tok.b.raw_batch(texts, normalized=True)
+    expected = [prefix_lengths(ids, rules, grid) for ids in rows]
+    view = copy(tok)
+    for i, size in enumerate(grid):
+        cutoff = size + N_SPECIAL
+        view.lexicon = {word: idx for word, idx in tok.lexicon.items() if idx < cutoff}
+        counts = []
+        for text, ids, lengths in zip(texts, rows, expected, strict=True):
+            base = list(prefix_ids(ids, rules, cutoff))
+            if len(base) != lengths[i]:
+                raise ValueError(f"Incorrect B prefix at {size}")
+            positions = [pos for pos, _ in view.spans(base)]
+            if any(pos.base >= cutoff for pos in positions) or view.decode(positions) != text:
+                raise ValueError(f"Invalid pruned X encoding at {size}")
+            counts.append(len(positions))
+        yield counts
+
+
+def x_sweep(pairs):
+    data = dict(inputs=identify(pairs), grid=GRID, models={})
+    texts = pairs.ro + pairs.en
+    split = len(pairs.ro)
+    for name in X_KEYS:
+        print("WMT16 vocabulary sweep", name, flush=True)
+        counts = x_curve(load_x(name), texts, GRID)
+        data["models"][name] = {str(size): dict(ro=row[:split], en=row[split:])
+                                for size, row in zip(GRID, counts, strict=True)}
+    return data
 
 
 def external_curve(tok, texts, grid):

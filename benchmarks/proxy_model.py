@@ -52,19 +52,24 @@ def precision(device):
     return torch.autocast("cuda", dtype=torch.bfloat16) if device == "cuda" else nullcontext()
 
 
-def train(net, group, device):
+def train(net, group, device, *, structured=False):
     opt = torch.optim.AdamW(net.parameters(), lr=.002, betas=(.9, .95), weight_decay=.1, fused=device == "cuda")
     curve = []
     if device == "cuda":
         torch.cuda.synchronize()
     start = perf_counter()
-    for step, (x, y, _, _) in enumerate(group, 1):
+    for step, (x, y, lengths, _) in enumerate(group, 1):
         lr = .002 * min(step / 20, 1., .1 + .9 * (len(group) - step) / 64)
         opt.param_groups[0]["lr"] = lr
         opt.zero_grad(set_to_none=True)
         with precision(device):
-            logits = net(x)
-            loss = cross_entropy(logits.flatten(0, 1), y.flatten())
+            if structured:
+                # X returns one joint negative log likelihood per position.
+                loss = net(x, y).sum() / sum(lengths)
+            else:
+                logits = net(x)
+                loss = cross_entropy(logits.flatten(0, 1), y.flatten())
+                del logits
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
         opt.step()
@@ -72,7 +77,7 @@ def train(net, group, device):
             curve.append(dict(step=step, lr=lr, ce=loss.item()))
             if not math.isfinite(curve[-1]["ce"]):
                 raise ValueError(f"Nonfinite loss at step {step}")
-        del logits, loss
+        del loss
     if device == "cuda":
         torch.cuda.synchronize()
     return curve, perf_counter() - start
@@ -84,7 +89,7 @@ def pooled(rows):
 
 
 @torch.inference_mode()
-def evaluate(net, groups, device):
+def evaluate(net, groups, device, *, structured=False):
     out = {}
     for domain, group in groups.items():
         if domain == "train":
@@ -92,11 +97,15 @@ def evaluate(net, groups, device):
         scores = []
         for x, y, lengths, nbytes in group:
             with precision(device):
-                logits = net(x)
-                losses = cross_entropy(logits.flatten(0, 1), y.flatten(), reduction="none").reshape_as(y)
+                if structured:
+                    losses = net(x, y)
+                else:
+                    logits = net(x)
+                    losses = cross_entropy(logits.flatten(0, 1), y.flatten(), reduction="none").reshape_as(y)
+                    del logits
             bits = (losses.double().sum(dim=1) / math.log(2)).tolist()
             scores.extend(dict(bits=b, nbytes=n, tokens=l) for b, n, l in zip(bits, nbytes, lengths, strict=True))
-            del logits, losses
+            del losses
         out[domain] = dict(**pooled(scores), rows=scores)
     keys = [k for k in out if not k.endswith("_plain")]
     pool = "public_web" if "web" in keys else "public"

@@ -1,0 +1,384 @@
+{
+  "inputs": {
+    "wiki": {
+      "n": 64,
+      "nbytes": 20699,
+      "sha256": "715a118b30bf665c6fe34cc1529f842e3ad8cc7f7cc1f043de8d06a05c07853b"
+    },
+    "wiki_plain": {
+      "n": 64,
+      "nbytes": 19908,
+      "sha256": "a11f8fd3c4671284c6ee9803c71072ee2e60e79e5c52577ea27fccf32014196a"
+    },
+    "books": {
+      "n": 64,
+      "nbytes": 23341,
+      "sha256": "9460ff7b280281c0c74002ea1562a86197e7e83c460f1a80eb73e49bb2229d9e"
+    },
+    "books_plain": {
+      "n": 64,
+      "nbytes": 21770,
+      "sha256": "f65a7c6f818816ebaa937449dd6049a9901cd592ed1efb817be695ce7951cfd3"
+    },
+    "legal": {
+      "n": 64,
+      "nbytes": 24573,
+      "sha256": "4be0033a346e6da8298a96b112555707eaee652cfcba022e842c2326ed213992"
+    },
+    "legal_plain": {
+      "n": 64,
+      "nbytes": 23897,
+      "sha256": "b3aaa844ae95e2f294f2a4402bbc059bcf2dcc3ccfe73189ff6c283534147124"
+    },
+    "web": {
+      "n": 64,
+      "nbytes": 24563,
+      "sha256": "cbe1d9071b14940fc4b68270e2e66b3b96390e41c9773ed7cb3678d17da0a95b"
+    },
+    "web_plain": {
+      "n": 64,
+      "nbytes": 23908,
+      "sha256": "ef48def0e1e00d6133cb0a0a6ee1b90943375b2bd756e726c9dc12d1906c8971"
+    },
+    "train": {
+      "n": 4096,
+      "nbytes": 1571728,
+      "sha256": "73b0220ecf93c02be5a2f3e7d2235ff0389df95cb71b86ad0633cac8f30915a6"
+    }
+  },
+  "pool": "public_web",
+  "models": {
+    "x-fixed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.744209764138454,
+          "plain": 2.8682041512705294,
+          "domains": {
+            "wiki": 3.0945606221805653,
+            "books": 3.163484118310104,
+            "legal": 2.480845826900824,
+            "web": 2.314028064769734
+          },
+          "tokens": 249458,
+          "padded_positions": 352128,
+          "seconds": 11.844833699986339,
+          "sha256": "f51b50709752947abffb736454f9fabfa30d6174950c85ab85ce11b0dff55b3a",
+          "file": "proxy/x-fixed-42/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 2
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.714222697431923,
+          "plain": 2.8370585898103986,
+          "domains": {
+            "wiki": 3.051289300397671,
+            "books": 3.1356986009419785,
+            "legal": 2.448152967771912,
+            "web": 2.2958503808712103
+          },
+          "tokens": 249458,
+          "padded_positions": 352128,
+          "seconds": 10.900214599911124,
+          "sha256": "5ffc11950ccb55bd4efd9751e08fe3d227351a7c91a9eef230462abb24a4016a",
+          "file": "proxy/x-fixed-73/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 2
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7292162307851884,
+      "mean_plain": 2.852631370540464,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.02899821985887261,
+        "paired_windows_ci95": [
+          -0.0448524398607041,
+          -0.012602245407206792
+        ]
+      },
+      "vs_default": {
+        "delta_bpb": -0.07199004405529455,
+        "paired_windows_ci95": [
+          -0.08777498520681316,
+          -0.05823290603341956
+        ]
+      }
+    },
+    "x-learned": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.701042182178217,
+          "plain": 2.8187256533106306,
+          "domains": {
+            "wiki": 3.038854881523655,
+            "books": 3.123697661497191,
+            "legal": 2.437579482291565,
+            "web": 2.2783121539967772
+          },
+          "tokens": 246890,
+          "padded_positions": 348416,
+          "seconds": 10.766433499753475,
+          "sha256": "3921a1f5d408d4fecc73cb830a7ff027847215e0e53f7dc87892057b070ff3a8",
+          "file": "proxy/x-learned-42/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.687694022926215,
+          "plain": 2.8033069442655316,
+          "domains": {
+            "wiki": 3.0130403790526423,
+            "books": 3.1089918938645535,
+            "legal": 2.4305947823658856,
+            "web": 2.2703932781986285
+          },
+          "tokens": 246890,
+          "padded_positions": 348416,
+          "seconds": 10.17887970013544,
+          "sha256": "f084ca3734628fcfca476b003a67bb4d6c580e1861d0efd200bf1d234ac2ba06",
+          "file": "proxy/x-learned-73/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.6943681025522164,
+      "mean_plain": 2.811016298788081,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.06384634809184493,
+        "paired_windows_ci95": [
+          -0.0790946859131038,
+          -0.04749076999638264
+        ]
+      },
+      "vs_default": {
+        "delta_bpb": -0.10683817228826686,
+        "paired_windows_ci95": [
+          -0.1233775797009157,
+          -0.09234498191967039
+        ]
+      }
+    },
+    "x-adaptive": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7415298844241223,
+          "plain": 2.858531922926446,
+          "domains": {
+            "wiki": 3.0978445728954624,
+            "books": 3.1471340036930116,
+            "legal": 2.480025966056383,
+            "web": 2.3174518931985815
+          },
+          "tokens": 247781,
+          "padded_positions": 349824,
+          "seconds": 10.787887999787927,
+          "sha256": "82c0d580c612548dd229da3882e2f93b0f7df2f4efdb89d4845923c1bc363130",
+          "file": "proxy/x-adaptive-42/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7364581342348293,
+          "plain": 2.8519082103683373,
+          "domains": {
+            "wiki": 3.1024586102957814,
+            "books": 3.1445190547098463,
+            "legal": 2.4594697711578224,
+            "web": 2.3173741968940433
+          },
+          "tokens": 247781,
+          "padded_positions": 349824,
+          "seconds": 10.139932499732822,
+          "sha256": "073e9f9dc7d5b9b509de359373620f9ede1e93115c93aa273edd8e1f826630a0",
+          "file": "proxy/x-adaptive-73/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 28
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.738994009329476,
+      "mean_plain": 2.8552200666473917,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.019220441314585064,
+        "paired_windows_ci95": [
+          -0.032625222482325494,
+          -0.005412272270997192
+        ]
+      },
+      "vs_default": {
+        "delta_bpb": -0.062212265511006996,
+        "paired_windows_ci95": [
+          -0.073209598887581,
+          -0.052482639916190184
+        ]
+      }
+    },
+    "x-parallel": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.734066303067657,
+          "plain": 2.85184820303584,
+          "domains": {
+            "wiki": 3.094558152789205,
+            "books": 3.1441051492859033,
+            "legal": 2.4600706858607304,
+            "web": 2.314750942348665
+          },
+          "tokens": 247781,
+          "padded_positions": 349824,
+          "seconds": 10.366697499994189,
+          "sha256": "1a44aad40664fd960afc885253eaca7ed9b719649bb27533bed6afd2725aa1e9",
+          "file": "proxy/x-parallel-42/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7414189139070095,
+          "plain": 2.857421849950325,
+          "domains": {
+            "wiki": 3.098589310833325,
+            "books": 3.1458889539595867,
+            "legal": 2.475752069565478,
+            "web": 2.321862105502475
+          },
+          "tokens": 247781,
+          "padded_positions": 349824,
+          "seconds": 9.66039410000667,
+          "sha256": "41f426f74819018fcee354cd6aa6eac739326f9987551bb23363fd254eb32ba5",
+          "file": "proxy/x-parallel-73/summary.json",
+          "backend": "portable",
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 6
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.7377426084873333,
+      "mean_plain": 2.8546350264930824,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": -0.020471842156727715,
+        "paired_windows_ci95": [
+          -0.03435928109164872,
+          -0.0068370992295314174
+        ]
+      },
+      "vs_default": {
+        "delta_bpb": -0.06346366635314965,
+        "paired_windows_ci95": [
+          -0.07499497863512518,
+          -0.05391807633519048
+        ]
+      }
+    }
+  }
+}

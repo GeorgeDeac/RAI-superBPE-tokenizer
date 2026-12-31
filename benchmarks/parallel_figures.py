@@ -3,7 +3,7 @@ from html import escape
 import math
 
 from rai_superbpe import DEFAULT
-from rai_superbpe.names import RELEASE, label_for
+from rai_superbpe.names import RELEASE, X_KEYS, label_for
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .parallel_stats import ARMS, FOCUS, NEURO, PARENT, RAI128, REFS
 from .pruning import GRID
@@ -44,6 +44,8 @@ def name_at(c, name, y):
     if name == PARENT:
         title += " (parent)"
     color = PINE if name in ARMS or name.startswith("ro70-both-") else INK
+    if name in X_KEYS:
+        color = PURPLE
     c.label(25, y-2 if note else y+5, title, 16, color, 700 if name == DEFAULT else 600)
     if note:
         c.label(25, y+15, note, 13, MUTED)
@@ -54,10 +56,10 @@ def parallel(data):
     models, layout = src["models"], data["layout"]["models"]
     names = sorted(FOCUS, key=lambda n: models[n]["ro"]["tokens"])
     bottom = 148+42*len(names)
-    c = Chart(bottom+201, "Romanian and English on the same content",
-              "Mean tokens per translated sentence, Romanian premium, and a separate document spacing experiment.")
-    c.label(24, 39, "How many tokens carry the same content?", 26, INK, 700)
-    c.label(1016, 39, "RAI SuperBPE", 20, PINE, 700, "end")
+    c = Chart(bottom+226, "Romanian and English on the same content",
+              "Mean positions per translated sentence, language gap and separate document spacing experiment.")
+    c.label(24, 39, "How many positions carry the same content?", 26, INK, 700)
+    c.label(1016, 39, "RAI SuperBPE + X", 20, PINE, 700, "end")
     c.label(24, 69, f'FLORES-200   /   {src["n"]:,} pairs from {src["articles"]} articles', 17, MUTED)
     c.label(1014, 69, "Spacing control   /   3,126 RO documents", 16, MUTED, 500, "end")
     c.label(25, 106, "Tokenizer", 15, MUTED, 600)
@@ -97,49 +99,57 @@ def parallel(data):
         whisker(c, z, y, s, MUTED)
         c.label(1016, y+6, f"{s[0]:.2f}%", 15, MUTED, 500, "end")
         c.items.append("</g>")
-    c.label(270, bottom+45, "Mean tokens per sentence", 16, INK, 600)
-    c.label(1016, bottom+45, "Tokens saved (%, log scale)", 16, INK, 600, "end")
+    c.label(270, bottom+45, "Mean positions per sentence", 16, INK, 600)
+    c.label(1016, bottom+45, "Positions saved (%, log scale)", 16, INK, 600, "end")
     c.label(25, bottom+71, "Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).", 15, MUTED)
+    c.label(25, bottom+94, "One position holds a flat token or an X base ID with three modifiers. X adaptive and X parallel share an encoder.", 15, PURPLE)
     vs = models[RAI128]["default_vs_row"]
-    c.box(18, bottom+88, 1004, 97, INK, 10)
-    c.label(38, bottom+118, "SuperBPE B · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
+    c.box(18, bottom+113, 1004, 97, INK, 10)
+    c.label(38, bottom+143, "SuperBPE B · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
     for pos, value, note in [
             (38, vs["ro"]["saved"][0], "fewer RO tokens"),
             (342, vs["en"]["saved"][0], "fewer EN tokens"),
             (646, vs["ro"]["capacity_gain"][0], "more RO text per window")]:
-        c.label(pos, bottom+163, f"{value:.2f}%", 26, "#8ce5cb", 700)
-        c.label(pos+105, bottom+162, note, 17, "white", 500)
+        c.label(pos, bottom+188, f"{value:.2f}%", 26, "#8ce5cb", 700)
+        c.label(pos+105, bottom+187, note, 17, "white", 500)
     return c.svg()
 
 
 def savings(data):
-    names = [PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
+    names = [*X_KEYS, PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
              "inkling", "glm54", "deepseek", "llama-3-8b", "kimi"]
-    bottom = 149 + 45*len(names)
-    c = Chart(bottom+53, "Token savings for SuperBPE B on two parallel corpora",
+    bottom = 206 + 45*len(names)
+    c = Chart(bottom+75, "Positions saved by X and SuperBPE B on two parallel corpora",
               "Savings against each named reference, separately for Romanian and English.")
     c.label(24, 40, "Does the advantage hold on news?", 26, INK, 700)
-    c.label(24, 71, "SuperBPE B · 65% Romanian · digits + hyphens   /   fewer tokens than each reference", 17, MUTED)
-    c.label(24, 114, "Compared with", 16, INK, 600)
+    c.label(24, 71, "Fewer input positions   /   a flat token or a structured X position   /   no price assumed", 17, MUTED)
+    c.label(24, 114, "Comparison", 16, INK, 600)
+    c.box(16, 130, 1008, 29, "#ebe5f2")
+    c.label(25, 150, "Each X configuration against SuperBPE B", 16, PURPLE, 650)
+    c.box(16, 342, 1008, 29, "#d5eee7")
+    c.label(25, 362, "SuperBPE B · 65% Romanian · digits + hyphens against each reference", 16, PINE, 650)
     for offset, lang, title in [(248, "ro", "Romanian"), (647, "en", "English")]:
         c.label(offset, 113, title, 19, INK, 700)
         for j, (s, color) in enumerate((("FLORES", BLUE), ("WMT16", GOLD))):
             dot(c, offset+155+j*105, 107, color, j == 1)
             c.label(offset+166+j*105, 112, s, 14, color, 600)
         for v in (0, 10, 20, 30, 40, 50):
-            line(c, offset+5*v, 135, offset+5*v, bottom)
+            line(c, offset+5*v, 160, offset+5*v, 341)
+            line(c, offset+5*v, 372, offset+5*v, bottom)
             c.label(offset+5*v, bottom+21, f"{v}%", 13, MUTED, 400, "middle")
         for i, name in enumerate(names):
-            mid = 156+i*45
+            mid = 181+i*45 + (0 if name in X_KEYS else 32)
             if lang == "ro":
                 name_at(c, name, mid)
             for key, dy, color in (("flores", -8, BLUE), ("wmt", 8, GOLD)):
-                value = data["corpora"][key]["models"][name]["default_vs_row"][lang]["saved"]
+                comparison = "vs_default" if name in X_KEYS else "default_vs_row"
+                value = data["corpora"][key]["models"][name][comparison][lang]["saved"]
                 y = mid+dy
                 line(c, offset, y, offset+5*value[0], y, color+"44", 4)
                 whisker(c, lambda a: offset+5*a, y, value, color, dy > 0)
                 c.label(offset+350, y+5, f"{value[0]:.1f}%", 14, color, 600, "end")
-    c.label(24, bottom+43, "Same sentence pairs within each corpus. Each interval resamples whole articles and keeps both tokenizers together.", 14, MUTED)
+    c.label(24, bottom+43, "Paired 95% intervals resample whole articles. X adaptive and X parallel share an encoder.", 14, MUTED)
+    c.label(24, bottom+64, "X keeps literal input bytes. SuperBPE B normalizes one sentence per side on FLORES and none on WMT16.", 14, MUTED)
     return c.svg()
 
 
@@ -151,8 +161,8 @@ def path(c, points, color, width=3, fill="none"):
 
 def vocabulary(data):
     curves = data["sweep"]
-    c = Chart(658, "Matched vocabulary budgets on WMT16",
-              "Left, English and Romanian tokens per sentence. Right, Romanian savings against the same BPE parent.")
+    c = Chart(1045, "Matched base vocabulary budgets on WMT16",
+              "Flat token counts, SuperBPE savings against BPE and X position savings against pruned SuperBPE B.")
     c.label(25, 41, "What changes at the same vocabulary size?", 26, INK, 700)
     c.label(25, 73, "WMT16 news   /   1,999 pairs   /   remove learned entries, retain the alphabet and exclude special IDs from the budget", 16, MUTED)
     c.label(25, 119, "A    Tokens per sentence", 20, INK, 700)
@@ -210,17 +220,47 @@ def vocabulary(data):
         c.label(984, v(saved[-1][0])+5, name[-1], 17, color, 700)
     c.label(771, 586, "Content entries retained", 16, INK, 600, "middle")
     c.label(25, 618, "A, B and C first share their parent’s BPE merges. Cross-word rules begin after 63,872, 79,872 and 87,872 content entries.", 15, INK)
-    c.label(25, 641, "Points are measured prefixes. Connecting segments guide the eye. Whiskers and shading show 95% article bootstrap intervals.", 14, MUTED)
+    c.label(25, 641, "Whiskers and shading above show 95% article bootstrap intervals. Lines connect measured prefixes.", 14, MUTED)
+    line(c, 25, 665, 1015, 665)
+    c.label(25, 699, "C    Positions saved by X over the same SuperBPE B prefix", 20, INK, 700)
+    series = [("x-fixed", "X fixed", GOLD, 475), ("x-learned", "X learned", BLUE, 590),
+              ("x-adaptive", "X adaptive = X parallel", PINE, 735)]
+    for _, title, color, left in series:
+        dot(c, left, 729, color)
+        c.label(left+12, 734, title, 15, color, 650)
+    for offset, lang, title in ((65, "ro", "Romanian"), (575, "en", "English")):
+        c.label(offset, 762, title, 15, MUTED, 600)
+
+        def x_base(size):
+            return offset + (size-32000)*413/(95872-32000)
+
+        def y_saved(value):
+            return 941 - (value-6)*26
+
+        for value in (6, 8, 10, 12):
+            line(c, offset, y_saved(value), x_base(95872), y_saved(value))
+            c.label(offset-10, y_saved(value)+5, f"{value}%", 14, MUTED, 400, "end")
+        for size in (32000, 48000, 63872, 79872, 95872):
+            px = x_base(size)
+            line(c, px, 779, px, 941, MUTED if size == 79872 else GREY, 1, "4 4")
+            c.label(px, 964, f"{size:,}", 13, MUTED, 400, "middle")
+        for name, _, color, _ in series:
+            pts = [(x_base(k), y_saved(curves[name][str(k)]["vs_default"][lang]["saved"][0])) for k in GRID]
+            path(c, pts, color, 2)
+            for px, py in pts:
+                dot(c, px, round(py, 2), color, r=2.2)
+    c.label(520, 994, "Base content entries retained in B", 16, INK, 600, "middle")
+    c.label(25, 1026, "X keeps only retained stems. Frozen modifiers are outside this budget. Each structured position includes three extra fields.", 14, MUTED)
     return c.svg()
 
 
 def capacity(data):
     rows = data["corpora"]["flores"]["models"]
-    names = [ARMS[0], DEFAULT, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
-    c = Chart(555, "Illustrative input cost and nominal context capacity",
-              "FLORES Romanian sentences at one dollar per million tokens and a window of 8,192 tokens.")
-    c.label(25, 40, "What could the shorter input buy?", 26, INK, 700)
-    c.label(25, 72, "FLORES-200 Romanian   /   $1 per million input tokens   /   8,192 available input tokens   /   no prompt overhead", 16, MUTED)
+    names = [*X_KEYS, ARMS[0], DEFAULT, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
+    c = Chart(766, "Illustrative flat-token cost and nominal context capacity",
+              "Romanian sentences in 8,192 positions with no assumed price for X.")
+    c.label(25, 40, "How many Romanian sentences fit?", 26, INK, 700)
+    c.label(25, 72, "FLORES-200   /   $1 per million flat input tokens   /   8,192 available positions   /   no prompt overhead", 16, MUTED)
     c.label(25, 116, "Tokenizer", 16, MUTED, 600)
     c.label(266, 116, "Cost per million sentences ↓", 17, INK, 650)
     c.label(663, 116, "Sentences per window ↑", 17, INK, 650)
@@ -231,11 +271,17 @@ def capacity(data):
         name_at(c, name, y)
         row = rows[name]["ro"]
         a, b = row["usd_per_million_sentences"], row["sentences_per_window"]
-        for x, w, text, color in [(266, a/50, f"${a:.2f}", GOLD),(663, b/360, f"{b:.1f}", PINE)]:
+        bars = [(663, b/400, f"{b:.1f}", PINE)]
+        if a is None:
+            c.label(266, y+5, "Structured position · unpriced", 16, PURPLE, 500)
+        else:
+            bars.append((266, a/50, f"${a:.2f}", GOLD))
+        for x, w, text, color in bars:
             c.box(x, y-8, 262, 17, "#dee7ed")
             c.box(x, y-8, 262*w, 17, color)
             c.label(x+337, y+6, text, 17, color, 650, "end")
-    c.label(25, 538, "Projections from mean input lengths. Actual prices, answer quality and usable context require measurements on a model.", 15, MUTED)
+    c.label(25, 722, "X packs a base ID and three modifiers into each position. X adaptive and X parallel use the same encoding.", 15, PURPLE)
+    c.label(25, 746, "Nominal capacity uses mean lengths. Actual prices, quality and usable context require separate evaluation.", 15, MUTED)
     return c.svg()
 
 

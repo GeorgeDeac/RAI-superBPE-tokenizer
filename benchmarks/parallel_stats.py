@@ -7,9 +7,9 @@ from pathlib import Path
 import numpy as np
 
 from rai_superbpe import DEFAULT, display_name
-from rai_superbpe.names import RELEASE
+from rai_superbpe.names import RELEASE, X_KEYS
 from .common import ROOT, read, write
-from .parallel import ALL, DEST, PARENT, RAI128, read_counts
+from .parallel import ALL, DEST, PARENT, RAI128, archived
 from .parallel_inputs import LOCK, REFS
 from .pruning import GRID, RAI
 
@@ -17,7 +17,7 @@ DRAWS, SEED = 10_000, 42
 LANGS = ("ro", "en")
 NEURO = "neurograf-80k"
 ARMS = (PARENT+"-A", DEFAULT, PARENT+"-C")
-FOCUS = (*ARMS, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
+FOCUS = (*X_KEYS, *ARMS, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
          "qwen4", "o200k", "mistral5", "inkling", "glm54", "deepseek", "llama-3-8b", "kimi")
 
 
@@ -26,10 +26,11 @@ def label(name):
 
 
 def projection(tokens, pairs, rate=1.0, window=8192):
-    if min(tokens, pairs, window) <= 0 or rate < 0 or not np.isfinite(rate):
+    if min(tokens, pairs, window) <= 0 or (rate is not None and (rate < 0 or not np.isfinite(rate))):
         raise ValueError("Invalid token counts, price or window")
     mean = tokens / pairs
-    return dict(usd_per_million_sentences=round(rate * mean, 6), sentences_per_window=round(window / mean, 6))
+    price = None if rate is None else round(rate * mean, 6)
+    return dict(usd_per_million_sentences=price, sentences_per_window=round(window / mean, 6))
 
 
 def draws(matrix, groups, n=DRAWS):
@@ -60,7 +61,7 @@ def estimate(series):
     return [round(float(v), 6) for v in (series[0], lo, hi)]
 
 
-def paired(rows, groups):
+def paired(rows, groups, *, structured=()):
     """Rows are keyed by configuration, each with aligned RO and EN count vectors."""
     matrix = np.column_stack([row[lang] for row in rows.values() for lang in LANGS])
     means = draws(matrix, groups).reshape(DRAWS + 1, len(rows), 2)
@@ -71,7 +72,7 @@ def paired(rows, groups):
         for j, lang in enumerate(LANGS):
             tokens = sum(row[lang])
             result[key][lang] = dict(tokens=tokens, mean=estimate(sample[:, j]),
-                                     **projection(tokens, len(groups)))
+                                     **projection(tokens, len(groups), rate=None if key in structured else 1))
     return result, dict(zip(rows, means.transpose(1, 0, 2), strict=True))
 
 
@@ -84,7 +85,7 @@ def summarize(data, key):
     meta = data["inputs"][key]
     groups = meta["groups"]
     rows = {name: {s: values[key][s]["counts"] for s in LANGS} for name, values in data["models"].items()}
-    stats, means = paired(rows, groups)
+    stats, means = paired(rows, groups, structured=X_KEYS)
     if len(meta["strata"]) != len(groups):
         raise ValueError("Wrong number of corpus labels")
     for name, row in stats.items():
@@ -96,6 +97,10 @@ def summarize(data, key):
             row[lang].update(changed=record["changed"], failures=record["failures"])
         row["vs_parent"] = comparison(means[name], means[PARENT])
         row["default_vs_row"] = comparison(means[DEFAULT], means[name])
+        if name in X_KEYS:
+            if any(row[s]["failures"] or row[s]["changed"] for s in LANGS):
+                raise ValueError(f"Literal round trip failed for {name} on {key}")
+            row["vs_default"] = comparison(means[name], means[DEFAULT])
         row["strata"] = {}
         for stratum in sorted(set(meta["strata"])):
             mask = np.array(meta["strata"]) == stratum
@@ -108,7 +113,7 @@ def summarize(data, key):
 def matched(data, sweep):
     if sweep["inputs"] != data["inputs"]["wmt"] or sweep["grid"] != GRID:
         raise ValueError("WMT sampling mismatch")
-    if set(sweep["models"]) != {*RAI, NEURO, "ergo"}:
+    if set(sweep["models"]) != {*RAI, *X_KEYS, NEURO, "ergo"}:
         raise ValueError("Unexpected sweep roster")
     rows = {}
     for name, sizes in sweep["models"].items():
@@ -121,13 +126,20 @@ def matched(data, sweep):
             for lang in LANGS:
                 if sizes[str(max(map(int, sizes)))][lang] != data["models"][name]["wmt"][lang]["counts"]:
                     raise ValueError(f"Truncation changed the full fit for {name}")
-    stats, means = paired(rows, sweep["inputs"]["groups"])
+    structured = {(name, size) for name in X_KEYS for size in GRID}
+    stats, means = paired(rows, sweep["inputs"]["groups"], structured=structured)
     result = {}
     for (name, size), row in stats.items():
         parent = "ro70-both" if name.startswith("ro70-both") else PARENT
         row["vs_parent"] = comparison(means[name, size], means[parent, size])
         row["reference"] = parent
-        if name.endswith(("-A", "-B", "-C")):
+        if name in X_KEYS:
+            row["stage_two"] = max(0, size - 79872)
+            row["vs_default"] = comparison(means[name, size], means[DEFAULT, size])
+            for lang in LANGS:
+                if np.any(np.asarray(rows[name, size][lang]) > rows[DEFAULT, size][lang]):
+                    raise ValueError(f"X exceeded its B prefix for {name} at {size}")
+        elif name.endswith(("-A", "-B", "-C")):
             cutoff = {"A": 63872, "B": 79872, "C": 87872}[name[-1]]
             row["stage_two"] = max(0, size - cutoff)
             if not row["stage_two"] and rows[name, size] != rows[parent, size]:
@@ -157,15 +169,15 @@ def layout(layout_data):
 
 
 def build():
-    data = read_counts(DEST / "counts.json.gz")
+    data = archived("counts.json.gz")
     if set(data["models"]) != set(ALL) or data["archives"] != {k:v["sha256"] for k,v in LOCK["archives"].items()}:
         raise ValueError("Different tokenizers or source files")
     if data["inputs"]["flores"]["groups"] != data["inputs"]["raw"]["groups"]:
         raise ValueError("Different article ordering for untrimmed FLORES")
-    return dict(draws=DRAWS, seed=SEED, usd_per_million_tokens=1, window=8192,
+    return dict(draws=DRAWS, seed=SEED, usd_per_million_tokens=1, window=8192, structured=list(X_KEYS),
                 corpora={k: summarize(data, k) for k in ("flores", "wmt", "raw")},
-                sweep=matched(data, read_counts(DEST / "sweep.json.gz")),
-                layout=layout(read_counts(DEST / "spacing.json.gz")))
+                sweep=matched(data, archived("sweep.json.gz")),
+                layout=layout(archived("spacing.json.gz")))
 
 
 def main():
