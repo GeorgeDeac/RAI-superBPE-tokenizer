@@ -109,7 +109,9 @@ def test_local_hub_registration(tmp_path):
         assert tok(TEXT).input_ids == IDS
 
 
-@pytest.mark.parametrize("order", ["core_first", "transformers_first", "manual"])
+@pytest.mark.parametrize("order", [
+    "core_first", "transformers_first", "fast_first", "manual", "explicit_first",
+])
 def test_registration_in_clean_process(order):
     pytest.importorskip("wrapt")
     code = """
@@ -119,6 +121,11 @@ if sys.argv[1] == 'transformers_first':
 import rai_superbpe
 if sys.argv[1] != 'transformers_first':
     assert 'transformers' not in sys.modules and 'torch' not in sys.modules
+if sys.argv[1] == 'fast_first':
+    from rai_superbpe import RAISuperBPETokenizerFast
+    assert RAISuperBPETokenizerFast.from_rai()(' de la').input_ids == [80002]
+if sys.argv[1] == 'explicit_first':
+    rai_superbpe.register_transformers()
 from transformers import AutoTokenizer
 from transformers.models.auto.tokenization_auto import tokenizer_class_from_name
 if sys.argv[1] == 'manual':

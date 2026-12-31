@@ -79,14 +79,14 @@ Keep the directory intact. The bundle includes `stage1.json`, `rules.tsv`, `mani
 
 The [public release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) contains all 12 SuperBPE tokenizers. The root holds the default B fit. Each other fit has a complete folder under [`variants/`](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/variants). The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json) gives the folder name and SHA-256 digests for each fit. All use learned merge-order IDs.
 
-Choose the [reviewed revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bbf3547cb4636c64a7918367da4bb427b5338c40) and loader for your application. This example uses the installed package and disables Hub code. For a Transformers-only environment, follow the [standalone instructions](../README.md#use-the-public-release-without-installing-rai).
+Choose the [reviewed revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58) and loader for your application. This example uses the installed package and disables Hub code. For a Transformers-only environment, follow the [standalone instructions](../README.md#use-the-public-release-without-installing-rai).
 
 ```python
 from transformers import AutoTokenizer
 from rai_superbpe import RAISuperBPETokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "bbf3547cb4636c64a7918367da4bb427b5338c40"
+revision = "2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58"
 default = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
 assert default.is_fast
 local = RAISuperBPETokenizer.from_pretrained(repo, revision=revision)

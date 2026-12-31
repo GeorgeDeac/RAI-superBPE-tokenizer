@@ -382,7 +382,7 @@ The fast interface keeps both trained stages. It returns IDs, masks and requeste
 
 #### Use the public release without installing RAI
 
-Load **SuperBPE B** directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer) without cloning this repository. Review the [Python files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bbf3547cb4636c64a7918367da4bb427b5338c40) before enabling custom code. Use a checkpoint trained with the same vocabulary and ID layout.
+Load **SuperBPE B** directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer) without cloning this repository. Review the [Python files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58) before enabling custom code. Use a checkpoint trained with the same vocabulary and ID layout.
 
 ```sh
 python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
@@ -393,7 +393,7 @@ from transformers import AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained(
     "XooR/RAI-superBPE-tokenizer",
-    revision="bbf3547cb4636c64a7918367da4bb427b5338c40",
+    revision="2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58",
     trust_remote_code=True,
 )
 text = "Și-a luat o carte de la bibliotecă în 2026."

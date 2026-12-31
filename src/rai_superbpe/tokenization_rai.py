@@ -311,6 +311,9 @@ class _RAIBundle(RAIChatMixin):
                for name in self.vocab_files_names.values()):
             raise ValueError("Destination contains files from a different tokenizer layout")
         self._check_files()
+        # register_for_auto_class resolves AutoTokenizer. Doing that at module
+        # scope can trigger local registration before the fast class exists.
+        type(self).register_for_auto_class("AutoTokenizer")
         return super().save_pretrained(target, push_to_hub=push_to_hub, **kwargs)
 
     def _save_pretrained(self, save_directory, file_names, **kwargs):
@@ -350,6 +353,3 @@ class _RAIBundle(RAIChatMixin):
 
 class RAISuperBPETokenizer(_RAIBundle, PreTrainedTokenizer):
     """Python adapter with the original ID-only batch path."""
-
-
-RAISuperBPETokenizer.register_for_auto_class("AutoTokenizer")

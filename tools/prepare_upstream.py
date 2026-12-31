@@ -44,9 +44,9 @@ def changes(source):
             stop = text.index("    def save_vocabulary", start)
             text = (text[:start] + "        return (*file_names, *self.save_vocabulary(save_directory))\n\n"
                     + text[stop:])
-        if name.startswith("tokenization_rai"):
-            cls = "RAISuperBPETokenizer" + ("Fast" if name.endswith("_fast.py") else "")
-            text = replace_once(text, f'{cls}.register_for_auto_class("AutoTokenizer")', "").rstrip() + "\n"
+            # The integrated tokenizer uses the library mapping on reload.
+            start = text.index("        # register_for_auto_class resolves")
+            text = text[:start] + text[text.index("        return super().save_pretrained", start):]
         compile(text, name, "exec")
         yield prefix + name, "", "# SPDX-License-Identifier: Apache-2.0\n" + text
     yield prefix + "chat_template.jinja", "", (PACKAGE / "chat_template.jinja").read_text(encoding="utf-8")

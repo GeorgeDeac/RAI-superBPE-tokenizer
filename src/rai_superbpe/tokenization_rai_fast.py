@@ -284,6 +284,3 @@ class RAISuperBPETokenizerFast(_RAIBundle, PreTrainedTokenizerFast):
         super().__setstate__(state)
         self._build_backend([AddedToken(self.engine.id_to_token(i), normalized=False, special=True)
                              for i in range(128)])
-
-
-RAISuperBPETokenizerFast.register_for_auto_class("AutoTokenizer")

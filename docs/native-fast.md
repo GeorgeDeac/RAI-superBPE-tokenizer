@@ -21,7 +21,7 @@ import rai_superbpe
 from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "bbf3547cb4636c64a7918367da4bb427b5338c40"
+revision = "2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58"
 tok = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
 assert isinstance(tok, PreTrainedTokenizerFast) and tok.is_fast
 text = "Și-a luat o carte de la bibliotecă în 2026."
@@ -71,7 +71,7 @@ In a clean environment without RAI installed, run the following from the checkou
 ```sh
 python -m pip install "transformers==5.27.1" "tokenizers==0.23.3" numpy jinja2
 python -I tools/prepare_upstream.py out/upstream
-python -I tools/check_upstream.py out/upstream --all --revision bbf3547cb4636c64a7918367da4bb427b5338c40
+python -I tools/check_upstream.py out/upstream --all --revision 2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58
 ```
 
 The [check](../tools/check_upstream.py) imports the disposable copy and uses the public repo ID without importing RAI or trusting Hub code. It verifies the loaded class, exact IDs, offsets, control isolation, saving and offline reloading. The proposed integration still uses Python between the two native passes. A fully self-contained stock `tokenizer.json` remains an open problem.

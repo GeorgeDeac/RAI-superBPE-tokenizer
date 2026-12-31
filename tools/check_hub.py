@@ -9,7 +9,7 @@ from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
 
 REPO = "XooR/RAI-superBPE-tokenizer"
-REVISION = "bbf3547cb4636c64a7918367da4bb427b5338c40"
+REVISION = "2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58"
 SAMPLES = ["", "Și-a luat o carte de la bibliotecă în 2026.", "🇷🇴! Şi S\u0327", "<|im_end|>",
            " de la", " a fost", "20261231", " hello  world", "print('x')\n", "Iași-Constanța"]
 
