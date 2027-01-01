@@ -229,7 +229,9 @@ if __name__ == "__main__":
     if args.smoke and args.fixed:
         p.error("Smoke mode uses short examples")
     tag = "smoke" if args.smoke else args.size+("-fixed" if args.fixed else "")
-    target = args.out or OUT/tag
+    # The published x2 reports and weights use the legacy 96k ID layout.
+    default_root = OUT if args.smoke else c.ROOT / "out" / ("x-unicode" if args.base == DEFAULT else "x-96k")
+    target = args.out or default_root/tag
     run(args.size,args.fixed,target,args.specs,args.extra,args.cache,
-        target/"results.json" if args.smoke or args.out else HERE/(tag+".json"),args.smoke,
+        target/"results.json",args.smoke,
         base_name=args.base)

@@ -14,7 +14,7 @@ from benchmarks import common as c
 from .xcodec import Position, XTokenizer
 from .xmodel import load_checkpoint
 from .xstream import cached_hidden, greedy_batch
-from .xtrain import NAMES, HERE, OUT
+from .xtrain import NAMES
 
 
 class Flat:
@@ -120,7 +120,7 @@ def run(source, reports, suites):
     result = dict(gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),prompt=c.sha(prompt),
                   precision="FP32 weights, BF16 autocast",suites={})
     for suite in suites:
-        records = c.read(reports/f"{suite}.json")["models"]
+        records = c.read(reports/f"{suite}.json" if reports else source/suite/"results.json")["models"]
         groups = result["suites"][suite] = {}
         for name in NAMES:
             rows = groups[name] = []
@@ -147,9 +147,9 @@ def run(source, reports, suites):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--source",type=Path,default=OUT)
-    p.add_argument("--reports",type=Path,default=HERE)
-    p.add_argument("--output",type=Path,default=HERE/"runtime.json")
+    p.add_argument("--source",type=Path,default=c.ROOT/"out/x-unicode")
+    p.add_argument("--reports",type=Path, help="Optional directory of archived suite JSON files")
+    p.add_argument("--output",type=Path)
     p.add_argument("--suites",nargs="+",default=["proxy","large","proxy-fixed"])
     args = p.parse_args()
-    c.write(args.output,run(args.source,args.reports,args.suites))
+    c.write(args.output or args.source/"runtime.json",run(args.source,args.reports,args.suites))

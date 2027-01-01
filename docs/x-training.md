@@ -51,7 +51,7 @@ python -m experiments.plus.xtrain --smoke
 python -m pytest -q tests/test_xtraining.py tests/test_xstream.py tests/test_xhf.py
 ```
 
-For the full runs use the [pinned source files](training-data.md) and [evaluation inputs](x-eval.md). The defaults below assume the local data layout used in this study. Supply `--mix` and `--extra` to relocate inputs. Use a fresh checkout for refitting, since the default commands regenerate the reports. The fold cache stays under `out/x2/`. The commands below put Unicode decoder weights and per-window measurements under `out/x-unicode/`. The trainer verifies the settings and hashes before reusing a completed run.
+For the full runs use the [pinned source files](training-data.md) and [evaluation inputs](x-eval.md). The defaults below assume the local data layout used in this study. Supply `--mix` and `--extra` to relocate inputs. Use a fresh checkout for refitting, since the default commands regenerate the reports. The [training source](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/d4171f1219c5263c9b2c9c1b5ce8bfc4f8ad168e/experiments/plus/xtrain.py) records the version used for these checkpoints. Later CLI changes keep the 96k archive separate. The fold cache stays under `out/x2/`. The commands below put Unicode decoder weights and per-window measurements under `out/x-unicode/`. The trainer verifies the settings and hashes before reusing a completed run.
 
 ```sh
 python -m experiments.plus.xdata --mix ../results/audit/quota/sample.jsonl --extra ../results/audit/recovery/eval
