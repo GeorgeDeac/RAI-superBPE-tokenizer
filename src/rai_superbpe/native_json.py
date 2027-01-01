@@ -351,6 +351,7 @@ def check_export(folder, engine, *, program=DEFAULT_PROGRAM):
     stats = json.loads((folder / "compiler.json").read_bytes())
     if (
         stats.get("version") != COMPILER_VERSION
+        or stats.get("normalization", "romanian") != engine.normalization
         or stats.get("rules_sha256") != engine.manifest["rules_sha256"]
         or stats.get("stage1_sha256") != engine.manifest["stage1_sha256"]
         or stats.get("program_sha256") != _sha(Path(program))
@@ -380,7 +381,7 @@ def _validate(folder, engine, controls):
 
 
 def export_native_json(
-    output, *, name=DEFAULT, aligned=False, allow_approximate=False, program=DEFAULT_PROGRAM
+    output, *, name=DEFAULT, aligned=False, normalization="romanian", allow_approximate=False, program=DEFAULT_PROGRAM
 ):
     """Write stock HF files to a new directory. No checkpoint is changed or uploaded."""
     if not allow_approximate:
@@ -390,7 +391,7 @@ def export_native_json(
         raise FileExistsError(f"Choose a new directory. {target} already exists.")
     from transformers import PreTrainedTokenizerFast
 
-    engine = load(name, aligned=aligned)
+    engine = load(name, aligned=aligned, normalization=normalization)
     backend, stats = compile_json(engine, program=program)
     controls = [engine.id_to_token(i) for i in range(128)]
     # AddedToken recognition and decode skipping are independent policies.
@@ -418,6 +419,7 @@ def export_native_json(
         meta = dict(
             model=name,
             aligned=aligned,
+            normalization=normalization,
             approximate=True,
             **stats,
             program_sha256=_sha(Path(program)),

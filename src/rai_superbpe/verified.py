@@ -28,7 +28,8 @@ class VerifiedEncoder:
 
         folder = Path(folder)
         metadata = json.loads((folder / "compiler.json").read_bytes())
-        engine = load(metadata["model"], aligned=metadata["aligned"], backend=backend)
+        engine = load(metadata["model"], aligned=metadata["aligned"], backend=backend,
+                      normalization=metadata.get("normalization", "romanian"))
         check_export(folder, engine, program=program or DEFAULT_PROGRAM)
         candidate = Tokenizer.from_file(str(folder / "tokenizer.json"))
         candidate.encode_special_tokens = True
