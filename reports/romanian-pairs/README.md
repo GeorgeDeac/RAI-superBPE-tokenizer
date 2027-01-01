@@ -45,6 +45,14 @@ The six external controls use the pinned JSONs for RAI Lab 300M, Neurograf 80k, 
 
 The same prompts cover lowercase and uppercase `ș/ş` and `ț/ţ`. Romanian normalization maps cedillas to comma-below forms before tokenization. This gives invariant IDs but changes the original legacy spelling on decode. Disabling normalization preserves the spelling and raises SuperBPE B Unicode’s legacy count by 49.93%. This control measures the value of the spelling map separately from vocabulary coverage.
 
+### How much do legacy spellings affect the ranking?
+
+The [67-tokenizer comparison](../leaderboards/rewrites.md) counts the absolute change in length for each pair. The first two columns of bars compare all 450 rewrites with the 405 left after removing the cedilla controls. The final column divides total movement by the token count on standard wording.
+
+![Mean absolute change with and without legacy spelling and relative change on all 450 pairs](../leaderboards/rewrites.svg)
+
+The 45 controls account for 397 of Neurograf 80k’s 765 tokens of movement. With the controls removed, Neurograf 80k averages 0.909 tokens of movement per pair and SuperBPE B Unicode averages 0.857. [Paired intervals for the remaining 405 pairs](../leaderboards/rewrites.md#405-pairs-without-legacy-spelling)
+
 ## What happens when the answer changes?
 
 The other 181 synthetic pairs are excluded from the meaning-preserving comparison. SuperBPE B Unicode distinguishes all **100 contrast pairs** by ID sequence, even though 66 of them have equal token counts. One example changes `N-am primit dosarul.` to `Am primit dosarul.` The expected answers to `Am primit obiectul?` are `nu` and `da`.

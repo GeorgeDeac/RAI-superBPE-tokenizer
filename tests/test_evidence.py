@@ -144,6 +144,32 @@ def test_offline_explorer_and_rendered_figures():
             assert target.is_relative_to(ROOT) and target.exists(), (path, link)
 
 
+def test_leaderboard_figures_are_embedded_in_topic_reports_and_both_cards():
+    topics = {
+        "reports/romanian-pairs/README.md": {"rewrites"},
+        "reports/sensitivity/tables.md": {"rewrites-frontier"},
+        "reports/sensitivity/noise.md": {"noise", "noise-curves", "noise-fallback"},
+        "reports/sensitivity/merges.md": {"context-cache"},
+        "reports/coverage/domains.md": {"domains", "domains-languages"},
+        "reports/efficiency/README.md": {"context"},
+        "reports/comparison.md": {"numbers", "rai108", "throughput"},
+        "docs/domain.md": {"technical"},
+    }
+    figures = REPORTS / "leaderboards"
+    expected = set().union(*topics.values())
+    assert {p.stem for p in figures.glob("*.svg")} == expected
+
+    def embedded(doc):
+        body = doc.read_text(encoding="utf-8")
+        return {(doc.parent / src).resolve() for src in re.findall(r"!\[[^\]]+\]\(([^)]+)\)", body)
+                if not src.startswith(("http:", "https:"))}
+
+    for path, names in {**topics, "README.md": expected}.items():
+        assert {figures / f"{key}.svg" for key in names} <= embedded(ROOT / path), path
+    card = ROOT / "deployment/huggingface/model-card.md"
+    assert {card.parent / "assets" / f"compare-{key}.png" for key in expected} <= embedded(card)
+
+
 def test_repeat_loss_records():
     import csv
 

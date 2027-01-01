@@ -63,6 +63,8 @@ Each tokenizer receives the same strings before its own normalization. We record
 
 **Spacing is a separate experiment.** On the [Romanian documents](evaluation.md), replace every run of two or more spaces, tabs or nonbreaking spaces with a single ordinary space. Newlines and isolated whitespace stay intact. For the 58 configurations in the public benchmark, the implementation reuses the saved per-document input counts, retokenizes the changed texts and verifies both aggregate totals. For the additional nine, it measures the originals as well. This isolates layout sensitivity without changing either translation corpus.
 
+For a broader view, the [15-tokenizer script comparison](../reports/leaderboards/domains.md#flores-200-across-204-language-and-script-subsets) uses the same 2,009 positions across all 204 FLORES subsets. It reports bytes per token and estimated fallback separately for Romanian, English and the other script groups.
+
 ## Reading the estimates
 
 Let `R` and `E` be total content tokens over the Romanian and English sides, and `N` the number of pairs. For comparisons between tokenizers, `C` and `F` are candidate and reference totals in one language.

@@ -27,6 +27,8 @@ The archived experiment extends beyond the three public corpora. Each column giv
 | SuperBPE B · 65% Romanian · standard | 2,342,521 | 896,951 | 188,546 | 274,319 | 260,774 | 3,595 | 3,648 |
 | SuperBPE C · 65% Romanian · standard | 2,371,093 | 917,079 | 192,346 | 275,756 | 266,031 | 3,677 | 3,704 |
 
+Compare the same inputs across more tokenizers in the [four-domain study](leaderboards/domains.md) and the [RAI108 spelling study](leaderboards/rai108.md).
+
 ## What stage two changes
 
 Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.
@@ -45,6 +47,8 @@ Savings compare each configuration against its own 96k BPE. Longer counts docume
 | SuperBPE A · 65% Romanian · standard | 11.82% | 10.76–12.83 | 158 | 0 | 84 | 17,988 | 68.4% |
 | SuperBPE B · 65% Romanian · standard | 11.45% | 10.53–12.35 | 102 | 0 | 72 | 9,863 | 68.4% |
 | SuperBPE C · 65% Romanian · standard | 10.37% | 9.60–11.13 | 53 | 0 | 57 | 5,302 | 65.8% |
+
+[Three-digit grouping across 67 tokenizers](leaderboards/numbers.md) · [Rollback by append position across 28 tokenizers](leaderboards/context.md#rollback-rate-by-cut)
 
 ## CPU and cache behavior
 
@@ -70,6 +74,12 @@ Same-run encoding and direct decoding in MB/s. The original implementation retai
 | SuperBPE A · 65% Romanian · standard | 3.44 | 4.02 | 4.57 | 5.36 | 36.93 | 7.44× | 99.562% |
 | SuperBPE B · 65% Romanian · standard | 2.87 | 3.52 | 3.76 | 4.64 | 27.50 | 7.43× | 99.637% |
 | SuperBPE C · 65% Romanian · standard | 3.26 | 3.86 | 4.68 | 5.48 | 37.69 | 7.18× | 99.709% |
+
+### CPU speed across 58 tokenizers
+
+The [broader CPU comparison](leaderboards/throughput.md) uses a separate batch of 90 Romanian documents. Compare speeds within that batch. The [prefix study](leaderboards/context.md) measures how many IDs can be reused after a change.
+
+![Encoding and decoding speed on the same 90 documents](leaderboards/throughput.svg)
 
 ## Language-model screen
 

@@ -272,8 +272,6 @@ def markdown(index, info):
         "",
         "![Partial-token rates for four models across six datasets](domains.svg)",
         "",
-        "[Compare 28 tokenizers across domains](../leaderboards/domains.md) · [See the 15-tokenizer script comparison](../leaderboards/domains-languages.svg)",
-        "",
         "## Matched sentences and heldout documents",
         "",
         ("Each cell shows **total tokens / partial tokens**. A partial token starts or ends inside a UTF-8 code "
@@ -296,6 +294,15 @@ def markdown(index, info):
         "Higher bytes per token means better compression on the same normalized text. "
         "Heldout ratios pool all four files, so longer documents contribute more."),
         "",
+        "### How do the same four domains compare across 28 tokenizers?",
+        "",
+        ("The [wider comparison](../leaderboards/domains.md#held-out-documents) flags tokens that produce "
+         "a replacement character when decoded alone. This also flags 184 intact replacement characters "
+         "in the math text for SuperBPE B Unicode. That explains the 0.380% pooled rate below compared "
+         "with 0.3684% using exact byte boundaries above."),
+        "",
+        "![Bytes per token and fallback estimates on 2,250 documents](../leaderboards/domains.svg)",
+        "",
         "## All 204 FLORES language and script variants",
         "",
         ("Each variant has the same 997 dev and 1,012 devtest positions. The totals below include Romanian "
@@ -315,6 +322,14 @@ def markdown(index, info):
         "because it also produced fewer tokens in total. Coverage varies widely across scripts. "
         f"With SuperBPE B Unicode, {index['jpn_Jpan', UNICODE]['fallback_pct']:.2f}% of tokens on Japanese text "
         f"were partial, compared with {index['rus_Cyrl', UNICODE]['fallback_pct']:.2f}% on Russian."),
+        "",
+        "### Which writing systems account for the difference?",
+        "",
+        ("The [15-tokenizer comparison](../leaderboards/domains.md#flores-200-across-204-language-and-script-subsets) "
+         "groups the same 204 subsets by script and separates Romanian and English from the other Latin-script texts. "
+         "Compare tokenizers within each column because UTF-8 character width varies by script."),
+        "",
+        "![Compression and estimated fallback for 15 tokenizers by script](../leaderboards/domains-languages.svg)",
         "",
         "## Robustness probes",
         "",

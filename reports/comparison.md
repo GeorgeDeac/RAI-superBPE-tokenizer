@@ -143,6 +143,12 @@ Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces 
 | Qwen 2.5 7B | 1,837,471 | 786,762 | 1,307,223 | 3,890,897 | 29,122 | 0 | 428,115 |
 | Qwen 3 8B | 1,837,471 | 786,762 | 1,307,223 | 3,890,897 | 29,122 | 0 | 428,115 |
 
+### Which tokenizers keep three digits together?
+
+The [67-tokenizer ranking](leaderboards/numbers.md) extends the Triples column above. Fifteen tokenizers kept every number in one token. All 67 decoded all 1,000 strings exactly.
+
+![Single-token triples and total IDs for isolated three-digit strings](leaderboards/numbers.svg)
+
 ## RAI108 and Romanian spelling
 
 The first two columns compare 108 passage and question pairs before and after removing diacritics. G2 stripped shows the percent change on a different 24-paragraph sample. Cedilla gives exact ID agreement for the G2 legacy spellings. [RAI108 counts](rai108.json) · [G2 details](linguistic/g2.md#spelling)
@@ -207,6 +213,12 @@ The first two columns compare 108 passage and question pairs before and after re
 | RoLlama 3.1 8B · OpenLLM-Ro | 6147 | 5579 | -11.36% | 0.0% | 3.53 | 3.85 |
 | Qwen 2.5 7B | 6437 | 5870 | -11.06% | 0.0% | 3.53 | 3.85 |
 | Qwen 3 8B | 6437 | 5870 | -11.06% | 0.0% | 3.53 | 3.85 |
+
+### Which tokenizers change least when diacritics disappear?
+
+The [67-tokenizer RAI108 ranking](leaderboards/rai108.md) orders rows by stripped length. The last column counts both increases and decreases, so changes on different prompts cannot cancel. It covers the 108 questions and passages only.
+
+![Original and stripped lengths with mean absolute change per prompt](leaderboards/rai108.svg)
 
 ## Paired savings for the default SuperBPE B Unicode
 
@@ -275,8 +287,6 @@ The candidate is **SuperBPE B Unicode · 65% Romanian · digits + hyphens**. Sav
 
 ## CPU throughput
 
-[View both speed rankings with the CPU chart](leaderboards/throughput.md)
-
 Decimal MB/s of original UTF-8 input. The mixed batch contains 90 documents (309,695 bytes). Each configuration used a fresh tokenizer, a warm-up and 5 repetitions in each direction with 6 Rayon workers. Timing excludes loading and includes materializing all outputs. Serialization, model inference and concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. See [measurements](throughput.json) and [protocol](../docs/evaluation.md).
 
 | Tokenizer | Backend | Encode MB/s ↑ | Decode MB/s ↑ | Lossy sample docs |
@@ -339,5 +349,9 @@ Decimal MB/s of original UTF-8 input. The mixed batch contains 90 documents (309
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | cython | 4.73 | 38.32 | 0 |
 | SuperBPE B · 65% Romanian · standard | cython | 4.71 | 35.89 | 0 |
 | SuperBPE A · 65% Romanian · standard | cython | 4.64 | 38.19 | 0 |
+
+The chart shows selected rows from the same run in encoding order. See [both speed rankings](leaderboards/throughput.md) for all 58 tokenizers.
+
+![Batch encoding and per-document decoding on 90 Romanian documents](leaderboards/throughput.svg)
 
 [G2 and UD breakdown](linguistic/README.md) · [Raw public evidence](public.json) · [All joined metrics](metrics.json)

@@ -6,8 +6,6 @@ These are synthetic edits to natural Romanian text. The doses describe the exper
 
 ![Two artificial substitution tests at six doses for all five tokenizers](noise.svg)
 
-[Compare all 28 tokenizers](../leaderboards/noise.md) · [Growth curves](../leaderboards/noise-curves.svg) · [UTF-8 breakdown](../leaderboards/noise-fallback.svg)
-
 ## Clean Romanian passages
 
 Each tokenizer saw the same 288 normalized passages. A partial token starts or ends inside a UTF-8 code point. **Byte fallback** is the percentage of all tokens that are partial. Several partial tokens can represent one split character. Savings use total token counts on identical text.
@@ -38,6 +36,12 @@ These comparisons use the same edited input for each tokenizer. Positive savings
 | Artificial emoji | SuperBPE B | 54,149 | 4,864 | 8.983% | 0.00 [0.00, 0.00] | 0.000 [0.000, 0.000] |
 | Artificial emoji | RAI BPE 96k | 60,074 | 4,820 | 8.023% | -10.94 [-11.81, -10.14] | -0.959 [-1.071, -0.854] |
 | Artificial emoji | BPE 96k (matched parent) | 58,203 | 4,778 | 8.209% | -7.49 [-8.18, -6.81] | -0.773 [-0.873, -0.688] |
+
+### How does fallback change at other doses?
+
+The [28-tokenizer comparison](../leaderboards/noise.md#partial-utf-8-tokens) uses the same sites for both substitutions. Read the 10% columns against the table above. The other columns show whether the pattern holds as we replace more letters.
+
+![Partial UTF-8 rates for Latin letters and emoji across 28 tokenizers](../leaderboards/noise-fallback.svg)
 
 ## Spelling and spacing
 
@@ -79,6 +83,16 @@ The paired intervals below compare each edited passage with its own clean versio
 | Artificial Latin letters | 100% | 77.26 [72.56, 82.08] | -0.00181 [-0.05796, 0.04270] |
 | Artificial emoji | 10% | 12.76 [11.95, 13.62] | 8.51553 [8.06899, 8.97397] |
 | Artificial emoji | 100% | 124.50 [117.57, 131.61] | 42.80578 [41.94204, 43.63710] |
+
+## How do the same edits affect other tokenizers?
+
+The curves show net change from each tokenizer’s clean total. Removing diacritics can shorten some encodings even when it makes others longer.
+
+![Net token change as more sites are edited across five tests](../leaderboards/noise-curves.svg)
+
+The next chart counts only increases on individual passages and averages them over the dose range. DeepSeek V4.1 Flash had the lowest average increase. SuperBPE B Unicode used the fewest tokens across the 7,200 edited passages. [Rankings, paired intervals and decoding checks](../leaderboards/noise.md)
+
+![Average increase by edit type and total tokens across all edited inputs](../leaderboards/noise.svg)
 
 ## Sampling, edits and uncertainty
 

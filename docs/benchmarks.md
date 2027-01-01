@@ -101,6 +101,14 @@ respectively. See the [split rules](training.md#documents-and-vocabulary),
   token counts, and median characters re-encoded. This measures tokenizer
   work only. It does not time transformer KV-cache updates.
 
+### Comparing tokenizers on shared inputs
+
+The [58-tokenizer CPU ranking](../reports/leaderboards/throughput.md) uses 90 Romanian documents. It reports batch encoding and per-document decoding in MB/s. The eight-domain measurements above use different inputs.
+
+![Encoding and decoding throughput across tokenizer families](../reports/leaderboards/throughput.svg)
+
+For a separate measure of cache behavior, the [28-tokenizer prefix study](../reports/leaderboards/context.md#prefix-reuse-on-public-text) counts replaced IDs and the number of new IDs to process after reuse on 2,500 short appends. The [long-prompt comparison](../reports/leaderboards/context.md#four-views-of-each-document) measures the input budget for the same 72 documents at four lengths.
+
 ## CUDA and projections
 
 ```sh

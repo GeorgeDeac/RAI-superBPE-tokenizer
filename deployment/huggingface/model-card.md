@@ -353,7 +353,9 @@ Across 7,200 edited passages, SuperBPE B Unicode used the fewest tokens (1,426,3
 
 ![Area under each increase curve alongside total edited token counts](./assets/compare-noise.png)
 
-[UTF-8 fallback by dose](./assets/compare-noise-fallback.png) · [Methods and paired estimates](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/noise.md)
+![Partial UTF-8 tokens at each level of Latin letter and emoji substitution](./assets/compare-noise-fallback.png)
+
+[Methods and paired estimates](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/noise.md)
 
 </details>
 

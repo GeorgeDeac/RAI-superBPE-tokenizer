@@ -52,11 +52,15 @@ Across the 12 original configurations, digit and hyphen splitting reduced mean a
 
 ### How does the ranking change outside the RAI family?
 
+The same six configurations remain on the frontier when the comparison expands to 67 tokenizers. The three SuperBPE B profiles coincide on these inputs. Lab Unigram lost text on 60 variants and is shown separately from the frontier.
+
+![Compression and stability across all 67 tokenizers](../leaderboards/rewrites-frontier.svg)
+
 SuperBPE B Unicode tied for first on absolute change, both with and without the legacy spelling controls. When we divide the total absolute change by each tokenizer’s starting count, it ranks 29th. A tokenizer can start from a shorter prompt and still have a larger percentage change.
 
 ![Absolute and relative sensitivity on the 67-tokenizer panel](../leaderboards/rewrites.svg)
 
-[Full tables and paired intervals](../leaderboards/rewrites.md) · [Compression frontier](../leaderboards/rewrites-frontier.svg) · [Short Romanian prompts](../leaderboards/rai108.md)
+[Full tables and paired intervals](../leaderboards/rewrites.md) · [Short Romanian prompts](../leaderboards/rai108.md) · [Prefix reuse on the same rewrites](../leaderboards/context.md#replacing-completed-prompts)
 
 ## Additional experiments
 
@@ -67,6 +71,10 @@ SuperBPE B Unicode tied for first on absolute change, both with and without the 
 | [Can training reward merges that survive edits?](pilot.md) | With a small 4,096 + 256 vocabulary, rewarding survival cost **0.13% more clean tokens** and saved **1.01%** after both edits. Wikipedia accounted for 343 of 383 saved tokens. The pilot leaves all released models unchanged. |
 
 [![Costs of ranking merges by edit survival alongside frequency, with paired row intervals](pilot.svg)](pilot.md)
+
+The [28-tokenizer edit study](../leaderboards/noise.md) extends the five-tokenizer test above. The curves show net changes from each tokenizer’s clean total. The [dose-by-dose fallback chart](../leaderboards/noise-fallback.svg) tracks partial UTF-8 tokens separately.
+
+![How five types of edits change token counts across 28 tokenizers](../leaderboards/noise-curves.svg)
 
 ## How repeatable are the model scores?
 

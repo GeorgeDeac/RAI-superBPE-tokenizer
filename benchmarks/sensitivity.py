@@ -89,8 +89,6 @@ def tables(data):
         "",
         "![Compression and stability frontier for all 14 SuperBPE configurations](frontier.svg)",
         "",
-        "[Compare all 67 tokenizers on both measures](../leaderboards/rewrites.md) · [See the wider frontier](../leaderboards/rewrites-frontier.svg)",
-        "",
         (
             "A tokenizer is on the frontier when no other tested tokenizer has both a lower or equal total and "
             "a lower or equal absolute change, with at least one strict improvement. The percentage is the share of "
@@ -110,6 +108,14 @@ def tables(data):
             f"{row['p95_abs']} | {'Yes' if front['front'] else '—'} | {front['frequency']:.1%} |"
         )
     sections += [
+        "",
+        "### Does the frontier change with more tokenizers?",
+        "",
+        ("The [67-tokenizer comparison](../leaderboards/rewrites.md) uses the same 450 pairs. "
+         "The same six SuperBPE configurations remain on the frontier. Three share one point. "
+         "The open square marks Lab Unigram, which lost text on 60 variants and cannot qualify for the frontier."),
+        "",
+        "![Compression and absolute change across all 67 tokenizers](../leaderboards/rewrites-frontier.svg)",
         "",
         "## What changed relative to each tokenizer?",
         "",

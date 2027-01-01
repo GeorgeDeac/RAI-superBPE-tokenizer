@@ -85,8 +85,6 @@ Across 14 configurations, **{spread("rules_survival_pct")}** of learned merges i
 
 ![Learned merge survival and changes on intact words](merges.svg)
 
-[Compare word boundaries and prefix reuse across 28 tokenizers](../leaderboards/context.md#replacing-completed-prompts)
-
 ## What changed for {display_name(DEFAULT)}?
 
 - **{d["rules_survived"]} of {d["rules_standard"]}** learned rule applications survive ({ci["rules_survival_pct"][0]:.1f}%, 95% interval {ci["rules_survival_pct"][1]:.1f}–{ci["rules_survival_pct"][2]:.1f}%). Of {lost} losses, {d["rules_lost_edit"]} intersect edits and {d["rules_lost_context"]} are wholly on unchanged text. The variant gains {gained} applications, {d["rules_gained_edit"]} across edits and {d["rules_gained_context"]} on unchanged text. Among visible tokens spanning multiple words, {d["multi_survived"]} of {d["multi_standard"]} survive.
@@ -144,6 +142,12 @@ Every cell compares **first stage → final output**. Words are intact words wit
             cells.append(" → ".join(f"{v:,}" for v in values))
         lines.append(f"| {model['label']} | {' | '.join(cells)} |")
     lines.append(f"""
+### How much of a prompt can other tokenizers reuse?
+
+The [28-tokenizer comparison](../leaderboards/context.md#replacing-completed-prompts) uses final IDs so it also covers tokenizers without a second merge stage. The right side shows the same 450 rewrites. The left side shows a separate set of 2,500 appends. Prefill counts the new IDs a model would process after reusing the matching prefix.
+
+![Earlier IDs replaced after appends and intact words affected by rewrites](../leaderboards/context-cache.svg)
+
 ## Where do savings change for {display_name(DEFAULT)}?
 
 The 45 legacy cedilla pairs become identical under Romanian normalization. Excluding them gives {edited:.1%} rule survival over 405 changed pairs. Topic totals are descriptive. A small number of repeated templates can dominate a row.

@@ -6,8 +6,6 @@ Across 14 configurations, **68.8–73.7%** of learned merges in the standard pro
 
 ![Learned merge survival and changes on intact words](merges.svg)
 
-[Compare word boundaries and prefix reuse across 28 tokenizers](../leaderboards/context.md#replacing-completed-prompts)
-
 ## What changed for SuperBPE B Unicode · 65% Romanian · digits + hyphens?
 
 - **406 of 590** learned rule applications survive (68.8%, 95% interval 62.8–74.4%). Of 184 losses, 169 intersect edits and 15 are wholly on unchanged text. The variant gains 48 applications, 41 across edits and 7 on unchanged text. Among visible tokens spanning multiple words, 245 of 358 survive.
@@ -78,6 +76,12 @@ Every cell compares **first stage → final output**. Words are intact words wit
 | SuperBPE C · 65% Romanian · standard | 20 → 70 | 4 → 6 | 1,074 → 1,073 | 1,737 → 1,597 | 4,848 → 4,474 | 476 → 586 | 380 → 420 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 20 → 86 | 4 → 7 | 1,113 → 1,086 | 1,659 → 1,529 | 4,671 → 4,211 | 560 → 620 | 437 → 467 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 20 → 86 | 4 → 7 | 1,113 → 1,086 | 1,659 → 1,529 | 4,671 → 4,211 | 560 → 620 | 437 → 467 |
+
+### How much of a prompt can other tokenizers reuse?
+
+The [28-tokenizer comparison](../leaderboards/context.md#replacing-completed-prompts) uses final IDs so it also covers tokenizers without a second merge stage. The right side shows the same 450 rewrites. The left side shows a separate set of 2,500 appends. Prefill counts the new IDs a model would process after reusing the matching prefix.
+
+![Earlier IDs replaced after appends and intact words affected by rewrites](../leaderboards/context-cache.svg)
 
 ## Where do savings change for SuperBPE B Unicode · 65% Romanian · digits + hyphens?
 

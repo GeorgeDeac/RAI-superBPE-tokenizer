@@ -262,8 +262,6 @@ def markdown(index):
         "",
         "![Two artificial substitution tests at six doses for all five tokenizers](noise.svg)",
         "",
-        "[Compare all 28 tokenizers](../leaderboards/noise.md) · [Growth curves](../leaderboards/noise-curves.svg) · [UTF-8 breakdown](../leaderboards/noise-fallback.svg)",
-        "",
         "## Clean Romanian passages",
         "",
         (
@@ -310,6 +308,14 @@ def markdown(index):
             )
     lines += [
         "",
+        "### How does fallback change at other doses?",
+        "",
+        ("The [28-tokenizer comparison](../leaderboards/noise.md#partial-utf-8-tokens) uses the same sites "
+         "for both substitutions. Read the 10% columns against the table above. The other columns show "
+         "whether the pattern holds as we replace more letters."),
+        "",
+        "![Partial UTF-8 rates for Latin letters and emoji across 28 tokenizers](../leaderboards/noise-fallback.svg)",
+        "",
         "## Spelling and spacing",
         "",
         (
@@ -354,6 +360,19 @@ def markdown(index):
                 f"| {label} | {dose}% | {ci(row['token_change_pct'])} | {ci(row['fallback_change_pp'], 5)} |"
             )
     lines += [
+        "",
+        "## How do the same edits affect other tokenizers?",
+        "",
+        ("The curves show net change from each tokenizer’s clean total. Removing diacritics can shorten "
+         "some encodings even when it makes others longer."),
+        "",
+        "![Net token change as more sites are edited across five tests](../leaderboards/noise-curves.svg)",
+        "",
+        ("The next chart counts only increases on individual passages and averages them over the dose range. "
+         "DeepSeek V4.1 Flash had the lowest average increase. SuperBPE B Unicode used the fewest tokens "
+         "across the 7,200 edited passages. [Rankings, paired intervals and decoding checks](../leaderboards/noise.md)"),
+        "",
+        "![Average increase by edit type and total tokens across all edited inputs](../leaderboards/noise.svg)",
         "",
         "## Sampling, edits and uncertainty",
         "",

@@ -28,6 +28,16 @@ python -m benchmarks.public --path out/super --output out/my-fit.json
 
 The [leaderboard guide](../reports/leaderboards/README.md) lists which tokenizers share a workload, where the original RAI observations are verified and how to rerun each comparison. The [67-tokenizer sensitivity ranking](../reports/leaderboards/rewrites.md) reports paired family intervals and a second ranking without the 45 legacy-spelling controls. The wider ranks are descriptive. The original significance tests retain their predefined comparisons.
 
+| To investigate | Comparison | What the figure measures |
+|---|---|---|
+| Wording changes | [67 tokenizers](../reports/leaderboards/rewrites.md) | [Absolute and relative changes](../reports/leaderboards/rewrites.svg) · [Compression frontier](../reports/leaderboards/rewrites-frontier.svg) |
+| Spelling, spacing and Unicode edits | [28 tokenizers](../reports/leaderboards/noise.md) | [Net growth](../reports/leaderboards/noise-curves.svg) · [Average increase](../reports/leaderboards/noise.svg) · [Fallback](../reports/leaderboards/noise-fallback.svg) |
+| Romanian input conventions | [RAI108](../reports/leaderboards/rai108.md) · [Three digits](../reports/leaderboards/numbers.md) | [Stripped prompts](../reports/leaderboards/rai108.svg) · [Single-token numbers](../reports/leaderboards/numbers.svg) |
+| Text type and writing system | [Domain and language results](../reports/leaderboards/domains.md) | [Four held-out domains](../reports/leaderboards/domains.svg) · [204 FLORES subsets](../reports/leaderboards/domains-languages.svg) |
+| Technical vocabulary | [67 tokenizers](../reports/leaderboards/technical.md) | [Target terms and other technical text](../reports/leaderboards/technical.svg) |
+| Prompt processing | [28 tokenizers](../reports/leaderboards/context.md) | [Four prompt lengths](../reports/leaderboards/context.svg) · [Prefix reuse and rollback](../reports/leaderboards/context-cache.svg) |
+| CPU performance | [58 tokenizers](../reports/leaderboards/throughput.md) | [Encoding and decoding on the same 90 documents](../reports/leaderboards/throughput.svg) |
+
 ## Replaying the 67 bilingual configurations
 
 The [parallel guide](parallel.md) covers FLORES-200, WMT16, the document spacing control and the matched vocabulary experiment. The [Romanian leaderboard](../README.md#romanian-leaderboard) ranks all 67 configurations by the original token totals in the [spacing study](../reports/parallel/README.md#repeated-spaces-in-romanian-documents). The report generator checks 58 totals against the public benchmark and uses the same word count across all 67. The statistics command above rebuilds the estimates using archived lengths. Re-encoding translations requires external corpora. The nine extra references have no entries in the 58-row speed and syntax comparisons.

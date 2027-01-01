@@ -4,6 +4,8 @@
 
 The checked-in evaluation set contains **631 distinct synthetic pairs in 122 families**. The labels and answers are draft proposals. No independent human review has been completed here. Use these examples for controlled tests. Their frequency and register mix do not estimate how people write online.
 
+The [67-tokenizer ranking](../../reports/leaderboards/rewrites.md) uses the 450 pairs intended to preserve the answer. It also shows the results without the 45 legacy-spelling controls. The [prefix analysis](../../reports/leaderboards/context.md#replacing-completed-prompts) tracks the effects of those rewrites on unchanged words.
+
 ## Which pairs have an answer?
 
 | Source and relation | Pairs | Families | Scoring rule |

@@ -219,7 +219,12 @@ def diagnostics(data):
     yield table(["Tokenizer", "Word", "Inside", "Sentence", "Colon", "Newline", "Prefix reuse", "Max"], (
         prefix_row(n, r) for n, r in sorted(models.items())
     ))
-    yield "[Compare prefix reuse and rollback across 28 tokenizers](../leaderboards/context.md)"
+    yield (
+        "The left side of the [28-tokenizer comparison](../leaderboards/context.md#prefix-reuse-on-public-text) "
+        "uses the same 2,500 appends. The right side covers a separate test of 450 Romanian rewrites. "
+        "Prefill counts the new IDs after the matching prefix."
+    )
+    yield "![Rollback and prefill on appends and rewrites](../leaderboards/context-cache.svg)"
     yield "## Literal controls and numbers"
     yield (
         f"Every model encoded all {first['literal_controls']} control strings as content and decoded "
@@ -227,7 +232,11 @@ def diagnostics(data):
         "groups produced by each stage-one model. These checks test tokenization only. "
         "The tokenizer never has to predict or calculate a result."
     )
-    yield "[Compare three-digit grouping across 67 tokenizers](../leaderboards/numbers.md)"
+    yield (
+        "The [three-digit comparison](../leaderboards/numbers.md) tests each string from `000` through `999` "
+        "in isolation. It counts how many fit in one token across 67 tokenizers."
+    )
+    yield "![Isolated numbers that fit in a single token and total tokens used](../leaderboards/numbers.svg)"
 
 
 def gate(data):

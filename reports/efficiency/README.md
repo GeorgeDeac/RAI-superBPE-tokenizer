@@ -123,8 +123,6 @@ Documents must fit the largest prompt plus its target. Within each domain, sort 
 
 ![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)
 
-[Compare 28 tokenizers on these prompts](../leaderboards/context.md) · [View lengths and intervals](../leaderboards/context.svg)
-
 Re-encoding the longest prompt texts with SuperBPE B Unicode took **15.07% fewer tokens** than re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width.
 
 | Tokenizer | 256 prompt | 1,024 prompt | 2,048 prompt | 3,968 prompt | Saved at 3,968 |
@@ -145,6 +143,12 @@ Re-encoding the longest prompt texts with SuperBPE B Unicode took **15.07% fewer
 | SuperBPE C · 65% Romanian · standard | 16,409 | 65,704 | 131,493 | 253,518 | +11.26% |
 | BPE 96k · 65% Romanian · digits + hyphens | 17,731 | 71,134 | 142,521 | 276,307 | +3.29% |
 | BPE 96k (released) · 70% Romanian · standard | 18,429 | 73,725 | 147,453 | 285,693 | +0.00% |
+
+### The same prompts across 28 tokenizers
+
+The table above compares each row with released RAI BPE 96k. The chart below instead shows how much SuperBPE B Unicode saves against each row at the longest setting. Salamandra 2B dropped a leading space on some prompts. The [full results](../leaderboards/context.md#four-views-of-each-document) also report averages on prompts that every tokenizer decoded exactly.
+
+![Mean prompt lengths and paired intervals for savings at 3,968 tokens](../leaderboards/context.svg)
 
 ## Evidence and scope
 

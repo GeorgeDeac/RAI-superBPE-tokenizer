@@ -51,6 +51,8 @@ The prefix test shuffles the public documents with seed 77. For each boundary ty
 
 Numeric checks use 500 copy and 500 addition templates from seed 30, including zero-padded digit strings. Every text must round-trip and SuperBPE must preserve stage-one digit grouping. The literal-control check encodes all 128 control strings together as ordinary content.
 
+The [28-tokenizer prefix comparison](../reports/leaderboards/context.md#rollback-rate-by-cut) repeats the same five cuts and also measures the IDs needed after reuse. The separate [three-digit ranking](../reports/leaderboards/numbers.md) counts how many isolated strings from `000` through `999` fit in one token.
+
 ### Curated gate
 
 The gate uses the 3,126 [public documents](../data/public/LICENSE) after package normalization, in Wikipedia, legal, books order. It reads [pinned per-document reference counts](../data/g2/README.md) so external tokenizer files are optional. A model must use at least 20% fewer tokens than **each** of Llama 3 8B, Gemma 3 4B and EuroLLM 9B on the pooled documents. Each domain must preserve diacritics and round-trip exactly. The local check also rejects reserved control IDs in ordinary text. Additional web and English holdouts are outside this curated decision.

@@ -73,6 +73,8 @@ A new space or a combining accent can change earlier tokens. The stream seals ex
 
 Use one stream per request. Pass its delta to `stream.update_cache(delta, cache)` immediately after each append. For a single-request Transformers DynamicCache that stores the full history, this crops stale entries and returns the IDs requiring prefill. Recompute positions and attention masks for the retained length. On another backend, use `keep, ids = stream.cache_update(delta, cached_length)`, then crop the cache yourself. A shorter cache is supported. Sliding-window caches and shared pages require their own eviction or copy-on-write handling. Never retokenize the model’s own output IDs during ordinary generation.
 
+The [append comparison](../reports/leaderboards/context.md#prefix-reuse-on-public-text) measures how often earlier IDs change and how many new IDs the model would process. The [streaming benchmark](benchmarks.md#cpu-and-streaming) measures elapsed time on longer inputs.
+
 ## Structured messages
 
 ```python

@@ -8,8 +8,6 @@ Each row covers 450 synthetic pairs with the same intended answer. Total counts 
 
 ![Compression and stability frontier for all 14 SuperBPE configurations](frontier.svg)
 
-[Compare all 67 tokenizers on both measures](../leaderboards/rewrites.md) · [See the wider frontier](../leaderboards/rewrites-frontier.svg)
-
 A tokenizer is on the frontier when no other tested tokenizer has both a lower or equal total and a lower or equal absolute change, with at least one strict improvement. The percentage is the share of 5,000 resamples in which the tokenizer qualifies among all 23. Ties stay together. This frequency describes stability under template resampling. Deployment traffic may have a different mix.
 
 | Tokenizer | Total | Shorter | Same | Longer | Net | Absolute | P95 | Frontier | In draws |
@@ -37,6 +35,12 @@ A tokenizer is on the frontier when no other tested tokenizer has both a lower o
 | EuroLLM 9B | 17,125 | 160 | 120 | 170 | -0.109 | 1.282 | 4 | — | 0.0% |
 | Llama 3 8B | 19,379 | 268 | 107 | 75 | -1.002 | 1.469 | 3 | — | 0.0% |
 | Qwen 3 8B | 19,949 | 254 | 112 | 84 | -0.896 | 1.420 | 3 | — | 0.0% |
+
+### Does the frontier change with more tokenizers?
+
+The [67-tokenizer comparison](../leaderboards/rewrites.md) uses the same 450 pairs. The same six SuperBPE configurations remain on the frontier. Three share one point. The open square marks Lab Unigram, which lost text on 60 variants and cannot qualify for the frontier.
+
+![Compression and absolute change across all 67 tokenizers](../leaderboards/rewrites-frontier.svg)
 
 ## What changed relative to each tokenizer?
 

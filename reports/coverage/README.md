@@ -16,6 +16,19 @@ G2 helped identify the problem. The [rules](../../training/fit_coverage.py) use 
 
 On the [wider evaluation](domains.md#per-input-checks), no input became longer or gained partial tokens. SuperBPE B Reuse kept the length of all 421,334 inputs. SuperBPE B Unicode shortened 101,515. The emoji probes were unchanged. Many non-Latin scripts still have high fallback. In a separate 1,000-document Romanian Wikipedia check, SuperBPE B and SuperBPE B Reuse each used 674,692 tokens, versus 673,798 for SuperBPE B Unicode. All three decoded the normalized documents exactly.
 
+<details>
+<summary>🌍 &nbsp;<strong>Compare coverage across writing systems</strong> &nbsp;<kbd>15 tokenizers · 204 subsets</kbd></summary>
+
+The chart groups the same FLORES-200 sentences by script. Read down a column to compare tokenizers on identical text. SuperBPE B Unicode used the fewest tokens for Romanian and English in this group. Gemma 4 31B IT used the fewest across all subsets combined.
+
+![Input bytes per token and estimated fallback by writing system](../leaderboards/domains-languages.svg)
+
+The wider test flags tokens that decode in isolation to a replacement character. The RAI study checks actual byte boundaries. [How the measures differ](domains.md#how-do-the-same-four-domains-compare-across-28-tokenizers) · [All script groups and decoding checks](../leaderboards/domains.md#flores-200-across-204-language-and-script-subsets)
+
+</details>
+
+For other workloads, see the [four-domain comparison](../leaderboards/domains.md) and [Latin letter and emoji substitutions](../leaderboards/noise.md#partial-utf-8-tokens).
+
 ## What did the models learn?
 
 ![Two individual training seeds per profile with random and composed embeddings](quality.svg)
@@ -53,7 +66,7 @@ The three rows use the same normalized samples on a Ryzen 9 3900X with six Rayon
 
 The append test extends 512 prompts by 80 characters after 4,096 characters. The resulting IDs matched a full encoding every time. SuperBPE B Reuse has a small extra boundary lookup. These timings do not establish an overall speed advantage for either variant.
 
-[CPU repetitions](runtime.json) · [Streaming](streaming.json) · [Transformers timings](fast-speed.json) · [90-document comparison of 58 tokenizers](../comparison.md#cpu-throughput)
+[CPU repetitions](runtime.json) · [Streaming](streaming.json) · [Transformers timings](fast-speed.json) · [90-document CPU rankings](../leaderboards/throughput.md) · [Prefix reuse on shorter appends](../leaderboards/context.md#prefix-reuse-on-public-text)
 
 The CUDA test used three seeds each at 150M, 500M and 1B on an RTX 3090. All three tokenizers fit the test’s 98,304 padded rows. We divided the same measured token throughput by the public tokens per word for each profile. At 150M and batch one, 58.9 tokens/s projects to 42.07 words/s for SuperBPE B and SuperBPE B Reuse, and 42.10 for SuperBPE B Unicode. These projections describe the small change in input length. They cannot establish a serving speedup.
 

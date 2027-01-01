@@ -114,11 +114,20 @@ def extended(rows, models):
                 table(["Tokenizer", "Wiki", "Books", "Legal", "Collapsed", "Active", "Triples", "UD tokens"],
                       [[display_name(k), *[f"{v[t]:,}" for t in (*DOMAINS, "collapsed", "active", "triples", "syntax")]]
                        for k, v in rows.items()]),
+                "### Which tokenizers keep three digits together?",
+                ("The [67-tokenizer ranking](leaderboards/numbers.md) extends the Triples column above. "
+                 "Fifteen tokenizers kept every number in one token. All 67 decoded all 1,000 strings exactly."),
+                "![Single-token triples and total IDs for isolated three-digit strings](leaderboards/numbers.svg)",
                 "## RAI108 and Romanian spelling",
                 """The first two columns compare 108 passage and question pairs before and after removing diacritics. G2 stripped shows the percent change on a different 24-paragraph sample. Cedilla gives exact ID agreement for the G2 legacy spellings. [RAI108 counts](rai108.json) · [G2 details](linguistic/g2.md#spelling)""",
                 table(["Tokenizer", "RAI108", "Stripped", "G2 stripped", "Cedilla", "Clitics", "Inflections"],
                       [[display_name(k), v["rai108"], v["plain108"], f"{v['stripped']:+.2f}%", f"{v['cedilla']:.1f}%",
                         f"{v['clitics']:.2f}", f"{v['inflections']:.2f}"] for k, v in rows.items()]),
+                "### Which tokenizers change least when diacritics disappear?",
+                ("The [67-tokenizer RAI108 ranking](leaderboards/rai108.md) orders rows by stripped length. "
+                 "The last column counts both increases and decreases, so changes on different prompts "
+                 "cannot cancel. It covers the 108 questions and passages only."),
+                "![Original and stripped lengths with mean absolute change per prompt](leaderboards/rai108.svg)",
                 "## Paired savings for the default SuperBPE B Unicode",
                 f"""The candidate is **{display_name(DEFAULT)}**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.""",
                 table(["Reference tokenizer", "Saved", "95% interval", "Shorter", "Tie", "Longer"],
@@ -126,7 +135,6 @@ def extended(rows, models):
                         p["shorter"], p["same"], p["longer"]]
                        for k, p in ((n, v["default_vs_row"]) for n, v in rows.items())]),
                 "## CPU throughput",
-                "[View both speed rankings with the CPU chart](leaderboards/throughput.md)",
                 (f"Decimal MB/s of original UTF-8 input. The mixed batch contains {sum(speed['documents'].values())} "
                  f"documents ({speed['source_bytes']:,} bytes). Each configuration used a fresh tokenizer, a warm-up "
                  f"and {speed['repeats']} repetitions in each direction with {speed['workers']} Rayon workers. "
@@ -137,6 +145,9 @@ def extended(rows, models):
                       [[display_name(k), v["backend"], f"{v['encode_MBps']:.2f}", f"{v['decode_MBps']:.2f}",
                         v["roundtrip_failures"]] for k, v in sorted(
                             speed["models"].items(), key=lambda p:-p[1]["encode_MBps"])]),
+                ("The chart shows selected rows from the same run in encoding order. "
+                 "See [both speed rankings](leaderboards/throughput.md) for all 58 tokenizers."),
+                "![Batch encoding and per-document decoding on 90 Romanian documents](leaderboards/throughput.svg)",
                 "[G2 and UD breakdown](linguistic/README.md) · [Raw public evidence](public.json) · [All joined metrics](metrics.json)"]
     return "\n\n".join(contents)
 
@@ -262,15 +273,24 @@ def experiments():
     parts = ["# SuperBPE experiment record", COMPARISON,
              """The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.""",
              table(["Tokenizer", "Public", "Web", "English", "Code", "Maths", "RAI108", "Stripped"], matrix),
+             ("Compare the same inputs across more tokenizers in the [four-domain study](leaderboards/domains.md) "
+              "and the [RAI108 spelling study](leaderboards/rai108.md)."),
              "## What stage two changes",
              """Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.""",
              table(["Tokenizer", "Saved", "95% interval (%)", "Longer", "Triples", "Changed / 500", "Tail used", "Phrase share"], effects),
+             ("[Three-digit grouping across 67 tokenizers](leaderboards/numbers.md) · "
+              "[Rollback by append position across 28 tokenizers](leaderboards/context.md#rollback-rate-by-cut)"),
              "## CPU and cache behavior",
              "The latest [eight-domain timings](coverage/runtime.json) compare all three SuperBPE B profiles on the same input.",
              "![CPU encoding by profile and implementation](figures/runtime.svg)",
              "### Original 96k timing study",
              """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Prefix reuse comes from a separate 14,633-word-continuation test. These are CPU operations.""",
              table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Prefix reuse"], timing),
+             "### CPU speed across 58 tokenizers",
+             ("The [broader CPU comparison](leaderboards/throughput.md) uses a separate batch of 90 Romanian "
+              "documents. Compare speeds within that batch. The [prefix study](leaderboards/context.md) "
+              "measures how many IDs can be reused after a change."),
+             "![Encoding and decoding speed on the same 90 documents](leaderboards/throughput.svg)",
              "## Language-model screen",
              """The chart and table rank 26 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fourteen green rows use SuperBPE with random embeddings. The eight orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
              "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",

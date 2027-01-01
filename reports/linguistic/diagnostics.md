@@ -86,10 +86,14 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | BPE 96k · 70% Romanian · digits | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.93% | 4 |
 | BPE 96k · 70% Romanian · hyphens | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.98% | 4 |
 
-[Compare prefix reuse and rollback across 28 tokenizers](../leaderboards/context.md)
+The left side of the [28-tokenizer comparison](../leaderboards/context.md#prefix-reuse-on-public-text) uses the same 2,500 appends. The right side covers a separate test of 450 Romanian rewrites. Prefill counts the new IDs after the matching prefix.
+
+![Rollback and prefill on appends and rewrites](../leaderboards/context-cache.svg)
 
 ## Literal controls and numbers
 
 Every model encoded all 128 control strings as content and decoded 1,000 numeric templates exactly. SuperBPE also preserved the digit groups produced by each stage-one model. These checks test tokenization only. The tokenizer never has to predict or calculate a result.
 
-[Compare three-digit grouping across 67 tokenizers](../leaderboards/numbers.md)
+The [three-digit comparison](../leaderboards/numbers.md) tests each string from `000` through `999` in isolation. It counts how many fit in one token across 67 tokenizers.
+
+![Isolated numbers that fit in a single token and total tokens used](../leaderboards/numbers.svg)

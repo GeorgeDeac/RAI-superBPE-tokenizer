@@ -324,7 +324,6 @@ def context_sections(table, stats, prompts):
         ),
         "### How much space would the same prompts need?",
         "![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)",
-        "[Compare 28 tokenizers on these prompts](../leaderboards/context.md) · [View lengths and intervals](../leaderboards/context.svg)",
         (
             f"Re-encoding the longest prompt texts with SuperBPE B Unicode took **{saved:.2f}% fewer tokens** than "
             "re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that "
@@ -338,6 +337,14 @@ def context_sections(table, stats, prompts):
                 for k, ns in sorted(totals.items(), key=lambda p: p[1][-1])
             ],
         ),
+        "### The same prompts across 28 tokenizers",
+        (
+            "The table above compares each row with released RAI BPE 96k. The chart below instead shows how "
+            "much SuperBPE B Unicode saves against each row at the longest setting. Salamandra 2B dropped a "
+            "leading space on some prompts. The [full results](../leaderboards/context.md#four-views-of-each-document) "
+            "also report averages on prompts that every tokenizer decoded exactly."
+        ),
+        "![Mean prompt lengths and paired intervals for savings at 3,968 tokens](../leaderboards/context.svg)",
     ]
 
 
