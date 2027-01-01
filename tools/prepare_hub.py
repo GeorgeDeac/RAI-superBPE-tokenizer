@@ -113,6 +113,12 @@ def render_assets(dest):
             "compression-loss", "prompt-savings", "rai-context"
         )},
         "byte-coverage": "coverage/g2",
+        "flores-plus": "flores-plus/translation",
+        "flores-overhead": "flores-plus/overhead",
+        "romanian-pairs": "romanian-pairs/overhead",
+        "romanian-savings": "romanian-pairs/savings",
+        "domain-bpb": "domain/bpb",
+        "g4-answers": "g4/answers",
     }.items():
         svg = (ROOT / "reports" / (source + ".svg")).read_text(encoding="utf-8")
         (dest / (name + ".png")).write_bytes(svg_to_bytes(svg_string=svg, width=2080))

@@ -166,3 +166,17 @@ def test_spelling_and_readme_tables_follow_stored_scores():
             tie = " (tie)" if sum(x["fr_rank"] == r["fr_rank"] for x in rows) > 1 else ""
             assert (f"| {r['vocab']:,} | {r['macro_fallback_pct']:.4f}% | {r['fallback_rank']} | "
                     f"{r['fr_rank']}{tie} | {result['split_characters']:,} | {r['normalised']:,} |") in main
+
+
+def test_registered_replay_preserves_all_measurements():
+    from benchmarks import g2_registered as replay
+
+    record = read(REPORT / "registered.json")
+    assert record["documents"] == 3806 and record["corpus"] == MANIFEST
+    assert (record["registry"], record["commit"]) == (replay.REGISTRY, replay.COMMIT)
+    names = {row["tokenizer"].removeprefix("local-") for row in records("summary.csv")}
+    assert len(names) == 56 and names == record["measurement_hashes"].keys()
+    assert all(len(value) == 64 for value in record["measurement_hashes"].values())
+    example = {"tokenizer": "local-test", "tokens": {"normalised": [1, 2]}, "partial_tokens": {}}
+    assert replay.digest(example) == replay.digest(example | {"tokenizer": "test", "computed_at": "later"})
+    assert replay.digest(example) != replay.digest(example | {"partial_tokens": {"normalised": {"0": 1}}})

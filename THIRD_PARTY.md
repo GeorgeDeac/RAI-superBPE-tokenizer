@@ -52,6 +52,13 @@ The [parallel lock](data/parallel.json) gives the exact input URLs, digests and 
 | DeepSeek V4.1 Flash | `deepseek` | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) |
 | Kimi K3.1 Pro | `kimi` | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), ranks and statically parsed pattern |
 
+## Shared evaluation inputs
+
+- [FLORES+ replay](docs/flores-plus.md) records the source revisions and terms for the public bake-off comparison and the locally matched devtest texts. We publish counts and statistics. The EuroLLM-9B tokenizer file and sentence texts are excluded.
+- [Romanian register pairs](data/romanian_pairs/README.md) documents the 631 synthetic pairs, external pilot and Inference Lab export. The 26 upstream pairs are fetched separately from [PR #4](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/4).
+- The [technical pilot notice](data/domain/NOTICE) credits the Apache-2.0 bake-off templates, terms, evaluation sentences and adaptation scripts. The [domain experiment](docs/domain.md) documents the Wikipedia and corpus inputs. Rebuild them locally under the source terms.
+- [G4 sources and method](docs/g4.md) identify the upstream pairs and archived scores used for validation. No upstream G4 prompts, generated text, base model weights or adapted model weights are distributed here.
+
 ## Software and research
 
 The core package uses [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers). Optional dependencies include tiktoken, NumPy, Cython, PyTorch, Transformers, Safetensors, pytest and Hypothesis. See [pyproject.toml](pyproject.toml). Dependency binaries are installed separately.

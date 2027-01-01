@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="423" viewBox="0 0 1040 423" role="img" aria-labelledby="title caption">
+<title id="title">Seven extra terms increased technical bits per byte</title><desc id="caption">Mean after continuation across seeds 12 and 42. Lower is better. Both B arms use transferred embeddings.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162e44">Seven extra terms increased technical bits per byte</text>
+<text x="32" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#4a6074">Mean after continuation across seeds 12 and 42. Lower is better. Both B arms use transferred embeddings.</text>
+<text x="200" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">Technical · 12 sentences</text>
+<path d="M200 146v182" stroke="#d7e1e9"/>
+<text x="200" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">0</text>
+<path d="M276 146v182" stroke="#d7e1e9"/>
+<text x="276" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">0.5</text>
+<path d="M352 146v182" stroke="#d7e1e9"/>
+<text x="352" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">1</text>
+<path d="M428 146v182" stroke="#d7e1e9"/>
+<text x="428" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">1.5</text>
+<path d="M504 146v182" stroke="#d7e1e9"/>
+<text x="504" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">2</text>
+<text x="32" y="169" text-anchor="start" font-size="17" font-weight="700" fill="#006c68">Rai BPE</text>
+<rect x="200" y="149" width="183.80" height="26" fill="#006c68"/>
+<text x="393.7959323922968" y="169" text-anchor="start" font-size="16" font-weight="700" fill="#006c68">1.2092</text>
+<text x="32" y="213" text-anchor="start" font-size="17" font-weight="700" fill="#ac4325">Rai BPE + 7</text>
+<rect x="200" y="193" width="213.70" height="26" fill="#ac4325"/>
+<text x="423.6992363968054" y="213" text-anchor="start" font-size="16" font-weight="700" fill="#ac4325">1.4059</text>
+<text x="32" y="269" text-anchor="start" font-size="17" font-weight="700" fill="#006c68">B Unicode</text>
+<rect x="200" y="249" width="218.52" height="26" fill="#006c68"/>
+<text x="428.52276070843436" y="269" text-anchor="start" font-size="16" font-weight="700" fill="#006c68">1.4376</text>
+<text x="32" y="313" text-anchor="start" font-size="17" font-weight="700" fill="#ac4325">B Domain + 7</text>
+<rect x="200" y="293" width="258.14" height="26" fill="#ac4325"/>
+<text x="468.13676960402375" y="313" text-anchor="start" font-size="16" font-weight="700" fill="#ac4325">1.6983</text>
+<text x="620" y="123" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">General · 240 excerpts</text>
+<path d="M620 146v182" stroke="#d7e1e9"/>
+<text x="620" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">0</text>
+<path d="M696 146v182" stroke="#d7e1e9"/>
+<text x="696" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">0.5</text>
+<path d="M772 146v182" stroke="#d7e1e9"/>
+<text x="772" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">1</text>
+<path d="M848 146v182" stroke="#d7e1e9"/>
+<text x="848" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">1.5</text>
+<path d="M924 146v182" stroke="#d7e1e9"/>
+<text x="924" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#4a6074">2</text>
+<rect x="620" y="149" width="232.57" height="26" fill="#006c68"/>
+<text x="862.5652726649321" y="169" text-anchor="start" font-size="16" font-weight="700" fill="#006c68">1.5300</text>
+<rect x="620" y="193" width="232.33" height="26" fill="#ac4325"/>
+<text x="862.3250035719925" y="213" text-anchor="start" font-size="16" font-weight="700" fill="#ac4325">1.5285</text>
+<rect x="620" y="249" width="305.29" height="26" fill="#006c68"/>
+<text x="935.2866258052104" y="269" text-anchor="start" font-size="16" font-weight="700" fill="#006c68">2.0085</text>
+<rect x="620" y="293" width="306.48" height="26" fill="#ac4325"/>
+<text x="936.4754132911762" y="313" text-anchor="start" font-size="16" font-weight="700" fill="#ac4325">2.0163</text>
+<text x="32" y="397" text-anchor="start" font-size="16" font-weight="400" fill="#4a6074">Each model used the same original text, 240 updates and 245,760 padded positions per seed.</text>
+</g></svg>

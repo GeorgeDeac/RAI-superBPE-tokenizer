@@ -1,0 +1,1330 @@
+{
+  "torch": "2.8.0+cu126",
+  "transformers": "5.27.1",
+  "tokenizers": "0.23.3",
+  "device": "NVIDIA GeForce RTX 3090",
+  "cuda": "12.6",
+  "hashes": {
+    "train.jsonl": "dfa8d6938617eeceb99251693891c5ac4d9f137671c16e175944c217a19ca448",
+    "eval.jsonl": "486777466c84fffaf924d3353509c31ba48e0f56974ee48fc251692b76c04b18",
+    "terms.json": "c03387bc6459c051904be7d8fbfe8ae23bb16cee2c35965f268a79b74457c1ab",
+    "holdout.json": "eaebdb860e4d4403d50dda3a040e0e965241f17b70697c325d49d9a363094c17",
+    "model.safetensors": "c945b45443bcb005807c3696cd3a5eb93f6bf4ecaa54282ad9cee8dfd35dde7e",
+    "tokenizer.json": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+    "config.json": "37c6352de9a953c356489ca520b4bbd946952a2eec2b4b0269fe234164587404"
+  },
+  "config": {
+    "steps": 240,
+    "batch": 8,
+    "context": 128,
+    "lr": 2e-05,
+    "seeds": [
+      12,
+      42
+    ],
+    "dtype": "bf16 autocast / fp32 master",
+    "optimizer": "AdamW fused",
+    "loss": "sum nll / padded positions",
+    "weight_decay": 0.01,
+    "clip_norm": 1.0
+  },
+  "composition": {
+    "convertizorul": [
+      715,
+      4492,
+      217,
+      932
+    ],
+    "traductorul": [
+      1600,
+      2970,
+      932
+    ],
+    "termocuplul": [
+      7959,
+      37841,
+      1192
+    ],
+    "electroventilul": [
+      79783,
+      1368,
+      10297
+    ],
+    "debitmetrul": [
+      445,
+      2029,
+      517,
+      29990
+    ],
+    "accelerometrul": [
+      463,
+      7399,
+      8610,
+      29990
+    ],
+    "excentricitatea": [
+      966,
+      78182,
+      859
+    ]
+  },
+  "transfer": {
+    "copied": 72278,
+    "retokenized": 24185,
+    "byte_fallback": 49,
+    "mapping_sha256": "4e70e20d1356a206c86f3024c26b43a0fd14aa3930e37e08c7c1334b28f27983"
+  },
+  "capacity": 96519,
+  "domain_composition": {
+    "convertizorul": [
+      798,
+      644,
+      6791,
+      965
+    ],
+    "traductorul": [
+      2290,
+      11319,
+      965
+    ],
+    "termocuplul": [
+      6882,
+      40995,
+      2616
+    ],
+    "electroventilul": [
+      6219,
+      424,
+      735,
+      30559
+    ],
+    "debitmetrul": [
+      459,
+      2642,
+      6824,
+      1080
+    ],
+    "accelerometrul": [
+      438,
+      3635,
+      68559,
+      1080
+    ],
+    "excentricitatea": [
+      1092,
+      44422,
+      850
+    ]
+  },
+  "runs": [
+    {
+      "seed": 12,
+      "arm": "rai",
+      "active_rows": 96000,
+      "parameters": 240421888,
+      "train_bytes": 195583,
+      "train_tokens": 50200,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "17c1c6087cd253b67603a1c7aa62299753c81f297749bdc6a64e5b5e2d72e658",
+      "train_bpb": 0.7222774772063107,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7787.160827636719,
+          "bpb": 2.0249636461132465
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6554.586212158203,
+          "bpb": 1.7183843400617507
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 6428.010055541992,
+          "bpb": 1.7279035270942469
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4933.136341094971,
+          "bpb": 1.2793477144215064
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 6492.43985748291,
+          "bpb": 1.7186441808551272
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 32195.333293914795,
+          "bpb": 1.6932684802923048
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 166,
+          "nll_nats": 945.2138671875,
+          "bpb": 1.6195431814381065
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 179,
+          "nll_nats": 1128.3827362060547,
+          "bpb": 1.8863408780407818
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 987.1591796875,
+          "bpb": 1.6483445059064505
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7507.139007568359,
+          "bpb": 1.9521471192290858
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6267.004806518555,
+          "bpb": 1.6429905061950965
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 5735.935935974121,
+          "bpb": 1.5418681441562623
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4531.164793014526,
+          "bpb": 1.1751013798908365
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 5025.90852355957,
+          "bpb": 1.3304317986974246
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 29067.153066635132,
+          "bpb": 1.5287462207719344
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 166,
+          "nll_nats": 715.4230194091797,
+          "bpb": 1.2258162021845989
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 179,
+          "nll_nats": 840.0671691894531,
+          "bpb": 1.4043577508728318
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 853.8751220703125,
+          "bpb": 1.4257886622098357
+        }
+      },
+      "elapsed_seconds": 50.06
+    },
+    {
+      "seed": 12,
+      "arm": "plus7",
+      "active_rows": 96007,
+      "parameters": 240421888,
+      "train_bytes": 195583,
+      "train_tokens": 49684,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "17c1c6087cd253b67603a1c7aa62299753c81f297749bdc6a64e5b5e2d72e658",
+      "train_bpb": 0.727985213199271,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7787.192077636719,
+          "bpb": 2.024971772324499
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6554.586273193359,
+          "bpb": 1.718384356063044
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 6428.010055541992,
+          "bpb": 1.7279035270942469
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4933.136341094971,
+          "bpb": 1.2793477144215064
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 6492.580726623535,
+          "bpb": 1.7186814709855114
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 32195.505474090576,
+          "bpb": 1.6932775358675933
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 152,
+          "nll_nats": 1105.36328125,
+          "bpb": 1.893945515724617
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 167,
+          "nll_nats": 1274.2935791015625,
+          "bpb": 2.1302630674466654
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 987.1591796875,
+          "bpb": 1.6483445059064505
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7484.486663818359,
+          "bpb": 1.9462566318475722
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6309.118743896484,
+          "bpb": 1.6540313145918706
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 5676.58553314209,
+          "bpb": 1.5259142533717396
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4583.183080673218,
+          "bpb": 1.1885916775073617
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 4999.557807922363,
+          "bpb": 1.3234563772710624
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 29052.931829452515,
+          "bpb": 1.5279982747124154
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 152,
+          "nll_nats": 825.2564086914062,
+          "bpb": 1.414006328124617
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 167,
+          "nll_nats": 929.3543701171875,
+          "bpb": 1.5536210208534795
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 857.8878173828125,
+          "bpb": 1.4324890043718057
+        }
+      },
+      "elapsed_seconds": 44.64
+    },
+    {
+      "seed": 12,
+      "arm": "unicode",
+      "active_rows": 96512,
+      "parameters": 240421888,
+      "train_bytes": 195583,
+      "train_tokens": 40402,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "17c1c6087cd253b67603a1c7aa62299753c81f297749bdc6a64e5b5e2d72e658",
+      "train_bpb": 1.017965934706248,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 10420.287841796875,
+          "bpb": 2.7096787299920533
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 9520.179138183594,
+          "bpb": 2.495859573147744
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 8920.588729858398,
+          "bpb": 2.397929778717475
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 7453.643310546875,
+          "bpb": 1.933009930016389
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 9416.091918945312,
+          "bpb": 2.492577819452669
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 45730.790939331055,
+          "bpb": 2.405146925161418
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 150,
+          "nll_nats": 1314.736328125,
+          "bpb": 2.2526883380789817
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 169,
+          "nll_nats": 1558.18359375,
+          "bpb": 2.6048479067180397
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1317.4796142578125,
+          "bpb": 2.1999089189375582
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 9283.915924072266,
+          "bpb": 2.4141779855243577
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 8685.754821777344,
+          "bpb": 2.2771025636481146
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 7234.212783813477,
+          "bpb": 1.9446176463467943
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 6491.669204711914,
+          "bpb": 1.683533878973482
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 6427.961128234863,
+          "bpb": 1.7015757142626537
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 38123.51386260986,
+          "bpb": 2.005052837696362
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 150,
+          "nll_nats": 839.9312973022461,
+          "bpb": 1.439150495612095
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 169,
+          "nll_nats": 1023.4864807128906,
+          "bpb": 1.7109836270467962
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1040.4918212890625,
+          "bpb": 1.7373986003000648
+        }
+      },
+      "elapsed_seconds": 44.38
+    },
+    {
+      "seed": 12,
+      "arm": "domain",
+      "active_rows": 96519,
+      "parameters": 240421888,
+      "train_bytes": 195583,
+      "train_tokens": 39656,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "17c1c6087cd253b67603a1c7aa62299753c81f297749bdc6a64e5b5e2d72e658",
+      "train_bpb": 1.0362232548151034,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 10420.287841796875,
+          "bpb": 2.7096787299920533
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 9520.272888183594,
+          "bpb": 2.495884151134312
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 8920.588729858398,
+          "bpb": 2.397929778717475
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 7453.643310546875,
+          "bpb": 1.933009930016389
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 9416.11148071289,
+          "bpb": 2.492582997739839
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 45730.90425109863,
+          "bpb": 2.4051528846351946
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 128,
+          "nll_nats": 1308.046875,
+          "bpb": 2.2412265318441875
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 154,
+          "nll_nats": 1605.14453125,
+          "bpb": 2.683353482206738
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1317.4796142578125,
+          "bpb": 2.1999089189375582
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 9338.114776611328,
+          "bpb": 2.428271787936034
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 8783.772216796875,
+          "bpb": 2.3027993126423967
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 7296.1422119140625,
+          "bpb": 1.961264800959391
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 6513.681663513184,
+          "bpb": 1.6892425370986597
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 6488.6787033081055,
+          "bpb": 1.7176485481072354
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 38420.389572143555,
+          "bpb": 2.020666600005598
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 128,
+          "nll_nats": 993.474609375,
+          "bpb": 1.7022338387107039
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 154,
+          "nll_nats": 1146.68359375,
+          "bpb": 1.91693480205314
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1042.7105712890625,
+          "bpb": 1.7411034378254957
+        }
+      },
+      "elapsed_seconds": 47.97
+    },
+    {
+      "seed": 42,
+      "arm": "rai",
+      "active_rows": 96000,
+      "parameters": 240421888,
+      "train_bytes": 196748,
+      "train_tokens": 50526,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "38ab909d098c3ec489bba4c1d6699b39779eea23c5c3b433297d2a6ade0b8b20",
+      "train_bpb": 0.7176665413099964,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7787.160827636719,
+          "bpb": 2.0249636461132465
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6554.586212158203,
+          "bpb": 1.7183843400617507
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 6428.010055541992,
+          "bpb": 1.7279035270942469
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4933.136341094971,
+          "bpb": 1.2793477144215064
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 6492.43985748291,
+          "bpb": 1.7186441808551272
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 32195.333293914795,
+          "bpb": 1.6932684802923048
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 166,
+          "nll_nats": 945.2138671875,
+          "bpb": 1.6195431814381065
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 179,
+          "nll_nats": 1128.3827362060547,
+          "bpb": 1.8863408780407818
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 987.1591796875,
+          "bpb": 1.6483445059064505
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7518.578689575195,
+          "bpb": 1.9551218799537808
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6325.809814453125,
+          "bpb": 1.6584071322766232
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 5681.165267944336,
+          "bpb": 1.5271453248619178
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4607.877708435059,
+          "bpb": 1.1949959228801115
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 4982.718719482422,
+          "bpb": 1.3189988232553937
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 29116.150199890137,
+          "bpb": 1.5313231563982248
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 166,
+          "nll_nats": 696.0086441040039,
+          "bpb": 1.1925513292929903
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 179,
+          "nll_nats": 837.3501434326172,
+          "bpb": 1.3998156424309376
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 847.6794738769531,
+          "bpb": 1.415443256048201
+        }
+      },
+      "elapsed_seconds": 40.94
+    },
+    {
+      "seed": 42,
+      "arm": "plus7",
+      "active_rows": 96007,
+      "parameters": 240421888,
+      "train_bytes": 196748,
+      "train_tokens": 50023,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "38ab909d098c3ec489bba4c1d6699b39779eea23c5c3b433297d2a6ade0b8b20",
+      "train_bpb": 0.71931476468617,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7787.192077636719,
+          "bpb": 2.024971772324499
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6554.586273193359,
+          "bpb": 1.718384356063044
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 6428.010055541992,
+          "bpb": 1.7279035270942469
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4933.136341094971,
+          "bpb": 1.2793477144215064
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 6492.580726623535,
+          "bpb": 1.7186814709855114
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 32195.505474090576,
+          "bpb": 1.6932775358675933
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 152,
+          "nll_nats": 1105.36328125,
+          "bpb": 1.893945515724617
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 167,
+          "nll_nats": 1274.2935791015625,
+          "bpb": 2.1302630674466654
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 987.1591796875,
+          "bpb": 1.6483445059064505
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1352,
+          "nll_nats": 7511.642181396484,
+          "bpb": 1.9533181189677478
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1417,
+          "nll_nats": 6292.938735961914,
+          "bpb": 1.6497894797365646
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1390,
+          "nll_nats": 5664.729293823242,
+          "bpb": 1.5227271958593687
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 1210,
+          "nll_nats": 4592.778465270996,
+          "bpb": 1.191080121471884
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1536,
+          "nll_nats": 5008.1721115112305,
+          "bpb": 1.325736709944158
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 6905,
+          "nll_nats": 29070.260787963867,
+          "bpb": 1.528909667024329
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 152,
+          "nll_nats": 815.8129272460938,
+          "bpb": 1.3978257297280858
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 167,
+          "nll_nats": 928.0779724121094,
+          "bpb": 1.5514872402748952
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 161,
+          "nll_nats": 855.98779296875,
+          "bpb": 1.4293163703443337
+        }
+      },
+      "elapsed_seconds": 42.94
+    },
+    {
+      "seed": 42,
+      "arm": "unicode",
+      "active_rows": 96512,
+      "parameters": 240421888,
+      "train_bytes": 196748,
+      "train_tokens": 40753,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "38ab909d098c3ec489bba4c1d6699b39779eea23c5c3b433297d2a6ade0b8b20",
+      "train_bpb": 1.0336521027906105,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 10420.287841796875,
+          "bpb": 2.7096787299920533
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 9520.179138183594,
+          "bpb": 2.495859573147744
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 8920.588729858398,
+          "bpb": 2.397929778717475
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 7453.643310546875,
+          "bpb": 1.933009930016389
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 9416.091918945312,
+          "bpb": 2.492577819452669
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 45730.790939331055,
+          "bpb": 2.405146925161418
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 150,
+          "nll_nats": 1314.736328125,
+          "bpb": 2.2526883380789817
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 169,
+          "nll_nats": 1558.18359375,
+          "bpb": 2.6048479067180397
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1317.4796142578125,
+          "bpb": 2.1999089189375582
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 9361.044616699219,
+          "bpb": 2.4342344351211773
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 8639.324035644531,
+          "bpb": 2.2649300277770656
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 7276.954650878906,
+          "bpb": 1.9561070220974244
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 6429.256484985352,
+          "bpb": 1.6673479143432635
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 6546.676315307617,
+          "bpb": 1.7330013677797305
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 38253.256103515625,
+          "bpb": 2.0118764492143004
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 150,
+          "nll_nats": 838.1795272827148,
+          "bpb": 1.4361489873936204
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 169,
+          "nll_nats": 1006.03564453125,
+          "bpb": 1.6818107014168788
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1015.9459228515625,
+          "bpb": 1.696412204524665
+        }
+      },
+      "elapsed_seconds": 41.22
+    },
+    {
+      "seed": 42,
+      "arm": "domain",
+      "active_rows": 96519,
+      "parameters": 240421888,
+      "train_bytes": 196748,
+      "train_tokens": 40009,
+      "padded_positions": 245760,
+      "train_rows": 1920,
+      "order_sha256": "38ab909d098c3ec489bba4c1d6699b39779eea23c5c3b433297d2a6ade0b8b20",
+      "train_bpb": 1.0357643977994198,
+      "before": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 10420.287841796875,
+          "bpb": 2.7096787299920533
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 9520.272888183594,
+          "bpb": 2.495884151134312
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 8920.588729858398,
+          "bpb": 2.397929778717475
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 7453.643310546875,
+          "bpb": 1.933009930016389
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 9416.11148071289,
+          "bpb": 2.492582997739839
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 45730.90425109863,
+          "bpb": 2.4051528846351946
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 128,
+          "nll_nats": 1308.046875,
+          "bpb": 2.2412265318441875
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 154,
+          "nll_nats": 1605.14453125,
+          "bpb": 2.683353482206738
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1317.4796142578125,
+          "bpb": 2.1999089189375582
+        }
+      },
+      "after": {
+        "books": {
+          "rows": 48,
+          "bytes": 5548,
+          "tokens": 1217,
+          "nll_nats": 9353.98193359375,
+          "bpb": 2.4323978637636374
+        },
+        "forums": {
+          "rows": 48,
+          "bytes": 5503,
+          "tokens": 1140,
+          "nll_nats": 8647.163024902344,
+          "bpb": 2.266985137885702
+        },
+        "legal": {
+          "rows": 48,
+          "bytes": 5367,
+          "tokens": 1293,
+          "nll_nats": 7246.454513549805,
+          "bpb": 1.9479083269472237
+        },
+        "news": {
+          "rows": 48,
+          "bytes": 5563,
+          "tokens": 950,
+          "nll_nats": 6465.556968688965,
+          "bpb": 1.6767619944836687
+        },
+        "wiki": {
+          "rows": 48,
+          "bytes": 5450,
+          "tokens": 1221,
+          "nll_nats": 6540.635437011719,
+          "bpb": 1.7314022585760411
+        },
+        "general": {
+          "rows": 240,
+          "bytes": 27431,
+          "tokens": 5821,
+          "nll_nats": 38253.79187774658,
+          "bpb": 2.0119046275098795
+        },
+        "technical": {
+          "rows": 12,
+          "bytes": 842,
+          "tokens": 128,
+          "nll_nats": 988.845703125,
+          "bpb": 1.6943026034475033
+        },
+        "new_context": {
+          "rows": 14,
+          "bytes": 863,
+          "tokens": 154,
+          "nll_nats": 1162.7421875,
+          "bpb": 1.9437802870667849
+        },
+        "other_technical": {
+          "rows": 14,
+          "bytes": 864,
+          "tokens": 155,
+          "nll_nats": 1025.4429931640625,
+          "bpb": 1.712270278879778
+        }
+      },
+      "elapsed_seconds": 41.64
+    }
+  ],
+  "untouched": {
+    "books": {
+      "rows": 48,
+      "bytes": 5548,
+      "tokens": 1352,
+      "nll_nats": 7787.160827636719,
+      "bpb": 2.0249636461132465
+    },
+    "forums": {
+      "rows": 48,
+      "bytes": 5503,
+      "tokens": 1417,
+      "nll_nats": 6554.586181640625,
+      "bpb": 1.718384332061104
+    },
+    "legal": {
+      "rows": 48,
+      "bytes": 5367,
+      "tokens": 1390,
+      "nll_nats": 6428.010055541992,
+      "bpb": 1.7279035270942469
+    },
+    "news": {
+      "rows": 48,
+      "bytes": 5563,
+      "tokens": 1210,
+      "nll_nats": 4933.136341094971,
+      "bpb": 1.2793477144215064
+    },
+    "wiki": {
+      "rows": 48,
+      "bytes": 5450,
+      "tokens": 1536,
+      "nll_nats": 6492.43985748291,
+      "bpb": 1.7186441808551272
+    },
+    "general": {
+      "rows": 240,
+      "bytes": 27431,
+      "tokens": 6905,
+      "nll_nats": 32195.333263397217,
+      "bpb": 1.6932684786872756
+    },
+    "technical": {
+      "rows": 12,
+      "bytes": 842,
+      "tokens": 166,
+      "nll_nats": 945.2138671875,
+      "bpb": 1.6195431814381065
+    },
+    "new_context": {
+      "rows": 14,
+      "bytes": 863,
+      "tokens": 179,
+      "nll_nats": 1128.3827362060547,
+      "bpb": 1.8863408780407818
+    },
+    "other_technical": {
+      "rows": 14,
+      "bytes": 864,
+      "tokens": 161,
+      "nll_nats": 987.1591796875,
+      "bpb": 1.6483445059064505
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="448" viewBox="0 0 1040 448" role="img" aria-labelledby="title caption">
+<title id="title">Broader text saw less than 0.4% token savings</title><desc id="caption">Fewer tokens than B Unicode on held-out documents. Each match replaces at least two complete B Unicode pieces.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="32" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162e44">Broader text saw less than 0.4% token savings</text>
+<text x="32" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#4a6074">Fewer tokens than B Unicode on held-out documents. Each match replaces at least two complete B Unicode pieces.</text>
+<text x="32" y="125" text-anchor="start" font-size="16" font-weight="700" fill="#4a6074">Added IDs</text>
+<text x="32" y="172" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">256</text>
+<text x="32" y="223" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">512</text>
+<text x="32" y="274" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">1,024</text>
+<text x="32" y="325" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">2,048</text>
+<text x="32" y="376" text-anchor="start" font-size="18" font-weight="700" fill="#162e44">4,096</text>
+<text x="170" y="125" text-anchor="start" font-size="17" font-weight="700" fill="#162e44">Romanian web</text>
+<rect x="170" y="152" width="122" height="24" fill="#eef3f6"/>
+<rect x="170" y="152" width="8.09" height="24" fill="#006c68"/>
+<text x="301" y="171" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.027%</text>
+<rect x="170" y="203" width="122" height="24" fill="#eef3f6"/>
+<rect x="170" y="203" width="15.30" height="24" fill="#006c68"/>
+<text x="301" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.050%</text>
+<rect x="170" y="254" width="122" height="24" fill="#eef3f6"/>
+<rect x="170" y="254" width="30.19" height="24" fill="#006c68"/>
+<text x="301" y="273" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.099%</text>
+<rect x="170" y="305" width="122" height="24" fill="#eef3f6"/>
+<rect x="170" y="305" width="53.51" height="24" fill="#006c68"/>
+<text x="301" y="324" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.175%</text>
+<rect x="170" y="356" width="122" height="24" fill="#eef3f6"/>
+<rect x="170" y="356" width="113.44" height="24" fill="#006c68"/>
+<text x="301" y="375" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.372%</text>
+<text x="388" y="125" text-anchor="start" font-size="17" font-weight="700" fill="#162e44">English</text>
+<rect x="388" y="152" width="122" height="24" fill="#eef3f6"/>
+<rect x="388" y="152" width="1.83" height="24" fill="#006c68"/>
+<text x="519" y="171" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.006%</text>
+<rect x="388" y="203" width="122" height="24" fill="#eef3f6"/>
+<rect x="388" y="203" width="5.16" height="24" fill="#006c68"/>
+<text x="519" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.017%</text>
+<rect x="388" y="254" width="122" height="24" fill="#eef3f6"/>
+<rect x="388" y="254" width="13.14" height="24" fill="#006c68"/>
+<text x="519" y="273" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.043%</text>
+<rect x="388" y="305" width="122" height="24" fill="#eef3f6"/>
+<rect x="388" y="305" width="22.46" height="24" fill="#006c68"/>
+<text x="519" y="324" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.074%</text>
+<rect x="388" y="356" width="122" height="24" fill="#eef3f6"/>
+<rect x="388" y="356" width="50.40" height="24" fill="#006c68"/>
+<text x="519" y="375" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.165%</text>
+<text x="606" y="125" text-anchor="start" font-size="17" font-weight="700" fill="#162e44">Code</text>
+<rect x="606" y="152" width="122" height="24" fill="#eef3f6"/>
+<rect x="606" y="152" width="2.06" height="24" fill="#006c68"/>
+<text x="737" y="171" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.007%</text>
+<rect x="606" y="203" width="122" height="24" fill="#eef3f6"/>
+<rect x="606" y="203" width="5.73" height="24" fill="#006c68"/>
+<text x="737" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.019%</text>
+<rect x="606" y="254" width="122" height="24" fill="#eef3f6"/>
+<rect x="606" y="254" width="15.92" height="24" fill="#006c68"/>
+<text x="737" y="273" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.052%</text>
+<rect x="606" y="305" width="122" height="24" fill="#eef3f6"/>
+<rect x="606" y="305" width="38.71" height="24" fill="#006c68"/>
+<text x="737" y="324" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.127%</text>
+<rect x="606" y="356" width="122" height="24" fill="#eef3f6"/>
+<rect x="606" y="356" width="62.19" height="24" fill="#006c68"/>
+<text x="737" y="375" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.204%</text>
+<text x="824" y="125" text-anchor="start" font-size="17" font-weight="700" fill="#162e44">Math</text>
+<rect x="824" y="152" width="122" height="24" fill="#eef3f6"/>
+<rect x="824" y="152" width="0.50" height="24" fill="#006c68"/>
+<text x="955" y="171" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.002%</text>
+<rect x="824" y="203" width="122" height="24" fill="#eef3f6"/>
+<rect x="824" y="203" width="3.61" height="24" fill="#006c68"/>
+<text x="955" y="222" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.012%</text>
+<rect x="824" y="254" width="122" height="24" fill="#eef3f6"/>
+<rect x="824" y="254" width="15.30" height="24" fill="#006c68"/>
+<text x="955" y="273" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.050%</text>
+<rect x="824" y="305" width="122" height="24" fill="#eef3f6"/>
+<rect x="824" y="305" width="21.53" height="24" fill="#006c68"/>
+<text x="955" y="324" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.071%</text>
+<rect x="824" y="356" width="122" height="24" fill="#eef3f6"/>
+<rect x="824" y="356" width="52.76" height="24" fill="#006c68"/>
+<text x="955" y="375" text-anchor="start" font-size="15" font-weight="700" fill="#006c68">0.173%</text>
+<text x="32" y="421" text-anchor="start" font-size="16" font-weight="400" fill="#4a6074">All bars share a 0–0.40% scale. These are token counts only. No language model used these fitted budgets.</text>
+</g></svg>

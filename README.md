@@ -16,7 +16,7 @@ On **3,126 Romanian documents**, the default **SuperBPE B Unicode** used **15.54
 
 Each row compares identical Romanian inputs. We estimate the 95% intervals by resampling [whole documents](reports/comparison.md#paired-savings-for-the-default-superbpe-b-unicode) or [articles](docs/parallel.md#reading-the-estimates) and comparing both tokenizers on each sample.
 
-[Quick start](#quick-start) · [Architecture](#how-superbpe-works) · [67-tokenizer leaderboard](#romanian-leaderboard) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Benchmarks](#benchmark-plots) · [Transformers](#hugging-face-transformers) · [Training](#training) · [References](#credits-and-references)
+[Quick start](#quick-start) · [Architecture](#how-superbpe-works) · [67-tokenizer leaderboard](#romanian-leaderboard) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Short answers](#rai-150m-after-vocabulary-transfer) · [Benchmarks](#benchmark-plots) · [Transformers](#hugging-face-transformers) · [Training](#training) · [References](#credits-and-references)
 
 ## What’s new since RAI BPE 96k
 
@@ -166,7 +166,7 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 
 ## Benchmark plots
 
-[Romanian documents](#romanian-documents) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Translations](#romanian-and-english-on-the-same-content) · [Model loss](#compression-and-model-quality) · [Prompt savings](#how-much-space-does-superbpe-save-on-long-prompts) · [Generation](#rai-150m-generation) · [CPU speed](#cpu-speed-and-streaming)
+[Romanian documents](#romanian-documents) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Informal Romanian](#informal-romanian-and-spelling) · [Translations](#romanian-and-english-on-the-same-content) · [FLORES+](#flores-bake-off) · [Rai-150M transfer](#rai-150m-after-vocabulary-transfer) · [Model loss](#compression-and-model-quality) · [Prompt savings](#how-much-space-does-superbpe-save-on-long-prompts) · [Generation](#rai-150m-generation) · [CPU speed](#cpu-speed-and-streaming)
 
 ### Romanian documents
 
@@ -197,7 +197,7 @@ On the Romanian RRT treebank, 99% of measured grammatical dependencies span at m
 
 **B Unicode used 16.04% fewer tokens overall** than released RAI BPE 96k and shortened **3,729 of 3,806 documents**. It averaged **5.148 characters per token** and **1.267 tokens per word**, compared with **4.279** and **1.520** for RAI BPE. The [G2 bake-off](reports/g2-bakeoff/README.md) averages five domains equally and uses a shared word-counting rule. Three domains overlap the Romanian leaderboard above.
 
-G2 scored the existing checkpoints. Both stages of B learned from the [65% Romanian mix](docs/training-data.md#65-romanian). The [56-candidate comparison](reports/g2-bakeoff/table.md) covers 54 ready registry entries plus Reuse and Unicode evaluated locally with the same harness.
+G2 scored the existing checkpoints. Both stages of B learned from the [65% Romanian mix](docs/training-data.md#65-romanian). The [56-candidate comparison](reports/g2-bakeoff/table.md) first used 54 registry entries and two local profiles. The [replay with all 56 registered](reports/g2-bakeoff/README.md#registered-replay) uses the adapters proposed in [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6).
 
 [![Characters per token and tokens per word with 95% intervals for 11 G2 candidates](reports/figures/g2-rates.svg)](reports/g2-bakeoff/README.md#compression-and-paired-changes)
 
@@ -249,6 +249,28 @@ On 2,250 held-out web, English, code and mathematics documents, Unicode reduced 
 [![Partial UTF-8 tokens in Romanian, English, code, web and mathematics](reports/coverage/domains.svg)](reports/coverage/domains.md)
 
 [How we chose the rules](docs/training.md#rebuild-the-byte-coverage-profiles) · [Speed, compatibility and model quality](reports/coverage/README.md) · [Paired confidence intervals](reports/coverage/g2.md#paired-comparisons)
+
+</details>
+
+### Informal Romanian and spelling
+
+**What happens when someone types `pt` instead of `pentru`?** An abbreviation can split a familiar phrase into several tokens. We tested chat, forum posts, regional forms, legal citations, dates, prices, proper names, mixed Romanian and code, and simulated OCR errors. The [657 pairs](data/romanian_pairs/README.md) include [26 published examples](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/4) and 631 synthetic pairs awaiting independent review.
+
+Across both sides of **450 synthetic pairs with the same intended meaning**, B Unicode used **11.57% fewer tokens** than released RAI BPE (95% interval 10.12–13.02%). It was also more sensitive to changes in wording.
+
+| Tokenizer | Standard wording | Variant wording | Change in tokens | Change in tokens per word |
+|---|---:|---:|---:|---:|
+| SuperBPE B Unicode | 5,740 | 5,893 | +2.67% | +6.41% |
+| RAI BPE 96k | 6,547 | 6,608 | +0.93% | +4.61% |
+
+[![Token overhead by topic for B Unicode on 450 Romanian rewrites](reports/romanian-pairs/overhead.svg)](reports/romanian-pairs/README.md)
+
+All **45 cedilla pairs** produced identical IDs under Romanian normalization. Literal mode preserved the source spelling and used 1,048 tokens for the legacy forms versus 699 for the modern forms. We scored the 100 contrasts where the answer changes separately and excluded 81 ambiguous or collapsed pairs from answer scoring. [Full study](reports/romanian-pairs/README.md) · [Answer accuracy](reports/g4/README.md)
+
+<details>
+<summary><strong>Compare tokenizers on the 900 meaning-preserving inputs</strong></summary>
+
+[![B Unicode savings against Romanian and international tokenizers](reports/romanian-pairs/savings.svg)](reports/romanian-pairs/tables.md)
 
 </details>
 
@@ -368,6 +390,23 @@ At USD 1 per million input tokens, a million Romanian sentences like those in FL
 
 </details>
 
+### FLORES+ bake-off
+
+The [shared bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/5) uses **1,012 devtest pairs** included in the 2,009 above. We reproduced all **55 published results**, then added B Reuse and B Unicode to the same comparison. On this subset B Unicode ranked **5th of 57** by combined token count, 8th in Romanian and 7th in English.
+
+[![Romanian and English token totals and combined ranks on FLORES+](reports/flores-plus/translation.svg)](reports/flores-plus/extended.md)
+
+B Unicode used **24,575 Romanian tokens** and **23,567 English tokens**, saving **20.18%** and **17.56%** against RAI BPE 96k. The Romanian translations had 7.27% more words. That explains why they took **4.28% more tokens overall** yet **2.79% fewer tokens per word**. Compared with 96k B, Unicode saved just six tokens per language. The paired tests could not distinguish those two profiles here.
+
+<details>
+<summary><strong>How much of the difference comes from the word count?</strong></summary>
+
+[![Total token gap and overhead per word for the original 55-tokenizer study](reports/flores-plus/overhead.svg)](reports/flores-plus/frozen.md)
+
+Across 281 articles the 55 tokenizers differed in overhead per word (Friedman χ²(54) = 12,748.58, Kendall’s W = 0.840). Of 1,485 pairwise Wilcoxon comparisons for this measure, 1,336 remained significant after Bonferroni correction across six measures. The extended analysis has its own correction. EuroLLM-9B used a local tokenizer whose counts match the published row. [Statistical results](reports/flores-plus/README.md) · [Methods and reproducibility](docs/flores-plus.md)
+
+</details>
+
 ### Compression and model quality
 
 SuperBPE A led the [compression leaderboard](#romanian-leaderboard). **SuperBPE C achieved the lowest prediction loss** in our short training runs. With 65% Romanian and standard splitting, C averaged **2.7518 bits per byte** across two seeds. Lower loss means better prediction.
@@ -389,9 +428,33 @@ Only 26 of Unicode’s 512 added IDs appeared in these training windows. With ra
 
 [![Loss across two seeds for B, B Reuse and B Unicode with random and composed embeddings.](reports/coverage/quality.svg)](reports/coverage/README.md#what-did-the-models-learn)
 
-[All scores](reports/experiments.md#language-model-screen) · [Training setup](docs/benchmarks.md#equal-byte-language-model-proxy) · [Data overlap](docs/training-data.md#what-trained-the-small-language-models)
+[All scores](reports/experiments.md#language-model-screen) · [Repeat runs](docs/benchmarks.md#repeating-the-training-runs) · [Training setup](docs/benchmarks.md#equal-byte-language-model-proxy) · [Data overlap](docs/training-data.md#what-trained-the-small-language-models)
 
 </details>
+
+### Rai-150M after vocabulary transfer
+
+**Would a shorter prompt yield more correct answers?** We started with the same pretrained Rai-150M, kept its RAI BPE tokenizer for one run and transferred its embeddings to B Unicode for another. Both saw the same text for 240 updates per seed. On 1,152 short questions B Unicode used **7.66% fewer input tokens**. The transferred model answered fewer questions correctly in both runs.
+
+[![Prompt length and answer accuracy for released and adapted Rai-150M models](reports/g4/answers.svg)](reports/g4/README.md)
+
+| Training vocabulary | Accepted · seed 12 | Accepted · seed 42 | Input tokens per accepted answer · 12 / 42 |
+|---|---:|---:|---:|
+| RAI BPE 96k | 516 / 1,152 | 473 / 1,152 | 194.9 / 212.6 |
+| B Unicode | 320 / 1,152 | 319 / 1,152 | 290.2 / 291.1 |
+| B Domain +7 | 305 / 1,152 | 309 / 1,152 | 304.5 / 300.6 |
+
+The checkpoint had already learned RAI BPE. A short transfer cannot tell us how a model pretrained from scratch with B Unicode would perform. **Keep the tokenizer your model trained with** unless you can train and evaluate the replacement.
+
+On the ten reviewed [G4 grammar pairs](reports/g4/README.md#g4-minimal-pairs), the B Unicode models preferred the correct sentence 10 times with diacritics and 8 or 7 times without them, by summed log probability. All models failed even the shortest room-number retrieval control. We cannot infer an effective context length from that task. [Scoring and limitations](docs/g4.md)
+
+#### Should we add technical terms?
+
+Seven maintenance terms shortened technical examples but raised prediction loss on the 12 target sentences in both seeds. Mean bits per byte rose from **1.2092 to 1.4059** with RAI BPE and **1.4376 to 1.6983** with B Unicode. Lower is better. **B Domain remains experimental** and is separate from the 14 published configurations.
+
+[![Technical and general loss with seven additional terms](reports/domain/bpb.svg)](docs/domain.md)
+
+We also measured compression with 256 to 4,096 extra entries. At 4,096, savings reached **21.33%** on the targeted sentences, **0.65%** on other technical sentences and **under 0.4%** on Romanian web text, English, code and math. These larger vocabularies have no model-quality scores. [Savings by vocabulary size](reports/domain/savings.svg) · [Training and all results](docs/domain.md)
 
 ### How much space does SuperBPE save on long prompts?
 
@@ -401,7 +464,7 @@ We took four lengths of text from each of 72 Romanian documents and encoded the 
 
 ### Rai-150M generation
 
-**Rai-150M-Base used its own released RAI BPE 96k for every prediction.** This test asks how much the model benefits from seeing earlier text. Measuring generation with SuperBPE would require a model trained for its vocabulary.
+How much does seeing earlier text help the released model predict the next passage? For this test we kept **Rai-150M-Base and its RAI BPE 96k tokenizer** fixed and varied the amount of visible context. The [vocabulary transfer experiment](#rai-150m-after-vocabulary-transfer) above tests different tokenizers on short questions.
 
 We scored the same 64-token continuation at each prompt length and generated 288 greedy continuations. More context improved next-token prediction. Repetition fell on average, but the interval for that change includes zero.
 
@@ -609,7 +672,13 @@ python -m benchmarks.parallel_stats --check
 python -m benchmarks.efficiency_stats --check
 python -m benchmarks.report --check
 python -m benchmarks.coverage_report --check
+python -m benchmarks.flores_plus_report --check
+python -m benchmarks.romanian_pairs validate
+python -m benchmarks.romanian_pairs report
+python -m benchmarks.g4_report --check
 ```
+
+For the new studies, follow the [FLORES+ replay](docs/flores-plus.md), [Romanian pairs and Inference Lab export](data/romanian_pairs/README.md), [two-seed vocabulary experiment](docs/domain.md#reproduction) and [G4 and short-answer evaluation](docs/g4.md#reproduce).
 
 To explore results offline, open the [Romanian document explorer](reports/index.html) or the [bilingual calculator](reports/parallel/index.html) locally. To repeat the measurements from source text, follow the [Romanian evaluation guide](docs/evaluation.md) and [translation benchmark guide](docs/parallel.md). External tokenizer files and translation datasets are downloaded separately.
 
@@ -628,6 +697,8 @@ RAI SuperBPE builds on the [RAI training pipeline](https://github.com/pax-k/rai)
 | Translations | [Tokenization across languages · Petrov et al. (2023)](https://arxiv.org/abs/2305.15425), [FLORES-200](https://arxiv.org/abs/2207.04672) and [WMT16](https://aclanthology.org/W16-2301/) | [Romanian and English token counts on matched sentences](reports/parallel/README.md) |
 | Paired comparisons | [Koehn (2004)](https://aclanthology.org/W04-3250/) and [Demšar (2006)](https://www.jmlr.org/papers/v7/demsar06a.html) | [Bootstrap intervals, signed ranks and effect sizes](reports/efficiency/README.md#paired-tests) |
 | Model quality | [Tokenization Is More Than Compression · Schmidt et al. (2024)](https://aclanthology.org/2024.emnlp-main.40/) | [Compression and prediction loss](reports/efficiency/README.md#compression-and-model-loss) and [Rai-150M at four prompt lengths](reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) |
+
+The [FLORES+ and informal Romanian studies](docs/references.md#shared-romanian-evaluations) extend the RAI bake-off. The [G4 grammar pilot](https://github.com/Romanian-AI-Initiative/evaluation/pull/9) and [technical vocabulary study](docs/domain.md) provide the model checks.
 
 [Full bibliography and methods](docs/references.md) · [Earlier RAI experiments](reports/context/README.md) · [Tokenizer and dataset licenses](THIRD_PARTY.md)
 

@@ -1,0 +1,31 @@
+{
+  "terms": [
+    "convertizorul",
+    "traductorul",
+    "termocuplul",
+    "electroventilul",
+    "debitmetrul",
+    "accelerometrul",
+    "excentricitatea"
+  ],
+  "templates": [
+    "În atelier, echipa {team} a verificat {term} la ora {hour}.",
+    "După oprirea instalației, echipa {team} a verificat {term} și a notat rezultatul.",
+    "În fișa de mentenanță {hour}, echipa {team} a înregistrat datele pentru {term}.",
+    "Testul echipei {team} include {term}, alimentarea și calibrarea la ora {hour}."
+  ],
+  "technical_eval": [
+    "După remontare, accelerometrul a înregistrat o vibrație la pornire.",
+    "Când electroventilul s-a deschis, debitmetrul a indicat un debit stabil.",
+    "Temperatura raportată de termocuplul de rezervă indică o abatere.",
+    "Tehnicianul a verificat excentricitatea după ce a înlocuit traductorul.",
+    "În timpul probei, convertizorul a redus viteza fără întreruperi.",
+    "Pentru o măsurare corectă, fixează accelerometrul aproape de rulment.",
+    "Dacă debitmetrul nu răspunde, verifică mai întâi conexiunile electrice.",
+    "Pe desen, termocuplul este amplasat în vecinătatea supapei.",
+    "Înainte de pornire, citește traductorul și verifică excentricitatea.",
+    "Echipamentul s-a oprit când convertizorul a primit semnalul de alarmă.",
+    "Când presiunea a scăzut, electroventilul a rămas închis.",
+    "Raportul compară datele pe care le-a măsurat accelerometrul cu traductorul."
+  ]
+}

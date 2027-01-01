@@ -23,6 +23,13 @@ jobs:
       - run: python -m benchmarks.report --check
       - run: python -m benchmarks.efficiency_stats --check
       - run: python -m benchmarks.coverage_report --check
+      - run: python -m benchmarks.flores_plus_report --check
+      - run: python -m benchmarks.g4_report --check
+      - run: python -m benchmarks.romanian_pairs validate
+      - run: |
+          python -m benchmarks.romanian_pairs report --out reports/romanian-pairs
+          python -m benchmarks.domain_figures
+          git diff --exit-code -- reports/romanian-pairs reports/domain
 
   transformers:
     runs-on: ubuntu-latest

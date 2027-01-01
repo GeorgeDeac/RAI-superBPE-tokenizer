@@ -142,3 +142,24 @@ def test_offline_explorer_and_rendered_figures():
                 continue
             target = (path.parent / link.split("#", 1)[0]).resolve()
             assert target.is_relative_to(ROOT) and target.exists(), (path, link)
+
+
+def test_repeat_loss_records():
+    import csv
+
+    with (REPORTS / "experiment/replay.csv").open(encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    expected = {}
+    for study in ("experiment", "coverage"):
+        for name, result in read(REPORTS / study / "proxy.json")["models"].items():
+            for run in result["runs"]:
+                expected[study, name, run["seed"]] = run
+    assert len(rows) == len(expected) == 60
+    for row in rows:
+        prior = expected.pop((row["study"], row["model"], int(row["seed"])))
+        assert int(row["tokens"]) == prior["tokens"]
+        assert float(row["archived_bpb"]) == prior["bpb"]
+        assert float(row["replay_bpb"]) - prior["bpb"] == float(row["change"])
+        assert re.fullmatch(r"[a-f0-9]{64}", row["replay_weights_sha256"])
+    assert sum(float(r["change"]) == 0 for r in rows) == 54
+    assert max(abs(float(r["change"])) for r in rows) < .00486

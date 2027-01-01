@@ -1,0 +1,21 @@
+tokenizer-bakeoff
+Copyright 2026-2027 Romanian AI Initiative contributors
+Apache License 2.0 (see ../../LICENSE)
+
+Source
+https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/0a424058de8c0c0ea6bf46247cd7c0f6acb505dd7b900dec9945fda0b4e48add/experiments/proxy
+
+proxy.json contains the terms, templates and technical evaluation strings extracted
+from prepare.py. The same seven terms are in ../../src/rai_superbpe/domain.py.
+../../training/domain_prepare.py adapts prepare.py with local parquet and corpus
+inputs, JSON constants, LF output and verification against pilot-metrics.json.
+../../training/domain_pilot.py adapts the sampling, masking and evaluation protocol
+from train.py for pretrained Rai models, literal retokenization and transfer.
+The upstream branch is experiment/domain-vocabulary-proxy.
+
+holdout.json contains new Romanian checks for this experiment, Apache License 2.0.
+No source corpus excerpts or model weights are distributed here. Corpus texts retain
+the per-document licenses in tokenizer-bakeoff/corpus/manifest.jsonl. Wikipedia
+20231101.ro uses CC BY-SA 4.0 (also GFDL, and CC BY-SA 3.0 for earlier revisions).
+The Romanian RRT test set has its own notice in ../ud/README.md. See ../../docs/domain.md
+for other inputs and reproduction details.

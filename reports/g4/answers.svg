@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="550" viewBox="0 0 1040 550" role="img" aria-labelledby="name description">
+<title id="name">What happened after 240 updates?</title><desc id="description">Input tokens and accepted short answers on identical prompts across seven checkpoints.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="550" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    DOWNSTREAM    •    1,152 PROMPTS</text>
+<text x="32" y="81" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Does a shorter prompt yield more correct answers?</text>
+<text x="32" y="114" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Each model generated one answer per prompt. All six training runs started from Rai-150M.</text>
+<text x="32" y="160" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Tokenizer · seed</text>
+<text x="290" y="160" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Mean input tokens</text>
+<text x="660" y="160" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Accepted answers</text>
+<text x="32" y="201" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Released Rai-150M</text>
+<rect x="290" y="186" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="186" width="206.36" height="16" rx="4" fill="#4b6477"/>
+<text x="569" y="201" text-anchor="start" font-size="17" font-weight="700" fill="#4b6477">87.3</text>
+<rect x="660" y="186" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="186" width="108.56" height="16" rx="4" fill="#4b6477"/>
+<text x="939" y="201" text-anchor="start" font-size="17" font-weight="700" fill="#4b6477">41.8%</text>
+<text x="32" y="251" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">RAI BPE 96k · 12</text>
+<rect x="290" y="236" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="236" width="206.36" height="16" rx="4" fill="#3466af"/>
+<text x="569" y="251" text-anchor="start" font-size="17" font-weight="700" fill="#3466af">87.3</text>
+<rect x="660" y="236" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="236" width="116.46" height="16" rx="4" fill="#3466af"/>
+<text x="939" y="251" text-anchor="start" font-size="17" font-weight="700" fill="#3466af">44.8%</text>
+<text x="32" y="293" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode · 12</text>
+<rect x="290" y="278" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="278" width="190.56" height="16" rx="4" fill="#087462"/>
+<text x="569" y="293" text-anchor="start" font-size="17" font-weight="700" fill="#087462">80.6</text>
+<rect x="660" y="278" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="278" width="72.22" height="16" rx="4" fill="#087462"/>
+<text x="939" y="293" text-anchor="start" font-size="17" font-weight="700" fill="#087462">27.8%</text>
+<text x="32" y="335" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Domain +7 · 12</text>
+<rect x="290" y="320" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="320" width="190.56" height="16" rx="4" fill="#a55a0c"/>
+<text x="569" y="335" text-anchor="start" font-size="17" font-weight="700" fill="#a55a0c">80.6</text>
+<rect x="660" y="320" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="320" width="68.84" height="16" rx="4" fill="#a55a0c"/>
+<text x="939" y="335" text-anchor="start" font-size="17" font-weight="700" fill="#a55a0c">26.5%</text>
+<text x="32" y="385" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">RAI BPE 96k · 42</text>
+<rect x="290" y="370" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="370" width="206.36" height="16" rx="4" fill="#3466af"/>
+<text x="569" y="385" text-anchor="start" font-size="17" font-weight="700" fill="#3466af">87.3</text>
+<rect x="660" y="370" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="370" width="106.75" height="16" rx="4" fill="#3466af"/>
+<text x="939" y="385" text-anchor="start" font-size="17" font-weight="700" fill="#3466af">41.1%</text>
+<text x="32" y="427" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode · 42</text>
+<rect x="290" y="412" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="412" width="190.56" height="16" rx="4" fill="#087462"/>
+<text x="569" y="427" text-anchor="start" font-size="17" font-weight="700" fill="#087462">80.6</text>
+<rect x="660" y="412" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="412" width="72.00" height="16" rx="4" fill="#087462"/>
+<text x="939" y="427" text-anchor="start" font-size="17" font-weight="700" fill="#087462">27.7%</text>
+<text x="32" y="469" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Domain +7 · 42</text>
+<rect x="290" y="454" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="290" y="454" width="190.56" height="16" rx="4" fill="#a55a0c"/>
+<text x="569" y="469" text-anchor="start" font-size="17" font-weight="700" fill="#a55a0c">80.6</text>
+<rect x="660" y="454" width="260.00" height="16" rx="4" fill="#dee6ea"/>
+<rect x="660" y="454" width="69.74" height="16" rx="4" fill="#a55a0c"/>
+<text x="939" y="469" text-anchor="start" font-size="17" font-weight="700" fill="#a55a0c">26.8%</text>
+<text x="32" y="522" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">The released model had no extra training. The other rows include vocabulary transfer where needed.</text>
+</svg>

@@ -36,7 +36,7 @@ On **3,126 Romanian documents**, the default **SuperBPE B Unicode** used **15.54
 
 Both tokenizers received the same Romanian text in each row. The 95% intervals reflect variation across [whole documents](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#paired-savings-for-the-default-superbpe-b-unicode) or [articles](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/parallel.md#reading-the-estimates).
 
-[Quick start](#try-superbpe-b-unicode) · [Architecture](#how-superbpe-works) · [Choose a tokenizer](#choosing-a-tokenizer-for-your-model) · [Romanian benchmarks](#romanian-documents) · [G2 bake-off](#fewer-split-characters) · [Translations](#romanian-and-english-on-the-same-content) · [Training](#training-data-and-attribution) · [References](#credits-and-references)
+[Quick start](#try-superbpe-b-unicode) · [Architecture](#how-superbpe-works) · [Choose a tokenizer](#choosing-a-tokenizer-for-your-model) · [Romanian benchmarks](#romanian-documents) · [G2 bake-off](#fewer-split-characters) · [Translations](#romanian-and-english-on-the-same-content) · [Short answers](#rai-150m-after-vocabulary-transfer) · [Training](#training-data-and-attribution) · [References](#credits-and-references)
 
 **Why B Unicode?** It ranked third for Romanian compression among 67 tokenizers and keeps every three-digit string from `000` through `999` intact. Its 512 extra merges keep more UTF-8 characters in one token.
 
@@ -281,9 +281,22 @@ Compared with the original 96k B, **B Reuse** moved boundaries between existing 
 
 ![G2 paired document lengths and spelling changes](./assets/g2-paired.png)
 
-G2 helped guide the coverage rules. Both profiles were evaluated as local additions to the shared registry. We also [tested 409,836 sentences in 204 FLORES language and script sets](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/coverage/domains.md). Relative to B, Unicode shortened **101,410 sentences** and lengthened **none**. On the Romanian side, partial tokens fell from 16 to zero. Many non-Latin scripts still have high fallback.
+G2 helped guide the coverage rules. We verified the same [56 results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/g2-bakeoff/README.md#registered-replay) with the adapters proposed in [bake-off PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6). We also [tested 409,836 sentences in 204 FLORES language and script sets](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/coverage/domains.md). Relative to B, Unicode shortened **101,410 sentences** and lengthened **none**. On the Romanian side, partial tokens fell from 16 to zero. Many non-Latin scripts still have high fallback.
 
 [Rule selection](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md#rebuild-the-byte-coverage-profiles) · [Paired intervals](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/coverage/g2.md#paired-comparisons) · [Spelling tests](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/efficiency/comparisons.md#spelling)
+
+## Informal Romanian and spelling
+
+The [Romanian pairs study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/romanian-pairs/README.md) includes 26 published pairs and 631 synthetic pairs awaiting independent review. Across both sides of 450 meaning-preserving synthetic pairs B Unicode used **11.57% fewer tokens** than RAI BPE 96k (95% interval 10.12–13.02%). It also showed greater sensitivity to informal wording.
+
+| Tokenizer | Standard → variant tokens | Change in tokens | Change in tokens per word |
+|---|---:|---:|---:|
+| SuperBPE B Unicode | 5,740 → 5,893 | +2.67% | +6.41% |
+| RAI BPE 96k | 6,547 → 6,608 | +0.93% | +4.61% |
+
+![Changes in token counts and overhead by topic with B Unicode](./assets/romanian-pairs.png)
+
+Romanian normalization gave identical token IDs for all 45 pairs with modern and legacy diacritics. Literal mode kept the source spelling and used 699 tokens for modern forms and 1,048 for legacy forms. [Compare all tokenizers](./assets/romanian-savings.png) · [Data and review](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/data/romanian_pairs/README.md)
 
 ## Romanian and English on the same content
 
@@ -303,6 +316,16 @@ On Romanian FLORES text, B Unicode averaged **6.037 characters per token** and *
 
 ![Pooled character and word rates on FLORES-200 and WMT16](./assets/translation-rates.png)
 
+### FLORES+ bake-off
+
+We reproduced [all 55 published results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/flores-plus/frozen.md) on the **1,012 devtest pairs** included in the 2,009 above. After adding B Reuse and B Unicode, the default ranked **5th of 57** on total tokens, 8th in Romanian and 7th in English.
+
+![Combined rank and token counts on 1,012 Romanian and English translation pairs](./assets/flores-plus.png)
+
+B Unicode used **24,575 Romanian tokens** and **23,567 English tokens**. That saved **20.18%** and **17.56%** against RAI BPE 96k. The Romanian translations had 7.27% more words, so they needed **4.28% more tokens overall** and **2.79% fewer tokens per word**. Compared with 96k B, Unicode saved just six tokens per language. The paired tests could not distinguish the two profiles here.
+
+[Raw gap and per-word overhead](./assets/flores-overhead.png) · [Friedman and adjusted Wilcoxon tests on 281 articles](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/flores-plus/README.md) · [All 57 tokenizers](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/flores-plus/extended.md)
+
 ## Compression and model quality
 
 SuperBPE A compressed Romanian the most. In [short training runs across 16 tokenizers](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/efficiency/README.md#compression-and-model-loss), SuperBPE C with 65% Romanian and standard splitting had the lowest mean loss at **2.7518 bits per byte**. Each model saw the same text for 256 updates. Lower loss means better prediction.
@@ -317,9 +340,25 @@ On the longest prompts from 72 documents, B Unicode took **15.07% fewer tokens**
 
 ![Rai-150M generation at four prompt lengths using its own tokenizer](./assets/rai-context.png)
 
-The [Rai-150M study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) scored the same continuations at four prompt lengths. Prediction improved with more context. Answer quality, latency and cost per completed task require separate evaluation.
+The [Rai-150M study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) scored the same continuations at four prompt lengths. Prediction improved with more context. The next experiment measures answer accuracy after adapting the vocabulary.
 
 [Paired results and confidence intervals](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/parallel/README.md#flores-200) · [CPU timing](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#cpu-throughput)
+
+## Rai-150M after vocabulary transfer
+
+On 1,152 short questions B Unicode used **7.66% fewer input tokens**. After transferring the pretrained embeddings and continuing for 240 updates, the model also gave fewer correct answers than the version that kept RAI BPE. The two versions saw the same text within each seed.
+
+![Prompt lengths and accuracy of the released and adapted Rai-150M models](./assets/g4-answers.png)
+
+With seeds 12 and 42, B Unicode needed **290 and 291 input tokens per accepted answer**, versus **195 and 213** with RAI BPE. All seven checkpoints missed even the shortest retrieval control. These results describe short adaptation runs. They cannot establish effective context length or predict the outcome of full pretraining.
+
+**Keep the tokenizer your model trained with** unless you can train and evaluate the replacement. The [G4 and short-answer report](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/g4/README.md) includes grammar scores with and without diacritics, paired accuracy intervals and the retrieval controls.
+
+### Technical vocabulary
+
+Seven extra terms shortened technical examples but increased prediction loss in both seeds. The [B Domain experiment](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/domain.md) stays separate from the published tokenizers. We tested larger vocabularies up to 4,096 extra entries for compression only.
+
+![Technical and general bits per byte after adding seven maintenance terms](./assets/domain-bpb.png)
 
 ## Alignment and performance
 
@@ -354,7 +393,7 @@ SuperBPE B learned from **515,238 documents** containing **1,998,021,121 charact
 
 ## Credits and references
 
-RAI SuperBPE builds on the [RAI training pipeline](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab). We used [Raul Nastasie’s G2 bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff) for the shared Romanian corpus, word counts and byte fallback test.
+RAI SuperBPE builds on the [RAI training pipeline](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab). The [shared evaluation references](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/references.md#shared-romanian-evaluations) cover FLORES+, informal Romanian, the technical vocabulary pilot and G4. We used [Raul Nastasie’s G2 bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff) for the shared Romanian corpus, word counts and byte fallback test.
 
 | Topic | Reading | Related results |
 |---|---|---|

@@ -4,6 +4,8 @@
 
 [Fallback rankings](table.md#byte-fallback) · [Fertility and spelling rankings](table.md#fertility-and-spelling) · [CSV with 95% intervals](summary.csv) · [Counts by domain](domains.csv) · [Paired comparisons](paired.json)
 
+We also reran all 56 entries together using the proposed registry in [bake-off PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6). The [registered replay](#registered-replay) checks whether loading Reuse and Unicode from the Hub changes any measurements. The original ranks below retain the original registry membership.
+
 ## What changed for SuperBPE B?
 
 **We used the existing checkpoints throughout.** Both stages of B learned from [515,238 documents](../../docs/training-data.md#65-romanian) with a 65% Romanian character budget. Reuse derives rules from that vocabulary. Unicode also uses a character inventory and the first 8,192 records in the same training sample. The G2 documents served as evaluation inputs. G2 diagnostics influenced the design of the coverage rules, so we treat this as a regression check.
@@ -129,3 +131,17 @@ The profile run writes two local entries to `out/g2/profiles.yaml`. The combine 
 On Windows, preserve LF in the checked-in manifest and registry. Build with `python -m bakeoff.corpus --out out/rebuilt`, verify the manifest against the checkout after line ending conversion and copy only the generated `data` folder into `out/bakeoff/corpus`. The pinned harness hashes the manifest bytes.
 
 For the optional controls, provide the three verified files listed in the [external lock](../../src/rai_superbpe/external.json) as `external/<key>/tokenizer.json`. Run `python -m benchmarks.g2_controls --external-dir external`, then repeat the last command with `--local out/g2/local`.
+
+## Registered replay
+
+[PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) adds the two coverage profiles directly to the shared registry. Its [pinned revision](https://github.com/GeorgeDeac/tokenizer-bakeoff/tree/6a4d4089b2a67a1258a07c8508a8f30b047a5c057bb46c29ceaf2839e8cc7abb) loads their tokenizer files from the Hub and verifies their hashes. We ran that checkout with all 56 entries on the same 3,806 documents. The measurement hashes matched the earlier run, including all six spelling and case forms, partial tokens and round-trip failures. The new names drop the `local-` prefix. The comparison excludes timestamps, registry identifiers, source metadata, library versions and machine-dependent timings.
+
+To repeat, use the PR checkout as `out/bakeoff`, install its dependencies and prepare the corpus as above. Point `PYTHONPATH` at `src` and this checkout. Keep the two sets of results in separate folders.
+
+```sh
+python -m bakeoff.run --jobs 4 --results out/g2/registered
+python -m bakeoff.report --results out/g2/registered
+python -m benchmarks.g2_registered --results out/g2/registered --registry out/bakeoff/tokenizers.yaml
+```
+
+The last command checks the [saved digests](registered.json), [paired counts](paired-counts.json.gz) and [fallback totals](summary.csv). To regenerate the digests, add `--previous out/g2/combined` with the complete earlier run.

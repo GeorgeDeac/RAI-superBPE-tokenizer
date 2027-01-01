@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="823" viewBox="0 0 1040 823" role="img" aria-labelledby="name description">
+<title id="name">Why totals and tokens per word can disagree</title><desc id="description">The Romanian translations have 7.27% more words than the English texts under the G2 word rule.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="823" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI    /    FLORES+ DEVTEST</text>
+<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">1,012 translation pairs    /    281 articles    /    55 tokenizers</text>
+<text x="32" y="83" text-anchor="start" font-size="31" font-weight="700" fill="#162f43">Why totals and tokens per word can disagree</text>
+<text x="32" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">The Romanian translations have 7.27% more words than the English texts under the G2 word rule.</text>
+<rect x="18" y="139" width="1004.00" height="587" rx="10" fill="#ffffff"/>
+<text x="36" y="171" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Selected tokenizer</text>
+<circle cx="267.00" cy="165" r="4" fill="#3466af"/>
+<text x="281" y="171" text-anchor="start" font-size="16" font-weight="650" fill="#3466af">Total tokens</text>
+<rect x="454.00" y="161.00" width="8" height="8" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="472" y="171" text-anchor="start" font-size="16" font-weight="650" fill="#087462">Tokens per word</text>
+<text x="860" y="171" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">Raw gap</text>
+<text x="999" y="171" text-anchor="end" font-size="16" font-weight="650" fill="#087462">Per word (TO)</text>
+<rect x="20" y="323" width="1000.00" height="45" rx="4" fill="#e1f4ef"/>
+<path d="M265.00 188.00 L265.00 683.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="265.0" y="706" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">−10%</text>
+<path d="M351.00 188.00 L351.00 683.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
+<text x="351.0" y="706" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">0%</text>
+<path d="M437.00 188.00 L437.00 683.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="437.0" y="706" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">10%</text>
+<path d="M523.00 188.00 L523.00 683.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="523.0" y="706" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">20%</text>
+<path d="M609.00 188.00 L609.00 683.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="609.0" y="706" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">30%</text>
+<path d="M695.00 188.00 L695.00 683.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="695.0" y="706" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">40%</text>
+<text x="36" y="217" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">SuperBPE A · 70% RO</text>
+<path d="M337.64 207.00 L280.24 215.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M330.38 207.00 L344.87 207.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M330.38 203.00 L330.38 211.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M344.87 203.00 L344.87 211.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="337.64" cy="207" r="4.5" fill="#3466af"/>
+<path d="M272.18 215.00 L288.37 215.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M272.18 211.00 L272.18 219.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M288.37 211.00 L288.37 219.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="275.74" y="210.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="217" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">−1.55%</text>
+<text x="999" y="217" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−8.23%</text>
+<text x="36" y="262" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">SuperBPE C · 70% RO</text>
+<path d="M353.52 252.00 L295.04 260.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M346.31 252.00 L360.83 252.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M346.31 248.00 L346.31 256.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M360.83 248.00 L360.83 256.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="353.52" cy="252" r="4.5" fill="#3466af"/>
+<path d="M287.43 260.00 L302.70 260.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M287.43 256.00 L287.43 264.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M302.70 256.00 L302.70 264.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="290.54" y="255.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.29%</text>
+<text x="999" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−6.51%</text>
+<text x="36" y="307" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">SuperBPE A · 65% RO</text>
+<path d="M381.99 297.00 L321.58 305.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M374.42 297.00 L389.50 297.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M374.42 293.00 L374.42 301.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M389.50 293.00 L389.50 301.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="381.99" cy="297" r="4.5" fill="#3466af"/>
+<path d="M313.04 305.00 L330.05 305.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M313.04 301.00 L313.04 309.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M330.05 301.00 L330.05 309.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="317.08" y="300.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="307" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+3.60%</text>
+<text x="999" y="307" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−3.42%</text>
+<text x="36" y="352" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">SuperBPE B · 96k</text>
+<path d="M387.77 342.00 L326.98 350.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M380.40 342.00 L395.38 342.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M380.40 338.00 L380.40 346.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M395.38 338.00 L395.38 346.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="387.77" cy="342" r="4.5" fill="#3466af"/>
+<path d="M318.30 350.00 L335.46 350.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M318.30 346.00 L318.30 354.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M335.46 346.00 L335.46 354.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="322.48" y="345.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="352" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+4.28%</text>
+<text x="999" y="352" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−2.79%</text>
+<text x="36" y="397" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">ROEN SB 128k</text>
+<path d="M408.48 387.00 L346.28 395.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M401.15 387.00 L415.80 387.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M401.15 383.00 L401.15 391.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M415.80 383.00 L415.80 391.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="408.48" cy="387" r="4.5" fill="#3466af"/>
+<path d="M337.91 395.00 L354.52 395.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M337.91 391.00 L337.91 399.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M354.52 391.00 L354.52 399.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="341.78" y="390.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+6.68%</text>
+<text x="999" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−0.55%</text>
+<text x="36" y="442" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">ROEN Ent SB 128k</text>
+<path d="M414.17 432.00 L351.58 440.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M406.87 432.00 L421.48 432.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M406.87 428.00 L406.87 436.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M421.48 428.00 L421.48 436.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="414.17" cy="432" r="4.5" fill="#3466af"/>
+<path d="M342.98 440.00 L360.16 440.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M342.98 436.00 L342.98 444.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M360.16 436.00 L360.16 444.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="347.08" y="435.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+7.35%</text>
+<text x="999" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.07%</text>
+<text x="36" y="487" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">RAI BPE 96k</text>
+<path d="M417.21 477.00 L354.42 485.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M409.01 477.00 L425.20 477.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M409.01 473.00 L409.01 481.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M425.20 473.00 L425.20 481.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="417.21" cy="477" r="4.5" fill="#3466af"/>
+<path d="M349.39 485.00 L359.53 485.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M349.39 481.00 L349.39 489.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M359.53 481.00 L359.53 489.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="349.92" y="480.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+7.70%</text>
+<text x="999" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.40%</text>
+<text x="36" y="532" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">ROEN 96k</text>
+<path d="M439.13 522.00 L374.85 530.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M430.91 522.00 L447.26 522.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M430.91 518.00 L430.91 526.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M447.26 518.00 L447.26 526.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="439.13" cy="522" r="4.5" fill="#3466af"/>
+<path d="M369.88 530.00 L379.89 530.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M369.88 526.00 L369.88 534.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M379.89 526.00 L379.89 534.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="370.35" y="525.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+10.25%</text>
+<text x="999" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+2.77%</text>
+<text x="36" y="577" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">llmic</text>
+<path d="M439.26 567.00 L374.97 575.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M430.07 567.00 L448.33 567.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M430.07 563.00 L430.07 571.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.33 563.00 L448.33 571.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="439.26" cy="567" r="4.5" fill="#3466af"/>
+<path d="M370.31 575.00 L379.46 575.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M370.31 571.00 L370.31 579.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M379.46 571.00 L379.46 579.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="370.47" y="570.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+10.26%</text>
+<text x="999" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+2.79%</text>
+<text x="36" y="622" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Salamandra</text>
+<path d="M550.00 612.00 L478.20 620.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M540.41 612.00 L559.58 612.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M540.41 608.00 L540.41 616.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M559.58 608.00 L559.58 616.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="550.00" cy="612" r="4.5" fill="#3466af"/>
+<path d="M470.76 620.00 L485.51 620.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M470.76 616.00 L470.76 624.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M485.51 616.00 L485.51 624.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="473.70" y="615.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+23.14%</text>
+<text x="999" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+14.79%</text>
+<text x="36" y="667" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">EuroLLM 9B · local</text>
+<path d="M727.17 657.00 L643.36 665.00" fill="none" stroke="#a9bac5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M714.28 657.00 L740.14 657.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M714.28 653.00 L714.28 661.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M740.14 653.00 L740.14 661.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="727.17" cy="657" r="4.5" fill="#3466af"/>
+<path d="M632.18 665.00 L654.19 665.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M632.18 661.00 L632.18 669.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M654.19 661.00 L654.19 669.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="638.86" y="660.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
+<text x="860" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+43.74%</text>
+<text x="999" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+34.00%</text>
+<text x="32" y="762" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">English is the baseline. Negative values mean fewer tokens in Romanian for that measure.</text>
+<text x="32" y="794" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Frozen PR roster with a local EuroLLM control. Whiskers show 95% article bootstrap intervals.</text>
+</svg>
