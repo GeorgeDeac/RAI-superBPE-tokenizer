@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="name description">
+<title id="name">Change in accepted answers after a rewrite</title><desc id="description">Variant minus standard accuracy in percentage points, with 95% family bootstrap intervals. All seven changes and both differences in differences span zero.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="640" rx="18" fill="#f4f7f9"/>
+<text x="32" y="37" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI-150M    /    450 SYNTHETIC REWRITES    ·    90 FAMILIES</text>
+<text x="32" y="83" text-anchor="start" font-size="29" font-weight="700" fill="#162f43">How much did accuracy change with the wording?</text>
+<text x="32" y="117" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Variant minus standard, in percentage points. Whiskers show 95% family bootstrap intervals.</text>
+<text x="32" y="158" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Model · seed</text>
+<text x="1006" y="158" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Change [95% interval]</text>
+<text x="302" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">-12</text>
+<rect x="301" y="174" width="2.00" height="277" rx="4" fill="#dce5eb"/>
+<rect x="301" y="509" width="2.00" height="76" rx="4" fill="#dce5eb"/>
+<text x="390" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">-8</text>
+<rect x="389" y="174" width="2.00" height="277" rx="4" fill="#dce5eb"/>
+<rect x="389" y="509" width="2.00" height="76" rx="4" fill="#dce5eb"/>
+<text x="478" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">-4</text>
+<rect x="477" y="174" width="2.00" height="277" rx="4" fill="#dce5eb"/>
+<rect x="477" y="509" width="2.00" height="76" rx="4" fill="#dce5eb"/>
+<text x="566" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">0</text>
+<rect x="565" y="174" width="2.00" height="277" rx="4" fill="#4b6477"/>
+<rect x="565" y="509" width="2.00" height="76" rx="4" fill="#4b6477"/>
+<text x="654" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">+4</text>
+<rect x="653" y="174" width="2.00" height="277" rx="4" fill="#dce5eb"/>
+<rect x="653" y="509" width="2.00" height="76" rx="4" fill="#dce5eb"/>
+<text x="742" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">+8</text>
+<rect x="741" y="174" width="2.00" height="277" rx="4" fill="#dce5eb"/>
+<rect x="741" y="509" width="2.00" height="76" rx="4" fill="#dce5eb"/>
+<text x="32" y="199" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Released Rai-150M</text>
+<rect x="399.66" y="191" width="234.78" height="4" rx="4" fill="#4b6477"/>
+<rect x="398.66" y="187" width="2.00" height="12" rx="4" fill="#4b6477"/>
+<rect x="633.44" y="187" width="2.00" height="12" rx="4" fill="#4b6477"/>
+<rect x="510.11" y="186" width="14.00" height="14" rx="7" fill="#4b6477"/>
+<text x="1006" y="199" text-anchor="end" font-size="17" font-weight="650" fill="#4b6477">-2.22 [-7.56, +3.11]</text>
+<text x="32" y="244" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">RAI BPE 96k · 12</text>
+<rect x="341.11" y="236" width="249.33" height="4" rx="4" fill="#3466af"/>
+<rect x="340.11" y="232" width="2.00" height="12" rx="4" fill="#3466af"/>
+<rect x="589.44" y="232" width="2.00" height="12" rx="4" fill="#3466af"/>
+<rect x="461.22" y="231" width="14.00" height="14" rx="7" fill="#3466af"/>
+<text x="1006" y="244" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">-4.44 [-10.22, +1.11]</text>
+<text x="32" y="281" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode · 12</text>
+<rect x="390.0" y="273" width="224.89" height="4" rx="4" fill="#087462"/>
+<rect x="389.0" y="269" width="2.00" height="12" rx="4" fill="#087462"/>
+<rect x="613.89" y="269" width="2.00" height="12" rx="4" fill="#087462"/>
+<rect x="495.44" y="268" width="14.00" height="14" rx="7" fill="#087462"/>
+<text x="1006" y="281" text-anchor="end" font-size="17" font-weight="650" fill="#087462">-2.89 [-8.00, +2.22]</text>
+<text x="32" y="318" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Domain +7 · 12</text>
+<rect x="399.78" y="310" width="200.44" height="4" rx="4" fill="#a55a0c"/>
+<rect x="398.78" y="306" width="2.00" height="12" rx="4" fill="#a55a0c"/>
+<rect x="599.22" y="306" width="2.00" height="12" rx="4" fill="#a55a0c"/>
+<rect x="495.44" y="305" width="14.00" height="14" rx="7" fill="#a55a0c"/>
+<text x="1006" y="318" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">-2.89 [-7.56, +1.56]</text>
+<text x="32" y="363" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">RAI BPE 96k · 42</text>
+<rect x="365.56" y="355" width="239.55" height="4" rx="4" fill="#3466af"/>
+<rect x="364.56" y="351" width="2.00" height="12" rx="4" fill="#3466af"/>
+<rect x="604.11" y="351" width="2.00" height="12" rx="4" fill="#3466af"/>
+<rect x="480.78" y="350" width="14.00" height="14" rx="7" fill="#3466af"/>
+<text x="1006" y="363" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">-3.56 [-9.11, +1.78]</text>
+<text x="32" y="400" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode · 42</text>
+<rect x="404.67" y="392" width="210.22" height="4" rx="4" fill="#087462"/>
+<rect x="403.67" y="388" width="2.00" height="12" rx="4" fill="#087462"/>
+<rect x="613.89" y="388" width="2.00" height="12" rx="4" fill="#087462"/>
+<rect x="505.22" y="387" width="14.00" height="14" rx="7" fill="#087462"/>
+<text x="1006" y="400" text-anchor="end" font-size="17" font-weight="650" fill="#087462">-2.44 [-7.33, +2.22]</text>
+<text x="32" y="437" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Domain +7 · 42</text>
+<rect x="409.56" y="429" width="220.00" height="4" rx="4" fill="#a55a0c"/>
+<rect x="408.56" y="425" width="2.00" height="12" rx="4" fill="#a55a0c"/>
+<rect x="628.56" y="425" width="2.00" height="12" rx="4" fill="#a55a0c"/>
+<rect x="510.11" y="424" width="14.00" height="14" rx="7" fill="#a55a0c"/>
+<text x="1006" y="437" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">-2.22 [-7.11, +2.89]</text>
+<text x="32" y="489" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">Difference in changes   ·   SuperBPE B Unicode minus continued RAI BPE 96k</text>
+<text x="32" y="534" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Matched seed 12</text>
+<rect x="487.78" y="526" width="224.89" height="4" rx="4" fill="#162f43"/>
+<rect x="486.78" y="522" width="2.00" height="12" rx="4" fill="#162f43"/>
+<rect x="711.67" y="522" width="2.00" height="12" rx="4" fill="#162f43"/>
+<rect x="593.22" y="521" width="14.00" height="14" rx="7" fill="#162f43"/>
+<text x="1006" y="534" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">+1.56 [-3.56, +6.67]</text>
+<text x="32" y="571" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Matched seed 42</text>
+<rect x="487.78" y="563" width="205.33" height="4" rx="4" fill="#162f43"/>
+<rect x="486.78" y="559" width="2.00" height="12" rx="4" fill="#162f43"/>
+<rect x="692.11" y="559" width="2.00" height="12" rx="4" fill="#162f43"/>
+<rect x="583.44" y="558" width="14.00" height="14" rx="7" fill="#162f43"/>
+<text x="1006" y="571" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">+1.11 [-3.56, +5.78]</text>
+<text x="32" y="617" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Positive differences mean a more favorable change. The intervals allow either ordering.</text>
+</svg>

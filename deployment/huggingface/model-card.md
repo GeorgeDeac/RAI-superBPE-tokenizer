@@ -289,14 +289,18 @@ G2 helped guide the coverage rules. We verified the same [56 results](https://gi
 
 ## Informal Romanian and spelling
 
-The [Romanian pairs study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/romanian-pairs/README.md) includes 26 published pairs and 631 synthetic pairs awaiting independent review. Across both sides of 450 meaning-preserving synthetic pairs SuperBPE B Unicode used **11.57% fewer tokens** than RAI BPE 96k (95% interval 10.12–13.02%). It also showed greater sensitivity to informal wording.
+The [Romanian pairs study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/romanian-pairs/README.md) includes 26 published pairs and 631 synthetic pairs awaiting independent review. On 450 synthetic rewrites intended to preserve the answer, SuperBPE B Unicode saved **12.33%** against RAI BPE 96k on standard wording and **10.82%** on variants. Across both, it used **11.57% fewer tokens** (95% interval 10.12–13.02%).
 
 | Tokenizer | Standard → variant tokens | Change in tokens | Change in tokens per word |
 |---|---:|---:|---:|
 | SuperBPE B Unicode | 5,740 → 5,893 | +2.67% | +6.41% |
 | RAI BPE 96k | 6,547 → 6,608 | +0.93% | +4.61% |
 
-![Changes in token counts and overhead by topic with SuperBPE B Unicode](./assets/romanian-pairs.png)
+The average net increase was 0.34 tokens for SuperBPE B Unicode and 0.14 for RAI BPE 96k. Counting both increases and decreases as positive, the averages were **0.77 and 0.82** tokens. The interval for that difference includes zero.
+
+![How often prompts shrink or grow, with paired 95% intervals for the difference between tokenizers](./assets/rewrite-sensitivity.png)
+
+The intervals resample 90 template families. Neither difference passed the adjusted 5% threshold across 40 signed-rank tests. [Statistical analysis](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/sensitivity/README.md) · [Overhead by topic](./assets/romanian-pairs.png) · [Which merges survive](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/sensitivity/merges.md)
 
 Romanian normalization gave identical token IDs for all 45 pairs with modern and legacy diacritics. Literal mode kept the source spelling and used 699 tokens for modern forms and 1,048 for legacy forms. [Compare all tokenizers](./assets/romanian-savings.png) · [Data and review](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/data/romanian_pairs/README.md)
 

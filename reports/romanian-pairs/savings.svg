@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1188" viewBox="0 0 1040 1188" role="img" aria-labelledby="name description">
-<title id="name">How many tokens does B Unicode save?</title><desc id="description">Both sides of 450 synthetic meaning-preserving pairs    /    Positive values mean B Unicode uses fewer tokens than the row.</desc>
+<title id="name">How many tokens does SuperBPE B Unicode save?</title><desc id="description">Both sides of 450 synthetic pairs    /    Positive values mean SuperBPE B Unicode uses fewer tokens than the row.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="1188" rx="18" fill="#f4f7f9"/>
-<text x="25" y="38" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">How many tokens does B Unicode save?</text>
+<text x="25" y="38" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">How many tokens does SuperBPE B Unicode save?</text>
 <text x="1015" y="37" text-anchor="end" font-size="20" font-weight="700" fill="#087462">RAI SuperBPE</text>
-<text x="25" y="68" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Both sides of 450 synthetic meaning-preserving pairs    /    Positive values mean B Unicode uses fewer tokens than the row.</text>
+<text x="25" y="68" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Both sides of 450 synthetic pairs    /    Positive values mean SuperBPE B Unicode uses fewer tokens than the row.</text>
 <text x="25" y="101" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokenizer</text>
-<text x="282" y="101" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">B Unicode savings and 95% interval</text>
+<text x="282" y="101" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">SuperBPE B Unicode savings and 95% interval</text>
 <text x="790" y="101" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">Savings</text>
 <text x="900" y="101" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">Standard</text>
 <text x="1013" y="101" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">Variant</text>

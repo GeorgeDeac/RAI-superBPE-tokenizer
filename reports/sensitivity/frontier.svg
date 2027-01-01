@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="598" viewBox="0 0 1040 598" role="img" aria-labelledby="name description">
+<title id="name">Romanian compression and rewrite stability</title><desc id="description">Total tokens and mean absolute change per pair. The frontier minimizes both metrics.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="598" rx="18" fill="#f4f7f9"/>
+<text x="32" y="39" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    14 SUPERBPE CONFIGURATIONS    •    900 PROMPTS</text>
+<text x="32" y="83" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Which tokenizers keep counts low and stable?</text>
+<text x="32" y="118" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Lower and farther left is better. The green line connects the observed Pareto frontier.</text>
+<text x="32" y="164" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Mean absolute change  ·  tokens per pair</text>
+<rect x="74" y="183" width="516.00" height="303" rx="8" fill="white"/>
+<path d="M113.00 183.00 L113.00 486.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="113.0" y="510" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">11,200</text>
+<path d="M230.00 183.00 L230.00 486.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="230.0" y="510" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">11,500</text>
+<path d="M347.00 183.00 L347.00 486.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="347.0" y="510" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">11,800</text>
+<path d="M464.00 183.00 L464.00 486.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="464.0" y="510" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">12,100</text>
+<path d="M581.00 183.00 L581.00 486.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="581.0" y="510" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">12,400</text>
+<path d="M74.00 476.40 L590.00 476.40" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="481.4" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">0.76</text>
+<path d="M74.00 399.60 L590.00 399.60" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="404.5999999999999" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">0.80</text>
+<path d="M74.00 322.80 L590.00 322.80" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="327.80000000000007" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">0.84</text>
+<path d="M74.00 246.00 L590.00 246.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="63" y="251.0" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">0.88</text>
+<text x="332" y="540" text-anchor="middle" font-size="16" font-weight="650" fill="#162f43">Total tokens across both wordings</text>
+<path d="M128.99 352.67 L146.15 378.27" fill="none" stroke="#087462" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M146.15 378.27 L217.13 412.40" fill="none" stroke="#087462" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M217.13 412.40 L281.87 455.07" fill="none" stroke="#087462" stroke-width="2.2" stroke-dasharray="none"/>
+<g><title>SuperBPE A · 70% Romanian · digits + hyphens</title>
+<circle cx="128.99" cy="352.6667520000001" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE B · 70% Romanian · digits + hyphens</title>
+<circle cx="217.13" cy="412.400064" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE C · 70% Romanian · digits + hyphens</title>
+<circle cx="296.30" cy="399.5999999999999" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE A · 70% Romanian · standard</title>
+<circle cx="363.77" cy="216.13324799999998" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE B · 70% Romanian · standard</title>
+<circle cx="501.44" cy="254.53324800000001" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE C · 70% Romanian · standard</title>
+<circle cx="539.27" cy="318.533376" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE A · 65% Romanian · digits + hyphens</title>
+<circle cx="146.15" cy="378.26668800000004" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens / SuperBPE B Reuse · 65% Romanian · digits + hyphens / SuperBPE B Unicode · 65% Romanian · digits + hyphens</title>
+<circle cx="281.87" cy="455.0666879999999" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE C · 65% Romanian · digits + hyphens</title>
+<circle cx="294.74" cy="450.800064" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE A · 65% Romanian · standard</title>
+<circle cx="384.83" cy="275.866752" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE B · 65% Romanian · standard</title>
+<circle cx="517.82" cy="331.3332480000001" r="6" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE C · 65% Romanian · standard</title>
+<circle cx="534.98" cy="331.3332480000001" r="6" fill="#4b6477"/>
+</g>
+<text x="639" y="164" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">On the frontier</text>
+<text x="116.99000000000001" y="342.6667520000001" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">1</text>
+<circle cx="652.00" cy="208" r="13" fill="#087462"/>
+<text x="652" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="white">1</text>
+<text x="678" y="213" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE A · 70% Romanian</text>
+<text x="678" y="238" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">11,241 tokens   /   0.824 change</text>
+<text x="134.15" y="398.26668800000004" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">2</text>
+<circle cx="652.00" cy="286" r="13" fill="#087462"/>
+<text x="652" y="291" text-anchor="middle" font-size="15" font-weight="700" fill="white">2</text>
+<text x="678" y="291" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE A · 65% Romanian</text>
+<text x="678" y="316" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">11,285 tokens   /   0.811 change</text>
+<text x="205.13" y="432.400064" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">3</text>
+<circle cx="652.00" cy="364" r="13" fill="#087462"/>
+<text x="652" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text>
+<text x="678" y="369" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE B · 70% Romanian</text>
+<text x="678" y="394" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">11,467 tokens   /   0.793 change</text>
+<text x="269.87" y="475.0666879999999" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">4</text>
+<circle cx="652.00" cy="442" r="13" fill="#087462"/>
+<text x="652" y="447" text-anchor="middle" font-size="15" font-weight="700" fill="white">4</text>
+<text x="678" y="447" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE B Unicode · 65% Romanian</text>
+<text x="678" y="472" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">11,633 tokens   /   0.771 change</text>
+<text x="635" y="513" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">All four use digit and hyphen splitting.</text>
+<text x="32" y="578" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">SuperBPE B and SuperBPE B Reuse tie the default at point 4 with the same mix and splitting.</text>
+</svg>

@@ -166,6 +166,8 @@ Allow about 5 GB for checkpoints.
 
 In the [repeat measurements](../reports/experiment/replay.csv), all 44 main and 16 coverage runs matched the archived input hashes, token counts, seeds and padded positions. The coverage runs include eight repeats of shared controls, leaving 52 distinct settings across both experiments. Loss matched exactly in 40 of 44 and 14 of 16 runs respectively. The largest absolute difference was 0.00486 bits per byte or less. All three SuperBPE B profiles reproduced their archived loss. SuperBPE C with 65% Romanian and standard splitting again had the lowest mean at 2.7518. The next closest model was within 0.0002 in the replay. Treat differences this small cautiously.
 
+The [sensitivity study](../reports/sensitivity/README.md#how-repeatable-are-the-model-scores) adds a [second replay](../reports/sensitivity/proxy-replay.csv). It reproduced 47 of 60 losses exactly. With random embeddings the small difference between SuperBPE B Reuse and SuperBPE B changed direction.
+
 We keep the original two-seed results in the plots and publish the repeat scores alongside them. The CSV includes a digest for each temporary checkpoint. Use the same input paths as for the matrix run and keep the weights until verification finishes.
 
 ```sh

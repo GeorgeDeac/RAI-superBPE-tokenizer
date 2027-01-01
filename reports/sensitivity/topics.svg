@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="793" viewBox="0 0 1040 793" role="img" aria-labelledby="name description">
+<title id="name">Which rewrites change the comparison?</title><desc id="description">Differences of paired changes in token counts on 14 topics with pointwise family intervals.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="793" rx="18" fill="#f4f7f9"/>
+<text x="30" y="42" text-anchor="start" font-size="29" font-weight="700" fill="#162f43">Where does the token cost change most?</text>
+<text x="30" y="78" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">SuperBPE B Unicode minus RAI BPE 96k   /   tokens per rewrite   /   95% family intervals</text>
+<text x="30" y="123" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Topic</text>
+<text x="285" y="123" text-anchor="end" font-size="16" font-weight="650" fill="#4b6477">Families</text>
+<text x="448" y="123" text-anchor="middle" font-size="17" font-weight="650" fill="#162f43">Net change</text>
+<path d="M368.00 139.00 L368.00 673.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="368" y="698" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-1</text>
+<path d="M448.00 139.00 L448.00 673.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
+<text x="448" y="698" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">0</text>
+<path d="M528.00 139.00 L528.00 673.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="528" y="698" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+1</text>
+<text x="806" y="123" text-anchor="middle" font-size="17" font-weight="650" fill="#162f43">Absolute change</text>
+<path d="M726.00 139.00 L726.00 673.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="726" y="698" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-1</text>
+<path d="M806.00 139.00 L806.00 673.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
+<text x="806" y="698" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">0</text>
+<path d="M886.00 139.00 L886.00 673.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="886" y="698" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+1</text>
+<text x="30" y="165" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Legal references</text>
+<text x="285" y="165" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">4</text>
+<path d="M468.00 160.00 L588.00 160.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M468.00 156.00 L468.00 164.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M588.00 156.00 L588.00 164.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="528.00" cy="160" r="4.5" fill="#a55a0c"/>
+<text x="645" y="165" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+1.00</text>
+<path d="M706.00 160.00 L886.00 160.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M706.00 156.00 L706.00 164.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M886.00 156.00 L886.00 164.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="806.00" cy="160" r="4.5" fill="#3466af"/>
+<text x="1003" y="165" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.00</text>
+<text x="30" y="203" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Currency</text>
+<text x="285" y="203" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">6</text>
+<path d="M461.33 198.00 L514.67 198.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M461.33 194.00 L461.33 202.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M514.67 194.00 L514.67 202.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="488.00" cy="198" r="4.5" fill="#a55a0c"/>
+<text x="645" y="203" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.50</text>
+<path d="M739.33 198.00 L792.67 198.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M739.33 194.00 L739.33 202.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M792.67 194.00 L792.67 202.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="766.00" cy="198" r="4.5" fill="#3466af"/>
+<text x="1003" y="203" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.50</text>
+<text x="30" y="241" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Proper names</text>
+<text x="285" y="241" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">4</text>
+<path d="M456.00 236.00 L520.00 236.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M456.00 232.00 L456.00 240.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M520.00 232.00 L520.00 240.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="488.00" cy="236" r="4.5" fill="#a55a0c"/>
+<text x="645" y="241" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.50</text>
+<path d="M798.00 236.00 L878.00 236.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M798.00 232.00 L798.00 240.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M878.00 232.00 L878.00 240.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="838.00" cy="236" r="4.5" fill="#3466af"/>
+<text x="1003" y="241" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.40</text>
+<text x="30" y="279" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Chat abbreviations</text>
+<text x="285" y="279" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">11</text>
+<path d="M462.55 274.00 L506.18 274.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M462.55 270.00 L462.55 278.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M506.18 270.00 L506.18 278.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="484.36" cy="274" r="4.5" fill="#a55a0c"/>
+<text x="645" y="279" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.45</text>
+<path d="M769.64 274.00 L827.82 274.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M769.64 270.00 L769.64 278.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M827.82 270.00 L827.82 278.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="798.73" cy="274" r="4.5" fill="#3466af"/>
+<text x="1003" y="279" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.09</text>
+<text x="30" y="317" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Regional forms</text>
+<text x="285" y="317" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">7</text>
+<path d="M432.00 312.00 L512.00 312.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M432.00 308.00 L432.00 316.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M512.00 308.00 L512.00 316.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="475.43" cy="312" r="4.5" fill="#a55a0c"/>
+<text x="645" y="317" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.34</text>
+<path d="M767.14 312.00 L854.00 312.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M767.14 308.00 L767.14 316.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M854.00 308.00 L854.00 316.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="810.57" cy="312" r="4.5" fill="#3466af"/>
+<text x="1003" y="317" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.06</text>
+<text x="30" y="355" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Diacritics in context</text>
+<text x="285" y="355" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">9</text>
+<path d="M448.00 350.00 L492.44 350.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M448.00 346.00 L448.00 354.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M492.44 346.00 L492.44 354.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="465.78" cy="350" r="4.5" fill="#a55a0c"/>
+<text x="645" y="355" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.22</text>
+<path d="M779.33 350.00 L832.67 350.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M779.33 346.00 L779.33 354.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M832.67 346.00 L832.67 354.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="806.00" cy="350" r="4.5" fill="#3466af"/>
+<text x="1003" y="355" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.00</text>
+<text x="30" y="393" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Numbers</text>
+<text x="285" y="393" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">5</text>
+<path d="M416.00 388.00 L512.00 388.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M416.00 384.00 L416.00 392.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M512.00 384.00 L512.00 392.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="464.00" cy="388" r="4.5" fill="#a55a0c"/>
+<text x="645" y="393" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.20</text>
+<path d="M726.00 388.00 L790.00 388.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M726.00 384.00 L726.00 392.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M790.00 384.00 L790.00 392.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="758.00" cy="388" r="4.5" fill="#3466af"/>
+<text x="1003" y="393" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.60</text>
+<text x="30" y="431" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Romanian + English / code</text>
+<text x="285" y="431" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">6</text>
+<path d="M421.33 426.00 L501.33 426.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M421.33 422.00 L421.33 430.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M501.33 422.00 L501.33 430.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="461.33" cy="426" r="4.5" fill="#a55a0c"/>
+<text x="645" y="431" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.17</text>
+<path d="M752.67 426.00 L832.67 426.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M752.67 422.00 L752.67 430.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M832.67 422.00 L832.67 430.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="792.67" cy="426" r="4.5" fill="#3466af"/>
+<text x="1003" y="431" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.17</text>
+<text x="30" y="469" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Forum, chat and SMS</text>
+<text x="285" y="469" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">7</text>
+<path d="M413.71 464.00 L505.14 464.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M413.71 460.00 L413.71 468.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M505.14 460.00 L505.14 468.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="459.43" cy="464" r="4.5" fill="#a55a0c"/>
+<text x="645" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.14</text>
+<path d="M783.14 464.00 L863.14 464.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M783.14 460.00 L783.14 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M863.14 460.00 L863.14 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="826.57" cy="464" r="4.5" fill="#3466af"/>
+<text x="1003" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.26</text>
+<text x="30" y="507" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Legacy cedillas</text>
+<text x="285" y="507" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">9</text>
+<path d="M448.00 502.00 L448.00 502.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M448.00 498.00 L448.00 506.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.00 498.00 L448.00 506.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="448.00" cy="502" r="4.5" fill="#a55a0c"/>
+<text x="645" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.00</text>
+<path d="M806.00 502.00 L806.00 502.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M806.00 498.00 L806.00 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M806.00 498.00 L806.00 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="806.00" cy="502" r="4.5" fill="#3466af"/>
+<text x="1003" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.00</text>
+<text x="30" y="545" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Punctuation</text>
+<text x="285" y="545" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">5</text>
+<path d="M438.40 540.00 L448.00 540.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M438.40 536.00 L438.40 544.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.00 536.00 L448.00 544.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="444.80" cy="540" r="4.5" fill="#a55a0c"/>
+<text x="645" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.04</text>
+<path d="M806.00 540.00 L815.60 540.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M806.00 536.00 L806.00 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M815.60 536.00 L815.60 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="809.20" cy="540" r="4.5" fill="#3466af"/>
+<text x="1003" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.04</text>
+<text x="30" y="583" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Contractions</text>
+<text x="285" y="583" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">8</text>
+<path d="M418.00 578.00 L448.00 578.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M418.00 574.00 L418.00 582.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.00 574.00 L448.00 582.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="438.00" cy="578" r="4.5" fill="#a55a0c"/>
+<text x="645" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.12</text>
+<path d="M806.00 578.00 L836.00 578.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M806.00 574.00 L806.00 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M836.00 574.00 L836.00 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="816.00" cy="578" r="4.5" fill="#3466af"/>
+<text x="1003" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.12</text>
+<text x="30" y="621" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Simulated OCR</text>
+<text x="285" y="621" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">6</text>
+<path d="M408.00 616.00 L448.00 616.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M408.00 612.00 L408.00 620.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.00 612.00 L448.00 620.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="434.67" cy="616" r="4.5" fill="#a55a0c"/>
+<text x="645" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.17</text>
+<path d="M766.00 616.00 L806.00 616.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M766.00 612.00 L766.00 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M806.00 612.00 L806.00 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="792.67" cy="616" r="4.5" fill="#3466af"/>
+<text x="1003" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.17</text>
+<text x="30" y="659" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Dates and times</text>
+<text x="285" y="659" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">3</text>
+<path d="M416.00 654.00 L448.00 654.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M416.00 650.00 L416.00 658.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.00 650.00 L448.00 658.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="426.67" cy="654" r="4.5" fill="#a55a0c"/>
+<text x="645" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.27</text>
+<path d="M774.00 654.00 L806.00 654.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M774.00 650.00 L774.00 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M806.00 650.00 L806.00 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="784.67" cy="654" r="4.5" fill="#3466af"/>
+<text x="1003" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.27</text>
+<text x="30" y="741" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Right of zero means a larger change for SuperBPE B Unicode. Topics contain 3 to 11 families each.</text>
+<text x="30" y="770" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">These exploratory intervals do not account for the number of topics inspected.</text>
+</svg>

@@ -256,21 +256,35 @@ On 2,250 held-out web, English, code and mathematics documents, SuperBPE B Unico
 
 ### Informal Romanian and spelling
 
-**What happens when someone types `pt` instead of `pentru`?** An abbreviation can split a familiar phrase into several tokens. We tested chat, forum posts, regional forms, legal citations, dates, prices, proper names, mixed Romanian and code, and simulated OCR errors. The [657 pairs](data/romanian_pairs/README.md) include [26 published examples](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/4) and 631 synthetic pairs awaiting independent review.
+**Does shorter wording cost fewer tokens?** In a question about a ticket for Mara, replacing `pentru` with `pt` left the prompt at 11 tokens. In a legal question, shortening `articolul 3 alineatul (2) litera b)` to `art. 3 alin. (2) lit. b)` took the prompt from 17 to 21 tokens with SuperBPE B Unicode.
 
-Across both sides of **450 synthetic pairs with the same intended meaning**, SuperBPE B Unicode used **11.57% fewer tokens** than released RAI BPE (95% interval 10.12–13.02%). It was also more sensitive to changes in wording.
+We tested **450 synthetic rewrites intended to preserve the answer**. SuperBPE B Unicode saved **12.33%** against RAI BPE 96k on standard wording and **10.82%** on variants. Across both, it used **11.57% fewer tokens** (95% interval 10.12–13.02%).
 
 | Tokenizer | Standard wording | Variant wording | Change in tokens | Change in tokens per word |
 |---|---:|---:|---:|---:|
 | SuperBPE B Unicode | 5,740 | 5,893 | +2.67% | +6.41% |
 | RAI BPE 96k | 6,547 | 6,608 | +0.93% | +4.61% |
 
-[![Token overhead by topic for SuperBPE B Unicode on 450 Romanian rewrites](reports/romanian-pairs/overhead.svg)](reports/romanian-pairs/README.md)
+**How much did individual prompts change?** After shorter prompts offset longer ones, the average increase was 0.34 tokens for SuperBPE B Unicode and 0.14 for RAI BPE 96k. Counting changes in either direction, the averages were **0.77 and 0.82**. The difference in absolute change is uncertain.
 
-All **45 cedilla pairs** produced identical IDs under Romanian normalization. Literal mode preserved the source spelling and used 1,048 tokens for the legacy forms versus 699 for the modern forms. We scored the 100 contrasts where the answer changes separately and excluded 81 ambiguous or collapsed pairs from answer scoring. [Full study](reports/romanian-pairs/README.md) · [Answer accuracy](reports/g4/README.md)
+[![For SuperBPE B Unicode, 137 prompts grew, 246 stayed the same length and 67 shrank. The interval for the difference in absolute change includes zero.](reports/sensitivity/paired.svg)](reports/sensitivity/README.md)
+
+The chart shows paired 95% intervals from resampling 90 template families. Across 40 comparisons, neither difference with RAI BPE 96k passed the adjusted 5% threshold. [Sensitivity analysis](reports/sensitivity/README.md) · [All 23 tokenizers](reports/sensitivity/tables.md) · [Answer accuracy](reports/sensitivity/downstream.md)
 
 <details>
-<summary>💬 &nbsp;<strong>Compare token counts for informal Romanian</strong> &nbsp;<kbd>900 inputs</kbd></summary>
+<summary>💬 &nbsp;<strong>Explore wording, merge survival and byte fallback</strong> &nbsp;<kbd>14 topics</kbd></summary>
+
+The [657 pairs](data/romanian_pairs/README.md) include [26 published examples](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/4) and 631 synthetic pairs awaiting independent review. The examples cover chat, regional forms, punctuation, prices, dates, mixed Romanian and code, and simulated OCR errors. We scored the 100 contrasts where the answer changes separately and excluded 81 ambiguous or collapsed pairs from answer scoring.
+
+All **45 cedilla pairs** produced identical IDs under Romanian normalization. Literal mode preserved the source spelling and used 1,048 tokens for the legacy forms versus 699 for the modern forms.
+
+[![Token overhead by topic for SuperBPE B Unicode on 450 Romanian rewrites](reports/romanian-pairs/overhead.svg)](reports/romanian-pairs/README.md)
+
+The first stage added 17 tokens across the rewrites. The second stage made 136 fewer merges, accounting for the rest of the 153-token increase. **96.4% of merges on unchanged text survived.** [Merge survival and cache reuse](reports/sensitivity/merges.md) · [Controlled spelling and Unicode edits](reports/sensitivity/noise.md)
+
+[![Compression versus average absolute change for the 14 SuperBPE configurations](reports/sensitivity/frontier.svg)](reports/sensitivity/tables.md)
+
+[What changes by topic](reports/sensitivity/topics.svg) · [Training with noisy examples](reports/sensitivity/pilot.md)
 
 [![SuperBPE B Unicode savings against Romanian and international tokenizers](reports/romanian-pairs/savings.svg)](reports/romanian-pairs/tables.md)
 
@@ -439,6 +453,8 @@ Only 26 of SuperBPE B Unicode’s 512 added IDs appeared in these training windo
 **Would a shorter prompt yield more correct answers?** We started with the same pretrained Rai-150M, kept its RAI BPE tokenizer for one run and transferred its embeddings to SuperBPE B Unicode for another. Both saw the same text for 240 updates per seed. On 1,152 short questions, SuperBPE B Unicode used **7.66% fewer input tokens**. The transferred model answered fewer questions correctly in both runs.
 
 [![Prompt length and answer accuracy for released and adapted Rai-150M models](reports/g4/answers.svg)](reports/g4/README.md)
+
+On the [450 rewrites](reports/sensitivity/downstream.md), the SuperBPE B Unicode models started with lower accuracy. Their accuracy drops were 1.56 and 1.11 percentage points smaller than those of the matched RAI BPE 96k models. Both intervals include zero, so the results leave open which model handles rewrites better.
 
 | Training vocabulary | Accepted · seed 12 | Accepted · seed 42 | Input tokens per accepted answer · 12 / 42 |
 |---|---:|---:|---:|
@@ -678,6 +694,10 @@ python -m benchmarks.flores_plus_report --check
 python -m benchmarks.romanian_pairs validate
 python -m benchmarks.romanian_pairs report
 python -m benchmarks.g4_report --check
+python -m benchmarks.sensitivity --check
+python -m benchmarks.sensitivity_merges --check
+python -m benchmarks.sensitivity_noise --check
+python -m benchmarks.sensitivity_downstream --check
 ```
 
 For the new studies, follow the [FLORES+ replay](docs/flores-plus.md), [Romanian pairs and Inference Lab export](data/romanian_pairs/README.md), [two-seed vocabulary experiment](docs/domain.md#reproduction) and [G4 and short-answer evaluation](docs/g4.md#reproduce).
@@ -698,6 +718,7 @@ RAI SuperBPE builds on the [RAI training pipeline](https://github.com/pax-k/rai)
 | Spelling | [Tokenization efficiency across Arabic dialects · Alostad and Almutairi (2026)](https://doi.org/10.3390/bdcc10100356) | [Overhead from missing diacritics and legacy cedillas](reports/efficiency/comparisons.md#spelling) |
 | Translations | [Tokenization across languages · Petrov et al. (2023)](https://arxiv.org/abs/2305.15425), [FLORES-200](https://arxiv.org/abs/2207.04672) and [WMT16](https://aclanthology.org/W16-2301/) | [Romanian and English token counts on matched sentences](reports/parallel/README.md) |
 | Paired comparisons | [Koehn (2004)](https://aclanthology.org/W04-3250/) and [Demšar (2006)](https://www.jmlr.org/papers/v7/demsar06a.html) | [Bootstrap intervals, signed ranks and effect sizes](reports/efficiency/README.md#paired-tests) |
+| Wording sensitivity | [Holm (1979)](https://www.jstor.org/stable/4615733) and [Lakens (2017)](https://doi.org/10.1177/1948550617697177) | [Multiple comparisons, equivalence and variation across templates](reports/sensitivity/README.md#statistical-methods) |
 | Model quality | [Tokenization Is More Than Compression · Schmidt et al. (2024)](https://aclanthology.org/2024.emnlp-main.40/) | [Compression and prediction loss](reports/efficiency/README.md#compression-and-model-loss) and [Rai-150M at four prompt lengths](reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) |
 
 The [FLORES+ and informal Romanian studies](docs/references.md#shared-romanian-evaluations) extend the RAI bake-off. The [G4 grammar pilot](https://github.com/Romanian-AI-Initiative/evaluation/pull/9) and [technical vocabulary study](docs/domain.md) provide the model checks.

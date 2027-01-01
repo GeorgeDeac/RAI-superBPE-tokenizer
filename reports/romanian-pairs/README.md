@@ -15,6 +15,8 @@ SuperBPE B Unicode uses fewer tokens on 674 of the 900 synthetic inputs, ties on
 
 These are CPU tokenization measurements. The synthetic answers and labels await independent review. The [Rai-150M answer study](../g4/README.md) tests the 576 pairs with answer keys. How often these patterns occur in real conversations remains unknown.
 
+The [sensitivity study](../sensitivity/README.md) separates net growth from changes in either direction. It traces the additional tokens to [lost merges](../sensitivity/merges.md) and checks how often a rewrite [changes the answer grade](../sensitivity/downstream.md).
+
 ## Where the extra tokens appear
 
 ![Variant changes in total tokens and tokens per word by topic](overhead.svg)

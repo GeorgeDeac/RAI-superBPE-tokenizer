@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="444" viewBox="0 0 1040 444" role="img" aria-labelledby="name description">
+<title id="name">What does robustness-aware training cost?</title><desc id="description">Compared with frequency-only ranking, clean text used more tokens and stripped text used fewer.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="444" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    TRAINING PILOT    •    926 HELD-OUT EXAMPLES</text>
+<text x="32" y="81" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Does rewarding merges that survive edits help?</text>
+<text x="32" y="117" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Token cost of robustness-aware SuperBPE relative to frequency-only SuperBPE, at the same vocabulary size.</text>
+<text x="32" y="162" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Input</text>
+<text x="460" y="162" text-anchor="middle" font-size="16" font-weight="650" fill="#162f43">Change in total tokens</text>
+<text x="1006" y="162" text-anchor="end" font-size="16" font-weight="650" fill="#162f43">Change [95% interval]</text>
+<path d="M275.00 177.00 L275.00 350.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="275.0" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-1.25%</text>
+<path d="M340.00 177.00 L340.00 350.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="340" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-1%</text>
+<path d="M405.00 177.00 L405.00 350.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="405.0" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-0.75%</text>
+<path d="M470.00 177.00 L470.00 350.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="470.0" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-0.5%</text>
+<path d="M535.00 177.00 L535.00 350.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="535.0" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-0.25%</text>
+<path d="M600.00 177.00 L600.00 350.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
+<text x="600" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0%</text>
+<path d="M665.00 177.00 L665.00 350.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="665.0" y="373" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">+0.25%</text>
+<text x="32" y="207" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Clean</text>
+<path d="M605.86 201.00 L659.38 201.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M605.86 197.00 L605.86 205.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M659.38 197.00 L659.38 205.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="632.67" cy="201" r="4.5" fill="#a55a0c"/>
+<text x="1006" y="207" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">+0.126%  [+0.023, +0.228]</text>
+<text x="32" y="249" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Diacritics removed</text>
+<path d="M273.67 243.00 L349.12 243.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M273.67 239.00 L273.67 247.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M349.12 239.00 L349.12 247.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="313.13" cy="243" r="4.5" fill="#087462"/>
+<text x="1006" y="249" text-anchor="end" font-size="17" font-weight="650" fill="#087462">-1.103%  [-1.255, -0.965]</text>
+<text x="32" y="291" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">One transposition</text>
+<path d="M544.29 285.00 L600.76 285.00" fill="none" stroke="#4b6477" stroke-width="2" stroke-dasharray="none"/>
+<path d="M544.29 281.00 L544.29 289.00" fill="none" stroke="#4b6477" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M600.76 281.00 L600.76 289.00" fill="none" stroke="#4b6477" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="572.46" cy="285" r="4.5" fill="#4b6477"/>
+<text x="1006" y="291" text-anchor="end" font-size="17" font-weight="650" fill="#4b6477">-0.106%  [-0.214, +0.003]</text>
+<text x="32" y="333" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Both edits</text>
+<path d="M303.42 327.00 L369.40 327.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M303.42 323.00 L303.42 331.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M369.40 323.00 L369.40 331.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="337.62" cy="327" r="4.5" fill="#087462"/>
+<text x="1006" y="333" text-anchor="end" font-size="17" font-weight="650" fill="#087462">-1.009%  [-1.141, -0.887]</text>
+<text x="32" y="416" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Negative values mean fewer tokens. Wikipedia accounted for 343 of 383 tokens saved with both edits.</text>
+</svg>

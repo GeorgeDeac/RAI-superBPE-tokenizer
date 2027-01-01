@@ -74,6 +74,10 @@ python -m benchmarks.supplement --check --extra-domains heldout --lab-wiki clean
 
 [Runtime and neural benchmarks](benchmarks.md) cover CPU, cached appends, a small model with fresh and composed embeddings, and output-head costs. The archived training runs retain metrics, learning curves and checkpoint hashes. Model binaries and generated completion text are excluded. [Historical studies](../reports/context/README.md) keep different evaluation protocols and units separate.
 
+## Sensitivity to Romanian rewrites
+
+The [sensitivity report](../reports/sensitivity/README.md) compares 23 tokenizers on pairs that should keep the same answer. It separates average token growth from the magnitude of individual changes. Use the [reproduction commands](../reports/sensitivity/README.md#reproduce) for the paired tests, merge traces, byte fallback curves and Rai-150M answer comparisons. These checks use bundled data. Only the [training pilot](../reports/sensitivity/pilot.md#reproduction) needs a separate local training split.
+
 ## Paired efficiency and continuation tests
 
 The [study](../reports/efficiency/README.md) combines document-level length comparisons, a reanalysis of archived decoder runs and a separate generation test. Use the repository root for these commands. The first check recomputes 7,838 signed-rank tests, Friedman statistics, conditional Spearman permutation tests and paired bootstrap intervals from bundled inputs. The second regenerates the tables and figures in memory. Neither command needs model weights or network access.

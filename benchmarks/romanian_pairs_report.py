@@ -52,7 +52,7 @@ def overhead(rows):
     c = header(
         bottom,
         "When shorter wording costs more per word",
-        f"B Unicode    /    {overall['pairs']} synthetic meaning-preserving pairs    /    "
+        f"SuperBPE B Unicode    /    {overall['pairs']} synthetic pairs    /    "
         f"{overall['families']} families    /    Variant versus standard, pooled by topic",
     )
     c.label(25, 101, "Change in wording", 15, MUTED, 600)
@@ -115,11 +115,11 @@ def savings(rows, bands):
     bottom = 117 + 42 * len(ordered)
     c = header(
         bottom,
-        "How many tokens does B Unicode save?",
-        f"Both sides of {ordered[0]['pairs']} synthetic meaning-preserving pairs    /    "
-        "Positive values mean B Unicode uses fewer tokens than the row.",
+        "How many tokens does SuperBPE B Unicode save?",
+        f"Both sides of {ordered[0]['pairs']} synthetic pairs    /    "
+        "Positive values mean SuperBPE B Unicode uses fewer tokens than the row.",
     )
-    for pos, title in [(25, "Tokenizer"), (282, "B Unicode savings and 95% interval")]:
+    for pos, title in [(25, "Tokenizer"), (282, "SuperBPE B Unicode savings and 95% interval")]:
         c.label(pos, 101, title, 15, MUTED, 600)
     for pos, title in [(790, "Savings"), (900, "Standard"), (1013, "Variant")]:
         c.label(pos, 101, title, 15, MUTED, 600, "end")

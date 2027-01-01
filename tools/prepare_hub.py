@@ -117,6 +117,7 @@ def render_assets(dest):
         "flores-overhead": "flores-plus/overhead",
         "romanian-pairs": "romanian-pairs/overhead",
         "romanian-savings": "romanian-pairs/savings",
+        "rewrite-sensitivity": "sensitivity/paired",
         "domain-bpb": "domain/bpb",
         "g4-answers": "g4/answers",
     }.items():

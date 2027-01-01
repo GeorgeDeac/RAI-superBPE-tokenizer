@@ -53,6 +53,15 @@ We adapted the paper’s compression rate, fertility and token overhead measures
 - The [technical vocabulary pilot](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/0a424058de8c0c0ea6bf46247cd7c0f6acb505dd7b900dec9945fda0b4e48add/experiments/proxy) defines seven maintenance terms, templates and a technical test. The [Rai-150M continuation](domain.md) measures the effect of those additions after adapting a pretrained, tied-embedding model.
 - [G4 minimal pairs](https://github.com/Romanian-AI-Initiative/evaluation/pull/9) and [the diacritics scoring pilot](https://github.com/Romanian-AI-Initiative/evaluation/pull/8) define the mirrored Romanian grammar checks. Our [G4 reproduction](g4.md) adds separate short-answer and retrieval controls for the same checkpoints.
 
+## Sensitivity to rewrites
+
+The [Romanian sensitivity study](../reports/sensitivity/README.md) compares the same rewrites across tokenizers. We resample whole template families to keep related prompts together and report the change in both token costs and model accuracy.
+
+- Holm (1979), [A Simple Sequentially Rejective Multiple Test Procedure](https://www.jstor.org/stable/4615733). We adjust the 40 signed-rank comparisons together across two measures of change.
+- Lakens (2017), [Equivalence Tests](https://doi.org/10.1177/1948550617697177). We use two one-sided tests to show which differences the observations can rule out at three exploratory margins.
+- Laird and Ware (1982), [Random-Effects Models for Longitudinal Data](https://doi.org/10.2307/2529876). Our balanced repeated-measures model gives each template family its own random intercept. [Implementation and assumptions](../benchmarks/sensitivity_stats.py)
+- [The training pilot](../reports/sensitivity/pilot.md) adds an edit-survival score to the second-stage frequency objective. It uses separate small vocabularies and a held-out test split.
+
 ## The small language-model experiment
 
 The [four-layer decoder](../benchmarks/model.py) keeps the architecture fixed across tokenizers. These papers describe the components behind the [training protocol](benchmarks.md#equal-byte-language-model-proxy).
