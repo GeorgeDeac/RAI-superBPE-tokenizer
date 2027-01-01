@@ -67,6 +67,7 @@ TESTS = {
         "normalization",
         "stream",
         "benchmarks::test_cpu_and_streaming_smoke",
+        "benchmarks::test_default_profile_runtime_matches_pinned_inputs_and_raw_traces",
         "runner_systems::test_cpu_and_streaming",
         "runner_systems::test_dependencies_are_suite_specific",
     ),

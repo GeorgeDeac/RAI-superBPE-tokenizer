@@ -57,6 +57,8 @@ def test_all_tests_have_focused_suites(tmp_path):
 
 def test_replay_preserves_pinned_profiles_alongside_regional(tmp_path):
     check = catalog.jobs(ROOT, {}, tmp_path, "check")
+    runtime = dict(check["runtime"])["check-runtime-tests"]
+    assert "tests/test_benchmarks.py::test_default_profile_runtime_matches_pinned_inputs_and_raw_traces" in runtime
     for suite, job in (("compression", "check-public"), ("linguistic", "check-linguistic")):
         argv = dict(check[suite])[job]
         assert argv[argv.index("--models") + 1:argv.index("--output")] == [
