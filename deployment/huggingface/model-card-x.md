@@ -153,7 +153,7 @@ These experiments measure compression and short-run prediction. The X models and
 
 ### How many positions carry the same content?
 
-Across 2,009 Romanian–English FLORES-200 pairs, X learned saved **9.94%** of Romanian positions and **8.68%** of English positions relative to B Unicode. Normalization affected one sentence per side. Both modes give identical WMT16 counts.
+Across 2,009 Romanian–English FLORES-200 pairs, X learned saved **9.94%** of Romanian positions and **8.68%** of English positions relative to B Unicode. Normalization affected one sentence per side. For each tokenizer, default and literal mode gave the same WMT16 counts.
 
 | Tokenizer | Default RO | Default EN | Literal RO | Literal EN |
 | --- | ---: | ---: | ---: | ---: |
@@ -164,7 +164,13 @@ Across 2,009 Romanian–English FLORES-200 pairs, X learned saved **9.94%** of R
 
 ![Matched FLORES positions per sentence and spacing controls](https://huggingface.co/XooR/RAI-superBPE-tokenizer/resolve/b15b80ec10cc62b0bcef92f70d2c44aa84375d83/assets/romanian-english.png)
 
-[Full comparison of 71 configurations](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/0293d0a6428ae9afe8756298004ab17838df5873/reports/parallel/README.md) · [Checkpoint replay](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/0293d0a6428ae9afe8756298004ab17838df5873/docs/x-training.md#checking-existing-checkpoints)
+On **1,999 WMT16 news pairs**, X learned used **40,132 Romanian positions** and **41,354 English positions**. That saves **8.66%** and **8.06%** respectively against B Unicode.
+
+![X compared with B Unicode, then B Unicode compared with flat tokenizers on FLORES-200 and WMT16](https://huggingface.co/XooR/RAI-superBPE-tokenizer/resolve/9be27231555b8d95a414289e28d15c34734f5f19/assets/paired-savings.png)
+
+**Tie** means equal totals in that language. B, B Reuse and B Unicode each used **43,938 Romanian tokens** and **44,980 English tokens** on WMT16. On FLORES-200, B Unicode saved eight tokens per language compared with both other variants (about 0.017%).
+
+[Matched vocabulary chart](https://huggingface.co/XooR/RAI-superBPE-tokenizer/resolve/9be27231555b8d95a414289e28d15c34734f5f19/assets/vocabulary.png) · [Full comparison of 71 configurations](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/70935fb2ae6593d532cb17d194cbcd54fa10d0af/reports/parallel/README.md) · [Checkpoint replay](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/0293d0a6428ae9afe8756298004ab17838df5873/docs/x-training.md#checking-existing-checkpoints)
 
 ## Training and compatibility
 
