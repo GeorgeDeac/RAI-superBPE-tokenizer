@@ -43,7 +43,7 @@ Hyphens flanked by letters are counted separately inside and between syntactic w
 
 ### Merge verification and robustness
 
-For each SuperBPE model, the benchmark independently expands full-budget BPE parent IDs down to the stage-one cutoff. It verifies those IDs against both direct stage-one encoding and expansion of the final IDs on every public document. A heap replays the lowest-ranked pair with leftmost tie breaking on the first 32 documents of each domain. The learned phrase rules obey the training exclusions. For B Unicode the audit separately checks that the 512 additional rules join incomplete UTF-8 fragments into complete text. For B Reuse it replays the two-token replacements after the ranked merges.
+For each SuperBPE model, the benchmark independently expands full-budget BPE parent IDs down to the stage-one cutoff. It verifies those IDs against both direct stage-one encoding and expansion of the final IDs on every public document. A heap replays the lowest-ranked pair with leftmost tie breaking on the first 32 documents of each domain. The learned phrase rules obey the training exclusions. For SuperBPE B Unicode the audit separately checks that the 512 additional rules join incomplete UTF-8 fragments into complete text. For SuperBPE B Reuse it replays the two-token replacements after the ranked merges.
 
 An occurrence of a final token containing k stage-one pieces saves k − 1 IDs. The across-word category requires a letter on each side of whitespace inside that token. The histogram must account for the entire reduction from stage one. A full-size BPE parent has more ordinary BPE rules than the truncated first stage, so the net gain against that parent can be smaller.
 

@@ -17,21 +17,35 @@ def markdown_prose(path):
     return re.sub(r"`[^`\n]*`|\]\([^)]+\)", "", prose)
 
 
+def project_markdown():
+    yield from ROOT.glob("*.md")
+    for folder in ("docs", "reports", "data", "deployment"):
+        yield from (ROOT / folder).rglob("*.md")
+
+
 def test_docs_keep_legacy_names_in_code_and_paths_only():
     # Commands, filenames and the ID index must stay copyable. Visible prose,
     # headings and link labels should describe the tokenizer instead.
-    docs = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
-            *(ROOT / "reports").rglob("*.md"), *(ROOT / "data").rglob("*.md")]
     legacy = re.compile(r"\b(?:quotas?|ro70|ro48|baseline|original [ABC])\b", re.I)
-    for path in docs:
+    for path in project_markdown():
         prose = markdown_prose(path)
         assert not legacy.search(prose), path.relative_to(ROOT)
 
 
-def test_readme_uses_full_superbpe_b_names():
-    for path in (ROOT / "README.md", ROOT / "deployment/huggingface/model-card.md"):
+def test_docs_use_full_superbpe_names():
+    # A can be an article, C can name a language and Unicode can refer to the
+    # standard. Check ambiguous words in model lists and comparison contexts.
+    shorthand = re.compile(
+        r"(?<!SuperBPE )\bB\b|(?<!SuperBPE )\bC\b(?!\+\+| API\b)"
+        r"|(?<!SuperBPE )\bA\b(?=\s*(?:[,./|’]|and\b|at \d|variants?\b|vs\b))"
+        r"|(?<!SuperBPE\+ )\bX\b"
+        r"|(?<!SuperBPE B )\bReuse\b"
+        r"|(?<!SuperBPE B )\bUnicode\b(?= (?:vs\b|adds\b|uses\b|ranks?\b|ranked\b|shortened\b|·))"
+        r"|\bSuperBPE SuperBPE\b"
+    )
+    for path in project_markdown():
         for line in markdown_prose(path).splitlines():
-            assert not re.search(r"(?<!SuperBPE )\bB\b", line), (path, line)
+            assert not shorthand.search(line), (path.relative_to(ROOT), line)
 
 
 def test_report_tables_use_the_catalog():

@@ -6,7 +6,7 @@
 
 [![Default tokenizer training mix by dataset and comparison of the three character budgets](../reports/figures/training-mix.svg)](../reports/figures/training-mix.svg)
 
-The two [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this exact B fit. Reuse needs only the fitted vocabulary. Unicode ranks candidate merges using a Unicode inventory and the first 8,192 records already in this sample. Those records count once in the totals below.
+The two [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this exact SuperBPE B fit. SuperBPE B Reuse needs only the fitted vocabulary. SuperBPE B Unicode ranks candidate merges using a Unicode inventory and the first 8,192 records already in this sample. Those records count once in the totals below.
 
 **Counting rule.** Count Python `len(text)` on the selected document strings before tokenization. A Unicode code point counts once, including spaces, punctuation and newlines inside documents. UTF-8 bytes measure the same text encoded without JSON, delimiters, length prefixes or special tokens. “Romanian” describes the source partition. A page may contain several languages. Percentages use each sample's actual total, with rounding only for display.
 
@@ -16,7 +16,7 @@ Every recipe had a **2,000,000,000-character ceiling**. The sampler accepts whol
 
 ### 65% Romanian
 
-Four BPE 96k split variants and six SuperBPE variants used this sample, including the 96k B fit that underlies the B Unicode default. The 512 added merges use a character inventory and counts from the first 8,192 records in this sample. The Romanian target applied to both web sources together. FineWeb-2 supplied 54.81% of those Romanian characters. The two individual shares emerged from the sampled documents.
+Four BPE 96k split variants and six SuperBPE variants used this sample, including the 96k SuperBPE B fit that underlies the SuperBPE B Unicode default. The 512 added merges use a character inventory and counts from the first 8,192 records in this sample. The Romanian target applied to both web sources together. FineWeb-2 supplied 54.81% of those Romanian characters. The two individual shares emerged from the sampled documents.
 
 <!-- mix-65 -->
 | Dataset | Documents | Characters | UTF-8 bytes | Character share |

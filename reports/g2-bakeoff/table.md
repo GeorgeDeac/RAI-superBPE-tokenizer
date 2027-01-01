@@ -4,7 +4,7 @@
 
 [All 56 on one chart](leaderboard.svg) · [Spelling overhead](spelling.svg) · [Spacing experiment](fallback.svg)
 
-**Rank** compares all 56 candidates. **Registry rank** compares only the 54 ready entries in the pinned registry. The two rows marked **local** are SuperBPE B Reuse and B Unicode. All candidates use the same test documents. Lower values rank first, with ties sharing a rank. Rates give each of the five domains equal weight. Counts pool all 3,806 documents.
+**Rank** compares all 56 candidates. **Registry rank** compares only the 54 ready entries in the pinned registry. The two rows marked **local** are SuperBPE B Reuse and SuperBPE B Unicode. All candidates use the same test documents. Lower values rank first, with ties sharing a rank. Rates give each of the five domains equal weight. Counts pool all 3,806 documents.
 
 ## Byte fallback
 

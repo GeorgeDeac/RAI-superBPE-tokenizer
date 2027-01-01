@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Download CSV](extended.csv) · [All tests](extended-tests.json.gz) · [Methods](../../docs/flores-plus.md)
 
-The two additions use the local B Reuse and B Unicode profiles. EuroLLM-9B uses a verified local control in this replay. Each rank is one plus the number of smaller totals. Ties share a rank. The combined total includes both translations.
+The two additions use the local SuperBPE B Reuse and SuperBPE B Unicode profiles. EuroLLM-9B uses a verified local control in this replay. Each rank is one plus the number of smaller totals. Ties share a rank. The combined total includes both translations.
 
 ## Length and efficiency
 

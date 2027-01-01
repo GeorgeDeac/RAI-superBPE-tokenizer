@@ -1,6 +1,6 @@
 # SuperBPE with the Transformers fast API
 
-The v1.3.0 adapter keeps both trained stages. The public SuperBPE B Unicode checkpoint still encodes `Și-a luat o carte de la bibliotecă în 2026.` in nine IDs. Four of the words combine into two phrases, ` o carte` and ` de la`. Each phrase has a single character span. The default requires 96,512 rows. For a model trained with the v1.2.0 default, load the 96k B fit with `subfolder="variants/ro65-digits-hyphens-b"`.
+The v1.3.0 adapter keeps both trained stages. The public SuperBPE B Unicode checkpoint still encodes `Și-a luat o carte de la bibliotecă în 2026.` in nine IDs. Four of the words combine into two phrases, ` o carte` and ` de la`. Each phrase has a single character span. The default requires 96,512 rows. For a model trained with the v1.2.0 default, load the 96k SuperBPE B fit with `subfolder="variants/ro65-digits-hyphens-b"`.
 
 [Compatibility results](../reports/native-fast/README.md) · [Adapter source](../src/rai_superbpe/tokenization_rai_fast.py) · [Trainer and chat](transformers.md)
 
@@ -16,7 +16,7 @@ Every loading method below retains both trained stages.
 | Stock Transformers, public Hub main, no RAI package | The published fast adapter with `trust_remote_code=True` | Yes |
 | Local build with the [proposed integration](#test-the-transformers-source-patch) | `AutoTokenizer.from_pretrained(repo)` | No |
 
-Install the [v1.3.0 package](../README.md#use-the-installed-fast-adapter) with Python 3.11 or newer. The test target is Transformers 5.27.1 and Tokenizers 0.23.3. All 12 existing bundles keep their original trained files. [B Reuse and B Unicode](../reports/coverage/README.md) are two additional complete exports.
+Install the [v1.3.0 package](../README.md#use-the-installed-fast-adapter) with Python 3.11 or newer. The test target is Transformers 5.27.1 and Tokenizers 0.23.3. All 12 existing bundles keep their original trained files. [SuperBPE B Reuse and SuperBPE B Unicode](../reports/coverage/README.md) are two additional complete exports.
 
 ```python
 import rai_superbpe

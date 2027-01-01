@@ -166,7 +166,7 @@ def report_table(summary, extra):
         "[CSV with 95% intervals](summary.csv) · [Domain counts](domains.csv)\n\n"
         f"[All {len(summary)} on one chart](leaderboard.svg) · [Spelling overhead](spelling.svg) · [Spacing experiment](fallback.svg)\n\n"
         f"**Rank** compares all {len(summary)} candidates. **Registry rank** compares only the {registered} ready entries "
-        "in the pinned registry. The two rows marked **local** are SuperBPE B Reuse and B Unicode. "
+        "in the pinned registry. The two rows marked **local** are SuperBPE B Reuse and SuperBPE B Unicode. "
         "All candidates use the same test documents. Lower values rank first, with ties sharing a rank. "
         "Rates give each of the five domains equal weight. Counts pool all 3,806 documents.\n\n"
         "## Byte fallback\n\n"

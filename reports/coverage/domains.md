@@ -1,6 +1,6 @@
 # Byte coverage across languages and domains
 
-SuperBPE B Unicode reduced partial tokens on FLORES-200 from 16 to 0 for Romanian and from 18 to 2 for English. Across 2,250 heldout documents, partial tokens fell from 7,095 to 5,797, while the total fell by 649 tokens (0.041%). SuperBPE B Reuse kept the same length as B on every input and reduced heldout partial tokens to 6,899.
+SuperBPE B Unicode reduced partial tokens on FLORES-200 from 16 to 0 for Romanian and from 18 to 2 for English. Across 2,250 heldout documents, partial tokens fell from 7,095 to 5,797, while the total fell by 649 tokens (0.041%). SuperBPE B Reuse kept the same length as SuperBPE B on every input and reduced heldout partial tokens to 6,899.
 
 ![Partial-token rates for four models across six datasets](domains.svg)
 
@@ -8,7 +8,7 @@ SuperBPE B Unicode reduced partial tokens on FLORES-200 from 16 to 0 for Romania
 
 Each cell shows **total tokens / partial tokens**. A partial token starts or ends inside a UTF-8 code point. Fallback is the share of all tokens that are partial. A four-byte character can count as several partial tokens but only one split code point.
 
-| Dataset | Inputs | B | B Reuse | B Unicode | RAI BPE |
+| Dataset | Inputs | SuperBPE B | SuperBPE B Reuse | SuperBPE B Unicode | RAI BPE |
 |---|---:|---:|---:|---:|---:|
 | FLORES RO | 2,009 | 47,984 / 16 | 47,984 / 16 | 47,976 / 0 | 60,224 / 16 |
 | FLORES EN | 2,009 | 46,006 / 18 | 46,006 / 16 | 45,998 / 2 | 55,784 / 20 |
@@ -30,18 +30,18 @@ The gap compares total Romanian tokens with total English tokens on the same sen
 
 Each variant has the same 997 dev and 1,012 devtest positions. The totals below include Romanian and English once. Each language contributes equally many sentences, while scripts with more tokens carry more weight in the pooled fallback rate.
 
-| Model | Tokens | Partial | Fallback | Split code points | Shorter than B | Longer than B |
+| Model | Tokens | Partial | Fallback | Split code points | Shorter than SuperBPE B | Longer than SuperBPE B |
 |---|---:|---:|---:|---:|---:|---:|
 | SuperBPE B | 44,796,468 | 24,732,113 | 55.210% | 10,168,111 | 0 | 0 |
 | SuperBPE B Reuse | 44,796,468 | 24,209,817 | 54.044% | 9,906,963 | 0 | 0 |
 | SuperBPE B Unicode | 44,464,927 | 24,069,031 | 54.130% | 9,836,570 | 101,410 | 0 |
 | RAI BPE | 45,880,556 | 25,977,049 | 56.619% | 10,816,319 | 101,509 | 223,186 |
 
-Reuse reduced partial tokens in 148 variants and Unicode in 203. Unicode produced fewer partial tokens overall than Reuse. Its pooled rate is slightly higher because it also produced fewer tokens in total. Coverage varies widely across scripts. With Unicode, 94.93% of tokens on Japanese text were partial, compared with 0.09% on Russian.
+SuperBPE B Reuse reduced partial tokens in 148 variants and SuperBPE B Unicode in 203. SuperBPE B Unicode produced fewer partial tokens overall. Its pooled rate is slightly higher because it also produced fewer tokens in total. Coverage varies widely across scripts. With SuperBPE B Unicode, 94.93% of tokens on Japanese text were partial, compared with 0.09% on Russian.
 
 ## Robustness probes
 
-| Dataset | Inputs | B | B Reuse | B Unicode | RAI BPE |
+| Dataset | Inputs | SuperBPE B | SuperBPE B Reuse | SuperBPE B Unicode | RAI BPE |
 |---|---:|---:|---:|---:|---:|
 | Numbers | 1,000 | 11,496 / 0 | 11,496 / 0 | 11,496 / 0 | 24,951 / 0 |
 | Literal controls | 128 | 859 / 0 | 859 / 0 | 859 / 0 | 962 / 0 |
@@ -49,11 +49,11 @@ Reuse reduced partial tokens in 148 variants and Unicode in 203. Unicode produce
 | Unicode | 72 | 966 / 694 | 966 / 694 | 764 / 290 | 1,017 / 745 |
 | Emoji | 48 | 577 / 450 | 577 / 450 | 577 / 450 | 546 / 408 |
 
-The mixed stress set uses 1,000 cases per family from the existing generator with seed 742909. The numeric set uses the existing seed-30 templates. Each of the 128 controls is encoded as literal text. Dedicated Unicode and emoji cases run alone, after a space and in a sentence fragment. They cover stacked marks, bidirectional text, nonbreaking spaces, a literal U+FFFD, rare code points, skin tones, joiners, flags and variation selectors. Both profiles leave all emoji probe counts unchanged from B. These deliberately difficult probes measure behavior on specific strings.
+The mixed stress set uses 1,000 cases per family from the existing generator with seed 742909. The numeric set uses the existing seed-30 templates. Each of the 128 controls is encoded as literal text. Dedicated Unicode and emoji cases run alone, after a space and in a sentence fragment. They cover stacked marks, bidirectional text, nonbreaking spaces, a literal U+FFFD, rare code points, skin tones, joiners, flags and variation selectors. Both profiles leave all emoji probe counts unchanged from SuperBPE B. These deliberately difficult probes measure behavior on specific strings.
 
 ## Per-input checks
 
-All four tokenizers reconstructed the normalized text and its UTF-8 bytes exactly on all **421,334 inputs**. No literal input emitted a reserved ID. Neither profile increased the token count, partial-token count or fallback rate of any individual input compared with B.
+All four tokenizers reconstructed the normalized text and its UTF-8 bytes exactly on all **421,334 inputs**. No literal input emitted a reserved ID. Neither profile increased the token count, partial-token count or fallback rate of any individual input compared with SuperBPE B.
 
 | Model | Shorter | Same length | Longer | Fewer partial tokens | More partial tokens |
 |---|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ Use the repository's benchmark dependencies and a local copy of the [pinned FLOR
 python -m benchmarks.coverage_domains --flores /path/to/flores.tgz --extra-domains /path/to/heldout --check
 ```
 
-Run from the repository root with the local package installed. Replace `--check` with `--output out/coverage` for fresh files. The benchmark uses `load()` with the IDs below and `raw_batch()` without added controls. It verifies B and RAI BPE lengths against the archived per-input counts for both main languages and all four heldout files. Each CSV digest covers ordered pairs of token and partial-token counts as little-endian unsigned 32-bit integers. Positive savings mean fewer tokens than B.
+Run from the repository root with the local package installed. Replace `--check` with `--output out/coverage` for fresh files. The benchmark uses `load()` with the IDs below and `raw_batch()` without added controls. It verifies SuperBPE B and RAI BPE lengths against the archived per-input counts for both main languages and all four heldout files. Each CSV digest covers ordered pairs of token and partial-token counts as little-endian unsigned 32-bit integers. Positive savings mean fewer tokens than SuperBPE B.
 
 - SuperBPE B uses `quota-both-B`
 - SuperBPE B Reuse uses `quota-both-B-reuse`

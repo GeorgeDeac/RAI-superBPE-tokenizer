@@ -48,15 +48,15 @@ Savings compare each configuration against its own 96k BPE. Longer counts docume
 
 ## CPU and cache behavior
 
-The latest [eight-domain timings](coverage/runtime.json) compare all three B profiles on the same input.
+The latest [eight-domain timings](coverage/runtime.json) compare all three SuperBPE B profiles on the same input.
 
 ![CPU encoding by profile and implementation](figures/runtime.svg)
 
 ### Original 96k timing study
 
-Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.
+Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Prefix reuse comes from a separate 14,633-word-continuation test. These are CPU operations.
 
-| Tokenizer | Original | Portable | Compiled | Normalized | Decode | Append | Reuse |
+| Tokenizer | Original | Portable | Compiled | Normalized | Decode | Append | Prefix reuse |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 70% Romanian · digits + hyphens | 3.51 | 4.16 | 4.76 | 5.53 | 32.21 | 7.10× | 99.529% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 3.28 | 4.00 | 4.62 | 5.19 | 34.68 | 6.84× | 99.601% |

@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Romanian G2](g2.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](syntax.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
 
 Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 non-root arcs in the pinned splits. Distance runs from the first token of the earlier word to the last token of the later word. Both endpoints can share a single token, giving distance zero.
 

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from rai_superbpe import DEFAULT, MODELS, load, raw_batch
+from rai_superbpe.names import label_for
 from rai_superbpe.runtime import _byte_map
 
 from .common import ROOT, sha, write
@@ -21,7 +22,7 @@ SOURCE = "20b0f3ff435d0902c30eccface2d8a3c2a84c34f6ab147f23e48c9ff32fbe0cb"
 B, REUSE, UNICODE, RELEASE = "quota-both-B", "quota-both-B-reuse", "quota-both-B-unicode", "ro70-baseline"
 REGISTERED = {B: "rai-superbpe-ro65-dh-b", RELEASE: "rai-bpe-96k"}
 SIZES = {B: 96000, REUSE: 96000, UNICODE: 96512, RELEASE: 96000}
-LABELS = {B: "B 96k", REUSE: "B Reuse", UNICODE: "B Unicode", RELEASE: "RAI BPE"}
+LABELS = {key: label_for(key).title for key in (B, REUSE, UNICODE)} | {RELEASE: "RAI BPE 96k"}
 VARIANTS = ("normalised", "original", "cedilla", "stripped")
 METRICS = ("tokens", "partial", "splits", "ro_splits", "unknown", "inexact", "lossy")
 REPORT = ROOT / "reports" / "coverage"
@@ -257,11 +258,11 @@ def figure(results, domains):
                 18, MUTED)
     chart.box(18, 142, 1004, 246, "#ffffff", 12)
     chart.label(34, 174, "Tokenizer", 16, MUTED, 600)
-    for x, label in [(232, "Vocabulary"), (840, "Mean"), (1004, "Partial tokens")]:
+    for x, label in [(320, "Vocabulary"), (840, "Mean"), (1004, "Partial tokens")]:
         chart.label(x, 174, label, 16, MUTED, 600, "end")
 
     def pos(pct):
-        return round(282 + 1250 * pct, 2)
+        return round(370 + 990 * pct, 2)
 
     for tick in (0, 0.1, 0.2, 0.3):
         chart.box(pos(tick), 188, 1, 180, "#dce5eb", 0)
@@ -272,7 +273,7 @@ def figure(results, domains):
         y = 207 + i * 47
         label = LABELS[key] + ("*" if key not in REGISTERED else "")
         chart.label(34, y + 6, label, 18, color, 650)
-        chart.label(232, y + 6, f"{models[key]['vocab']:,}", 18, INK, 500, "end")
+        chart.label(320, y + 6, f"{models[key]['vocab']:,}", 18, INK, 500, "end")
         chart.box(pos(low), y - 2, pos(high) - pos(low), 4, color, 2)
         chart.items.append(f'<circle cx="{pos(mean)}" cy="{y}" r="8" fill="{color}" stroke="white" stroke-width="2"/>')
         chart.label(840, y + 6, f"{mean:.4f}%", 19, color, 700, "end")
@@ -281,15 +282,15 @@ def figure(results, domains):
     chart.label(32, 432, "Fallback by domain", 23, INK, 700)
     chart.label(1008, 432, "Partial tokens as a share of each domain’s token count", 16, MUTED, 500, "end")
     for i, label in enumerate(domain_names.values()):
-        chart.label(321 + i * 171, 472, label, 17, MUTED, 600, "end")
+        chart.label(369 + i * 159, 472, label, 17, MUTED, 600, "end")
     for i, (key, color) in enumerate(colors.items()):
         y = 507 + 36 * i
         if i % 2 == 0:
             chart.box(18, y - 24, 1004, 35, "#e5edf2", 5)
         chart.label(34, y, LABELS[key], 18, color, 650)
         for j, domain in enumerate(domain_names):
-            chart.label(321 + j * 171, y, f"{rates[key, domain]:.4f}%", 18, INK, 500, "end")
-    chart.label(32, 661, "* Reuse and Unicode are local experiments outside the 54 ready G2 entries.", 16, INK, 600)
+            chart.label(369 + j * 159, y, f"{rates[key, domain]:.4f}%", 18, INK, 500, "end")
+    chart.label(32, 661, "* SuperBPE B Reuse and SuperBPE B Unicode are local additions to the 54 ready G2 entries.", 16, INK, 600)
     chart.label(32, 690, "G2 counts a token as partial if decoding it alone produces U+FFFD. Unknown IDs are counted separately.",
                 16, MUTED)
     return chart.svg() + "\n"

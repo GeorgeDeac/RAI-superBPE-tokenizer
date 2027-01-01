@@ -6,7 +6,7 @@ Every row uses the same original document boundaries, raw whitespace and RAI nor
 
 Characters, words and UTF-8 bytes use pooled totals. [Paired tests for the full 67](efficiency/comparisons.md#romanian-documents) · [Separate 3,806-document G2 bake-off](g2-bakeoff/README.md)
 
-| Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | Chars/ID ↑ | B/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
+| Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | Chars/ID ↑ | Bytes/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **SuperBPE A · 65% Romanian · digits + hyphens** | 96,000 | 2,235,267 | 1.396 | 4.969 | 5.22 | 183.4 | 1.107 | 24 | +15.73% | 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 96,000 | 2,239,366 | 1.399 | 4.960 | 5.21 | 183.0 | 1.102 | 23 | +15.58% | 0 |
@@ -69,14 +69,14 @@ Characters, words and UTF-8 bytes use pooled totals. [Paired tests for the full 
 
 ## Coverage variants of SuperBPE B
 
-Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. Unicode adds 512 IDs for complete UTF-8 sequences. The token counts below show changes from the 96k B fit. Negative values mean fewer tokens. The last two columns count documents whose original text took fewer or more tokens than B.
+SuperBPE B Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. SuperBPE B Unicode adds 512 IDs for complete UTF-8 sequences. The table compares both with the 96k SuperBPE B tokenizer. Negative values mean fewer tokens. The last two columns count documents whose original text took fewer or more tokens than SuperBPE B.
 
 | Tokenizer | Vocab | Wiki | Books | Legal | Total | Collapsed | Shorter | Longer |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 96,000 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 96,512 | -1,335 | -96 | -291 | -1,722 | -1,720 | 199 | 0 |
 
-Reuse matched B’s length on every document, but its [ordered ID digests](public.json) differ from B’s in all three domains. Equal lengths do not imply identical token sequences.
+SuperBPE B Reuse matched SuperBPE B’s token count on every document. Their [ordered ID digests](public.json) differ in all three domains. Equal lengths do not imply identical token sequences.
 
 ## Layout sensitivity and coverage
 

@@ -22,7 +22,7 @@ Both [live GPU servers](../../docs/serving.md#what-we-verified) also passed the 
 
 The first stage respects word boundaries. The second can combine selected phrases across those boundaries. A single BPE merge list with a single splitting rule changed IDs even when the decoded text was identical. Here are all four [compiler experiments](../../benchmarks/native_compile.py). Counts are documents whose sequence differed out of 3,126. The range covers the 12 fitted vocabularies.
 
-| Single-stage candidate | 96k SuperBPE B | Range across fits | 96k B token count |
+| Single-stage candidate | 96k SuperBPE B | Range across fits | 96k SuperBPE B token count |
 |---|---:|---:|---:|
 | Keep the first-stage splits | 3,120 | 3,111–3,125 | 2,575,157 |
 | Combine merges and drop the splits | 1,622 | 1,012–1,622 | 2,233,892 |
@@ -30,7 +30,7 @@ The first stage respects word boundaries. The second can combine selected phrase
 | Also guard punctuation and whitespace | 1,397 | 1,388–1,431 | 2,253,541 |
 | **Two-stage adapter** | **0** | **0** | **2,241,911** |
 
-Every candidate decoded the corpus correctly. Even the closest changed a third of the 96k B fit's documents. The [raw counts](compilation.json) include 139 additional probes per candidate and fit. None of these candidates ships as a `tokenizer.json`. Use `save_pretrained()` to preserve both stages.
+Every candidate decoded the corpus correctly. Even the closest changed a third of the 96k SuperBPE B fit's documents. The [raw counts](compilation.json) include 139 additional probes per candidate and fit. None of these candidates ships as a `tokenizer.json`. Use `save_pretrained()` to preserve both stages.
 
 ## What does the fast interface cost?
 
@@ -48,7 +48,7 @@ These are median MB/s of original UTF-8 input for the 96k SuperBPE B, with one w
 | v1.1.0 batch decode | 8.882 | 34.9 ms |
 | Python adapter batch decode | 9.462 | 32.7 ms |
 
-The previous callback took about 8.4× as long as the Python adapter in the [original experiment](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/6f4f582a2fa6fc5ad24cdf24f7f6e80abacf0f49/reports/native-fast/fast-speed.json). We reran both paths alongside the new implementation. The comparisons above use only this new run. Returning offsets now takes about 11% longer than the Python adapter on the 96k B fit. Across the 12 fits, returning offsets sped up by 6.87–9.14× relative to the original callback.
+The previous callback took about 8.4× as long as the Python adapter in the [original experiment](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/6f4f582a2fa6fc5ad24cdf24f7f6e80abacf0f49/reports/native-fast/fast-speed.json). We reran both paths alongside the new implementation. The comparisons above use only this new run. Returning offsets now takes about 11% longer than the Python adapter on the 96k SuperBPE B fit. Across the 12 fits, returning offsets sped up by 6.87–9.14× relative to the original callback.
 
 The deferred measurement ends when the IDs, offsets and masks are available. The next row includes constructing all 90 native `Encoding` objects. The benchmark checks the complete serialized alignment states outside the timer on every repeat. The Python adapter returns plain lists and does not provide native word lookups. The ID-only rows omit attention masks. All methods use the portable engine on Windows, Python 3.12.8, Transformers 5.27.1, Tokenizers 0.23.3 and six Rayon threads. Other jobs shared the machine, so small timing differences are inconclusive.
 

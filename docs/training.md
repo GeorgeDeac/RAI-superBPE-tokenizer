@@ -225,7 +225,7 @@ These commands train **SuperBPE B · 65% Romanian · digits + hyphens** from
 the bundled **BPE 96k · 65% Romanian · digits + hyphens**. Substitute `out/quota-both/tokenizer.json`
 in **both** commands to use a refit. The cache holds little-endian uint32
 parent IDs with EOS ID 1 after every document. Keep its `train.json` beside
-`train.u32`. Reuse checks the parent SHA-256, tokenizers version, file size
+`train.u32`. Before reusing the cache, the trainer checks the parent SHA-256, tokenizers version, file size
 and encoded SHA-256. For one cutoff, substitute `--input out/quota/sample.jsonl`
 for `--cache out/cache-quota-both` to encode into temporary storage.
 
@@ -269,7 +269,7 @@ The [implementation](../training/fit_coverage.py) considers pairs of incomplete
 UTF-8 pieces that form valid text together. It skips pairs whose concatenation
 already has a vocabulary entry. Control IDs are excluded.
 
-**Reuse** enumerates pairs from the frozen vocabulary. For each pair it tries
+**SuperBPE B Reuse** enumerates pairs from the frozen vocabulary. For each pair it tries
 every byte boundary from left to right and takes the first split into two
 complete, existing pieces. This yields 311 two-to-two rules. A lookup after
 the learned merges can shift the boundary without adding rows or changing
@@ -277,7 +277,7 @@ the token count. The runtime adjusts character offsets as well. To recover
 the original first-stage segmentation, `expand()` may need to re-encode
 complete spans containing a replacement pair.
 
-**Unicode** appends 512 two-to-one merges at ranks below every learned
+**SuperBPE B Unicode** appends 512 two-to-one merges at ranks below every learned
 merge. IDs 96,000 through 96,511 represent whole UTF-8 strings. Each rule
 can save one token. The added symbols cannot trigger an earlier merge.
 The existing ID meanings and the aligned permutation below 96,000 stay
@@ -308,12 +308,12 @@ python -m training.fit_coverage /path/to/sample.jsonl --output out/coverage-fits
 The first command verifies the bundled manifests byte for byte. The second
 writes self-contained folders to a new destination. Open one with
 `load_path("out/coverage-fits/quota-both-B-unicode")`. The installed package
-shares the four immutable B files across profiles to keep the wheel small.
+shares the four immutable SuperBPE B files across profiles to keep the wheel small.
 
 **Training a model** requires using the same profile to encode the training
 shards, validation set and prompts. Rebuild cached token IDs and prompt
-caches when changing profiles. Reuse changes some sequences even though
-the vocabulary size stays fixed. Unicode requires at least 96,512 usable
+caches when changing profiles. SuperBPE B Reuse changes some sequences even though
+the vocabulary size stays fixed. SuperBPE B Unicode requires at least 96,512 usable
 embedding and output rows. If the model pads to 98,304, enable and train
 the new IDs and keep unused padding masked. With tied embeddings of width
 `d`, an unpadded model adds `512 × d` parameters. Untied input and output

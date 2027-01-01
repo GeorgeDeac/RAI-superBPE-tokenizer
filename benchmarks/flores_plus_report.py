@@ -97,7 +97,7 @@ def table(tag, data, tests):
     note = (
         "All 55 names come from [PR #5](pr-check.csv)."
         if tag == "frozen"
-        else "The two additions use the local B Reuse and B Unicode profiles."
+        else "The two additions use the local SuperBPE B Reuse and SuperBPE B Unicode profiles."
     )
     lines = [
         f"# {title} · {k} tokenizers",
@@ -200,11 +200,11 @@ The local replay matches [tokenizer-bakeoff PR #5](https://github.com/Romanian-A
 
 - **Translation length.** EuroLLM-9B has a {signed(base[EURO]["gap_pct"][0])} raw gap and {signed(base[EURO]["to_pct"][0])} overhead per word. SuperBPE C at 70% Romanian comes closest to equal token totals ({signed(base[C70]["gap_pct"][0])}), yet its overhead per word is {signed(base[C70]["to_pct"][0])}.
 - **Efficiency.** SuperBPE A at 70% Romanian uses the fewest Romanian tokens ({base[A70]["ro_tokens"]:,}). ROEN EN SB 200k uses the fewest English tokens ({base[EN]["en_tokens"]:,}) and {base[EN]["ro_tokens"]:,} Romanian tokens. ROEN Ent SB 128k has the lowest combined total ({base[ENT]["both_tokens"]:,}) and the closest per-word parity ({signed(base[ENT]["to_pct"][0])}).
-- **Paired direction.** For B, Romanian needs more tokens in {langs["tokens"][B]["more"]} of 281 articles and fewer tokens per word in {langs["fr"][B]["fewer"]}. The corresponding rank-biserial effects and adjusted p-values are {effect(langs["tokens"][B])} for totals and {effect(langs["fr"][B])} for fertility.
+- **Paired direction.** For SuperBPE B, Romanian needs more tokens in {langs["tokens"][B]["more"]} of 281 articles and fewer tokens per word in {langs["fr"][B]["fewer"]}. The corresponding rank-biserial effects and adjusted p-values are {effect(langs["tokens"][B])} for totals and {effect(langs["fr"][B])} for fertility.
 
 ### How much does SuperBPE B save?
 
-SuperBPE B ranks {b["ro_rank"]}th on Romanian, {b["en_rank"]}th on English and {b["both_rank"]}th on the combined total. Positive savings mean B uses fewer tokens than the reference. Intervals use 10,000 paired article draws. Each adjacent r / p column gives the rank-biserial effect of **candidate minus reference** on article fertility and the adjusted two-sided Wilcoxon p-value. Negative r favors the candidate.
+SuperBPE B ranks {b["ro_rank"]}th on Romanian, {b["en_rank"]}th on English and {b["both_rank"]}th on the combined total. Positive savings mean SuperBPE B uses fewer tokens than the reference. Intervals use 10,000 paired article draws. Each adjacent r / p column gives the rank-biserial effect of **candidate minus reference** on article fertility and the adjusted two-sided Wilcoxon p-value. Negative r favors the candidate.
 
 {comparisons(frozen, ft, [A70, A65, ENT, RAI, EURO])}
 
@@ -216,21 +216,23 @@ Each Friedman test uses 281 matched articles and 54 degrees of freedom. Bonferro
 
 Within each article, multiplying every tokenizer’s RO/EN ratio by the same word factor preserves ranks. FR and CR reverse the ordering within a language. These relationships explain the repeated Friedman statistics. Wilcoxon also uses the magnitudes of differences, so its counts can differ.
 
-**Which differences hold up?** B uses more tokens in both languages than A at 65% Romanian. Their overhead difference is inconclusive after correction (B minus A, r / p = {focus_effect(ft["to_pct"], B, A65)}). B has lower signed overhead than RAI BPE 96k (r / p = {focus_effect(ft["to_pct"], B, RAI)}), although RAI BPE is closer to zero. See [all B overhead contrasts](frozen.md#romanian-relative-to-english).
+**Which differences hold up?** At 65% Romanian, SuperBPE B uses more tokens in both languages than SuperBPE A. Their overhead difference is inconclusive after correction (SuperBPE B minus SuperBPE A, r / p = {focus_effect(ft["to_pct"], B, A65)}). SuperBPE B has lower signed overhead than RAI BPE 96k (r / p = {focus_effect(ft["to_pct"], B, RAI)}), although RAI BPE is closer to zero. See [all SuperBPE B overhead contrasts](frozen.md#romanian-relative-to-english).
 
 ## Extended comparison · 57 tokenizers
 
-**B Unicode ranks {u["ro_rank"]}th in Romanian, {u["en_rank"]}th in English and {u["both_rank"]}th on the combined total.** It uses {u["ro_tokens"]:,} Romanian and {u["en_tokens"]:,} English tokens. Its raw gap is {interval(u["gap_pct"])} and its per-word overhead is {interval(u["to_pct"])}. Both intervals resample complete articles.
+**SuperBPE B Unicode ranks {u["ro_rank"]}th in Romanian, {u["en_rank"]}th in English and {u["both_rank"]}th on the combined total.** It uses {u["ro_tokens"]:,} Romanian and {u["en_tokens"]:,} English tokens. Its raw gap is {interval(u["gap_pct"])} and its per-word overhead is {interval(u["to_pct"])}. Both intervals resample complete articles.
 
 ![Selected tokenizers ranked on combined tokens, with translation means and 95% article intervals](translation.svg)
 
-B Reuse matches B on all 2,024 sequence lengths. B Unicode adds 512 vocabulary entries and saves six tokens in each language, affecting four articles per side. The two-sided exact fertility tests against B give p = 0.125 before correction and 1 after correction. The large signed effects reflect only four nonzero differences among 281 articles. The small rank change gives little evidence of a general length advantage.
+SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 vocabulary entries and saves six tokens in each language, affecting four articles per side. The two-sided exact fertility tests against SuperBPE B give p = 0.125 before correction and 1 after correction. The large signed effects reflect only four nonzero differences among 281 articles. The small rank change gives little evidence of a general length advantage.
 
-### How much does B Unicode save?
+<a id="how-much-does-b-unicode-save"></a>
+
+### How much does SuperBPE B Unicode save?
 
 {comparisons(extended, et, [B, REUSE, A70, A65, ENT, RAI, EURO])}
 
-On this sample, B Unicode uses fewer tokens than RAI BPE 96k in both languages. Compared with B Unicode, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
+On this sample, SuperBPE B Unicode uses fewer tokens than RAI BPE 96k in both languages. Compared with SuperBPE B Unicode, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
 
 ### Differences across the extended roster
 

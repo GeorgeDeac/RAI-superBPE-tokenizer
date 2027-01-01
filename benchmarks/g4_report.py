@@ -17,7 +17,8 @@ from .parallel import read_counts, save
 from .rai_context import CHECKSUMS
 
 GROUPS = {"pr4": 26, "equivalent": 450, "contrast": 100}
-LABELS = {"released": "Released Rai-150M", "rai": "RAI BPE 96k", "unicode": "B Unicode", "domain": "B Domain +7"}
+LABELS = {"released": "Released Rai-150M", "rai": "RAI BPE 96k",
+          "unicode": "SuperBPE B Unicode", "domain": "SuperBPE B Domain +7"}
 
 
 def label(run):
@@ -200,7 +201,7 @@ def figure(stats):
         y = 201 + 42*i + (8 if i else 0) + (8 if i > 3 else 0)
         row = stats[key]["qa"]
         col = {"rai": BLUE, "unicode": PINE, "domain": GOLD, "released": MUTED}[key.split("-")[0]]
-        c.label(32, y, label(key), 17, INK, 600)
+        c.label(32, y, label(key), 16, INK, 600)
         for x, value, max_value, desc in [
             (290, row["input_tokens"]/row["n"], 110, f'{row["input_tokens"]/row["n"]:.1f}'),
             (660, row["accuracy_pct"], 100, f'{row["accuracy_pct"]:.1f}%')]:
@@ -252,8 +253,8 @@ def markdown(stats):
         "[Summary and preference changes](summary.json) · [Adaptation experiment](../../docs/domain.md)",
         "How much correct work fits into a token budget? We measured the released Rai-150M with its own "
         "tokenizer, then compared three versions after 240 additional training steps per seed. RAI BPE "
-        "retained the original vocabulary. B Unicode received transferred embeddings. B Domain used the "
-        "same transfer and seven extra maintenance terms. **A model trained from scratch with B Unicode "
+        "retained the original vocabulary. SuperBPE B Unicode received transferred embeddings. SuperBPE B Domain +7 used the "
+        "same transfer and seven extra maintenance terms. **A model trained from scratch with SuperBPE B Unicode "
         "could behave differently.**",
         "## Short answers",
         "Each run includes **1,152 prompts** from 576 answerable pairs. All models saw the same four worked "
@@ -263,7 +264,7 @@ def markdown(stats):
         "![Mean prompt length and accepted answer share by tokenizer and seed](answers.svg)",
         table(["Model · seed", "Mean input", "Strict", "Accepted", "Accuracy", "Accepted / 1k input", "Input / accepted"],
               [qa(name) for name in RUNS]),
-        "B Unicode shortened the prompts by **7.66%**. The transferred models answered fewer questions "
+        "SuperBPE B Unicode shortened the prompts by **7.66%**. The transferred models answered fewer questions "
         "correctly per 1,000 input tokens than the continued RAI BPE model with either seed. The seven "
         "extra terms did not shorten these prompts further.",
         "Tokens per accepted answer include the cost of unsuccessful attempts. This measures input volume. "

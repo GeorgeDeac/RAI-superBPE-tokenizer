@@ -186,7 +186,7 @@ def diagnostics(data):
         ))
         if any(n in models for n in COVERAGE):
             yield (
-                "The Unicode count includes 512 additional merge rules. Reuse moves the boundary between two "
+                "SuperBPE B Unicode includes 512 additional merge rules. SuperBPE B Reuse moves the boundary between two "
                 "tokens while keeping both positions, so it adds no tail entries or token savings."
             )
         yield (
@@ -205,7 +205,7 @@ def diagnostics(data):
     first = next(iter(models.values()))
     yield (
         "Each percentage is the fraction of appends that change at least one previous ID. "
-        "The prefix has at most 120 characters and the continuation adds 40. Reuse pools "
+        "The prefix has at most 120 characters and the continuation adds 40. Prefix reuse pools "
         "unchanged prefix IDs across all five groups. Max is the largest rollback in tokens."
     )
     yield " · ".join(f"{key.capitalize()} ({r['n']:,})" for key, r in first["prompts"].items())
@@ -216,7 +216,7 @@ def diagnostics(data):
         return [model(name), *(f"{r['changed'] / r['n']:.1%}" for r in prompts),
                 f"{reuse:.2%}", max(r["max_rollback"] for r in prompts)]
 
-    yield table(["Tokenizer", "Word", "Inside", "Sentence", "Colon", "Newline", "Reuse", "Max"], (
+    yield table(["Tokenizer", "Word", "Inside", "Sentence", "Colon", "Newline", "Prefix reuse", "Max"], (
         prefix_row(n, r) for n, r in sorted(models.items())
     ))
     yield "## Literal controls and numbers"
@@ -300,9 +300,9 @@ def pages(directory, results):
         if stem != "README":
             links.append(f"[JSON]({stem}.json)")
         key = ("Romanian shares refer to the tokenizer training mix by character count. "
-               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. ")
+               "SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. ")
         if any(n in results["g2"]["models"] for n in COVERAGE):
-            key += "B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. "
+            key += "SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. "
         key += f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present."
         documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
     return documents

@@ -32,21 +32,21 @@ For `eurollm-9b`, the PR’s status is gated. We used a separate authorized [Mod
 
 ### Extended roster
 
-The extension adds `rai-superbpe-ro65-dh-b-reuse` and `rai-superbpe-ro65-dh-b-unicode` through the local [ProfileAdapter](../benchmarks/g2_controls.py). The names identify the same recipes across reports. Both share the SuperBPE B files. The loader checks the manifest, stage 1 and merge hashes. Reuse retains 96,000 IDs and repairs fragments within the budget. Unicode adds 512 completion entries. Both use the 65% Romanian mix and digit and hyphen splitting. In the SuperBPE IDs, `ro70` denotes the 70% mixture, `std` standard splitting and `dh` digit and hyphen splitting. A, B and C allocate 64k, 80k and 88k IDs to stage 1 respectively within the original 96k budget.
+The extension adds `rai-superbpe-ro65-dh-b-reuse` and `rai-superbpe-ro65-dh-b-unicode` through the local [ProfileAdapter](../benchmarks/g2_controls.py). The names identify the same recipes across reports. Both share the SuperBPE B files. The loader checks the manifest, stage 1 and merge hashes. SuperBPE B Reuse retains 96,000 IDs and repairs fragments within the budget. SuperBPE B Unicode adds 512 completion entries. Both use the 65% Romanian mix and digit and hyphen splitting. In the SuperBPE IDs, `ro70` denotes the 70% mixture, `std` standard splitting and `dh` digit and hyphen splitting. SuperBPE A, SuperBPE B and SuperBPE C allocate 64k, 80k and 88k IDs to stage 1 respectively within the original 96k budget.
 
 ## Estimates and uncertainty
 
 We adapt compression rate, fertility, overhead and matched tests from [Alostad and Almutairi (2026)](https://doi.org/10.3390/bdcc10100356) to Romanian and English translations. The published PR reports the total-token ratio. Our word-adjusted measure uses [G2 shared words](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/blob/1ad383a158c60275e8803e4ae505d7c3bcbbe2446bfd08ab0c4800c31f18b26a/bakeoff/words.py). Letter runs joined by hyphens count as one word, as do digit runs joined by commas or periods. Apostrophes split words. Token counts include punctuation. The choice of word rule affects the cross-language comparison.
 
-Let T, W and C be sums of tokens, shared words and Unicode code points over one language. Use the same definitions within each bootstrap draw and within each article for matched tests.
+Let `T`, `W` and `C` be sums of tokens, shared words and Unicode code points over one language. Use the same definitions within each bootstrap draw and within each article for matched tests.
 
 | Measure | Formula | Interpretation |
 |---|---|---|
-| Compression rate (CR) | C / T | More characters per token means shorter encodings |
-| Fertility (FR) | T / W | Fewer tokens per word means shorter encodings |
-| Raw gap | 100 × (T_RO / T_EN − 1) | Extra tokens for the Romanian translations |
-| Token overhead (TO) | 100 × (FR_RO / FR_EN − 1) | Extra tokens per G2 word in Romanian |
-| Candidate savings | 100 × (1 − T_candidate / T_reference) | Positive values mean the candidate is shorter |
+| Compression rate (CR) | `C / T` | More characters per token means shorter encodings |
+| Fertility (FR) | `T / W` | Fewer tokens per word means shorter encodings |
+| Raw gap | `100 × (T_RO / T_EN − 1)` | Extra tokens for the Romanian translations |
+| Token overhead (TO) | `100 × (FR_RO / FR_EN − 1)` | Extra tokens per G2 word in Romanian |
+| Candidate savings | `100 × (1 − T_candidate / T_reference)` | Positive values mean the candidate is shorter |
 
 The Romanian side has 23,777 words and 148,571 characters. English has 22,165 words and 131,966 characters. A raw gap of +7.27% therefore corresponds to approximately equal fertility. Near-zero overhead can coexist with long sequences in both languages. These translations provide a single direction of comparison. Translation conventions, source length, vocabulary sizes, normalization and possible training overlap can affect the results. Reversing the denominator would change the percentages.
 

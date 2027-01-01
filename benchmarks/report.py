@@ -86,7 +86,7 @@ def leaderboard(rows, names):
         data.append([label, f"{d['vocab']:,}", f"{d['tokens']:,}", f"{d['fertility']:.3f}",
                      f"{d['cr']:.3f}", f"{d['bpt']:.2f}", f"{d['window']:.1f}", f"{d['g2']:.3f}", d["p99"],
                      f"{d['vs_release']:+.2f}%", d["failures"]])
-    return table(["Tokenizer", "Vocab", "Public IDs ↓", "IDs/word ↓", "Chars/ID ↑", "B/ID ↑", "W256 ↑",
+    return table(["Tokenizer", "Vocab", "Public IDs ↓", "IDs/word ↓", "Chars/ID ↑", "Bytes/ID ↑", "W256 ↑",
                   "G2 ↓", "P99 ↓", "Saved", "Lossy docs"], data)
 
 
@@ -99,16 +99,16 @@ def extended(rows, models):
                 "[Separate 3,806-document G2 bake-off](g2-bakeoff/README.md)",
                 leaderboard(rows, rows),
                 "## Coverage variants of SuperBPE B",
-                ("Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. "
-                 "Unicode adds 512 IDs for complete UTF-8 sequences. The token counts below show changes from the 96k B fit. "
+                ("SuperBPE B Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. "
+                 "SuperBPE B Unicode adds 512 IDs for complete UTF-8 sequences. The table compares both with the 96k SuperBPE B tokenizer. "
                  "Negative values mean fewer tokens. The last two columns count documents whose original text took "
-                 "fewer or more tokens than B."),
+                 "fewer or more tokens than SuperBPE B."),
                 table(["Tokenizer", "Vocab", "Wiki", "Books", "Legal", "Total", "Collapsed", "Shorter", "Longer"], [
                     [display_name(k), f'{rows[k]["vocab"]:,}',
                      *(f'{rows[k][field] - rows[B96][field]:,}' for field in (*DOMAINS, "tokens", "collapsed")),
                      changes[k]["shorter"], changes[k]["longer"]] for k in COVERAGE]),
-                ("Reuse matched B’s length on every document, but its [ordered ID digests](public.json) differ "
-                 "from B’s in all three domains. Equal lengths do not imply identical token sequences."),
+                ("SuperBPE B Reuse matched SuperBPE B’s token count on every document. Their [ordered ID digests](public.json) "
+                 "differ in all three domains. Equal lengths do not imply identical token sequences."),
                 "## Layout sensitivity and coverage",
                 """Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces by one ASCII space. Active counts distinct IDs on the original documents. Triples counts standalone ASCII strings `000`–`999` encoded as one ID.""",
                 table(["Tokenizer", "Wiki", "Books", "Legal", "Collapsed", "Active", "Triples", "UD tokens"],
@@ -265,11 +265,11 @@ def experiments():
              """Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.""",
              table(["Tokenizer", "Saved", "95% interval (%)", "Longer", "Triples", "Changed / 500", "Tail used", "Phrase share"], effects),
              "## CPU and cache behavior",
-             "The latest [eight-domain timings](coverage/runtime.json) compare all three B profiles on the same input.",
+             "The latest [eight-domain timings](coverage/runtime.json) compare all three SuperBPE B profiles on the same input.",
              "![CPU encoding by profile and implementation](figures/runtime.svg)",
              "### Original 96k timing study",
-             """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.""",
-             table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Reuse"], timing),
+             """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Prefix reuse comes from a separate 14,633-word-continuation test. These are CPU operations.""",
+             table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Prefix reuse"], timing),
              "## Language-model screen",
              """The chart and table rank 26 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fourteen green rows use SuperBPE with random embeddings. The eight orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
              "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",
@@ -327,10 +327,10 @@ def model_index(rows):
         f"**{display_name(RELEASE)}** is the reference for savings. "
         f"**{display_name(DEFAULT)}** loads by default. "
         f"Use **{display_name('quota-both')}** to compare the default with its own single-stage parent.",
-        ("Two coverage profiles share the 96k B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
+        ("Two coverage profiles share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
          "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. "
          "See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) "
-         "and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-b)."),
+         "and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-superbpe-b)."),
         table(["Tokenizer", "Stable ID", "Source"], [
             [v["label"], f"`{k}`", "Package" if k in packaged else v["group"]]
             for k, v in rows.items()

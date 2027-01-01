@@ -32,7 +32,7 @@ trusted chat controls. Text is normalized to NFC and Romanian cedillas are mappe
 to comma-below letters. Pair checkpoints with their exact tokenizer and ID layout.
 
 Version 1.3.0 loads **SuperBPE B Unicode** by default. It appends 512 IDs
-to the earlier B vocabulary and needs 96,512 trained input and output rows.
+to the earlier SuperBPE B vocabulary and needs 96,512 trained input and output rows.
 For models trained on the previous default, use `rai_superbpe.load("quota-both-B")`,
 `subfolder="variants/ro65-digits-hyphens-b"` on v1.3.0 or the v1.2.0 Hub root.
 Rebuild pretokenized data and prompt caches when switching tokenizers. See the [coverage measurements](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.3.0/reports/coverage).

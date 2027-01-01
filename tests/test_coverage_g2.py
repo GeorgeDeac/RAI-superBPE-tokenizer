@@ -166,7 +166,7 @@ def test_published_tables_match_data(evidence):
     report = (g2.REPORT / "g2.md").read_text(encoding="utf-8")
     for key, model in results["models"].items():
         n = model["normalised"]
-        row = (f"| `{key}` | {model['vocab']:,} | {n['partial']:,} / {n['tokens']:,} | "
+        row = (f"| {g2.LABELS[key]} (`{key}`) | {model['vocab']:,} | {n['partial']:,} / {n['tokens']:,} | "
                f"{n['macro_fallback_pct'][0]:.4f}% | {n['pooled_fallback_pct'][0]:.4f}% | "
                f"{n['splits']:,} | {n['affected']:,} |")
         assert row in report
@@ -178,5 +178,6 @@ def test_published_tables_match_data(evidence):
     for pair in results["paired"]:
         delta = [f"{v:+.4f}".replace("-", "−") for v in pair["macro_fallback_delta_pp"]]
         savings = [f"{v:.4f}" if v else "0" for v in pair["pooled_savings_pct"]]
-        assert (f"| {delta[0]} [{delta[1]}, {delta[2]}] | "
+        assert (f"| {g2.LABELS[pair['model']]} vs {g2.LABELS[pair['reference']]} "
+                f"| {delta[0]} [{delta[1]}, {delta[2]}] | "
                 f"{savings[0]} [{savings[1]}, {savings[2]}] |") in report

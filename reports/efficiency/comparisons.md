@@ -6,7 +6,7 @@ Read each row as **candidate minus default SuperBPE B Unicode**. Shorter, same a
 
 ## Romanian documents
 
-B Unicode on 3,126 documents uses 4.9581 characters per token and 1.3991 tokens per whitespace word. Rates pool all text. See the [full leaderboard](../../README.md#romanian-leaderboard) for counts and round-trip caveats.
+SuperBPE B Unicode on 3,126 documents uses 4.9581 characters per token and 1.3991 tokens per whitespace word. Rates pool all text. See the [full leaderboard](../../README.md#romanian-leaderboard) for counts and round-trip caveats.
 
 | Candidate | Chars/token ↑ | Tokens/word ↓ | Shorter | Same | Longer | r FR | p FR | r CR | p CR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -79,7 +79,7 @@ B Unicode on 3,126 documents uses 4.9581 characters per token and 1.3991 tokens 
 
 ## Shared G2 corpus
 
-B Unicode on 3,806 documents uses 5.1480 characters per token and 1.2669 tokens per G2 word. Rates average the five domains equally. The tests pair individual documents. † marks unknown IDs or lossy decoding. [Rankings and fallback](../g2-bakeoff/table.md) · [95% intervals](../g2-bakeoff/summary.csv)
+SuperBPE B Unicode on 3,806 documents uses 5.1480 characters per token and 1.2669 tokens per G2 word. Rates average the five domains equally. The tests pair individual documents. † marks unknown IDs or lossy decoding. [Rankings and fallback](../g2-bakeoff/table.md) · [95% intervals](../g2-bakeoff/summary.csv)
 
 | Candidate | Chars/token ↑ | Tokens/word ↓ | Shorter | Same | Longer | r FR | p FR | r CR | p CR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

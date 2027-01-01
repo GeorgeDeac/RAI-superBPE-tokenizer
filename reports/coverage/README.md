@@ -2,40 +2,40 @@
 
 [G2 by domain and spelling](g2.md) · [204 FLORES language and script sets](domains.md) · [How the rules were built](../../docs/training.md#rebuild-the-byte-coverage-profiles) · [Load a profile](../../README.md#quick-start)
 
-**B Unicode is the default from v1.3.0.** The tables use B for the earlier 96,000-entry fit. For an existing model, use its exact tokenizer. For a new 96,000-row model **B Reuse** is the least disruptive experiment. If the model can train 512 more rows, **B Unicode** gives the largest reduction in split characters on Romanian. Both keep the same decoder, control IDs and text normalization as B.
+**SuperBPE B Unicode has been the default since v1.3.0.** Its 512 extra entries give the largest reduction in split Romanian characters. For a new model with a fixed budget of 96,000 rows, **SuperBPE B Reuse** improves character coverage within that budget. Both profiles keep the decoder, control IDs and text normalization of SuperBPE B. For an existing model, keep the exact tokenizer it was trained with.
 
-| On 3,806 G2 documents | B | B Reuse | B Unicode |
+| On 3,806 G2 documents | SuperBPE B | SuperBPE B Reuse | SuperBPE B Unicode |
 |---|---:|---:|---:|
 | Vocabulary entries | 96,000 | 96,000 | 96,512 |
 | Mean partial-token rate across five domains | 0.1168% | 0.1041% | **0.0411%** |
 | Documents with at least one split | 264 | 239 | **114** |
 | Characters split across tokens | 2,414 | 2,214 | **685** |
-| Extra tokens saved over B | 0 | 0 | **1,729** |
+| Extra tokens saved over SuperBPE B | 0 | 0 | **1,729** |
 
 G2 helped identify the problem. The [rules](../../training/fit_coverage.py) use the frozen vocabulary, a Unicode character inventory and a prefix of the training mix. G2 is a targeted regression check. The [expanded G2 leaderboard](../g2-bakeoff/table.md) ranks these two local profiles alongside all 54 registered candidates and preserves the registry-only ranks.
 
-On the [wider evaluation](domains.md#per-input-checks), no input became longer or gained partial tokens. Reuse kept the length of all 421,334 inputs. Unicode shortened 101,515. The emoji probes were unchanged. Many non-Latin scripts still have high fallback. In a separate 1,000-document Romanian Wikipedia check, B and Reuse each used 674,692 tokens, versus 673,798 for Unicode. All three decoded the normalized documents exactly.
+On the [wider evaluation](domains.md#per-input-checks), no input became longer or gained partial tokens. SuperBPE B Reuse kept the length of all 421,334 inputs. SuperBPE B Unicode shortened 101,515. The emoji probes were unchanged. Many non-Latin scripts still have high fallback. In a separate 1,000-document Romanian Wikipedia check, SuperBPE B and SuperBPE B Reuse each used 674,692 tokens, versus 673,798 for SuperBPE B Unicode. All three decoded the normalized documents exactly.
 
 ## What did the models learn?
 
 ![Two individual training seeds per profile with random and composed embeddings](quality.svg)
 
-All runs used the same 4,096 training windows, 256 optimizer steps and 256 evaluation windows from Wikipedia, books, legal text and the web. Lower bits per byte (BPB) means better prediction on that text. The composed runs initialized merged tokens using their components and random weights. Each row compares to B with the same initialization.
+All runs used the same 4,096 training windows, 256 optimizer steps and 256 evaluation windows from Wikipedia, books, legal text and the web. Lower bits per byte (BPB) means better prediction on that text. The composed runs initialized merged tokens using their components and random weights. Each row compares to SuperBPE B with the same initialization.
 
-| Profile | Initialization | Seed 42 | Seed 73 | Mean BPB | Change vs B [95% interval] |
+| Profile | Initialization | Seed 42 | Seed 73 | Mean BPB | Change vs SuperBPE B [95% interval] |
 |---|---|---:|---:|---:|---:|
-| B | Random | 2.7957 | 2.8067 | 2.8012 | Reference |
-| B Reuse | Random | 2.8042 | 2.7968 | 2.8005 | −0.00066 [−0.00224, +0.00083] |
-| B Unicode | Random | 2.8148 | 2.7920 | 2.8034 | +0.00217 [−0.00361, +0.00647] |
-| B | Composed | 2.8028 | 2.7670 | 2.7849 | Reference |
-| B Reuse | Composed | 2.7975 | 2.7693 | 2.7834 | −0.00147 [−0.00294, −0.00005] |
-| B Unicode | Composed | 2.7753 | 2.8020 | 2.7887 | +0.00378 [−0.00195, +0.00740] |
+| SuperBPE B | Random | 2.7957 | 2.8067 | 2.8012 | Reference |
+| SuperBPE B Reuse | Random | 2.8042 | 2.7968 | 2.8005 | −0.00066 [−0.00224, +0.00083] |
+| SuperBPE B Unicode | Random | 2.8148 | 2.7920 | 2.8034 | +0.00217 [−0.00361, +0.00647] |
+| SuperBPE B | Composed | 2.8028 | 2.7670 | 2.7849 | Reference |
+| SuperBPE B Reuse | Composed | 2.7975 | 2.7693 | 2.7834 | −0.00147 [−0.00294, −0.00005] |
+| SuperBPE B Unicode | Composed | 2.7753 | 2.8020 | 2.7887 | +0.00378 [−0.00195, +0.00740] |
 | Released RAI BPE | Random | 2.7551 | 2.7606 | 2.7578 | Separate control |
-| BPE on B’s training mix | Random | 2.7699 | 2.7517 | 2.7608 | Separate control |
+| BPE on SuperBPE B’s training mix | Random | 2.7699 | 2.7517 | 2.7608 | Separate control |
 
-**No reliable quality winner emerged among the three B profiles.** Averaging the two seeds first and resampling the paired windows 1,000 times measures uncertainty from evaluation text. The interval for composed Reuse narrowly excludes zero, but the two seeds disagree on the direction of the change. These intervals cannot capture variation across new training runs.
+**No reliable quality winner emerged among the three SuperBPE B profiles.** Averaging the two seeds first and resampling the paired windows 1,000 times measures uncertainty from evaluation text. The interval for SuperBPE B Reuse with composed embeddings narrowly excludes zero, but the two seeds disagree on the direction of the change. These intervals cannot capture variation across new training runs.
 
-The 512 new IDs appeared only **38 times** in 269,142 Unicode training tokens. Only **26 distinct new IDs** appeared in training and nine appeared in evaluation. The model had 27,855,616 parameters versus 27,724,544 for B and Reuse. The 131,072 extra parameters come from 512 tied embedding rows of width 256. A larger run should measure how often each new ID is trained and compare loss on text with and without split characters.
+The 512 new IDs appeared only **38 times** in 269,142 SuperBPE B Unicode training tokens. Only **26 distinct new IDs** appeared in training and nine appeared in evaluation. The model had 27,855,616 parameters versus 27,724,544 for SuperBPE B and SuperBPE B Reuse. The 131,072 extra parameters come from 512 tied embedding rows of width 256. A larger run should measure how often each new ID is trained and compare loss on text with and without split characters.
 
 [16 run summaries and intervals](proxy.json) · [Protocol](../../docs/benchmarks.md#equal-byte-language-model-proxy) · [Training overlap](../../docs/training-data.md#what-trained-the-small-language-models)
 
@@ -47,19 +47,19 @@ The three rows use the same normalized samples on a Ryzen 9 3900X with six Rayon
 
 | Profile | Cython encode | Cython decode | Fast adapter IDs | Fast adapter offsets | Fast adapter decode | Append speedup | Prefix IDs reused |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| B | 5.11 | 40.76 | 4.75 | 3.48 | 14.94 | 6.90× | 99.863% |
-| B Reuse | 5.02 | 42.39 | 4.84 | 3.08 | 15.73 | 7.21× | 99.863% |
-| B Unicode | 5.13 | 41.93 | 4.96 | 3.40 | 15.70 | 6.63× | 99.863% |
+| SuperBPE B | 5.11 | 40.76 | 4.75 | 3.48 | 14.94 | 6.90× | 99.863% |
+| SuperBPE B Reuse | 5.02 | 42.39 | 4.84 | 3.08 | 15.73 | 7.21× | 99.863% |
+| SuperBPE B Unicode | 5.13 | 41.93 | 4.96 | 3.40 | 15.70 | 6.63× | 99.863% |
 
-The append test extends 512 prompts by 80 characters after 4,096 characters. The resulting IDs matched a full encoding every time. Reuse has a small extra boundary lookup. These timings do not establish an overall speed advantage for either variant.
+The append test extends 512 prompts by 80 characters after 4,096 characters. The resulting IDs matched a full encoding every time. SuperBPE B Reuse has a small extra boundary lookup. These timings do not establish an overall speed advantage for either variant.
 
 [CPU repetitions](runtime.json) · [Streaming](streaming.json) · [Transformers timings](fast-speed.json) · [90-document comparison of 58 tokenizers](../comparison.md#cpu-throughput)
 
-The CUDA test used three seeds each at 150M, 500M and 1B on an RTX 3090. All three tokenizers fit the test’s 98,304 padded rows. We divided the same measured token throughput by the public tokens per word for each profile. At 150M and batch one, 58.9 tokens/s projects to 42.07 words/s for B and Reuse, and 42.10 for Unicode. These projections describe the small change in input length. They cannot establish a serving speedup.
+The CUDA test used three seeds each at 150M, 500M and 1B on an RTX 3090. All three tokenizers fit the test’s 98,304 padded rows. We divided the same measured token throughput by the public tokens per word for each profile. At 150M and batch one, 58.9 tokens/s projects to 42.07 words/s for SuperBPE B and SuperBPE B Reuse, and 42.10 for SuperBPE B Unicode. These projections describe the small change in input length. They cannot establish a serving speedup.
 
 [CUDA measurements](cuda.json) · [Projection inputs](projection-inputs.json) · [All projected rates](projection.json)
 
-The portable Transformers exports, exported fast adapters and registered fast adapters reproduced the ordered public IDs and normalized text on all 14 configurations. The vLLM 0.36.0 and SGLang 1.0.1 tokenizer loaders also passed on both new profiles with both adapter types. Fast loaders matched offsets on 311 Reuse and 512 Unicode rule-derived strings. Scripted CPU checkpoints passed gateway tests for streaming, reasoning, tools and usage. [Live GPU engine and prefix-cache checks](../../docs/serving.md#what-we-verified) cover the 96k B only.
+The portable Transformers exports, exported fast adapters and registered fast adapters reproduced the ordered public IDs and normalized text on all 14 configurations. The vLLM 0.36.0 and SGLang 1.0.1 tokenizer loaders also passed on both new profiles with both adapter types. Fast loaders matched offsets on 311 strings derived from SuperBPE B Reuse rules and 512 from SuperBPE B Unicode rules. Scripted CPU checkpoints passed gateway tests for streaming, reasoning, tools and usage. [Live GPU engine and prefix-cache checks](../../docs/serving.md#what-we-verified) cover the 96k SuperBPE B only.
 
 On [200,000 synthetic inputs per profile](stress.json), Cython and portable IDs matched. All inputs decoded to their normalized text, recovered their original stage-one IDs and kept literal controls out of the reserved ID range. This stress set extends the 8,000 mixed probes above, so its counts overlap the wider evaluation.
 

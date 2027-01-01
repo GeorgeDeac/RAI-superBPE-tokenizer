@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](diagnostics.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
 
 ## Second-stage savings
 
@@ -25,7 +25,7 @@ Each merge replaces two IDs with one. **Gross savings** compare final IDs to the
 | SuperBPE C · 65% Romanian · standard | 2,665,649 | 2,371,093 | 294,556 | 65.8% | 5,302 / 8,000 | 14 |
 | SuperBPE C · 70% Romanian · standard | 2,671,425 | 2,373,149 | 298,276 | 66.5% | 5,596 / 8,000 | 14 |
 
-The Unicode count includes 512 additional merge rules. Reuse moves the boundary between two tokens while keeping both positions, so it adds no tail entries or token savings.
+SuperBPE B Unicode includes 512 additional merge rules. SuperBPE B Reuse moves the boundary between two tokens while keeping both positions, so it adds no tail entries or token savings.
 
 All 43,764 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,344 complete encodings. Width counts stage-one pieces.
 
@@ -52,11 +52,11 @@ The five most frequent final stage-two tokens per model. The visible ␠ marks a
 
 ## Prefix stability
 
-Each percentage is the fraction of appends that change at least one previous ID. The prefix has at most 120 characters and the continuation adds 40. Reuse pools unchanged prefix IDs across all five groups. Max is the largest rollback in tokens.
+Each percentage is the fraction of appends that change at least one previous ID. The prefix has at most 120 characters and the continuation adds 40. Prefix reuse pools unchanged prefix IDs across all five groups. Max is the largest rollback in tokens.
 
 Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 
-| Tokenizer | Word | Inside | Sentence | Colon | Newline | Reuse | Max |
+| Tokenizer | Word | Inside | Sentence | Colon | Newline | Prefix reuse | Max |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | BPE 128k · 47.5% Romanian · standard | 0.0% | 96.6% | 0.0% | 0.0% | 0.0% | 98.97% | 3 |
 | BPE 128k · 70% Romanian · standard | 0.0% | 96.6% | 0.0% | 0.0% | 0.0% | 98.95% | 4 |

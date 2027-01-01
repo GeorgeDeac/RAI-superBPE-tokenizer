@@ -36,7 +36,7 @@ throughput interpretation. To run the regression tests, install `.[test]` and
 run `python -m pytest -q tests/test_benchmarks.py`. The proxy integration test
 skips when the optional model dependencies are missing.
 
-For the two optional B profiles, the [byte coverage report](../reports/coverage/README.md)
+For the two SuperBPE B coverage profiles, the [byte coverage report](../reports/coverage/README.md)
 compares both seeds, CPU throughput, streaming, Transformers and CUDA estimates.
 It includes separate commands for replaying this experiment alongside the original matrix.
 
@@ -126,7 +126,7 @@ an existing timing file explicitly.
 
 ## Equal-byte language-model proxy
 
-The [joint loss chart](../reports/experiments.md#language-model-screen) includes the original 44 runs and eight additional B Unicode and B Reuse runs from the [coverage study](../reports/coverage/README.md). B Unicode uses 96,512 rows, so at width 256 it adds 131,072 tied parameters. All rows use the same training and evaluation windows.
+The [joint loss chart](../reports/experiments.md#language-model-screen) includes the original 44 runs and eight additional SuperBPE B Unicode and SuperBPE B Reuse runs from the [coverage study](../reports/coverage/README.md). SuperBPE B Unicode uses 96,512 rows, so at width 256 it adds 131,072 tied parameters. All rows use the same training and evaluation windows.
 
 The archived runs used the first 4,096 eligible windows from the Romanian
 partition. All came from FineWeb-2. Of those source documents, 2,300 also
@@ -164,7 +164,7 @@ Allow about 5 GB for checkpoints.
 
 ### Repeating the training runs
 
-In the [repeat measurements](../reports/experiment/replay.csv), all 44 main and 16 coverage runs matched the archived input hashes, token counts, seeds and padded positions. The coverage runs include eight repeats of shared controls, leaving 52 distinct settings across both experiments. Loss matched exactly in 40 of 44 and 14 of 16 runs respectively. The largest absolute difference was 0.00486 bits per byte or less. All B, Reuse and Unicode runs in the coverage comparison reproduced their archived loss. SuperBPE C with 65% Romanian and standard splitting again had the lowest mean at 2.7518. The next closest model was within 0.0002 in the replay. Treat differences this small cautiously.
+In the [repeat measurements](../reports/experiment/replay.csv), all 44 main and 16 coverage runs matched the archived input hashes, token counts, seeds and padded positions. The coverage runs include eight repeats of shared controls, leaving 52 distinct settings across both experiments. Loss matched exactly in 40 of 44 and 14 of 16 runs respectively. The largest absolute difference was 0.00486 bits per byte or less. All three SuperBPE B profiles reproduced their archived loss. SuperBPE C with 65% Romanian and standard splitting again had the lowest mean at 2.7518. The next closest model was within 0.0002 in the replay. Treat differences this small cautiously.
 
 We keep the original two-seed results in the plots and publish the repeat scores alongside them. The CSV includes a digest for each temporary checkpoint. Use the same input paths as for the matrix run and keep the weights until verification finishes.
 
@@ -210,20 +210,20 @@ python -m benchmarks.proxy_replay --matrix out/matrix --coverage out/coverage-ma
 
 ## Experimental branch
 
-**SuperBPE+ X** lives on `experimental/superbpe-plus`. X learned represents
+On `experimental/superbpe-plus`, **SuperBPE+ X learned** represents
 `Cărților!` in one context position by combining a base ID with an ending,
-a spelling pattern for capitalization and spacing, and punctuation. SuperBPE B
+a spelling pattern for capitalization and spacing, and punctuation. SuperBPE B Unicode
 uses four IDs for the same text.
 
-On the [Romanian documents](../README.md#romanian-leaderboard), X learned used
-2,037,968 positions versus 2,240,189 for B Unicode. The Transformer still runs once per
+On the [Romanian documents](../README.md#romanian-leaderboard), SuperBPE+ X learned used
+2,037,968 positions versus 2,240,189 for SuperBPE B Unicode. The Transformer still runs once per
 generated position, but the model must also predict the three extra fields.
-See the [current Unicode timings](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/experimental/superbpe-plus/reports/structured/mixed/README.md) for the two decoder sizes. Measure end-to-end speed on your workload
-before choosing X.
+See the [SuperBPE B Unicode timing comparison](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/experimental/superbpe-plus/reports/structured/mixed/README.md) for the two decoder sizes. Measure end-to-end speed on your workload
+before choosing SuperBPE+ X.
 
 See the [experimental branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) for all four variants and their matched results.
 The [tokenizer specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) accompany the branch.
-X parallel uses the adaptive tokenizer and changes the model’s output head.
+SuperBPE+ X parallel uses the SuperBPE+ X adaptive tokenizer and changes the model’s output head.
 
 ## Attribution
 

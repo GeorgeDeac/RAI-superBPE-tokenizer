@@ -13,11 +13,11 @@ Use Python 3.12. Run these commands from the repository root. Create the gateway
 python -m venv .venv-gateway
 .venv-gateway/bin/python -m pip install -e ".[serve,serve-test]"
 
-# Option A
+# vLLM environment
 python -m venv .venv-vllm
 .venv-vllm/bin/python -m pip install vllm==0.36.0 transformers==5.27.1 tokenizers==0.23.3
 
-# Option B
+# SGLang environment
 python -m venv .venv-sglang
 .venv-sglang/bin/python -m pip install sglang==1.0.1
 ```
@@ -132,7 +132,7 @@ Use `sglang` in both commands to run the other backend. The check starts a tempo
 
 ### What we verified
 
-The [B Reuse and B Unicode checks](../reports/coverage/README.md#runtime-and-integration) cover both engines’ tokenizer loaders, fast and Python exports, and CPU generation with the gateway. Use `python -m benchmarks.serve_fixture out/unicode-fixture --fast --model quota-both-B-unicode` to build a scripted 96,512-row checkpoint. Replace the ID with `quota-both-B-reuse` for the 96,000-row version. The live GPU cache measurements below apply to 96k B only.
+The [SuperBPE B Reuse and SuperBPE B Unicode checks](../reports/coverage/README.md#runtime-and-integration) cover both engines’ tokenizer loaders, fast and Python exports, and CPU generation with the gateway. Use `python -m benchmarks.serve_fixture out/unicode-fixture --fast --model quota-both-B-unicode` to build a scripted 96,512-row checkpoint. Replace the ID with `quota-both-B-reuse` for the 96,000-row version. The live GPU cache measurements below apply to 96k SuperBPE B only.
 
 Both launchers ran on an NVIDIA GeForce RTX 3090 with Linux containers under Docker Desktop. The scripted fixture used the 96k SuperBPE B vocabulary. The [live test](../benchmarks/serve_check.py) checked all 269 input IDs and 17 output IDs for a chat request, non-streamed and streamed text, a tool call, reasoning, usage and an append that forced a token rollback. Both engines reported nonzero reuse on the repeated chat and on the extended prompt. These are interoperability checks. They do not measure throughput or the quality of a trained Romanian model. The cache counts below came from a fresh server run. A second run can find the complete extended prompt in cache.
 

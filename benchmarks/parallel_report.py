@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from rai_superbpe import B96, DEFAULT
-from rai_superbpe.names import COVERAGE, RELEASE
+from rai_superbpe.names import COVERAGE, RELEASE, label_for
 from .common import ROOT, read
 from .efficiency_figures import translation_rates
 from .parallel_figures import percent_number, plots
@@ -39,7 +39,7 @@ def headline(data, table):
         savings = b["vs_parent"]
         rows.append([title, f'{src["n"]:,}', f'{b["ro"]["tokens"]:,}', f'{b["en"]["tokens"]:,}',
                      f'{b["gap"][0]:+.2f}%', *(interval(savings[s]["saved"]) for s in ("ro","en"))])
-    return table(["Corpus", "Pairs", "Unicode · RO", "Unicode · EN", "RO vs EN", "Saved vs parent · RO", "Saved vs parent · EN"], rows)
+    return table(["Corpus", "Pairs", "RO tokens", "EN tokens", "RO vs EN", "Saved vs parent · RO", "Saved vs parent · EN"], rows)
 
 
 def names(src):
@@ -92,17 +92,18 @@ def main_report(data, table, totals):
         "[Project](../../README.md) · [Method and replay](../../docs/parallel.md) · "
         "[Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)",
         "How many input tokens do translations of the same sentence take? The paired tests encode each side "
-        "separately, without a template or added control tokens. **Unicode** below means **" + label(DEFAULT) +
-        "**. Its single-stage parent is **" + label(PARENT) + "**. Unicode has 96,512 entries and the parent has 96,000.",
+        "separately, without a template or added control tokens. The table compares **" + label(DEFAULT) +
+        "** (96,512 entries) with its single-stage parent, **" + label(PARENT) + "** (96,000 entries).",
         headline(data, table),
         "The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. "
         "Brackets give 95% percentile intervals over 10,000 paired resamples of articles. "
         "A small language gap can also come from expensive English. Check both lengths.",
         "![Pooled character and word rates in Romanian and English on FLORES-200 and WMT16](../figures/translation-rates.svg)",
         "[All 67 on FLORES-200](#flores-200-compression-and-fertility) · [All 67 on WMT16](#wmt16-news-compression-and-fertility)",
-        "## How the coverage variants compare with B",
-        ("Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. "
-         "The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens. "
+        '<a id="how-the-coverage-variants-compare-with-b"></a>',
+        "## How the coverage variants compare with SuperBPE B",
+        ("SuperBPE B Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. SuperBPE B Unicode adds 512 IDs. "
+         "The table gives the change in total token count from the 96k SuperBPE B fit on each side. Negative values mean fewer tokens. "
          "**Tie** means equal totals in that language. We omit the interval for a tie only when both bounds are zero."),
         table(["Configuration", "FLORES RO", "FLORES EN", "WMT16 RO", "WMT16 EN"], [
             [label(n), *(count_delta(src["models"][n], src["models"][B96], s)
@@ -118,9 +119,9 @@ def main_report(data, table, totals):
         "by whitespace words (FR), separately per language. Translation changes both denominators. "
         "The [G2 spelling experiment](../efficiency/comparisons.md#spelling) instead keeps the words fixed.",
         "![SuperBPE B Unicode savings against named references on each corpus](../figures/paired-savings.svg)",
-        "**Fewer IDs** measures Unicode against each reference in that language, `100 × (1 − Unicode / reference)`. "
-        "**More text** is the corresponding increase in nominal capacity, `100 × (reference / Unicode − 1)`. "
-        "Negative numbers indicate a disadvantage for Unicode. These are ratios of pooled totals.",
+        "**Fewer IDs** compares the token count for SuperBPE B Unicode with each reference in that language, `100 × (1 − candidate / reference)`. "
+        "**More text** is the corresponding increase in nominal capacity, `100 × (reference / candidate − 1)`. "
+        "Negative numbers indicate a disadvantage for SuperBPE B Unicode. These are ratios of pooled totals.",
     ]
     for key, title, src in (("flores", "FLORES-200", primary), ("wmt", "WMT16 news", news)):
         sections += [
@@ -179,8 +180,8 @@ def sweep_report(data, table):
         "The RAI models reserve another 128 controls. We prune the learned vocabulary in order without "
         "retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing "
         "fits. A separately trained model at that size may behave differently. "
-        "The sweep uses B’s trained prefixes. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-b) "
-        "measures B Reuse and B Unicode separately. Their coverage rules apply after B’s learned merges.",
+        "The sweep uses the trained prefixes of SuperBPE A, SuperBPE B and SuperBPE C. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-superbpe-b) "
+        "measures SuperBPE B Reuse and SuperBPE B Unicode separately. Both apply coverage rules after the learned merges of SuperBPE B.",
         "## Common budget of 80,174 entries",
         table(["Configuration", "RO mean", "EN mean", "RO vs EN", "Stage two entries"], [
             [label(n), f'{r["ro"]["mean"][0]:.2f}', f'{r["en"]["mean"][0]:.2f}', interval(r["gap"], True),
@@ -189,19 +190,21 @@ def sweep_report(data, table):
         "## Romanian tokens per sentence",
         "The first curves follow the three references and the 65% Romanian family. Neurograf ends at 80,174. "
         "Its missing entries are outside its vocabulary. The 128k RAI fit and Ergo extend beyond our grid.",
-        table(["Entries", "RAI 128k", "Neurograf", "Ergo", "65% parent", "A", "B", "C"], [
+        table(["Entries", "RAI 128k", "Neurograf", "Ergo", "65% parent",
+               *(label_for(key).title for key in ARMS)], [
             [f"{k:,}", *(f'{sweep[n][str(k)]["ro"]["mean"][0]:.3f}' if str(k) in sweep[n] else "—"
                          for n in (RAI128, NEURO, "ergo", PARENT, *ARMS))] for k in GRID]),
     ]
     for parent in (PARENT, "ro70-both"):
         sections += [
             "## Savings against " + label(parent),
-            "Each letter uses the same first-stage split and training mix as the named parent. "
+            "Each SuperBPE variant uses the same first-stage split and training mix as the named parent. "
             "Savings are relative to its prefix at the same size, with paired 95% intervals. "
             "**Tie** means equal totals in that language. Before the first cross-word rule, both encoders "
             "use the same vocabulary and tie on every sentence.",
             table(["Content entries", "Variant", "Stage two", "RO mean", "EN mean", "Saved RO", "Saved EN"], [
-                [f"{int(k):,}", variant, f'{r["stage_two"]:,}', f'{r["ro"]["mean"][0]:.3f}',
+                [f"{int(k):,}", label_for(parent + "-" + variant).title, f'{r["stage_two"]:,}',
+                 f'{r["ro"]["mean"][0]:.3f}',
                  f'{r["en"]["mean"][0]:.3f}', *(savings_interval(r["vs_parent"][s]["saved"], r, sweep[parent][k], s)
                                                for s in ("ro", "en"))]
                 for variant in "ABC" for k,r in sweep[parent+"-"+variant].items() if int(k)>=63872])]

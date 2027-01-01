@@ -241,7 +241,7 @@ def figure(index):
 def markdown(index, info):
     def table(labels):
         lines = [
-            "| Dataset | Inputs | B | B Reuse | B Unicode | RAI BPE |",
+            "| Dataset | Inputs | " + " | ".join(LABELS[m] for m in SIZES) + " |",
             "|---|---:|---:|---:|---:|---:|",
         ]
         for domain, title in labels.items():
@@ -267,7 +267,7 @@ def markdown(index, info):
         f"Across {before['docs']:,} heldout documents, partial tokens fell from {before['partial']:,} "
         f"to {after['partial']:,}, while the total fell by {before['tokens'] - after['tokens']:,} tokens "
         f"({100 * (1 - after['tokens']/before['tokens']):.3f}%). "
-        f"SuperBPE B Reuse kept the same length as B on every input and reduced heldout partial tokens "
+        f"SuperBPE B Reuse kept the same length as SuperBPE B on every input and reduced heldout partial tokens "
         f"to {heldout[REUSE]['partial']:,}."),
         "",
         "![Partial-token rates for four models across six datasets](domains.svg)",
@@ -300,7 +300,7 @@ def markdown(index, info):
         "and English once. Each language contributes equally many sentences, while scripts with more tokens "
         "carry more weight in the pooled fallback rate."),
         "",
-        "| Model | Tokens | Partial | Fallback | Split code points | Shorter than B | Longer than B |",
+        "| Model | Tokens | Partial | Fallback | Split code points | Shorter than SuperBPE B | Longer than SuperBPE B |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for name, row in info["flores"].items():
@@ -308,10 +308,10 @@ def markdown(index, info):
                      f"{row['splits']:,} | {row['shorter']:,} | {row['longer']:,} |")
     lines += [
         "",
-        (f"Reuse reduced partial tokens in {improved(REUSE)} variants and Unicode in {improved(UNICODE)}. "
-        "Unicode produced fewer partial tokens overall than Reuse. Its pooled rate is slightly higher "
+        (f"SuperBPE B Reuse reduced partial tokens in {improved(REUSE)} variants and SuperBPE B Unicode in {improved(UNICODE)}. "
+        "SuperBPE B Unicode produced fewer partial tokens overall. Its pooled rate is slightly higher "
         "because it also produced fewer tokens in total. Coverage varies widely across scripts. "
-        f"With Unicode, {index['jpn_Jpan', UNICODE]['fallback_pct']:.2f}% of tokens on Japanese text "
+        f"With SuperBPE B Unicode, {index['jpn_Jpan', UNICODE]['fallback_pct']:.2f}% of tokens on Japanese text "
         f"were partial, compared with {index['rus_Cyrl', UNICODE]['fallback_pct']:.2f}% on Russian."),
         "",
         "## Robustness probes",
@@ -323,13 +323,13 @@ def markdown(index, info):
         "text. Dedicated Unicode and emoji cases run alone, after a space and in a sentence fragment. They "
         "cover stacked marks, bidirectional text, nonbreaking spaces, a literal U+FFFD, rare code points, "
         "skin tones, joiners, flags and variation selectors. Both profiles leave all emoji probe counts "
-        "unchanged from B. These deliberately difficult probes measure behavior on specific strings."),
+        "unchanged from SuperBPE B. These deliberately difficult probes measure behavior on specific strings."),
         "",
         "## Per-input checks",
         "",
         (f"All four tokenizers reconstructed the normalized text and its UTF-8 bytes exactly on all "
         f"**{total(B, 'docs'):,} inputs**. No literal input emitted a reserved ID. Neither profile increased "
-        "the token count, partial-token count or fallback rate of any individual input compared with B."),
+        "the token count, partial-token count or fallback rate of any individual input compared with SuperBPE B."),
         "",
         "| Model | Shorter | Same length | Longer | Fewer partial tokens | More partial tokens |",
         "|---|---:|---:|---:|---:|---:|",
@@ -363,10 +363,10 @@ def markdown(index, info):
         "",
         ("Run from the repository root with the local package installed. Replace `--check` with "
         "`--output out/coverage` for fresh files. The benchmark uses `load()` with the IDs below and "
-        "`raw_batch()` without added controls. It verifies B and RAI BPE lengths against the archived "
+        "`raw_batch()` without added controls. It verifies SuperBPE B and RAI BPE lengths against the archived "
         "per-input counts for both main languages and all four heldout files. Each CSV digest covers "
         "ordered pairs of token and partial-token counts as little-endian unsigned 32-bit integers. "
-        "Positive savings mean fewer tokens than B."),
+        "Positive savings mean fewer tokens than SuperBPE B."),
         "",
         *[f"- {label} uses `{name}`" for name, label in LABELS.items()],
     ]

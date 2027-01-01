@@ -2,9 +2,9 @@
 
 [Project](../../README.md) · [Method and replay](../../docs/parallel.md) · [Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)
 
-How many input tokens do translations of the same sentence take? The paired tests encode each side separately, without a template or added control tokens. **Unicode** below means **SuperBPE B Unicode · 65% Romanian · digits + hyphens**. Its single-stage parent is **BPE 96k · 65% Romanian · digits + hyphens**. Unicode has 96,512 entries and the parent has 96,000.
+How many input tokens do translations of the same sentence take? The paired tests encode each side separately, without a template or added control tokens. The table compares **SuperBPE B Unicode · 65% Romanian · digits + hyphens** (96,512 entries) with its single-stage parent, **BPE 96k · 65% Romanian · digits + hyphens** (96,000 entries).
 
-| Corpus | Pairs | Unicode · RO | Unicode · EN | RO vs EN | Saved vs parent · RO | Saved vs parent · EN |
+| Corpus | Pairs | RO tokens | EN tokens | RO vs EN | Saved vs parent · RO | Saved vs parent · EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | FLORES-200 | 2,009 | 47,976 | 45,998 | +4.30% | 18.71% [18.32, 19.10] | 14.93% [14.52, 15.33] |
 | WMT16 news | 1,999 | 43,938 | 44,980 | -2.32% | 18.72% [18.25, 19.19] | 15.11% [14.42, 15.82] |
@@ -15,9 +15,11 @@ The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold th
 
 [All 67 on FLORES-200](#flores-200-compression-and-fertility) · [All 67 on WMT16](#wmt16-news-compression-and-fertility)
 
-## How the coverage variants compare with B
+<a id="how-the-coverage-variants-compare-with-b"></a>
 
-Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens. **Tie** means equal totals in that language. We omit the interval for a tie only when both bounds are zero.
+## How the coverage variants compare with SuperBPE B
+
+SuperBPE B Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. SuperBPE B Unicode adds 512 IDs. The table gives the change in total token count from the 96k SuperBPE B fit on each side. Negative values mean fewer tokens. **Tie** means equal totals in that language. We omit the interval for a tie only when both bounds are zero.
 
 | Configuration | FLORES RO | FLORES EN | WMT16 RO | WMT16 EN |
 | --- | ---: | ---: | ---: | ---: |
@@ -34,7 +36,7 @@ Each **compression and fertility** table divides pooled Unicode characters by to
 
 ![SuperBPE B Unicode savings against named references on each corpus](../figures/paired-savings.svg)
 
-**Fewer IDs** measures Unicode against each reference in that language, `100 × (1 − Unicode / reference)`. **More text** is the corresponding increase in nominal capacity, `100 × (reference / Unicode − 1)`. Negative numbers indicate a disadvantage for Unicode. These are ratios of pooled totals.
+**Fewer IDs** compares the token count for SuperBPE B Unicode with each reference in that language, `100 × (1 − candidate / reference)`. **More text** is the corresponding increase in nominal capacity, `100 × (reference / candidate − 1)`. Negative numbers indicate a disadvantage for SuperBPE B Unicode. These are ratios of pooled totals.
 
 ## FLORES-200
 
