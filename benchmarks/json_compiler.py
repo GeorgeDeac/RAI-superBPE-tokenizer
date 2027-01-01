@@ -275,7 +275,12 @@ def check_result(name, result, saved):
         return {k: v for k, v in row.items() if k not in ignore}
 
     for key in ("compiler", "controls"):
-        if stable(result[key]) != stable(saved[key]):
+        current, reference = stable(result[key]), stable(saved[key])
+        if key == "compiler":
+            # Exports predating the spelling option always used the Romanian normalizer.
+            current.setdefault("normalization", "romanian")
+            reference.setdefault("normalization", "romanian")
+        if current != reference:
             raise ValueError(f"{name} changed {key}")
     for key, row in result["groups"].items():
         if row != saved["groups"][key]:
