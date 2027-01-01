@@ -21,6 +21,7 @@ This repository includes **12 trained SuperBPE variants** developed at [capablan
 - **Shorter Romanian inputs.** B Unicode saved **412,327 tokens** across Wikipedia, books and legislation. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens. The [model experiments](#compression-and-model-quality) show why shorter inputs alone cannot predict model quality.
 - **Fewer split characters.** Compared with 96k B on the shared Romanian G2 corpus, **B Reuse** reduced mean byte fallback by **10.8%** with the existing vocabulary. **B Unicode** reduced it by **64.8%** with 512 extra entries. Neither lengthened a single document. [Results and trade-offs](#byte-fallback-on-the-shared-g2-corpus)
 - **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B Unicode decoded **2.27× as fast** as the released RAI BPE (38.32 vs 16.85 MB/s). Encoding was slower (4.73 vs 6.11 MB/s) on the [same 90 documents](reports/comparison.md#cpu-throughput).
+- **Romanian spelling or exact text.** The current flat and experimental X tokenizers share the same default. They compose Unicode accents and map `ş/ţ` to `ș/ț`, including uppercase. They leave missing diacritics alone. Use `load(normalization="literal")` when source spelling matters, for example in historical transcriptions. [Input modes](docs/runtime.md#encoding-and-decoding)
 - **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. The 96k B fit took **32 ms** to extend 512 cached prompts versus **246 ms** to re-encode them in full in the [v1.1.0 run](reports/native-fast/README.md#wider-regression-checks).
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
 - **Fast tokenizer API.** Access word, character and sequence positions through `PreTrainedTokenizerFast`. Ordinary batches build alignment objects only for the rows you inspect. In our [90-document test](reports/native-fast/README.md#what-does-the-fast-interface-cost), 96k B returned offsets **7.20× faster** than the previous fast adapter and built all native alignments **4.00× faster**. Standalone tokenization leaves PyTorch and Transformers unloaded.
@@ -477,6 +478,8 @@ assert unicode_b.decode(unicode_b.encode(" Čadca").ids) == " Čadca"
 ### Hugging Face Transformers
 
 Use **`RAISuperBPETokenizerFast`** for training and inference. Both loading methods below use the same two-stage tokenizer. We [verified the token IDs and decoding](reports/coverage/README.md#runtime-and-integration) for the 12 trained fits and both B profiles on 3,126 Romanian documents each.
+
+For exact source text, the [updated Hub runtime](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/b9b8dd5dbeb174230dd4bbed32a8ad6007170095) supports `normalization="literal"`. The v1.3.0 examples below keep the original Romanian default. For local registration with both modes, install the current checkout with `python -m pip install -e ".[hf]"`. [Saving and restoring a mode](docs/transformers.md)
 
 #### Use the installed fast adapter
 

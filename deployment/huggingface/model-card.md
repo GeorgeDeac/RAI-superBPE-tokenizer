@@ -242,11 +242,30 @@ assert tok_a.engine.cutoff == 64_000
 
 ### Integration notes
 
-The tokenizer normalizes text to Unicode NFC and maps Romanian `ş/ţ` to `ș/ț`, including uppercase forms. Decoding returns the normalized text. It leaves missing diacritics unresolved. Plain text receives no automatic BOS or EOS. Set document boundaries explicitly for training. BOS, EOS and PAD use IDs 0, 1 and 2. Use `apply_chat_template()` to insert trusted chat controls.
+By default, the tokenizer normalizes text to Unicode NFC and maps Romanian `ş/ţ` to `ș/ț`, including uppercase forms. Decoding returns the normalized text. It leaves missing diacritics unresolved. Plain text receives no automatic BOS or EOS. Set document boundaries explicitly for training. BOS, EOS and PAD use IDs 0, 1 and 2. Use `apply_chat_template()` to insert trusted chat controls.
 
 The [Transformers guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/transformers.md) covers padding, offsets, tensors, Datasets, Trainer and generation. See the [serving guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/serving.md) for vLLM and SGLang.
 
-**Experimental SuperBPE+ X** uses the same 96,512-entry B Unicode vocabulary plus separate fields for endings, capitalization and spacing, and punctuation. [X learned](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.03% fewer positions** than B Unicode on 3,126 Romanian documents. X needs extra embeddings, prediction heads and serving support. The [experimental branch](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) has 24 Unicode checkpoints. Keep the [96k runtime and weights](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bee8fbe9ea669d5565f4d86867dffacbac5e0d9c) together for older models.
+### Preserve original spelling
+
+Use `normalization="literal"` for historical spelling or decomposed Unicode. Both modes keep typed control markers in user content as plain text. The following example uses the [updated tokenizer code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/b9b8dd5dbeb174230dd4bbed32a8ad6007170095). Review it before enabling remote code. The v1.3.0 runtime predates this option.
+
+```python
+from transformers import AutoTokenizer
+
+raw = AutoTokenizer.from_pretrained(
+    "XooR/RAI-superBPE-tokenizer",
+    revision="b9b8dd5dbeb174230dd4bbed32a8ad6007170095",
+    trust_remote_code=True,
+    normalization="literal",
+)
+source = "Şi Ţara"
+assert raw.decode(raw.encode(source)) == source
+```
+
+`save_pretrained()` records the selected mode. Keep it consistent across training, evaluation and serving. Rebuild cached IDs when changing modes.
+
+**Experimental SuperBPE+ X** shares this input policy and uses the same 96,512-entry B Unicode vocabulary plus separate fields for endings, capitalization and spacing, and punctuation. [X learned](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.03% fewer positions** than B Unicode on 3,126 Romanian documents. X needs extra embeddings, prediction heads and serving support. The [experimental branch](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) has 24 Unicode checkpoints. Keep the [96k runtime and weights](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bee8fbe9ea669d5565f4d86867dffacbac5e0d9c) together for older models.
 
 **Experimental Rust integration.** The [native Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/rust-native) supports B Unicode, B Reuse and all 12 original SuperBPE fits through a custom Tokenizers build. The standard Hub tokenizer above works with the stock wheel.
 
