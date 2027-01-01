@@ -6,7 +6,7 @@
 <text x="1008" y="42" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">2,009 translation pairs    /    2,250 heldout documents</text>
 <text x="32" y="88" text-anchor="start" font-size="32" font-weight="700" fill="#162f43">Byte fallback on translations and heldout text</text>
 <text x="32" y="122" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Share of tokens that start or end inside a UTF-8 character. Lower is better.</text>
-<text x="206" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">Default B</text>
+<text x="206" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">B 96k</text>
 <text x="412" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#3466af">B Reuse</text>
 <text x="618" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#087462">B Unicode</text>
 <text x="824" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#a55a0c">RAI BPE</text>

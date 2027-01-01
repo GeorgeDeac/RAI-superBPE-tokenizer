@@ -10,7 +10,7 @@ from benchmarks.g2_audit import DEFAULT_B, MANIFEST, PROFILES, RELEASE, REUSE, U
 from benchmarks.g2_controls import LOCAL, profile_entries
 from benchmarks.g2_fallback import check_replay, rank_rows, report_table, vectors
 from benchmarks.g2_figures import FOCUS, SELECTED, figure, leaderboard, spelling
-from rai_superbpe import DEFAULT, available
+from rai_superbpe import B96, available
 
 REPORT = ROOT / "reports/g2-bakeoff"
 
@@ -110,7 +110,7 @@ def test_combined_and_registered_rankings_share_ties_and_exclude_controls():
 def test_release_replay_and_spacing_controls():
     rows = {r["tokenizer"]: r for r in records("summary.csv")}
     audit = read(REPORT / "audit.json")
-    assert audit["corpus"] == MANIFEST and local_name(DEFAULT_B) == DEFAULT
+    assert audit["corpus"] == MANIFEST and local_name(DEFAULT_B) == B96
     assert len(audit["models"]) == 13
     assert audit["local_profiles"].keys() == PROFILES.keys()
     for name, result in (audit["models"] | audit["local_profiles"]).items():

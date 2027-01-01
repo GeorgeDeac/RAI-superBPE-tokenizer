@@ -2,14 +2,14 @@
 import argparse
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, load
+from rai_superbpe import B96, load
 
 from .common import COVERAGE, EXPERIMENT, ROOT, domains, read, texts, write
 from .figures import BLUE, INK, MUTED, PINE, Chart
 from .proxy import Protocol, paired_delta, sample_inputs
 
 REPORT = ROOT / "reports" / "coverage"
-BASES = (DEFAULT, *COVERAGE)
+BASES = (B96, *COVERAGE)
 TITLES = ("B", "B Reuse", "B Unicode")
 DOMAINS = ("wiki", "books", "legal", "web")
 SEEDS = [42, 73]
@@ -40,7 +40,7 @@ def collect(folder, training, extra):
             run["vocab"] = p["config"]["vocab_size"]
             del run["file"]
     for suffix in ("", "-composed"):
-        ref = DEFAULT + suffix
+        ref = B96 + suffix
         for variant in COVERAGE:
             key = variant + suffix
             report["models"][key]["vs_b"] = dict(reference=ref, **paired_delta(windows[key], windows[ref]))

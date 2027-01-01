@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from rai_superbpe import DEFAULT, MODELS, load, load_path, normalize
+from rai_superbpe import B96, MODELS, load, load_path, normalize
 from rai_superbpe.names import COVERAGE
 from rai_superbpe.native_json import compile_json
 from rai_superbpe.runtime import _coverage_rules
@@ -19,7 +19,7 @@ TEXTS = ["", " ■", " Č", "ĭ ľ ň Čadca ž Ž Ə — ↔", "a\u0306 ■ �
 
 @pytest.fixture(scope="module")
 def base():
-    return load()
+    return load(B96)
 
 
 @pytest.fixture(scope="module", params=COVERAGE)
@@ -51,7 +51,7 @@ def test_all_rules_preserve_bytes_and_old_ids(base, tok):
 
 
 def test_all_spans_and_backends(base, tok):
-    name = DEFAULT + "-" + tok.coverage
+    name = B96 + "-" + tok.coverage
     portable = load_path(MODELS / name, backend="portable")
     aligned = load(name, aligned=True)
     examples = [base.decode(r[:2]) for r in tok.manifest["coverage"]["pairs"]]
@@ -99,7 +99,7 @@ def test_stream_and_verified_proposals(base, tok):
 
 
 def test_standalone_training_output(tok, tmp_path):
-    name = DEFAULT + "-" + tok.coverage
+    name = B96 + "-" + tok.coverage
     blob = (MODELS / name / "manifest.json").read_bytes()
     save_profile(tmp_path, name, blob)
     assert load_path(tmp_path / name).raw_batch(TEXTS) == tok.raw_batch(TEXTS)
@@ -127,7 +127,7 @@ def test_transformers_profiles(tok, fast, tmp_path):
     )
     register_transformers()
     cls = RAISuperBPETokenizerFast if fast else RAISuperBPETokenizer
-    adapter = cls.from_rai(DEFAULT + "-" + tok.coverage)
+    adapter = cls.from_rai(B96 + "-" + tok.coverage)
     expected = tok.encode_batch(TEXTS, literal=True)
     batch = adapter(TEXTS, return_offsets_mapping=True)
     assert batch.input_ids == [e.ids for e in expected]

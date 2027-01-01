@@ -2,7 +2,7 @@
 from html import escape
 import math
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import B96, DEFAULT
 from rai_superbpe.names import COVERAGE, RELEASE, label_for
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .parallel_stats import ARMS, FOCUS, NEURO, PARENT, RAI128, REFS
@@ -102,7 +102,7 @@ def parallel(data):
     c.label(25, bottom+71, "Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).", 15, MUTED)
     vs = models[RAI128]["default_vs_row"]
     c.box(18, bottom+88, 1004, 97, INK, 10)
-    c.label(38, bottom+118, "SuperBPE B · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
+    c.label(38, bottom+118, "SuperBPE B Unicode · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
     for pos, value, note in [
             (38, vs["ro"]["saved"][0], "fewer RO tokens"),
             (342, vs["en"]["saved"][0], "fewer EN tokens"),
@@ -113,13 +113,13 @@ def parallel(data):
 
 
 def savings(data):
-    names = [*COVERAGE, PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
+    names = [B96, COVERAGE[0], PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
              "inkling", "glm54", "deepseek", "llama-3-8b", "kimi"]
     bottom = 149 + 45*len(names)
-    c = Chart(bottom+53, "Token savings for SuperBPE B on two parallel corpora",
+    c = Chart(bottom+53, "Token savings for SuperBPE B Unicode on two parallel corpora",
               "Savings against each named reference, separately for Romanian and English.")
     c.label(24, 40, "Does the advantage hold on news?", 26, INK, 700)
-    c.label(24, 71, "SuperBPE B · 65% Romanian · digits + hyphens   /   token savings relative to each reference", 17, MUTED)
+    c.label(24, 71, "SuperBPE B Unicode · 65% Romanian · digits + hyphens   /   token savings relative to each reference", 17, MUTED)
     c.label(24, 114, "Compared with", 16, INK, 600)
     for offset, lang, title in [(248, "ro", "Romanian"), (647, "en", "English")]:
         c.label(offset, 113, title, 19, INK, 700)
@@ -217,7 +217,7 @@ def vocabulary(data):
 
 def capacity(data):
     rows = data["corpora"]["flores"]["models"]
-    names = [ARMS[0], DEFAULT, *COVERAGE, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
+    names = [ARMS[0], B96, *COVERAGE, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
     bottom = 170 + 46 * len(names)
     c = Chart(bottom + 17, "Illustrative input cost and nominal context capacity",
               "FLORES Romanian sentences at one dollar per million tokens and a window of 8,192 tokens.")

@@ -3,51 +3,62 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
 import shutil
 import tempfile
 
-from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast, display_name
+from rai_superbpe import B96, DEFAULT, MODELS, RAISuperBPETokenizerFast, display_name
 from rai_superbpe.names import COVERAGE
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_PATHS = {name: "variants/ro65-digits-hyphens-b-" + name.rsplit("-", 1)[1] for name in COVERAGE}
 
 
+def variant_path(name, root):
+    if name == root:
+        return ""
+    if name in PROFILE_PATHS:
+        return PROFILE_PATHS[name]
+    mix, split, arm = name.lower().split("-")
+    share = "ro65" if mix == "quota" else mix
+    rule = {"both": "digits-hyphens", "baseline": "standard"}[split]
+    return f"variants/{share}-{rule}-{arm}"
+
+
 def release_rows(fits, release):
     expected = {p.parent.name for p in MODELS.glob("*/stage1.json")}
-    rows = list(fits["variants"])
+    rows = [dict(v) for v in fits["variants"]]
     ids = {v["id"] for v in rows}
-    if fits["default"] != DEFAULT or ids not in (expected, expected.union(COVERAGE)) or len(ids) != len(rows):
+    root = fits["default"]
+    if (root not in (B96, DEFAULT) or root not in ids or ids not in (expected, expected.union(COVERAGE))
+            or len(ids) != len(rows)):
         raise ValueError("Catalog does not match the installed release")
+    for row in rows:
+        if row["subfolder"] != variant_path(row["id"], root):
+            raise ValueError(f"Unexpected catalog path for {row['id']}")
     if release:
         for name in COVERAGE:
             if name in ids:
                 continue
             meta = json.loads((MODELS / name / "manifest.json").read_bytes())
-            rows.append(dict(name=display_name(name), id=name, subfolder=PROFILE_PATHS[name],
+            rows.append(dict(name=display_name(name), id=name,
                              vocabulary=meta["vocab"], stage1=meta["cutoff"], stage2=meta["rules"],
                              coverage=meta["coverage"]["mode"]))
-    seen = set()
-    for row in rows:
-        folder, name = row["subfolder"], row["id"]
-        if (folder in seen or (folder == "") != (name == DEFAULT)
-                or (folder and not re.fullmatch(r"variants/[a-z0-9-]+", folder))
-                or (name in PROFILE_PATHS and folder != PROFILE_PATHS[name])):
-            raise ValueError(f"Unexpected catalog path for {name}")
-        seen.add(folder)
+        for row in rows:
+            row["subfolder"] = variant_path(row["id"], DEFAULT)
     return rows
 
 
 def prepare(catalog, output, release=False):
     fits = json.loads(catalog.read_bytes())
     variants = release_rows(fits, release)
+    if release:
+        fits["default"] = DEFAULT
     published = {v["id"] for v in fits["variants"]}
     output.mkdir(parents=True, exist_ok=False)
     for variant in variants:
         name, relative = variant["id"], variant["subfolder"]
         target = (output / relative).resolve()
-        if not target.is_relative_to(output.resolve()) or (not relative) != (name == DEFAULT):
+        if not target.is_relative_to(output.resolve()) or (not relative) != (name == fits["default"]):
             raise ValueError("Unexpected catalog path")
         tok = RAISuperBPETokenizerFast.from_rai(name, runtime_backend="portable")
         if name in published and tok._digests != variant["sha256"]:
@@ -72,6 +83,11 @@ def prepare(catalog, output, release=False):
                         # tokenizer_config.json advertises both AutoTokenizer paths.
                         data = b'{"tokenizer_class": "RAISuperBPETokenizer"}\n'
                     (target / src.name).write_bytes(data)
+                    if name == DEFAULT and not relative:
+                        # Keep the v1.2 Unicode subfolder usable on main.
+                        alias = output / PROFILE_PATHS[name]
+                        alias.mkdir(parents=True, exist_ok=True)
+                        (alias / src.name).write_bytes(data)
         print("Verified", name, flush=True)
     if release:
         fits["variants"] = variants
@@ -92,6 +108,9 @@ def render_assets(dest):
         "flores-ro-en": "figures/parallel",
         "training-mix": "figures/training-mix",
         "segmentation": "figures/segmentation",
+        **{name: "figures/" + name for name in (
+            "g2-rates", "g2-paired", "translation-rates", "compression-loss", "prompt-savings", "rai-context"
+        )},
         "byte-coverage": "coverage/g2",
     }.items():
         svg = (ROOT / "reports" / (source + ".svg")).read_text(encoding="utf-8")

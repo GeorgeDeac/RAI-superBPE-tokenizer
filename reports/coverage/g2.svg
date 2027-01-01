@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="714" viewBox="0 0 1040 714" role="img" aria-labelledby="name description">
-<title id="name">Byte fallback with SuperBPE B on Romanian text</title><desc id="description">Share of partial tokens on normalised text, averaged across five domains. Default B 0.1168%, B Reuse 0.1041%, B Unicode 0.0411%, RAI BPE 0.2052%</desc>
+<title id="name">Byte fallback with SuperBPE B on Romanian text</title><desc id="description">Share of partial tokens on normalised text, averaged across five domains. B 96k 0.1168%, B Reuse 0.1041%, B Unicode 0.0411%, RAI BPE 0.2052%</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="714" rx="18" fill="#f4f7f9"/>
 <text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI   /   G2   •   CORPUS v0</text>
@@ -19,7 +19,7 @@
 <text x="532.0" y="174" text-anchor="middle" font-size="16" font-weight="500" fill="#4b6477">0.2%</text>
 <rect x="657.0" y="188" width="1.00" height="180" rx="0" fill="#dce5eb"/>
 <text x="657.0" y="174" text-anchor="middle" font-size="16" font-weight="500" fill="#4b6477">0.3%</text>
-<text x="34" y="213" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Default B</text>
+<text x="34" y="213" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">B 96k</text>
 <text x="232" y="213" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">96,000</text>
 <rect x="374.04" y="205" width="125.53" height="4" rx="2" fill="#162f43"/>
 <circle cx="427.99" cy="207" r="8" fill="#162f43" stroke="white" stroke-width="2"/>
@@ -51,7 +51,7 @@
 <text x="834" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">News</text>
 <text x="1005" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">Forums</text>
 <rect x="18" y="483" width="1004.00" height="35" rx="5" fill="#e5edf2"/>
-<text x="34" y="507" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Default B</text>
+<text x="34" y="507" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">B 96k</text>
 <text x="321" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.3302%</text>
 <text x="492" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.1382%</text>
 <text x="663" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0966%</text>

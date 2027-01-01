@@ -10,7 +10,8 @@ BUDGETS = {"A": (64, 32), "B": (80, 16), "C": (88, 8)}
 SPLITS = {"baseline": "standard", "digits": "digits", "hyphen": "hyphens", "both": "digits + hyphens"}
 MIXES = {"quota": "65% Romanian", "ro70": "70% Romanian", "ro48": "47.5% Romanian"}
 RELEASE = "ro70-baseline"
-COVERAGE = ("quota-both-B-reuse", "quota-both-B-unicode")
+B96 = "quota-both-B"
+COVERAGE = (B96 + "-reuse", B96 + "-unicode")
 
 
 @dataclass(frozen=True)

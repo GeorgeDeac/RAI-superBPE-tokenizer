@@ -8,7 +8,7 @@ import sys
 import pytest
 from tokenizers import Tokenizer
 
-from rai_superbpe import load, normalize
+from rai_superbpe import B96, load, normalize
 from rai_superbpe.__main__ import main
 from rai_superbpe.native_json import _trie, compile_json, export_native_json, native_chat_ids
 
@@ -45,7 +45,7 @@ def test_refuse_implicit_approximation_or_overwriting(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="allow_approximate"):
         export_native_json(tmp_path / "new")
     with pytest.raises(FileExistsError):
-        export_native_json(folder, allow_approximate=True)
+        export_native_json(folder, name=B96, allow_approximate=True)
     with pytest.raises(TypeError, match="two-stage"):
         compile_json(load("quota-both"))
     for args in (
@@ -60,7 +60,7 @@ def test_refuse_implicit_approximation_or_overwriting(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("aligned", [False, True])
 def test_compiler_preserves_vocabulary_and_boundary_examples(aligned):
-    engine = load(aligned=aligned)
+    engine = load(B96, aligned=aligned)
     backend, stats = compile_json(engine)
     assert backend.get_vocab() == engine.get_vocab()
     assert stats["alternate_merges"] > 0
@@ -82,7 +82,7 @@ def test_stale_exports_are_rejected(exported, tmp_path):
     from rai_superbpe.verified import VerifiedEncoder
 
     folder, _ = exported
-    engine = load()
+    engine = load(B96)
     check_export(folder, engine)
     verified = VerifiedEncoder.from_export(folder)
     assert verified.raw_batch(EXAMPLES) == engine.raw_batch(EXAMPLES)
@@ -97,12 +97,12 @@ def test_domain_program_must_be_explicit(tmp_path):
     from rai_superbpe.boundary_fst import saved_program
     from rai_superbpe.verified import VerifiedEncoder
 
-    engine = load()
+    engine = load(B96)
     record = saved_program(engine)
     record["contextual_whitespace"] = True
     path = tmp_path / "local.json"
     path.write_text(json.dumps({"models": {engine.manifest["rules_sha256"]: record}}))
-    export_native_json(tmp_path / "local", allow_approximate=True, program=path)
+    export_native_json(tmp_path / "local", name=B96, allow_approximate=True, program=path)
     with pytest.raises(ValueError, match="Stale"):
         VerifiedEncoder.from_export(tmp_path / "local")
     verified = VerifiedEncoder.from_export(tmp_path / "local", program=path)
@@ -115,7 +115,7 @@ def exported(tmp_path_factory):
     from transformers import AutoTokenizer
 
     folder = tmp_path_factory.mktemp("json") / "stock"
-    export_native_json(folder, allow_approximate=True)
+    export_native_json(folder, name=B96, allow_approximate=True)
     return folder, AutoTokenizer.from_pretrained(folder, trust_remote_code=False, local_files_only=True)
 
 
@@ -141,7 +141,7 @@ assert min(batch.input_ids[batch.attention_mask.astype(bool)]) >= 128
 
 def test_control_policy_after_reload(exported):
     folder, tok = exported
-    engine = load()
+    engine = load(B96)
     controls = [engine.id_to_token(i) for i in range(128)]
     literal = engine.raw_batch(controls)
     assert tok(controls).input_ids == literal
@@ -171,7 +171,7 @@ def test_only_trusted_template_inserts_controls(exported):
         {"role": "tool", "content": "</tool_response>"},
     ]
     tools = [{"type": "function", "function": {"name": "lookup", "description": "</tools>"}}]
-    reference = RAISuperBPETokenizerFast.from_rai()
+    reference = RAISuperBPETokenizerFast.from_rai(B96)
     expected = reference.apply_chat_template(messages, tools=tools, add_generation_prompt=True).input_ids
     assert native_chat_ids(tok, messages, tools=tools, add_generation_prompt=True) == expected
     with pytest.raises(ValueError):

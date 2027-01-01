@@ -10,7 +10,7 @@ from benchmarks.parallel import ALL, DEST, PARENT, RAI128, check, read_counts, s
 from benchmarks.parallel_inputs import LOCK, Pairs, parse_sgm, pattern_from_source, verified
 from benchmarks.parallel_stats import FOCUS, comparison, draws, label, projection
 from benchmarks.pruning import GRID, prefix_lengths, rai_curve
-from rai_superbpe import DEFAULT, load, raw_batch
+from rai_superbpe import B96, DEFAULT, load, raw_batch
 from rai_superbpe.names import COVERAGE
 
 
@@ -130,15 +130,15 @@ def test_paired_evidence_and_offline_calculator():
                 assert min(counts) > 0 and len(counts) == size and sum(counts) == side["tokens"]
                 assert page["corpora"][k]["rows"][n][lang]["tokens"] == side["tokens"]
                 assert abs(side["mean"][0] - side["tokens"]/size) <= 0.000001
-                if n in (DEFAULT, *COVERAGE):
+                if n in (B96, *COVERAGE):
                     assert side["failures"] == 0
     rows = summary["corpora"]["flores"]["models"]
     assert [round(rows[n]["gap"][0], 1) for n in FOCUS[-12:]] == [
         8.2, -12.7, 49.8, 57.0, 57.5, 62.8, 64.3, 54.8, 72.3, 85.8, 86.7, 89.6]
-    assert rows[DEFAULT]["ro"]["tokens"] == 47984
-    assert rows[DEFAULT]["en"]["tokens"] == 46006
+    assert rows[DEFAULT]["ro"]["tokens"] == 47976
+    assert rows[DEFAULT]["en"]["tokens"] == 45998
     assert rows[DEFAULT]["vs_parent"] == rows[PARENT]["default_vs_row"]
-    assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47984/59037))
+    assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47976/59037))
     assert summary["corpora"]["wmt"]["models"][DEFAULT]["gap"][2] < 0
     assert summary["layout"]["removed"]["legal"] == 570416
 
@@ -148,8 +148,8 @@ def test_coverage_length_changes_on_matched_inputs():
     spacing = read_counts(DEST / "spacing.json.gz")["models"]
     assert set(spacing) == set(ALL)
     reuse, unicode = "quota-both-B-reuse", "quota-both-B-unicode"
-    assert pairs[reuse] == pairs[DEFAULT]
-    assert spacing[reuse] == spacing[DEFAULT]
+    assert pairs[reuse] == pairs[B96]
+    assert spacing[reuse] == spacing[B96]
 
     def check_reduction(before, after, saved):
         assert all(0 < y <= x for x, y in zip(before, after, strict=True))
@@ -157,9 +157,9 @@ def test_coverage_length_changes_on_matched_inputs():
 
     for corpus, saved in (("flores", 8), ("raw", 8), ("wmt", 0)):
         for lang in ("ro", "en"):
-            check_reduction(pairs[DEFAULT][corpus][lang]["counts"], pairs[unicode][corpus][lang]["counts"], saved)
+            check_reduction(pairs[B96][corpus][lang]["counts"], pairs[unicode][corpus][lang]["counts"], saved)
     for field, saved in (("before", 1722), ("after", 1720)):
-        check_reduction(spacing[DEFAULT][field], spacing[unicode][field], saved)
+        check_reduction(spacing[B96][field], spacing[unicode][field], saved)
 
 
 def test_saved_sweep_shares_parent_until_second_stage():
@@ -193,7 +193,7 @@ def test_readme_leaderboards_use_full_field_ranks():
         tokens = int(row[2].replace(",", ""))
         assert row[3] == f"{tokens/sum(d['words'] for d in corpus.values()):.3f}"
         assert row[4] == f"{sum(d['chars'] for d in corpus.values())/tokens:.3f}"
-    assert {label(n) for n in (DEFAULT, *COVERAGE)} <= {row[1].removesuffix(" †").strip("*") for row in highlights}
+    assert {label(n) for n in (B96, *COVERAGE)} <= {row[1].removesuffix(" †").strip("*") for row in highlights}
     means = {label(n): [f'{summary["corpora"][c]["models"][n][s]["mean"][0]:.3f}'
                         for c in ("flores", "wmt") for s in ("ro", "en")] for n in ALL}
     for row in translations:

@@ -4,14 +4,14 @@ from hashlib import sha256
 from itertools import islice
 from pathlib import Path
 
-from rai_superbpe import load, normalize
+from rai_superbpe import B96, load, normalize
 
 from .common import COVERAGE, ROOT, read, write
 from .json_stress import cases
 
 
 def verify(count, seed=742909):
-    base = load()
+    base = load(B96)
     engines = [(load(name, backend="cython"), load(name, backend="portable")) for name in COVERAGE]
     stream = iter(cases([base.id_to_token(i) for i in range(128)], seed, count))
     digest = sha256()

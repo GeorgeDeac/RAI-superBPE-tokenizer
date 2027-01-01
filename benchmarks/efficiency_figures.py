@@ -2,7 +2,7 @@
 
 from html import escape
 
-from rai_superbpe import DEFAULT, display_name
+from rai_superbpe import B96, DEFAULT, display_name
 from rai_superbpe.names import RELEASE as NATIVE_BPE
 
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
@@ -31,7 +31,7 @@ def g2_rates(g2):
         "rai-superbpe-ro70-dh-a": "SuperBPE A · 70% RO",
         "rai-superbpe-ro65-dh-a": "SuperBPE A · 65% RO",
         UNICODE: "SuperBPE B Unicode",
-        DEFAULT_B: "SuperBPE B · default",
+        DEFAULT_B: "SuperBPE B · 96k",
         REUSE: "SuperBPE B Reuse",
         "rai-superbpe-ro65-dh-c": "SuperBPE C",
         "rai-bpe-128k": "RAI BPE 128k",
@@ -45,9 +45,9 @@ def g2_rates(g2):
     keys = sorted(names, key=lambda k: float(g2[k]["macro_fr"]))
     for i, key in enumerate(keys):
         y = 201 + i * 31
-        if key == DEFAULT_B:
+        if key == UNICODE:
             c.box(23, y - 15, 992, 30, "#daf1eb")
-        c.label(35, y + 6, names[key], 17, INK, 700 if key == DEFAULT_B else 500)
+        c.label(35, y + 6, names[key], 17, INK, 700 if key == UNICODE else 500)
     for metric, title, left, ticks, color in (
         ("macro_cr", "Characters per token ↑", 309, (2.5, 3.5, 4.5, 5.5), PINE),
         ("macro_fr", "Tokens per word ↓", 684, (1.0, 1.5, 2.0, 2.5), BLUE),
@@ -86,7 +86,7 @@ def translation_rates(corpora, totals):
         "Each pair of bars compares the languages within one tokenizer. Rates pool all sentences on each side.",
     )
     names = {
-        DEFAULT: "SuperBPE B · default",
+        DEFAULT: "SuperBPE B Unicode",
         PARENT: "BPE 96k · same training mix",
         NATIVE_BPE: "RAI BPE 96k · released",
         RAI128: "RAI BPE 128k",
@@ -133,9 +133,9 @@ def translation_rates(corpora, totals):
 def prompt_savings(prompts, docs):
     c = panel(
         527,
-        "SUPERBPE B    •    PROMPT LENGTHS ONLY",
-        "How much space does B save on the same prompt?",
-        "Each dot compares one prompt with the released RAI BPE 96k. Negative values mean B used more tokens.",
+        "SUPERBPE B UNICODE    •    PROMPT LENGTHS ONLY",
+        "How much space does B Unicode save on the same prompt?",
+        "Each dot compares one prompt with the released RAI BPE 96k. Negative values mean B Unicode used more tokens.",
     )
     domains = {"wiki": ("Wikipedia", BLUE), "books": ("Books", PINE), "legal": ("Legal", GOLD)}
     for i, (title, color) in enumerate(domains.values()):
@@ -192,11 +192,11 @@ def changes(lookup):
     c.label(32, 159, "Tokenizer or spelling", 16, MUTED, 600)
     c.label(320, 159, "Share of documents", 16, MUTED, 600)
     rows = [
-        ("B  vs  RAI BPE 96k", lookup("g2", DEFAULT_B, RELEASE)),
+        ("B Unicode  vs  RAI BPE 96k", lookup("g2", UNICODE, RELEASE)),
         ("B Reuse  vs  B", lookup("g2", REUSE, DEFAULT_B)),
         ("B Unicode  vs  B", lookup("g2", UNICODE, DEFAULT_B)),
-        ("B stripped  vs  standard", lookup("spelling", "stripped", "normalised", DEFAULT_B)),
-        ("B cedillas  vs  standard", lookup("spelling", "cedilla", "normalised", DEFAULT_B)),
+        ("Unicode stripped vs standard", lookup("spelling", "stripped", "normalised", UNICODE)),
+        ("Unicode cedillas vs standard", lookup("spelling", "cedilla", "normalised", UNICODE)),
     ]
     for j, (name, row) in enumerate(rows):
         y = 201 + j * 50 + (16 if j >= 3 else 0)
@@ -212,7 +212,7 @@ def changes(lookup):
     c.label(
         32,
         479,
-        "B Unicode saves 1,729 tokens across the corpus. Most documents keep exactly the same length.",
+        "B Unicode saves 1,729 tokens over B 96k. Most documents keep exactly the same length.",
         17,
         INK,
         600,
@@ -220,7 +220,7 @@ def changes(lookup):
     c.label(
         32,
         508,
-        "The last two rows change only the spelling. B normalizes legacy Romanian cedillas before encoding.",
+        "The last two rows change only the spelling. B Unicode normalizes legacy Romanian cedillas before encoding.",
         16,
         MUTED,
     )
@@ -260,14 +260,14 @@ def scatter(data):
             f'<circle cx="{x}" cy="{y}" r="5.6" fill="{color}" stroke="#fff" stroke-width="1.2">'
             f"<title>{escape(title)}</title></circle>"
         )
-        if key == DEFAULT:
+        if key == B96:
             c.items.append(f'<circle cx="{x}" cy="{y}" r="10" stroke="{BLUE}" fill="none" stroke-width="1.6"/>')
     c.label(410, 535, "Unicode characters per token  ·  higher compresses more", 16, INK, 600, "middle")
     for i, (name, color) in enumerate(colors.items()):
         y = 196 + i * 36
         c.box(765, y - 12, 12, 12, color, 6)
         c.label(790, y, "Single-stage BPE" if i == 0 else "SuperBPE " + name, 17, color, 600)
-    c.label(765, 350, "Ring = default B", 16, BLUE)
+    c.label(765, 350, "Ring = 96k B", 16, BLUE)
     c.label(765, 412, f"Spearman ρ = {data['scores']['mean']['rho']:+.3f}", 20, INK, 700)
     c.label(765, 445, "Four training recipes", 16, MUTED)
     c.label(765, 469, "Random embeddings", 16, MUTED)

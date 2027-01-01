@@ -93,7 +93,7 @@ def test_repeated_stream_tokens_and_invalid_counts():
 
 def test_malformed_tool_and_stop(tok):
     for ids in ([7, *tok.encode("broken"), 8], [7, *tok.encode('{"name":"other","arguments":{}}'), 8],
-                [4, 192], [96000], [-1]):
+                [4, 192], [tok.vocab_size], [-1]):
         with pytest.raises(BackendError):
             list(Reply(tok, prompt(tok)).feed(Step(ids, "stop")))
     reply = Reply(tok, prompt(tok))
@@ -104,10 +104,13 @@ def test_malformed_tool_and_stop(tok):
 def test_load_checkpoint_integrity(tmp_path, tok):
     tok.save_pretrained(tmp_path)
     cfg = tmp_path / "config.json"
-    cfg.write_text('{"vocab_size":96000,"max_position_embeddings":2048,"eos_token_id":[1,4]}')
+    cfg.write_text('{"vocab_size":96512,"max_position_embeddings":2048,"eos_token_id":[1,4]}')
     restored, limit = load_checkpoint(tmp_path, 512)
+    cfg.write_text('{"vocab_size":96000}')
+    with pytest.raises(ValueError, match="vocab"):
+        load_checkpoint(tmp_path)
     assert limit == 512 and restored.encode(TEXT) == tok.encode(TEXT)
-    cfg.write_text('{"vocab_size":96000,"pad_token_id":3}')
+    cfg.write_text('{"vocab_size":96512,"pad_token_id":3}')
     with pytest.raises(ValueError, match="pad_token_id"):
         load_checkpoint(tmp_path)
 

@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, EXTERNAL, MODELS, load, raw_batch
+from rai_superbpe import B96, EXTERNAL, MODELS, load, raw_batch
 
 from .common import ROOT, sha, write
 from .coverage_g2 import SIZES
@@ -131,7 +131,7 @@ def spaces():
     counts = Counter()
     for d, text in zip(docs, norm, strict=True):
         counts[d.domain] += text.count("\u00a0")
-    b = load(DEFAULT)
+    b = load(B96)
     rows = {}
     for name, tok in [(RELEASE, load(local_name(RELEASE))), ("matched-bpe-96k", load(b.manifest["parent"])),
                       ("stage1-80k", b.base), (DEFAULT_B, b),

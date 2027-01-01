@@ -6,7 +6,7 @@ import pytest
 
 from benchmarks.common import ROOT, read
 from benchmarks.training_data import CONTEXT, DATASETS, chart, section, table_rows, totals, validate
-from rai_superbpe import DEFAULT, MODELS
+from rai_superbpe import B96, MODELS
 from rai_superbpe.names import COVERAGE
 from training.trace_sources import key, summarize
 
@@ -34,7 +34,7 @@ def test_training_trace_matches_artifacts_and_reports():
         for path in manifests:
             manifest = read(path)
             if "coverage" in manifest:
-                parent = read(MODELS / DEFAULT / "manifest.json")
+                parent = read(MODELS / B96 / "manifest.json")
                 for field in ("train_sha256", "stage1_sha256", "rules_sha256"):
                     assert manifest[field] == parent[field]
             assert manifest["documents"] == expected[recipe][0]

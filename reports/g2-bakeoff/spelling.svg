@@ -37,7 +37,7 @@
 <text x="846" y="294" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.986%</text>
 <circle cx="430" cy="294" r="3" fill="#3466af"/>
 <text x="997" y="294" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
-<text x="32" y="335" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">SuperBPE B · default</text>
+<text x="32" y="335" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">SuperBPE B · 96k</text>
 <rect x="430" y="319" width="17.74" height="8" rx="2" fill="#087462"/>
 <text x="846" y="335" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.986%</text>
 <circle cx="430" cy="335" r="3" fill="#3466af"/>

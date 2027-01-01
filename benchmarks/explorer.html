@@ -113,7 +113,7 @@ for(const [k,v] of Object.entries(data)){
  for(const id of ["candidate","reference"]) option(id,k,v.label);
 }
 for(const [k,[label,,up]] of Object.entries(fields)) option("metric",k,label+(up?" ↑":" ↓"));
-byId("candidate").value="quota-both-B";byId("reference").value="ro70-baseline";
+byId("candidate").value="__DEFAULT__";byId("reference").value="ro70-baseline";
 function show(){
  const a=data[byId("candidate").value],b=data[byId("reference").value];
  byId("ids").textContent="Candidate ID "+byId("candidate").value+"  ·  Reference ID "+byId("reference").value;
@@ -126,7 +126,7 @@ function show(){
  }));
  let note="The reference uses "+fmt(b.tokens)+" tokens. The candidate uses "+fmt(a.fertility,3)+" tokens per word. ";
  note+="Vocabulary sizes are "+fmt(a.vocab)+" for the candidate and "+fmt(b.vocab)+" for the reference. ";
- if(byId("candidate").value==="quota-both-B"){
+ if(byId("candidate").value==="__DEFAULT__"){
  const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }
  if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the lossy documents column.";

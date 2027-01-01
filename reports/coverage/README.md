@@ -2,7 +2,7 @@
 
 [G2 by domain and spelling](g2.md) · [204 FLORES language and script sets](domains.md) · [How the rules were built](../../docs/training.md#rebuild-the-byte-coverage-profiles) · [Load a profile](../../README.md#quick-start)
 
-For an existing model, use its exact tokenizer. For a new 96,000-row model **B Reuse** is the least disruptive experiment. If the model can train 512 more rows, **B Unicode** gives the largest reduction in split characters on Romanian. Both keep the same decoder, control IDs and text normalization as B.
+**B Unicode is the default from v1.3.0.** The tables use B for the earlier 96,000-entry fit. For an existing model, use its exact tokenizer. For a new 96,000-row model **B Reuse** is the least disruptive experiment. If the model can train 512 more rows, **B Unicode** gives the largest reduction in split characters on Romanian. Both keep the same decoder, control IDs and text normalization as B.
 
 | On 3,806 G2 documents | B | B Reuse | B Unicode |
 |---|---:|---:|---:|
@@ -59,7 +59,7 @@ The CUDA test used three seeds each at 150M, 500M and 1B on an RTX 3090. All thr
 
 [CUDA measurements](cuda.json) · [Projection inputs](projection-inputs.json) · [All projected rates](projection.json)
 
-The portable Transformers exports, exported fast adapters and registered fast adapters reproduced the ordered public IDs and normalized text on all 14 configurations. The vLLM 0.36.0 and SGLang 1.0.1 tokenizer loaders also passed on both new profiles with both adapter types. Fast loaders matched offsets on 311 Reuse and 512 Unicode rule-derived strings. Scripted CPU checkpoints passed gateway tests for streaming, reasoning, tools and usage. [Live GPU engine and prefix-cache checks](../../docs/serving.md#what-we-verified) cover the default B only.
+The portable Transformers exports, exported fast adapters and registered fast adapters reproduced the ordered public IDs and normalized text on all 14 configurations. The vLLM 0.36.0 and SGLang 1.0.1 tokenizer loaders also passed on both new profiles with both adapter types. Fast loaders matched offsets on 311 Reuse and 512 Unicode rule-derived strings. Scripted CPU checkpoints passed gateway tests for streaming, reasoning, tools and usage. [Live GPU engine and prefix-cache checks](../../docs/serving.md#what-we-verified) cover the 96k B only.
 
 On [200,000 synthetic inputs per profile](stress.json), Cython and portable IDs matched. All inputs decoded to their normalized text, recovered their original stage-one IDs and kept literal controls out of the reserved ID range. This stress set extends the 8,000 mixed probes above, so its counts overlap the wider evaluation.
 

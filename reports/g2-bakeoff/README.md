@@ -1,6 +1,6 @@
 # Romanian byte fallback · G2 corpus v0
 
-**SuperBPE B Unicode** had the lowest fallback rate of the 14 RAI SuperBPE configurations. Across all **56 candidates**, it ranked **10th for byte fallback** and **4th for fertility** (tokens per word). It used 512 extra vocabulary entries. With a fixed vocabulary of 96,000, **B Reuse** reduced fallback by **10.85%** while keeping the token count of every document unchanged.
+**SuperBPE B Unicode**, the default since v1.3.0, had the lowest fallback rate of the 14 RAI SuperBPE configurations. Across all **56 candidates**, it ranked **10th for byte fallback** and **4th for fertility** (tokens per word). It used 512 extra vocabulary entries. With a fixed vocabulary of 96,000, **B Reuse** reduced fallback by **10.85%** while keeping the token count of every document unchanged.
 
 [Fallback rankings](table.md#byte-fallback) · [Fertility and spelling rankings](table.md#fertility-and-spelling) · [CSV with 95% intervals](summary.csv) · [Counts by domain](domains.csv) · [Paired comparisons](paired.json)
 
@@ -8,13 +8,13 @@
 
 **We used the existing checkpoints throughout.** Both stages of B learned from [515,238 documents](../../docs/training-data.md#65-romanian) with a 65% Romanian character budget. Reuse derives rules from that vocabulary. Unicode also uses a character inventory and the first 8,192 records in the same training sample. The G2 documents served as evaluation inputs. G2 diagnostics influenced the design of the coverage rules, so we treat this as a regression check.
 
-We ran Reuse and Unicode through [Raul Nastasie’s G2 bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7) with a separate local registry. The comparison combines these two additions with all 54 ready entries at `cc28cd6`. The [tables](table.md) show both rankings. Among the original 54, default B remains 4th for fertility and 19th for byte fallback.
+We ran Reuse and Unicode through [Raul Nastasie’s G2 bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7) with a separate local registry. The comparison combines these two additions with all 54 ready entries at `cc28cd6`. The [tables](table.md) show both rankings. Among the original 54, 96k B remains 4th for fertility and 19th for byte fallback.
 
 | Tokenizer | Vocabulary | Mean fallback (95% interval) | Partial / total tokens | Split characters | Affected documents |
 |---|---:|---:|---:|---:|---:|
 | SuperBPE B Unicode · local | 96,512 | **0.0411%** [0.0259, 0.0664] | **1,464 / 2,568,982** | **685** | **114** |
 | SuperBPE B Reuse · local | 96,000 | 0.1041% [0.0643, 0.1586] | 4,522 / 2,570,711 | 2,214 | 239 |
-| SuperBPE B · default | 96,000 | 0.1168% [0.0736, 0.1741] | 4,922 / 2,570,711 | 2,414 | 264 |
+| SuperBPE B · 96k | 96,000 | 0.1168% [0.0736, 0.1741] | 4,922 / 2,570,711 | 2,414 | 264 |
 | RAI BPE 96k · released | 96,000 | 0.2052% [0.0905, 0.3420] | 9,417 / 3,059,690 | 4,650 | 259 |
 
 A **partial token** produces the replacement character U+FFFD when decoded alone. The [G2 metric](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/blob/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7/bakeoff/metrics.py) divides partial tokens by all content tokens in a domain, then averages the five rates equally. Unknown IDs count separately. A character can span multiple tokens, so we also count each split character once.
@@ -32,7 +32,7 @@ The ranks below use all 56 candidates. Lower is better for both metrics. Equal s
 | SuperBPE A | 26 | 0.1743% | 2 | 1.2597 | +1.09% | 0.00% |
 | **SuperBPE B Unicode · local** | **10** | **0.0411%** | **4** | **1.2669** | +0.99% | 0.00% |
 | SuperBPE B Reuse · local | 18 | 0.1041% | 5 | 1.2675 | +0.99% | 0.00% |
-| SuperBPE B · default | 21 | 0.1168% | 5 | 1.2675 | +0.99% | 0.00% |
+| SuperBPE B · 96k | 21 | 0.1168% | 5 | 1.2675 | +0.99% | 0.00% |
 | SuperBPE C | 19 | 0.1093% | 8 | 1.2877 | +0.90% | 0.00% |
 | RAI BPE 128k | 27 | 0.1778% | 22 | 1.4897 | +0.24% | 0.00% |
 | ROEN 96k | 28 | 0.1893% | 24 | 1.5191 | +0.11% | 0.00% |
@@ -78,11 +78,11 @@ The [Friedman and signed-rank tests](../efficiency/README.md#paired-tests) use e
 
 ![Byte fallback by domain for B, Reuse, Unicode and RAI BPE, including the mean after replacing nonbreaking spaces](fallback.svg)
 
-Legal documents contained 22,061 of the corpus’s 23,235 nonbreaking spaces. RAI BPE split 1,872 of those characters. In a [separate run](spaces.json) replacing only U+00A0 with U+0020, mean fallback nearly converged for default B (0.1169%) and RAI BPE (0.1173%). Reuse stayed at 0.1042% and Unicode at 0.0413%. The rankings preserve the source spacing.
+Legal documents contained 22,061 of the corpus’s 23,235 nonbreaking spaces. RAI BPE split 1,872 of those characters. In a [separate run](spaces.json) replacing only U+00A0 with U+0020, mean fallback nearly converged for 96k B (0.1169%) and RAI BPE (0.1173%). Reuse stayed at 0.1042% and Unicode at 0.0413%. The rankings preserve the source spacing.
 
 The choice of average also matters. Wikipedia contributed 3,600 of B’s 4,922 partial tokens. Pooling tokens across all documents gives fallback rates of **0.1915% for B**, **0.1759% for Reuse**, **0.0570% for Unicode** and **0.3078% for RAI BPE**. The leaderboard gives legal, news, forums, books and Wikipedia equal weight.
 
-The [paired comparisons](paired.json) use the same documents for each tokenizer in every bootstrap draw. Compared with B, the 95% intervals for the relative reduction in mean fallback were 4.45–21.64% for Reuse and 48.31–78.97% for Unicode. The interval for the difference between default B and RAI BPE included zero (−0.2258 to +0.0060 percentage points).
+The [paired comparisons](paired.json) use the same documents for each tokenizer in every bootstrap draw. Compared with B, the 95% intervals for the relative reduction in mean fallback were 4.45–21.64% for Reuse and 48.31–78.97% for Unicode. The interval for the difference between 96k B and RAI BPE included zero (−0.2258 to +0.0060 percentage points).
 
 ## What does the second stage change?
 

@@ -5,17 +5,19 @@ from pathlib import Path
 
 import pytest
 
-from rai_superbpe import DEFAULT, MODELS
+from rai_superbpe import B96, DEFAULT, MODELS
 from rai_superbpe.names import COVERAGE
 
 
 def original_catalog():
+    from tools.prepare_hub import variant_path
+
     rows = []
     for path in sorted(MODELS.glob("*/stage1.json")):
         name = path.parent.name
-        folder = "" if name == DEFAULT else f"variants/{name.lower()}"
+        folder = variant_path(name, B96)
         rows.append({"id": name, "subfolder": folder})
-    return {"default": DEFAULT, "variants": rows}
+    return {"default": B96, "variants": rows}
 
 
 def test_hub_release_keeps_original_entries_and_adds_complete_coverage_catalog():
@@ -24,15 +26,26 @@ def test_hub_release_keeps_original_entries_and_adds_complete_coverage_catalog()
 
     original = original_catalog()
     rows = release_rows(original, release=True)
-    assert rows[:12] == original["variants"] and len(rows) == 14
+    assert len(rows) == 14
+    by_id = {r["id"]: r["subfolder"] for r in rows}
+    assert by_id[B96] == "variants/ro65-digits-hyphens-b"
+    assert by_id[DEFAULT] == ""
+    assert by_id[COVERAGE[0]] == "variants/ro65-digits-hyphens-b-reuse"
+    assert by_id["ro70-baseline-C"] == "variants/ro70-standard-c"
+    assert len(set(by_id.values())) == 14
+    legacy = original_catalog()
+    assert original == legacy
+    legacy["variants"].extend(dict(r, subfolder=PROFILE_PATHS[r["id"]]) for r in rows[-2:])
+    assert release_rows(legacy, release=True) == rows
+    assert release_rows(legacy, release=False) == legacy["variants"]
     assert [r["id"] for r in rows[-2:]] == list(COVERAGE)
     assert release_rows({"default": DEFAULT, "variants": rows}, release=True) == rows
-    assert release_rows(original, release=False) == rows[:12]
+    assert release_rows(original, release=False) == original["variants"]
     card = (ROOT / "deployment/huggingface/model-card.md").read_text(encoding="utf-8")
     for row in rows[-2:]:
         meta = json.loads((MODELS / row["id"] / "manifest.json").read_bytes())
         assert row["stage1"] + row["stage2"] == row["vocabulary"] == meta["vocab"]
-        assert row["subfolder"] == PROFILE_PATHS[row["id"]] and row["subfolder"] in card
+        assert PROFILE_PATHS[row["id"]] in card
 
 
 def test_release_instructions_match_version():

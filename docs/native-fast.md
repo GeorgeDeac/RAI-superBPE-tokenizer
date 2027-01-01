@@ -1,6 +1,6 @@
 # SuperBPE with the Transformers fast API
 
-The v1.2.0 adapter keeps both trained stages. The public SuperBPE B checkpoint still encodes `Și-a luat o carte de la bibliotecă în 2026.` in nine IDs. Four of the words combine into two phrases, ` o carte` and ` de la`. Each phrase has a single character span. No embedding or model changes are needed for a model already trained on these exact IDs.
+The v1.3.0 adapter keeps both trained stages. The public SuperBPE B Unicode checkpoint still encodes `Și-a luat o carte de la bibliotecă în 2026.` in nine IDs. Four of the words combine into two phrases, ` o carte` and ` de la`. Each phrase has a single character span. The default requires 96,512 rows. For a model trained with the v1.2.0 default, load the 96k B fit with `subfolder="variants/ro65-digits-hyphens-b"`.
 
 [Compatibility results](../reports/native-fast/README.md) · [Adapter source](../src/rai_superbpe/tokenization_rai_fast.py) · [Trainer and chat](transformers.md)
 
@@ -16,14 +16,14 @@ Every loading method below retains both trained stages.
 | Stock Transformers, public Hub main, no RAI package | The published fast adapter with `trust_remote_code=True` | Yes |
 | Local build with the [proposed integration](#test-the-transformers-source-patch) | `AutoTokenizer.from_pretrained(repo)` | No |
 
-Install the [v1.2.0 package](../README.md#use-the-installed-fast-adapter) with Python 3.11 or newer. The test target is Transformers 5.27.1 and Tokenizers 0.23.3. All 12 existing bundles keep their original trained files. [B Reuse and B Unicode](../reports/coverage/README.md) are two additional complete exports.
+Install the [v1.3.0 package](../README.md#use-the-installed-fast-adapter) with Python 3.11 or newer. The test target is Transformers 5.27.1 and Tokenizers 0.23.3. All 12 existing bundles keep their original trained files. [B Reuse and B Unicode](../reports/coverage/README.md) are two additional complete exports.
 
 ```python
 import rai_superbpe
 from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "c0834a9e2e3e47553d401c45e35243f398debe0b"
+revision = "v1.3.0"
 tok = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
 assert isinstance(tok, PreTrainedTokenizerFast) and tok.is_fast
 text = "Și-a luat o carte de la bibliotecă în 2026."
@@ -73,7 +73,7 @@ In a clean environment without RAI installed, run the following from the checkou
 ```sh
 python -m pip install "transformers==5.27.1" "tokenizers==0.23.3" numpy jinja2
 python -I tools/prepare_upstream.py out/upstream
-python -I tools/check_upstream.py out/upstream --all --revision c0834a9e2e3e47553d401c45e35243f398debe0b
+python -I tools/check_upstream.py out/upstream --all --revision v1.3.0
 ```
 
 The [check](../tools/check_upstream.py) imports the disposable copy and uses the public repo ID without importing RAI or trusting Hub code. It verifies the loaded class, exact IDs, offsets, control isolation, saving and offline reloading. The proposed integration still uses Python between the two native passes. For standalone JSON research, see the [single-stage experiment](../reports/native-json/README.md) and the [two-stage Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/rust-native).
@@ -95,7 +95,7 @@ python -I tools/check_hub.py --offline
 
 To prepare a runtime-only update, use `python tools/prepare_hub.py path/to/catalog.json out/hub-update`. It validates each trained file against the existing catalog and writes only the adapter modules and tokenizer configuration.
 
-To stage a full release from the v1.1.0 or v1.2.0 catalog, install `resvg-py==0.6.0` for the PNG figures. Then verify both loading paths in separate processes.
+To stage a full release from the v1.1.0, v1.2.0 or v1.3.0 catalog, install `resvg-py==0.6.0` for the PNG figures. Then verify both loading paths in separate processes.
 
 ```sh
 python tools/prepare_hub.py path/to/catalog.json out/hub-release --release

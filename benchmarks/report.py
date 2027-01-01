@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, EXTERNAL, available, display_name
+from rai_superbpe import B96, DEFAULT, EXTERNAL, available, display_name
 from rai_superbpe.names import COVERAGE, RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
 from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
@@ -18,7 +18,7 @@ REPORTS = ROOT / "reports"
 FROZEN = RELEASE
 A = "quota-both-A"
 C = "quota-both-C"
-SHORT = [A, DEFAULT, *COVERAGE, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
+SHORT = [A, B96, *COVERAGE, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
          "bpe-64k-ro70", "neurograf-80k", "rai-300m-bpe-32k",
          "eurollm-9b", "gemma-3-4b-pt", "llama-3-8b", "qwen3-152k",
          "mistral-tekken-131k", "salamandra-2b-256k"]
@@ -90,7 +90,8 @@ def leaderboard(rows, names):
                   "G2 ↓", "P99 ↓", "Saved", "Lossy docs"], data)
 
 
-def extended(rows):
+def extended(rows, models):
+    changes = {k: paired(models[k], models[B96]) for k in COVERAGE}
     speed = read(REPORTS / "throughput.json")
     contents = ["# Matched Romanian evaluation", COMPARISON, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.""",
                 "Characters, words and UTF-8 bytes use pooled totals. "
@@ -99,13 +100,13 @@ def extended(rows):
                 leaderboard(rows, rows),
                 "## Coverage variants of SuperBPE B",
                 ("Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. "
-                 "Unicode adds 512 IDs for complete UTF-8 sequences. The token counts below show changes from the default B. "
+                 "Unicode adds 512 IDs for complete UTF-8 sequences. The token counts below show changes from the 96k B fit. "
                  "Negative values mean fewer tokens. The last two columns count documents whose original text took "
                  "fewer or more tokens than B."),
                 table(["Tokenizer", "Vocab", "Wiki", "Books", "Legal", "Total", "Collapsed", "Shorter", "Longer"], [
                     [display_name(k), f'{rows[k]["vocab"]:,}',
-                     *(f'{rows[k][field] - rows[DEFAULT][field]:,}' for field in (*DOMAINS, "tokens", "collapsed")),
-                     rows[k]["default_vs_row"]["longer"], rows[k]["default_vs_row"]["shorter"]] for k in COVERAGE]),
+                     *(f'{rows[k][field] - rows[B96][field]:,}' for field in (*DOMAINS, "tokens", "collapsed")),
+                     changes[k]["shorter"], changes[k]["longer"]] for k in COVERAGE]),
                 ("Reuse matched B’s length on every document, but its [ordered ID digests](public.json) differ "
                  "from B’s in all three domains. Equal lengths do not imply identical token sequences."),
                 "## Layout sensitivity and coverage",
@@ -118,7 +119,7 @@ def extended(rows):
                 table(["Tokenizer", "RAI108", "Stripped", "G2 stripped", "Cedilla", "Clitics", "Inflections"],
                       [[display_name(k), v["rai108"], v["plain108"], f"{v['stripped']:+.2f}%", f"{v['cedilla']:.1f}%",
                         f"{v['clitics']:.2f}", f"{v['inflections']:.2f}"] for k, v in rows.items()]),
-                "## Paired savings for the default SuperBPE B",
+                "## Paired savings for the default SuperBPE B Unicode",
                 f"""The candidate is **{display_name(DEFAULT)}**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.""",
                 table(["Reference tokenizer", "Saved", "95% interval", "Shorter", "Tie", "Longer"],
                       [[display_name(k), f"{p['savings_pct']:+.2f}%", " to ".join(f"{n:+.2f}%" for n in p["ci95"]),
@@ -167,7 +168,7 @@ def readme_tables(rows, parallel, corpus):
         raise ValueError("Inconsistent inputs for the README leaderboards")
     words = sum(d["words"] for d in corpus.values())
     chars = sum(d["chars"] for d in corpus.values())
-    highlights = {A, DEFAULT, *COVERAGE, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
+    highlights = {A, B96, *COVERAGE, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
                   PARENT, RAI128, RELEASE, "bpe-64k-ro70", "neurograf-80k",
                   "rai-300m-bpe-32k", "o200k", "gemma4", "eurollm-9b", "mistral-tekken-131k",
                   "deepseek", "llama-3-8b", "qwen3-152k"}
@@ -251,7 +252,7 @@ def experiments():
 
 def figures(rows):
     focused = sorted(SHORT, key=lambda n: rows[n]["tokens"])
-    prompt = read(REPORTS / "experiment/summary.json")[DEFAULT]["speed"]["encode"]
+    prompt = read(REPORTS / "experiment/summary.json")[B96]["speed"]["encode"]
     def bar_group(names, key):
         return [(label_for(n), rows[n][key], PINE if rows[n]["group"] == "SuperBPE" else
                  BLUE if rows[n]["group"] == "RAI BPE" else MUTED) for n in names]
@@ -270,7 +271,7 @@ def figures(rows):
         "ud": bars("Romanian RRT · syntactic distance",
                    "99th percentile of dependency distances · a proxy for local coverage",
                    bar_group(sorted([*focused, "ro70-both-A"], key=lambda n: rows[n]["p99"]), "p99"), ".0f", "Tokens ↓"),
-        "runtime": bars(f"{display_name(DEFAULT)} · CPU encoding",
+        "runtime": bars(f"{display_name(B96)} · CPU encoding",
                         "80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method",
                         [(name, prompt[k], color) for k, name, color in [
                             ("original", "SuperBPE with offsets", MUTED), ("portable", "Portable", BLUE),
@@ -292,7 +293,7 @@ def model_index(rows):
         f"**{display_name(RELEASE)}** is the reference for savings. "
         f"**{display_name(DEFAULT)}** loads by default. "
         f"Use **{display_name('quota-both')}** to compare the default with its own single-stage parent.",
-        ("Two optional variants share the default B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
+        ("Two coverage profiles share the 96k B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
          "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. "
          "See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) "
          "and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-b)."),
@@ -337,7 +338,7 @@ def render():
         training = replace_section(training, training_data.section(key), counts)
     metrics = json.dumps(rows, indent=2, ensure_ascii=False, allow_nan=False)
     template = Path(__file__).with_name("explorer.html").read_text(encoding="utf-8")
-    template = template.replace("__COUNT__", str(len(rows)))
+    template = template.replace("__DEFAULT__", DEFAULT).replace("__COUNT__", str(len(rows)))
     page = template.replace("__DATA__", metrics.replace("<", r"\u003c"))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     parallel = read(REPORTS / "parallel/summary.json")
@@ -353,7 +354,7 @@ def render():
             guide: training, REPORTS / "figures/training-mix.svg": training_data.chart(sources["mixes"]),
             ROOT / "docs/model-index.md": model_index(rows),
             ROOT / "README.md": readme, REPORTS / "metrics.json": metrics, REPORTS / "index.html": page,
-            REPORTS / "comparison.md": extended(rows), REPORTS / "experiments.md": experiments(),
+            REPORTS / "comparison.md": extended(rows, snapshot["models"]), REPORTS / "experiments.md": experiments(),
             **{REPORTS / "figures" / (name+".svg"): svg for name, svg in figures(rows).items()}}
 
 

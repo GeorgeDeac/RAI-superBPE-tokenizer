@@ -3,7 +3,7 @@ import shutil
 
 import pytest
 
-from rai_superbpe import DEFAULT, MODELS, SuperBPE, available, load, load_path, normalize, raw_batch
+from rai_superbpe import B96, DEFAULT, MODELS, SuperBPE, available, load, load_path, normalize, raw_batch
 
 
 @pytest.fixture(scope="module")
@@ -13,7 +13,7 @@ def tok():
 
 def test_catalog_and_modes(tok):
     assert len(available()) == 27
-    assert tok.get_vocab_size() == 96_000
+    assert tok.get_vocab_size() == 96_512
     base = load("bpe-96k-ro70")
     assert [base.id_to_token(i) for i in range(128)] == [tok.id_to_token(i) for i in range(128)]
     for model in [base, tok]:
@@ -55,7 +55,7 @@ def test_boundary_and_corruption(tok, tmp_path):
         prompt = "Am plecat de la țară" + marker
         first = tok.encode(prompt).ids
         assert first == tok.encode(prompt+" În ceea ce privește casa").ids[:len(first)]
-    shutil.copytree(MODELS/DEFAULT, tmp_path/"copy")
+    shutil.copytree(MODELS/B96, tmp_path/"copy")
     for filename, pattern, aligned in [
         ("fit_to_aligned.json", "Alignment", True),
         ("rules.tsv", "Damaged", False),
@@ -80,3 +80,22 @@ def test_embeddings_and_alignment(tok):
     for i in range(tok.cutoff, len(w), 101):
         parts = list(tok.parts[i])
         torch.testing.assert_close(w[i], .8 * old[parts].sum(0)/len(parts)**.5 + .6*old[i])
+
+
+def test_unicode_default_and_legacy_ids(tok):
+    assert DEFAULT == "quota-both-B-unicode"
+    assert tok.encode(" Č").ids == [96106]
+    legacy = load(B96)
+    assert legacy.get_vocab_size() == 96000
+    assert legacy.encode(" Č").ids == [29120, 362]
+    assert tok._surface[:96000] == legacy._surface
+
+
+def test_cli_default_and_legacy_ids(monkeypatch, capsys):
+    import sys
+    from rai_superbpe.__main__ import main
+
+    for args, expected in (([], "[96106]"), (["--model", B96], "[29120, 362]")):
+        monkeypatch.setattr(sys, "argv", ["rai-superbpe", *args, "encode", " Č"])
+        main()
+        assert capsys.readouterr().out.strip() == expected

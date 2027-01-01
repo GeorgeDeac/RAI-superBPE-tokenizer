@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rai_superbpe import DEFAULT, display_name
+from rai_superbpe import B96, DEFAULT, display_name
 from rai_superbpe.names import COVERAGE, RELEASE
 from .common import ROOT, read, write
 from .parallel import ALL, DEST, PARENT, RAI128, read_counts
@@ -17,7 +17,7 @@ from .public import DOMAINS
 DRAWS, SEED = 10_000, 42
 LANGS = ("ro", "en")
 NEURO = "neurograf-80k"
-ARMS = (PARENT+"-A", DEFAULT, PARENT+"-C")
+ARMS = (PARENT+"-A", B96, PARENT+"-C")
 FOCUS = (*ARMS, *COVERAGE, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
          "qwen4", "o200k", "mistral5", "inkling", "glm54", "deepseek", "llama-3-8b", "kimi")
 

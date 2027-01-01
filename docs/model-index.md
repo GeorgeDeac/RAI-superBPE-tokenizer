@@ -2,9 +2,9 @@
 
 Use the ID column for commands, artifact paths and saved JSON keys. The 27 package entries load with `load(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.
 
-The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
+The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B Unicode · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
 
-Two optional variants share the default B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. **SuperBPE B Unicode** appends 512 IDs for a total of 96,512. See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-b).
+Two coverage profiles share the 96k B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. **SuperBPE B Unicode** appends 512 IDs for a total of 96,512. See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-b).
 
 | Tokenizer | Stable ID | Source |
 | --- | ---: | ---: |

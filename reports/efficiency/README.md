@@ -6,7 +6,7 @@ How many tokens does the same text need? How well does a model predict the next 
 
 ## Matched documents
 
-In the shared G2 bake-off, default SuperBPE B used fewer tokens than the released RAI BPE 96k on **3,725 of 3,806 documents**. Removing diacritics increased B’s length on 2,115 documents and reduced it on 725. Its mean domain overhead was **+0.99%**. Legacy cedillas had zero cost because B maps them to comma-below forms before encoding.
+In the shared G2 bake-off, SuperBPE B Unicode used fewer tokens than the released RAI BPE 96k on **3,729 of 3,806 documents**. Removing diacritics increased its length on 2,115 documents and reduced it on 725. Its mean domain overhead was **+0.99%**. Legacy cedillas had zero cost because B Unicode maps them to comma-below forms before encoding.
 
 ![Shorter, tied and longer sequences in the G2 bake-off](../figures/g2-paired.svg)
 
@@ -19,7 +19,7 @@ The table below uses G2 domain means and 95% intervals from 1,000 paired documen
 | G2 candidate | CR ↑ [95%] | FR ↓ [95%] | TO stripped [95%] | TO cedillas [95%] |
 | --- | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% · digits + hyphens | 5.1819 [5.0388, 5.3053] | 1.2597 [1.2239, 1.3187] | 1.0888% [0.8633, 1.2888] | 0.0000% [0.0000, 0.0000] |
-| SuperBPE B (default) | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] | 0.9856% [0.8014, 1.1410] | 0.0000% [0.0000, 0.0000] |
+| SuperBPE B (96k) | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] | 0.9856% [0.8014, 1.1410] | 0.0000% [0.0000, 0.0000] |
 | SuperBPE B Reuse | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] | 0.9856% [0.8014, 1.1410] | 0.0000% [0.0000, 0.0000] |
 | SuperBPE B Unicode | 5.1480 [5.0115, 5.2643] | 1.2669 [1.2322, 1.3242] | 0.9860% [0.8018, 1.1415] | 0.0000% [0.0000, 0.0000] |
 | SuperBPE C · 65% · digits + hyphens | 5.0609 [4.9342, 5.1677] | 1.2877 [1.2540, 1.3436] | 0.9049% [0.7441, 1.0268] | 0.0000% [0.0000, 0.0000] |
@@ -33,7 +33,7 @@ The table below uses G2 domain means and 95% intervals from 1,000 paired documen
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Romanian documents | 3,126 | 67 | 158,382.32 | 66 | 0.768 | ≤ 10⁻³⁰⁰ |
 | G2 normalized | 3,806 | 56 | 176,975.75 | 55 | 0.845 | ≤ 10⁻³⁰⁰ |
-| G2 spellings · B | 3,806 | 3 | 1,360.63 | 2 | 0.179 | 3.9e-294 |
+| G2 spellings · B Unicode | 3,806 | 3 | 1,360.63 | 2 | 0.179 | 3.9e-294 |
 
 Friedman tests compare all conditions on each document, using average ranks for ties. Kendall W measures agreement in those rankings. CR reverses the FR ranks because a document’s characters and words are fixed. Both metrics give the same omnibus result. The spelling test compares three versions within each tokenizer. We adjust over both metrics per corpus and over all 112 spelling tests separately.
 
@@ -41,7 +41,7 @@ For each pair we compute **two-sided Wilcoxon signed-rank tests** on document-le
 
 Bonferroni correction includes both metrics and every pair in each family. There are 4,422 public, 3,080 G2 and 336 spelling comparisons. The spelling family includes all three contrasts for every tokenizer. Tests give each document one vote, regardless of length or domain. They assess rank differences under the paired assumptions, including independent documents and symmetry for signed ranks. Related documents or duplicate sources can make uncertainty look too small.
 
-For example, B Unicode shortened 204 documents and lengthened none relative to default B. Its FR effect is −1 among changed documents (adjusted p = 9.77e-32). Yet 3,602 documents tied, the median change was zero and pooled tokens fell just **0.0673%**. The **64.82%** reduction refers to the relative change in mean byte fallback.
+For example, B Unicode shortened 204 documents and lengthened none relative to 96k B. Its FR effect is −1 among changed documents (adjusted p = 9.77e-32). Yet 3,602 documents tied, the median change was zero and pooled tokens fell just **0.0673%**. The **64.82%** reduction refers to the relative change in mean byte fallback.
 
 [See all candidates and both spelling changes](comparisons.md) · [Translation CR and FR](../parallel/README.md#flores-200-compression-and-fertility)
 
@@ -123,7 +123,7 @@ Documents must fit the largest prompt plus its target. Within each domain, sort 
 
 ![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)
 
-Re-encoding the longest prompt texts with default B took **15.03% fewer tokens** than re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width.
+Re-encoding the longest prompt texts with B Unicode took **15.07% fewer tokens** than re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width.
 
 | Tokenizer | 256 prompt | 1,024 prompt | 2,048 prompt | 3,968 prompt | Saved at 3,968 |
 | --- | ---: | ---: | ---: | ---: | ---: |

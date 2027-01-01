@@ -60,7 +60,7 @@ def test_provenance_and_independent_registry_replay(evidence):
     assert results["registry_sha256"] == g2.REGISTRY
     assert (results["documents"], results["words"], results["romanian_diacritics"]) == (3806, 1899833, 540020)
     assert (results["seed"], results["replicates"]) == (20260101, 1000)
-    assert DEFAULT == g2.B
+    assert DEFAULT == g2.UNICODE
     assert set(results["models"]) == set(g2.SIZES)
     prior = ROOT / "reports" / "g2-bakeoff"
     check = read(prior / "audit.json")

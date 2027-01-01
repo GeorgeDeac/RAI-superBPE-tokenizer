@@ -4,12 +4,12 @@ from math import log10
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .g2_audit import DEFAULT_B, PROFILES, RELEASE, REUSE, UNICODE
 
-FOCUS = {DEFAULT_B: ("Default B", INK), REUSE: ("B Reuse*", BLUE),
+FOCUS = {DEFAULT_B: ("B 96k", INK), REUSE: ("B Reuse*", BLUE),
          UNICODE: ("B Unicode*", PINE), RELEASE: ("RAI BPE 96k", GOLD)}
 DOMAINS = {"legal": "Legal texts", "wiki": "Wikipedia", "books": "Books", "news": "News", "forums": "Forums"}
 SELECTED = {
     "rai-superbpe-ro65-dh-a": "SuperBPE A", UNICODE: "SuperBPE B Unicode", REUSE: "SuperBPE B Reuse",
-    DEFAULT_B: "SuperBPE B · default", "rai-superbpe-ro65-dh-c": "SuperBPE C", "rai-bpe-128k": "RAI BPE 128k",
+    DEFAULT_B: "SuperBPE B · 96k", "rai-superbpe-ro65-dh-c": "SuperBPE C", "rai-bpe-128k": "RAI BPE 128k",
     "roen-96k": "ROEN 96k", "roen-code-math-96k": "ROEN Code Math 96k", RELEASE: "RAI BPE 96k",
     "neurograf-80k": "Neurograf 80k", "gemma-2": "Gemma 2", "qwen3": "Qwen 3",
 }
@@ -51,7 +51,7 @@ def figure(spaces):
 
 def _short(name):
     if name == DEFAULT_B:
-        return "SuperBPE B (default)"
+        return "SuperBPE B (96k)"
     if name in PROFILES:
         return "SuperBPE " + FOCUS[name][0]
     if name in FOCUS:

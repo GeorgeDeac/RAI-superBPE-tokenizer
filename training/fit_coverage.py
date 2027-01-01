@@ -7,7 +7,7 @@ from hashlib import sha256
 from itertools import islice, pairwise, product
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, MODELS, load, normalize
+from rai_superbpe import B96, MODELS, load, normalize
 
 
 def valid(piece):
@@ -31,7 +31,7 @@ def reuse_rules(pieces, ids, partial):
 
 
 def fit(sample):
-    tok = load(DEFAULT, backend="portable")
+    tok = load(B96, backend="portable")
     pieces = tok._pieces
     ids = {v: i for i, v in pieces.items() if i >= 128}
     partial = {i for i in range(128, tok.cutoff) if not valid(pieces[i])}
@@ -86,7 +86,7 @@ def fit(sample):
         extra_rows = len(extra) if name == "unicode" else 0
         manifest = dict(tok.manifest, vocab=tok.get_vocab_size() + extra_rows,
                         rules=len(tok.rules) + extra_rows, coverage=dict(mode=name, **profile))
-        yield DEFAULT + "-" + name, (json.dumps(manifest, separators=(",", ":")) + "\n").encode()
+        yield B96 + "-" + name, (json.dumps(manifest, separators=(",", ":")) + "\n").encode()
 
 
 def save_profile(output, name, blob):
@@ -96,7 +96,7 @@ def save_profile(output, name, blob):
     if output.resolve() != MODELS:
         for filename in ("stage1.json", "rules.tsv", "alignment.json", "fit_to_aligned.json"):
             with (dest / filename).open("xb") as stream:
-                stream.write((MODELS / DEFAULT / filename).read_bytes())
+                stream.write((MODELS / B96 / filename).read_bytes())
     with (dest / "manifest.json").open("xb") as stream:
         stream.write(blob)
 

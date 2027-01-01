@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from tokenizers import Tokenizer, __version__
-from rai_superbpe import DEFAULT, MODELS, load
+from rai_superbpe import B96, MODELS, load
 from benchmarks.common import ROOT, read, write
 from benchmarks.native_compile import compile_candidate, digest
 from benchmarks.public import corpus
@@ -88,9 +88,9 @@ def main():
     saved = read(ROOT / "reports/public.json")
     if meta != saved["corpus"]:
         raise ValueError("Corpus drift")
-    fits = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
+    fits = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [B96]
     output = dict(tokenizers=__version__, corpus=meta, boundary_pattern=BOUNDARIES, models={})
-    for name in sorted(fits, key=lambda n: n != DEFAULT):
+    for name in sorted(fits, key=lambda n: n != B96):
         row = check(name, data, saved["models"][name])
         print(name, row, flush=True)
         output["models"][name] = row

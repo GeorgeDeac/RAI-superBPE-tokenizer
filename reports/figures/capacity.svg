@@ -15,8 +15,7 @@
 <rect x="663" y="146" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="663" y="146" width="252.71" height="17" rx="4" fill="#087462"/>
 <text x="1000" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#087462">347.23</text>
-<rect x="12" y="180" width="1016.00" height="42" rx="4" fill="#d5eee7"/>
-<text x="25" y="198" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="25" y="198" text-anchor="start" font-size="16" font-weight="600" fill="#087462">SuperBPE B</text>
 <text x="25" y="215" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="192" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="266" y="192" width="125.15" height="17" rx="4" fill="#a55a0c"/>
@@ -32,7 +31,8 @@
 <rect x="663" y="238" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="663" y="238" width="249.62" height="17" rx="4" fill="#087462"/>
 <text x="1000" y="252" text-anchor="end" font-size="17" font-weight="650" fill="#087462">342.98</text>
-<text x="25" y="290" text-anchor="start" font-size="16" font-weight="600" fill="#087462">SuperBPE B Unicode</text>
+<rect x="12" y="272" width="1016.00" height="42" rx="4" fill="#d5eee7"/>
+<text x="25" y="290" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode</text>
 <text x="25" y="307" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="284" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="266" y="284" width="125.13" height="17" rx="4" fill="#a55a0c"/>

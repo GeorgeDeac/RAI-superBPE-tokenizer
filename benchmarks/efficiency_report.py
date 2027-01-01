@@ -74,14 +74,14 @@ def comparisons(table, stats, lookup, g2):
         "# Paired results by tokenizer",
         "[Findings and methods](README.md) · [All pairwise tests](pairs.json.gz) · [Friedman tests](statistics.json)",
         (
-            "Read each row as **candidate minus default SuperBPE B**. Shorter, same and longer count documents. "
+            "Read each row as **candidate minus default SuperBPE B Unicode**. Shorter, same and longer count documents. "
             "Negative rank-biserial r for fertility (FR) and positive r for compression (CR) favor the candidate. "
             "The effect excludes ties. A dash means all lengths tied. Every p is two-sided and Bonferroni-adjusted. "
             "Each comparison omits the self-pair. A length tie can hide different token IDs."
         ),
         "## Romanian documents",
         (
-            f"Default B on 3,126 documents uses {chars / public[DEFAULT]['original']:.4f} characters per token and "
+            f"B Unicode on 3,126 documents uses {chars / public[DEFAULT]['original']:.4f} characters per token and "
             f"{public[DEFAULT]['original'] / words:.4f} tokens per whitespace word. Rates pool all text. "
             "See the [full leaderboard](../../README.md#romanian-leaderboard) for counts and round-trip caveats."
         ),
@@ -100,8 +100,8 @@ def comparisons(table, stats, lookup, g2):
         ),
         "## Shared G2 corpus",
         (
-            f"Default B on 3,806 documents uses {float(g2[DEFAULT_B]['macro_cr']):.4f} characters per token and "
-            f"{float(g2[DEFAULT_B]['macro_fr']):.4f} tokens per G2 word. Rates average the five domains equally. "
+            f"B Unicode on 3,806 documents uses {float(g2[UNICODE]['macro_cr']):.4f} characters per token and "
+            f"{float(g2[UNICODE]['macro_fr']):.4f} tokens per G2 word. Rates average the five domains equally. "
             "The tests pair individual documents. † marks unknown IDs or lossy decoding. "
             "[Rankings and fallback](../g2-bakeoff/table.md) · [95% intervals](../g2-bakeoff/summary.csv)"
         ),
@@ -119,10 +119,10 @@ def comparisons(table, stats, lookup, g2):
                     title(k),
                     f"{float(r['macro_cr']):.4f}",
                     f"{float(r['macro_fr']):.4f}",
-                    *contrast(lookup, "g2", k, DEFAULT_B),
+                    *contrast(lookup, "g2", k, UNICODE),
                 ]
                 for k, r in g2.items()
-                if k != DEFAULT_B
+                if k != UNICODE
             ],
         )
     )
@@ -325,7 +325,7 @@ def context_sections(table, stats, prompts):
         "### How much space would the same prompts need?",
         "![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)",
         (
-            f"Re-encoding the longest prompt texts with default B took **{saved:.2f}% fewer tokens** than "
+            f"Re-encoding the longest prompt texts with B Unicode took **{saved:.2f}% fewer tokens** than "
             "re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that "
             "every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently "
             "when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width."
@@ -348,8 +348,8 @@ def outputs(table):
     with (G2 / "summary.csv").open(encoding="utf-8") as f:
         g2 = {r["tokenizer"]: r for r in csv.DictReader(f)}
     tests = []
-    for key, title in (("public", "Romanian documents"), ("g2", "G2 normalized"), ("spelling", "G2 spellings · B")):
-        row = (stats[key][DEFAULT_B] if key == "spelling" else stats[key])["fr"]
+    for key, title in (("public", "Romanian documents"), ("g2", "G2 normalized"), ("spelling", "G2 spellings · B Unicode")):
+        row = (stats[key][UNICODE] if key == "spelling" else stats[key])["fr"]
         tests.append(
             [
                 title,
@@ -374,10 +374,10 @@ def outputs(table):
         ),
         "## Matched documents",
         (
-            "In the shared G2 bake-off, default SuperBPE B used fewer tokens than the released RAI BPE 96k "
-            "on **3,725 of 3,806 documents**. Removing diacritics increased B’s length on 2,115 documents "
+            "In the shared G2 bake-off, SuperBPE B Unicode used fewer tokens than the released RAI BPE 96k "
+            "on **3,729 of 3,806 documents**. Removing diacritics increased its length on 2,115 documents "
             "and reduced it on 725. Its mean domain overhead was **+0.99%**. Legacy cedillas had zero cost "
-            "because B maps them to comma-below forms before encoding."
+            "because B Unicode maps them to comma-below forms before encoding."
         ),
         "![Shorter, tied and longer sequences in the G2 bake-off](../figures/g2-paired.svg)",
         (
@@ -446,7 +446,7 @@ def outputs(table):
             "Related documents or duplicate sources can make uncertainty look too small."
         ),
         (
-            "For example, B Unicode shortened 204 documents and lengthened none relative to default B. "
+            "For example, B Unicode shortened 204 documents and lengthened none relative to 96k B. "
             f"Its FR effect is −1 among changed documents (adjusted p = {prob(lookup('g2', UNICODE, DEFAULT_B)['p_adj'])}). "
             "Yet 3,602 documents tied, the median change was zero and pooled tokens fell just **0.0673%**. "
             "The **64.82%** reduction refers to the relative change in mean byte fallback."

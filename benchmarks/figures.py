@@ -51,7 +51,7 @@ def segments():
         if "".join(parts) != sentence:
             raise ValueError("Illustration needs byte-complete tokens")
         x, y = 32, 138 + j*91
-        heading = display_name(name) + ("   (80k + 16k)" if name == DEFAULT else "")
+        heading = display_name(name) + ("   (80k + 16k + 512)" if name == DEFAULT else "")
         chart.label(32, y-12, heading, 18, "#fff", 600)
         chart.label(1006, y-12, f"{len(ids)} tokens", 18, "#fff", 600, "end")
         for i, piece in enumerate(parts):

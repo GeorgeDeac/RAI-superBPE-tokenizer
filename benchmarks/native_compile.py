@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from tokenizers import Tokenizer, __version__
-from rai_superbpe import DEFAULT, MODELS, load
+from rai_superbpe import B96, MODELS, load
 from .common import read, write
 from .public import ROOT, corpus
 
@@ -87,9 +87,9 @@ def main():
     saved = read(ROOT/"reports/public.json")
     if meta != saved["corpus"]:
         raise ValueError("Corpus drift")
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
+    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [B96]
     output = dict(tokenizers=__version__, corpus=meta, models={})
-    for name in sorted(names, key=lambda n: n != DEFAULT):
+    for name in sorted(names, key=lambda n: n != B96):
         output["models"][name] = evaluate(name, docs, saved["models"][name])
         write(args.output, output)
 

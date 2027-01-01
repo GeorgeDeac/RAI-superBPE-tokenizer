@@ -15,7 +15,7 @@ from benchmarks.g2_audit import DEFAULT_B, REUSE, UNICODE
 from benchmarks.g2_audit import RELEASE as G2_BPE
 from benchmarks.parallel import read_counts
 from benchmarks.rai_context import TARGET, WIDTHS, completion_metrics, windows
-from rai_superbpe import DEFAULT, load
+from rai_superbpe import B96, DEFAULT, load
 from rai_superbpe.names import COVERAGE, RELEASE
 
 
@@ -99,7 +99,7 @@ def test_stop_clipping_and_repeated_fourgrams():
 def test_native_targets_and_standalone_prompt_counts():
     docs = read(REPORT / "rai-context.json")["documents"]
     prompts = read(REPORT / "denominators.json")["prompts"]
-    assert {DEFAULT, *COVERAGE, RELEASE} <= set(prompts["models"])
+    assert {B96, *COVERAGE, RELEASE} <= set(prompts["models"])
     assert len(prompts["models"]) == 16 and len(docs) == 72
     samples = windows()
     native = load(RELEASE)

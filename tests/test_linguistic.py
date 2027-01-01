@@ -10,7 +10,7 @@ from tokenizers import processors
 from benchmarks import diagnostics, g2, gate, linguistic, linguistic_report, robustness, syntax
 from benchmarks.common import ROOT, read, sha
 from benchmarks.public import EXTRA, PATCH
-from rai_superbpe import DEFAULT, EXTERNAL, available, load
+from rai_superbpe import B96, EXTERNAL, available, load
 from rai_superbpe.names import COVERAGE
 
 
@@ -123,7 +123,7 @@ def test_snapshot_inputs_and_model_coverage():
             assert tail["stage1_tokens"] - sum(tail["savings"].values()) == tail["final_tokens"]
             assert tail["verified_documents"] == 3126 and tail["rank_replays"] == 96
             assert tail["final_tokens"] == gate_data["models"][name]["tokens"]
-    base = audit["models"][DEFAULT]["stage2"]
+    base = audit["models"][B96]["stage2"]
     for name in COVERAGE:
         tail = audit["models"][name]["stage2"]
         assert tail["parent"] == base["parent"]

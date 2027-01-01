@@ -25,7 +25,7 @@ From a repository checkout, choose a new output directory. The explicit flag ack
 
 ```sh
 python -m pip install -e ".[hf]"
-python -m rai_superbpe export-native-json out/stock-b --allow-approximate
+python -m rai_superbpe --model quota-both-B export-native-json out/stock-b --allow-approximate
 ```
 
 Keep `tokenizer_config.json` alongside `tokenizer.json` so Transformers treats control names as literal text. The [literal text and chat section](#literal-text-and-chat) covers the flag required when reading the bare JSON and the separate ChatML helper.
@@ -87,7 +87,7 @@ The reference is the corresponding portable two-stage tokenizer. An error means 
 | SuperBPE B · 70% Romanian · digits + hyphens | 51 | 51 | 24 | 689 | 0 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 28 | 28 | 10 | 449 | 0 |
 
-¹ The 299 code examples per variant are included in the historical columns. ² Verified errors cover both suites. For the default B variant, all ten historical errors were in code. The three public Romanian collections still match on all 3,126 documents for this variant.
+¹ The 299 code examples per variant are included in the historical columns. ² Verified errors cover both suites. For the 96k B variant, all ten historical errors were in code. The three public Romanian collections still match on all 3,126 documents for this variant.
 
 The 23 historical groups include Wikipedia, books, law, RAI108 with and without diacritics, indentation, hyphens, collapsed spaces, G2, UD Romanian RRT, numbers, prompt extensions, web, English, code, math, a separate Wikipedia sample, both sides of FLORES with and without trimming and both sides of WMT16. Repeated views of the same text count as separate checks. See [input verification](../../benchmarks/json_compiler.py) and [sources](../../THIRD_PARTY.md).
 
@@ -95,7 +95,7 @@ The 23 historical groups include Wikipedia, books, law, RAI108 with and without 
 
 The [generator](../../benchmarks/json_stress.py) used seed 742909. It produces 25,000 distinct inputs per family and reuses the same 200,000 strings for every fit. Their hashes matched across variants. These deliberately difficult combinations do not estimate production error rates. The previous compiler also had 11,527 errors here. The added rules did not reduce that total.
 
-| Generated family | Stock errors for default B | Stock errors across 12 | Verified errors across 12 |
+| Generated family | Stock errors for 96k B | Stock errors across 12 | Verified errors across 12 |
 |---|---:|---:|---:|
 | Romanian | 0 | 0 | 0 |
 | Indentation | 312 | 8,679 | 0 |

@@ -16,7 +16,7 @@ Every recipe had a **2,000,000,000-character ceiling**. The sampler accepts whol
 
 ### 65% Romanian
 
-Four BPE 96k split variants and six SuperBPE variants used this sample, including the default. The Romanian target applied to both web sources together. FineWeb-2 supplied 54.81% of those Romanian characters. The two individual shares emerged from the sampled documents.
+Four BPE 96k split variants and six SuperBPE variants used this sample, including the 96k B fit that underlies the B Unicode default. The 512 added merges use a character inventory and counts from the first 8,192 records in this sample. The Romanian target applied to both web sources together. FineWeb-2 supplied 54.81% of those Romanian characters. The two individual shares emerged from the sampled documents.
 
 <!-- mix-65 -->
 | Dataset | Documents | Characters | UTF-8 bytes | Character share |

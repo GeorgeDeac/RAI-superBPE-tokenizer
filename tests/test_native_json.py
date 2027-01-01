@@ -2,11 +2,11 @@
 from benchmarks.common import ROOT, read
 from benchmarks.native_json import BOUNDARIES, control_probe, reload_candidate
 from benchmarks.native_compile import compile_candidate
-from rai_superbpe import DEFAULT, MODELS, load
+from rai_superbpe import B96, MODELS, load
 
 
 def test_reloaded_single_stage_boundaries_and_control_policy():
-    engine = load()
+    engine = load(B96)
     candidate = reload_candidate(engine)
     phrase, code = " de la", "    def"
     assert engine.raw_batch([phrase, code]) == [[80002], [80023]]
@@ -27,8 +27,8 @@ def test_single_file_report_uses_same_fits_and_corpus():
     assert results["boundary_pattern"] == BOUNDARIES
     assert results["corpus"] == previous["corpus"] == read(ROOT / "reports/public.json")["corpus"]
     assert results["models"].keys() == {p.parent.name for p in MODELS.glob("*/stage1.json")}
-    assert results["models"][DEFAULT]["different_documents"] == 87
-    assert results["models"][DEFAULT]["blocked_surfaces"] == 449
+    assert results["models"][B96]["different_documents"] == 87
+    assert results["models"][B96]["blocked_surfaces"] == 449
     for name, row in results["models"].items():
         assert 0 < row["different_documents"] < previous["models"][name]["numeric"]["id_mismatches"]
         assert row["roundtrip_failures"] == 0
@@ -59,7 +59,7 @@ def test_archived_first_compiler_measurements_and_cpu_trials():
         for key, times in trial["nanoseconds"].items():
             assert len(times) == speed["repeats"] == 5
             assert speed["source_bytes"] * 1000 / median(times) == trial["MB_s"][key]
-    default = current["models"][DEFAULT]["groups"]
+    default = current["models"][B96]["groups"]
     assert sum(r["after"] for r in default.values()) == default["code"]["after"] == 10
     assert sum(r["offset_errors"] for r in default.values()) == default["code"]["offset_errors"] == 10
     assert sum(default[d]["compiled_tokens"] for d in current["corpus"]) == 2241911

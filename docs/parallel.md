@@ -32,8 +32,8 @@ Check [terms and identities](../THIRD_PARTY.md#parallel-corpora-and-additional-r
 For a small replay, compare the default, its own BPE parent and RAI BPE 128k. The first command downloads both corpus archives. The second runs the whitespace control on bundled Romanian documents.
 
 ```sh
-python -m benchmarks.parallel --download --models quota-both-B quota-both bpe-128k-ro70 --check
-python -m benchmarks.parallel --spacing --models quota-both-B quota-both bpe-128k-ro70 --check
+python -m benchmarks.parallel --download --models quota-both-B-unicode quota-both bpe-128k-ro70 --check
+python -m benchmarks.parallel --spacing --models quota-both-B-unicode quota-both bpe-128k-ro70 --check
 ```
 
 For the complete replay, the first measurement loads the corpora and all 67 configurations. The other two commands reuse the files. Each command writes its own output under `out/parallel/` and compares every selected length with the checked-in measurements. Subset runs replace the corresponding scratch file. Run the full commands again to recreate the full scratch set.

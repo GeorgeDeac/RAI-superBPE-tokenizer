@@ -21,7 +21,7 @@ SOURCE = "20b0f3ff435d0902c30eccface2d8a3c2a84c34f6ab147f23e48c9ff32fbe0cb"
 B, REUSE, UNICODE, RELEASE = "quota-both-B", "quota-both-B-reuse", "quota-both-B-unicode", "ro70-baseline"
 REGISTERED = {B: "rai-superbpe-ro65-dh-b", RELEASE: "rai-bpe-96k"}
 SIZES = {B: 96000, REUSE: 96000, UNICODE: 96512, RELEASE: 96000}
-LABELS = {B: "Default B", REUSE: "B Reuse", UNICODE: "B Unicode", RELEASE: "RAI BPE"}
+LABELS = {B: "B 96k", REUSE: "B Reuse", UNICODE: "B Unicode", RELEASE: "RAI BPE"}
 VARIANTS = ("normalised", "original", "cedilla", "stripped")
 METRICS = ("tokens", "partial", "splits", "ro_splits", "unknown", "inexact", "lossy")
 REPORT = ROOT / "reports" / "coverage"
@@ -44,7 +44,7 @@ def corpus():
             or sha(registry.DEFAULT_PATH) != REGISTRY):
         raise ValueError(f"Use tokenizer-bakeoff at {REVISION} with LF manifest and registry")
     reg = registry.load_registry()
-    if DEFAULT != B or len(reg.select()) != 54:
+    if DEFAULT != UNICODE or len(reg.select()) != 54:
         raise ValueError("Unexpected default or G2 registry")
     for key, name in REGISTERED.items():
         spec = reg.get(name)

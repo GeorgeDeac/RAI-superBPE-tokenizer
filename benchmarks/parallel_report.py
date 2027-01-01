@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import B96, DEFAULT
 from rai_superbpe.names import COVERAGE, RELEASE
 from .common import ROOT, read
 from .efficiency_figures import translation_rates
@@ -24,7 +24,7 @@ def headline(data, table):
         savings = b["vs_parent"]
         rows.append([title, f'{src["n"]:,}', f'{b["ro"]["tokens"]:,}', f'{b["en"]["tokens"]:,}',
                      f'{b["gap"][0]:+.2f}%', *(interval(savings[s]["saved"]) for s in ("ro","en"))])
-    return table(["Corpus", "Pairs", "B · RO", "B · EN", "RO vs EN", "Saved vs parent · RO", "Saved vs parent · EN"], rows)
+    return table(["Corpus", "Pairs", "Unicode · RO", "Unicode · EN", "RO vs EN", "Saved vs parent · RO", "Saved vs parent · EN"], rows)
 
 
 def names(src):
@@ -75,8 +75,8 @@ def main_report(data, table, totals):
         "[Project](../../README.md) · [Method and replay](../../docs/parallel.md) · "
         "[Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)",
         "How many input tokens do translations of the same sentence take? The paired tests encode each side "
-        "separately, without a template or added control tokens. **B** below means **" + label(DEFAULT) +
-        "**. Its single-stage parent is **" + label(PARENT) + "**. Both have 96,000 entries.",
+        "separately, without a template or added control tokens. **Unicode** below means **" + label(DEFAULT) +
+        "**. Its single-stage parent is **" + label(PARENT) + "**. Unicode has 96,512 entries and the parent has 96,000.",
         headline(data, table),
         "The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. "
         "Brackets give 95% percentile intervals over 10,000 paired resamples of articles. "
@@ -85,9 +85,9 @@ def main_report(data, table, totals):
         "[All 67 on FLORES-200](#flores-200-compression-and-fertility) · [All 67 on WMT16](#wmt16-news-compression-and-fertility)",
         "## How the coverage variants compare with B",
         ("Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. "
-         "The table gives the change in total token count from B on each side. Negative values mean fewer tokens."),
+         "The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens."),
         table(["Configuration", "FLORES RO", "FLORES EN", "WMT16 RO", "WMT16 EN"], [
-            [label(n), *(f'{src["models"][n][s]["tokens"] - src["models"][DEFAULT][s]["tokens"]:,}'
+            [label(n), *(f'{src["models"][n][s]["tokens"] - src["models"][B96][s]["tokens"]:,}'
                          for src in (primary, news) for s in ("ro", "en"))] for n in COVERAGE]),
         "![Selected translations and the separate spacing control](../figures/parallel.svg)",
         "## Reading the tables",
@@ -99,10 +99,10 @@ def main_report(data, table, totals):
         "Each **compression and fertility** table divides pooled Unicode characters by tokens (CR) and tokens "
         "by whitespace words (FR), separately per language. Translation changes both denominators. "
         "The [G2 spelling experiment](../efficiency/comparisons.md#spelling) instead keeps the words fixed.",
-        "![SuperBPE B savings against named references on each corpus](../figures/paired-savings.svg)",
-        "**Fewer IDs** measures B against each reference in that language, `100 × (1 − B / reference)`. "
-        "**More text** is the corresponding increase in nominal capacity, `100 × (reference / B − 1)`. "
-        "Negative numbers indicate a disadvantage for B. These are ratios of pooled totals.",
+        "![SuperBPE B Unicode savings against named references on each corpus](../figures/paired-savings.svg)",
+        "**Fewer IDs** measures Unicode against each reference in that language, `100 × (1 − Unicode / reference)`. "
+        "**More text** is the corresponding increase in nominal capacity, `100 × (reference / Unicode − 1)`. "
+        "Negative numbers indicate a disadvantage for Unicode. These are ratios of pooled totals.",
     ]
     for key, title, src in (("flores", "FLORES-200", primary), ("wmt", "WMT16 news", news)):
         sections += [
@@ -114,7 +114,7 @@ def main_report(data, table, totals):
             f"### {title} compression and fertility",
             f'{totals[key]["ro"]["words"]:,} Romanian words and {totals[key]["en"]["words"]:,} English words.',
             rates(src, totals[key], table),
-            f"### SuperBPE B savings on {title}",
+            f"### SuperBPE B Unicode savings on {title}",
             savings(src, table)]
     sections += [
         "## Direction and whitespace controls",

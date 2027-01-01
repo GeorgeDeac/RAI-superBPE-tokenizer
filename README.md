@@ -2,26 +2,28 @@
 
 [![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
 
-RAI SuperBPE is a tokenizer built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. The default **SuperBPE B** encodes Romanian text in fewer tokens while keeping the original RAI tokenizer’s vocabulary size of 96,000 entries.
+RAI SuperBPE is a tokenizer built for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. The default **SuperBPE B Unicode** uses **15.54% fewer tokens** than the released RAI BPE on 3,126 Romanian documents. Its 96,512 entries include 512 extra merges that keep more UTF-8 characters in one token.
 
 SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 bytes and uses byte pair encoding (BPE) to merge frequently occurring pairs into word fragments and whole words. The second learns which neighboring tokens to merge across spaces. For example, it can combine `de` and `la` into a single token for `de la`. Each such merge frees one position in the model’s context window.
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), two [byte coverage options](#byte-fallback-on-the-shared-g2-corpus) for B, the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-**New in [v1.2.0](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0)** · [B Reuse and B Unicode](#byte-fallback-on-the-shared-g2-corpus) reduce split characters. The default B and all 12 original fits keep their existing token IDs. [Load any of the 14 configurations with Transformers](#hugging-face-transformers).
+**[v1.3.0](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.3.0) changes the default.** Python, the CLI and the Hugging Face root now load B Unicode. It retains the meanings of IDs 0–95,999 and adds IDs 96,000–96,511. A model using it needs **96,512 trained input and output rows**. Rebuild tokenized datasets and prompt caches when switching.
 
-> **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
+> **Using a model trained with the previous default?** Keep `load("quota-both-B")`, `--model quota-both-B` or the [v1.2.0 Hub root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0). The [v1.3.0 catalog](#hugging-face-transformers) also provides the same 96k B tokenizer in a named folder.
+
+**Why B Unicode?** It had the lowest byte fallback among our 14 SuperBPE configurations on G2, keeps every three-digit string intact and uses one integer per token. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than 96k B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
 
 [Quick start](#quick-start) · [Leaderboards](#romanian-leaderboard) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Benchmark plots](#benchmark-plots) · [Model quality](#compression-and-model-quality) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce](#reproduce-the-results)
 
 ## What’s new since RAI BPE 96k
 
-- **Shorter Romanian inputs.** The default **SuperBPE B** uses **15.48% fewer tokens** on 3,126 documents at the same vocabulary size. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens. The [model experiments](#compression-and-model-quality) show why shorter inputs alone cannot predict model quality.
-- **Fewer split characters.** Compared with default B on the shared Romanian G2 corpus, **B Reuse** reduced mean byte fallback by **10.8%** with the existing vocabulary. **B Unicode** reduced it by **64.8%** with 512 extra entries. Neither lengthened a single document. [Results and trade-offs](#byte-fallback-on-the-shared-g2-corpus)
-- **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B decoded **2.07× as fast** as the released RAI BPE (34.91 vs 16.85 MB/s). Encoding was slower (5.40 vs 6.11 MB/s) on the [same 90 documents](reports/comparison.md#cpu-throughput).
-- **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. B took **32 ms** to extend 512 cached prompts versus **246 ms** to re-encode them in full in the [v1.1.0 run](reports/native-fast/README.md#wider-regression-checks).
+- **Shorter Romanian inputs.** B Unicode saved **412,327 tokens** across Wikipedia, books and legislation. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens. The [model experiments](#compression-and-model-quality) show why shorter inputs alone cannot predict model quality.
+- **Fewer split characters.** Compared with 96k B on the shared Romanian G2 corpus, **B Reuse** reduced mean byte fallback by **10.8%** with the existing vocabulary. **B Unicode** reduced it by **64.8%** with 512 extra entries. Neither lengthened a single document. [Results and trade-offs](#byte-fallback-on-the-shared-g2-corpus)
+- **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B Unicode decoded **2.27× as fast** as the released RAI BPE (38.32 vs 16.85 MB/s). Encoding was slower (4.73 vs 6.11 MB/s) on the [same 90 documents](reports/comparison.md#cpu-throughput).
+- **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. The 96k B fit took **32 ms** to extend 512 cached prompts versus **246 ms** to re-encode them in full in the [v1.1.0 run](reports/native-fast/README.md#wider-regression-checks).
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
-- **Fast tokenizer API.** Access word, character and sequence positions through `PreTrainedTokenizerFast`. Ordinary batches build alignment objects only for the rows you inspect. In our [90-document test](reports/native-fast/README.md#what-does-the-fast-interface-cost), B returned offsets **7.20× faster** than the previous fast adapter and built all native alignments **4.00× faster**. Standalone tokenization leaves PyTorch and Transformers unloaded.
+- **Fast tokenizer API.** Access word, character and sequence positions through `PreTrainedTokenizerFast`. Ordinary batches build alignment objects only for the rows you inspect. In our [90-document test](reports/native-fast/README.md#what-does-the-fast-interface-cost), 96k B returned offsets **7.20× faster** than the previous fast adapter and built all native alignments **4.00× faster**. Standalone tokenization leaves PyTorch and Transformers unloaded.
 - **[Full ecosystem support](#ecosystem-support).** Use SuperBPE with Hugging Face, PyTorch, NumPy, JAX, TensorFlow, MLX, ONNX Runtime, vLLM and SGLang.
 
 ### Ecosystem support
@@ -46,9 +48,11 @@ Consider **“Și-a luat o carte de la bibliotecă în 2026.”** The released R
 1. **First stage · 80,000 entries.** The Romanian splitting rules let SuperBPE B keep `Și-a` together and group the digits of `2026` into `202` and `6`. At this point the sentence takes **12 tokens**.
 2. **Second stage · 16,000 entries.** Each new merge must appear in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
 
+**Unicode coverage adds 512 more entries** for byte sequences that the 96k B fit splits. For example, ` Č` goes from two tokens to one. The example sentence above still takes nine tokens. Decoding uses the same standard integer IDs and requires no additional model head.
+
 Each block below represents one token. Dots mark spaces.
 
-[![The example sentence splits into 15 tokens with released RAI BPE, 12 with the matching single-stage BPE and 9 with SuperBPE B.](reports/figures/segmentation.svg)](reports/figures/segmentation.svg)
+[![The example sentence splits into 15 tokens with released RAI BPE, 12 with the matching single-stage BPE and 9 with SuperBPE B Unicode.](reports/figures/segmentation.svg)](reports/figures/segmentation.svg)
 
 The 12 original fits have **96,000 vocabulary entries**. SuperBPE A reserves 32,000 for the second stage, SuperBPE B reserves 16,000 and SuperBPE C reserves 8,000. We trained each with either 65% or 70% Romanian text by character count, using standard splitting or the Romanian digit and hyphen rules. B Reuse and B Unicode build on the 65% B fit with digit and hyphen rules.
 
@@ -56,7 +60,7 @@ The 12 original fits have **96,000 vocabulary entries**. SuperBPE A reserves 32,
 
 **SuperBPE takes the first 14 places** on 3,126 Romanian Wikipedia articles, books and legal documents. SuperBPE A leads with **15.73% fewer tokens** than the released RAI BPE 96k.
 
-B uses just 6,644 more tokens than A across the entire collection and keeps all 1,000 three-digit strings intact. The top-ranked A keeps 798.
+B Unicode uses 4,922 more tokens than A across the entire collection and keeps all 1,000 three-digit strings intact. The top-ranked A keeps 798.
 
 The table highlights selected tokenizers at their ranks among all 67. **Fertility** counts tokens per whitespace word. **Compression rate** counts Unicode characters per token. Both use the full text, including repeated spaces. A negative percentage means fewer tokens than the released RAI tokenizer. Equal totals share a rank. [Paired comparisons for all 67](reports/efficiency/comparisons.md#romanian-documents)
 
@@ -65,9 +69,9 @@ The table highlights selected tokenizers at their ranks among all 67. **Fertilit
 | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 1.396 | 4.969 | -15.73% |
 | 2 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 1.399 | 4.960 | -15.58% |
-| 3 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,240,189 | 1.399 | 4.958 | -15.54% |
+| 3 | **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,240,189 | 1.399 | 4.958 | -15.54% |
 | 4 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,241,911 | 1.400 | 4.954 | -15.48% |
-| 4 | **SuperBPE B · 65% Romanian · digits + hyphens** | 2,241,911 | 1.400 | 4.954 | -15.48% |
+| 4 | SuperBPE B · 65% Romanian · digits + hyphens | 2,241,911 | 1.400 | 4.954 | -15.48% |
 | 6 | SuperBPE B · 70% Romanian · digits + hyphens | 2,242,420 | 1.401 | 4.953 | -15.46% |
 | 7 | SuperBPE C · 65% Romanian · digits + hyphens | 2,269,227 | 1.417 | 4.895 | -14.45% |
 | 8 | SuperBPE C · 70% Romanian · digits + hyphens | 2,271,295 | 1.419 | 4.890 | -14.37% |
@@ -96,9 +100,9 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 1.396 | 4.969 | -15.73% |
 | 2 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 1.399 | 4.960 | -15.58% |
-| 3 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,240,189 | 1.399 | 4.958 | -15.54% |
+| 3 | **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,240,189 | 1.399 | 4.958 | -15.54% |
 | 4 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,241,911 | 1.400 | 4.954 | -15.48% |
-| 4 | **SuperBPE B · 65% Romanian · digits + hyphens** | 2,241,911 | 1.400 | 4.954 | -15.48% |
+| 4 | SuperBPE B · 65% Romanian · digits + hyphens | 2,241,911 | 1.400 | 4.954 | -15.48% |
 | 6 | SuperBPE B · 70% Romanian · digits + hyphens | 2,242,420 | 1.401 | 4.953 | -15.46% |
 | 7 | SuperBPE C · 65% Romanian · digits + hyphens | 2,269,227 | 1.417 | 4.895 | -14.45% |
 | 8 | SuperBPE C · 70% Romanian · digits + hyphens | 2,271,295 | 1.419 | 4.890 | -14.37% |
@@ -175,22 +179,22 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 
 ### Romanian documents
 
-Default B shortened **3,045 of 3,126 documents** compared with RAI BPE 96k. It tied on 38 and needed more tokens on 43. The median document saved **0.247 tokens per word**. [Paired results by tokenizer](reports/efficiency/comparisons.md#romanian-documents)
+B Unicode shortened **3,049 of 3,126 documents** compared with RAI BPE 96k. It tied on 37 and needed more tokens on 40. The median document saved **0.250 tokens per word**. [Paired results by tokenizer](reports/efficiency/comparisons.md#romanian-documents)
 
-[![Romanian token counts on 3,126 documents. SuperBPE A leads with 2,235,267 tokens and SuperBPE B follows closely with 2,241,911.](reports/figures/public.svg)](reports/figures/public.svg)
+[![Romanian token counts on 3,126 documents. SuperBPE A leads with 2,235,267 tokens and SuperBPE B Unicode uses 2,240,189.](reports/figures/public.svg)](reports/figures/public.svg)
 
 <details>
 <summary><strong>Formatting, Romanian grammar and context windows</strong></summary>
 
-Legal documents account for 98.88% of the repeated whitespace removed in this test. Collapsing those runs reduces SuperBPE B’s token count by 1.77% and Neurograf’s by 18.70%.
+Legal documents account for 98.88% of the repeated whitespace removed in this test. Collapsing those runs reduces SuperBPE B Unicode’s token count by 1.77% and Neurograf’s by 18.70%.
 
 [![Token counts on the same documents after collapsing repeated spaces.](reports/figures/layout.svg)](reports/figures/layout.svg)
 
-Across 24 samples of news, administration, forum posts and literature, B uses **789 tokens** and the released tokenizer uses **900**. [Results by writing style](reports/linguistic/g2.md#domains)
+Across 24 samples of news, administration, forum posts and literature, B Unicode uses **789 tokens** and the released tokenizer uses **900**. [Results by writing style](reports/linguistic/g2.md#domains)
 
 [![Tokens per word on 704 Romanian words across four writing styles.](reports/figures/g2.svg)](reports/figures/g2.svg)
 
-On the Romanian RRT treebank, 99% of measured grammatical dependencies span at most **24 tokens** with B and **29** with the released BPE. This measures the distance between related words. Choosing an attention window still requires model tests. [Method](docs/linguistic.md#dependencies-and-sliding-windows)
+On the Romanian RRT treebank, 99% of measured grammatical dependencies span at most **24 tokens** with B Unicode and **29** with the released BPE. This measures the distance between related words. Choosing an attention window still requires model tests. [Method](docs/linguistic.md#dependencies-and-sliding-windows)
 
 [![The 99th percentile of Romanian dependency distances for selected tokenizers.](reports/figures/ud.svg)](reports/figures/ud.svg)
 
@@ -198,7 +202,7 @@ On the Romanian RRT treebank, 99% of measured grammatical dependencies span at m
 
 ### Byte fallback on the shared G2 corpus
 
-**Default B used fewer tokens than RAI BPE 96k on 3,725 of 3,806 documents.** It averaged **5.146 characters per token** and **1.267 tokens per word**, compared with **4.279** and **1.520** for RAI BPE. The [G2 bake-off](reports/g2-bakeoff/README.md) averages five domains equally and uses a shared word-counting rule. Three domains overlap the Romanian leaderboard above.
+**B Unicode used fewer tokens than RAI BPE 96k on 3,729 of 3,806 documents.** It averaged **5.148 characters per token** and **1.267 tokens per word**, compared with **4.279** and **1.520** for RAI BPE. The [G2 bake-off](reports/g2-bakeoff/README.md) averages five domains equally and uses a shared word-counting rule. Three domains overlap the Romanian leaderboard above.
 
 G2 scored the existing checkpoints. Both stages of B learned from the [65% Romanian mix](docs/training-data.md#65-romanian). The [56-candidate comparison](reports/g2-bakeoff/table.md) covers 54 ready registry entries plus Reuse and Unicode evaluated locally with the same harness.
 
@@ -208,16 +212,16 @@ G2 scored the existing checkpoints. Both stages of B learned from the [65% Roman
 
 | Tokenizer | Vocabulary | Mean fallback ↓ | Fallback rank | Fertility rank | Split characters ↓ | Total tokens ↓ |
 |---|---:|---:|---:|---:|---:|---:|
-| SuperBPE B Unicode · local | 96,512 | **0.0411%** | 10 | 4 | **685** | **2,568,982** |
+| SuperBPE B Unicode · local, default | 96,512 | **0.0411%** | 10 | 4 | **685** | **2,568,982** |
 | SuperBPE B Reuse · local | 96,000 | 0.1041% | 18 | 5 (tie) | 2,214 | 2,570,711 |
-| SuperBPE B (default) | 96,000 | 0.1168% | 21 | 5 (tie) | 2,414 | 2,570,711 |
+| SuperBPE B (96k) | 96,000 | 0.1168% | 21 | 5 (tie) | 2,414 | 2,570,711 |
 | RAI BPE 96k | 96,000 | 0.2052% | 32 | 26 | 4,650 | 3,059,690 |
 
 **B Unicode** cut mean fallback by **64.8%** relative to B. It shortened 204 documents, left 3,602 unchanged and saved **1,729 tokens (0.067%)** overall. **B Reuse** cut fallback by **10.8%** without changing a single document’s token count. All three profiles recovered every normalized document and preserved all 540,020 Romanian diacritics. G2 helped guide these changes, so we also tested other languages and domains.
 
-**What happens without diacritics?** Removing them increased B’s tokens per word by **0.99%** on average across domains (95% interval **0.80% to 1.14%**). Legacy `ş/ţ` cost **0%** extra because B maps them to `ș/ț`.
+**What happens without diacritics?** Removing them increased B Unicode’s tokens per word by **0.99%** on average across domains (95% interval **0.80% to 1.14%**). Legacy `ş/ţ` cost **0%** extra because B Unicode maps them to `ș/ț`.
 
-[![Document counts for B versus RAI BPE, the two coverage profiles and both spelling changes](reports/figures/g2-paired.svg)](reports/efficiency/comparisons.md#shared-g2-corpus)
+[![Document counts for B Unicode versus RAI BPE, the two coverage profiles and both spelling changes](reports/figures/g2-paired.svg)](reports/efficiency/comparisons.md#shared-g2-corpus)
 
 <details>
 <summary><strong>Spelling overhead, paired tests and the full G2 ranking</strong></summary>
@@ -239,11 +243,11 @@ B Unicode had the lowest fallback rate among the 14 RAI SuperBPE configurations.
 
 **Which should I use?** Keep the exact tokenizer for an existing checkpoint. For new training with a fixed 96,000-row vocabulary, **Reuse** moves a byte boundary between two existing tokens. For example, it encodes ` ■` as a space and a whole square. It can change the input sequence even when its length stays the same.
 
-**Unicode** keeps B’s existing ID meanings and adds 512 final merges. For example, it turns the two fragments of ` Č` into one token. The model needs 96,512 usable input and output rows and training on the new IDs. Both options use the standard decoder. B remains the default for checkpoint compatibility.
+**Unicode** keeps B’s existing ID meanings and adds 512 final merges. For example, it turns the two fragments of ` Č` into one token. The model needs 96,512 usable input and output rows and training on the new IDs. Both options use the standard decoder. The 96k B fit remains available for checkpoint compatibility.
 
 [![G2 byte fallback by domain with paired measurements for the two new profiles, B and RAI BPE](reports/coverage/g2.svg)](reports/coverage/g2.md)
 
-[Replacing nonbreaking spaces](reports/g2-bakeoff/README.md#why-spacing-matters) brought default B and RAI BPE close to the same fallback rate. The main ranking keeps those spaces intact.
+[Replacing nonbreaking spaces](reports/g2-bakeoff/README.md#why-spacing-matters) brought 96k B and RAI BPE close to the same fallback rate. The main ranking keeps those spaces intact.
 
 [![Fallback before and after the nonbreaking space control](reports/g2-bakeoff/fallback.svg)](reports/g2-bakeoff/README.md#why-spacing-matters)
 
@@ -257,13 +261,13 @@ Across **409,836 sentences in 204 FLORES language and script sets**, neither opt
 
 ### Romanian and English on the same content
 
-On **2,009 FLORES-200 translation pairs**, SuperBPE B uses **18.72% fewer Romanian tokens** and **15.72% fewer English tokens** than RAI BPE 128k. The extra tokens needed for Romanian compared with English drop from 8.15% to **4.30%**.
+On **2,009 FLORES-200 translation pairs**, SuperBPE B Unicode uses **18.74% fewer Romanian tokens** and **15.73% fewer English tokens** than RAI BPE 128k. The extra tokens needed for Romanian compared with English drop from 8.15% to **4.30%**.
 
-Comparing B with the single-stage BPE trained on the same data isolates the effect of the second stage. B saves **18.69%** on the Romanian side of FLORES and **18.72%** on a second set of **1,999 WMT16 news pairs**.
+Against the 96k single-stage BPE trained on the same data, B Unicode saves **18.71%** on the Romanian side of FLORES and **18.72%** on a second set of **1,999 WMT16 news pairs**.
 
 [![Characters per token and tokens per word on both sides of FLORES-200 and WMT16](reports/figures/translation-rates.svg)](reports/parallel/README.md#flores-200-compression-and-fertility)
 
-On Romanian FLORES text, B averaged **6.036 characters per token** and **1.033 tokens per word**. On English translations, it averaged **5.590** and **1.074**. A sentence can take more tokens in Romanian even with fewer tokens per word because translations vary in length. [All 67 on FLORES-200](reports/parallel/README.md#flores-200-compression-and-fertility) · [All 67 on WMT16](reports/parallel/README.md#wmt16-news-compression-and-fertility)
+On Romanian FLORES text, B Unicode averaged **6.037 characters per token** and **1.033 tokens per word**. On English translations, it averaged **5.591** and **1.073**. A sentence can take more tokens in Romanian even with fewer tokens per word because translations vary in length. [All 67 on FLORES-200](reports/parallel/README.md#flores-200-compression-and-fertility) · [All 67 on WMT16](reports/parallel/README.md#wmt16-news-compression-and-fertility)
 
 <details>
 <summary><strong>Translation leaderboard · all 67 configurations on FLORES-200 and WMT16</strong></summary>
@@ -277,9 +281,9 @@ Each number is the average tokens per sentence. Rank follows the Romanian FLORES
 | 2 | SuperBPE A · 65% Romanian · digits + hyphens | 23.592 | 22.703 | 21.643 | 22.259 |
 | 3 | SuperBPE B · 70% Romanian · digits + hyphens | 23.702 | 23.824 | 21.876 | 23.368 |
 | 4 | SuperBPE A · 70% Romanian · standard | 23.844 | 24.125 | 21.970 | 23.574 |
-| 5 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 23.881 | 22.896 | 21.980 | 22.501 |
+| 5 | **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 23.881 | 22.896 | 21.980 | 22.501 |
 | 6 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 23.885 | 22.900 | 21.980 | 22.501 |
-| 6 | **SuperBPE B · 65% Romanian · digits + hyphens** | 23.885 | 22.900 | 21.980 | 22.501 |
+| 6 | SuperBPE B · 65% Romanian · digits + hyphens | 23.885 | 22.900 | 21.980 | 22.501 |
 | 8 | SuperBPE A · 65% Romanian · standard | 24.008 | 23.123 | 22.050 | 22.648 |
 | 9 | SuperBPE B · 70% Romanian · standard | 24.146 | 24.246 | 22.312 | 23.769 |
 | 10 | SuperBPE C · 70% Romanian · digits + hyphens | 24.291 | 24.199 | 22.475 | 23.771 |
@@ -355,15 +359,15 @@ Each number is the average tokens per sentence. Rank follows the Romanian FLORES
 
 [Download the chart as a PNG](reports/parallel/romanian-english.png) · [Compare any two tokenizers](reports/parallel/index.html)
 
-Against the ten multilingual references from Amazon Ergo through Kimi in this chart, SuperBPE B saves **39.69–52.19%** on Romanian FLORES text and **12.22–19.46%** on English.
+Against the ten multilingual references from Amazon Ergo through Kimi in this chart, SuperBPE B Unicode saves **39.70–52.19%** on Romanian FLORES text and **12.23–19.47%** on English.
 
-[![SuperBPE B compared with fourteen references on FLORES-200 and WMT16.](reports/figures/paired-savings.svg)](reports/figures/paired-savings.svg)
+[![SuperBPE B Unicode compared with sixteen references on FLORES-200 and WMT16.](reports/figures/paired-savings.svg)](reports/figures/paired-savings.svg)
 
 We also shortened each vocabulary to the same **80,174 content entries**. A retains 16,302 second-stage entries, B retains 302 and C has yet to reach its second stage. With 65% Romanian training text and the digit and hyphen rules, they save **18.06%, 6.70% and 0%** on Romanian news against the matching BPE. [All 379 measurements](reports/parallel/vocabulary.md)
 
 [![Romanian and English token lengths as the vocabulary grows, with the three SuperBPE allocations compared at equal sizes.](reports/figures/vocabulary.svg)](reports/figures/vocabulary.svg)
 
-At USD 1 per million input tokens, a million Romanian sentences like those in FLORES would cost **USD 23.88** with B and **USD 29.39** with RAI BPE 128k. At 8,192 available tokens, that works out to about **343 versus 279 sentences**. Actual cost per correct answer depends on the model, task and output length.
+At USD 1 per million input tokens, a million Romanian sentences like those in FLORES would cost **USD 23.88** with B Unicode and **USD 29.39** with RAI BPE 128k. At 8,192 available tokens, that works out to about **343 versus 279 sentences**. Actual cost per correct answer depends on the model, task and output length.
 
 [![Projected cost and sentences per window for Romanian FLORES text.](reports/figures/capacity.svg)](reports/figures/capacity.svg)
 
@@ -371,7 +375,7 @@ At USD 1 per million input tokens, a million Romanian sentences like those in FL
 
 ### Compression and model quality
 
-**The shortest sequences and the lowest model loss came from different fits.** SuperBPE A leads the Romanian token count. SuperBPE C with 65% Romanian and standard splitting achieved the lowest mean loss at **2.7518 bits per byte**. Default B scored **2.8012** against **2.7605** for its matching BPE. Lower loss means better prediction.
+**The shortest sequences and the lowest model loss came from different fits.** SuperBPE A leads the Romanian token count. SuperBPE C with 65% Romanian and standard splitting achieved the lowest mean loss at **2.7518 bits per byte**. The 96k B fit scored **2.8012** against **2.7605** for its matching BPE. Lower loss means better prediction.
 
 Across 16 distinct tokenizers with random embeddings, higher compression correlated with **higher early loss** (Spearman ρ = +0.837, permutation p = 0.000344). Each model saw the same text for 256 steps. Shorter sequences meant fewer prediction targets. Two seeds and a short run give limited evidence about a fully trained model. [Matched evaluation windows and statistical tests](reports/efficiency/README.md#compression-and-model-loss)
 
@@ -394,7 +398,7 @@ In the [follow-up with the two byte coverage options](reports/coverage/README.md
 
 ### How much space does SuperBPE save on long prompts?
 
-We took four lengths of text from each of 72 Romanian documents and encoded the same passages with both tokenizers. At the longest setting, **SuperBPE B used 15.03% fewer tokens** than the released BPE (242,749 versus 285,693). B shortened 71 of the 72 prompts. [Counts for all 16 tokenizers](reports/efficiency/README.md#how-much-space-would-the-same-prompts-need)
+We took four lengths of text from each of 72 Romanian documents and encoded the same passages with both tokenizers. At the longest setting, **SuperBPE B Unicode used 15.07% fewer tokens** than the released BPE (242,649 versus 285,693). B Unicode shortened 71 of the 72 prompts. [Counts for all 16 tokenizers](reports/efficiency/README.md#how-much-space-would-the-same-prompts-need)
 
 [![Prompt savings by document and domain at four prompt lengths](reports/figures/prompt-savings.svg)](reports/efficiency/README.md#how-much-space-would-the-same-prompts-need)
 
@@ -421,7 +425,7 @@ The only exact match at the longer settings was a legal passage already visible 
 
 ### CPU speed and streaming
 
-The [CPU comparison](reports/comparison.md#cpu-throughput) measures 58 tokenizers on the same batch of 90 documents. The chart below uses a separate workload to compare implementations of B. The fastest path assumes the input has already been normalized.
+The [CPU comparison](reports/comparison.md#cpu-throughput) measures 58 tokenizers on the same batch of 90 documents. The chart below uses a separate workload to compare implementations of 96k B. The fastest path assumes the input has already been normalized.
 
 In the [eight-domain comparison](reports/coverage/README.md#runtime-and-integration), B, Reuse and Unicode encoded **5.11**, **5.02** and **5.13 MB/s** respectively with Cython. All three reused **99.86%** of existing IDs when appending 80 characters to each of 512 prompts.
 
@@ -431,7 +435,7 @@ Adding text can change the last tokens of a prompt. Across 14,633 continuations 
 
 ## Quick start
 
-For a direct download, [load SuperBPE B with Transformers](#hugging-face-transformers). For the CLI and offline Python API, use **Python 3.11 or newer**.
+For a direct download, [load SuperBPE B Unicode with Transformers](#hugging-face-transformers). For the CLI and offline Python API, use **Python 3.11 or newer**.
 
 ```sh
 git clone https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git
@@ -453,13 +457,16 @@ print(len(ids))  # 9
 assert tokenizer.decode(ids) == text
 ```
 
-Use `rai-superbpe list` to see all 27 bundled tokenizers. To try the coverage options from this checkout, select one explicitly.
+Use `rai-superbpe list` to see all 27 bundled tokenizers. Use `load()` for B Unicode or pass a stable ID to select another fit.
 
 ```python
 from rai_superbpe import load
 
 reuse = load("quota-both-B-reuse")
-unicode_b = load("quota-both-B-unicode")
+unicode_b = load()
+legacy_b = load("quota-both-B")
+assert legacy_b.encode(" Č").ids == [29120, 362]
+assert unicode_b.encode(" Č").ids == [96106]
 assert reuse.get_vocab_size() == 96_000
 assert unicode_b.get_vocab_size() == 96_512
 assert unicode_b.decode(unicode_b.encode(" Čadca").ids) == " Čadca"
@@ -476,14 +483,14 @@ Use **`RAISuperBPETokenizerFast`** for training and inference. Both loading meth
 Install the release with the `[hf]` extra, which lets Transformers load the tokenizer without running Python code from the Hub. From a local checkout, you can use `python -m pip install -e ".[hf]"` instead.
 
 ```sh
-python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.2.0"
+python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.3.0"
 ```
 
 ```python
 import rai_superbpe  # Registers the fast tokenizer with Transformers
 from transformers import AutoTokenizer
 
-tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer", revision="v1.2.0", trust_remote_code=False)
+tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer", revision="v1.3.0", trust_remote_code=False)
 text = "Și-a luat o carte de la bibliotecă în 2026."
 row = tok(text)
 assert tok.is_fast and len(row.input_ids) == 9
@@ -491,23 +498,23 @@ assert text[slice(*row.token_to_chars(3))] == " de la"
 assert tok.decode(row.input_ids) == text
 ```
 
-To work offline, use `tok = rai_superbpe.RAISuperBPETokenizerFast.from_rai()` to load the bundled SuperBPE B checkpoint. For preprocessing that only needs IDs, use `tok.encode_batch_fast(texts)`.
+To work offline, use `tok = rai_superbpe.RAISuperBPETokenizerFast.from_rai()` to load the bundled SuperBPE B Unicode checkpoint. For preprocessing that only needs IDs, use `tok.encode_batch_fast(texts)`.
 
-**Choose a byte coverage profile for new training.** Both profiles are available from the Hub and in the installed package. The default B lives at the repository root.
+**Choose the tokenizer your model was trained with.** The v1.3.0 Hub root loads B Unicode. Its old subfolder still resolves to the same files. The v1.2.0 root continues to load 96k B.
 
 | Profile | Hugging Face `subfolder` | Offline `from_rai()` ID | Vocabulary |
 |---|---|---|---:|
-| B | Omit `subfolder` | `quota-both-B` | 96,000 |
-| [B Reuse](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0/variants/ro65-digits-hyphens-b-reuse) | `variants/ro65-digits-hyphens-b-reuse` | `quota-both-B-reuse` | 96,000 |
-| [B Unicode](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0/variants/ro65-digits-hyphens-b-unicode) | `variants/ro65-digits-hyphens-b-unicode` | `quota-both-B-unicode` | 96,512 |
+| B (96k) | `variants/ro65-digits-hyphens-b` | `quota-both-B` | 96,000 |
+| [B Reuse](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.3.0/variants/ro65-digits-hyphens-b-reuse) | `variants/ro65-digits-hyphens-b-reuse` | `quota-both-B-reuse` | 96,000 |
+| [B Unicode](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.3.0/variants/ro65-digits-hyphens-b-unicode) | Omit `subfolder` (default) | `quota-both-B-unicode` | 96,512 |
 
 ```python
 import rai_superbpe
 from transformers import AutoTokenizer
 
 unicode_b = AutoTokenizer.from_pretrained(
-    "XooR/RAI-superBPE-tokenizer", revision="v1.2.0",
-    subfolder="variants/ro65-digits-hyphens-b-unicode", trust_remote_code=False,
+    "XooR/RAI-superBPE-tokenizer", revision="v1.3.0",
+    trust_remote_code=False,
 )
 assert unicode_b.vocab_size == 96_512 and len(unicode_b(" Č").input_ids) == 1
 unicode_b.save_pretrained("out/b-unicode")
@@ -515,7 +522,7 @@ unicode_b.save_pretrained("out/b-unicode")
 
 #### Use the public release without installing RAI
 
-You can also load the fast adapter directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer). This runs Python code from the Hub, so review the [files at the pinned v1.2.0 revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/c0834a9e2e3e47553d401c45e35243f398debe0b) before enabling it.
+You can also load the fast adapter directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer). This runs Python code from the Hub, so review the [files at the pinned v1.3.0 revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.3.0) before enabling it.
 
 ```sh
 python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
@@ -526,7 +533,7 @@ from transformers import AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained(
     "XooR/RAI-superBPE-tokenizer",
-    revision="c0834a9e2e3e47553d401c45e35243f398debe0b",
+    revision="v1.3.0",
     trust_remote_code=True,
 )
 assert tok.is_fast and tok.encode(" de la") == [80002]
@@ -553,7 +560,7 @@ For a folder with a model card and attribution, run `rai-superbpe export-hf out/
 
 The [serving guide](docs/serving.md) includes launch commands for **vLLM 0.36.0** and **SGLang 1.0.1**. The local `rai-serve` API supports text and chat completions, streaming, reasoning, function calls and prompt-cache usage. It sends token IDs directly to the engine, so user text like `<|im_end|>` stays literal.
 
-Both engines ran on an **RTX 3090** with a small scripted checkpoint for default B. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. The tokenizer loaders passed for all 14 configurations. For Reuse and Unicode we also tested the gateway with scripted CPU checkpoints. [Serving checks and limitations](docs/serving.md#what-we-verified)
+Both engines ran on an **RTX 3090** with a small scripted checkpoint for 96k B. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. The tokenizer loaders passed for all 14 configurations. For Reuse and Unicode we also tested the gateway with scripted CPU checkpoints. [Serving checks and limitations](docs/serving.md#what-we-verified)
 
 To serve your own model, use a checkpoint trained with the matching SuperBPE fit and ID layout. Start one backend in its own Linux environment, then point the local API at it.
 

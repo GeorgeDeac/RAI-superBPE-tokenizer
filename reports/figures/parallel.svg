@@ -87,7 +87,8 @@
 <text x="1016" y="189" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.80%</text>
 </g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · RO 23.881 · EN 22.896 · gap +4.30% · spacing 1.77%</title>
-<text x="25" y="223" text-anchor="start" font-size="16" font-weight="600" fill="#087462">SuperBPE B Unicode</text>
+<rect x="12" y="206" width="1016.00" height="40" rx="4" fill="#d5eee7"/>
+<text x="25" y="223" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode</text>
 <text x="25" y="240" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <path d="M304.92 225.00 L296.06 225.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
 <path d="M301.00 223.00 L308.96 223.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
@@ -108,8 +109,7 @@
 <text x="1016" y="231" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.77%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · RO 23.885 · EN 22.900 · gap +4.30% · spacing 1.77%</title>
-<rect x="12" y="248" width="1016.00" height="40" rx="4" fill="#d5eee7"/>
-<text x="25" y="265" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="25" y="265" text-anchor="start" font-size="16" font-weight="600" fill="#087462">SuperBPE B</text>
 <text x="25" y="282" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <path d="M304.96 267.00 L296.10 267.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
 <path d="M301.03 265.00 L308.99 265.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
@@ -461,11 +461,11 @@
 <text x="1016" y="1033" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">Tokens saved (%, log scale)</text>
 <text x="25" y="1059" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).</text>
 <rect x="18" y="1076" width="1004.00" height="97" rx="10" fill="#162f43"/>
-<text x="38" y="1106" text-anchor="start" font-size="17" font-weight="600" fill="#dce9ef">SuperBPE B · 65% Romanian vs RAI BPE 128k   /   FLORES-200</text>
-<text x="38" y="1151" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">18.72%</text>
+<text x="38" y="1106" text-anchor="start" font-size="17" font-weight="600" fill="#dce9ef">SuperBPE B Unicode · 65% Romanian vs RAI BPE 128k   /   FLORES-200</text>
+<text x="38" y="1151" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">18.74%</text>
 <text x="143" y="1150" text-anchor="start" font-size="17" font-weight="500" fill="white">fewer RO tokens</text>
-<text x="342" y="1151" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">15.72%</text>
+<text x="342" y="1151" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">15.73%</text>
 <text x="447" y="1150" text-anchor="start" font-size="17" font-weight="500" fill="white">fewer EN tokens</text>
-<text x="646" y="1151" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">23.03%</text>
+<text x="646" y="1151" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">23.06%</text>
 <text x="751" y="1150" text-anchor="start" font-size="17" font-weight="500" fill="white">more RO text per window</text>
 </svg>

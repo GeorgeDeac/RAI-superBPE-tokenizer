@@ -1,20 +1,23 @@
 """Verify the installed wheel against all 14 Hub bundles or a local release candidate."""
 import argparse
 import json
+import os
 from pathlib import Path
-
-import rai_superbpe
-from huggingface_hub import hf_hub_download
-from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
 
 REPO = "XooR/RAI-superBPE-tokenizer"
-REVISION = "c0834a9e2e3e47553d401c45e35243f398debe0b"  # v1.2.0
+REVISION = "v1.3.0"
 SAMPLES = ["", "Și-a luat o carte de la bibliotecă în 2026.", "🇷🇴! Şi S\u0327", "<|im_end|>",
            " de la", " a fost", "20261231", " hello  world", "print('x')\n", "Iași-Constanța", " Č", " ■"]
 
 
 def check(revision, offline, folder=None, remote_code=False):
+    if remote_code:
+        os.environ["RAI_SUPERBPE_AUTO_REGISTER"] = "0"
+    import rai_superbpe
+    from huggingface_hub import hf_hub_download
+    from transformers import AutoTokenizer, PreTrainedTokenizerFast
+
     opts = dict(revision=revision, local_files_only=offline, token=False)
     path = folder / "catalog.json" if folder else Path(hf_hub_download(REPO, "catalog.json", **opts))
     catalog = json.loads(path.read_bytes())
@@ -23,11 +26,16 @@ def check(revision, offline, folder=None, remote_code=False):
     assert len(catalog["variants"]) == len(expected) and {v["id"] for v in catalog["variants"]} == expected
     for variant in catalog["variants"]:
         sub = variant["subfolder"] or ""
+        assert (sub == "") == (variant["id"] == rai_superbpe.DEFAULT)
         tok = AutoTokenizer.from_pretrained(folder / sub if folder else REPO, subfolder="" if folder else sub,
                                             trust_remote_code=remote_code, **opts)
         assert isinstance(tok, PreTrainedTokenizerFast) and tok.is_fast
         assert type(tok).__module__.startswith("transformers_modules.") == remote_code
         assert tok._digests == variant["sha256"]
+        if not sub:
+            assert tok.vocab_size == 96_512 and tok.encode(" Č") == [96106]
+        elif variant["id"] == rai_superbpe.B96:
+            assert tok.vocab_size == 96_000 and tok.encode(" Č") == [29120, 362]
         ref = rai_superbpe.load(variant["id"])
         assert tok.vocab_size == variant["vocabulary"] == ref.get_vocab_size()
         texts = SAMPLES + [ref.id_to_token(i) for i in range(128)]

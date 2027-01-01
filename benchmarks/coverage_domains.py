@@ -214,7 +214,7 @@ def figure(index):
     chart.label(32, 88, title, 32, INK, 700)
     chart.label(32, 122, "Share of tokens that start or end inside a UTF-8 character. Lower is better.", 18, MUTED)
     for j, (model, color) in enumerate(colors.items()):
-        label = {B: "Default B", REUSE: "B Reuse", UNICODE: "B Unicode", RELEASE: "RAI BPE"}[model]
+        label = {B: "B 96k", REUSE: "B Reuse", UNICODE: "B Unicode", RELEASE: "RAI BPE"}[model]
         chart.label(206 + 206 * j, 168, label, 18, color, 700)
     for i, (domain, label) in enumerate(MAIN.items()):
         y = 229 + 56 * i + (41 if i >= 3 else 0)
