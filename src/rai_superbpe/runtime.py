@@ -25,9 +25,15 @@ _ROUND = [{"type":"NFC"}] + [
     {"type":"Replace", "pattern":{"String":a}, "content":b} for a,b in _CEDILLA.items()
 ]
 _NORMALIZER = {"type":"Sequence", "normalizers":_ROUND*2}
+_NORMALIZATIONS = ("romanian", "literal")
 # These two ranges contain only NFC-stable starters and no Hangul jamo.
 # Everything else (including decomposed accents) goes to the saved normalizer.
 _COMPLEX = re.compile(r"[^\x00-\u02ff\u2002-\u206f]")
+
+
+def _validate_normalization(normalization):
+    if normalization not in _NORMALIZATIONS:
+        raise ValueError("Expected normalization='romanian' or normalization='literal'")
 
 
 def _quick_normalize(text):
@@ -154,8 +160,12 @@ class SuperBPE:
     This avoids rerunning the pre-tokenizer on the second pass. Its split rules
     would otherwise prevent merges across words. For corpus text call raw_batch
     or use RAI's encode_raw functions. Explicit control tokens work in chat mode.
+    The default uses the saved stage-one normalizer. Pass normalization="literal"
+    to preserve the input's UTF-8 bytes independently of control recognition.
     """
-    def __init__(self, folder, *, aligned=False, backend="auto"):
+    def __init__(self, folder, *, aligned=False, backend="auto", normalization="romanian"):
+        _validate_normalization(normalization)
+        self.normalization = normalization
         if backend not in ("auto","portable","cython","rust"):
             raise ValueError("Expected auto, portable, cython or rust")
         if backend == "rust":
@@ -172,9 +182,14 @@ class SuperBPE:
         self.base = Tokenizer.from_file(str(stage1))
         self._raw = Tokenizer.from_file(str(stage1))
         self._raw.encode_special_tokens = True
-        self._normalized = Tokenizer.from_file(str(stage1))
-        self._normalized.encode_special_tokens = True
-        self._normalized.normalizer = None
+        if normalization == "literal":
+            # Keep trusted and untrusted controls separate even without a normalizer.
+            self.base.normalizer = self._raw.normalizer = None
+            self._normalized = self._raw
+        else:
+            self._normalized = Tokenizer.from_file(str(stage1))
+            self._normalized.encode_special_tokens = True
+            self._normalized.normalizer = None
         self._rai_normalizer = spec["normalizer"] == _NORMALIZER
         self._literal = ContextVar("literal_controls", default=False)
         self._split_pattern = spec["pre_tokenizer"]["pretokenizers"][0]["pattern"]["Regex"]
@@ -341,6 +356,7 @@ class SuperBPE:
         return Encoding(base,self._second([base])[0],self._widths,self._shifts)
 
     def encode_batch(self, texts, add_special_tokens=False, *, literal=False):
+        """Set literal=True to treat control spellings as text in either normalization mode."""
         if self.backend == "rust":
             model = self._rust if literal or self.encode_special_tokens else self._rust_controls
             return model.encode_batch(texts, add_special_tokens=add_special_tokens)
@@ -352,9 +368,9 @@ class SuperBPE:
     def raw_batch(self, texts, *, normalized=False):
         """Fast IDs without offsets. Set normalized only for already-normalized corpus text."""
         if self.backend == "rust":
-            model = self._rust_normalized if normalized else self._rust
+            model = self._rust_normalized if normalized and self.normalization != "literal" else self._rust
             return [row.ids for row in model.encode_batch_fast(texts, add_special_tokens=False)]
-        if normalized:
+        if normalized or self.normalization == "literal":
             return self._second(self._normalized.encode_batch_fast(texts,add_special_tokens=False))
         if not self._rai_normalizer:
             return self._second(self._raw.encode_batch_fast(texts,add_special_tokens=False))

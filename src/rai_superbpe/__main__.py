@@ -3,6 +3,7 @@ import argparse
 import json
 
 from . import DEFAULT, available, display_name, load, load_path, raw_batch
+from .runtime import _NORMALIZATIONS
 
 
 def main():
@@ -12,6 +13,8 @@ def main():
                         help="Tokenizer ID from 'rai-superbpe list'")
     source.add_argument("--path", help="Directory produced by either trainer or an explicit tokenizer.json")
     parser.add_argument("--aligned", action="store_true", help="Use the saved SuperBPE permutation")
+    parser.add_argument("--normalization", choices=_NORMALIZATIONS, default="romanian",
+                        help="Use the saved Romanian normalizer (default) or preserve literal UTF-8 bytes")
     commands = parser.add_subparsers(dest="cmd", required=True)
     catalog = commands.add_parser("list", help="Show tokenizer names alongside their stable IDs")
     catalog.add_argument("--ids-only", action="store_true", help="Print one loadable ID per line")
@@ -46,7 +49,7 @@ def main():
             parser.error("Use a bundled SuperBPE model for this experiment")
         try:
             export_native_json(args.output, name=args.model, aligned=args.aligned,
-                               allow_approximate=args.allow_approximate)
+                               normalization=args.normalization, allow_approximate=args.allow_approximate)
         except (OSError, ValueError, TypeError, ImportError) as exc:
             parser.error(str(exc))
         print(f"Saved an approximate tokenizer in {args.output}. IDs can differ from the trained model.")
@@ -56,7 +59,7 @@ def main():
 
         try:
             export_tokenizer(args.output, name=args.model, source=args.path, aligned=args.aligned,
-                             fast=args.fast)
+                             normalization=args.normalization, fast=args.fast)
         except (OSError, ValueError, ImportError) as exc:
             parser.error(str(exc))
         print(f"Saved a standalone SuperBPE tokenizer in {args.output}")
@@ -65,7 +68,8 @@ def main():
         for key in available():
             print(key if args.ids_only else f"{display_name(key):50}  {key}")
         return
-    tok = load_path(args.path, aligned=args.aligned) if args.path else load(args.model, aligned=args.aligned)
+    loader = load_path if args.path else load
+    tok = loader(args.path or args.model, aligned=args.aligned, normalization=args.normalization)
     if args.cmd == "decode":
         if any(i < 0 or i >= tok.get_vocab_size() for i in args.ids):
             parser.error("ID outside the vocabulary")
@@ -77,7 +81,7 @@ def main():
         return
     results = {}
     for name in dict.fromkeys(["ro70-baseline", "quota-both", args.path or args.model]):
-        current = tok if name == (args.path or args.model) else load(name)
+        current = tok if name == (args.path or args.model) else load(name, normalization=args.normalization)
         seq = raw_batch(current, [args.text])[0]
         label = f"Local fit ({name})" if name == args.path else display_name(name)
         results[name] = dict(label=label, count=len(seq), ids=seq, decoded=current.decode(seq, skip_special_tokens=False))

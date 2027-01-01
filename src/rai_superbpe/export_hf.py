@@ -16,7 +16,7 @@ def _notice(filename):
     return path.locate().read_bytes()
 
 
-def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=False):
+def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=False, normalization="romanian"):
     """Export a catalog fit or a local trainer output. Never make a network request."""
     try:
         if fast:
@@ -30,10 +30,10 @@ def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=F
     if output.exists():
         raise FileExistsError(f"Choose a new export directory. {output} already exists.")
     if source:
-        tok = adapter(manifest_file=Path(source) / "manifest.json", aligned=aligned)
+        tok = adapter(manifest_file=Path(source) / "manifest.json", aligned=aligned, normalization=normalization)
         title = "Custom SuperBPE"
     else:
-        tok = adapter.from_rai(name, aligned=aligned)
+        tok = adapter.from_rai(name, aligned=aligned, normalization=normalization)
         title = display_name(name)
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=output.parent) as temp:
@@ -87,7 +87,9 @@ print(ids, tok.decode(ids))
 
 For Hub loading, replace `"."` with the repository ID, remove `local_files_only` and
 pin `revision` to a reviewed commit. Keep `manifest.json`, `stage1.json` and `rules.tsv` together.
-Plain text treats control spellings literally. Use `apply_chat_template` for ChatML,
+This export uses `normalization="{tok.normalization}"`. Choose `"romanian"` for NFC and
+Romanian cedilla conversion or `"literal"` to preserve the original UTF-8 bytes.
+Both modes treat control spellings as plain text. Use `apply_chat_template` for ChatML,
 reasoning and tools. Use `tok.stream()` for incremental prompts.
 
 The implementation builds on [RAI](https://github.com/pax-k/rai) and
