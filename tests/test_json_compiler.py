@@ -184,3 +184,17 @@ def test_only_trusted_template_inserts_controls(exported):
             native_chat_ids(tok, messages)
     finally:
         tok.split_special_tokens = True
+
+
+def test_archive_before_normalization_option_matches_only_romanian():
+    pytest.importorskip("transformers", minversion="5.27.1")
+    from benchmarks.json_compiler import check_result
+
+    archive = dict(compiler={"version": 1}, controls={}, groups={})
+    current = dict(archive, compiler={"version": 1, "normalization": "romanian"})
+    check_result(B96, current, archive)
+    check_result(B96, archive, current)
+    assert "normalization" not in archive["compiler"]
+    current["compiler"]["normalization"] = "literal"
+    with pytest.raises(ValueError, match="changed compiler"):
+        check_result(B96, current, archive)
