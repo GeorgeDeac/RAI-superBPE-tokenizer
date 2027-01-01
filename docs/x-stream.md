@@ -1,9 +1,10 @@
 # Streaming SuperBPE+ X
 
-[XStream](../experiments/plus/xstream.py) tracks literal Unicode text as
-four-field [X positions](plus-x.md). An edit can change a suffix, a word
-boundary or just a punctuation field. Compare all four fields before reusing
-model state.
+[XStream](../experiments/plus/xstream.py) tracks Unicode text as four-field
+[X positions](plus-x.md). By default, `XTokenizer()` uses the Romanian
+normalization of SuperBPE B Unicode. It composes decomposed characters with
+NFC and maps legacy `ŞşŢţ` to `ȘșȚț`. Use `XTokenizer(normalization="literal")`
+to preserve the original UTF-8 bytes. Choose one policy per stream.
 
 ## Editing a prompt
 
@@ -21,13 +22,33 @@ assert positions == tok.encode("La Iași. Ana!")
 
 prompt.replace("La Iași. Ana?").apply(positions)
 assert tok.decode(positions) == "La Iași. Ana?"
+
+# A combining mark can arrive in a later chunk.
+source = "Ştiri. S"
+news = XStream(tok, source)
+news.append("\u0327i")
+assert news.positions == tok.encode(source + "\u0327i")
+assert tok.decode(news.positions) == "Știri. Și"
+
+literal = XTokenizer(normalization="literal")
+raw = XStream(literal, source)
+raw.append("\u0327i")
+assert literal.decode(raw.positions) == source + "\u0327i"
 ```
 
 Each delta retains the longest identical prefix (`keep`), discards
 `removed` positions and appends `added`. Apply it once to the previous
-sequence. `encoded_chars` counts Unicode characters passed to the tokenizer
-for this update. `XStream.append_batch(streams, chunks)` returns one delta per
-stream in order. The streams must be distinct and share a tokenizer.
+sequence. Compare all four fields before reusing model state. A punctuation
+edit alone can change a position. `XStream.append_batch(streams, chunks)`
+returns one delta per stream in order. The streams must be distinct and share
+a tokenizer.
+
+Cuts and `encoded_chars` use **original Unicode character counts**. The
+stream keeps the unfinished source text and encodes it together with the next
+chunk. This lets a combining mark revise the preceding letter. Replacing
+`Ș` with `S\u0327` in Romanian mode keeps the same positions while updating
+the source for the next append. For source offsets of individual positions,
+call `tok.encode_with_offsets(source_text)` on the full edited text.
 
 **What bounds the work?** An append only re-encodes the unfinished segment
 plus the new chunk. X uses the [B streaming checks](../src/rai_superbpe/stream.py)
@@ -44,10 +65,11 @@ the open segment can grow to the whole prompt. `replace(text)` always encodes
 the entire replacement, then finds the common prefix. It can revise committed
 positions. The stream retains all positions plus the open text.
 
-Literal input bypasses normalization. Even a split `<|im_end|>` stays content.
-Use `tok.decode(positions)` for the whole prompt because an individual input
-piece can contain only part of a UTF-8 character. Model controls use explicit
-positions with a base below 128 and all modifiers zero.
+Both policies treat marker spellings such as `<|im_end|>` as ordinary
+content, even across chunks. Model controls require explicit positions with a
+base below 128 and all modifiers zero. Decode the whole prompt because an
+input piece can contain only part of a UTF-8 character. The result equals
+`tok.normalize(source_text)`, which returns the original string in literal mode.
 
 ## Incremental decoding
 
@@ -56,7 +78,8 @@ from benchmarks.model import ModelConfig
 from experiments.plus.xmodel import XModel
 from experiments.plus.xstream import XSession, greedy_batch
 
-net = XModel(ModelConfig(), tok).eval()  # Random weights for this API example
+cfg = ModelConfig(vocab_size=len(tok.pieces))
+net = XModel(cfg, tok).eval()  # Random weights for this API example
 session = XSession(net, tok, "La Iași. Ana")
 session.append("!")
 for position in session.generate(8):
@@ -67,9 +90,12 @@ for step in greedy_batch(net, rows, 8):
     assert len(step) == len(rows)
 ```
 
-`XSession` preloads a literal prompt. Call `session.append` or `session.replace`
-to edit it. Each edit discards the generated continuation and reuses the
-longest matching prefix of the current model window. Pure truncation replays
+`XSession` preloads text using the supplied tokenizer. For a trained model,
+`load_checkpoint(directory, normalization="literal")` returns the model and
+a byte-preserving tokenizer. Omit the keyword for Romanian normalization.
+Call `session.append` or `session.replace` to edit the prompt. Each edit
+discards the generated continuation and reuses the longest matching prefix
+of the current model window. Pure truncation replays
 the last retained position to recover its final hidden state. Successive
 `generate` calls continue the same output. The last sampled position enters
 the cache when the next step requests it. Generated positions are fed back
@@ -123,33 +149,36 @@ low-level API raises on context overflow.
 
 ## CPU measurement
 
-The timings below are for the historical 96k B checkpoints. For B Unicode, use the [current cached decoder measurements](../reports/structured/mixed/README.md#decoding-and-small-task-probes).
-
-The two seed-42 mixed-domain proxy checkpoints produced **identical greedy
-tuples on all 32 steps** with and without caching, checked separately for
-each checkpoint. The prompt was the complete [toy text](../data/toy.txt).
+For each seed-42 [B Unicode proxy checkpoint](../reports/structured/mixed/proxy.json)
+with 96,512 base IDs, cached and full decoding produced **identical greedy
+tuples on all 32 steps**. The benchmark used the default Romanian policy on
+the complete [toy text](../data/toy.txt), which was already normalized.
 Times include BOS, prompt prefill and all four output decisions, excluding
 tokenization and model loading.
 
 | Model | Prompt positions before BOS | Full median | Cached median | Speedup |
 | --- | ---: | ---: | ---: | ---: |
-| [SuperBPE+ X](../reports/x2/cache-serial.json) | 180 | 2.147 s | 1.090 s | 1.97× |
-| [SuperBPE+ X parallel](../reports/x2/cache-parallel.json) | 181 | 1.965 s | 0.926 s | 2.12× |
+| [SuperBPE+ X](../reports/structured/mixed/cache-serial.json) | 180 | 1.163 s | 0.501 s | 2.32× |
+| [SuperBPE+ X parallel](../reports/structured/mixed/cache-parallel.json) | 181 | 1.264 s | 0.565 s | 2.24× |
 
 These are five timed runs per path after warmup, alternating execution order,
 on one AMD Ryzen 9 3900X CPU thread with PyTorch 2.8.0 and FP32 execution.
 Both models used four layers, width 256 and context 384. This is a shared
-machine and a single prompt, entirely within context. The timing measures
-cache reuse for each model and does not isolate a difference between heads.
+machine and a single prompt, entirely within context. Compare cached and
+full times within each row. See also the [GPU timings](../reports/structured/mixed/README.md#decoding-and-small-task-probes)
+and the archived 96k [serial](../reports/x2/cache-serial.json) and
+[parallel](../reports/x2/cache-parallel.json) runs.
 
 From the repository root with the `lm` extra installed and `src` on
-`PYTHONPATH`, run the following against local training outputs.
+`PYTHONPATH`, run the following against [local training outputs](x-training.md).
 
 ```sh
-python -m experiments.plus.xstream --checkpoint out/x2/proxy/X-42
-python -m experiments.plus.xstream --checkpoint out/x2/proxy/parallel-42
+python -m experiments.plus.xstream --checkpoint out/x-unicode/proxy/X-42
+python -m experiments.plus.xstream --checkpoint out/x-unicode/proxy/parallel-42
 python -m pytest -q tests/test_xstream.py
 ```
 
-The benchmark prints the weight digest, individual timings and medians. Omit
-`--checkpoint` for a seed-42 random-weight check without training artifacts.
+The benchmark prints the checkpoint and prompt digests, tokenizer settings,
+individual timings and medians. Add `--out path.json` to save a copy or
+`--normalization literal` to bypass normalization. Omit `--checkpoint` for
+a seed-42 random-weight check without training artifacts.

@@ -66,7 +66,7 @@ def encode(tok, batch):
         return raw_batch(tok, batch)
     if hasattr(tok, "encode_ordinary_batch"):
         return tok.encode_ordinary_batch(batch, num_threads=4)
-    return tok.encode_batch(batch)  # X preserves the literal input bytes.
+    return tok.encode_batch(batch)  # X uses the same input policy as its frozen B base.
 
 
 def tokenizer(name, folder, external_dir, download):
@@ -131,7 +131,7 @@ def spacing(names, folder, external_dir=None, download=False):
             for j in range(0, len(rows), 64):
                 batch = rows[j:j+64]
                 for text, ids in zip(batch, encode(tok, batch), strict=True):
-                    if name in X_KEYS and tok.decode(ids) != text:
+                    if name in X_KEYS and tok.decode(ids) != tok.normalize(text):
                         raise ValueError(f"Layout round trip failed for {name}")
                     lengths.append(len(ids))
             return lengths

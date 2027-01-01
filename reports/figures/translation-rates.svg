@@ -16,26 +16,26 @@
 <text x="280" y="228" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Positions / word ↓</text>
 <text x="38" y="253" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">SuperBPE+ X learned</text>
 <rect x="40" y="258" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="40" y="258" width="141.72" height="8" rx="4" fill="#087462"/>
+<rect x="40" y="258" width="141.73" height="8" rx="4" fill="#087462"/>
 <text x="246" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.703</text>
 <rect x="280" y="258" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="258" width="68.84" height="8" rx="4" fill="#087462"/>
 <text x="486" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#087462">0.930</text>
 <rect x="40" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="40" y="272" width="129.42" height="8" rx="4" fill="#3466af"/>
-<text x="246" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">6.121</text>
+<rect x="40" y="272" width="129.44" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">6.122</text>
 <rect x="280" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="280" y="272" width="72.54" height="8" rx="4" fill="#3466af"/>
+<rect x="280" y="272" width="72.53" height="8" rx="4" fill="#3466af"/>
 <text x="486" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">0.980</text>
 <text x="38" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">SuperBPE+ X adaptive</text>
 <rect x="40" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="40" y="308" width="141.41" height="8" rx="4" fill="#087462"/>
-<text x="246" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.688</text>
+<text x="246" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.689</text>
 <rect x="280" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="308" width="68.99" height="8" rx="4" fill="#087462"/>
 <text x="486" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">0.932</text>
 <rect x="40" y="322" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="40" y="322" width="129.12" height="8" rx="4" fill="#3466af"/>
+<rect x="40" y="322" width="129.13" height="8" rx="4" fill="#3466af"/>
 <text x="246" y="331" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">6.107</text>
 <rect x="280" y="322" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="322" width="72.71" height="8" rx="4" fill="#3466af"/>
@@ -43,25 +43,25 @@
 <text x="38" y="353" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">SuperBPE+ X parallel</text>
 <rect x="40" y="358" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="40" y="358" width="141.41" height="8" rx="4" fill="#087462"/>
-<text x="246" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.688</text>
+<text x="246" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.689</text>
 <rect x="280" y="358" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="358" width="68.99" height="8" rx="4" fill="#087462"/>
 <text x="486" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">0.932</text>
 <rect x="40" y="372" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="40" y="372" width="129.12" height="8" rx="4" fill="#3466af"/>
+<rect x="40" y="372" width="129.13" height="8" rx="4" fill="#3466af"/>
 <text x="246" y="381" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">6.107</text>
 <rect x="280" y="372" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="372" width="72.71" height="8" rx="4" fill="#3466af"/>
 <text x="486" y="381" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">0.983</text>
 <text x="38" y="403" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">SuperBPE+ X</text>
 <rect x="40" y="408" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="40" y="408" width="140.50" height="8" rx="4" fill="#087462"/>
-<text x="246" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.645</text>
+<rect x="40" y="408" width="140.51" height="8" rx="4" fill="#087462"/>
+<text x="246" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.646</text>
 <rect x="280" y="408" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="280" y="408" width="69.44" height="8" rx="4" fill="#087462"/>
+<rect x="280" y="408" width="69.43" height="8" rx="4" fill="#087462"/>
 <text x="486" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">0.938</text>
 <rect x="40" y="422" width="148.00" height="8" rx="4" fill="#e5edf2"/>
-<rect x="40" y="422" width="127.76" height="8" rx="4" fill="#3466af"/>
+<rect x="40" y="422" width="127.78" height="8" rx="4" fill="#3466af"/>
 <text x="246" y="431" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">6.043</text>
 <rect x="280" y="422" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="422" width="73.48" height="8" rx="4" fill="#3466af"/>

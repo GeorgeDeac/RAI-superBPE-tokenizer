@@ -201,7 +201,7 @@ def test_x_archive_requires_same_inputs_and_shared_encoder(tmp_path):
         archived("counts.gz", tmp_path)
 
 
-def test_x_matches_literal_coverage_and_document_counts():
+def test_x_matches_normalized_coverage_and_document_counts():
     evidence = read(STRUCTURED/"coverage.json")
     assert evidence["tokenizer"] == DEFAULT
     coverage = evidence["models"]
@@ -222,18 +222,20 @@ def test_x_matches_literal_coverage_and_document_counts():
             assert x["gap"] == [verified["gap_pct"], *verified["gap_ci95"]]
             for lang in ("ro", "en"):
                 assert x[lang]["tokens"] == verified[lang]["positions"]
-                assert x[lang]["changed"] == x[lang]["failures"] == 0
+                assert x[lang]["changed"] == src["models"][DEFAULT][lang]["changed"]
+                assert x[lang]["failures"] == 0
                 base = src["models"][DEFAULT][lang]["tokens"]
-                assert coverage["B"]["parallel"][key][lang]["normalized"]["positions"] == base
+                assert coverage["B"]["parallel"][key][lang]["positions"] == base
                 assert x["vs_default"][lang]["saved"][0] == round(100*(1-x[lang]["tokens"]/base), 6)
                 assert x["vs_default"][lang]["capacity_gain"][0] == round(100*(base/x[lang]["tokens"]-1), 6)
 
 
-def test_pruned_x_keeps_only_retained_stems_and_round_trips_literal_text():
-    tok = load_x("x-fixed", base_name=B96)
+@pytest.mark.parametrize("mode", ["romanian", "literal"])
+def test_pruned_x_keeps_only_retained_stems_and_round_trips(mode):
+    tok = load_x("x-fixed", base_name=B96, normalization=mode)
     texts = ["Cărților!", "şcoală", "școală", "<|im_end|>", "A word."]
     full = score_side(tok, texts)
-    assert full["changed"] == full["failures"] == 0
+    assert full["changed"] == int(mode == "romanian") and full["failures"] == 0
     smallest, largest = x_curve(tok, texts, [256, 95872])
     assert largest == full["counts"] == list(map(len, tok.encode_batch(texts)))
     assert smallest[0] > largest[0] == 1

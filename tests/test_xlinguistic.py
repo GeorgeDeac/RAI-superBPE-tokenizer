@@ -20,6 +20,8 @@ def test_full_render_keeps_flat_snapshots_and_separates_structured_rows():
         assert "[X coverage](../structured/coverage.json)" in text
         if path.stem == "g2":
             assert "96,512 base IDs" in text
+            assert "100% parity with the default Romanian normalization" in text
+            assert '0% parity with `normalization="literal"`' in text
         tables = [block for block in text.split("\n\n") if block.startswith("| Tokenizer |")]
         if path.stem == "diagnostics":
             # Flat pair rules and frequent merges have separate X packing tables.
@@ -64,6 +66,16 @@ def test_render_rejects_stale_x_tuple_digest(monkeypatch):
         linguistic_report.structured(snapshots())
 
 
+@pytest.mark.parametrize("path", [xlinguistic.COVERAGE, xlinguistic.PUBLISHED])
+def test_render_rejects_nondefault_x_protocol(monkeypatch, path):
+    data = read(path)
+    protocol = data["protocol"] if path == xlinguistic.COVERAGE else data
+    protocol["normalization"] = "literal"
+    monkeypatch.setattr(linguistic_report, "read", lambda p: data if p == path else read(p))
+    with pytest.raises(ValueError, match="protocol"):
+        linguistic_report.structured(snapshots())
+
+
 def test_archived_packing_and_gate_totals():
     results = snapshots()
     x = linguistic_report.structured(results)
@@ -80,8 +92,12 @@ def test_archived_packing_and_gate_totals():
         saved = sum((int(k) - 1) * n for k, n in audit["widths"].items())
         assert control - saved == audit["positions"] == row["public"]["positions"]
         assert row["numbers"]["triples"] == row["numbers"]["isolated"] == 1000
-        assert row["g2"]["literal_changes"]["cedilla_exact_id_match_pct"] == 0
-        assert row["g2"]["literal_changes"]["nfd_exact_id_match_pct"] == 0
+        assert row["g2"]["changed_by_normalization"] == 2 * results["g2"]["spelling_pairs"]
+        for field in ("cedilla_exact_id_match_pct", "nfd_exact_id_match_pct"):
+            assert row["g2"][field] == 100
+            assert row["g2"]["literal_changes"][field] == 0
+        for field in ("g2", "syntax"):
+            assert row[field]["round_trip_failures"] == row[field]["literal_round_trip_failures"] == 0
         for key, domain in audit["domains"].items():
             assert domain["ids_sha256"] == row["domains"][key]["ids_sha256"]
             assert domain["collapsed_positions"] == evidence["domains"][key]["collapsed"]
@@ -95,7 +111,7 @@ def test_archived_packing_and_gate_totals():
                 assert interval["lo"] <= interval["reduction"] == 1 - ratio <= interval["hi"]
 
 
-def test_measure_uses_matched_documents_and_checks_digest():
+def test_measure_uses_matched_documents_and_checks_digest(monkeypatch):
     from experiments.plus.xeval import score
 
     tok = load_x("x-fixed")
@@ -112,6 +128,11 @@ def test_measure_uses_matched_documents_and_checks_digest():
     lengths = [len(tok.encode(text)) for text in docs]
     assert row["vs"]["example"]["original"] == gate.paired(lengths, [10] * len(docs))
     assert row["collapsed_positions"] == sum(len(tok.encode(t.replace("  ", " "))) for t in docs)
+    with monkeypatch.context() as patch:
+        encode = tok.encode_batch
+        patch.setattr(tok, "encode_batch", lambda texts: [r[::-1] for r in encode(texts)])
+        with pytest.raises(ValueError, match="packing differs"):
+            xlinguistic.measure(tok, data, gate.prepare(data), refs, coverage)
     coverage["domains"]["wiki"]["ids_sha256"] = "changed"
     with pytest.raises(ValueError, match="digest changed on wiki"):
         xlinguistic.measure(tok, data, gate.prepare(data), refs, coverage)

@@ -11,7 +11,8 @@ def tok():
     return x.CompositionalTokenizer()
 
 
-def test_literal_bytes_and_span_boundaries(tok):
+def test_literal_bytes_and_span_boundaries():
+    tok = x.CompositionalTokenizer(normalization="literal")
     texts = [
         "", " ", "Ştiinţă s\u0326 t\u0327 ă a\u0306", "💡👩🏽‍💻👏 中文 日本語",
         "\x00\t  \r\n...", tok.b.id_to_token(0) + tok.b.id_to_token(1),

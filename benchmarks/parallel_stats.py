@@ -99,8 +99,9 @@ def summarize(data, key):
         row["vs_parent"] = comparison(means[name], means[PARENT])
         row["default_vs_row"] = comparison(means[DEFAULT], means[name])
         if name in X_KEYS:
-            if any(row[s]["failures"] or row[s]["changed"] for s in LANGS):
-                raise ValueError(f"Literal round trip failed for {name} on {key}")
+            if any(row[s]["failures"] or row[s]["changed"] != data["models"][DEFAULT][key][s]["changed"]
+                   for s in LANGS):
+                raise ValueError(f"Normalized round trip failed for {name} on {key}")
             row["vs_default"] = comparison(means[name], means[DEFAULT])
         row["strata"] = {}
         for stratum in sorted(set(meta["strata"])):

@@ -79,17 +79,17 @@ def save_checkpoint(directory, net, *, compact=False):
     c.write(dest/"config.json", spec)
 
 
-def load_checkpoint(directory, device="cpu"):
+def load_checkpoint(directory, device="cpu", *, normalization="romanian"):
     directory = Path(directory)
     spec = c.read(directory/"config.json")
     cfg = ModelConfig(**spec["model"])
     base_name = resolve_base(spec.get("base_name"), cfg.vocab_size)
     if spec["tokenizer"] is None:
-        tok = load(base_name, backend="portable")
+        tok = load(base_name, backend="portable", normalization=normalization)
         resolve_base(base_name, tok.get_vocab_size())
         net = RAILanguageModel(cfg)
     else:
-        tok = XTokenizer(spec["tokenizer"], base_name=base_name)
+        tok = XTokenizer(spec["tokenizer"], base_name=base_name, normalization=normalization)
         net = XModel(cfg, tok, spec["parallel"])
     load_model(net, str(directory/"model.safetensors"))
     return net.to(device).eval(), tok

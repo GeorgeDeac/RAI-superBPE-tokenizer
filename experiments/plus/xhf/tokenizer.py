@@ -1,5 +1,4 @@
 """Lossless single-ID transport for X positions, including ChatML controls."""
-from bisect import bisect_left, bisect_right
 import json
 from operator import index
 from pathlib import Path
@@ -79,24 +78,13 @@ class _PackedEngine:
         return [[pack(p, self.sizes) for p in row] for row in self.codec.encode_batch(texts)]
 
     def encode_batch(self, texts, *, literal):
-        """Use byte boundaries for offsets, including overlapping byte fragments."""
-        out = []
-        for text, row in zip(texts, self.codec.encode_batch(texts), strict=True):
-            boundaries = [0]
-            for char in text:
-                boundaries.append(boundaries[-1] + len(char.encode()))
-            ids, offsets, start = [], [], 0
-            for pos in row:
-                end = start + len(self.codec.piece(pos))
-                ids.append(pack(pos, self.sizes))
-                offsets.append((bisect_right(boundaries, start) - 1, bisect_left(boundaries, end)))
-                start = end
-            out.append(SimpleNamespace(ids=ids, offsets=offsets))
-        return out
+        """Use original input offsets, even for NFC compositions and UTF-8 fragments."""
+        return [SimpleNamespace(ids=[pack(pos, self.sizes) for pos in row], offsets=offsets)
+                for row, offsets in self.codec.encode_batch_with_offsets(texts)]
 
 
 class XHFTokenizer(RAISuperBPETokenizer):
-    """RAI's HF tokenizer interface with X's literal codec and a local spec."""
+    """RAI's HF tokenizer interface with X's structured codec and a local spec."""
 
     _auto_class = None  # Local registration only. No copied Python modules.
     vocab_files_names = {"x_spec_file": "x_spec.json"}
@@ -108,10 +96,10 @@ class XHFTokenizer(RAISuperBPETokenizer):
         return cls(**kwargs)
 
     def _codec(self, spec):
-        return XTokenizer(spec, base_name=self.base_name)
+        return XTokenizer(spec, base_name=self.base_name, normalization=self.normalization)
 
     def __init__(self, spec=None, *, x_spec_file=None, base_name=None, base_vocab_size=None, chat_template=None,
-                 padding_side="left", truncation_side="right", **kwargs):
+                 padding_side="left", truncation_side="right", normalization="romanian", **kwargs):
         if kwargs.pop("aligned", False):
             raise ValueError("X uses the original unaligned B IDs")
         if x_spec_file:
@@ -131,6 +119,7 @@ class XHFTokenizer(RAISuperBPETokenizer):
         elif spec is None and kwargs.get("name_or_path"):
             raise ValueError("Missing x_spec.json in X tokenizer directory")
         self.base_name = resolve_base(base_name, base_vocab_size)
+        self.normalization = normalization
         self.engine = _PackedEngine(self._codec(spec))
         self.spec = self.engine.codec.spec
         controls = [self.engine.id_to_token(i) for i in range(128)]
@@ -155,7 +144,7 @@ class XHFTokenizer(RAISuperBPETokenizer):
         # its standalone Hub export settings. X uses the installed catalog.
         PreTrainedTokenizer.__init__(self, base_name=self.base_name, base_vocab_size=self.vocab_size,
                                     chat_template=chat_template, padding_side=padding_side,
-                                    truncation_side=truncation_side, **kwargs)
+                                    truncation_side=truncation_side, normalization=normalization, **kwargs)
 
     def pack(self, pos):
         """Convert one valid position, including an unmodified control, to an ID."""
@@ -206,4 +195,6 @@ class XHFTokenizer(RAISuperBPETokenizer):
     def __setstate__(self, state):
         vars(self).update(state)
         self.base_name = state.get("base_name", B96)
+        # Earlier pickles always used literal Unicode input.
+        self.normalization = state.get("normalization", "literal")
         self.engine = _PackedEngine(self._codec(self.spec))

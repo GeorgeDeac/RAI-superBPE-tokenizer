@@ -25,7 +25,6 @@ import tokenizers
 from benchmarks import g2, parallel, parallel_inputs, parallel_stats, public, robustness, syntax
 from benchmarks.common import EXPERIMENT, PUBLIC, ROOT, read, sha, write
 from rai_superbpe import B96, DEFAULT, MODELS, SuperBPE, load, normalize
-from rai_superbpe.runtime import Encoding
 from rai_superbpe.train_bpe import N_SPECIAL, SPECIAL_TOKENS
 from . import evaluate, performance, xcodec
 
@@ -38,14 +37,19 @@ REPEATS = 3
 
 
 def encode(tok, batch):
-    """All callers supply the desired bytes. B's normalized flag skips normalization."""
+    """Treat controls as content and let each encoder apply its configured normalization."""
     if isinstance(tok, SuperBPE):
-        return tok.raw_batch(batch, normalized=True)
+        return tok.raw_batch(batch)
     return tok.encode_batch(batch)
 
 
 def decode(tok, row):
     return tok.decode(row, False) if isinstance(tok, SuperBPE) else tok.decode(row)
+
+
+def expected_text(tok, text):
+    """Keep the round-trip oracle independent of the tokenizer's own normalizer."""
+    return normalize(text) if tok.normalization == "romanian" else text
 
 
 def update_digest(digest, row):
@@ -82,8 +86,12 @@ def project(tok, row, ids, offsets=None):
     return collapsed, spans
 
 
-def score(models, docs):
-    """Audit actual batch encodings on one view. Return aggregate rows and matched lengths."""
+def score(models, docs, *, normalization="romanian"):
+    """Feed the source strings to each encoder. Normalize only the independent reference."""
+    if any(tok.normalization != normalization for tok in models.values()):
+        raise ValueError(f"Expected {normalization} normalization for all encoders")
+    targets = [expected_text(models["B"], t) for t in docs]
+    changed = sum(a != b for a, b in zip(docs, targets, strict=True))
     lengths = {name: [] for name in models}
     digests = {name: hashlib.sha256() for name in models}
     features = {name: Counter() for name in models}
@@ -92,7 +100,7 @@ def score(models, docs):
         source = encode(models["B"], batch)
         for name, tok in models.items():
             rows = source if name == "B" else encode(tok, batch)
-            for text, row, ids in zip(batch, rows, source, strict=True):
+            for text, row, ids in zip(targets[start:start+BATCH], rows, source, strict=True):
                 if not row or decode(tok, row).encode() != text.encode():
                     raise ValueError(f"{name} failed byte round trip at input {len(lengths[name])}")
                 lengths[name].append(len(row))
@@ -105,37 +113,29 @@ def score(models, docs):
                 e, s, m = map(int, np.count_nonzero(fields[:, 1:], axis=0))
                 features[name].update(endings=e, shapes=s, marks=m, collapsed_spans=collapsed,
                                       modified=int(np.count_nonzero(fields[:, 1:].any(axis=1))))
-    words = sum(len(t.split()) for t in docs)
-    nbytes = sum(len(t.encode()) for t in docs)
+    words = sum(len(t.split()) for t in targets)
+    nbytes = sum(len(t.encode()) for t in targets)
     results = {}
     for name, values in lengths.items():
         n = sum(values)
         results[name] = dict(inputs=len(docs), positions=n, utf8_bytes=nbytes, words=words,
                              positions_per_word=n / words, round_trip_failures=0,
                              ids_sha256=digests[name].hexdigest(), **features[name])
+        if normalization == "romanian":
+            results[name]["changed_by_normalization"] = changed
     return results, lengths
 
 
-def both_views(models, docs, expected, *, literal_first=False):
-    clean = [normalize(t) for t in docs]
-    changed = sum(a != b for a, b in zip(docs, clean, strict=True))
-    normalized = score(models, clean)
-    if normalized[1]["B"] != expected:
+def both_views(models, literal_models, docs, expected):
+    rows, lengths = score(models, docs)
+    if lengths["B"] != expected:
         raise ValueError("Normalized B counts differ from the archive")
-    literal = score(models, docs) if changed else normalized
-    if changed:
-        original = models["B"].raw_batch(docs)
-        if list(map(len, original)) != expected or any(
-            decode(models["B"], ids) != t for ids, t in zip(original, clean, strict=True)
-        ):
-            raise ValueError("Default B normalization disagrees with the matched view")
-    (main, lengths), (other, _) = (literal, normalized) if literal_first else (normalized, literal)
-    rows = {}
-    for name, row in main.items():
-        alt = {k: other[name][k] for k in ("positions", "utf8_bytes", "round_trip_failures", "ids_sha256")}
-        rows[name] = dict(row, changed_by_normalization=changed)
-        rows[name]["normalized" if literal_first else "literal"] = alt
-    return rows, lengths
+    literal, literal_lengths = score(literal_models, docs, normalization="literal")
+    for name, row in rows.items():
+        if not row["changed_by_normalization"] and row["ids_sha256"] != literal[name]["ids_sha256"]:
+            raise ValueError(f"{name} produced different IDs on identical inputs")
+        row["literal"] = literal[name]
+    return rows, lengths, literal_lengths
 
 
 def compare(rows, lengths):
@@ -158,75 +158,90 @@ def public_totals(domains, lengths):
     return pooled
 
 
-def parallel_scores(models, pairs, archive):
-    sides, lengths = {}, {}
-    for lang in parallel_stats.LANGS:
-        sides[lang], lengths[lang] = both_views(
-            models, getattr(pairs, lang), archive[lang]["counts"], literal_first=True)
-    vectors = {name: {s: lengths[s][name] for s in sides} for name in models}
-    stats, means = parallel_stats.paired(vectors, pairs.articles)
+def parallel_summary(lengths, articles):
+    vectors = {name: {s: lengths[s][name] for s in lengths} for name in lengths["ro"]}
+    stats, means = parallel_stats.paired(vectors, articles)
     result = {}
-    for name in models:
+    for name in vectors:
         gap, *ci = stats[name]["gap"]
-        row = result[name] = dict(gap_pct=gap, gap_ci95=ci, articles=len(set(pairs.articles)))
-        for lang in sides:
-            row[lang] = sides[lang][name]
+        row = result[name] = dict(gap_pct=gap, gap_ci95=ci)
         for ref in ("B", "X"):
             paired = parallel_stats.comparison(means[name], means[ref])
-            row["vs_" + ref] = {lang: paired[lang]["saved"] for lang in sides}
+            row["vs_" + ref] = {lang: paired[lang]["saved"] for lang in lengths}
+    return result
+
+
+def parallel_scores(models, literal_models, pairs, archive):
+    sides, lengths, literal_lengths = {}, {}, {}
+    for lang in parallel_stats.LANGS:
+        sides[lang], lengths[lang], literal_lengths[lang] = both_views(
+            models, literal_models, getattr(pairs, lang), archive[lang]["counts"])
+    result = parallel_summary(lengths, pairs.articles)
+    literal = parallel_summary(literal_lengths, pairs.articles)
+    for name, row in result.items():
+        row.update(articles=len(set(pairs.articles)), literal=literal[name])
+        for lang in sides:
+            row[lang] = sides[lang][name]
     return result
 
 
 class OffsetView:
-    """Expose B or tuple IDs with character offsets in the original probe sentence."""
+    """Verify public encodings and offsets against the original probe and its B spans."""
 
-    def __init__(self, tok, *, literal=False):
+    def __init__(self, tok):
         self.tok = tok
         self.b = tok if isinstance(tok, SuperBPE) else tok.b
-        self.literal = literal
         self.inputs = self.changed = 0
 
     def get_vocab_size(self):
         return self.b.get_vocab_size()
 
     def encode(self, text, add_special_tokens=False):
-        return self.encode_batch([text], add_special_tokens)[0]
+        if add_special_tokens:
+            raise ValueError("Content-only probes")
+        if self.tok is self.b:
+            return self.encode_batch([text])[0]
+        row = self.tok.encode(text)
+        encoded = self.tok.encode_with_offsets(text)
+        return self._check([text], [row], [encoded])[0]
 
     def encode_batch(self, texts, add_special_tokens=False):
         if add_special_tokens:
             raise ValueError("Content-only probes")
-        if self.literal:
-            first = self.b._normalized.encode_batch(texts, add_special_tokens=False)
-            source = [Encoding(e, ids, self.b._widths, self.b._shifts)
-                      for e, ids in zip(first, self.b._second(first), strict=True)]
-            target = texts
-        else:
-            source = self.b.encode_batch(texts, literal=True)
-            target = [normalize(t) for t in texts]
-        rows = encode(self.tok, target)
+        rows = encode(self.tok, texts)
+        encoded = None if self.tok is self.b else self.tok.encode_batch_with_offsets(texts)
+        return self._check(texts, rows, encoded)
+
+    def _check(self, texts, rows, encoded):
+        # B's literal flag treats control strings as content. The tokenizer mode
+        # independently selects whether to normalize Romanian spelling.
+        source = self.b.encode_batch(texts, literal=True)
+        if self.tok is self.b:
+            encoded = [(base.ids, base.offsets) for base in source]
         out = []
-        for raw, text, base, row in zip(texts, target, source, rows, strict=True):
+        for raw, row, (ids, offsets), base in zip(texts, rows, encoded, source, strict=True):
+            text = expected_text(self.tok, raw)
             if decode(self.tok, row) != text:
                 raise ValueError("Probe round trip failed")
+            if row != ids:
+                raise ValueError("Probe IDs differ with offsets enabled")
+            if self.tok is not self.b:
+                _, projected = project(self.tok, row, base.ids, base.offsets)
+                if offsets != projected:
+                    raise ValueError("X offsets differ from original B spans")
             self.inputs += 1
             self.changed += raw != text
-            if self.tok is self.b:
-                if row != base.ids:
-                    raise ValueError("B probe ID mismatch")
-                out.append(base)
-            else:
-                _, offsets = project(self.tok, row, base.ids, base.offsets)
-                out.append(SimpleNamespace(ids=row, offsets=offsets))
+            out.append(SimpleNamespace(ids=ids, offsets=offsets))
         return out
 
 
-def linguistic(tok, probes, sentences):
+def linguistic(tok, literal_tok, probes, sentences):
     results = {}
-    for literal in (False, True):
+    for encoder in (tok, literal_tok):
         for topic, evaluate_probe, data in (("g2", g2.evaluate, probes), ("syntax", syntax.evaluate, sentences)):
-            view = OffsetView(tok, literal=literal)
+            view = OffsetView(encoder)
             result = evaluate_probe(view, data)
-            if literal:
+            if encoder.normalization == "literal":
                 # Only expose changed metrics, with normalized keys as the baseline.
                 changed = {k: v for k, v in result.items() if v != results[topic][k]}
                 results[topic]["literal_changes"] = changed
@@ -241,7 +256,7 @@ def checked_rows(tok, texts):
     for start in range(0, len(texts), BATCH):
         batch = texts[start:start+BATCH]
         for text, row in zip(batch, encode(tok, batch), strict=True):
-            if decode(tok, row) != text:
+            if decode(tok, row) != expected_text(tok, text):
                 raise ValueError("Probe round trip failed")
             yield row
 
@@ -391,8 +406,19 @@ def provenance():
     files += [ROOT / f"experiments/plus/{name}.py" for name in ("compositional", "evaluate", "performance")]
     files += [ROOT / f"benchmarks/{name}.py" for name in (
         "common", "coverage_domains", "g2", "parallel", "parallel_inputs", "parallel_stats", "public", "robustness", "syntax")]
-    files += [ROOT / f"src/rai_superbpe/{name}.py" for name in ("runtime", "text", "train_bpe")]
+    files += [ROOT / f"src/rai_superbpe/{name}.py" for name in ("__init__", "runtime", "text", "train_bpe")]
     return {path.resolve().relative_to(ROOT).as_posix(): sha(path) for path in files}
+
+
+def load_models(*, literal=False):
+    """Exercise the shipped default without overriding it, plus an explicit literal control."""
+    options = {"normalization": "literal"} if literal else {}
+    models = {"B": load(DEFAULT, backend="portable", **options), "X": xcodec.XTokenizer(**options)}
+    for name in ("learned", "adaptive"):
+        models[name] = xcodec.XTokenizer(read(SPECS / f"{name}.json"), **options)
+        if models[name].mode != name:
+            raise ValueError(f"Incorrect specification for {name}")
+    return models
 
 
 def run(extra, archives):
@@ -400,17 +426,14 @@ def run(extra, archives):
     pins, base = reference()
     bundle = bundle_hashes()
     docs, pairs, archived = inputs(extra, archives, pins)
-    models = {"B": load(DEFAULT, backend="portable"), "X": xcodec.XTokenizer()}
+    models = load_models()
+    literal_models = load_models(literal=True)
     counts = evaluate.control_counts(DEFAULT)
     counts.update(evaluate.heldout_counts(DEFAULT, models["B"], docs))
-    for name in ("learned", "adaptive"):
-        models[name] = xcodec.XTokenizer(read(SPECS / f"{name}.json"))
-        if models[name].mode != name:
-            raise ValueError(f"Incorrect specification for {name}")
     domains, lengths = {}, {}
     for domain, texts in docs.items():
         print("Measuring", domain, len(texts), flush=True)
-        rows, vectors = both_views(models, texts, counts[domain])
+        rows, vectors, _ = both_views(models, literal_models, texts, counts[domain])
         if domain in PUBLIC and rows["B"]["ids_sha256"] != base["public"]["domains"][domain]["ids_sha256"]:
             raise ValueError(f"B IDs changed in {domain}")
         compare(rows, vectors)
@@ -422,7 +445,7 @@ def run(extra, archives):
                for name, tok in models.items()}
     for key, data in pairs.items():
         print("Measuring", key, len(data.ro), flush=True)
-        for name, record in parallel_scores(models, data, archived[key]).items():
+        for name, record in parallel_scores(models, literal_models, data, archived[key]).items():
             results[name]["parallel"][key] = record
 
     canonical = {k: [normalize(t) for t in docs[k]] for k in (*PUBLIC, "web")}
@@ -432,7 +455,7 @@ def run(extra, archives):
     for name, tok in models.items():
         print("Checking probes and prompts", name, flush=True)
         row = results[name]
-        row.update(linguistic(tok, probes, sentences), numbers=numbers(tok),
+        row.update(linguistic(tok, literal_models[name], probes, sentences), numbers=numbers(tok),
                    prompts={k: stability(tok, p) for k, p in prompts.items()})
         if name == "B":
             check_diagnostics(row, base)
@@ -440,18 +463,19 @@ def run(extra, archives):
         results[name]["speed"] = timing
     if source != provenance() or bundle != bundle_hashes():
         raise ValueError("Inputs or implementation changed during evaluation")
-    return dict(schema=1, tokenizer=DEFAULT, backend="portable", models=results,
+    return dict(schema=2, tokenizer=DEFAULT, backend="portable", models=results,
                 inputs=pins,
                 source_sha256=source, bundle_sha256=bundle,
                 environment=dict(python=platform.python_version(), numpy=np.__version__,
                                  tokenizers=tokenizers.__version__, processor=platform.processor(),
                                  system=platform.system(), rayon_threads=int(os.environ["RAYON_NUM_THREADS"])),
-                protocol=dict(batch_size=BATCH, timing_passes=REPEATS, timing_order_seed=42,
+                protocol=dict(normalization="romanian", batch_size=BATCH, timing_passes=REPEATS, timing_order_seed=42,
                               document_draws=evaluate.DRAWS, document_seed=evaluate.SEED,
                               article_draws=parallel_stats.DRAWS, article_seed=parallel_stats.SEED),
                 notes=[
                     "B counts flat content IDs. X variants count four-field positions with additional predictions.",
-                    "Domains, G2, UD, speed and prompts use normalized inputs. Parallel totals use literal bytes.",
+                    "Primary results use default Romanian normalization. Literal controls preserve source bytes.",
+                    "Parallel sides and paired statistics each nest their literal results under literal.",
                     "FLORES raw and stripped share sentences. Parallel intervals resample paired articles.",
                     "Only aggregate metrics and hashes. See docs/x-eval.md for units and methods.",
                 ])

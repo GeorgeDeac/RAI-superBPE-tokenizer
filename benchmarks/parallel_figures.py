@@ -150,7 +150,7 @@ def savings(data):
                 places = 3 if 0 < abs(value[0]) < 0.1 else 1
                 c.label(offset+350, y+5, f"{value[0]:.{places}f}%", 14, color, 600, "end")
     c.label(24, bottom+43, "Paired 95% intervals resample whole articles. X adaptive and X parallel share an encoder.", 14, MUTED)
-    c.label(24, bottom+64, "X keeps literal input bytes. B Unicode normalizes one sentence per side on FLORES and none on WMT16.", 14, MUTED)
+    c.label(24, bottom+64, "B Unicode and X normalize one sentence per language on FLORES and none on WMT16.", 14, MUTED)
     return c.svg()
 
 

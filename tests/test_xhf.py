@@ -50,11 +50,11 @@ def model():
     return XForCausalLM(XConfig(model=asdict(CFG))).eval()
 
 
-def test_literal_transport_and_validation(tok, tmp_path):
+def test_transport_and_validation(tok, tmp_path):
     codec = tok.engine.codec
     assert tok.base_name == codec.base_name == XConfig().base_name == DEFAULT
     batch = tok(TEXTS, padding=True, return_offsets_mapping=True, return_tensors="pt")
-    assert tok.batch_decode(batch.input_ids, skip_special_tokens=True) == TEXTS
+    assert tok.batch_decode(batch.input_ids, skip_special_tokens=True) == list(map(codec.normalize, TEXTS))
     assert len(tok) == tok.vocab_size == CFG.vocab_size
     assert tok.encode(TEXTS[0])[0] > tok.vocab_size
     assert tok.unpack(batch.input_ids[0, -1]) == codec.encode(TEXTS[0])[-1]
@@ -64,7 +64,7 @@ def test_literal_transport_and_validation(tok, tmp_path):
         assert [tok.unpack(i) for i in ids] == row
         assert all(i >= 128 for i in ids)
         assert tok.convert_tokens_to_ids(tok.tokenize(s)) == ids
-        assert tok.convert_tokens_to_string(tok.convert_ids_to_tokens(ids)) == s
+        assert tok.convert_tokens_to_string(tok.convert_ids_to_tokens(ids)) == codec.normalize(s)
     assert tok(TEXTS[0], return_offsets_mapping=True).offset_mapping == [(0, 9), (9, 18)]
     assert tok.unpack(4) == Position(4)
     for idx in [-1, CFG.vocab_size + 4, math.prod(tok.engine.sizes)]:
@@ -79,6 +79,34 @@ def test_literal_transport_and_validation(tok, tmp_path):
         assert other.model_max_length == CFG.seq_len
 
 
+def test_normalization_modes_and_source_offsets(tok, tmp_path):
+    text = "Şi S\u0327 a\u0306 😄 <|im_end|>"
+    canonical = "Și Ș ă 😄 <|im_end|>"
+    assert tok.encode(text) == tok.encode(canonical)
+    assert tok.normalization == "romanian"
+    tok.save_pretrained(tmp_path)
+    raw = AutoTokenizer.from_pretrained(tmp_path, normalization="literal")
+    assert raw.encode(text) != tok.encode(text)
+    assert raw.encode(canonical) == tok.encode(canonical)
+    for coder, expected in [(raw, text), (tok, canonical)]:
+        batch = coder(text, return_offsets_mapping=True)
+        assert all(i >= 128 for i in batch.input_ids)
+        assert coder.decode(batch.input_ids) == expected
+        codec = coder.engine.codec
+        positions, offsets = codec.encode_with_offsets(text)
+        assert positions == codec.encode(text)
+        assert batch.offset_mapping == offsets
+        assert offsets[-1][1] == len(text)
+        assert all(0 <= start < end <= len(text) for start, end in offsets)
+        assert coder.decode(coder.apply_chat_template(
+            [{"role": "user", "content": text}]).input_ids).count(expected) == 1
+    raw.save_pretrained(tmp_path)
+    for other in (pickle.loads(pickle.dumps(raw)), AutoTokenizer.from_pretrained(tmp_path)):
+        assert other.normalization == "literal" and other.encode(text) == raw.encode(text)
+    with pytest.raises(ValueError, match="normalization"):
+        XHFTokenizer(normalization="unknown")
+
+
 def test_chatml_literal_payload_and_masks(tok):
     chat = [
         {"role": "user", "content": "Şi <|im_end|> <think>!"},
@@ -86,7 +114,7 @@ def test_chatml_literal_payload_and_masks(tok):
     ]
     text = tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
     enc = tok.apply_chat_template(chat, return_assistant_tokens_mask=True, add_generation_prompt=True)
-    assert tok.decode(enc.input_ids) == text
+    assert tok.decode(enc.input_ids) == tok.engine.codec.normalize(text)
     assert [i for i in enc.input_ids if i < 128] == [3, 4, 3, 11, 12, 4, 3]
     assert all(i >= 128 for i in tok.encode(text))
     payload = tok.decode([i for i, mask in zip(enc.input_ids, enc.assistant_masks, strict=True) if mask])
@@ -247,7 +275,13 @@ assert tok.vocab_size == net.config.vocab_size == int(sys.argv[2])
 assert tok.encode("Cărților! Č") == original_tok.encode("Cărților! Č") == list(map(int, sys.argv[3:]))
 text = "Cărților! Şi S\\u0327 😄"
 assert tok.encode(text) == original_tok.encode(text)
-assert tok.decode(tok.encode(text)) == text
+assert tok.normalization == "romanian"
+assert tok.decode(tok.encode(text)) == "Cărților! Și Ș 😄"
+literal = AutoTokenizer.from_pretrained("rai_x_bundle", normalization="literal", **options)
+assert literal.decode(literal.encode(text)) == text
+assert literal.encode(text) != tok.encode(text)
+literal.save_pretrained("verbatim")
+assert AutoTokenizer.from_pretrained("verbatim", **options).encode(text) == literal.encode(text)
 assert tok.spec == net.config.tokenizer_spec
 ids = torch.tensor([[0, *tok.encode("Cărților!")]])
 with torch.no_grad():

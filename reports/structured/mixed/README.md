@@ -8,13 +8,27 @@ X learned shortened English by **7.62%**, code by **5.98%** and maths by **6.21%
 
 | Model | RO positions | Saved vs B | FLORES RO | FLORES EN | Small BPB ↓ | Large BPB ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **SuperBPE+ X learned** | 2,037,968 | 9.03% | 43,207 | 42,010 | 2.8025 | 2.8120 |
-| SuperBPE+ X | 2,056,297 | 8.21% | 43,582 | 42,556 | 2.8340 | 2.8318 |
-| SuperBPE+ X adaptive | 2,046,606 | 8.64% | 43,302 | 42,110 | 2.9159 | 2.8803 |
-| SuperBPE+ X parallel | 2,046,606 | 8.64% | 43,302 | 42,110 | 2.9109 | 2.8806 |
+| **SuperBPE+ X learned** | 2,037,968 | 9.03% | 43,205 | 42,006 | 2.8025 | 2.8120 |
+| SuperBPE+ X | 2,056,297 | 8.21% | 43,580 | 42,552 | 2.8340 | 2.8318 |
+| SuperBPE+ X adaptive | 2,046,606 | 8.64% | 43,300 | 42,106 | 2.9159 | 2.8803 |
+| SuperBPE+ X parallel | 2,046,606 | 8.64% | 43,300 | 42,106 | 2.9109 | 2.8806 |
 | SuperBPE B Unicode | 2,240,189 | — | 47,976 | 45,998 | 2.9522 | 2.9133 |
 
 ![Positions by domain](savings.svg)
+
+## What changes with original spelling
+
+On the same 2,009 [FLORES pairs](../../parallel/README.md), NFC and Romanian cedilla conversion affect one sentence per side. Literal mode preserves the source and costs two more positions in Romanian and four in English. The modes agree on WMT16 and the public Romanian documents.
+
+| Model | Default RO | Default EN | Literal RO | Literal EN |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE B Unicode | 47,976 | 45,998 | 47,978 | 46,002 |
+| SuperBPE+ X | 43,580 | 42,552 | 43,582 | 42,556 |
+| SuperBPE+ X learned | 43,205 | 42,006 | 43,207 | 42,010 |
+| SuperBPE+ X adaptive | 43,300 | 42,106 | 43,302 | 42,110 |
+| SuperBPE+ X parallel | 43,300 | 42,106 | 43,302 | 42,110 |
+
+The [checkpoint replay](../replay.json) verified the original training and evaluation inputs for X. All 30 mixed-domain and eight Romanian-only checkpoints reproduced every recorded BPB value with the default normalizer. [Replay instructions](../../../docs/x-training.md#checking-existing-checkpoints)
 
 ## Training budgets and loss
 
@@ -66,23 +80,25 @@ Scores include all four fields for X. We pool by UTF-8 bytes over 448 held-out w
 
 | Model | Modified positions | Encode MB/s | Decode MB/s | Prefix reuse |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE B Unicode | — | 2.22 | 17.65 | 99.620% |
-| SuperBPE+ X | 16.85% | 0.62 | 4.68 | 99.587% |
-| SuperBPE+ X learned | 23.78% | 0.81 | 4.61 | 99.581% |
-| SuperBPE+ X adaptive | 8.66% | 0.69 | 6.22 | 99.584% |
-| SuperBPE+ X parallel | 8.66% | 0.69 | 6.22 | 99.584% |
+| SuperBPE B Unicode | — | 1.82 | 16.02 | 99.620% |
+| SuperBPE+ X | 16.85% | 0.53 | 4.22 | 99.587% |
+| SuperBPE+ X learned | 23.78% | 0.63 | 3.95 | 99.581% |
+| SuperBPE+ X adaptive | 8.66% | 0.53 | 5.19 | 99.584% |
+| SuperBPE+ X parallel | 8.66% | 0.53 | 5.19 | 99.584% |
 
 Medians over three full passes on Romanian text. Prefix reuse covers 14,633 continuations. Adaptive and parallel use the same tokenizer. The [eight-domain benchmark](../../experiments.md#cpu-and-cache-behavior) uses a separate sample and implementations.
+
+On one CPU thread with the default normalization, cached decoding reproduced all 32 generated positions for each small model tested. It ran **2.32×** as fast for [fixed X](cache-serial.json) and **2.24×** for [X parallel](cache-parallel.json) as recomputing the full prefix.
 
 ## Decoding and small task probes
 
 | Model | Small first (ms) | Step (ms) | Bytes | Large first (ms) | Step (ms) | Bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE B Unicode | 9.38 | 8.88 | 32 | 36.83 | 29.71 | 32 |
-| SuperBPE+ X | 9.84 | 9.61 | 107 | 23.38 | 25.84 | 199 |
-| SuperBPE+ X learned | 10.26 | 9.84 | 43 | 22.43 | 23.05 | 125 |
-| SuperBPE+ X adaptive | 11.07 | 9.78 | 32 | 35.40 | 25.43 | 36 |
-| SuperBPE+ X parallel | 10.13 | 9.34 | 32 | 23.19 | 27.05 | 32 |
+| SuperBPE B Unicode | 9.72 | 8.83 | 32 | 25.23 | 24.51 | 32 |
+| SuperBPE+ X | 12.24 | 11.41 | 107 | 29.92 | 28.61 | 199 |
+| SuperBPE+ X learned | 12.30 | 10.94 | 43 | 27.95 | 26.73 | 125 |
+| SuperBPE+ X adaptive | 13.00 | 11.72 | 32 | 28.23 | 26.39 | 36 |
+| SuperBPE+ X parallel | 10.27 | 9.57 | 32 | 26.36 | 27.36 | 32 |
 
 The [single-stream RTX 3090 run](runtime.json) uses one [prompt](../../../data/toy.txt) and seed 42. First measures time through the first position and step measures cached time per subsequent position. Both are medians of five synchronized trials after warm-up. Output bytes vary over 32 generated positions. These timings exclude tokenization. Training and CPU measurements were collected on a shared machine and should only be used as rough speed estimates.
 

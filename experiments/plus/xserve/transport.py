@@ -33,6 +33,7 @@ def logits(model, hidden):
 
 
 def put_prompt(table, tok, prompt, steps, context):
+    """Normalize text through its codec. Already-encoded tuples pass through unchanged."""
     if steps < 0:
         raise ValueError("Negative step count")
     if isinstance(prompt, str):
@@ -53,7 +54,7 @@ def put_prompt(table, tok, prompt, steps, context):
     table[:count] = torch.tensor([Position(0), *row], device="cpu")
     table[count:count + steps].zero_()
     restored = [Position(*p) for p in table[1:count].tolist()]
-    if restored != row or (isinstance(prompt, str) and tok.decode(restored) != prompt):
+    if restored != row or (isinstance(prompt, str) and tok.decode(restored) != tok.normalize(prompt)):
         raise ValueError("Prompt did not round-trip through X slots")
     return list(range(count))
 

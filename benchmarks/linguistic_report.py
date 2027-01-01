@@ -38,7 +38,8 @@ def structured(results):
     coverage, audit = read(X_COVERAGE), read(PUBLISHED)
     if (coverage["tokenizer"] != DEFAULT or coverage["inputs"]["g2"] != results["g2"]["sha256"]
             or coverage["inputs"]["ud"] != results["syntax"]["file_sha256"]
-            or any(results["gate"][k] != v for k, v in audit.items() if k != "models")
+            or coverage["protocol"].get("normalization") != "romanian" or audit.get("normalization") != "romanian"
+            or any(results["gate"][k] != v for k, v in audit.items() if k not in ("models", "normalization"))
             or results["diagnostics"]["normalized_sha256"] != audit["normalized_sha256"]):
         raise ValueError("Incompatible X linguistic inputs or gate protocol")
     base = coverage["models"]["B"]
@@ -134,8 +135,8 @@ def g2(data, x):
     if x:
         yield (
             f"For X, vocabulary size counts only the {data['models'][DEFAULT]['vocab_size']:,} base IDs. "
-            "The ending, shape and mark fields are separate. X uses the Romanian normalization of "
-            "SuperBPE B Unicode."
+            "The ending, shape and mark fields are separate. X and SuperBPE B Unicode both "
+            "apply Romanian normalization by default."
         )
     yield "[Domains](#domains) · [Forms](#forms) · [Spelling](#spelling)"
     yield table(["Tokenizer", "Vocab", "Positions", "Pos./word ↓", "Bytes/pos. ↑", "Words/1k pos. ↑"], (
@@ -170,8 +171,9 @@ def g2(data, x):
     )
     if x:
         yield (
-            "X parity compares every field after normalization. With literal input, all four X variants "
-            "preserve the original spellings and have 0% parity on both altered forms."
+            "The benchmark passes each original spelling to X and compares every tuple field. All four X variants "
+            "have 100% parity with the default Romanian normalization and 0% parity with "
+            "`normalization=\"literal\"`, which preserves the original spelling."
         )
     yield table(["Tokenizer", "Cedilla parity", "NFD parity", "Δ legacy", "Δ stripped", "Distinct"], (
         [model(n), f"{r['cedilla_exact_id_match_pct']:.1f}%", f"{r['nfd_exact_id_match_pct']:.1f}%",

@@ -1,0 +1,38 @@
+{
+  "torch": "2.8.0+cu126",
+  "device": "cpu",
+  "threads": 1,
+  "dtype": "torch.float32",
+  "checkpoint_sha256": "b7ac61d697ec2c9588d278a63ae6ce82c51024ad0c69597898d880c6635edf8f",
+  "parallel": false,
+  "base_name": "quota-both-B-unicode",
+  "vocab_size": 96512,
+  "tokenizer": "X",
+  "normalization": "romanian",
+  "prompt": "data/toy.txt",
+  "prompt_sha256": "ad3d7fff1bdea6e5ca049af250981348e00933767eb76942a86afdddd520bb1c",
+  "prompt_positions": 180,
+  "steps": 32,
+  "identical": true,
+  "seconds": {
+    "full": [
+      1.3259354000911117,
+      1.1834224998019636,
+      1.1627298998646438,
+      1.1435513999313116,
+      1.136909999884665
+    ],
+    "cached": [
+      0.5419075996614993,
+      0.5062645003199577,
+      0.47595399990677834,
+      0.4741738997399807,
+      0.5007086000405252
+    ]
+  },
+  "median_s": {
+    "full": 1.1627298998646438,
+    "cached": 0.5007086000405252
+  },
+  "speedup": 2.322168821886697
+}

@@ -360,67 +360,67 @@ Decimal MB/s of original UTF-8 input. Warm-up followed by five repetitions in ea
 
 | Tokenizer | Backend | Encode MB/s ↑ | Decode MB/s ↑ | Lossy sample docs |
 | --- | ---: | ---: | ---: | ---: |
-| Salamandra 2B | tokenizers | 6.84 | 3.60 | 0 |
-| Gemma 3 4B | tokenizers | 6.16 | 4.03 | 0 |
-| EuroLLM 9B | tokenizers | 5.60 | 4.30 | 0 |
-| RoGemma 2 9B · OpenLLM-Ro | tokenizers | 5.37 | 3.75 | 0 |
-| Lab BPE 64,512 · 5% stripped copies | tokenizers | 4.86 | 10.04 | 0 |
-| BPE 96k · 70% Romanian · hyphens | tokenizers | 4.69 | 13.99 | 0 |
-| Neurograf 80k · original | tokenizers | 4.49 | 10.22 | 0 |
-| Mistral Nemo · Tekken | tokenizers | 4.46 | 10.26 | 0 |
-| Lab BPE 32,768 · 5% stripped copies | tokenizers | 4.28 | 8.96 | 0 |
-| Lab Unigram 32,768 · 5% stripped copies | tokenizers | 4.28 | 12.81 | 9 |
-| Neurograf 80k · Romanian normalization | tokenizers | 4.20 | 9.71 | 0 |
-| Qwen 3 8B | tokenizers | 4.03 | 10.53 | 0 |
-| RoLlama 3.1 8B · OpenLLM-Ro | tokenizers | 4.00 | 11.14 | 0 |
-| Lab BPE 32,768 · no augmentation | tokenizers | 3.93 | 8.40 | 0 |
-| BPE 96k · 65% Romanian · digits + hyphens | tokenizers | 3.92 | 11.93 | 0 |
-| Qwen 2.5 7B | tokenizers | 3.88 | 9.35 | 0 |
-| RAI Lab 300M · released BPE 32,768 | tokenizers | 3.70 | 9.41 | 0 |
-| Lab BPE 32,768 · full Wikipedia refit | tokenizers | 3.60 | 9.73 | 0 |
-| BPE 96k · 65% Romanian · standard | tokenizers | 3.58 | 12.05 | 0 |
-| Llama 3 8B | tokenizers | 3.45 | 9.84 | 0 |
-| Pilot BPE 32k · Wikipedia · digits | tokenizers | 3.42 | 7.61 | 0 |
-| BPE 96k · 65% Romanian · hyphens | tokenizers | 3.37 | 9.27 | 0 |
-| Pilot BPE 96k · Wikipedia · hyphens | tokenizers | 3.31 | 11.12 | 0 |
-| Pilot BPE 96k · Wikipedia · digits + hyphens | tokenizers | 3.30 | 10.61 | 0 |
-| Pilot BPE 32k · Wikipedia · standard | tokenizers | 3.29 | 8.79 | 0 |
-| Early BPE 96k · 47.5% Romanian · standard | tokenizers | 3.28 | 12.21 | 0 |
-| BPE 96k · 70% Romanian · digits | tokenizers | 3.28 | 10.08 | 0 |
-| BPE 128k · 47.5% Romanian · standard | tokenizers | 3.27 | 10.32 | 0 |
-| Pilot BPE 96k · Wikipedia · digits | tokenizers | 3.25 | 8.93 | 0 |
-| Pilot BPE 96k · Wikipedia · standard | tokenizers | 3.25 | 7.65 | 0 |
-| BPE 64k · 70% Romanian · standard | tokenizers | 3.23 | 10.53 | 0 |
-| Pilot BPE 32k · Wikipedia · digits + hyphens | tokenizers | 3.22 | 8.65 | 0 |
-| SuperBPE B · 65% Romanian · digits + hyphens | cython | 3.20 | 19.03 | 0 |
-| Early BPE 64k · 70% Romanian · standard | tokenizers | 3.20 | 12.16 | 0 |
-| Early BPE 128k · 70% Romanian · standard | tokenizers | 3.20 | 9.90 | 0 |
-| SuperBPE A · 65% Romanian · standard | cython | 3.16 | 20.26 | 0 |
-| BPE 96k (released) · 70% Romanian · standard | tokenizers | 3.16 | 11.60 | 0 |
-| BPE 96k · 47.5% Romanian · standard | tokenizers | 3.08 | 9.96 | 0 |
-| SuperBPE B Reuse · 65% Romanian · digits + hyphens | cython | 3.08 | 19.90 | 0 |
-| SuperBPE C · 70% Romanian · standard | cython | 3.03 | 25.34 | 0 |
-| SuperBPE C · 65% Romanian · standard | cython | 3.02 | 24.48 | 0 |
-| BPE 96k · 65% Romanian · digits | tokenizers | 3.01 | 7.76 | 0 |
-| BPE 96k · 70% Romanian · digits + hyphens | tokenizers | 3.00 | 9.15 | 0 |
-| BPE 64k · 47.5% Romanian · standard | tokenizers | 2.99 | 9.85 | 0 |
-| SuperBPE A · 70% Romanian · digits + hyphens | cython | 2.99 | 19.52 | 0 |
-| Pilot BPE 32k · Wikipedia · hyphens | tokenizers | 2.91 | 8.24 | 0 |
-| SuperBPE B Unicode · 65% Romanian · digits + hyphens | cython | 2.89 | 20.14 | 0 |
-| Early BPE 128k · 47.5% Romanian · standard | tokenizers | 2.87 | 9.39 | 0 |
-| Early BPE 64k · 47.5% Romanian · standard | tokenizers | 2.85 | 9.79 | 0 |
-| SuperBPE B · 70% Romanian · digits + hyphens | cython | 2.78 | 21.76 | 0 |
-| Early BPE 96k · 70% Romanian · standard | tokenizers | 2.76 | 10.29 | 0 |
-| BPE 128k · 70% Romanian · standard | tokenizers | 2.76 | 10.01 | 0 |
-| SuperBPE A · 65% Romanian · digits + hyphens | cython | 2.73 | 19.16 | 0 |
-| SuperBPE B · 70% Romanian · standard | cython | 2.73 | 19.59 | 0 |
-| SuperBPE B · 65% Romanian · standard | cython | 2.70 | 18.57 | 0 |
-| SuperBPE C · 65% Romanian · digits + hyphens | cython | 2.61 | 20.37 | 0 |
-| SuperBPE A · 70% Romanian · standard | cython | 2.35 | 16.35 | 0 |
-| SuperBPE C · 70% Romanian · digits + hyphens | cython | 2.30 | 17.32 | 0 |
-| SuperBPE+ X adaptive | X + cython | 0.91 | 7.83 | 0 |
-| SuperBPE+ X parallel | X + cython | 0.91 | 7.83 | 0 |
-| SuperBPE+ X learned | X + cython | 0.82 | 4.45 | 0 |
-| SuperBPE+ X | X + cython | 0.80 | 6.15 | 0 |
+| Gemma 3 4B | tokenizers | 6.53 | 3.92 | 0 |
+| EuroLLM 9B | tokenizers | 6.17 | 4.07 | 0 |
+| Salamandra 2B | tokenizers | 5.90 | 3.88 | 0 |
+| RoGemma 2 9B · OpenLLM-Ro | tokenizers | 5.81 | 3.46 | 0 |
+| Lab Unigram 32,768 · 5% stripped copies | tokenizers | 4.95 | 12.00 | 9 |
+| Lab BPE 64,512 · 5% stripped copies | tokenizers | 4.74 | 11.48 | 0 |
+| Mistral Nemo · Tekken | tokenizers | 4.47 | 10.43 | 0 |
+| Llama 3 8B | tokenizers | 4.43 | 9.24 | 0 |
+| Neurograf 80k · original | tokenizers | 3.87 | 7.75 | 0 |
+| Lab BPE 32,768 · 5% stripped copies | tokenizers | 3.79 | 9.01 | 0 |
+| Lab BPE 32,768 · full Wikipedia refit | tokenizers | 3.63 | 7.75 | 0 |
+| Pilot BPE 96k · Wikipedia · hyphens | tokenizers | 3.61 | 8.85 | 0 |
+| Lab BPE 32,768 · no augmentation | tokenizers | 3.60 | 8.29 | 0 |
+| BPE 96k · 70% Romanian · hyphens | tokenizers | 3.57 | 11.95 | 0 |
+| BPE 96k · 70% Romanian · digits | tokenizers | 3.56 | 10.01 | 0 |
+| BPE 96k (released) · 70% Romanian · standard | tokenizers | 3.54 | 12.87 | 0 |
+| Early BPE 64k · 70% Romanian · standard | tokenizers | 3.53 | 11.99 | 0 |
+| Neurograf 80k · Romanian normalization | tokenizers | 3.50 | 8.34 | 0 |
+| Qwen 2.5 7B | tokenizers | 3.42 | 8.46 | 0 |
+| BPE 96k · 65% Romanian · standard | tokenizers | 3.41 | 9.56 | 0 |
+| Pilot BPE 32k · Wikipedia · hyphens | tokenizers | 3.32 | 7.39 | 0 |
+| BPE 128k · 70% Romanian · standard | tokenizers | 3.28 | 10.95 | 0 |
+| Pilot BPE 32k · Wikipedia · digits | tokenizers | 3.27 | 7.50 | 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | cython | 3.20 | 19.91 | 0 |
+| Pilot BPE 96k · Wikipedia · digits | tokenizers | 3.13 | 7.93 | 0 |
+| Early BPE 128k · 47.5% Romanian · standard | tokenizers | 3.12 | 10.52 | 0 |
+| Early BPE 64k · 47.5% Romanian · standard | tokenizers | 3.10 | 10.14 | 0 |
+| BPE 96k · 65% Romanian · hyphens | tokenizers | 3.09 | 9.09 | 0 |
+| BPE 96k · 70% Romanian · digits + hyphens | tokenizers | 3.01 | 10.12 | 0 |
+| RAI Lab 300M · released BPE 32,768 | tokenizers | 2.96 | 6.80 | 0 |
+| BPE 96k · 65% Romanian · digits | tokenizers | 2.91 | 9.54 | 0 |
+| Early BPE 96k · 47.5% Romanian · standard | tokenizers | 2.91 | 9.95 | 0 |
+| Pilot BPE 32k · Wikipedia · standard | tokenizers | 2.90 | 8.49 | 0 |
+| BPE 64k · 47.5% Romanian · standard | tokenizers | 2.87 | 9.72 | 0 |
+| Early BPE 128k · 70% Romanian · standard | tokenizers | 2.85 | 9.17 | 0 |
+| BPE 128k · 47.5% Romanian · standard | tokenizers | 2.85 | 9.29 | 0 |
+| RoLlama 3.1 8B · OpenLLM-Ro | tokenizers | 2.84 | 7.39 | 0 |
+| SuperBPE C · 65% Romanian · standard | cython | 2.83 | 21.25 | 0 |
+| BPE 96k · 65% Romanian · digits + hyphens | tokenizers | 2.83 | 9.29 | 0 |
+| SuperBPE B · 70% Romanian · digits + hyphens | cython | 2.82 | 17.33 | 0 |
+| Pilot BPE 96k · Wikipedia · digits + hyphens | tokenizers | 2.80 | 6.90 | 0 |
+| Qwen 3 8B | tokenizers | 2.78 | 8.20 | 0 |
+| Pilot BPE 96k · Wikipedia · standard | tokenizers | 2.75 | 8.37 | 0 |
+| SuperBPE B · 65% Romanian · digits + hyphens | cython | 2.74 | 19.27 | 0 |
+| SuperBPE B · 65% Romanian · standard | cython | 2.70 | 16.73 | 0 |
+| SuperBPE A · 65% Romanian · standard | cython | 2.68 | 20.25 | 0 |
+| BPE 96k · 47.5% Romanian · standard | tokenizers | 2.67 | 8.83 | 0 |
+| Early BPE 96k · 70% Romanian · standard | tokenizers | 2.64 | 7.57 | 0 |
+| SuperBPE A · 65% Romanian · digits + hyphens | cython | 2.62 | 18.66 | 0 |
+| SuperBPE B · 70% Romanian · standard | cython | 2.59 | 19.71 | 0 |
+| SuperBPE C · 65% Romanian · digits + hyphens | cython | 2.55 | 17.92 | 0 |
+| SuperBPE A · 70% Romanian · standard | cython | 2.52 | 18.10 | 0 |
+| BPE 64k · 70% Romanian · standard | tokenizers | 2.43 | 8.41 | 0 |
+| SuperBPE C · 70% Romanian · standard | cython | 2.41 | 16.96 | 0 |
+| SuperBPE A · 70% Romanian · digits + hyphens | cython | 2.37 | 15.28 | 0 |
+| Pilot BPE 32k · Wikipedia · digits + hyphens | tokenizers | 2.36 | 7.01 | 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | cython | 2.27 | 15.99 | 0 |
+| SuperBPE C · 70% Romanian · digits + hyphens | cython | 2.20 | 18.39 | 0 |
+| SuperBPE+ X learned | X + cython | 0.75 | 4.50 | 0 |
+| SuperBPE+ X | X + cython | 0.73 | 5.23 | 0 |
+| SuperBPE+ X adaptive | X + cython | 0.67 | 5.29 | 0 |
+| SuperBPE+ X parallel | X + cython | 0.67 | 5.29 | 0 |
 
 [G2 and UD breakdown](linguistic/README.md) · [Flat counts](public.json) · [X counts](structured/public.json) · [X probes](structured/coverage.json) · [All joined metrics](metrics.json)

@@ -1,4 +1,4 @@
-"""Exact edits of literal X text and inference-only, request-local X model caches."""
+"""Exact edits of X prompts and inference-only, request-local X model caches."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -31,10 +31,11 @@ def _common(old, new, start=0):
 
 
 class XStream:
-    """Mutable literal prompt. Only appends preserve the committed prefix."""
+    """Editable content under one normalization policy. Text never inserts controls."""
 
     def __init__(self, tokenizer, text=""):
         self.tokenizer = tokenizer
+        self._normalization = tokenizer.normalization
         b = tokenizer.b
         if not hasattr(b, "_stream_anchors"):
             b._stream_anchors = _can_cut(b)
@@ -74,15 +75,19 @@ class XStream:
         for state, chunk in zip(streams, chunks, strict=True):
             if state.tokenizer is not tok:
                 raise ValueError("Mixed X tokenizers")
+            if state._normalization != tok.normalization:
+                raise ValueError("Cannot change normalization within an X stream")
             if not isinstance(chunk, str):
                 raise TypeError("Expected Unicode text")
             if not chunk and not replace:
                 plans.append(None)
                 continue
+            # Keep source coordinates throughout. A later combining mark can
+            # revise a previous starter, even when the last edit changed no IDs.
             text = chunk if replace else state._open + chunk
             cut = 0
-            # The B boundary also ends a lexical X span. Any attached mark
-            # stays on the left, while the next word starts independently.
+            # The B boundary ends both an X span and a normalization segment.
+            # Split the source here, then let encode_batch normalize each part.
             if tok.b._stream_anchors:
                 for match in _ANCHOR.finditer(text):
                     cut = match.end()
@@ -252,7 +257,7 @@ def _prompt(row, limit):
 
 
 class XSession:
-    """Single editable literal prompt and its current greedy continuation."""
+    """One editable text prompt and its current greedy continuation."""
 
     def __init__(self, net, tokenizer, text=""):
         if net.base_name != tokenizer.base_name or net.spec != tokenizer.spec:
@@ -283,13 +288,13 @@ class XSession:
         self._prefill(window, min(keep, len(window) - 1))
 
     def append(self, text):
-        """Append to the literal prompt, discarding the generated continuation."""
+        """Append source text, discarding the generated continuation."""
         delta = self.prompt.append(text)
         self._refresh()
         return delta
 
     def replace(self, text):
-        """Replace the literal prompt, discarding the generated continuation."""
+        """Replace the source text, discarding the generated continuation."""
         delta = self.prompt.replace(text)
         self._refresh()
         return delta
@@ -361,7 +366,7 @@ def main(argv=None):
     import torch
     from safetensors import safe_open
     from safetensors.torch import load_model
-    from benchmarks.common import ROOT, sha
+    from benchmarks.common import ROOT, sha, write
     from benchmarks.model import ModelConfig
     from .compositional import resolve_base
     from .xcodec import XTokenizer
@@ -372,6 +377,8 @@ def main(argv=None):
                         help="X checkpoint directory or original small serial X .safetensors file")
     parser.add_argument("--steps", type=int, default=32)
     parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--normalization", choices=("romanian", "literal"), default="romanian")
+    parser.add_argument("--out", type=Path, help="Also write the JSON measurements to this file")
     args = parser.parse_args(argv)
     if args.steps < 1 or args.repeats < 1:
         parser.error("Use positive steps and repeats")
@@ -379,7 +386,7 @@ def main(argv=None):
     torch.manual_seed(42)
     path = args.checkpoint
     if path and path.is_dir():
-        net, tok = load_checkpoint(path)
+        net, tok = load_checkpoint(path, normalization=args.normalization)
         if not isinstance(net, XModel):
             parser.error("Expected an X checkpoint")
         path = path / "model.safetensors"
@@ -391,11 +398,12 @@ def main(argv=None):
             with safe_open(path, framework="pt", device="cpu") as weights:
                 key = "tok_emb.weight" if "tok_emb.weight" in weights.keys() else "lm_head.weight"
                 vocab = weights.get_slice(key).get_shape()[0]
-        tok = XTokenizer(base_name=resolve_base(vocab_size=vocab))
+        tok = XTokenizer(base_name=resolve_base(vocab_size=vocab), normalization=args.normalization)
         net = XModel(ModelConfig(vocab_size=len(tok.pieces)), tok, parallel=path is None).eval()
         if path:
             load_model(net, str(path))
-    prompt = tok.encode((ROOT / "data/toy.txt").read_bytes().decode())
+    source = ROOT / "data/toy.txt"
+    prompt = tok.encode(source.read_bytes().decode())
 
     def full():
         row = [_BOS, *prompt]
@@ -420,11 +428,15 @@ def main(argv=None):
                 if i:
                     timings[run.__name__].append(seconds)
     medians = {k: median(v) for k, v in timings.items()}
-    print(json.dumps(dict(torch=torch.__version__, device="cpu", threads=1,
-                          checkpoint_sha256=sha(path) if path else None, parallel=net.parallel,
-                          prompt="data/toy.txt", prompt_positions=len(prompt), steps=args.steps,
-                          identical=True, seconds=timings, median_s=medians,
-                          speedup=medians["full"] / medians["cached"]), indent=2))
+    result = dict(torch=torch.__version__, device="cpu", threads=1, dtype=str(net.tok_emb.weight.dtype),
+                  checkpoint_sha256=sha(path) if path else None, parallel=net.parallel,
+                  base_name=tok.base_name, vocab_size=len(tok.pieces), tokenizer=tok.mode,
+                  normalization=tok.normalization, prompt="data/toy.txt", prompt_sha256=sha(source),
+                  prompt_positions=len(prompt), steps=args.steps, identical=True,
+                  seconds=timings, median_s=medians, speedup=medians["full"] / medians["cached"])
+    if args.out:
+        write(args.out, result)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

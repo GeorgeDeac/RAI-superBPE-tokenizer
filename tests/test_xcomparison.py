@@ -58,15 +58,40 @@ def test_joint_loss_uses_all_matching_windows():
             assert params["inputs"] == matched["inputs"] and not params["smoke"]
             assert params["name"] == key and params["seed"] == run["seed"]
             assert trial["sha256"] == run["sha256"] and trial["parameters"] == 27873058
-            for name, digest in params["code"].items():
-                directory = "benchmarks" if name in {"xproxy.py", "proxy_model.py"} else "experiments/plus"
-                assert sha(ROOT / directory / name) == digest
+            training = read(DEST / "mixed/proxy.json")["source"]
+            assert params["code"] == {
+                **{name: training[name] for name in ("xmodel.py", "xcodec.py")},
+                **{name: sha(ROOT / "benchmarks" / name) for name in ("xproxy.py", "proxy_model.py")},
+            }
             for group, metric in (("", "bpb"), ("_plain", "plain")):
                 windows = [w for d in (*PUBLIC, "web") for w in trial["metrics"][d + group]["rows"]]
                 assert len(windows) == 256
                 assert run[metric] == pytest.approx(sum(w["bits"] for w in windows) / sum(w["nbytes"] for w in windows))
         assert entry["mean_bpb"] == mean(r["bpb"] for r in entry["runs"])
         assert entry["vs_default"]["delta_bpb"] == pytest.approx(entry["mean_bpb"] - merged[DEFAULT]["mean_bpb"])
+
+
+def test_checkpoint_replay_matches_archived_losses():
+    replay = read(DEST / "replay.json")
+    assert replay["normalization"] == "romanian"
+    assert replay["x_windows_with_different_base_ids"] == 0
+    expected = {}
+    for suite in ("proxy", "large", "proxy-fixed", "x-proxy"):
+        source = DEST / ("proxy.json" if suite == "x-proxy" else f"mixed/{suite}.json")
+        for mode, model in read(source)["models"].items():
+            for record in model["runs"]:
+                if suite == "x-proxy":
+                    row = read(DEST / record["file"])
+                    loss = {k: v["bpb"] for k, v in row["metrics"].items()}
+                    digest = record["sha256"]
+                else:
+                    loss, digest = record["bpb"], record["checkpoint"]
+                expected[suite, mode, record["seed"]] = digest, loss
+    assert len(expected) == len(replay["runs"]) == 38
+    for run in replay["runs"]:
+        digest, loss = expected.pop((run["suite"], run["mode"], run["seed"]))
+        assert run["sha256"] == digest
+        assert run["bpb"] == loss and run["max_abs_delta_bpb"] == 0
 
 
 def test_x_variants_displayed_in_comparisons():

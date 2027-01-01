@@ -17,6 +17,8 @@ PUBLISHED = ROOT / "reports/linguistic/x.json"
 def measure(tok, data, collapsed, refs, coverage):
     from experiments.plus.xeval import update_digest
 
+    if tok.normalization != "romanian":
+        raise ValueError("The curated gate requires default Romanian normalization")
     checks, lengths, reduced = {}, {}, {}
     packed = Counter()
     widths = Counter()
@@ -27,14 +29,15 @@ def measure(tok, data, collapsed, refs, coverage):
         digest = hashlib.sha256()
         for offset in range(0, len(docs), 32):
             batch = docs[offset:offset + 32]
-            for text, ids in zip(batch, tok.b.raw_batch(batch, normalized=True), strict=True):
-                row = []
+            rows = tok.encode_batch(batch)
+            for text, ids, row in zip(batch, tok.b.raw_batch(batch), rows, strict=True):
                 start = 0
-                for pos, end in tok.spans(ids):
+                for actual, (pos, end) in zip(row, tok.spans(ids), strict=True):
+                    if actual != pos:
+                        raise ValueError(f"X packing differs from default encoding on {domain}")
                     if end - start > 1:
                         packed[pos] += 1
                         widths[end - start] += 1
-                    row.append(pos)
                     start = end
                 update_digest(digest, row)
                 original.append(len(row))
@@ -73,8 +76,8 @@ def measure(tok, data, collapsed, refs, coverage):
 
 def evaluate():
     report = read(COVERAGE)
-    if report["tokenizer"] != DEFAULT:
-        raise ValueError(f"Expected X coverage for {DEFAULT}")
+    if report["tokenizer"] != DEFAULT or report["protocol"].get("normalization") != "romanian":
+        raise ValueError(f"Expected X coverage for {DEFAULT} with default Romanian normalization")
     coverage = report["models"]
     data = domains()
     refs = gate.references(data)
@@ -89,7 +92,8 @@ def evaluate():
         if saved + row["positions"] != coverage["B"]["public"]["positions"]:
             raise ValueError(f"{name} packing does not reconcile with B")
         print(f"{name}: {row['positions']:,} positions, {saved:,} saved", flush=True)
-    return dict(normalized_sha256=gate.data_hashes(data), baseline_counts_sha256=sha(gate.FIXTURE),
+    return dict(normalization="romanian", normalized_sha256=gate.data_hashes(data),
+                baseline_counts_sha256=sha(gate.FIXTURE),
                 resamples=gate.RESAMPLES, seed=0, domain_order=list(gate.ORDER), models=models)
 
 

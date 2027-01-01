@@ -138,8 +138,8 @@ def test_round_trip_and_spans(codecs):
     assert codecs[0].encode_batch(texts) == CompositionalTokenizer().encode_batch(texts)
     for tok in codecs:
         for text, seq in zip(texts,tok.encode_batch(texts),strict=True):
-            raw = tok.b.raw_batch([text], normalized=True)[0]
-            assert tok.decode(seq) == text and len(seq) <= len(raw)
+            raw = tok.b.raw_batch([text])[0]
+            assert tok.decode(seq) == tok.normalize(text) and len(seq) <= len(raw)
             start = 0
             for pos,end in tok.spans(raw):
                 assert start < end and 128 <= pos.base < len(tok.pieces)

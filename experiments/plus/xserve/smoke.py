@@ -32,8 +32,8 @@ def fixture(directory, parallel):
     save_checkpoint(directory, net)
 
 
-def check(engine, checkpoint, controlled, memory_fraction):
-    net, tok = load_checkpoint(checkpoint)
+def check(engine, checkpoint, controlled, memory_fraction, *, normalization="romanian"):
+    net, tok = load_checkpoint(checkpoint, normalization=normalization)
     prompts = (["Hello, copil", "", "Hello, copil"] if controlled else
                ["Cărților! În România", "", "🍃 s\u0326 Ş i", "Hello, copil", "Acest lucru este",
                 "Capitala României este", "Cărților! În România"])
@@ -47,17 +47,21 @@ def check(engine, checkpoint, controlled, memory_fraction):
         rows.append(dict(prompt=prompt, encoded=positions, reference=ref))
     report = dict(
         engine=engine, controlled=controlled, parallel=net.parallel, tokenizer=tok.mode, base_name=tok.base_name,
+        normalization=tok.normalization,
         versions={k: version(k) for k in (engine, "torch", "tokenizers", "transformers")},
         weights_sha256=sha(checkpoint / "model.safetensors"), config_sha256=sha(checkpoint / "config.json"),
         steps=steps, memory_fraction=memory_fraction, requests=rows,
     )
     del net
-    with open_engine(engine, checkpoint, memory_fraction=memory_fraction) as session:
+    with open_engine(engine, checkpoint, memory_fraction=memory_fraction, normalization=normalization) as session:
         for row in rows:
             output, fragments = [], []
             for p in session.generate(row["prompt"], steps):
                 output.append(p)
                 fragments.append(session.tok.decode([p]))
+            expected = [list(p) for p in row["encoded"]]
+            if session.table[1:1 + len(expected)].tolist() != expected:
+                raise RuntimeError("Engine and PyTorch encoded different prompt positions")
             text = tok.decode(output)
             if "".join(fragments) != text:
                 raise RuntimeError("Stream did not round-trip")
@@ -73,13 +77,15 @@ def main():
     source.add_argument("--checkpoint", type=Path)
     source.add_argument("--fixture", choices=("serial", "parallel"))
     parser.add_argument("--memory-fraction", type=float, default=.18)
+    parser.add_argument("--normalization", choices=("romanian", "literal"), default="romanian")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     with TemporaryDirectory(prefix="xserve-smoke-") as directory:
         checkpoint = args.checkpoint or Path(directory)
         if args.fixture:
             fixture(checkpoint, args.fixture == "parallel")
-        report = check(args.engine, checkpoint, bool(args.fixture), args.memory_fraction)
+        report = check(args.engine, checkpoint, bool(args.fixture), args.memory_fraction,
+                       normalization=args.normalization)
     if args.out:
         write(args.out, report)
     print(json.dumps(report, ensure_ascii=False))

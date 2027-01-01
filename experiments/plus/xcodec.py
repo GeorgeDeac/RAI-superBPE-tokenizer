@@ -16,8 +16,8 @@ WORDS = re.compile(r"(?<!\w)[a-zăâîșț]{4,}(?!\w)")
 class XTokenizer(CompositionalTokenizer):
     """Use a versioned JSON spec, with the original X as the no-argument control."""
 
-    def __init__(self, spec=None, backend="portable", *, base_name=DEFAULT):
-        super().__init__(base_name=base_name, backend=backend)
+    def __init__(self, spec=None, backend="portable", *, base_name=DEFAULT, normalization="romanian"):
+        super().__init__(base_name=base_name, backend=backend, normalization=normalization)
         self.spec = deepcopy(spec if spec is not None else
                              dict(version=1, mode="X", endings=list(ENDINGS)))
         spec = self.spec
@@ -112,7 +112,7 @@ def discover(tok, documents, count=19):
     """Fit productive endings on training text where an earlier B base exists."""
     if not 1 <= count <= 63:
         raise ValueError("Use 1 to 63 learned endings")
-    types = Counter(w for doc in documents for w in WORDS.findall(doc.lower()))
+    types = Counter(w for doc in documents for w in WORDS.findall(tok.normalize(doc).lower()))
     evidence = defaultdict(Counter)
     for word, frequency in types.items():
         full = tok.lexicon.get(word)
@@ -139,7 +139,7 @@ def fit_policy(tok, documents):
     """Use a disjoint training fold to learn per-modifier backoff costs in positions."""
     totals, bases = Counter(), defaultdict(set)
     for start in range(0, len(documents), 64):
-        for row in tok.b.raw_batch(documents[start:start+64], normalized=True):
+        for row in tok.b.raw_batch(documents[start:start+64]):
             for pos, _ in tok.spans(row):
                 totals[pos[1:]] += 1
                 bases[pos[1:]].add(pos.base)

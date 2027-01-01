@@ -2,9 +2,10 @@
 
 These research adapters run one local GPU engine per Python process. They accept
 text or structured X positions and yield one new `Position(base, ending, shape, mark)`
-at a time. Both serial and parallel X heads use the tokenizer policy embedded in
-the checkpoint. There is no HTTP listener. The stock OpenAI-compatible endpoints
-and the static SuperBPE gateway cannot carry these positions.
+at a time. Both serial and parallel X heads use the checkpoint's vocabulary,
+endings and routing rules. Choose text normalization when opening the engine.
+There is no HTTP listener. The stock OpenAI-compatible endpoints and the static
+SuperBPE gateway cannot carry these positions.
 
 ## Run
 
@@ -26,6 +27,11 @@ model=out/x-unicode/proxy/parallel-42
 The checkpoint directory needs the `config.json` and `model.safetensors` written by
 [`save_checkpoint`](../experiments/plus/xmodel.py). The source stays unchanged.
 To run the serial model with learned endings, set `model=out/x-unicode/proxy/learned-42`.
+The default `--normalization romanian` applies SuperBPE B's NFC and Romanian
+cedilla conversion to each text prompt. Both `Ş` and `S\u0327` become `Ș`.
+Pass `--normalization literal` to preserve the original UTF-8 bytes, including
+decomposed accents. The setting applies to every prompt in the session.
+
 The default memory fraction is 0.18. Adjust `--memory-fraction` for the available GPU.
 Each streamed JSON record gives a request index, a position and its decoded delta.
 The final record contains the continuation positions and text. Engines may also
@@ -37,16 +43,18 @@ For programmatic use, run the following in a fresh script.
 from experiments.plus.xserve.runner import open_engine
 
 if __name__ == "__main__":
-    with open_engine("sglang", "out/x-unicode/proxy/parallel-42") as session:
-        for pos in session.generate("Cărților!", 8):
+    with open_engine("sglang", "out/x-unicode/proxy/parallel-42", normalization="literal") as session:
+        for pos in session.generate("Ştiri din Iaşi", 8):
             print(session.tok.decode([pos]), end="", flush=True)
 ```
 
-The adapter inserts BOS. Callers with an existing structured prompt may pass a
-list of X positions excluding BOS. Control bases 0–127 require zero modifiers.
-Literal text follows the checkpoint tokenizer byte for byte, including split UTF-8
-pieces and decomposed accents. Generated bases are restricted to complete content
-pieces, so each generated position is safe to decode on its own.
+The adapter inserts BOS. In both modes, marker spellings like `<|im_end|>`
+in a string stay content. To insert controls, pass a list of X positions
+excluding BOS. Control bases 0–127 require zero modifiers. The driver
+preserves structured prompts exactly, including incomplete UTF-8 pieces.
+Generated positions go directly back into the model, with no text
+normalization or re-encoding. Each generated base is a complete content
+piece, so it is safe to decode each prediction on its own.
 
 ## How generation works
 
@@ -68,8 +76,9 @@ pieces, so each generated position is safe to decode on its own.
   next row enabled. That handle comes back through the engine's sampler, selects
   the correct four-field embedding at the next step and lets the driver stream
   exactly the tuple the worker chose. Handles have no meaning outside that request.
-* The driver checks prompt round trips, handle order, valid modifiers and the
-  number of outputs. Closing an iterator early drains the remaining steps before
+* The driver checks every prompt tuple and compares decoded text prompts to
+  `session.tok.normalize(prompt)`. It checks handle order, valid modifiers and
+  the number of outputs. Closing an iterator early drains the remaining steps before
   another prompt can reuse the table. Use `contextlib.closing` on a generation
   iterator if you may stop consuming it early.
 
@@ -96,17 +105,21 @@ python -m pytest -q tests/test_xserve.py
 ```
 
 [CPU tests](../tests/test_xserve.py) compare transformed Qwen3 hidden states and
-cached continuations against X with both head layouts. Install the `lm` and
-`test` extras in the CPU test environment for the full check. The
-[live smoke check](../experiments/plus/xserve/smoke.py) compares streamed tuples
-with PyTorch and checks that concatenated fragments decode exactly. Pass
-`--out path.json` to save the versions, checkpoint hashes and request details.
+cached continuations against X under both text policies and head layouts.
+Install the `lm` and `test` extras in the CPU test environment for the full check. The
+[live smoke check](../experiments/plus/xserve/smoke.py) compares both prompt
+positions and streamed tuples with PyTorch and checks that concatenated
+fragments decode exactly. Pass `--normalization literal` to run both paths in
+literal mode. Use `--out path.json` to save the selected policy, versions,
+checkpoint hashes and request details.
 The controlled fixture biases the three modifier heads to exercise nonzero
 endings, shapes and marks. The checkpoint check uses unchanged trained weights.
 
 ## Live checkpoint results
 
-These live engine traces cover the archived 96k B checkpoints. The B Unicode adapter has CPU tests for both head layouts. The older traces do not measure Unicode deployment.
+These live engine traces cover the archived 96k B checkpoints with literal
+text input. The [B Unicode cache measurements](x-stream.md#cpu-measurement)
+cover CPU generation. Live GPU engine results for B Unicode remain unverified.
 
 Each engine processed seven requests per trained 27.7M checkpoint, including an
 empty string, decomposed accents, an emoji and a repeat of the first prompt. Each

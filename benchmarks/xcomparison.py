@@ -29,7 +29,7 @@ def documents(tok, data):
             batch = docs[start:start + 64]
             changed = []
             for text, row in zip(batch, tok.encode_batch(batch), strict=True):
-                if tok.decode(row) != text:
+                if tok.decode(row) != tok.normalize(text):
                     raise ValueError(f"{name} document {len(counts)} failed to round-trip")
                 counts.append(len(row))
                 digest.update(len(row).to_bytes(4, "little"))
@@ -134,7 +134,7 @@ def timing(extra, out):
                 enc = runtime._time_methods(dict(current=fast.encode_batch, portable=portable.encode_batch),
                                             docs, reference, 5, rng)
                 dec = runtime._time_methods(dict(current=lambda batch:[fast.decode(r) for r in batch]),
-                                            reference, docs, 5, rng)
+                                            reference, [fast.normalize(doc) for doc in docs], 5, rng)
                 stats["domains"][k] = dict(bytes=sum(len(s.encode()) for s in docs), encode=enc, decode=dec)
             mb = sum(v["bytes"] for v in stats["domains"].values())/1e6
             for field in ("encode","decode"):

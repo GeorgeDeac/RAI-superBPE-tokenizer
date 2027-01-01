@@ -61,11 +61,11 @@ The [matched sample](structured/runtime.json) compares B Unicode and X on the sa
 
 | Tokenizer | Portable MB/s | Accelerated MB/s | Decode MB/s | Append | Reuse |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 3.57 | 4.19 | 35.56 | 7.25× | 99.620% |
-| SuperBPE+ X | 0.79 | 0.85 | 6.05 | 12.89× | 99.587% |
-| SuperBPE+ X learned | 0.87 | 0.99 | 5.11 | 10.98× | 99.581% |
-| SuperBPE+ X adaptive | 0.89 | 1.15 | 8.28 | 13.64× | 99.584% |
-| SuperBPE+ X parallel | 0.89 | 1.15 | 8.28 | 13.64× | 99.584% |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 3.30 | 3.81 | 29.65 | 5.86× | 99.620% |
+| SuperBPE+ X | 0.83 | 0.86 | 6.23 | 10.82× | 99.587% |
+| SuperBPE+ X learned | 1.00 | 1.02 | 5.29 | 12.82× | 99.581% |
+| SuperBPE+ X adaptive | 0.72 | 0.92 | 7.01 | 11.61× | 99.584% |
+| SuperBPE+ X parallel | 0.72 | 0.92 | 7.01 | 11.61× | 99.584% |
 
 ### Earlier flat implementation study
 

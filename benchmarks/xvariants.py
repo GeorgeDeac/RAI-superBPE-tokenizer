@@ -15,9 +15,9 @@ def coverage_key(key):
     return _ENCODINGS[key]
 
 
-def load_x(key, backend="portable", *, base_name=DEFAULT):
+def load_x(key, backend="portable", *, base_name=DEFAULT, normalization="romanian"):
     from experiments.plus.xcodec import XTokenizer
 
     kind = coverage_key(key)
     spec = None if kind == "X" else read(X_DIR / f"{kind}.json")
-    return XTokenizer(spec, backend=backend, base_name=base_name)
+    return XTokenizer(spec, backend=backend, base_name=base_name, normalization=normalization)

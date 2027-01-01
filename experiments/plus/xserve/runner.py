@@ -88,14 +88,14 @@ class Session:
 
 
 @contextmanager
-def open_engine(engine, checkpoint, *, memory_fraction=.18):
-    """Open one dedicated local engine. The context owns all transport files."""
+def open_engine(engine, checkpoint, *, memory_fraction=.18, normalization="romanian"):
+    """Open one local engine. Only text prompts use the selected normalization."""
     if not 0 < memory_fraction <= 1:
         raise ValueError("Expected memory_fraction in (0, 1]")
     backend = {"vllm": _vllm, "sglang": _sglang}[engine]
     with TemporaryDirectory(prefix="xserve-") as directory:
         path = Path(directory)
-        tok, cfg = prepare(checkpoint, path)
+        tok, cfg = prepare(checkpoint, path, normalization=normalization)
         table = slots(path / "positions.bin", cfg.vocab_size)
         with backend(path, cfg, memory_fraction) as stream:
             yield Session(tok, cfg, table, stream)

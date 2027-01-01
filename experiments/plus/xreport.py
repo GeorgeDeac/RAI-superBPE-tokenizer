@@ -288,6 +288,18 @@ def files(*, include_root=True):
     change = scores["learned"]["vs_B"]["all"]
     lo, hi = change["paired_windows_ci95"]
     paired = read(ROOT / "reports/parallel/summary.json")["corpora"]["flores"]["models"]
+    if raw["protocol"].get("normalization") != "romanian":
+        raise ValueError("Use the Romanian primary evaluation for both X and B")
+    spelling = []
+    for key, label in labels.items():
+        row = encoding(coverage, key)["parallel"]["flores"]
+        study = paired[{"B": DEFAULT, "X": "x-fixed"}.get(key, f"x-{key}")]
+        if any(row[s]["positions"] != study[s]["tokens"] for s in ("ro", "en")):
+            raise ValueError(f"Different FLORES counts for {key}")
+        spelling.append([label, *[f"{row[s]['positions']:,}" for s in ("ro", "en")],
+                         *[f"{row[s]['literal']['positions']:,}" for s in ("ro", "en")]])
+    spelling = table(["Model", "Default RO", "Default EN", "Literal RO", "Literal EN"], spelling)
+    cache = {kind: read(MIXED / f"cache-{kind}.json") for kind in ("serial", "parallel")}
     summary = quick(coverage, groups, labels, normalized=paired)
     text_scores = "\n\n".join(f"### [{title}]({key}.json)\n\n{domains(groups[key], labels)}"
                               for key, title in UNICODE_SUITES.items())
@@ -316,6 +328,14 @@ All 30 decoders were trained from scratch with **96,512** base IDs. We kept the 
 
 ![Positions by domain](savings.svg)
 
+## What changes with original spelling
+
+On the same 2,009 [FLORES pairs](../../parallel/README.md), NFC and Romanian cedilla conversion affect one sentence per side. Literal mode preserves the source and costs two more positions in Romanian and four in English. The modes agree on WMT16 and the public Romanian documents.
+
+{spelling}
+
+The [checkpoint replay](../replay.json) verified the original training and evaluation inputs for X. All 30 mixed-domain and eight Romanian-only checkpoints reproduced every recorded BPB value with the default normalizer. [Replay instructions](../../../docs/x-training.md#checking-existing-checkpoints)
+
 ## Training budgets and loss
 
 Small models use four layers of width 256 and large models use twelve layers of width 640. Each uses tied input and output weights. X adds 17,442 or 43,554 parameters respectively. The equal-byte runs see 1,556,480 bytes with 65% Romanian, 20% English, 10% code and 5% maths. The equal-target run shortens each window to match the number of predictions. Padded positions count decoder slots, including padding. Additional field predictions still cost compute.
@@ -333,6 +353,8 @@ Scores include all four fields for X. We pool by UTF-8 bytes over 448 held-out w
 {cpu_timings(coverage, labels)}
 
 Medians over three full passes on Romanian text. Prefix reuse covers 14,633 continuations. Adaptive and parallel use the same tokenizer. The [eight-domain benchmark](../../experiments.md#cpu-and-cache-behavior) uses a separate sample and implementations.
+
+On one CPU thread with the default normalization, cached decoding reproduced all 32 generated positions for each small model tested. It ran **{cache['serial']['speedup']:.2f}×** as fast for [fixed X](cache-serial.json) and **{cache['parallel']['speedup']:.2f}×** for [X parallel](cache-parallel.json) as recomputing the full prefix.
 
 ## Decoding and small task probes
 

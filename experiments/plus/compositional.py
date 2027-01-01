@@ -51,7 +51,8 @@ class Position(NamedTuple):
 class CompositionalTokenizer:
     """Pack only whole B spans. Decode with no offset map, lexicon fit or side text."""
 
-    def __init__(self, base_name=DEFAULT, *, backend="portable"):
+    def __init__(self, base_name=DEFAULT, *, backend="portable", normalization="romanian"):
+        self.normalization = normalization
         self.base_name = resolve_base(base_name)
         self.b = self._load_base(backend)
         resolve_base(self.base_name, self.b.get_vocab_size())
@@ -78,7 +79,12 @@ class CompositionalTokenizer:
             self.allowed[i] = (lexical and len(s) >= 4, lexical, s[-1].isalnum())
 
     def _load_base(self, backend):
-        return load(self.base_name, backend=backend)
+        return load(self.base_name, backend=backend, normalization=self.normalization)
+
+    def normalize(self, text):
+        """Return the exact text represented by this codec, using the frozen B policy."""
+        normalizer = self.b.base.normalizer
+        return text if normalizer is None else normalizer.normalize_str(text)
 
     def _factor(self, surface):
         word = surface.removeprefix(" ")
@@ -127,10 +133,25 @@ class CompositionalTokenizer:
             i = j
 
     def encode_batch(self, texts):
-        # B's normalized=True path skips normalizing the input, preserving even
-        # decomposed text and legacy cedillas byte for byte.
-        rows = self.b.raw_batch(texts, normalized=True)
+        rows = self.b.raw_batch(texts)
         return [[pos for pos, _ in self.spans(ids)] for ids in rows]
+
+    def encode_batch_with_offsets(self, texts):
+        """Project each X span onto original character offsets from its B pieces."""
+        out = []
+        # User content never opts into control recognition, in either spelling mode.
+        for base in self.b.encode_batch(texts, literal=True):
+            offsets, start = base.offsets, 0
+            row, spans = [], []
+            for pos, end in self.spans(base.ids):
+                row.append(pos)
+                spans.append((offsets[start][0], offsets[end - 1][1]))
+                start = end
+            out.append((row, spans))
+        return out
+
+    def encode_with_offsets(self, text):
+        return self.encode_batch_with_offsets([text])[0]
 
     def encode(self, text):
         return self.encode_batch([text])[0]
@@ -243,7 +264,7 @@ def _x_batches(tok, samples, protocol, device):
     for domain, texts in samples.items():
         group = groups[domain] = []
         for i in range(0, len(texts), protocol.batch_size):
-            docs = texts[i:i+protocol.batch_size]
+            docs = [tok.normalize(text) for text in texts[i:i+protocol.batch_size]]
             rows = tok.encode_batch(docs)
             if any(not row or tok.decode(row) != doc for row, doc in zip(rows, docs, strict=True)):
                 raise ValueError(f"{domain} failed to round-trip")

@@ -43,11 +43,11 @@ def engine_weights(net):
     return weights
 
 
-def prepare(checkpoint, directory):
+def prepare(checkpoint, directory, *, normalization="romanian"):
     """Write a private, ephemeral engine model. The source checkpoint stays immutable."""
     from ..xmodel import XModel, load_checkpoint
 
-    net, tok = load_checkpoint(Path(checkpoint), device="cpu")
+    net, tok = load_checkpoint(Path(checkpoint), device="cpu", normalization=normalization)
     if not isinstance(net, XModel):
         raise ValueError("Expected a structured X checkpoint")
     cfg = net.cfg
@@ -63,7 +63,7 @@ def prepare(checkpoint, directory):
         rope_parameters={"rope_type": "default", "rope_theta": cfg.rope_theta},
         tie_word_embeddings=True, attention_bias=False, bos_token_id=0, eos_token_id=None,
         x_model=asdict(cfg), x_base_name=tok.base_name, x_tokenizer=tok.spec, x_parallel=net.parallel,
-        x_slots=str(directory / "positions.bin"),
+        x_normalization=tok.normalization, x_slots=str(directory / "positions.bin"),
     )
     (directory / "config.json").write_text(json.dumps(config), encoding="utf-8")
     save_file(engine_weights(net), str(directory / "model.safetensors"), metadata={"format": "pt"})
@@ -82,7 +82,8 @@ def attach_heads(model):
     cfg = ModelConfig(**config.x_model)
     base_name = resolve_base(getattr(config, "x_base_name", None), cfg.vocab_size)
     resolve_base(base_name, config.vocab_size)
-    tok = XTokenizer(config.x_tokenizer, base_name=base_name)
+    tok = XTokenizer(config.x_tokenizer, base_name=base_name,
+                     normalization=getattr(config, "x_normalization", "romanian"))
     # Omit the decoder. Qwen3 owns its layers, final norm and embedding table.
     x = XModel(replace(cfg, n_layer=0), tok, parallel=config.x_parallel)
     del x.norm_f

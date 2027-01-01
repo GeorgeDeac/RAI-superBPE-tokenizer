@@ -18,8 +18,25 @@ models because their input measurements are identical.
 All four configurations use B Unicode. The learned suffixes and adaptive
 routing policy come from the original 96k experiments and were reused without
 refitting. The [96k coverage archive](../reports/x2/coverage.json) retains the
-earlier results. To load that tokenizer explicitly, import `B96` from
-`rai_superbpe` and use `XTokenizer(spec, base_name=B96)`.
+earlier results. To reproduce the original tokenizer and its spelling policy,
+import `B96` from `rai_superbpe` and use
+`XTokenizer(spec, base_name=B96, normalization="literal")`.
+
+**B and X now apply Romanian normalization by default.** They compose Unicode
+to NFC and convert legacy cedillas to comma-below letters (`ş → ș`, `ţ → ț`,
+including uppercase). Use `normalization="literal"` to preserve the input bytes
+for source code, historical spellings or Unicode diagnostics. Both modes use
+the same vocabulary, packing rules and checkpoints.
+
+```python
+from experiments.plus.xcodec import XTokenizer
+
+text = "Ştiinţa"
+default = XTokenizer()
+literal = XTokenizer(normalization="literal")
+assert default.decode(default.encode(text)) == "Știința"
+assert literal.decode(literal.encode(text)) == text
+```
 
 ## Position counts
 
@@ -47,19 +64,23 @@ Adaptive used 8,638 more public positions than learned. It needed a
 nonzero modifier at 177,296 positions (8.66%). Learned used modifiers
 at 484,561 positions (23.78%) and fixed X at 346,388 positions (16.85%).
 
+Only one maths document changed under normalization. Its literal spelling
+added ten positions for each encoder. All other document sets in the table
+had identical ordered encodings in both modes.
+
 ### Portable CPU speed
 
-The three timed passes covered the same normalized public documents for each
-encoding. The rates below use median wall time on a shared host. They describe
-the portable Python implementation and include the cost of producing or
-decoding all four fields for X.
+The three timed passes covered the same public documents for each encoder,
+including the default normalization step. The rates below use median wall
+time on a shared host. They describe the portable Python implementation
+and include the cost of producing or decoding all four fields for X.
 
 | Encoding | Encode MB/s | Decode MB/s |
 | --- | ---: | ---: |
-| SuperBPE B Unicode | 2.222 | 17.653 |
-| SuperBPE+ X | 0.617 | 4.683 |
-| SuperBPE+ X learned | 0.809 | 4.610 |
-| SuperBPE+ X adaptive / parallel | 0.691 | 6.217 |
+| SuperBPE B Unicode | 1.823 | 16.017 |
+| SuperBPE+ X | 0.534 | 4.219 |
+| SuperBPE+ X learned | 0.629 | 3.954 |
+| SuperBPE+ X adaptive / parallel | 0.528 | 5.190 |
 
 ### Prefix stability and linguistic probes
 
@@ -79,21 +100,31 @@ digit groups. All normalized and literal round trips passed.
 
 ### Parallel text
 
-Each pair of counts below gives Romanian followed by English. The same
-FLORES sentences occur in both columns. One sentence per language changes
-under normalization in each view. For example, the normalized B counts
-on stripped FLORES are 47,976 and 45,998.
+Each pair gives Romanian followed by English under **default Romanian
+normalization**. Both FLORES columns use the same sentences. “Raw” retains
+outer whitespace and “stripped” removes it. Both use the same spelling policy.
 
 | Encoding | FLORES stripped | RO/EN gap | FLORES raw | WMT16 | WMT16 gap |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE B Unicode | 47,978 / 46,002 | +4.30% | 48,069 / 46,002 | 43,938 / 44,980 | −2.32% |
-| SuperBPE+ X | 43,582 / 42,556 | +2.41% | 43,673 / 42,556 | 40,468 / 41,830 | −3.26% |
-| SuperBPE+ X learned | 43,207 / 42,010 | +2.85% | 43,298 / 42,010 | 40,132 / 41,354 | −2.95% |
-| SuperBPE+ X adaptive / parallel | 43,302 / 42,110 | +2.83% | 43,393 / 42,110 | 40,225 / 41,450 | −2.96% |
+| SuperBPE B Unicode | 47,976 / 45,998 | +4.30% | 48,067 / 45,998 | 43,938 / 44,980 | −2.32% |
+| SuperBPE+ X | 43,580 / 42,552 | +2.42% | 43,671 / 42,552 | 40,468 / 41,830 | −3.26% |
+| SuperBPE+ X learned | 43,205 / 42,006 | +2.85% | 43,296 / 42,006 | 40,132 / 41,354 | −2.95% |
+| SuperBPE+ X adaptive / parallel | 43,300 / 42,106 | +2.84% | 43,391 / 42,106 | 40,225 / 41,450 | −2.96% |
 
 Learned shortened both sides of stripped FLORES relative to fixed X. The
 English side lost more positions (546) than Romanian (375), increasing
 the relative gap despite shorter Romanian sequences.
+
+The **literal control** changes one sentence per language on each FLORES
+view, adding two positions in Romanian and four in English for each encoder.
+WMT16 gives identical ordered encodings in both modes.
+
+| Encoding | Literal FLORES stripped | RO/EN gap | Literal FLORES raw |
+| --- | ---: | ---: | ---: |
+| SuperBPE B Unicode | 47,978 / 46,002 | +4.30% | 48,069 / 46,002 |
+| SuperBPE+ X | 43,582 / 42,556 | +2.41% | 43,673 / 42,556 |
+| SuperBPE+ X learned | 43,207 / 42,010 | +2.85% | 43,298 / 42,010 |
+| SuperBPE+ X adaptive / parallel | 43,302 / 42,110 | +2.83% | 43,393 / 42,110 |
 
 ## Reproduce the run
 
@@ -124,13 +155,15 @@ nor the renderer needs the held-out files or translation archives.
 
 ## Measurement details
 
-- **Matched views.** Domains use the benchmark's NFC and Romanian cedilla
-  normalization. `literal` preserves the JSONL strings. RAI108 joins the
-  passage and question with one newline. Its plain view removes Romanian
-  diacritics after normalization. Identical views reuse the same audited
-  encodings. Each different view gets a complete pass. All four encoders
-  receive exactly the same bytes within each view, without BOS, EOS or
-  automatic control recognition.
+- **Matched views.** Each domain and language gets two complete passes over
+  the same source strings. Each encoder applies its own default normalization
+  on the first pass. The evaluator checks the decoded bytes against
+  `rai_superbpe.normalize` independently. The second pass uses
+  `normalization="literal"` and checks against the source bytes. The evaluator
+  also compares ordered ID hashes whenever the two views are identical.
+  RAI108 joins the passage and question with one newline. Its plain view
+  removes Romanian diacritics after normalization. Both passes disable
+  BOS, EOS and automatic control recognition.
 - **Flat controls.** The evaluator verifies the B Unicode manifest and its
   shared B files, the corpus hashes, all saved public, RAI108 and parallel
   lengths, and the ordered public ID hashes. For the four extra domains it
@@ -146,17 +179,21 @@ nor the renderer needs the held-out files or translation archives.
   uses the same document draws for both encodings.
 - **Parallel inputs.** `flores` strips outer whitespace in FLORES-200 dev and
   devtest. `raw` retains it for those same 2,009 pairs. WMT16 includes all
-  1,999 pairs. Primary counts preserve literal Unicode, with a `normalized`
-  alternative on each side. The [parallel benchmark](parallel.md) compares X
-  with normalized B, so the two reports can differ on B. The gap is 100 ×
-  (RO length / EN length − 1). Intervals use 10,000 paired article resamples
+  1,999 pairs. Schema 2 uses the same default normalization as the
+  [parallel benchmark](parallel.md). Earlier reports put literal counts first.
+  Each side now stores its byte-preserving counts and hashes under `literal`.
+  The pair's own `literal` object records its gap and comparisons with literal
+  B and X. The gap is 100 × (RO length / EN length − 1).
+  Intervals use 10,000 paired article resamples
   with seed 42. Parallel comparison arrays hold the estimate and both 95%
   limits in that order.
 - **G2 and UD.** The [linguistic probes](linguistic.md) retain their original
   field names. For structured variants, `tokens` counts positions,
   `vocab_size` counts base IDs, and first-ID sharing compares the entire
-  tuple. The evaluator maps each tuple to the first and last B character
-  offsets it covers, preserving repeated offsets for UTF-8 fragments.
+  tuple. G2 passes the original strings to `encode` and `encode_with_offsets`.
+  UD uses the corresponding batch methods. The evaluator compares IDs across
+  both APIs and independently checks the reported character offsets against
+  the outer B spans, preserving repeated offsets for UTF-8 fragments.
   `literal_changes` lists replacements for metrics that differ when running
   the same probes on literal text. A distance of 64 already falls outside
   a 64-position window.

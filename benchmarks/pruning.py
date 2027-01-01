@@ -88,6 +88,7 @@ def x_curve(tok, texts, grid):
     if tok.base_name != B96:
         raise ValueError("The matched sweep requires the 96k B merge prefix")
     rules = rai_rules(tok.b)
+    texts = [tok.normalize(text) for text in texts]
     rows = tok.b.raw_batch(texts, normalized=True)
     expected = [prefix_lengths(ids, rules, grid) for ids in rows]
     view = copy(tok)

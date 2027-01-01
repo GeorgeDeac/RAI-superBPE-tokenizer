@@ -19,6 +19,12 @@ def models():
     return {"B": x.b, "X": x}
 
 
+@pytest.fixture(scope="module")
+def literal_models():
+    x = ev.xcodec.XTokenizer(normalization="literal")
+    return {"B": x.b, "X": x}
+
+
 def test_default_and_historical_x_bases_are_distinct(models, monkeypatch):
     current = models["X"]
     legacy = ev.xcodec.XTokenizer(base_name=B96)
@@ -50,20 +56,31 @@ def test_project_requires_exact_whole_spans_and_handles_byte_fragments():
         ev.project(tok, [128], ids)
 
 
-def test_both_views_preserve_literal_controls_and_detect_archive_drift(models):
+def test_both_views_preserve_literal_controls_and_detect_archive_drift(models, literal_models, monkeypatch):
     docs = ["Ştiinţă a\u0306", "Cărților! 💡", ev.SPECIAL_TOKENS[0]]
     expected = list(map(len, models["B"].raw_batch(docs)))
-    rows, lengths = ev.both_views(models, docs, expected)
-    raw, literal_lengths = ev.both_views(models, docs, expected, literal_first=True)
+    seen = []
+    default_batch = models["X"].encode_batch
+
+    def observe(texts):
+        seen.append(texts)
+        return default_batch(texts)
+
+    monkeypatch.setattr(models["X"], "encode_batch", observe)
+    rows, lengths, literal_lengths = ev.both_views(models, literal_models, docs, expected)
+    assert seen == [docs]
     for name, row in rows.items():
         assert row["changed_by_normalization"] == 1
         assert row["positions"] == sum(lengths[name])
         assert row["literal"]["positions"] == sum(literal_lengths[name])
-        assert raw[name]["ids_sha256"] == row["literal"]["ids_sha256"] != row["ids_sha256"]
-        assert raw[name]["normalized"]["ids_sha256"] == row["ids_sha256"]
+        assert row["literal"]["ids_sha256"] != row["ids_sha256"]
+        assert row["utf8_bytes"] == sum(len(normalize(t).encode()) for t in docs)
+        assert row["literal"]["utf8_bytes"] == sum(len(t.encode()) for t in docs)
         assert row["round_trip_failures"] == row["literal"]["round_trip_failures"] == 0
     with pytest.raises(ValueError, match="archive"):
-        ev.both_views(models, docs, [expected[0]+1, expected[1]-1, expected[2]])
+        ev.both_views(models, literal_models, docs, [expected[0]+1, expected[1]-1, expected[2]])
+    with pytest.raises(ValueError, match="literal normalization"):
+        ev.both_views(models, models, docs, expected)
     assert docs[1] not in json.dumps(rows, ensure_ascii=False)
 
 
@@ -86,7 +103,7 @@ def test_heldout_digest_checks_document_order(models, monkeypatch, tmp_path):
         ev.evaluate.heldout_counts(DEFAULT, tok, {domain: texts[::-1]})
 
 
-def test_offsets_cover_complete_form_and_original_character_boundaries(models):
+def test_offsets_cover_complete_form_and_original_character_boundaries(models, literal_models):
     x = models["X"]
     text = "Cărților! 💡"
     view = ev.OffsetView(x)
@@ -94,13 +111,47 @@ def test_offsets_cover_complete_form_and_original_character_boundaries(models):
     assert encoded.offsets[0] == (0, len("Cărților!"))
     assert ev.g2.span_ids(encoded, 0, len("Cărților")) == encoded.ids[:1]
     assert encoded.offsets[-1][1] == len(text)
-    legacy = "S\u0327tiinţă"
-    raw = ev.OffsetView(x, literal=True).encode(legacy)
-    assert x.decode(raw.ids) == legacy
-    assert x.decode(view.encode(legacy).ids) == normalize(legacy)
+    legacy = "S\u0327tiinţă și cărți"
+    raw = ev.OffsetView(literal_models["X"]).encode(legacy)
+    assert literal_models["X"].decode(raw.ids) == legacy
+    default = view.encode(legacy)
+    assert x.decode(default.ids) == normalize(legacy)
+    assert default.offsets[-1][1] == raw.offsets[-1][1] == len(legacy)
+    assert default.ids == x.encode(normalize(legacy)) != raw.ids
     assert view.inputs == 2 and view.changed == 1
     with pytest.raises(ValueError, match="Content-only"):
         view.encode(text, add_special_tokens=True)
+
+
+def test_offset_probes_check_real_scalar_and_batch_results(models, monkeypatch):
+    tok = models["X"]
+    text = "Ştiinţa şi a\u0306!"
+    view = ev.OffsetView(tok)
+    monkeypatch.setattr(tok, "encode_with_offsets", lambda raw: (tok.encode(raw), []))
+    with pytest.raises(ValueError, match="offsets differ"):
+        view.encode(text)
+    monkeypatch.setattr(tok, "encode_batch_with_offsets", lambda texts: [([], []) for t in texts])
+    with pytest.raises(ValueError, match="IDs differ"):
+        view.encode_batch([text])
+
+
+def test_g2_spelling_probes_use_default_and_literal_apis(models, literal_models, monkeypatch):
+    probes = ev.g2.load_probes()
+    tok = models["X"]
+    seen = []
+    encode = tok.encode
+
+    def observe(text):
+        seen.append(text)
+        return encode(text)
+
+    monkeypatch.setattr(tok, "encode", observe)
+    default = ev.g2.evaluate(ev.OffsetView(tok), probes)
+    literal = ev.g2.evaluate(ev.OffsetView(literal_models["X"]), probes)
+    assert any(t != normalize(t) for t in seen)
+    for key in ("cedilla_exact_id_match_pct", "nfd_exact_id_match_pct"):
+        assert default[key] == 100
+        assert literal[key] == 0
 
 
 def test_stability_counts_changed_modifiers_even_with_the_same_base(models):
@@ -140,7 +191,39 @@ def test_live_x_inputs_match_independent_measurements():
             assert row["domains"][domain]["ids_sha256"] == data["ids_sha256"]
         for key, sides in measurements.items():
             for side, data in sides.items():
-                assert row["parallel"][key][side]["positions"] == sum(data["counts"])
+                measured = row["parallel"][key][side]
+                assert measured["positions"] == sum(data["counts"])
+                assert measured["changed_by_normalization"] == data["changed"]
+
+
+@pytest.mark.parametrize("key", ["flores", "raw", "wmt"])
+def test_parallel_comparisons_pair_the_same_spelling_mode(key):
+    models = read(ev.DEST / "coverage.json")["models"]
+    sides = {name: m["parallel"][key] for name, m in models.items()}
+    for row in sides.values():
+        assert row["ro"]["inputs"] == row["en"]["inputs"] == (1999 if key == "wmt" else 2009)
+        for lang in ("ro", "en"):
+            default = row[lang]
+            literal = default["literal"]
+            assert default["round_trip_failures"] == literal["round_trip_failures"] == 0
+            assert (default["ids_sha256"] == literal["ids_sha256"]) == (key == "wmt")
+            extra = 0 if key == "wmt" else (2 if lang == "ro" else 4)
+            assert literal["positions"] == default["positions"] + extra
+    for mode in ("romanian", "literal"):
+        def view(record):
+            return record if mode == "romanian" else record["literal"]
+
+        for row in sides.values():
+            ro, en = [view(row[s])["positions"] for s in ("ro", "en")]
+            gap = 100 * (ro / en - 1)
+            stats = view(row)
+            assert stats["gap_pct"] == pytest.approx(gap, abs=1e-6)
+            assert stats["gap_ci95"][0] <= gap <= stats["gap_ci95"][1]
+            for lang, count in (("ro", ro), ("en", en)):
+                for ref in ("B", "X"):
+                    control = view(sides[ref][lang])["positions"]
+                    saved = 100 * (1 - count / control)
+                    assert stats["vs_" + ref][lang][0] == pytest.approx(saved, abs=1e-6)
 
 
 def test_summary_matches_control_archives_and_documents_all_views():
@@ -148,7 +231,8 @@ def test_summary_matches_control_archives_and_documents_all_views():
     models = report["models"]
     assert set(models) == {"B", "X", "learned", "adaptive"}
     pins, base = ev.reference()
-    assert report["tokenizer"] == DEFAULT
+    assert report["tokenizer"] == DEFAULT and report["schema"] == 2
+    assert report["protocol"]["normalization"] == "romanian"
     assert report["inputs"] == pins
     ev.check_diagnostics(models["B"], base)
     assert report["environment"]["rayon_threads"] <= 3
@@ -173,7 +257,7 @@ def test_summary_matches_control_archives_and_documents_all_views():
     for key in ("flores", "raw", "wmt"):
         for side in ("ro", "en"):
             row = models["B"]["parallel"][key][side]
-            assert row["normalized"]["positions"] == sum(archived[key][side]["counts"])
+            assert row["positions"] == sum(archived[key][side]["counts"])
             assert row["changed_by_normalization"] == archived[key][side]["changed"]
     for name, model in models.items():
         total, domains = model["public"], model["domains"]
@@ -183,6 +267,9 @@ def test_summary_matches_control_archives_and_documents_all_views():
         for d, row in domains.items():
             assert row["inputs"] == sizes[d]
             assert row["round_trip_failures"] == row["literal"]["round_trip_failures"] == 0
+            assert row["changed_by_normalization"] == int(d == "maths")
+            assert (row["literal"]["ids_sha256"] != row["ids_sha256"]) == (d == "maths")
+            assert row["literal"]["positions"] == row["positions"] + (10 if d == "maths" else 0)
             for ref in ("B", "X"):
                 paired = row["vs_" + ref]
                 assert sum(paired[k] for k in ("shorter", "same", "longer")) == row["inputs"]
@@ -190,14 +277,10 @@ def test_summary_matches_control_archives_and_documents_all_views():
                 assert paired["savings_pct"] == pytest.approx(100 * (1 - row["positions"] / ref_size))
             if name != "B":
                 assert row["vs_B"]["longer"] == 0 and row["modified"] <= row["positions"]
-        for key, row in model["parallel"].items():
-            assert row["ro"]["inputs"] == row["en"]["inputs"] == (1999 if key == "wmt" else 2009)
-            gap = 100 * (row["ro"]["positions"] / row["en"]["positions"] - 1)
-            assert row["gap_pct"] == pytest.approx(gap, abs=1e-6)
-            for lang in ("ro", "en"):
-                assert row[lang]["round_trip_failures"] == row[lang]["normalized"]["round_trip_failures"] == 0
         assert model["syntax"]["vocab_size"] == model["g2"]["vocab_size"] == 96_512
         assert model["syntax"]["inputs"] == 9524 and model["syntax"]["overall"]["count"] == 208940
+        assert model["syntax"]["changed_by_normalization"] == 1
+        assert model["syntax"]["literal_changes"] == {"tokens": model["syntax"]["tokens"] + 2}
         assert model["g2"]["overall"]["words"] == 704
         assert model["numbers"]["triples"] == model["numbers"]["isolated"] == 1000
         assert model["numbers"]["digit_grouping_changes"] == 0

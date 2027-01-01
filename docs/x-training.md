@@ -30,6 +30,16 @@ The [parent sample](training-data.md#65-romanian) has 515,238 documents. Its mix
 
 [Preparation](../experiments/plus/xdata.py) checks the source sample against the [65% Romanian sample manifest](../reports/context/quota.json) and verifies evaluation hashes. It applies NFC and Romanian cedilla normalization and selects folds in file order within each source. It rejects duplicate normalized documents and exact document matches to held-out inputs. A seeded draw (127) takes one valid UTF-8 window of 379–381 bytes per accepted decoder document. Duplicate training windows and exact held-out window matches are excluded. This does not detect every repeated substring, near duplicate or prior exposure during B vocabulary training. See the [fold digests, suffix counts and policies](../reports/x2/data.json). The raw sample, external evaluation files and private training windows are excluded from Git.
 
+## Checking existing checkpoints
+
+The original training folds already used Romanian normalization. The [replay](../reports/structured/replay.json) checked the B IDs that feed X in both modes on every training and evaluation window, including plain-text controls. No IDs changed. We reloaded and scored all **30 mixed-domain and 8 Romanian-only checkpoints** on the RTX 3090. Every domain and pooled BPB value matched the training archive exactly. The trained weights, vocabulary and historical training digests are unchanged. This check covers the recorded folds. New text with cedillas or decomposed accents can produce different IDs.
+
+Run this after the training commands below with the same recovered inputs. Put the Romanian-only proxy outputs under `out/x-unicode/x-proxy`.
+
+```sh
+python -m experiments.plus.xrescore --source out/x-unicode --train data/local/train.jsonl --extra data/local/eval --output out/replay.json
+```
+
 ## Decoder and loss
 
 Both sizes use causal grouped-query attention, rotary positions, QK normalization, tied input/output weights, a 384-position limit and no dropout. The 4-layer decoder has width 256, four query heads and two KV heads. The 12-layer decoder has width 640, ten query heads and five KV heads. X adds 17,442 or 43,554 parameters for field embeddings and classification heads.

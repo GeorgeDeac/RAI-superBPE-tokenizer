@@ -4,15 +4,15 @@
 
 How many input positions do translations of the same sentence take? The paired tests encode each side separately, without a template or added control tokens. The default **SuperBPE B Unicode · 65% Romanian · digits + hyphens** has 96,512 entries. Its single-stage parent **BPE 96k · 65% Romanian · digits + hyphens** has 96,000.
 
-A flat token occupies one position. [SuperBPE+ X](../../docs/plus-x.md) packs a B Unicode ID and three modifiers into one structured position. X uses fixed endings, X learned uses learned endings and X adaptive adds a fallback policy. X parallel changes the prediction head and shares X adaptive’s encoding. We compare 67 flat tokenizers and 4 X configurations. X has no assumed token price.
+A flat token occupies one position. [SuperBPE+ X](../../docs/x-training.md) packs a B Unicode ID and three modifiers into one structured position. X uses fixed endings, X learned uses learned endings and X adaptive adds a fallback policy. X parallel changes the prediction head and shares X adaptive’s encoding. We compare 67 flat tokenizers and 4 X configurations. X has no assumed token price.
 
 | Corpus | Configuration | RO | EN | RO vs EN | Saved vs parent · RO | Saved vs parent · EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | FLORES-200 | SuperBPE B Unicode | 47,976 | 45,998 | +4.30% | 18.71% [18.32, 19.10] | 14.93% [14.52, 15.33] |
-| FLORES-200 | SuperBPE+ X | 43,582 | 42,556 | +2.41% | 26.15% [25.78, 26.52] | 21.30% [20.89, 21.70] |
-| FLORES-200 | SuperBPE+ X learned | 43,207 | 42,010 | +2.85% | 26.79% [26.42, 27.15] | 22.31% [21.91, 22.70] |
-| FLORES-200 | SuperBPE+ X adaptive | 43,302 | 42,110 | +2.83% | 26.63% [26.25, 26.99] | 22.12% [21.73, 22.51] |
-| FLORES-200 | SuperBPE+ X parallel | 43,302 | 42,110 | +2.83% | 26.63% [26.25, 26.99] | 22.12% [21.73, 22.51] |
+| FLORES-200 | SuperBPE+ X | 43,580 | 42,552 | +2.42% | 26.16% [25.79, 26.52] | 21.31% [20.90, 21.70] |
+| FLORES-200 | SuperBPE+ X learned | 43,205 | 42,006 | +2.85% | 26.79% [26.42, 27.15] | 22.32% [21.91, 22.71] |
+| FLORES-200 | SuperBPE+ X adaptive | 43,300 | 42,106 | +2.84% | 26.63% [26.26, 26.99] | 22.13% [21.73, 22.52] |
+| FLORES-200 | SuperBPE+ X parallel | 43,300 | 42,106 | +2.84% | 26.63% [26.26, 26.99] | 22.13% [21.73, 22.52] |
 | WMT16 news | SuperBPE B Unicode | 43,938 | 44,980 | -2.32% | 18.72% [18.25, 19.19] | 15.11% [14.42, 15.82] |
 | WMT16 news | SuperBPE+ X | 40,468 | 41,830 | -3.26% | 25.14% [24.64, 25.62] | 21.06% [20.34, 21.78] |
 | WMT16 news | SuperBPE+ X learned | 40,132 | 41,354 | -2.95% | 25.76% [25.28, 26.23] | 21.95% [21.28, 22.63] |
@@ -44,7 +44,7 @@ Each **compression and fertility** table divides pooled Unicode characters by po
 
 ![X savings against B Unicode and B Unicode savings against other references](../figures/paired-savings.svg)
 
-**Fewer positions** measures `100 × (1 − candidate / reference)`. **More text** is the corresponding nominal capacity gain, `100 × (reference / candidate − 1)`. Negative values favor the reference. Both use pooled totals. Each X savings table uses B Unicode as the reference. Each B Unicode savings table uses it as the candidate. X keeps literal input bytes. B Unicode normalizes one sentence per side on FLORES and none on WMT16. The [X audit](../structured/coverage.json) also measures literal B Unicode.
+**Fewer positions** measures `100 × (1 − candidate / reference)`. **More text** is the corresponding nominal capacity gain, `100 × (reference / candidate − 1)`. Negative values favor the reference. Both use pooled totals. Each X savings table uses B Unicode as the reference. Each B Unicode savings table uses it as the candidate. B Unicode and X normalize one sentence per side on FLORES and none on WMT16. The [X audit](../structured/coverage.json) also measures both tokenizers in literal mode.
 
 ## FLORES-200
 
@@ -52,10 +52,10 @@ Each **compression and fertility** table divides pooled Unicode characters by po
 
 | Configuration | RO positions | EN positions | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE+ X learned | 43,207 | 42,010 | 21.507 | 20.911 | +2.85% [2.19, 3.53] | -8.68% | 0 / 0 | 0 / 0 |
-| SuperBPE+ X adaptive | 43,302 | 42,110 | 21.554 | 20.961 | +2.83% [2.17, 3.51] | -8.69% | 0 / 0 | 0 / 0 |
-| SuperBPE+ X parallel | 43,302 | 42,110 | 21.554 | 20.961 | +2.83% [2.17, 3.51] | -8.69% | 0 / 0 | 0 / 0 |
-| SuperBPE+ X | 43,582 | 42,556 | 21.693 | 21.183 | +2.41% [1.77, 3.08] | -9.06% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X learned | 43,205 | 42,006 | 21.506 | 20.909 | +2.85% [2.20, 3.53] | -8.67% | 1 / 1 | 0 / 0 |
+| SuperBPE+ X adaptive | 43,300 | 42,106 | 21.553 | 20.959 | +2.84% [2.18, 3.52] | -8.69% | 1 / 1 | 0 / 0 |
+| SuperBPE+ X parallel | 43,300 | 42,106 | 21.553 | 20.959 | +2.84% [2.18, 3.52] | -8.69% | 1 / 1 | 0 / 0 |
+| SuperBPE+ X | 43,580 | 42,552 | 21.692 | 21.181 | +2.42% [1.77, 3.08] | -9.06% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 47,055 | 47,620 | 23.422 | 23.703 | -1.19% [-1.78, -0.58] | -12.26% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 47,397 | 45,610 | 23.592 | 22.703 | +3.92% [3.28, 4.57] | -7.73% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47,617 | 47,862 | 23.702 | 23.824 | -0.51% [-1.09, 0.09] | -11.66% | 1 / 1 | 0 / 0 |
@@ -130,10 +130,10 @@ Each **compression and fertility** table divides pooled Unicode characters by po
 
 | Configuration | RO chars/position ↑ | EN chars/position ↑ | RO positions/word ↓ | EN positions/word ↓ |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE+ X learned | 6.703 | 6.121 | 0.930 | 0.980 |
-| SuperBPE+ X adaptive | 6.688 | 6.107 | 0.932 | 0.983 |
-| SuperBPE+ X parallel | 6.688 | 6.107 | 0.932 | 0.983 |
-| SuperBPE+ X | 6.645 | 6.043 | 0.938 | 0.993 |
+| SuperBPE+ X learned | 6.703 | 6.122 | 0.930 | 0.980 |
+| SuperBPE+ X adaptive | 6.689 | 6.107 | 0.932 | 0.983 |
+| SuperBPE+ X parallel | 6.689 | 6.107 | 0.932 | 0.983 |
+| SuperBPE+ X | 6.646 | 6.043 | 0.938 | 0.993 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 6.155 | 5.400 | 1.013 | 1.111 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 6.110 | 5.638 | 1.020 | 1.064 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 6.082 | 5.373 | 1.025 | 1.117 |
@@ -206,19 +206,19 @@ Each **compression and fertility** table divides pooled Unicode characters by po
 
 | Candidate | Fewer RO positions | Fewer EN positions | More RO text | More EN text |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE+ X | 9.16% [8.91, 9.40] | 7.48% [7.27, 7.69] | 10.08% [9.78, 10.38] | 8.09% [7.84, 8.34] |
-| SuperBPE+ X learned | 9.94% [9.67, 10.20] | 8.67% [8.43, 8.91] | 11.04% [10.71, 11.36] | 9.49% [9.20, 9.79] |
-| SuperBPE+ X adaptive | 9.74% [9.48, 10.01] | 8.45% [8.22, 8.69] | 10.79% [10.47, 11.12] | 9.23% [8.95, 9.52] |
-| SuperBPE+ X parallel | 9.74% [9.48, 10.01] | 8.45% [8.22, 8.69] | 10.79% [10.47, 11.12] | 9.23% [8.95, 9.52] |
+| SuperBPE+ X | 9.16% [8.92, 9.41] | 7.49% [7.28, 7.70] | 10.09% [9.79, 10.38] | 8.10% [7.85, 8.35] |
+| SuperBPE+ X learned | 9.94% [9.68, 10.21] | 8.68% [8.44, 8.92] | 11.04% [10.71, 11.37] | 9.50% [9.21, 9.80] |
+| SuperBPE+ X adaptive | 9.75% [9.48, 10.01] | 8.46% [8.23, 8.70] | 10.80% [10.47, 11.12] | 9.24% [8.96, 9.53] |
+| SuperBPE+ X parallel | 9.75% [9.48, 10.01] | 8.46% [8.23, 8.70] | 10.80% [10.47, 11.12] | 9.24% [8.96, 9.53] |
 
 ### SuperBPE B Unicode savings on FLORES-200
 
 | Reference | Fewer RO positions | Fewer EN positions | More RO text | More EN text |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE+ X learned | -11.04% [-11.36, -10.71] | -9.49% [-9.79, -9.20] | -9.94% [-10.20, -9.67] | -8.67% [-8.91, -8.43] |
-| SuperBPE+ X adaptive | -10.79% [-11.12, -10.47] | -9.23% [-9.52, -8.95] | -9.74% [-10.01, -9.48] | -8.45% [-8.69, -8.22] |
-| SuperBPE+ X parallel | -10.79% [-11.12, -10.47] | -9.23% [-9.52, -8.95] | -9.74% [-10.01, -9.48] | -8.45% [-8.69, -8.22] |
-| SuperBPE+ X | -10.08% [-10.38, -9.78] | -8.09% [-8.34, -7.84] | -9.16% [-9.40, -8.91] | -7.48% [-7.69, -7.27] |
+| SuperBPE+ X learned | -11.04% [-11.37, -10.71] | -9.50% [-9.80, -9.21] | -9.94% [-10.21, -9.68] | -8.68% [-8.92, -8.44] |
+| SuperBPE+ X adaptive | -10.80% [-11.12, -10.47] | -9.24% [-9.53, -8.96] | -9.75% [-10.01, -9.48] | -8.46% [-8.70, -8.23] |
+| SuperBPE+ X parallel | -10.80% [-11.12, -10.47] | -9.24% [-9.53, -8.96] | -9.75% [-10.01, -9.48] | -8.46% [-8.70, -8.23] |
+| SuperBPE+ X | -10.09% [-10.38, -9.79] | -8.10% [-8.35, -7.85] | -9.16% [-9.41, -8.92] | -7.49% [-7.70, -7.28] |
 | SuperBPE A · 70% Romanian · digits + hyphens | -1.96% [-2.21, -1.70] | 3.41% [3.16, 3.65] | -1.92% [-2.16, -1.68] | 3.53% [3.26, 3.79] |
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.22% [-1.44, -1.00] | -0.85% [-1.07, -0.64] | -1.21% [-1.42, -0.99] | -0.84% [-1.05, -0.63] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.75% [-0.90, -0.61] | 3.89% [3.69, 4.11] | -0.75% [-0.89, -0.60] | 4.05% [3.83, 4.29] |
@@ -532,10 +532,10 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 
 | Configuration | Dev · 997 | Devtest · 1,012 | RO source · 999 | EN source · 1,000 | FLORES untrimmed |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE+ X learned | +2.85% | +2.85% | -4.21% | -1.75% | +3.07% |
-| SuperBPE+ X adaptive | +2.84% | +2.82% | -4.20% | -1.76% | +3.05% |
-| SuperBPE+ X parallel | +2.84% | +2.82% | -4.20% | -1.76% | +3.05% |
-| SuperBPE+ X | +2.39% | +2.43% | -4.28% | -2.27% | +2.62% |
+| SuperBPE+ X learned | +2.85% | +2.86% | -4.21% | -1.75% | +3.07% |
+| SuperBPE+ X adaptive | +2.84% | +2.83% | -4.20% | -1.76% | +3.05% |
+| SuperBPE+ X parallel | +2.84% | +2.83% | -4.20% | -1.76% | +3.05% |
+| SuperBPE+ X | +2.39% | +2.44% | -4.28% | -2.27% | +2.63% |
 | SuperBPE A · 70% Romanian · digits + hyphens | -0.80% | -1.55% | -7.92% | -5.91% | -0.99% |
 | SuperBPE A · 65% Romanian · digits + hyphens | +4.25% | +3.60% | -3.83% | -1.76% | +4.12% |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.33% | -0.68% | -7.71% | -5.10% | -0.32% |
@@ -608,10 +608,10 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 
 | Configuration | RO positions | EN positions | RO mean | EN mean | RO vs EN [95%] | Per char | Changed RO / EN | Failed RO / EN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE+ X learned | 43,298 | 42,010 | 21.552 | 20.911 | +3.07% [2.41, 3.75] | -8.51% | 0 / 0 | 0 / 0 |
-| SuperBPE+ X adaptive | 43,393 | 42,110 | 21.599 | 20.961 | +3.05% [2.39, 3.73] | -8.53% | 0 / 0 | 0 / 0 |
-| SuperBPE+ X parallel | 43,393 | 42,110 | 21.599 | 20.961 | +3.05% [2.39, 3.73] | -8.53% | 0 / 0 | 0 / 0 |
-| SuperBPE+ X | 43,673 | 42,556 | 21.739 | 21.183 | +2.62% [1.98, 3.29] | -8.90% | 0 / 0 | 0 / 0 |
+| SuperBPE+ X learned | 43,296 | 42,006 | 21.551 | 20.909 | +3.07% [2.41, 3.75] | -8.51% | 1 / 1 | 0 / 0 |
+| SuperBPE+ X adaptive | 43,391 | 42,106 | 21.598 | 20.959 | +3.05% [2.40, 3.73] | -8.53% | 1 / 1 | 0 / 0 |
+| SuperBPE+ X parallel | 43,391 | 42,106 | 21.598 | 20.959 | +3.05% [2.40, 3.73] | -8.53% | 1 / 1 | 0 / 0 |
+| SuperBPE+ X | 43,671 | 42,552 | 21.738 | 21.181 | +2.63% [1.99, 3.30] | -8.90% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 47,147 | 47,620 | 23.468 | 23.703 | -0.99% [-1.59, -0.38] | -12.12% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 47,489 | 45,610 | 23.638 | 22.703 | +4.12% [3.49, 4.77] | -7.58% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47,708 | 47,862 | 23.747 | 23.824 | -0.32% [-0.90, 0.28] | -11.52% | 1 / 1 | 0 / 0 |
@@ -684,9 +684,9 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 
 | Configuration | RO chars/position ↑ | EN chars/position ↑ | RO positions/word ↓ | EN positions/word ↓ |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE+ X learned | 6.691 | 6.121 | 0.932 | 0.980 |
-| SuperBPE+ X adaptive | 6.676 | 6.107 | 0.934 | 0.983 |
-| SuperBPE+ X parallel | 6.676 | 6.107 | 0.934 | 0.983 |
+| SuperBPE+ X learned | 6.691 | 6.122 | 0.932 | 0.980 |
+| SuperBPE+ X adaptive | 6.677 | 6.107 | 0.934 | 0.983 |
+| SuperBPE+ X parallel | 6.677 | 6.107 | 0.934 | 0.983 |
 | SuperBPE+ X | 6.634 | 6.043 | 0.940 | 0.993 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 6.145 | 5.400 | 1.015 | 1.111 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 6.101 | 5.638 | 1.022 | 1.064 |

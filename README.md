@@ -9,23 +9,26 @@ SuperBPE first learns frequent byte sequences inside words and then learns merge
 ## What X costs in training and inference
 
 - **Model changes.** X needs modifier embeddings, prediction heads and a joint loss. The transformer processes one position at a time during generation. The X wrapper predicts and decodes the extra fields. An ordinary flat model cannot interpret packed IDs.
-- **Speed.** On the same [1.94 MB CPU batch](reports/experiments.md#cpu-and-cache-behavior), X learned encoded 0.99 MB/s and B Unicode encoded 4.19 MB/s. Shorter sequences alone do not guarantee lower latency. [Decoder measurements](reports/structured/mixed/README.md#decoding-and-small-task-probes)
-- **Compatibility.** New checkpoints use 96,512 base rows. The [older 96k checkpoints](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bee8fbe9ea669d5565f4d86867dffacbac5e0d9c) keep their own packing rules. Always pair the model and tokenizer from the same revision. Rebuild cached prompts and training IDs when switching. X preserves literal input, including cedillas. Our comparisons apply the same Romanian normalization to both inputs.
+- **Speed.** On the same [1.94 MB CPU batch](reports/experiments.md#cpu-and-cache-behavior), X learned encoded 1.02 MB/s and B Unicode encoded 3.81 MB/s. These timings include other work on the same machine. Shorter sequences alone do not guarantee lower latency. [Decoder measurements](reports/structured/mixed/README.md#decoding-and-small-task-probes)
+- **Compatibility.** New checkpoints use 96,512 base rows. The [older 96k checkpoints](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bee8fbe9ea669d5565f4d86867dffacbac5e0d9c) keep their own packing rules. Always pair the model and tokenizer from the same revision. Rebuild cached prompts and training IDs when switching. X and B Unicode now apply the same Romanian spelling rules automatically.
 - **Integration.** Use the [X Transformers adapter](docs/x-hf.md), [streaming API](docs/x-stream.md) or [specialized serving adapters](docs/x-serving.md). For an existing flat model, choose its trained tokenizer. The [standard package](#quick-start) still returns one ID per token and defaults to B Unicode.
+
+**Input spelling.** By default, `Ştiinţă` and `Știință` encode identically. The tokenizer composes Unicode accents and converts legacy Romanian cedillas to commas below. It leaves missing diacritics and historical spellings such as `sînt` alone. Use `normalization="literal"` to recover the exact source text, including decomposed characters. Keep the same setting during training and inference. [Offsets, streaming and saved tokenizers](docs/x-hf.md#input-spelling) · [Checkpoint replay](docs/x-training.md#checking-existing-checkpoints)
 
 ## Load X from Hugging Face
 
-The experimental branch root provides **X learned, 117.9M parameters, seed 42**. These short training runs are for research. The example uses Transformers 5.27.1, PyTorch and the Python implementation hosted with the checkpoint. Review the [pinned code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/62a3d00a20fc2699df5c9becd6ef1292800db21c) before enabling remote code. The example pins the tested release on `experimental/superbpe-plus`.
+The experimental branch root provides **X learned, 117.9M parameters, seed 42**. These short training runs are for research. The example uses Transformers 5.27.1, PyTorch and the Python implementation hosted with the checkpoint. Review the [pinned code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/3561ea8fd3823ce16a24743becc7a10cea77b093) before enabling remote code. The example pins the tested release on `experimental/superbpe-plus`.
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-options = dict(revision="62a3d00a20fc2699df5c9becd6ef1292800db21c", trust_remote_code=True)
+options = dict(revision="3561ea8fd3823ce16a24743becc7a10cea77b093", trust_remote_code=True)
 tok = AutoTokenizer.from_pretrained(repo, **options)
 model = AutoModelForCausalLM.from_pretrained(repo, **options).eval()
 assert len(tok) == model.config.vocab_size == 96_512
 assert tok.unpack(tok.encode("Cărților!")[0]) == (7821, 8, 4, 5)
+assert tok.encode("Ştiinţă") == tok.encode("Știință")
 batch = tok("În fiecare dimineață,", return_tensors="pt")
 print(tok.decode(model.generate(**batch, max_new_tokens=5)[0]))
 ```
@@ -39,10 +42,10 @@ X learned shortened English by **7.62%**, code by **5.98%** and maths by **6.21%
 
 | Model | RO positions | Saved vs B | FLORES RO | FLORES EN | Small BPB ↓ | Large BPB ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **SuperBPE+ X learned** | 2,037,968 | 9.03% | 43,207 | 42,010 | 2.8025 | 2.8120 |
-| SuperBPE+ X | 2,056,297 | 8.21% | 43,582 | 42,556 | 2.8340 | 2.8318 |
-| SuperBPE+ X adaptive | 2,046,606 | 8.64% | 43,302 | 42,110 | 2.9159 | 2.8803 |
-| SuperBPE+ X parallel | 2,046,606 | 8.64% | 43,302 | 42,110 | 2.9109 | 2.8806 |
+| **SuperBPE+ X learned** | 2,037,968 | 9.03% | 43,205 | 42,006 | 2.8025 | 2.8120 |
+| SuperBPE+ X | 2,056,297 | 8.21% | 43,580 | 42,552 | 2.8340 | 2.8318 |
+| SuperBPE+ X adaptive | 2,046,606 | 8.64% | 43,300 | 42,106 | 2.9159 | 2.8803 |
+| SuperBPE+ X parallel | 2,046,606 | 8.64% | 43,300 | 42,106 | 2.9109 | 2.8806 |
 | SuperBPE B Unicode | 2,240,189 | — | 47,976 | 45,998 | 2.9522 | 2.9133 |
 
 Small and large refer to roughly 28M and 118M parameters. Lower BPB means lower prediction loss. FLORES columns count positions across 2,009 normalized sentence pairs.
@@ -68,7 +71,7 @@ This repository includes **12 trained SuperBPE variants** developed at [capablan
 
 - **Shorter Romanian inputs.** B Unicode saved **412,327 tokens** across Wikipedia, books and legislation. It keeps `Și-a` and every three-digit string from `000` to `999` as single tokens. The [model experiments](#compression-and-model-quality) show why shorter inputs alone cannot predict model quality.
 - **Fewer split characters.** Compared with 96k B on the shared Romanian G2 corpus, **B Reuse** reduced mean byte fallback by **10.8%** with the existing vocabulary. **B Unicode** reduced it by **64.8%** with 512 extra entries. Neither lengthened a single document. [Results and trade-offs](#byte-fallback-on-the-shared-g2-corpus)
-- **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B Unicode decoded 20.14 MB/s and encoded 2.89 MB/s on [90 documents](reports/comparison.md#cpu-throughput). The same run measured 11.60 and 3.16 MB/s for released RAI BPE. Timings vary with machine load.
+- **CPU speed.** With [optional Cython acceleration](docs/runtime.md#acceleration), B Unicode decoded 19.91 MB/s and encoded 3.20 MB/s on [90 documents](reports/comparison.md#cpu-throughput). The same run measured 12.87 and 3.54 MB/s for released RAI BPE. Timings vary with machine load.
 - **Romanian spelling or exact text.** The current flat and experimental X tokenizers share the same default. They compose Unicode accents and map `ş/ţ` to `ș/ț`, including uppercase. They leave missing diacritics alone. Use `load(normalization="literal")` when source spelling matters, for example in historical transcriptions. [Input modes](docs/runtime.md#encoding-and-decoding)
 - **Streaming prompts.** [Batched updates](docs/runtime.md#exact-appends) produce the same tokens as a full pass and identify which cached tokens to replace. The 96k B fit took **32 ms** to extend 512 cached prompts versus **246 ms** to re-encode them in full in the [v1.1.0 run](reports/native-fast/README.md#wider-regression-checks).
 - **Training new models.** You can [preserve existing IDs](docs/runtime.md#encoding-and-decoding) for shared tokens and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
@@ -318,7 +321,7 @@ Across **409,836 sentences in 204 FLORES language and script sets**, neither opt
 
 ### Romanian and English on the same content
 
-X learned used **43,207 Romanian positions and 42,010 English positions** on FLORES-200. B Unicode used 47,976 and 45,998. X learned saved **9.94%** and **8.67%**, respectively.
+X learned used **43,205 Romanian positions and 42,006 English positions** on FLORES-200. B Unicode used 47,976 and 45,998. X learned saved **9.94%** and **8.68%**, respectively. Normalization changed one sentence per language. The [literal comparison](docs/x-eval.md) uses 43,207 and 42,010 X positions.
 
 On **2,009 FLORES-200 translation pairs**, SuperBPE B Unicode uses **18.74% fewer Romanian tokens** and **15.73% fewer English tokens** than RAI BPE 128k. The extra tokens needed for Romanian compared with English drop from 8.15% to **4.30%**.
 
@@ -336,10 +339,10 @@ Each number is the average tokens per sentence. Rank follows the Romanian FLORES
 <!-- translations -->
 | Rank | Tokenizer | FLORES RO ↓ | FLORES EN | WMT16 RO | WMT16 EN |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | **SuperBPE+ X learned** | 21.507 | 20.911 | 20.076 | 20.687 |
-| 2 | SuperBPE+ X adaptive | 21.554 | 20.961 | 20.123 | 20.735 |
-| 2 | SuperBPE+ X parallel | 21.554 | 20.961 | 20.123 | 20.735 |
-| 4 | SuperBPE+ X | 21.693 | 21.183 | 20.244 | 20.925 |
+| 1 | **SuperBPE+ X learned** | 21.506 | 20.909 | 20.076 | 20.687 |
+| 2 | SuperBPE+ X adaptive | 21.553 | 20.959 | 20.123 | 20.735 |
+| 2 | SuperBPE+ X parallel | 21.553 | 20.959 | 20.123 | 20.735 |
+| 4 | SuperBPE+ X | 21.692 | 21.181 | 20.244 | 20.925 |
 | 5 | SuperBPE A · 70% Romanian · digits + hyphens | 23.422 | 23.703 | 21.573 | 23.170 |
 | 6 | SuperBPE A · 65% Romanian · digits + hyphens | 23.592 | 22.703 | 21.643 | 22.259 |
 | 7 | SuperBPE B · 70% Romanian · digits + hyphens | 23.702 | 23.824 | 21.876 | 23.368 |

@@ -84,7 +84,7 @@ def main_report(data, table, totals):
         "How many input positions do translations of the same sentence take? The paired tests encode each side "
         "separately, without a template or added control tokens. The default **" + label(DEFAULT) +
         "** has 96,512 entries. Its single-stage parent **" + label(PARENT) + "** has 96,000.",
-        "A flat token occupies one position. [SuperBPE+ X](../../docs/plus-x.md) packs a B Unicode ID and "
+        "A flat token occupies one position. [SuperBPE+ X](../../docs/x-training.md) packs a B Unicode ID and "
         "three modifiers into one structured position. X uses fixed endings, X learned uses learned endings "
         "and X adaptive adds a fallback policy. X parallel changes the prediction head and shares X adaptive’s "
         f"encoding. We compare {count - len(X_KEYS)} flat tokenizers and {len(X_KEYS)} X configurations. "
@@ -116,9 +116,9 @@ def main_report(data, table, totals):
         "**Fewer positions** measures `100 × (1 − candidate / reference)`. **More text** is the corresponding "
         "nominal capacity gain, `100 × (reference / candidate − 1)`. Negative values favor the reference. "
         "Both use pooled totals. Each X savings table uses B Unicode as the reference. Each B Unicode "
-        "savings table uses it as the candidate. X keeps literal input bytes. B Unicode normalizes one "
-        "sentence per side on FLORES and none on WMT16. The [X audit](../structured/coverage.json) "
-        "also measures literal B Unicode.",
+        "savings table uses it as the candidate. B Unicode and X normalize one sentence per side on FLORES "
+        "and none on WMT16. The [X audit](../structured/coverage.json) also measures both tokenizers "
+        "in literal mode.",
     ]
     for key, title, src in (("flores", "FLORES-200", primary), ("wmt", "WMT16 news", news)):
         sections += [

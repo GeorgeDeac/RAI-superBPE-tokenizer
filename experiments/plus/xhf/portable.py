@@ -49,7 +49,6 @@ def _tokenization(dest, manifest_sha):
     for name in ("runtime.py", "stream.py", "rai_chat.py", "tokenization_rai.py"):
         shutil.copyfile(Path(runtime.__file__).with_name(name), dest / name)
     _emit(dest, "tokenization_rai_x.py", """
-from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from copy import deepcopy
 from dataclasses import dataclass
@@ -74,7 +73,7 @@ WORD = re.compile({comp.WORD.pattern!r})
 SUFFIX = re.compile({xcodec.SUFFIX.pattern!r})
 MANIFEST_SHA256 = {manifest_sha!r}
 """, """
-def load(name, backend):
+def load(name, backend, normalization):
     raise ValueError("Supply the SuperBPE B vocabulary from the same Hub revision")
 """,
           _definitions(comp.Position, comp.CompositionalTokenizer, xcodec.XTokenizer,
@@ -86,12 +85,12 @@ def load(name, backend):
 
 _HUB_TOKENIZER = '''
 class _BundleCodec(XTokenizer):
-    def __init__(self, folder, spec, base_name):
+    def __init__(self, folder, spec, base_name, normalization):
         self._folder = folder
-        super().__init__(spec, base_name=base_name)
+        super().__init__(spec, base_name=base_name, normalization=normalization)
 
     def _load_base(self, backend):
-        return SuperBPE(self._folder, backend=backend)
+        return SuperBPE(self._folder, backend=backend, normalization=self.normalization)
 
 
 class XHFTokenizer(_XAdapter):
@@ -114,7 +113,7 @@ class XHFTokenizer(_XAdapter):
             raise ValueError("This X checkpoint requires its original SuperBPE B vocabulary")
         self._digests = {name: _sha(self._folder / name)
                          for name in ("stage1.json", "rules.tsv", "manifest.json")}
-        return _BundleCodec(self._folder, spec, self.base_name)
+        return _BundleCodec(self._folder, spec, self.base_name, self.normalization)
 
     def save_vocabulary(self, save_directory, filename_prefix=None):
         return (super().save_vocabulary(save_directory, filename_prefix)
@@ -164,7 +163,7 @@ def _layout(config):
 
 
 _NATIVE = '''
-def load_native(directory, *, bundle=None):
+def load_native(directory, *, bundle=None, normalization="romanian"):
     """Read an original two-file checkpoint using the vocabulary beside this module."""
     root = Path(bundle) if bundle is not None else Path(__file__).parent
     directory = Path(directory)
@@ -174,15 +173,15 @@ def load_native(directory, *, bundle=None):
     if settings["tokenizer"] is None:
         raise ValueError("Expected a structured X checkpoint")
     tok = XHFTokenizer(spec=settings["tokenizer"], manifest_file=root / "manifest.json",
-                       base_name=base_name, model_max_length=cfg.seq_len)
+                       base_name=base_name, model_max_length=cfg.seq_len, normalization=normalization)
     net = XModel(cfg, tok.engine.codec, settings["parallel"])
     load_model(net, str(directory / "model.safetensors"))
     config = XConfig(model=asdict(cfg), base_name=base_name, tokenizer_spec=tok.spec, parallel=net.parallel)
     return XForCausalLM(config, native=net).eval(), tok
 
 
-def load_checkpoint(directory):
-    model, tok = load_native(directory)
+def load_checkpoint(directory, *, normalization="romanian"):
+    model, tok = load_native(directory, normalization=normalization)
     return model.model, tok.engine.codec
 '''
 
@@ -199,7 +198,8 @@ def export_portable(source, destination):
         raise ValueError("Conflicting X model and tokenizer bases")
     cfg["base_name"] = tok["base_name"] = base_name
     tok["base_vocab_size"] = vocab
-    codec = xcodec.XTokenizer(spec, base_name=base_name)
+    codec = xcodec.XTokenizer(spec, base_name=base_name,
+                              normalization=tok.setdefault("normalization", "romanian"))
     with safe_open(source / "model.safetensors", framework="pt", device="cpu") as weights:
         embedding = weights.get_slice("model.tok_emb.weight")
         if embedding.get_shape() != [vocab, cfg["model"]["n_embd"]]:

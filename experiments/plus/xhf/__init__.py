@@ -14,13 +14,13 @@ def register():
     AutoTokenizer.register(XConfig, tokenizer_class=XHFTokenizer, exist_ok=True)
 
 
-def export_checkpoint(source, destination):
+def export_checkpoint(source, destination, *, normalization="romanian"):
     """Convert a native checkpoint to a matching HF tokenizer and causal LM."""
     if Path(source).resolve() == Path(destination).resolve():
         raise ValueError("Use a separate directory for the Transformers export")
     model = XForCausalLM.from_checkpoint(source)
     tok = XHFTokenizer(model.config.tokenizer_spec, base_name=model.config.base_name,
-                       model_max_length=model.config.max_position_embeddings)
+                       model_max_length=model.config.max_position_embeddings, normalization=normalization)
     model.save_pretrained(destination)
     tok.save_pretrained(destination)
 

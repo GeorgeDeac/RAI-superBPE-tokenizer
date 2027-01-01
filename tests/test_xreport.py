@@ -33,7 +33,7 @@ def test_root_report():
     text = root.read_text("utf-8")
     assert "B Unicode" in text
     assert "| 47,976 | 45,998 |" in text
-    assert "| 43,207 | 42,010 |" in text
+    assert "| 43,205 | 42,006 |" in text
 
 
 @pytest.mark.parametrize("tag", report.SUITES)
@@ -49,12 +49,12 @@ def test_checkpoint_lineage_and_scores(tag, folder):
     else:
         assert suite["base_name"] == report.DEFAULT
         assert suite["decoder"]["vocab_size"] == 96512
-        for name, digest in suite["source"].items():
-            if name == "xtrain.py":
-                # d4171f1 trained the released models. The CLI now writes only to out/.
-                assert digest == "9d448ad7fd9a31b25c32c6d242e9a645ac82fbc9f31349cc46ca1de22030c6ed"
-            else:
-                assert sha(ROOT / "experiments/plus" / name) == digest
+        # d4171f1 trained these weights before normalization became configurable.
+        assert suite["source"] == {
+            "xtrain.py": "9d448ad7fd9a31b25c32c6d242e9a645ac82fbc9f31349cc46ca1de22030c6ed",
+            "xmodel.py": "44c4f5ec9b8c8f33c2aca5f562ee7d06c3ca57376d4da2b102fc9d3de39fce68",
+            "xcodec.py": "7e3dd81d6d0e866a598be6d7822c749db224f5a7fa537cd4acc76c067b647cdb",
+        }
     models = suite["models"]
     assert set(models) == set(report.LABEL) == set(runtime["suites"][tag])
     assert models["parallel"]["train"] == models["adaptive"]["train"]

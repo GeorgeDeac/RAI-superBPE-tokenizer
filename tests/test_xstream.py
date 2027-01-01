@@ -1,4 +1,4 @@
-"""Literal X rollback, cached execution and incremental greedy equivalence."""
+"""X rollback, source boundaries and greedy cache equivalence under both text policies."""
 from copy import copy
 import random
 
@@ -7,12 +7,22 @@ import pytest
 from experiments.plus.compositional import Position
 from experiments.plus.xcodec import XTokenizer
 from experiments.plus.xstream import XCache, XSession, XStream, cached_hidden, greedy_batch
-from rai_superbpe import B96
+from rai_superbpe import B96, normalize
 
 
 @pytest.fixture(scope="module")
-def tok():
+def romanian():
     return XTokenizer()
+
+
+@pytest.fixture(scope="module")
+def literal():
+    return XTokenizer(normalization="literal")
+
+
+@pytest.fixture(scope="module", params=["romanian", "literal"])
+def tok(request, romanian, literal):
+    return romanian if request.param == "romanian" else literal
 
 
 def test_edits_and_longest_structured_prefix(tok):
@@ -24,7 +34,7 @@ def test_edits_and_longest_structured_prefix(tok):
         delta = s.replace(text)
         delta.apply(row)
         assert row == s.positions == tok.encode(text)
-        assert tok.decode(row) == text
+        assert tok.decode(row) == (text if tok.normalization == "literal" else normalize(text))
         assert old[:delta.keep] == row[:delta.keep]
         assert old[delta.keep:delta.keep+1] != row[delta.keep:delta.keep+1] or row == old
         assert delta.removed == len(old) - delta.keep
@@ -60,7 +70,9 @@ def test_mixed_chunking_and_controls(tok):
             assert delta.keep >= previous[i]
             assert rows[i] == state.positions
         assert rows == tok.encode_batch(texts)
-        assert [tok.decode(row) for row in rows] == texts
+        expected = texts if tok.normalization == "literal" else list(map(normalize, texts))
+        assert [tok.decode(row) for row in rows] == expected
+        assert all(p.base >= 128 for row in rows for p in row)
     assert XStream.append_batch([], []) == []
     s = streams[0]
     with pytest.raises(ValueError):
@@ -70,6 +82,55 @@ def test_mixed_chunking_and_controls(tok):
     with pytest.raises(TypeError):
         XStream.append_batch(streams[:2], ["a", b"b"])
     assert s.positions == rows[0]
+
+
+@pytest.mark.parametrize("separator,space", [(".", " "), ("!", " "), ("\r\n", "")])
+def test_split_marks_and_source_boundaries(tok, separator, space):
+    # NFC shortens the text before and after the cut. Neither the cut nor
+    # the number of characters re-encoded can use offsets into decoded text.
+    prefix = "La Ias\u0326i, Ana a va\u0306zut" + separator
+    s = XStream(tok, prefix + space)
+    assert s.committed == 0
+    row = s.positions
+    s.append("S").apply(row)
+    committed = s.committed
+    assert committed == len(tok.encode(prefix)) > 0
+    suffix = space + "S"
+    for chunk in ("\u0327", "i ", "a", "\u0306", "<|im_", "end|>", "🍃"):
+        suffix += chunk
+        delta = s.append(chunk)
+        delta.apply(row)
+        assert delta.encoded_chars == len(suffix)
+        assert delta.keep >= committed
+        assert row == s.positions == tok.encode(prefix + suffix)
+        if chunk == "\u0327" and tok.normalization == "romanian":
+            assert delta.removed and delta.keep == committed
+    expected = prefix + suffix if tok.normalization == "literal" else normalize(prefix + suffix)
+    assert tok.decode(row) == expected
+    assert all(p.base >= 128 for p in row)
+
+
+def test_equivalent_edit_updates_source_and_keeps_positions(romanian, literal):
+    source = "Ştiri. S\u0327"
+    s = XStream(romanian, "Știri. Ș")
+    row = s.positions
+    delta = s.replace(source)
+    assert (delta.keep, delta.removed, delta.added) == (len(row), 0, ())
+    assert delta.encoded_chars == len(source)
+    assert s.append("i").encoded_chars == len(" S\u0327i")
+    assert s.positions == romanian.encode(source + "i")
+    assert literal.encode(source) != row
+    s.tokenizer = literal
+    with pytest.raises(ValueError, match="normalization"):
+        s.append(" noi")
+
+
+def test_neutral_input_has_identical_deltas(romanian, literal):
+    a, b = XStream(romanian), XStream(literal)
+    for chunk in ("Cărților", "! ", "Î", "n Iași", "\nA", "<think>", "👩🏽‍💻", ""):
+        assert a.append(chunk) == b.append(chunk)
+        assert a.committed == b.committed
+        assert a.positions == b.positions
 
 
 def test_sealing_and_exact_fallback(tok, monkeypatch):
@@ -90,7 +151,7 @@ def test_sealing_and_exact_fallback(tok, monkeypatch):
 
 
 @pytest.fixture(scope="module", params=[False, True], ids=["serial", "parallel"])
-def net(request, tok):
+def net(request, romanian):
     torch = pytest.importorskip("torch")
     pytest.importorskip("safetensors")
     from benchmarks.model import ModelConfig
@@ -101,9 +162,9 @@ def net(request, tok):
     try:
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(7)
-            cfg = ModelConfig(vocab_size=len(tok.pieces), seq_len=24, n_layer=2, n_embd=32, n_head=4,
+            cfg = ModelConfig(vocab_size=len(romanian.pieces), seq_len=24, n_layer=2, n_embd=32, n_head=4,
                               n_kv_head=2, ffn_hidden=64, use_qk_norm=request.param)
-            yield XModel(cfg, tok, parallel=request.param).eval()
+            yield XModel(cfg, romanian, parallel=request.param).eval()
     finally:
         torch.set_num_threads(threads)
 
@@ -142,7 +203,7 @@ def test_left_padding_and_beam_reorder(tok, net):
     import torch
 
     # One row starts with a fully masked chunk. The visible controls are
-    # explicit model positions and never passed through the literal tokenizer.
+    # explicit model positions and never passed through text encoding.
     row = tok.encode("Cărților! Ana, te rog să vii la școală.")
     x = torch.tensor([[Position(2)] * 3 + [Position(0), *row[2:]],
                       [Position(0), Position(3), *row]])
@@ -213,6 +274,28 @@ def test_session_reuses_prompt_and_continues(tok, net):
         list(s.generate(-1))
 
 
+def test_session_rollback_after_generation(tok, net):
+    import torch
+
+    text = "La Ias\u0326i. S"
+    s = XSession(net, tok, text)
+    for chunk in ("\u0327", "i ", "a", "\u0306", "!"):
+        # Keep a pending prediction as well as a generated position in K/V.
+        assert list(s.generate(2)) == net.generate(tok.encode(text), 2)[-2:]
+        text += chunk
+        s.append(chunk)
+        row = tok.encode(text)
+        assert s.prompt.positions == row
+        assert s.cache.get_seq_length() == 1 + len(row)
+        x = torch.tensor([[Position(0), *row]])
+        torch.testing.assert_close(s._last, net.hidden(x)[:, -1], atol=2e-6, rtol=1e-5)
+    # A spelling-only replacement can keep the whole normalized prompt, but
+    # it still invalidates both generated positions.
+    list(s.generate(2))
+    s.replace(normalize(text))
+    assert list(s.generate(3)) == net.generate(tok.encode(normalize(text)), 3)[-3:]
+
+
 def test_session_rejects_mismatched_codec(tok, net):
     foreign = copy(tok)
     foreign.base_name = B96
@@ -226,7 +309,7 @@ def test_session_rejects_mismatched_codec(tok, net):
 
 @pytest.mark.parametrize("overflow", [False, True])
 def test_batched_greedy_matches_independent_full(tok, net, overflow):
-    prompts = tok.encode_batch(["", "Ana", "Cărților!", "La Brașov, 🍃 <think>"])
+    prompts = tok.encode_batch(["", "Ana", "Cărților!", "La Braşov, 🍃 <think>", "S\u0327i t\u0326ara"])
     if overflow:
         prompts.append(tuple(tok.encode("La școală. " * 24)))
     expected = [net.generate(row, 5)[-5:] for row in prompts]
