@@ -7,6 +7,11 @@ extension needs 512 rows, +1,280 leaves that much space. All numbers here use
 the shipped 96,512-ID SuperBPE B Unicode as the starting point. No other refit,
 additional vocabulary or model training is included.
 
+For a fixed budget of 1,280 rows, see the [training-ranked allocation](optimized-unicode.md)
+and its [comparison with optional boundary repair](../reports/interactions/README.md).
+The [three-seed emoji test](../reports/repair-probe/README.md) isolates the effect
+of choosing rules for the test alphabet.
+
 The [combined experiment](../reports/selection/README.md#compression-and-fallback)
 tests that split of 1,280 Unicode and 512 regional rows. It reports the G2
 fallback proxy separately from the byte-level measurement below.

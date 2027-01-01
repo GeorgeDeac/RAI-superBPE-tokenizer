@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Unicode explorer · Romanian SuperBPE</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123143;--muted:#4e6774;--line:#d3dfe4;--paper:#f0f5f6;--teal:#086953;--blue:#255a9c;--warn:#923711;--accent:#59d8ad}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1260px;margin:auto;padding:22px clamp(14px,4vw,48px)}
+header{background:#102e40;border-top:5px solid var(--accent);color:white}
+header>div,.row,.heading,nav,.examples,.tools,.legend,.play,.summary{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+header>div,.row,.heading{justify-content:space-between}
+header p{color:#d1e4eb;margin-top:5px}header a{color:#9bedcf}a{color:var(--teal);text-underline-offset:3px}
+nav{font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,5vw,45px);letter-spacing:-.05em;line-height:1.15}
+h2{font-size:22px;letter-spacing:-.035em}h3{font-size:16px}
+.kicker,.tag{font-weight:750;font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+.kicker{color:#8ce5cb;margin-bottom:8px}.tag{color:var(--teal)}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(13px,2.4vw,23px);margin-bottom:18px;scroll-margin-top:12px}
+label,button,select,input,textarea{font:inherit;color:inherit}
+label{display:block;color:#385364;font-size:13px;font-weight:650;min-width:0}
+select,input:not([type=range]),textarea,button{background:white;border:1px solid #b3c8d0;border-radius:8px;padding:8px 10px}
+select,input:not([type=range]),textarea{width:100%;margin-top:5px;font-weight:450;font-size:14px;color:var(--ink)}
+button,select,summary,input[type=range]{cursor:pointer}
+button{color:var(--teal);font-weight:600;line-height:1.25}
+button:hover,button[aria-pressed=true]{background:#e8f7f2;border-color:var(--teal)}
+:focus-visible{outline:3px solid #bf741d;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.cols,.models,.atlas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.models{margin:14px 0;gap:12px}.models label>span,.colname{color:var(--teal);font-weight:750}.models label:nth-child(2)>span,.right{color:var(--blue)}
+small,.muted,.summary{color:var(--muted);font-size:13px}
+code,.mono{font:13px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.heading{margin-bottom:12px}.heading p{max-width:84ch}
+.examples,.tools{gap:7px}.examples{margin:10px 0}
+.examples button{border-color:var(--line);font-size:13px;padding:6px 9px}
+.mode{display:flex;align-items:center;gap:7px}.mode select{width:auto;margin:0}
+textarea{display:block;min-height:54px;font-size:19px;resize:vertical;line-height:1.5}
+#inputInfo{margin:8px 0 15px;overflow-wrap:anywhere}
+#inputInfo b{color:var(--ink)}#inputInfo code{display:block}
+article{min-width:0;background:#f6fafb;border:1px solid #dfe9ed;border-top:3px solid var(--teal);border-radius:11px;padding:13px}
+article+article{border-top-color:var(--blue)}
+.summary{gap:6px 13px}.summary strong{font-size:18px;color:var(--ink)}
+.model-name{display:block;color:var(--ink);font-weight:600;min-height:3em;margin-bottom:3px}
+.changed,.notice{margin:8px 0;padding:6px 9px;background:#fff2d6;color:#774513;border-radius:7px;font-size:13px;overflow-wrap:anywhere}
+.tokens{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;max-height:250px;overflow:auto;padding:4px;margin:6px -4px 2px}
+.token{display:grid;text-align:left;gap:1px;background:#e1f4ec;border-color:#b1dccc;color:#105443;min-width:78px;max-width:100%;padding:6px 9px;overflow-wrap:anywhere}
+.token strong{font-size:19px}.token code{font-size:12px}.token small{font-size:12px;color:inherit}
+.split,.split:hover{background:#ffeadc;border-color:#f1bd9d;color:var(--warn)}
+.token[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.token.split[aria-pressed=true]{background:#ffe5d4}
+.play{gap:6px;margin-top:10px}.play button{padding:4px 9px;font-size:13px}.play input{min-width:40px;flex:1;accent-color:var(--teal)}
+.step{display:block;margin:6px 0;font-size:12px;color:var(--muted)}
+.tree{padding-top:8px;border-top:1px solid var(--line);margin-top:9px;max-height:265px;overflow:auto}
+.tree summary,.leaf{font-size:13px;line-height:1.85;overflow-wrap:anywhere}.tree details details,.tree .leaf{margin-left:11px;padding-left:9px;border-left:1px solid #b6d2d6}
+.tree>.leaf{margin-left:0}.piece{color:var(--teal)}.fragment{color:var(--warn)}.stage{font-size:11px;font-weight:650;letter-spacing:.03em;text-transform:uppercase;color:var(--blue);margin-right:5px}
+.atlas{grid-template-columns:minmax(295px, .86fr) minmax(0,1.9fr);margin-top:14px}
+.tools label{flex:1 1 144px}.tools label:last-child{flex-grow:1.5}
+.chart,.grid{overflow:auto;max-height:364px;border:1px solid var(--line);border-radius:10px}
+.charthead,.chart button{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;gap:6px;text-align:left;border:0;border-bottom:1px solid #e0eaed;border-radius:0;font:600 13px/1.4 system-ui;width:100%;padding:8px;color:var(--ink)}
+.charthead{position:sticky;top:0;background:#e6eff2;z-index:1}.charthead span,.score{text-align:right}
+.chart button[aria-pressed=true]{background:#d9f3ea}
+.score{color:var(--teal);padding:3px;border-radius:4px;background:linear-gradient(to right,#b5e3d3 var(--w),#f0f6f7 var(--w))}
+.score.right{color:#154a85;background:linear-gradient(to right,#c6dcfb var(--w),#f0f6f7 var(--w))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:5px;align-content:start;padding:9px}
+.cell{padding:4px 3px 6px;min-width:0;font-size:21px;font-weight:500;line-height:1.3;color:var(--ink);border-color:#dbe5e8}
+.cell bdi{display:block;overflow:hidden;font-family:system-ui,"Segoe UI Symbol",sans-serif;height:30px}
+.cell small{display:block;font-size:11px;line-height:1.4;margin-bottom:5px}
+.cell i,.legend i{display:inline-block;width:47%;height:6px;border-radius:2px;vertical-align:top}
+.cell i+i{margin-left:3%}.cell div{line-height:6px}
+i.single{background:#168565}i.whole{background:#5487c8}i.split{background:repeating-linear-gradient(125deg,#b24314 0 3px,#ffd4b5 3px 5px)}
+.legend{margin-top:11px;gap:5px 14px;font-size:13px;color:var(--muted)}.legend i{width:20px;margin:7px 5px 0 0}
+#scope{margin-bottom:8px}#scope span{color:var(--muted);font-size:13px}
+#caption{margin-top:10px}.empty{grid-column:1/-1;padding:13px}
+footer{padding:0 6px 15px}footer p{margin:7px 0}
+@media(max-width:850px){.atlas{grid-template-columns:1fr}.chart{max-height:235px}}
+@media(max-width:680px){
+  .cols,.models{grid-template-columns:minmax(0,1fr);gap:10px}
+  .models select{font-size:13px;padding:9px 5px}header>div,main{padding:16px 10px}section{border-radius:12px;padding:12px}
+  article{padding:10px}.tools label{flex-basis:125px}.tools label:last-child{flex-basis:100%}
+  h2{font-size:20px}.summary{gap:5px 10px}.grid{padding:6px;grid-template-columns:repeat(auto-fill,minmax(43px,1fr))}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div><div class="kicker">RAI &nbsp; / &nbsp; Romanian tokenizers</div>
+    <h1>Unicode explorer</h1>
+    <p>Follow each UTF-8 byte from the input to the final token.</p>
+  </div>
+  <nav><a href="#atlas">Coverage by script ↓</a><a href="../index.html">Comparison explorer</a><a href="../../docs/unicode-explorer.md">Method</a></nav>
+</div></header>
+<main>
+<section id="inspector">
+  <div class="row"><h2>Compare token boundaries</h2>
+    <label class="mode">RAI normalization <select id="mode"><option value="romanian">Romanian</option><option value="literal">Literal</option></select></label>
+  </div>
+  <div class="models">
+    <label><span>First tokenizer</span> <small id="size0"></small><select id="model0"></select></label>
+    <label><span>Second tokenizer</span> <small id="size1"></small><select id="model1"></select></label>
+  </div>
+  <label for="text">Input text · up to 256 UTF-16 units · processed offline</label>
+  <textarea id="text" rows="1" maxlength="256" spellcheck="false" aria-describedby="inputInfo"></textarea>
+  <div class="examples" id="examples"></div>
+  <div id="inputInfo" class="muted" aria-live="polite"></div>
+  <div class="cols"><article id="panel0"></article><article id="panel1"></article></div>
+  <p class="legend">Orange marks incomplete UTF-8. Select a piece to inspect its tree or move through the merges. ␠ marks a space.</p>
+</section>
+<section id="atlas">
+  <div class="heading"><div><h2>Coverage by script</h2>
+    <p class="muted" id="population"></p></div><a href="#inspector">Change tokenizers ↑</a>
+  </div>
+  <div class="tools">
+    <label>Probe context<select id="context"><option value="1">After one space</option><option value="0">Character alone</option></select></label>
+    <label>Weight by<select id="weight"><option value="types">Character</option><option value="count">Frequency</option></select></label>
+    <label>Corpus<select id="domain"><option value="-1">All public texts</option><option value="0">Wikipedia</option><option value="1">Books</option><option value="2">Legal</option></select></label>
+    <label>Find in all groups<input type="search" id="search" placeholder="Character, name or U+0219"></label>
+  </div>
+  <div class="atlas">
+    <div><div class="row" id="scope"><h3>Whole UTF-8</h3><span id="basis"></span></div>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div>
+      <div class="row" style="margin-bottom:8px"><h3 id="gridTitle"></h3><label class="mode">Show <select id="filter"><option value="all">All probes</option><option value="diff">Different coverage</option><option value="split">Any fragments</option><option value="seen">Seen in corpus</option></select></label></div>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span><i class="single"></i>One token</span><span><i class="whole"></i>Multiple whole tokens</span><span><i class="split"></i>Split UTF-8</span></div>
+      <p class="muted" id="caption">Each tile shows the occurrence count and the two results in selector order. Choose a tile to inspect the bytes above.</p>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:14px">Whole means every token in the probe decodes independently. Corpus weights use normalized character counts, including for probes with an added space. A dash means no observations. Search and filters affect tiles only.</p>
+</section>
+<footer class="muted">
+  <nav><a href="coverage.csv">Coverage table</a><a href="references.json">Reference observations</a><a href="../../data/public/manifest.json">Corpus manifest</a><a href="https://arxiv.org/abs/2612.35311">TOFU paper</a></nav>
+  <p>Built from RAI model files and public Romanian Wikipedia and Wikisource counts. Reference observations use each external tokenizer’s own normalization. All controls in the text field are treated as ordinary text.</p>
+</footer>
+</main>
+<script type="application/json" id="evidence">__DATA__</script>
+<script id="engine">
+"use strict";
+const D = JSON.parse(document.getElementById("evidence").textContent);
+const encoder = new TextEncoder();
+const decoder = new TextDecoder("utf-8", {fatal:true, ignoreBOM:true});
+const programs = new Map(), repairs = new Map();
+const pair = (a,b) => a * 131072 + b;
+const bytesOf = s => Array.from(encoder.encode(s));
+const hex = bytes => bytes.map(b=>b.toString(16).padStart(2,"0")).join(" ").toUpperCase();
+const decode = bytes => {
+  try { return decoder.decode(Uint8Array.from(bytes)); }
+  catch { return null; }
+};
+const probes = D.rows.flatMap(row=>[row.char, " "+row.char]).concat(Object.values(D.examples));
+const known = new Map();
+probes.forEach((s,i)=>{ if(!known.has(s)) known.set(s,i); });
+const partial = new Map(Object.values(D.models).map(m=>[m, new Set(m.partial)]));
+const observed = (model,i,literal) => (literal && model.literal?.[i]) || model.ids[i];
+function status(model,i,literal) {
+  const ids = observed(model,i,literal);
+  if (ids.some(id=>partial.get(model).has(id))) return "split";
+  return ids.length === 1 ? "single" : "whole";
+}
+
+function compile(model) {
+  if (!programs.has(model.program)) {
+    const {pattern, bytes, cutoff, pairs} = D.programs[model.program];
+    // Match Oniguruma's Unicode whitespace, including U+0085 and excluding U+FEFF.
+    const re = new RegExp(pattern.replaceAll("\\s","\\p{White_Space}").replaceAll("\\S","\\P{White_Space}"),"gu");
+    const ranks = new Map(), pieces = [];
+    bytes.forEach((id,b)=>pieces[id]=[b]);
+    pairs.forEach(([a,b],i)=>ranks.set(pair(a,b),384+i));
+    function piece(id) {
+      if (!pieces[id]) {
+        const [a,b] = pairs[id-384];
+        pieces[id] = piece(a).concat(piece(b));
+      }
+      return pieces[id];
+    }
+    programs.set(model.program,{re, bytes, cutoff, ranks, piece});
+  }
+  if (!repairs.has(model)) repairs.set(model,new Map(model.repairs.map(([a,b,x,y])=>[pair(a,b),[x,y]])));
+  return programs.get(model.program);
+}
+
+function normalize(text) {
+  const map = {"ş":"ș","Ş":"Ș","ţ":"ț","Ţ":"Ț"};
+  for (let i=0;i<2;i++) text = text.normalize("NFC").replace(/[şŞţŢ]/gu,c=>map[c]);
+  return text;
+}
+
+// Stage one restarts inside each saved split. Stage two sees the entire ID
+// sequence, including word boundaries. Ties resolve at the leftmost pair.
+function replay(model,text,literal) {
+  const {re, bytes, cutoff, ranks, piece} = compile(model);
+  const target = literal ? text : normalize(text);
+  const atoms = [], output = [], steps = [];
+  function merge(nodes, floor, ceiling, offset, stage) {
+    while (nodes.length > 1) {
+      let best = ceiling, pos = -1;
+      for (let i=0;i+1<nodes.length;i++) {
+        const rank = ranks.get(pair(nodes[i].id,nodes[i+1].id));
+        if (rank >= floor && rank < best) { best=rank; pos=i; }
+      }
+      if (pos<0) return;
+      const children = nodes.slice(pos,pos+2);
+      const parent = {id:best, bytes:piece(best), stage, children};
+      nodes.splice(pos,2,parent);
+      steps.push({at:offset+pos, children, after:[parent], stage});
+    }
+  }
+  const spans = target.match(re) || [];
+  if (spans.join("") !== target) throw new Error("Unmatched text in stage one");
+  for (const span of spans) {
+    const nodes = bytesOf(span).map(b=>({id:bytes[b],bytes:[b],stage:"Byte"}));
+    atoms.push(...nodes);
+    merge(nodes,384,cutoff,output.length,"Stage 1");
+    output.push(...nodes);
+  }
+  const first = output.slice();
+  merge(output,cutoff,model.size,0,"Stage 2");
+  const table = repairs.get(model);
+  for (let i=0;i+1<output.length && table.size;i++) {
+    const ids = table.get(pair(output[i].id, output[i+1].id));
+    if (!ids) continue;
+    const children = output.slice(i,i+2), stage = "Repair";
+    const after = ids.map((id,slot)=>({id, bytes:piece(id), stage, children, slot}));
+    output.splice(i,2,...after);
+    steps.push({at:i,children,after,stage});
+  }
+  if (decode(output.flatMap(n=>n.bytes))!==target) throw new Error("Byte reconstruction failed");
+  return {atoms, first, output, steps, target};
+}
+
+function inspect(model,text,literal) {
+  const index = known.get(text);
+  const ids = observed(model,index,literal);
+  if (model.program) {
+    const trace = replay(model,text,literal);
+    if (!ids || trace.output.map(t=>t.id).join()===ids.join()) return trace;
+  }
+  // Prefer the captured Python output if this browser uses different Unicode tables.
+  if (!ids) return null;
+  const output = ids.map(id=>({
+    id, bytes:model.program ? compile(model).piece(id) : model.hex[id].match(/../g).map(s=>parseInt(s,16))
+  }));
+  return {output,target:decode(output.flatMap(n=>n.bytes)),archived:true};
+}
+
+function frame(trace,n) {
+  const nodes = trace.atoms.slice();
+  for (const step of trace.steps.slice(0,n)) nodes.splice(step.at,2,...step.after);
+  return nodes;
+}
+</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+function el(tag, text, cls) {
+  const node=document.createElement(tag);
+  if (text!==undefined) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function button(label, fn) {
+  const b=el("button",label);
+  b.addEventListener("click",fn);
+  return b;
+}
+const fmt = n=>n.toLocaleString("en-US");
+const code = ch=>"U+"+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0");
+const chars = s=>Array.from(s,code).join(" ");
+const visible = text=>Array.from(text,c=>({" ":"␠","\n":"↵","\t":"⇥","\r":"␍"}[c] ||
+  (/[\p{C}\p{Z}]/u.test(c) ? "‹"+code(c)+"›" : c))).join("");
+const selected = ()=>[D.models[$("model0").value],D.models[$("model1").value]];
+const literal = ()=>$("mode").value==="literal";
+const count = r=>+$("domain").value<0 ? r.counts.reduce((x,y)=>x+y,0) : r.counts[+$("domain").value];
+const label = node=>decode(node.bytes)===null ? "Fragment" : visible(decode(node.bytes));
+let current="Greek";
+
+function tree(node,level=0) {
+  const parent = !!node.children;
+  const branch=el(parent?"details":"div",undefined,parent?"":"leaf");
+  const line=parent ? el("summary") : branch;
+  if(parent) { branch.open=level<2; branch.append(line); }
+  const action = node.stage==="Repair" ? "Repair · output "+(node.slot+1)+" of 2" : node.stage;
+  line.append(el("span",action,"stage"),el("code","#"+node.id+" "),
+    el("bdi",label(node)+" ",decode(node.bytes)===null ? "fragment" : "piece"),
+    el("code",hex(node.bytes),"muted"));
+  if(parent) for(const child of node.children) branch.append(tree(child,level+1));
+  return branch;
+}
+
+function renderPanel(panel,model,text,side) {
+  panel.replaceChildren();
+  const title=el("div",side?"Second":"First","tag"+(side?" right":""));
+  title.title=model.name;
+  const summary=el("div",undefined,"summary");
+  panel.append(el("small",model.name,"model-name"),summary);
+  if (!text) { panel.append(el("p","Type text or choose a probe.","muted")); return; }
+  const trace=inspect(model,text,literal());
+  if (!trace) {
+    panel.append(el("p","This reference has measured outputs for the grid and example buttons. Choose a RAI model to encode custom text.","notice"));
+    return;
+  }
+  const {output,target,steps,archived}=trace;
+  if (target!==text) {
+    const norm=el("div",undefined,"changed");
+    norm.append("Normalized to ", el("bdi",visible(target)),el("br"),el("code",chars(target)));
+    panel.append(norm);
+  }
+  if (!archived && D.programs[model.program].cutoff<model.size) {
+    const stages=el("details");
+    const changes=steps.filter(s=>s.stage==="Repair").length;
+    stages.append(el("summary","Stage 1 · "+trace.first.length+" IDs → Stage 2 · "+output.length+
+      " IDs"+(changes?" · "+changes+" repaired pair"+(changes===1?"":"s"):""),"muted"));
+    stages.append(el("code","Stage 1 IDs   "+trace.first.map(n=>n.id).join(" ")));
+    panel.append(stages);
+  }
+  const tokens=el("div",undefined,"tokens"), branch=el("div",undefined,"tree");
+  const stepInfo=el("code",undefined,"step");
+  const prev=button("←",()=>show(+slider.value-1)), next=button("→",()=>show(+slider.value+1));
+  prev.setAttribute("aria-label","Previous merge"); next.setAttribute("aria-label","Next merge");
+  const slider=el("input");
+  slider.type="range"; slider.min=0; slider.max=steps?.length??0;
+  slider.setAttribute("aria-label","Replay "+model.name);
+  function show(n) {
+    const nodes = archived || n===steps.length ? output : frame(trace,n);
+    const step = steps?.[n-1];
+    const fragments=nodes.filter(node=>decode(node.bytes)===null).length;
+    summary.replaceChildren(title);
+    for(const [amount,unit] of [[nodes.length,"token"],[fragments,"fragment"],[bytesOf(target).length,"byte"]]) {
+      const stat=el("span"); stat.append(el("strong",fmt(amount)), " "+unit+(amount===1?"":"s")); summary.append(stat);
+    }
+    if (!archived) {
+      slider.value=n; prev.disabled=n===0; next.disabled=n===steps.length;
+      const msg=step ? step.stage+" · "+step.children.map(c=>c.id).join(" + ")+" → "+step.after.map(c=>c.id).join(" + ") : "UTF-8 byte IDs";
+      stepInfo.textContent=n+" / "+steps.length+"  ·  "+msg;
+    }
+    tokens.replaceChildren();
+    function select(i) {
+      if(archived) return;
+      Array.from(tokens.children).forEach((t,j)=>t.setAttribute("aria-pressed",i===j));
+      branch.replaceChildren(tree(nodes[i]));
+    }
+    let start=0;
+    for(const [i,node] of nodes.entries()) {
+      const tile=archived ? el("div") : button("",()=>select(i));
+      const split=decode(node.bytes)===null;
+      tile.className="token"+(split?" split":"");
+      tile.title="Byte range ["+start+", "+(start+node.bytes.length)+")";
+      tile.append(el("small","#"+node.id),el("strong",label(node)),el("code",hex(node.bytes)));
+      start+=node.bytes.length;
+      tokens.append(tile);
+    }
+    if (!archived) select(step?.at??0);
+  }
+  panel.append(tokens);
+  if (archived) {
+    panel.append(el("p",model.program ? "Browser replay differs. Showing verified Python IDs." :
+      "Measured reference · native normalization · final pieces only","muted"));
+  } else {
+    if (steps.length) {
+      slider.oninput=()=>show(+slider.value);
+      const play=el("div",undefined,"play");
+      play.append(prev,slider,next,button("Final",()=>show(steps.length)));
+      panel.append(play,stepInfo);
+    }
+    panel.append(branch);
+  }
+  show(steps?.length??0);
+}
+
+function inspectText() {
+  const text=$("text").value;
+  const info=$("inputInfo"); info.replaceChildren();
+  const idx=known.get(text);
+  const row=idx!==undefined && idx<2*D.rows.length ? D.rows[Math.floor(idx/2)] : null;
+  if (row) info.append(el("b",row.name), " · "+fmt(count(row))+" occurrences in selected corpus · ");
+  if (text) info.append(el("bdi",visible(text)),el("code",chars(text)+"   /   "+hex(bytesOf(text))));
+  for (const [i,model] of selected().entries()) {
+    const panel=$("panel"+i);
+    $("size"+i).textContent=" · "+fmt(model.size)+" IDs"+(model.program?"":" · measured examples");
+    try { renderPanel(panel,model,text,i); }
+    catch (err) { panel.replaceChildren(el("p","Cannot replay this input. "+err.message,"notice")); }
+  }
+  for(const b of $("examples").children) b.setAttribute("aria-pressed",D.examples[b.textContent]===text);
+}
+function choose(text) {
+  $("text").value=text;
+  inspectText();
+  $("inspector").scrollIntoView({block:"start"});
+  $("text").focus({preventScroll:true});
+}
+
+function renderGrid() {
+  const grid=$("grid"), models=selected(), query=$("search").value.trim();
+  grid.replaceChildren();
+  const filter=$("filter").value;
+  D.rows.forEach((row,i)=>{
+    const {char,name,group}=row;
+    const matches=Array.from(query).length===1 ? char===query :
+      name.includes(query.toUpperCase()) || code(char).includes(query.toUpperCase());
+    if (query ? !matches
+              : current!=="All" && group!==current) return;
+    const idx=2*i+(+$("context").value);
+    const result=models.map(m=>status(m,idx,literal()));
+    if ((filter==="diff" && result[0]===result[1]) || (filter==="split" && !result.includes("split"))
+        || (filter==="seen" && count(row)===0)) return;
+    const b=button("",()=>{choose(probes[idx]);renderGrid();});
+    b.className="cell";
+    b.setAttribute("aria-pressed",probes[idx]===$("text").value);
+    const description={single:"one token",whole:"whole tokens",split:"split UTF-8"};
+    b.title=[code(char),name,fmt(count(row))+" occurrences",...result.map(s=>description[s])].join(" · ");
+    b.setAttribute("aria-label",b.title);
+    const glyph=/\p{M}/u.test(char) ? "◌"+char :
+      /[\p{C}\p{Z}]/u.test(char) ? code(char).slice(2) : char;
+    const symbol=el("bdi",glyph);
+    if(glyph.length>2) symbol.style.fontSize="12px";
+    const bars=el("div"); bars.append(...result.map(s=>el("i",undefined,s)));
+    const n=count(row);
+    b.append(symbol,el("small",n<10000?fmt(n):fmt(Math.round(n/1000))+"k"),bars);
+    grid.append(b);
+  });
+  const n=grid.childElementCount;
+  $("gridTitle").textContent=(query?"Search results":current)+" · "+fmt(n);
+  if(!n) grid.append(el("p","No matches. Change the search or probe filter.","empty muted"));
+}
+
+function renderChart() {
+  const chart=$("chart"), models=selected(), weighted=$("weight").value==="count";
+  const totals=new Map([["All",[0,0,0]]]);
+  D.rows.forEach((row,i)=>{
+    const weight=weighted ? count(row) : 1;
+    const idx=2*i+(+$("context").value);
+    const values=[weight,...models.map(model=>status(model,idx,literal())==="split"?0:weight)];
+    if (!totals.has(row.group)) totals.set(row.group,[0,0,0]);
+    for (const key of ["All",row.group]) values.forEach((v,j)=>totals.get(key)[j]+=v);
+  });
+  $("basis").textContent=fmt(totals.get("All")[0])+(weighted?" occurrences":" probes");
+  const header=el("div","Group","charthead");
+  header.append(el("span","First","colname"),el("span","Second","colname right"));
+  chart.replaceChildren(header);
+  for (const group of [...totals.keys()].sort((a,b)=>a==="All"?-1:b==="All"?1:totals.get(b)[0]-totals.get(a)[0])) {
+    const [total,...values]=totals.get(group);
+    const b=button(group,()=>{
+      current=group; $("search").value="";
+      for (const item of chart.querySelectorAll("button")) item.setAttribute("aria-pressed",item===b);
+      renderGrid(); $("grid").scrollTop=0;
+    });
+    b.setAttribute("aria-pressed",current===group);
+    values.forEach((value,i)=>{
+      const pct=total?100*value/total:0;
+      const number=total?(value===total?"100":pct>99.9999?">99.9999":pct.toFixed(weighted && pct>99.9 ? 4 : 1))+"%":"—";
+      const score=el("span",number,"score"+(i?" right":""));
+      if(weighted && total) score.append(el("br"),el("small",fmt(total-value)+" split"));
+      score.style.setProperty("--w",pct+"%");
+      score.title=models[i].name+" · "+fmt(value)+" / "+fmt(total);
+      b.append(score);
+    });
+    chart.append(b);
+  }
+  renderGrid();
+}
+
+const corpus=Object.values(D.corpus);
+$("population").textContent=fmt(D.rows.filter(r=>r.counts.some(Boolean)).length)+" observed characters + "+
+  fmt(D.rows.filter(r=>!r.counts.some(Boolean)).length)+" extra probes · "+
+  fmt(corpus.reduce((n,r)=>n+r.docs,0))+" documents · "+fmt(corpus.reduce((n,r)=>n+r.chars,0))+" normalized characters";
+for(let i=0;i<2;i++) {
+  for(const [key,m] of Object.entries(D.models)) {
+    const name=m.name.split(" · ")[0];
+    const option=new Option(m.name.endsWith(" · boundary repair") ? "Repaired · "+name : name,key);
+    option.title=m.name;
+    $("model"+i).add(option);
+  }
+  $("model"+i).selectedIndex=i;
+}
+for(const [name,text] of Object.entries(D.examples)) $("examples").append(button(name,()=>{choose(text);renderGrid();}));
+$("text").value=D.examples["Boundary repair"];
+$("text").addEventListener("input",()=>{inspectText();renderGrid();});
+for(const id of ["model0","model1","mode","domain"]) $(id).onchange=()=>{inspectText();renderChart();};
+$("context").onchange=()=>{
+  const idx=known.get($("text").value);
+  if (idx<2*D.rows.length) { $("text").value=probes[idx-idx%2+(+$("context").value)]; inspectText(); }
+  renderChart();
+};
+$("weight").onchange=renderChart;
+$("search").oninput=$("filter").onchange=()=>{renderGrid();$("grid").scrollTop=0;};
+inspectText();
+renderChart();
+</script>
+</body>
+</html>

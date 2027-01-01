@@ -76,6 +76,16 @@ The last column describes each study’s inputs. Selecting a suite runs its supp
 | `gpu` | [Rai-150M continuation](../reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) | Predict and generate at four prompt widths. Measure loss, accuracy, copied text and repetition. | `rai150m` |
 | `gpu` | [Vocabulary transfer](../docs/domain.md#matched-rai-150m-continuation) | Continue training with four vocabulary choices at two seeds. Export six adapted checkpoints. | `rai150m`, `g2`, `wiki` |
 | `gpu` | [G4 inference](../docs/g4.md) | Seven runs on grammatical minimal pairs, 1,152 short-answer prompts per run and controlled retrieval. | `rai150m`, adapted checkpoints, joined pairs, G4 inputs |
+| `research` | [UTF-8 boundary repair](../reports/repair/README.md) | Use existing IDs to restore character boundaries. Compare byte fragments, length, reconstruction, offsets, streaming and Transformers compatibility. | `bakeoff`, `parallel`, `heldout` |
+| `research` | [Translation premiums](../reports/premiums/README.md) | Separate UTF-8 length from token cost on 204 FLORES-200 language and script subsets. | `parallel` |
+| `research` | [Vocabulary use](../reports/utilization/summary.md) | Rényi efficiency, effective vocabulary, unused IDs, imbalance, exposure and marginal savings. | `parallel`, `external`, `train`, `heldout` |
+| `research` | [Unicode allocation](../reports/optimized-unicode/README.md) | Rank 1,280 additions by corpus support and byte fragments. Isolate the emoji diagnostic. | Training partitions beside `train`, `emoji`, `heldout` |
+| `research` | [Targeted emoji and repair](../reports/repair-probe/README.md) | Cross the 80-character diagnostic with boundary repair at 98,304 IDs on three edit seeds. | Saved training evidence and public documents |
+| `research` | [Regional allocation](../reports/adaptive-regional/README.md) | Compare five allocations of 512 merges under a common training sample and vocabulary budget. | `g2`, cached Wikipedia excerpts, `parallel`, `heldout` |
+| `research` | [Romanian morphology](../reports/morphology/README.md) | Measure boundary precision, recall, F1 and segment coverage on annotated forms and clitics. | `parallel`, `external` |
+| `research` | [ByteSpan-inspired fits](../reports/bytespan/README.md) | Train a byte predictor and compare five ways of choosing the last 16,000 merges. | Recovery data containing `train` and `heldout` |
+| `research` | [Joint checkpoint comparison](../reports/interactions/README.md) | Cross two Unicode fits, three regional rankings and repair. Compare 96k refits separately. Train a decoder for each tokenizer at two seeds. | Preceding fits, `g2`, `parallel`, `train`, `heldout`, BF16 CUDA |
+| `research` | [Unicode explorer](../docs/unicode-explorer.md) | Compare characters, byte fragments, token IDs and merge histories in an offline page. | `external` for fresh reference IDs |
 | `reports` | [Tables, figures and explorers](../docs/evaluation.md#offline-path) | Generate README and model card sections, [model index](model-index.md), training mix, comparison and experiment pages, paired and linguistic reports, SVGs and HTML explorers. | Saved results |
 | `reports` | [Hub release staging](../docs/native-fast.md#build-and-verify-the-python-distributions) | Stage the catalog, 15 bundles, model card and PNG assets locally. No upload. | Optional `hub_catalog` |
 | `tests` | [Checkpoint runner](../benchmarks/runner) | Registration, matching input and checkpoint hashes, cache reuse, interrupted runs and candidate comparisons against archived measurements. | Included in pytest |
@@ -99,6 +109,7 @@ Modes apply to the suite as a whole. A render job covers only the reports with a
 | `integration` | `check`, `measure` | [transformers](../tests/test_transformers.py), [ecosystem](../tests/test_ecosystem.py), [serving](../tests/test_serving.py), [native_fast](../tests/test_native_fast.py), [native_json](../tests/test_native_json.py), [json_compiler](../tests/test_json_compiler.py), [verified](../tests/test_verified.py), [runner_systems](../tests/test_runner_systems.py) |
 | `quality` | `check`, `render`, `measure` | [scratch](../tests/test_scratch.py), [coverage_report](../tests/test_coverage_report.py), [g4](../tests/test_g4.py), [benchmarks](../tests/test_benchmarks.py), [runner_systems](../tests/test_runner_systems.py) |
 | `gpu` | `check`, `measure` | [benchmarks](../tests/test_benchmarks.py), [runner_systems](../tests/test_runner_systems.py) |
+| `research` | `check`, `render`, `measure` | [repair](../tests/test_repair.py), [premiums](../tests/test_premiums.py), [utilization](../tests/test_utilization.py), [optimized_unicode](../tests/test_optimized_unicode.py), [adaptive_regional](../tests/test_adaptive_regional.py), [morphology](../tests/test_morphology.py), [bytespan](../tests/test_bytespan.py), [interactions](../tests/test_interactions.py), [unicode_explorer](../tests/test_unicode_explorer.py) |
 | `reports` | `check`, `render` | [names](../tests/test_names.py), [training_data](../tests/test_training_data.py), [hub_release](../tests/test_hub_release.py), [runner](../tests/test_runner.py), [runner_catalog](../tests/test_runner_catalog.py) |
 | `tests` | `check` | [All tests](../tests) |
 
@@ -114,6 +125,7 @@ Set paths with `--input KEY=PATH` before `replay` or add them to `[inputs]` in `
 | `parallel` | Directory with `flores.tgz`, `wmt.tgz` and [pinned references](parallel.md#re-encode-the-text). |
 | `heldout` | Directory with [locked](../reports/experiment/input_hashes.json) `web.jsonl`, `en.jsonl`, `code.jsonl` and `maths.jsonl`. |
 | `train` | Independent Romanian proxy training file, `ro.jsonl`. |
+| `emoji` | Pinned Unicode 16.0 [emoji-test.txt](https://unicode.org/Public/emoji/16.0/emoji-test.txt). |
 | `cuda` | Optional [nine-trial timing archive](../reports/default/cuda.json) for `rai-bench run` projections. The GPU study replay takes fresh timings. |
 | `sample` | The 65% Romanian base mix, `sample.jsonl` in training order. Excludes the separate regional Wikipedia sample. |
 | `lab_wiki` | The full RAI Lab cleaned Wikipedia file, `clean.jsonl`. |

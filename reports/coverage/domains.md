@@ -1,6 +1,6 @@
 # Byte coverage across languages and domains
 
-On 2,250 heldout documents, **SuperBPE B Unicode + regional** (the v1.4.0 default) reduced partial tokens from **5,797 to 2,753** compared with SuperBPE B Unicode. It used 1,959 fewer tokens overall (0.124%). On the paired FLORES-200 translations, the new default produced 0 partial tokens for Romanian and 2 for English.
+On 2,250 heldout documents, **SuperBPE B Unicode + regional** (the default) reduced partial tokens from **5,797 to 2,753** compared with SuperBPE B Unicode. It used 1,959 fewer tokens overall (0.124%). On the paired FLORES-200 translations, the new default produced 0 partial tokens for Romanian and 2 for English.
 
 ![Partial-token rates for five tokenizers across six datasets](domains.svg)
 

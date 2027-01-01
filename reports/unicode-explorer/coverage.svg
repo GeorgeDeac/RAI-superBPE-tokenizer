@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="602" viewBox="0 0 1040 602" role="img" aria-labelledby="name description">
+<title id="name">How often do token boundaries keep characters intact?</title><desc id="description">Each bar counts probes with no incomplete UTF-8 token, out of 951 characters. Higher is better.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="602" rx="18" fill="#f4f7f9"/>
+<text x="28" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">How often do token boundaries keep characters intact?</text>
+<text x="28" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Each bar counts probes with no incomplete UTF-8 token, out of 951 characters. Higher is better.</text>
+<text x="28" y="115" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Tokenizer</text>
+<text x="430" y="115" text-anchor="start" font-size="16" font-weight="600" fill="#087462">Character alone</text>
+<text x="740" y="115" text-anchor="start" font-size="16" font-weight="600" fill="#3466af">After one space</text>
+<rect x="16" y="130" width="1008.00" height="50" rx="6" fill="#fff"/>
+<text x="28" y="152" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional</text>
+<text x="28" y="171" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian base · digits + hyphens</text>
+<rect x="430" y="146" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="146" width="158.03" height="16" rx="4" fill="#087462"/>
+<text x="693" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#087462">699</text>
+<rect x="740" y="146" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="146" width="153.51" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">679</text>
+<text x="28" y="206" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional</text>
+<text x="28" y="225" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian base · digits + hyphens · boundary repair</text>
+<rect x="430" y="200" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="200" width="158.03" height="16" rx="4" fill="#087462"/>
+<text x="693" y="214" text-anchor="end" font-size="17" font-weight="650" fill="#087462">699</text>
+<rect x="740" y="200" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="200" width="157.80" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="214" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">698</text>
+<rect x="16" y="238" width="1008.00" height="50" rx="6" fill="#fff"/>
+<text x="28" y="260" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B</text>
+<text x="28" y="279" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<rect x="430" y="254" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="254" width="72.80" height="16" rx="4" fill="#087462"/>
+<text x="693" y="268" text-anchor="end" font-size="17" font-weight="650" fill="#087462">322</text>
+<rect x="740" y="254" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="254" width="56.75" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="268" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">251</text>
+<text x="28" y="314" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Reuse</text>
+<text x="28" y="333" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<rect x="430" y="308" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="308" width="72.80" height="16" rx="4" fill="#087462"/>
+<text x="693" y="322" text-anchor="end" font-size="17" font-weight="650" fill="#087462">322</text>
+<rect x="740" y="308" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="308" width="76.87" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="322" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">340</text>
+<rect x="16" y="346" width="1008.00" height="50" rx="6" fill="#fff"/>
+<text x="28" y="368" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode</text>
+<text x="28" y="387" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<rect x="430" y="362" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="362" width="117.11" height="16" rx="4" fill="#087462"/>
+<text x="693" y="376" text-anchor="end" font-size="17" font-weight="650" fill="#087462">518</text>
+<rect x="740" y="362" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="362" width="106.71" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="376" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">472</text>
+<text x="28" y="422" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">BPE 96k (released)</text>
+<text x="28" y="441" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
+<rect x="430" y="416" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="416" width="67.15" height="16" rx="4" fill="#087462"/>
+<text x="693" y="430" text-anchor="end" font-size="17" font-weight="650" fill="#087462">297</text>
+<rect x="740" y="416" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="416" width="51.55" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="430" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">228</text>
+<rect x="16" y="454" width="1008.00" height="50" rx="6" fill="#fff"/>
+<text x="28" y="476" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Neurograf 80k</text>
+<text x="28" y="495" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">original</text>
+<rect x="430" y="470" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="470" width="76.19" height="16" rx="4" fill="#087462"/>
+<text x="693" y="484" text-anchor="end" font-size="17" font-weight="650" fill="#087462">337</text>
+<rect x="740" y="470" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="470" width="60.81" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="484" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">269</text>
+<text x="28" y="538" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Qwen 3 8B</text>
+<rect x="430" y="524" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="430" y="524" width="199.40" height="16" rx="4" fill="#087462"/>
+<text x="693" y="538" text-anchor="end" font-size="17" font-weight="650" fill="#087462">882</text>
+<rect x="740" y="524" width="215.00" height="16" rx="4" fill="#dce6ec"/>
+<rect x="740" y="524" width="103.09" height="16" rx="4" fill="#3466af"/>
+<text x="1003" y="538" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">456</text>
+<text x="28" y="582" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">One probe per character and context. Each model uses its saved normalization.</text>
+</svg>

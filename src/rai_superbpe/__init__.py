@@ -8,13 +8,13 @@ from pathlib import Path
 from tokenizers import Tokenizer
 
 from .names import B96, COVERAGE, REGIONAL, UNICODE, display_name
-from .runtime import SuperBPE, _data_folder, _sha, _validate_normalization
+from .runtime import SuperBPE, _bundle_digests, _data_folder, _sha, _validate_normalization
 from .stream import TokenStream, TokenDelta
 from .text import normalize
 
 __all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
            "display_name", "DEFAULT", "B96", "UNICODE", "REGIONAL", "MODELS", "EXTERNAL", "load_path", "raw_batch",
-           "register_transformers"]
+           "register_transformers", "resolve_repair_boundaries"]
 DEFAULT = REGIONAL
 _ROOT = Path(__file__).resolve().parent
 MODELS = _ROOT / "models"
@@ -28,13 +28,42 @@ def available():
     return _NAMES.copy()
 
 
-def load_path(path, *, aligned=False, backend="auto", normalization="romanian"):
-    """Read an explicit training output folder or a single BPE tokenizer.json."""
+def _local_options(path, repair_boundaries):
+    config = {}
+    if path is not None and Path(path).is_dir():
+        file = Path(path) / "tokenizer_config.json"
+        if file.is_file():
+            config = json.loads(file.read_bytes())
+            if not isinstance(config, dict):
+                raise ValueError("Expected a JSON object in tokenizer_config.json")
+    if repair_boundaries is None:
+        repair_boundaries = config.get("repair_boundaries", False)
+    if type(repair_boundaries) is not bool:
+        raise TypeError("repair_boundaries must be a boolean")
+    return repair_boundaries, config.get("bundle_sha256")
+
+
+def resolve_repair_boundaries(path, repair_boundaries=None) -> bool:
+    """Return the override or saved HF setting. Raw training folders default to False."""
+    return _local_options(path, repair_boundaries)[0]
+
+
+def load_path(path, *, aligned=False, backend="auto", normalization="romanian", repair_boundaries=None):
+    """Read a training folder, HF bundle or BPE tokenizer.json. Omit repair_boundaries
+    to inherit a saved setting. Repair requires 98,304 IDs with the original
+    96,512-ID SuperBPE B Unicode prefix.
+    """
     path = Path(path)
+    repair_boundaries, digests = _local_options(path, repair_boundaries)
     if path.is_dir() and (_data_folder(path.resolve()) / "stage1.json").is_file():
         path = path.resolve()
-        return SuperBPE(path, aligned=aligned, backend=backend, normalization=normalization)
+        if digests is not None:
+            _bundle_digests(path, digests)
+        return SuperBPE(path, aligned=aligned, backend=backend, normalization=normalization,
+                        repair_boundaries=repair_boundaries)
     _validate_normalization(normalization)
+    if repair_boundaries:
+        raise ValueError("Boundary repair requires SuperBPE B Unicode + regional")
     if aligned or backend != "auto":
         raise ValueError("ID alignment and selectable backends require SuperBPE")
     if path.is_dir():
@@ -66,12 +95,17 @@ def _verified_path(name, external_dir=None):
     return path
 
 
-def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None, normalization="romanian"):
-    """Open a verified tokenizer. Use normalization="literal" for byte-exact RAI text."""
+def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None, normalization="romanian",
+         repair_boundaries=False):
+    """Open a verified tokenizer. Use normalization="literal" for byte-exact RAI text.
+
+    On the frozen v1.4 regional model, repair_boundaries=True can change pairs
+    of IDs to avoid splitting UTF-8 characters without changing token counts.
+    """
     if name.removesuffix("-BPE") in EXTERNAL and normalization != "romanian":
         raise ValueError("External tokenizers retain their own normalization")
     return load_path(_verified_path(name, external_dir), aligned=aligned, backend=backend,
-                     normalization=normalization)
+                     normalization=normalization, repair_boundaries=repair_boundaries)
 
 
 def __getattr__(name):

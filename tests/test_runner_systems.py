@@ -7,7 +7,8 @@ import pytest
 
 from benchmarks import cuda, proxy, runtime
 from benchmarks.common import ROOT, read, write
-from benchmarks.runner import systems
+from benchmarks.runner import engine, store, systems
+from benchmarks.runner.__main__ import main as bench
 from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE, SuperBPE, display_name, load_path
 from rai_superbpe.names import RELEASE
 from rai_superbpe.train import main
@@ -73,6 +74,46 @@ def test_offline_export_and_parity(ctx):
     assert row["documents"] >= 4 and row["tokens"] > 0
     assert row["id_failures"] == row["decode_failures"] == row["alignment_failures"] == 0
     assert not list(ctx.work.iterdir())
+
+
+def test_runner_repaired_hf_inheritance_and_export(tmp_path, monkeypatch):
+    pytest.importorskip("transformers", minversion="5.27.1")
+    from rai_superbpe.export_hf import export_tokenizer
+
+    home = tmp_path / "bench"
+    saved = tmp_path / "saved"
+    export_tokenizer(saved, fast=True, repair_boundaries=True)
+    monkeypatch.setattr(systems.common, "domains", lambda: {"probes": [" ⁄", " 🌈\n"]})
+    measured = []
+    integrate = systems.integration
+
+    def check(ctx):
+        measured.append(ctx.tok.encode(" ⁄").ids)
+        return integrate(ctx)
+
+    monkeypatch.setattr(systems, "integration", check)
+    args = ["--home", str(home)]
+    for name, path, flags, repaired, cached in (
+        ("saved", saved, [], True, False),
+        ("ordinary", saved, ["--no-repair-boundaries"], False, False),
+        ("raw", MODELS / REGIONAL, ["--repair-boundaries"], True, True),
+    ):
+        assert bench([*args, "register", name, "--path", str(path), *flags]) == 0
+        assert bench([*args, "run", name, "--suite", "integration"]) == 0
+        marker = read(store.folder(home, name) / "full/integration.json")
+        assert marker["cached"] is cached
+        result = engine.inspect(home, name, {})[1]["integration"]
+        assert result["protocol"]["repair_boundaries"] is repaired
+        assert result["result"]["metrics"]["Transformers ID parity (%)"] == 100
+        assert result["result"]["metrics"]["Transformers alignment parity (%)"] == 100
+    assert measured == [[348, 96324], [96626, 354]]
+    # Force a raw checkpoint through export as well. It has no saved setting to inherit.
+    assert bench([*args, "run", "raw", "--suite", "integration", "--force"]) == 0
+    assert measured[-1] == [348, 96324]
+    config = saved / "tokenizer_config.json"
+    write(config, {**read(config), "bundle_sha256": {}})
+    assert bench([*args, "run", "saved", "--suite", "integration"]) == 1
+    assert bench([*args, "history", "saved"]) == 0
 
 
 @pytest.fixture

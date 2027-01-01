@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="426" viewBox="0 0 1040 426" role="img" aria-labelledby="name description">
+<title id="name">Which learned rules reach the output?</title><desc id="description">Final emissions per learned ID, pooled over the seven clean evaluation domains.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="426" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Which learned rules reach the output?</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">16,000 learned IDs in each tail   ·   7 held-out domains pooled   ·   hidden child merges excluded</text>
+<rect x="278" y="105" width="13.00" height="13" rx="4" fill="#087462"/>
+<text x="299" y="117" text-anchor="start" font-size="15" font-weight="550" fill="#162f43">10 or more</text>
+<rect x="420" y="105" width="13.00" height="13" rx="4" fill="#3466af"/>
+<text x="441" y="117" text-anchor="start" font-size="15" font-weight="550" fill="#162f43">1 to 9</text>
+<rect x="562" y="105" width="13.00" height="13" rx="4" fill="#c8d6df"/>
+<text x="583" y="117" text-anchor="start" font-size="15" font-weight="550" fill="#162f43">Unseen</text>
+<text x="30" y="117" text-anchor="start" font-size="15" font-weight="650" fill="#4b6477">Tokenizer</text>
+<text x="787" y="117" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">10+</text>
+<text x="896" y="117" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">1–9</text>
+<text x="1006" y="117" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">Unseen</text>
+<text x="30" y="160" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Frequency</text>
+<rect x="278.0" y="144" width="214.28" height="20" rx="0" fill="#087462"/>
+<text x="787" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#087462">8,362</text>
+<rect x="492.28" y="144" width="176.17" height="20" rx="0" fill="#3466af"/>
+<text x="896" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">6,875</text>
+<rect x="668.45" y="144" width="19.55" height="20" rx="0" fill="#c8d6df"/>
+<text x="1006" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">763</text>
+<text x="30" y="204" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Surprisal</text>
+<rect x="278.0" y="188" width="212.51" height="20" rx="0" fill="#087462"/>
+<text x="787" y="204" text-anchor="end" font-size="17" font-weight="650" fill="#087462">8,293</text>
+<rect x="490.51" y="188" width="176.89" height="20" rx="0" fill="#3466af"/>
+<text x="896" y="204" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">6,903</text>
+<rect x="667.4" y="188" width="20.60" height="20" rx="0" fill="#c8d6df"/>
+<text x="1006" y="204" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">804</text>
+<text x="30" y="248" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Entropy</text>
+<rect x="278.0" y="232" width="211.23" height="20" rx="0" fill="#087462"/>
+<text x="787" y="248" text-anchor="end" font-size="17" font-weight="650" fill="#087462">8,243</text>
+<rect x="489.23" y="232" width="177.50" height="20" rx="0" fill="#3466af"/>
+<text x="896" y="248" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">6,927</text>
+<rect x="666.73" y="232" width="21.27" height="20" rx="0" fill="#c8d6df"/>
+<text x="1006" y="248" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">830</text>
+<text x="30" y="292" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Combined</text>
+<rect x="278.0" y="276" width="210.15" height="20" rx="0" fill="#087462"/>
+<text x="787" y="292" text-anchor="end" font-size="17" font-weight="650" fill="#087462">8,201</text>
+<rect x="488.15" y="276" width="179.35" height="20" rx="0" fill="#3466af"/>
+<text x="896" y="292" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">6,999</text>
+<rect x="667.5" y="276" width="20.50" height="20" rx="0" fill="#c8d6df"/>
+<text x="1006" y="292" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">800</text>
+<text x="30" y="336" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Seeded</text>
+<rect x="278.0" y="320" width="217.12" height="20" rx="0" fill="#087462"/>
+<text x="787" y="336" text-anchor="end" font-size="17" font-weight="650" fill="#087462">8,473</text>
+<rect x="495.12" y="320" width="172.97" height="20" rx="0" fill="#3466af"/>
+<text x="896" y="336" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">6,750</text>
+<rect x="668.09" y="320" width="19.91" height="20" rx="0" fill="#c8d6df"/>
+<text x="1006" y="336" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">777</text>
+<text x="30" y="389" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">An unseen ID can still be useful as an intermediate merge or appear on another sample.</text>
+</svg>

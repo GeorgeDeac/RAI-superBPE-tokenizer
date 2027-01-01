@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-labelledby="name description">
+<title id="name">Predicting the next UTF-8 byte</title><desc id="description">Held-out log loss for the unigram and causal four-gram, in bits per byte.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="480" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Predicting the next UTF-8 byte</text>
+<text x="30" y="73" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">The same Romanian training slice supplies both models. Lower log loss is better.</text>
+<text x="30" y="118" text-anchor="start" font-size="15" font-weight="650" fill="#4b6477">Held-out domain</text>
+<text x="771" y="118" text-anchor="end" font-size="15" font-weight="650" fill="#a55a0c">Unigram</text>
+<text x="887" y="118" text-anchor="end" font-size="15" font-weight="650" fill="#087462">Four-gram</text>
+<text x="1006" y="118" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">Entropy</text>
+<rect x="192.0" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="192.0" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">0</text>
+<rect x="270.33" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="270.33" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">1</text>
+<rect x="348.67" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="348.67" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">2</text>
+<rect x="427.0" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="427.0" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">3</text>
+<rect x="505.33" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="505.33" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">4</text>
+<rect x="583.67" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="583.67" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">5</text>
+<rect x="662.0" y="131" width="1.00" height="268" rx="4" fill="#d5dfe6"/>
+<text x="662.0" y="118" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">6</text>
+<text x="30" y="154" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">Romanian web</text>
+<rect x="400.34" y="146" width="154.30" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="554.64" cy="148" r="6" fill="#a55a0c"/>
+<circle cx="400.34" cy="148" r="6" fill="#087462"/>
+<text x="771" y="154" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">4.629</text>
+<text x="887" y="154" text-anchor="end" font-size="17" font-weight="650" fill="#087462">2.660</text>
+<text x="1006" y="154" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.571</text>
+<text x="30" y="193" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">Wikipedia</text>
+<rect x="450.67" y="185" width="136.53" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="587.2" cy="187" r="6" fill="#a55a0c"/>
+<circle cx="450.67" cy="187" r="6" fill="#087462"/>
+<text x="771" y="193" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">5.045</text>
+<text x="887" y="193" text-anchor="end" font-size="17" font-weight="650" fill="#087462">3.302</text>
+<text x="1006" y="193" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.617</text>
+<text x="30" y="232" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">Books</text>
+<rect x="423.52" y="224" width="146.43" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="569.95" cy="226" r="6" fill="#a55a0c"/>
+<circle cx="423.52" cy="226" r="6" fill="#087462"/>
+<text x="771" y="232" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">4.825</text>
+<text x="887" y="232" text-anchor="end" font-size="17" font-weight="650" fill="#087462">2.956</text>
+<text x="1006" y="232" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.454</text>
+<text x="30" y="271" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">Legal</text>
+<rect x="559.62" y="263" width="43.92" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="559.62" cy="265" r="6" fill="#a55a0c"/>
+<circle cx="603.54" cy="265" r="6" fill="#087462"/>
+<text x="771" y="271" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">4.693</text>
+<text x="887" y="271" text-anchor="end" font-size="17" font-weight="650" fill="#087462">5.254</text>
+<text x="1006" y="271" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.859</text>
+<text x="30" y="310" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">English</text>
+<rect x="500.34" y="302" width="77.49" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="577.83" cy="304" r="6" fill="#a55a0c"/>
+<circle cx="500.34" cy="304" r="6" fill="#087462"/>
+<text x="771" y="310" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">4.926</text>
+<text x="887" y="310" text-anchor="end" font-size="17" font-weight="650" fill="#087462">3.936</text>
+<text x="1006" y="310" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.831</text>
+<text x="30" y="349" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">Code</text>
+<rect x="654.8" y="341" width="5.71" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="654.8" cy="343" r="6" fill="#a55a0c"/>
+<circle cx="660.51" cy="343" r="6" fill="#087462"/>
+<text x="771" y="349" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">5.908</text>
+<text x="887" y="349" text-anchor="end" font-size="17" font-weight="650" fill="#087462">5.981</text>
+<text x="1006" y="349" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.880</text>
+<text x="30" y="388" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">Maths</text>
+<rect x="592.95" y="380" width="44.59" height="4" rx="4" fill="#afc0cc"/>
+<circle cx="637.54" cy="382" r="6" fill="#a55a0c"/>
+<circle cx="592.95" cy="382" r="6" fill="#087462"/>
+<text x="771" y="388" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">5.688</text>
+<text x="887" y="388" text-anchor="end" font-size="17" font-weight="650" fill="#087462">5.118</text>
+<text x="1006" y="388" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">2.907</text>
+<text x="30" y="444" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Entropy measures uncertainty before each byte. Log loss measures surprise at the actual byte.</text>
+</svg>

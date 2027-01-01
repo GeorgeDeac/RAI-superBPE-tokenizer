@@ -57,8 +57,9 @@ def replay(args, home, inputs):
         summary(out, full_plan)
         env = os.environ.copy()
         paths = [ROOT / "src", ROOT]
-        if job.startswith("measure-g2-") or job == "measure-flores-plus":
-            harness = inputs["g2_harness" if job.startswith("measure-g2-") else "flores_harness"]
+        harnesses = {"measure-flores-plus": "flores_harness", "measure-repair": "bakeoff"}
+        if job.startswith("measure-g2-") or job in harnesses:
+            harness = inputs[harnesses.get(job, "g2_harness")]
             if not harness.is_dir():
                 save(record, {"command": argv, "status": "blocked"})
                 summary(out, full_plan)

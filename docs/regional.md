@@ -4,7 +4,7 @@ The six-language fit saved **15.55%** of tokens with 512 extra IDs and **20.40%*
 
 [Per-language counts](../reports/regional/counts.csv) · [Frozen pairs and training hashes](../reports/regional/vocab.json) · [Source ranges](../reports/regional/sources.json) · [Overlap audit](../reports/regional/overlap.json)
 
-The [v1.4.0 default](training-data.md#how-the-98304-entries-were-built) uses the same 65% Romanian base fit. Only the regional vocabulary uses the separate Wikipedia sample. The builder skips pairs already covered by the Unicode upgrade and takes the next compatible pairs. This changes [how many pairs each language contributes](training-data.md#regional-pair-training) in the combined tokenizer.
+The [default](training-data.md#how-the-98304-entries-were-built) uses the same 65% Romanian base fit. Only the regional vocabulary uses the separate Wikipedia sample. The builder skips pairs already covered by the Unicode upgrade and takes the next compatible pairs. This changes [how many pairs each language contributes](training-data.md#regional-pair-training) in the combined tokenizer.
 
 The [combined experiment](../reports/selection/README.md#translation-held-out-text-and-proxy-training) added 1,280 Unicode rules alongside the 512 regional pairs and used Romanian normalization. That 98,304-entry tokenizer saved 15.88% across the same five languages. The table below isolates the regional pairs and preserves the original bytes.
 
@@ -48,6 +48,11 @@ In [ByteSpan, Figure 5 and footnote 6](https://arxiv.org/pdf/2506.18639#page=7),
 A pair nominated by one language can still save tokens in several others. [Limisiewicz et al. (2023)](https://aclanthology.org/2023.findings-acl.350/) study how language-specific vocabulary and shared tokens affect different downstream tasks. We measure the savings for each language in the [FLORES comparison](#what-changed).
 
 The pair lists stay fixed throughout selection. [Purason et al. (2026)](https://aclanthology.org/2026.findings-eacl.341/) study a related way to extend an existing tokenizer by continuing BPE training and updating the candidates after each merge. In the [combined RAI tokenizer](training-data.md#regional-pair-training), the builder walks the saved list and skips pairs already covered by the 1,280 new Unicode rules. That changes the final language counts without changing the base fit.
+
+The [follow-up allocation study](adaptive-regional.md) asks what changes if languages
+share a pool of entries or receive credit for pairs used by several languages.
+The [joint comparison](research.md#deciding-what-to-use) also refits equal rotation
+after the Unicode extension, so the effect of training order can be measured separately.
 
 ## Data, licensing and exclusions
 

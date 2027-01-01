@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="674" viewBox="0 0 1040 674" role="img" aria-labelledby="name description">
+<title id="name">Where does regional allocation save tokens?</title><desc id="description">Positive values mean fewer tokens than SuperBPE B Unicode + regional v1.4.0. Negative values mean more.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="674" rx="18" fill="#f4f7f9"/>
+<text x="28" y="42" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Where does regional allocation save tokens?</text>
+<text x="28" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">FLORES-200  /  percent saved against SuperBPE B Unicode + regional v1.4.0  /  higher is better</text>
+<text x="28" y="114" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Five translations pooled</text>
+<text x="1006" y="114" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">95% paired article intervals</text>
+<text x="220.0" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0%</text>
+<rect x="220.0" y="164" width="1.00" height="180" rx="4" fill="#ccdce7"/>
+<text x="347.5" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">1%</text>
+<rect x="347.5" y="164" width="1.00" height="180" rx="4" fill="#ccdce7"/>
+<text x="475.0" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2%</text>
+<rect x="475.0" y="164" width="1.00" height="180" rx="4" fill="#ccdce7"/>
+<text x="602.5" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">3%</text>
+<rect x="602.5" y="164" width="1.00" height="180" rx="4" fill="#ccdce7"/>
+<text x="730.0" y="152" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">4%</text>
+<rect x="730.0" y="164" width="1.00" height="180" rx="4" fill="#ccdce7"/>
+<text x="28" y="187" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Equal rotation</text>
+<rect x="275.58" y="181" width="9.66" height="2" rx="4" fill="#087462"/>
+<rect x="274.58" y="177" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="284.24" y="177" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="276.9" y="178.5" width="7.00" height="7" rx="4" fill="#087462"/>
+<text x="1006" y="187" text-anchor="end" font-size="17" font-weight="600" fill="#087462">+0.47%  [0.44, 0.51]</text>
+<text x="28" y="223" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Fragmentation</text>
+<rect x="552.82" y="217" width="13.82" height="2" rx="4" fill="#087462"/>
+<rect x="551.82" y="213" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="565.65" y="213" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="556.31" y="214.5" width="7.00" height="7" rx="4" fill="#087462"/>
+<text x="1006" y="223" text-anchor="end" font-size="17" font-weight="600" fill="#087462">+2.67%  [2.61, 2.72]</text>
+<text x="28" y="259" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Expected savings</text>
+<rect x="542.71" y="253" width="13.06" height="2" rx="4" fill="#087462"/>
+<rect x="541.71" y="249" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="554.76" y="249" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="545.75" y="250.5" width="7.00" height="7" rx="4" fill="#087462"/>
+<text x="1006" y="259" text-anchor="end" font-size="17" font-weight="600" fill="#087462">+2.58%  [2.53, 2.63]</text>
+<text x="28" y="295" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Minimum + pool</text>
+<rect x="660.01" y="289" width="21.02" height="2" rx="4" fill="#087462"/>
+<rect x="659.01" y="285" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="680.04" y="285" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="666.97" y="286.5" width="7.00" height="7" rx="4" fill="#087462"/>
+<text x="1006" y="295" text-anchor="end" font-size="17" font-weight="600" fill="#087462">+3.53%  [3.45, 3.62]</text>
+<text x="28" y="331" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Minimum + reward</text>
+<rect x="652.65" y="325" width="20.54" height="2" rx="4" fill="#087462"/>
+<rect x="651.65" y="321" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="672.19" y="321" width="2.00" height="10" rx="1" fill="#087462"/>
+<rect x="659.36" y="322.5" width="7.00" height="7" rx="4" fill="#087462"/>
+<text x="1006" y="331" text-anchor="end" font-size="17" font-weight="600" fill="#087462">+3.47%  [3.39, 3.55]</text>
+<text x="28" y="390" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Each translation</text>
+<text x="1006" y="390" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">Green saves tokens    /    Amber costs tokens</text>
+<text x="290" y="432" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">German</text>
+<text x="28" y="471" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Equal rotation</text>
+<rect x="215" y="450" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="290" y="471" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-0.04%</text>
+<text x="28" y="509" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Fragmentation</text>
+<rect x="215" y="488" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="290" y="509" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-1.76%</text>
+<text x="28" y="547" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Expected savings</text>
+<rect x="215" y="526" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="290" y="547" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-1.48%</text>
+<text x="28" y="585" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Minimum + pool</text>
+<rect x="215" y="564" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="290" y="585" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-1.51%</text>
+<text x="28" y="623" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Minimum + reward</text>
+<rect x="215" y="602" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="290" y="623" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-1.79%</text>
+<text x="447" y="432" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Hungarian</text>
+<rect x="372" y="450" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="447" y="471" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-0.18%</text>
+<rect x="372" y="488" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="447" y="509" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-0.69%</text>
+<rect x="372" y="526" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="447" y="547" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+0.25%</text>
+<rect x="372" y="564" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="447" y="585" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-0.57%</text>
+<rect x="372" y="602" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="447" y="623" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-1.70%</text>
+<text x="604" y="432" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Ukrainian</text>
+<rect x="529" y="450" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="604" y="471" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-0.26%</text>
+<rect x="529" y="488" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="604" y="509" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+3.59%</text>
+<rect x="529" y="526" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="604" y="547" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+3.22%</text>
+<rect x="529" y="564" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="604" y="585" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+5.36%</text>
+<rect x="529" y="602" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="604" y="623" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+4.79%</text>
+<text x="761" y="432" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Bulgarian</text>
+<rect x="686" y="450" width="150.00" height="32" rx="4" fill="#f8ead6"/>
+<text x="761" y="471" text-anchor="middle" font-size="17" font-weight="600" fill="#a55a0c">-0.94%</text>
+<rect x="686" y="488" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="761" y="509" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+3.25%</text>
+<rect x="686" y="526" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="761" y="547" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+2.46%</text>
+<rect x="686" y="564" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="761" y="585" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+4.02%</text>
+<rect x="686" y="602" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="761" y="623" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+4.39%</text>
+<text x="918" y="432" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Serbian Cyrillic</text>
+<rect x="843" y="450" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="918" y="471" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+3.54%</text>
+<rect x="843" y="488" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="918" y="509" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+6.92%</text>
+<rect x="843" y="526" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="918" y="547" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+6.77%</text>
+<rect x="843" y="564" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="918" y="585" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+7.99%</text>
+<rect x="843" y="602" width="150.00" height="32" rx="4" fill="#def2eb"/>
+<text x="918" y="623" text-anchor="middle" font-size="17" font-weight="600" fill="#087462">+9.06%</text>
+</svg>

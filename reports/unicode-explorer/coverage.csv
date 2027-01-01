@@ -1,0 +1,369 @@
+tokenizer,context,group,probes,whole,single_token,occurrences,whole_occurrences
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,All,951,699,699,11107095,11106812
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Spaces & controls,19,8,8,2278379,2278342
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Punctuation,47,47,47,376219,376219
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Symbols & marks,75,65,65,11918,11898
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Numbers,33,33,33,220713,220713
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Latin,278,258,258,8213993,8213960
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Greek,78,57,57,1498,1479
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Cyrillic,97,89,89,3906,3897
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Hebrew,31,28,28,124,116
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Arabic,47,39,39,167,163
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Syriac,5,0,0,7,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Devanagari,61,22,22,34,21
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Kannada,8,0,0,10,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Thai,12,1,1,14,1
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Georgian,10,0,0,16,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Hangul,28,0,0,26,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Emoji,48,46,46,0,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Glagolitic,7,0,0,9,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Hiragana,5,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Katakana,15,0,0,18,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Han,38,6,6,29,3
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Old Persian,3,0,0,3,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,bare,Cuneiform,6,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,All,951,679,594,11107095,11106586
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Spaces & controls,19,5,4,2278379,2278239
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Punctuation,47,45,45,376219,376215
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Symbols & marks,75,63,58,11918,11897
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Numbers,33,33,0,220713,220713
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Latin,278,257,242,8213993,8213959
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Greek,78,50,50,1498,1372
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Cyrillic,97,88,80,3906,3897
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Hebrew,31,28,27,124,116
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Arabic,47,39,24,167,163
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Syriac,5,0,0,7,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Devanagari,61,19,18,34,12
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Kannada,8,0,0,10,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Thai,12,1,0,14,1
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Georgian,10,0,0,16,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Hangul,28,0,0,26,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Emoji,48,46,46,0,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Glagolitic,7,0,0,9,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Hiragana,5,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Katakana,15,0,0,18,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Han,38,5,0,29,2
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Old Persian,3,0,0,3,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens,space,Cuneiform,6,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,All,951,699,699,11107095,11106812
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Spaces & controls,19,8,8,2278379,2278342
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Punctuation,47,47,47,376219,376219
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Symbols & marks,75,65,65,11918,11898
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Numbers,33,33,33,220713,220713
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Latin,278,258,258,8213993,8213960
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Greek,78,57,57,1498,1479
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Cyrillic,97,89,89,3906,3897
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Hebrew,31,28,28,124,116
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Arabic,47,39,39,167,163
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Syriac,5,0,0,7,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Devanagari,61,22,22,34,21
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Kannada,8,0,0,10,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Thai,12,1,1,14,1
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Georgian,10,0,0,16,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Hangul,28,0,0,26,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Emoji,48,46,46,0,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Glagolitic,7,0,0,9,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Hiragana,5,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Katakana,15,0,0,18,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Han,38,6,6,29,3
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Old Persian,3,0,0,3,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,bare,Cuneiform,6,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,All,951,698,594,11107095,11106811
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Spaces & controls,19,8,4,2278379,2278342
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Punctuation,47,47,45,376219,376219
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Symbols & marks,75,65,58,11918,11898
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Numbers,33,33,0,220713,220713
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Latin,278,258,242,8213993,8213960
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Greek,78,57,50,1498,1479
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Cyrillic,97,89,80,3906,3897
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Hebrew,31,28,27,124,116
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Arabic,47,39,24,167,163
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Syriac,5,0,0,7,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Devanagari,61,22,18,34,21
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Kannada,8,0,0,10,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Thai,12,1,0,14,1
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Georgian,10,0,0,16,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Hangul,28,0,0,26,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Emoji,48,46,46,0,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Glagolitic,7,0,0,9,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Hiragana,5,0,0,6,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Katakana,15,0,0,18,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Han,38,5,0,29,2
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Old Persian,3,0,0,3,0
+SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · boundary repair,space,Cuneiform,6,0,0,6,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,All,951,322,322,11107095,11104658
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Spaces & controls,19,7,7,2278379,2278342
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Punctuation,47,46,46,376219,376218
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Symbols & marks,75,33,33,11918,11821
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Numbers,33,15,15,220713,220713
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Latin,278,124,124,8213993,8212435
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Greek,78,30,30,1498,1349
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Cyrillic,97,36,36,3906,3583
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Hebrew,31,11,11,124,76
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Arabic,47,12,12,167,106
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Syriac,5,0,0,7,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Devanagari,61,4,4,34,13
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Kannada,8,0,0,10,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Thai,12,1,1,14,1
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Georgian,10,0,0,16,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Hangul,28,0,0,26,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Emoji,48,1,1,0,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Glagolitic,7,0,0,9,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Hiragana,5,0,0,6,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Katakana,15,0,0,18,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Han,38,2,2,29,1
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Old Persian,3,0,0,3,0
+SuperBPE B · 65% Romanian · digits + hyphens,bare,Cuneiform,6,0,0,6,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,All,951,251,206,11107095,11098158
+SuperBPE B · 65% Romanian · digits + hyphens,space,Spaces & controls,19,4,3,2278379,2278239
+SuperBPE B · 65% Romanian · digits + hyphens,space,Punctuation,47,37,37,376219,376208
+SuperBPE B · 65% Romanian · digits + hyphens,space,Symbols & marks,75,32,32,11918,11767
+SuperBPE B · 65% Romanian · digits + hyphens,space,Numbers,33,15,0,220713,220713
+SuperBPE B · 65% Romanian · digits + hyphens,space,Latin,278,88,80,8213993,8206746
+SuperBPE B · 65% Romanian · digits + hyphens,space,Greek,78,18,18,1498,787
+SuperBPE B · 65% Romanian · digits + hyphens,space,Cyrillic,97,38,30,3906,3600
+SuperBPE B · 65% Romanian · digits + hyphens,space,Hebrew,31,3,2,124,9
+SuperBPE B · 65% Romanian · digits + hyphens,space,Arabic,47,8,0,167,83
+SuperBPE B · 65% Romanian · digits + hyphens,space,Syriac,5,0,0,7,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Devanagari,61,1,0,34,4
+SuperBPE B · 65% Romanian · digits + hyphens,space,Kannada,8,0,0,10,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Thai,12,1,0,14,1
+SuperBPE B · 65% Romanian · digits + hyphens,space,Georgian,10,0,0,16,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Hangul,28,0,0,26,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Emoji,48,4,4,0,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Glagolitic,7,0,0,9,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Hiragana,5,0,0,6,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Katakana,15,0,0,18,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Han,38,2,0,29,1
+SuperBPE B · 65% Romanian · digits + hyphens,space,Old Persian,3,0,0,3,0
+SuperBPE B · 65% Romanian · digits + hyphens,space,Cuneiform,6,0,0,6,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,All,951,322,322,11107095,11104658
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Spaces & controls,19,7,7,2278379,2278342
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Punctuation,47,46,46,376219,376218
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Symbols & marks,75,33,33,11918,11821
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Numbers,33,15,15,220713,220713
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Latin,278,124,124,8213993,8212435
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Greek,78,30,30,1498,1349
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Cyrillic,97,36,36,3906,3583
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Hebrew,31,11,11,124,76
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Arabic,47,12,12,167,106
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Syriac,5,0,0,7,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Devanagari,61,4,4,34,13
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Kannada,8,0,0,10,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Thai,12,1,1,14,1
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Georgian,10,0,0,16,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Hangul,28,0,0,26,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Emoji,48,1,1,0,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Glagolitic,7,0,0,9,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Hiragana,5,0,0,6,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Katakana,15,0,0,18,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Han,38,2,2,29,1
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Old Persian,3,0,0,3,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,bare,Cuneiform,6,0,0,6,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,All,951,340,206,11107095,11104956
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Spaces & controls,19,7,3,2278379,2278342
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Punctuation,47,45,37,376219,376217
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Symbols & marks,75,39,32,11918,11832
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Numbers,33,15,0,220713,220713
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Latin,278,127,80,8213993,8212600
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Greek,78,31,18,1498,1353
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Cyrillic,97,42,30,3906,3702
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Hebrew,31,11,2,124,76
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Arabic,47,12,0,167,106
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Syriac,5,0,0,7,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Devanagari,61,4,0,34,13
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Kannada,8,0,0,10,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Thai,12,1,0,14,1
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Georgian,10,0,0,16,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Hangul,28,0,0,26,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Emoji,48,4,4,0,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Glagolitic,7,0,0,9,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Hiragana,5,0,0,6,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Katakana,15,0,0,18,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Han,38,2,0,29,1
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Old Persian,3,0,0,3,0
+SuperBPE B Reuse · 65% Romanian · digits + hyphens,space,Cuneiform,6,0,0,6,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,All,951,518,518,11107095,11106539
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Spaces & controls,19,7,7,2278379,2278342
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Punctuation,47,47,47,376219,376219
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Symbols & marks,75,54,54,11918,11860
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Numbers,33,16,16,220713,220713
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Latin,278,255,255,8213993,8213907
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Greek,78,39,39,1498,1422
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Cyrillic,97,67,67,3906,3877
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Hebrew,31,11,11,124,76
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Arabic,47,12,12,167,106
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Syriac,5,0,0,7,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Devanagari,61,4,4,34,13
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Kannada,8,0,0,10,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Thai,12,1,1,14,1
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Georgian,10,0,0,16,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Hangul,28,0,0,26,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Emoji,48,1,1,0,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Glagolitic,7,0,0,9,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Hiragana,5,0,0,6,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Katakana,15,0,0,18,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Han,38,4,4,29,3
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Old Persian,3,0,0,3,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,bare,Cuneiform,6,0,0,6,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,All,951,472,416,11107095,11105845
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Spaces & controls,19,4,3,2278379,2278239
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Punctuation,47,42,42,376219,376211
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Symbols & marks,75,51,46,11918,11793
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Numbers,33,16,0,220713,220713
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Latin,278,254,242,8213993,8213906
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Greek,78,30,30,1498,1098
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Cyrillic,97,55,47,3906,3786
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Hebrew,31,3,2,124,9
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Arabic,47,8,0,167,83
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Syriac,5,0,0,7,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Devanagari,61,1,0,34,4
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Kannada,8,0,0,10,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Thai,12,1,0,14,1
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Georgian,10,0,0,16,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Hangul,28,0,0,26,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Emoji,48,4,4,0,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Glagolitic,7,0,0,9,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Hiragana,5,0,0,6,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Katakana,15,0,0,18,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Han,38,3,0,29,2
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Old Persian,3,0,0,3,0
+SuperBPE B Unicode · 65% Romanian · digits + hyphens,space,Cuneiform,6,0,0,6,0
+BPE 96k (released) · 70% Romanian · standard,bare,All,951,297,297,11107095,11104449
+BPE 96k (released) · 70% Romanian · standard,bare,Spaces & controls,19,4,4,2278379,2278239
+BPE 96k (released) · 70% Romanian · standard,bare,Punctuation,47,44,44,376219,376217
+BPE 96k (released) · 70% Romanian · standard,bare,Symbols & marks,75,27,27,11918,11791
+BPE 96k (released) · 70% Romanian · standard,bare,Numbers,33,14,14,220713,220709
+BPE 96k (released) · 70% Romanian · standard,bare,Latin,278,129,129,8213993,8212587
+BPE 96k (released) · 70% Romanian · standard,bare,Greek,78,16,16,1498,973
+BPE 96k (released) · 70% Romanian · standard,bare,Cyrillic,97,46,46,3906,3811
+BPE 96k (released) · 70% Romanian · standard,bare,Hebrew,31,2,2,124,30
+BPE 96k (released) · 70% Romanian · standard,bare,Arabic,47,8,8,167,85
+BPE 96k (released) · 70% Romanian · standard,bare,Syriac,5,0,0,7,0
+BPE 96k (released) · 70% Romanian · standard,bare,Devanagari,61,2,2,34,5
+BPE 96k (released) · 70% Romanian · standard,bare,Kannada,8,0,0,10,0
+BPE 96k (released) · 70% Romanian · standard,bare,Thai,12,0,0,14,0
+BPE 96k (released) · 70% Romanian · standard,bare,Georgian,10,0,0,16,0
+BPE 96k (released) · 70% Romanian · standard,bare,Hangul,28,0,0,26,0
+BPE 96k (released) · 70% Romanian · standard,bare,Emoji,48,2,2,0,0
+BPE 96k (released) · 70% Romanian · standard,bare,Glagolitic,7,0,0,9,0
+BPE 96k (released) · 70% Romanian · standard,bare,Hiragana,5,1,1,6,1
+BPE 96k (released) · 70% Romanian · standard,bare,Katakana,15,0,0,18,0
+BPE 96k (released) · 70% Romanian · standard,bare,Han,38,2,2,29,1
+BPE 96k (released) · 70% Romanian · standard,bare,Old Persian,3,0,0,3,0
+BPE 96k (released) · 70% Romanian · standard,bare,Cuneiform,6,0,0,6,0
+BPE 96k (released) · 70% Romanian · standard,space,All,951,228,184,11107095,11075502
+BPE 96k (released) · 70% Romanian · standard,space,Spaces & controls,19,3,2,2278379,2255005
+BPE 96k (released) · 70% Romanian · standard,space,Punctuation,47,38,38,376219,376209
+BPE 96k (released) · 70% Romanian · standard,space,Symbols & marks,75,24,22,11918,11687
+BPE 96k (released) · 70% Romanian · standard,space,Numbers,33,14,0,220713,220709
+BPE 96k (released) · 70% Romanian · standard,space,Latin,278,89,80,8213993,8207923
+BPE 96k (released) · 70% Romanian · standard,space,Greek,78,4,4,1498,205
+BPE 96k (released) · 70% Romanian · standard,space,Cyrillic,97,43,35,3906,3685
+BPE 96k (released) · 70% Romanian · standard,space,Hebrew,31,0,0,124,0
+BPE 96k (released) · 70% Romanian · standard,space,Arabic,47,6,0,167,73
+BPE 96k (released) · 70% Romanian · standard,space,Syriac,5,0,0,7,0
+BPE 96k (released) · 70% Romanian · standard,space,Devanagari,61,1,0,34,4
+BPE 96k (released) · 70% Romanian · standard,space,Kannada,8,0,0,10,0
+BPE 96k (released) · 70% Romanian · standard,space,Thai,12,0,0,14,0
+BPE 96k (released) · 70% Romanian · standard,space,Georgian,10,0,0,16,0
+BPE 96k (released) · 70% Romanian · standard,space,Hangul,28,0,0,26,0
+BPE 96k (released) · 70% Romanian · standard,space,Emoji,48,3,3,0,0
+BPE 96k (released) · 70% Romanian · standard,space,Glagolitic,7,0,0,9,0
+BPE 96k (released) · 70% Romanian · standard,space,Hiragana,5,1,0,6,1
+BPE 96k (released) · 70% Romanian · standard,space,Katakana,15,0,0,18,0
+BPE 96k (released) · 70% Romanian · standard,space,Han,38,2,0,29,1
+BPE 96k (released) · 70% Romanian · standard,space,Old Persian,3,0,0,3,0
+BPE 96k (released) · 70% Romanian · standard,space,Cuneiform,6,0,0,6,0
+Neurograf 80k · original,bare,All,951,337,337,11107095,11081440
+Neurograf 80k · original,bare,Spaces & controls,19,3,3,2278379,2255005
+Neurograf 80k · original,bare,Punctuation,47,44,44,376219,376217
+Neurograf 80k · original,bare,Symbols & marks,75,25,25,11918,11541
+Neurograf 80k · original,bare,Numbers,33,21,21,220713,220713
+Neurograf 80k · original,bare,Latin,278,138,138,8213993,8212608
+Neurograf 80k · original,bare,Greek,78,30,30,1498,1352
+Neurograf 80k · original,bare,Cyrillic,97,53,53,3906,3842
+Neurograf 80k · original,bare,Hebrew,31,2,2,124,30
+Neurograf 80k · original,bare,Arabic,47,17,17,167,131
+Neurograf 80k · original,bare,Syriac,5,0,0,7,0
+Neurograf 80k · original,bare,Devanagari,61,0,0,34,0
+Neurograf 80k · original,bare,Kannada,8,0,0,10,0
+Neurograf 80k · original,bare,Thai,12,0,0,14,0
+Neurograf 80k · original,bare,Georgian,10,0,0,16,0
+Neurograf 80k · original,bare,Hangul,28,0,0,26,0
+Neurograf 80k · original,bare,Emoji,48,3,3,0,0
+Neurograf 80k · original,bare,Glagolitic,7,0,0,9,0
+Neurograf 80k · original,bare,Hiragana,5,1,1,6,1
+Neurograf 80k · original,bare,Katakana,15,0,0,18,0
+Neurograf 80k · original,bare,Han,38,0,0,29,0
+Neurograf 80k · original,bare,Old Persian,3,0,0,3,0
+Neurograf 80k · original,bare,Cuneiform,6,0,0,6,0
+Neurograf 80k · original,space,All,951,269,230,11107095,11077818
+Neurograf 80k · original,space,Spaces & controls,19,3,0,2278379,2255005
+Neurograf 80k · original,space,Punctuation,47,41,41,376219,376214
+Neurograf 80k · original,space,Symbols & marks,75,24,24,11918,11493
+Neurograf 80k · original,space,Numbers,33,21,0,220713,220713
+Neurograf 80k · original,space,Latin,278,90,89,8213993,8209562
+Neurograf 80k · original,space,Greek,78,23,14,1498,990
+Neurograf 80k · original,space,Cyrillic,97,52,48,3906,3751
+Neurograf 80k · original,space,Hebrew,31,0,0,124,0
+Neurograf 80k · original,space,Arabic,47,10,10,167,89
+Neurograf 80k · original,space,Syriac,5,0,0,7,0
+Neurograf 80k · original,space,Devanagari,61,0,0,34,0
+Neurograf 80k · original,space,Kannada,8,0,0,10,0
+Neurograf 80k · original,space,Thai,12,0,0,14,0
+Neurograf 80k · original,space,Georgian,10,0,0,16,0
+Neurograf 80k · original,space,Hangul,28,0,0,26,0
+Neurograf 80k · original,space,Emoji,48,4,4,0,0
+Neurograf 80k · original,space,Glagolitic,7,0,0,9,0
+Neurograf 80k · original,space,Hiragana,5,1,0,6,1
+Neurograf 80k · original,space,Katakana,15,0,0,18,0
+Neurograf 80k · original,space,Han,38,0,0,29,0
+Neurograf 80k · original,space,Old Persian,3,0,0,3,0
+Neurograf 80k · original,space,Cuneiform,6,0,0,6,0
+Qwen 3 8B,bare,All,951,882,882,11107095,11107039
+Qwen 3 8B,bare,Spaces & controls,19,11,11,2278379,2278357
+Qwen 3 8B,bare,Punctuation,47,47,47,376219,376219
+Qwen 3 8B,bare,Symbols & marks,75,71,71,11918,11918
+Qwen 3 8B,bare,Numbers,33,19,19,220713,220713
+Qwen 3 8B,bare,Latin,278,276,276,8213993,8213992
+Qwen 3 8B,bare,Greek,78,76,76,1498,1497
+Qwen 3 8B,bare,Cyrillic,97,96,96,3906,3906
+Qwen 3 8B,bare,Hebrew,31,27,27,124,115
+Qwen 3 8B,bare,Arabic,47,46,46,167,167
+Qwen 3 8B,bare,Syriac,5,5,5,7,7
+Qwen 3 8B,bare,Devanagari,61,50,50,34,34
+Qwen 3 8B,bare,Kannada,8,5,5,10,6
+Qwen 3 8B,bare,Thai,12,12,12,14,14
+Qwen 3 8B,bare,Georgian,10,10,10,16,16
+Qwen 3 8B,bare,Hangul,28,28,28,26,26
+Qwen 3 8B,bare,Emoji,48,46,46,0,0
+Qwen 3 8B,bare,Glagolitic,7,0,0,9,0
+Qwen 3 8B,bare,Hiragana,5,5,5,6,6
+Qwen 3 8B,bare,Katakana,15,15,15,18,18
+Qwen 3 8B,bare,Han,38,36,36,29,27
+Qwen 3 8B,bare,Old Persian,3,0,0,3,0
+Qwen 3 8B,bare,Cuneiform,6,1,1,6,1
+Qwen 3 8B,space,All,951,456,336,11107095,11103467
+Qwen 3 8B,space,Spaces & controls,19,9,8,2278379,2278354
+Qwen 3 8B,space,Punctuation,47,41,40,376219,376210
+Qwen 3 8B,space,Symbols & marks,75,42,32,11918,11882
+Qwen 3 8B,space,Numbers,33,19,0,220713,220713
+Qwen 3 8B,space,Latin,278,139,101,8213993,8211481
+Qwen 3 8B,space,Greek,78,15,15,1498,699
+Qwen 3 8B,space,Cyrillic,97,64,54,3906,3785
+Qwen 3 8B,space,Hebrew,31,22,22,124,111
+Qwen 3 8B,space,Arabic,47,37,31,167,157
+Qwen 3 8B,space,Syriac,5,5,0,7,7
+Qwen 3 8B,space,Devanagari,61,7,5,34,13
+Qwen 3 8B,space,Kannada,8,0,0,10,0
+Qwen 3 8B,space,Thai,12,12,4,14,14
+Qwen 3 8B,space,Georgian,10,10,0,16,16
+Qwen 3 8B,space,Hangul,28,15,15,26,15
+Qwen 3 8B,space,Emoji,48,4,4,0,0
+Qwen 3 8B,space,Glagolitic,7,0,0,9,0
+Qwen 3 8B,space,Hiragana,5,4,1,6,4
+Qwen 3 8B,space,Katakana,15,2,1,18,3
+Qwen 3 8B,space,Han,38,8,3,29,2
+Qwen 3 8B,space,Old Persian,3,0,0,3,0
+Qwen 3 8B,space,Cuneiform,6,1,0,6,1

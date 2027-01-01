@@ -71,7 +71,7 @@ class VerifiedEncoder:
         """
         if self._invalid.intersection(ids) or any(i < 0 or i >= len(self._parts) for i in ids):
             return False
-        if self.engine.coverage == "reuse":
+        if self.engine._repairs:
             # A two-to-two rewrite can change the boundary between two intact
             # tokens. The binary-merge crossing proof below does not cover it.
             return self.engine._second([SimpleNamespace(ids=first_ids)])[0] == ids
@@ -89,6 +89,13 @@ class VerifiedEncoder:
         encode = engine._raw.encode_batch if offsets else engine._raw.encode_batch_fast
         first = encode(texts, add_special_tokens=False)
         rows = list(proposals)
+        if engine.repair_boundaries:
+            # Only the actual merge path records the pre-repair widths needed
+            # for offsets. Verify every proposal against that path exactly once.
+            canonical = engine._encodings(first) if offsets else engine._second(first)
+            ids = [e.ids for e in canonical] if offsets else canonical
+            rejected = [i for i, (a, b) in enumerate(zip(ids, rows, strict=True)) if a != b]
+            return canonical, rejected
         rejected = [
             i
             for i, (base, row) in enumerate(zip(first, rows, strict=True))

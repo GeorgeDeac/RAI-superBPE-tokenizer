@@ -99,7 +99,7 @@ def translation(data):
     chart.label(
         32,
         bottom + 111,
-        "Three local SuperBPE profiles extend the 55 PR rows. The highlighted row is the v1.4.0 default.",
+        "Three local SuperBPE profiles extend the 55 PR rows. The highlighted row is the default.",
         16,
         MUTED,
     )

@@ -273,7 +273,7 @@ def markdown(index, info):
     lines = [
         "# Byte coverage across languages and domains",
         "",
-        (f"On {before['docs']:,} heldout documents, **SuperBPE B Unicode + regional** (the v1.4.0 default) "
+        (f"On {before['docs']:,} heldout documents, **SuperBPE B Unicode + regional** (the default) "
         f"reduced partial tokens from **{before['partial']:,} to {after['partial']:,}** compared with SuperBPE B Unicode. "
         f"It used {before['tokens'] - after['tokens']:,} fewer tokens overall "
         f"({100 * (1 - after['tokens']/before['tokens']):.3f}%). On the paired FLORES-200 translations, "

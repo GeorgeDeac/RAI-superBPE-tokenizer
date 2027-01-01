@@ -271,6 +271,7 @@ def integration(ctx):
                 source=ctx.path,
                 fast=True,
                 normalization=ctx.tok.normalization,
+                repair_boundaries=ctx.tok.repair_boundaries,
                 aligned=any(i != j for i, j in enumerate(ctx.tok.perm)),
             )
             register_transformers()
@@ -282,6 +283,8 @@ def integration(ctx):
         loaded = AutoTokenizer.from_pretrained(export, local_files_only=True, trust_remote_code=False)
         if not loaded.is_fast or loaded.get_vocab() != ctx.tok.get_vocab():
             raise ValueError("Transformers reload changed the tokenizer backend or vocabulary")
+        if superbpe and loaded.engine.repair_boundaries != ctx.tok.repair_boundaries:
+            raise ValueError("Transformers reload changed the boundary repair setting")
         results["Transformers"] = _parity(ctx.tok, loaded, docs, offsets=True)
         if superbpe:
             for engine in ("vllm", "sglang"):
@@ -368,45 +371,41 @@ def _proxy_references(root, meta, domains, windows):
     return references, paired
 
 
-def quality(ctx):
-    """Train the repository's tied decoder from scratch, keeping no model files or completions."""
-    from rai_superbpe.train_bpe import check_vocab
-
-    from .. import proxy
-
-    if not ctx.smoke and ("train" not in ctx.inputs or not ctx.inputs["train"].is_file()):
-        raise FileNotFoundError("Full proxy training needs an independent train JSONL file")
-    if ctx.device == "cuda":
-        _require_cuda()
+def fit_proxy(tok, samples, protocol, device, corpus, seeds, *, smoke=False, alternate=None, challenge=None):
+    """Fit on supplied windows and retain paired scores, optionally re-encoding with frozen weights."""
     import torch
+
+    from rai_superbpe.train_bpe import check_vocab
 
     from .. import proxy_model as lm
 
     # batches() uses the RAI control IDs for BOS and padding and forbids them in content.
-    check_vocab(ctx.tok)
-    corpus = common.domains()
-    if not ctx.smoke and "heldout" in ctx.inputs:
-        corpus["web"] = list(common.texts(_web(ctx.inputs["heldout"])))
-    protocol = proxy.SMOKE if ctx.smoke else proxy.Protocol()
-    training = proxy.SMOKE_TEXTS if ctx.smoke else common.texts(ctx.inputs["train"])
-    samples, meta = proxy.sample_inputs(corpus, training, protocol)
-    groups = lm.batches(ctx.tok, samples, protocol, ctx.device)
+    check_vocab(tok)
+    groups = lm.batches(tok, samples, protocol, device)
+    if alternate is not None:
+        if alternate.get_vocab_size() != tok.get_vocab_size():
+            raise ValueError("A frozen decoder needs the same ID space")
+        other = lm.batches(alternate, {k: v for k, v in samples.items() if k != "train"}, protocol, device)
+        if challenge:
+            probe = {"affected": challenge,
+                     "affected_plain": [s.translate(cuda.STRIP_DIACRITICS) for s in challenge]}
+            before = lm.batches(tok, probe, protocol, device)
+            after = lm.batches(alternate, probe, protocol, device)
     tiny = {"n_layer": 1, "n_embd": 32, "n_head": 2, "n_kv_head": 1, "ffn_hidden": 96}
     config = lm.ModelConfig(
-        vocab_size=ctx.tok.get_vocab_size(), seq_len=protocol.width, **(tiny if ctx.smoke else {})
+        vocab_size=tok.get_vocab_size(), seq_len=protocol.width, **(tiny if smoke else {})
     )
     pool = "public_web" if "web" in corpus else "public"
-    seeds = _SEEDS[:1] if ctx.smoke else _SEEDS
     runs, windows = [], []
     for seed in seeds:
         # Initialize on the CPU exactly as in proxy_model.run, without altering the caller's RNG.
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(seed)
-            net = lm.RAILanguageModel(config).to(ctx.device)
-        curve, seconds = lm.train(net, groups["train"], ctx.device)
+            net = lm.RAILanguageModel(config).to(device)
+        curve, seconds = lm.train(net, groups["train"], device)
         net.eval()
-        scores = lm.evaluate(net, groups, ctx.device)
-        probes = lm.probes(net, ctx.tok, protocol.examples, ctx.device)
+        scores = lm.evaluate(net, groups, device)
+        probes = lm.probes(net, tok, protocol.examples, device)
         for item in probes.values():
             del item["rows"]
         if not all(math.isfinite(row["bpb"]) for row in scores.values()):
@@ -424,8 +423,44 @@ def quality(ctx):
                 "probes": probes,
             }
         )
+        if alternate is not None:
+            swapped = lm.evaluate(net, other, device)
+            runs[-1]["alternate_windows"] = _windows(swapped, corpus)
+            if challenge:
+                runs[-1]["affected"] = [
+                    _windows(lm.evaluate(net, group, device), ("affected",)) for group in (before, after)
+                ]
         del net
 
+    details = {
+        "config": asdict(config),
+        "protocol": asdict(protocol),
+        "pool": pool,
+        "device": device,
+        "torch": torch.__version__,
+        "runs": runs,
+        "tokens": sum(sum(b[2]) for b in groups["train"]),
+        "padded_positions": sum(b[0].numel() for b in groups["train"]),
+    }
+    return details, windows
+
+
+def quality(ctx):
+    """Train the repository's tied decoder from scratch, keeping no model files or completions."""
+    from .. import proxy
+
+    if not ctx.smoke and ("train" not in ctx.inputs or not ctx.inputs["train"].is_file()):
+        raise FileNotFoundError("Full proxy training needs an independent train JSONL file")
+    if ctx.device == "cuda":
+        _require_cuda()
+    corpus = common.domains()
+    if not ctx.smoke and "heldout" in ctx.inputs:
+        corpus["web"] = list(common.texts(_web(ctx.inputs["heldout"])))
+    protocol = proxy.SMOKE if ctx.smoke else proxy.Protocol()
+    training = proxy.SMOKE_TEXTS if ctx.smoke else common.texts(ctx.inputs["train"])
+    samples, meta = proxy.sample_inputs(corpus, training, protocol)
+    seeds = _SEEDS[:1] if ctx.smoke else _SEEDS
+    details, windows = fit_proxy(ctx.tok, samples, protocol, ctx.device, corpus, seeds, smoke=ctx.smoke)
     references, paired, notes = {}, None, []
     if ctx.smoke:
         notes.append(
@@ -438,20 +473,9 @@ def quality(ctx):
         notes.append(
             "Random initialization with tied embeddings. Parameter count depends on vocabulary size."
         )
-    details = {
-        "config": asdict(config),
-        "protocol": asdict(protocol),
-        "inputs": meta,
-        "pool": pool,
-        "device": ctx.device,
-        "torch": torch.__version__,
-        "runs": runs,
-        "paired_delta": paired,
-        "tokens": sum(sum(b[2]) for b in groups["train"]),
-        "padded_positions": sum(b[0].numel() for b in groups["train"]),
-    }
+    details.update(inputs=meta, paired_delta=paired)
     return {
-        "metrics": _quality_metrics(runs),
+        "metrics": _quality_metrics(details["runs"]),
         "lower": ["Proxy bits/byte", "Proxy plain bits/byte"],
         "references": references,
         "details": details,

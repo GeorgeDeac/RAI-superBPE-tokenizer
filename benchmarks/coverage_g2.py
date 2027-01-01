@@ -301,7 +301,7 @@ def figure(results, domains):
         chart.label(34, y, LABELS[key], 17, color, 650)
         for j, domain in enumerate(domain_names):
             chart.label(432 + j * 143, y, f"{rates[key, domain]:.4f}%", 18, INK, 500, "end")
-    chart.label(32, 744, "* Local additions to the 54 ready G2 entries. SuperBPE B Unicode + regional is the v1.4.0 default.",
+    chart.label(32, 744, "* Local additions to the 54 ready G2 entries. SuperBPE B Unicode + regional is the default.",
                 16, INK, 600)
     chart.label(32, 773, "G2 counts a token as partial if decoding it alone produces U+FFFD. Unknown IDs are counted separately.",
                 16, MUTED)

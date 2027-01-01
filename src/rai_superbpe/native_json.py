@@ -320,6 +320,8 @@ def compile_json(engine, *, refine=True, program=DEFAULT_PROGRAM):
     """Build an approximate single-stage candidate and its compilation statistics."""
     if not isinstance(engine, SuperBPE):
         raise TypeError("Expected a trained two-stage SuperBPE tokenizer")
+    if engine.repair_boundaries:
+        raise ValueError("Boundary repair requires the two-stage export with repair_boundaries=True.")
     if engine.coverage or "unicode_upgrade" in engine.manifest:
         raise ValueError("Coverage profiles require the two-stage export. Use export-hf --fast.")
     surfaces = {i: engine.decode([idx], skip_special_tokens=False) for i, idx in enumerate(engine.perm)}
@@ -345,6 +347,8 @@ def check_export(folder, engine, *, program=DEFAULT_PROGRAM):
     """Prevent accidentally evaluating an older compiler or boundary program."""
     from .runtime import _sha
 
+    if engine.repair_boundaries:
+        raise ValueError("Boundary repair requires the two-stage export with repair_boundaries=True.")
     if engine.coverage or "unicode_upgrade" in engine.manifest:
         raise ValueError("Coverage profiles require the two-stage export. Use export-hf --fast.")
     folder = Path(folder)
@@ -381,11 +385,14 @@ def _validate(folder, engine, controls):
 
 
 def export_native_json(
-    output, *, name=DEFAULT, aligned=False, normalization="romanian", allow_approximate=False, program=DEFAULT_PROGRAM
+    output, *, name=DEFAULT, aligned=False, normalization="romanian", allow_approximate=False, program=DEFAULT_PROGRAM,
+    repair_boundaries=False,
 ):
     """Write stock HF files to a new directory. No checkpoint is changed or uploaded."""
     if not allow_approximate:
         raise ValueError("Set allow_approximate=True to acknowledge that IDs can differ")
+    if repair_boundaries:
+        raise ValueError("Boundary repair requires the two-stage export-hf command")
     target = Path(output)
     if target.exists():
         raise FileExistsError(f"Choose a new directory. {target} already exists.")

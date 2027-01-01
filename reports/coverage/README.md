@@ -2,7 +2,7 @@
 
 [G2 by domain and spelling](g2.md) · [204 FLORES language and script sets](domains.md) · [How the rules were built](../../docs/training.md#rebuild-the-byte-coverage-profiles) · [Load a profile](../../README.md#quick-start)
 
-**SuperBPE B Unicode + regional is the v1.4.0 default.** On the same 3,806 Romanian documents it reduced mean fallback from **0.0411% to 0.0220%** compared with SuperBPE B Unicode. It retains all 96,512 earlier IDs and adds [1,280 Unicode rules](../../training/unicode_upgrade.py) and [512 regional merges](../../docs/regional.md). An existing model should keep the tokenizer it was trained with. Using the new IDs requires 98,304 trained rows.
+**SuperBPE B Unicode + regional is the default.** On the same 3,806 Romanian documents it reduced mean fallback from **0.0411% to 0.0220%** compared with SuperBPE B Unicode. It retains all 96,512 earlier IDs and adds [1,280 Unicode rules](../../training/unicode_upgrade.py) and [512 regional merges](../../docs/regional.md). An existing model should keep the tokenizer it was trained with. Using the new IDs requires 98,304 trained rows.
 
 | On 3,806 G2 documents | SuperBPE B | SuperBPE B Reuse | SuperBPE B Unicode | SuperBPE B Unicode + regional |
 |---|---:|---:|---:|---:|
@@ -94,7 +94,7 @@ In the original integration study, the portable Transformers exports, exported f
 
 ## Reproduce the comparison
 
-Use the [benchmark dependencies and input files](../../docs/benchmarks.md). The [G2](g2.md#reproduce) and [translation](domains.md#reproduce-offline) reports have separate corpus instructions. The following commands assume a shell with `TRAIN` pointing to the Romanian training JSONL and `EVAL` to the four held-out files. The stress and domain checks include the v1.4.0 default. The original timing and language-model study keeps its three profiles.
+Use the [benchmark dependencies and input files](../../docs/benchmarks.md). The [G2](g2.md#reproduce) and [translation](domains.md#reproduce-offline) reports have separate corpus instructions. The following commands assume a shell with `TRAIN` pointing to the Romanian training JSONL and `EVAL` to the four held-out files. The stress and domain checks include the default. The original timing and language-model study keeps its three profiles.
 
 ```sh
 export RAYON_NUM_THREADS=6

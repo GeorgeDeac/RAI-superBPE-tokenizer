@@ -9,11 +9,21 @@ import re
 import tempfile
 import tomllib
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 from benchmarks.common import ROOT, read, sha
-from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE, available, load, load_path
-from rai_superbpe.runtime import _data_folder
+from rai_superbpe import (
+    DEFAULT,
+    MODELS,
+    REGIONAL,
+    UNICODE,
+    available,
+    load,
+    load_path,
+    resolve_repair_boundaries,
+)
+from rai_superbpe.runtime import _bundle_digests, _data_folder
 
 # Aliases are persistent experiment names. The selection study uses the 96,512-ID control.
 ALIASES = {"superBPE-unicode": UNICODE, "superBPE-regional": REGIONAL}
@@ -30,6 +40,7 @@ def locations(root=ROOT):
         "parallel": root / "out/parallel-inputs",
         "heldout": audit / "recovery/eval",
         "train": audit / "recovery/parts/ro.jsonl",
+        "emoji": root / "out/upgrade/unicode/emoji-test-16.0.txt",
         "sample": audit / "quota/sample.jsonl",
         "wiki": audit / "recovery/early_two_round/corpora/wikipedia/20231101.ro/train-00000-of-00002.parquet",
         "lab_wiki": root.parent / "results/lab_replay/clean.jsonl",
@@ -137,28 +148,56 @@ def names(home):
     return sorted(p.parent.name for p in (home / "experiments").glob("*/fit.json"))
 
 
-def register(home, name, path, description=""):
+def register(home, name, path, description="", *, repair_boundaries=None):
     path = path.expanduser().resolve(strict=True)
     if path.is_file() and path.name == "tokenizer.json":
         path = path.parent
     if not path.is_dir():
         raise ValueError("Pass a SuperBPE directory or a tokenizer.json file")
-    load_path(path)
+    load_path(path, repair_boundaries=repair_boundaries)
+    record = {"name": name, "path": str(path), "description": description}
+    # An omitted override follows the checkpoint even when the saved config changes.
+    if repair_boundaries is not None:
+        record["repair_boundaries"] = repair_boundaries
     with lock(home):
         if name.casefold() in {key.casefold() for key in [*BUNDLED, *names(home)]}:
             raise ValueError(f"Name already in use: {name}")
-        save(folder(home, name) / "fit.json", {"name": name, "path": str(path), "description": description})
+        save(folder(home, name) / "fit.json", record)
 
 
-def resolve(home, name, remember=False):
+@dataclass(frozen=True)
+class Fit:
+    path: Path
+    repair_boundaries: bool
+    description: str = ""
+
+    @property
+    def fingerprint(self):
+        return checkpoint(self.path, repair_boundaries=self.repair_boundaries)
+
+
+def _registration(home, name, remember):
     record = folder(home, name) / "fit.json"
     if name in BUNDLED:
         if remember:
             save(record, {"name": name, "bundled": BUNDLED[name]})
-        return MODELS / BUNDLED[name]
-    if not record.is_file() or read(record)["name"] != name:
+        return {"path": MODELS / BUNDLED[name], "repair_boundaries": False}
+    data = read(record) if record.is_file() else {}
+    if data.get("name") != name:
         raise ValueError(f"Unknown experiment {name!r}. Register a checkpoint first.")
-    return Path(read(record)["path"])
+    return data
+
+
+def resolve_fit(home, name, remember=False):
+    data = _registration(home, name, remember)
+    path = Path(data["path"])
+    repair = resolve_repair_boundaries(path, data.get("repair_boundaries"))
+    return Fit(path, repair, data.get("description", ""))
+
+
+def resolve(home, name, remember=False):
+    """Look up a path even if the source is no longer usable, e.g. for history."""
+    return Path(_registration(home, name, remember)["path"])
 
 
 def checkpoint_files(path):
@@ -168,9 +207,23 @@ def checkpoint_files(path):
     return [path / "tokenizer.json"]
 
 
-def checkpoint(path):
-    return digest({p.name: sha(p) for p in checkpoint_files(path)})
+def checkpoint(path, *, repair_boundaries=None):
+    repair = resolve_repair_boundaries(path, repair_boundaries)
+    paths = checkpoint_files(path)
+    config = path / "tokenizer_config.json"
+    if config.is_file() and path / "manifest.json" in paths:
+        # A cache hit skips load_path. Still verify the saved bundle's declared hashes.
+        verified = _bundle_digests(path, read(config).get("bundle_sha256"))
+        files = {p.name: verified[p.name] for p in paths}
+    else:
+        files = {p.name: sha(p) for p in paths}
+    # Preserve the published file-only hashes for ordinary checkpoints.
+    if repair:
+        files["repair_boundaries"] = True
+    return digest(files)
 
 
-def tokenizer(name, path):
-    return load(BUNDLED[name]) if name in BUNDLED else load_path(path)
+def tokenizer(name, path, *, repair_boundaries=None):
+    if name in BUNDLED:
+        return load(BUNDLED[name])
+    return load_path(path, repair_boundaries=repair_boundaries)

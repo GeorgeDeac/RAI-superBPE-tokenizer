@@ -54,6 +54,7 @@ def test_hub_release_preserves_previous_folders_and_adds_regional_default():
 
 @pytest.mark.parametrize("revision,root,count", [
     ("v1.1.0", B96, 12), ("v1.2.0", B96, 14), ("v1.3.0", UNICODE, 14), ("v1.4.0", REGIONAL, 15),
+    ("v1.5.0", REGIONAL, 15),
 ])
 def test_catalog_upgrade_and_runtime_only_updates(revision, root, count):
     pytest.importorskip("transformers", minversion="5.27.1")
@@ -109,6 +110,9 @@ def test_release_instructions_match_version():
     for path in ("README.md", "PACKAGE.md", "deployment/huggingface/model-card.md"):
         text = (root / path).read_text(encoding="utf-8")
         assert re.findall(r"RAI-superBPE-tokenizer\.git@(v[\d.]+)", text) == ["v" + version]
+        assert set(re.findall(r'revision\s*=\s*"(v[\d.]+)"', text)) == {REVISION}
+        if path != "PACKAGE.md":
+            assert f"## Changelog\n\n### What changed in {REVISION}" in text
 
 
 @pytest.mark.parametrize("folder", ["", "../escape", "/absolute", "variants/../escape", "variants/duplicate"])

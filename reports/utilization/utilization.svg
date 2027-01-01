@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="699" viewBox="0 0 1040 699" role="img" aria-labelledby="name description">
+<title id="name">Vocabulary use on public Romanian text</title><desc id="description">Share of content IDs seen, Shannon effective vocabulary and capacity-normalized Rényi efficiency.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="699" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">Vocabulary use on public Romanian text</text>
+<text x="30" y="73" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">3,126 documents   /   Wikipedia, books and legal text   /   special IDs excluded</text>
+<text x="30" y="118" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Tokenizer</text>
+<text x="315" y="118" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Content IDs seen</text>
+<text x="704" y="118" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">Effective IDs</text>
+<text x="754" y="118" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Rényi efficiency</text>
+<rect x="16" y="137" width="1008.00" height="34" rx="6" fill="#e1f1ed"/>
+<text x="30" y="160" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional</text>
+<text x="704" y="160" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">6,755</text>
+<rect x="315" y="147" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="147" width="109.65" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="160" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">63.7%</text>
+<rect x="754" y="147" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="147" width="83.00" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="160" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4690</text>
+<text x="30" y="196" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">SuperBPE B Unicode</text>
+<text x="704" y="196" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">6,734</text>
+<rect x="315" y="183" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="183" width="110.92" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="196" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">64.5%</text>
+<rect x="754" y="183" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="183" width="83.18" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="196" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4699</text>
+<text x="30" y="232" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">SuperBPE B Reuse</text>
+<text x="704" y="232" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">6,731</text>
+<rect x="315" y="219" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="219" width="111.24" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="232" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">64.7%</text>
+<rect x="754" y="219" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="219" width="83.22" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="232" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4702</text>
+<text x="30" y="268" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">SuperBPE B</text>
+<text x="704" y="268" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">6,735</text>
+<rect x="315" y="255" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="255" width="111.23" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="268" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">64.7%</text>
+<rect x="754" y="255" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="255" width="83.24" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="268" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4703</text>
+<text x="30" y="304" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">BPE 96k (matched)</text>
+<text x="704" y="304" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2,977</text>
+<rect x="315" y="291" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="291" width="106.42" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="304" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">61.9%</text>
+<rect x="754" y="291" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="291" width="71.94" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="304" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4064</text>
+<text x="30" y="340" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">RAI BPE 96k</text>
+<text x="704" y="340" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2,339</text>
+<rect x="315" y="327" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="327" width="105.39" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="340" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">61.3%</text>
+<rect x="754" y="327" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="327" width="71.94" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="340" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4065</text>
+<rect x="28" y="357" width="984.00" height="1" rx="4" fill="#bdccd6"/>
+<text x="30" y="388" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Neurograf 80k</text>
+<text x="704" y="388" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">840</text>
+<rect x="315" y="375" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="375" width="128.53" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="388" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">74.7%</text>
+<rect x="754" y="375" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="375" width="41.57" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="388" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.2349</text>
+<text x="30" y="424" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">RAI Lab 300M</text>
+<text x="704" y="424" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">895</text>
+<rect x="315" y="411" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="411" width="160.83" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="424" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">93.5%</text>
+<rect x="754" y="411" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="411" width="49.36" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="424" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.2788</text>
+<text x="30" y="460" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Salamandra 2B</text>
+<text x="704" y="460" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">1,735</text>
+<rect x="315" y="447" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="447" width="31.48" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="460" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">18.3%</text>
+<rect x="754" y="447" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="447" width="67.24" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="460" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.3799</text>
+<text x="30" y="496" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">EuroLLM 9B</text>
+<text x="704" y="496" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">1,230</text>
+<rect x="315" y="483" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="483" width="45.59" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="496" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">26.5%</text>
+<rect x="754" y="483" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="483" width="69.64" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="496" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.3934</text>
+<text x="30" y="532" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Amazon Ergo</text>
+<text x="704" y="532" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">1,429</text>
+<rect x="315" y="519" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="519" width="29.31" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="532" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">17.0%</text>
+<rect x="754" y="519" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="519" width="68.43" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="532" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.3866</text>
+<text x="30" y="568" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Gemma 4 31B IT</text>
+<text x="704" y="568" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">1,301</text>
+<rect x="315" y="555" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="555" width="28.55" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="568" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">16.6%</text>
+<rect x="754" y="555" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="555" width="68.92" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="568" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.3894</text>
+<text x="30" y="604" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">OpenAI o200k_base</text>
+<text x="704" y="604" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">1,556</text>
+<rect x="315" y="591" width="172.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="315" y="591" width="34.33" height="14" rx="3" fill="#3466af"/>
+<text x="563" y="604" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">20.0%</text>
+<rect x="754" y="591" width="177.00" height="14" rx="3" fill="#dce6ed"/>
+<rect x="754" y="591" width="71.59" height="14" rx="3" fill="#087462"/>
+<text x="1007" y="604" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.4045</text>
+<text x="30" y="642" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Effective IDs use Shannon entropy. Rényi efficiency uses order 2.5 and all content IDs.</text>
+<text x="30" y="669" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Both bars run from zero to one. A small vocabulary can have high coverage even with uneven use.</text>
+</svg>

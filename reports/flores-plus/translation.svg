@@ -240,5 +240,5 @@
 <text x="999" y="757" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">70,852</text>
 </g>
 <text x="32" y="852" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Whiskers show 95% article bootstrap intervals. Tied totals share a rank.</text>
-<text x="32" y="884" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Three local SuperBPE profiles extend the 55 PR rows. The highlighted row is the v1.4.0 default.</text>
+<text x="32" y="884" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Three local SuperBPE profiles extend the 55 PR rows. The highlighted row is the default.</text>
 </svg>

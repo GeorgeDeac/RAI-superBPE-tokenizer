@@ -2,7 +2,7 @@
 
 Use `rai-bench run` to evaluate one checkpoint against saved comparisons. Use `rai-bench replay` to repeat a published study with its original participants. The [benchmark and test index](benchmark-index.md) links each study to its evidence, input requirements and test modules.
 
-Version 1.4.0 uses **SuperBPE B Unicode + regional** (98,304 IDs) for comparisons and validation. Its runner alias is `superBPE-regional`. The previous `superBPE-unicode` alias still loads **SuperBPE B Unicode** (96,512 IDs). Both work with `run` and `compare` without registration.
+Version 1.5.0 uses **SuperBPE B Unicode + regional** (98,304 IDs) for comparisons and validation. Its runner alias is `superBPE-regional`. The previous `superBPE-unicode` alias still loads **SuperBPE B Unicode** (96,512 IDs). Both work with `run` and `compare` without registration.
 
 ## Start with a local fit
 
@@ -21,6 +21,24 @@ rai-bench status newmix
 Use `python -m benchmarks.runner` in place of `rai-bench` if needed. The wheel alone omits the research datasets and drivers.
 
 Open `out/bench/experiments/newmix/report/README.md`. Each suite has a table, JSON evidence and, where a reference field exists, a leaderboard and plot. The smoke sample has its own `smoke-report/` folder. Never use a toy fit or training examples as evidence of generalization.
+
+## Compare boundary repair on the same fit
+
+For a compatible 98,304-ID checkpoint, register two names for the same directory.
+The [repair pass](repair.md) changes some ID sequences without changing vocabulary size.
+
+~~~sh
+rai-bench register ordinary --path out/regional --no-repair-boundaries
+rai-bench register repaired --path out/regional --repair-boundaries
+rai-bench run ordinary --suite compression integration
+rai-bench run repaired --suite compression integration
+rai-bench status repaired
+~~~
+
+Omit both flags to follow `repair_boundaries` in `tokenizer_config.json`.
+Raw trainer folders default to ordinary encoding. Explicit flags pin the setting.
+The runner keeps the two modes separate in the cache and preserves the selected
+mode when exporting a Transformers tokenizer for the integration check.
 
 ## Choose a preset
 
@@ -101,6 +119,13 @@ rai-bench validate newmix
 - **Promote** with `rai-bench promote newmix` after reviewing the data. It repeats validation and writes a candidate scorecard, plots and an index under `reports/candidates/` plus comparison tables in the main README and [Hub card source](../deployment/huggingface/model-card.md). Use `--release` for the stricter check. The experiment name becomes public. Review `git diff` and the new files before committing. The command leaves the release tokenizer, prior study rosters and remote services unchanged.
 
 ## Replay the original studies
+
+For the [four research stages](research.md), use `rai-bench replay --mode check --suite research`.
+This verifies the local tables, charts and explorer and runs their focused tests. Use
+`--mode render` to regenerate the reports. Preview the full rerun with
+`rai-bench replay --mode measure --suite research --dry-run`. The joint comparison trains
+38 decoders and needs the pinned data and a CUDA device. Study replays have their own
+rosters, separate from the 12 candidate suites.
 
 The [merge selection study](selection.md) builds a family of SuperBPE checkpoints from checked training counts. Its original control remains SuperBPE B Unicode. Run `python -m benchmarks.selection --work out/selection` to reuse its own registry and refresh five suites per candidate, or `python -m benchmarks.selection --check` to verify the report offline. The `sensitivity` replay includes this study. The `fallback` replay includes [Unicode extensions](unicode-upgrade.md), `multilingual` checks the [regional fits](regional.md), and `gpu` includes [eight training runs from scratch](scratch.md). Use a new replay directory for a fresh fit.
 

@@ -46,7 +46,7 @@ The decoder has 12 layers, width 1,024, 8 query heads, 4 key/value heads, 128 di
 | SuperBPE B balanced refit | 96,512 | 1,792 |
 | SuperBPE B Unicode + regional | 98,304 | 0 |
 
-**SuperBPE B Unicode + regional** is the packaged v1.4.0 default. It preserves the IDs of SuperBPE B Unicode and appends 1,280 [Unicode](unicode-upgrade.md) and 512 [regional](regional.md) entries. This comparison measures the combined effect of the additional token choices and the larger active vocabulary.
+**SuperBPE B Unicode + regional** is the packaged default. It preserves the IDs of SuperBPE B Unicode and appends 1,280 [Unicode](unicode-upgrade.md) and 512 [regional](regional.md) entries. This comparison measures the combined effect of the additional token choices and the larger active vocabulary.
 
 Only **38 of the 1,792 appended IDs** appeared in training. Re-encoding the 4,096 windows with the portable tokenizer yielded 45 occurrences across 33 windows per seed. Some new tokens replace more than two old ones, so the net saving was 47 training tokens. The short run gives little evidence about how well a decoder could learn the new entries with more exposure.
 

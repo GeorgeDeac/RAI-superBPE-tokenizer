@@ -119,7 +119,7 @@ def table(tag, data, tests):
     note = (
         "All 55 names come from [PR #5](pr-check.csv)."
         if tag == "frozen"
-        else "We added three local profiles to the 55 PR rows. SuperBPE B Unicode + regional is the v1.4.0 default. "
+        else "We added three local profiles to the 55 PR rows. SuperBPE B Unicode + regional is the default. "
         "SuperBPE B Reuse and SuperBPE B Unicode are the earlier additions."
     )
     lines = [
@@ -216,7 +216,7 @@ def overview(frozen, ft, extended, et):
 
 [All 55 PR rows](frozen.md) · [{k} with local profiles](extended.md) · [PR verification](pr-check.csv) · [Methods and replay](../../docs/flores-plus.md)
 
-**SuperBPE B Unicode + regional, the v1.4.0 default, used {regional["both_tokens"]:,} tokens across the 1,012 translation pairs.** Its combined total ranked {regional["both_rank"]}th among {k} tokenizers. It saved {u["both_tokens"] - regional["both_tokens"]} tokens compared with the previous default, SuperBPE B Unicode. The [extended comparison](extended.md) keeps these local measurements separate from the published results.
+**SuperBPE B Unicode + regional, the default, used {regional["both_tokens"]:,} tokens across the 1,012 translation pairs.** Its combined total ranked {regional["both_rank"]}th among {k} tokenizers. It saved {u["both_tokens"] - regional["both_tokens"]} tokens compared with the previous default, SuperBPE B Unicode. The [extended comparison](extended.md) keeps these local measurements separate from the published results.
 
 Romanian took more tokens overall but fewer tokens per word for {reversals} of the 55 original tokenizers. Under the G2 word rule, the pairs contain {words["ro"]["words"]:,} Romanian words and {words["en"]["words"]:,} English words. In the frozen comparison SuperBPE B uses {b["ro_tokens"]:,} Romanian tokens and {b["en_tokens"]:,} English tokens, a **{signed(b["gap_pct"][0])} raw gap**. Dividing by words gives {b["ro_fr"][0]:.4f} versus {b["en_fr"][0]:.4f} tokens per word, or **{signed(b["to_pct"][0])} overhead**.
 
@@ -264,7 +264,7 @@ Only {article_tests["ro"]["more"]} Romanian and {article_tests["en"]["more"]} En
 
 {comparisons(extended, et, [UNICODE, REUSE, B, A70, A65, ENT, RAI, EURO])}
 
-On this sample, SuperBPE B Unicode + regional uses fewer tokens than RAI BPE 96k in both languages. Compared with the v1.4.0 default, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
+On this sample, SuperBPE B Unicode + regional uses fewer tokens than RAI BPE 96k in both languages. Compared with the default, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
 
 ### Differences across the extended roster
 

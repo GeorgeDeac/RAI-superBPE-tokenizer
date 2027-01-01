@@ -12,7 +12,7 @@ from tokenizers import AddedToken
 from transformers import BatchEncoding, PreTrainedTokenizer
 from transformers.tokenization_utils_base import PaddingStrategy, TruncationStrategy
 
-from .runtime import SuperBPE, _data_folder, _sha
+from .runtime import SuperBPE, _BUNDLE_FILES, _bundle_digests, _data_folder, _repair_digests, _sha
 from .stream import TokenStream
 from .rai_chat import RAIChatMixin, chat_batch
 
@@ -42,10 +42,7 @@ class _RAIBundle(RAIChatMixin):
     # in a slot and retain the bundle digests and settings in __dict__.
     __slots__ = ("engine",)
     model_input_names = ["input_ids", "attention_mask"]
-    vocab_files_names = {
-        "manifest_file": "manifest.json", "stage1_file": "stage1.json", "rules_file": "rules.tsv",
-        "alignment_file": "alignment.json", "permutation_file": "fit_to_aligned.json",
-    }
+    vocab_files_names = _BUNDLE_FILES
     padding_side = "left"
 
     @classmethod
@@ -59,18 +56,21 @@ class _RAIBundle(RAIChatMixin):
         return cls(manifest_file=folder / "manifest.json", normalization=normalization, **kwargs)
 
     def __init__(self, manifest_file=None, *, aligned=False, runtime_backend="auto", bundle_sha256=None,
-                 normalization="romanian", chat_template=None, padding_side="left", truncation_side="right", **kwargs):
+                 normalization="romanian", repair_boundaries=False, chat_template=None,
+                 padding_side="left", truncation_side="right", **kwargs):
         if not manifest_file:
             raise ValueError("RAI SuperBPE requires manifest.json, stage1.json and rules.tsv")
         self._folder = Path(manifest_file).absolute().parent
         self.aligned = aligned
         self.runtime_backend = runtime_backend
         self.normalization = normalization
-        self.engine = SuperBPE(self._folder, aligned=aligned, backend=runtime_backend, normalization=normalization)
-        self._digests = {name: _sha(self._file(name)) for name in self.vocab_files_names.values()
-                         if self._file(name).is_file()}
-        if bundle_sha256 is not None and bundle_sha256 != self._digests:
-            raise ValueError("RAI bundle does not match tokenizer_config.json")
+        self.engine = SuperBPE(self._folder, aligned=aligned, backend=runtime_backend, normalization=normalization,
+                               repair_boundaries=repair_boundaries)
+        self._digests = _bundle_digests(self._folder, bundle_sha256)
+        saved_digests = self._digests
+        if repair_boundaries:
+            kwargs["repair_boundaries"] = True
+            saved_digests = _repair_digests(self._digests)
         if chat_template is None:
             template = self._folder / "chat_template.jinja"
             if not template.exists():
@@ -100,7 +100,7 @@ class _RAIBundle(RAIChatMixin):
         kwargs["sanitize_control_tokens"] = True
         kwargs["special_tokens_pattern"] = "none"
         self._prepare_backend(kwargs)
-        super().__init__(aligned=aligned, bundle_sha256=self._digests, normalization=normalization,
+        super().__init__(aligned=aligned, bundle_sha256=saved_digests, normalization=normalization,
                          chat_template=chat_template, padding_side=padding_side,
                          truncation_side=truncation_side, **kwargs)
 
@@ -354,7 +354,8 @@ class _RAIBundle(RAIChatMixin):
         self._check_files()
         self.normalization = state.get("normalization", "romanian")
         self.engine = SuperBPE(self._folder, aligned=self.aligned, backend=self.runtime_backend,
-                               normalization=self.normalization)
+                               normalization=self.normalization,
+                               repair_boundaries=self.init_kwargs.get("repair_boundaries", False))
 
 
 class RAISuperBPETokenizer(_RAIBundle, PreTrainedTokenizer):

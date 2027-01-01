@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="638" viewBox="0 0 1040 638" role="img" aria-labelledby="name description">
+<title id="name">Training exposure per embedding row</title><desc id="description">Rows grouped by input lookup count across 4,096 decoder training windows, without controls.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="638" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">Which rows did the decoder look up?</text>
+<text x="30" y="73" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Romanian training only   /   4,096 windows   /   1,571,728 bytes   /   one pass per seed</text>
+<rect x="30" y="98" width="18.00" height="18" rx="4" fill="#d5e0e7"/>
+<text x="57" y="113" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Zero lookups</text>
+<rect x="295" y="98" width="18.00" height="18" rx="4" fill="#5683bc"/>
+<text x="322" y="113" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">1–9 lookups</text>
+<rect x="535" y="98" width="18.00" height="18" rx="4" fill="#087462"/>
+<text x="562" y="113" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">10+ lookups</text>
+<text x="1006" y="113" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">Rows with ≥1 lookup</text>
+<text x="30" y="158" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE B Unicode + regional</text>
+<rect x="326.0" y="142" width="217.45" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="543.45" y="142" width="195.33" height="20" rx="0" fill="#5683bc"/>
+<rect x="738.78" y="142" width="18.22" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="158" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">48,644 / 98,176   ·   49.5%</text>
+<text x="30" y="194" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE B Unicode</text>
+<rect x="326.0" y="178" width="213.57" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="539.57" y="178" width="198.86" height="20" rx="0" fill="#5683bc"/>
+<rect x="738.43" y="178" width="18.57" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="194" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">48,623 / 96,384   ·   50.4%</text>
+<text x="30" y="230" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE B Reuse</text>
+<rect x="326.0" y="214" width="212.44" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="538.44" y="214" width="199.89" height="20" rx="0" fill="#5683bc"/>
+<rect x="738.33" y="214" width="18.67" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="230" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">48,616 / 95,872   ·   50.7%</text>
+<text x="30" y="266" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">SuperBPE B</text>
+<rect x="326.0" y="250" width="212.44" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="538.44" y="250" width="199.90" height="20" rx="0" fill="#5683bc"/>
+<rect x="738.33" y="250" width="18.67" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="266" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">48,617 / 95,872   ·   50.7%</text>
+<text x="30" y="302" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">BPE 96k (matched)</text>
+<rect x="326.0" y="286" width="241.90" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="567.9" y="286" width="172.23" height="20" rx="0" fill="#5683bc"/>
+<rect x="740.13" y="286" width="16.87" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="302" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">42,063 / 95,872   ·   43.9%</text>
+<text x="30" y="338" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">RAI BPE 96k</text>
+<rect x="326.0" y="322" width="242.86" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="568.86" y="322" width="171.99" height="20" rx="0" fill="#5683bc"/>
+<rect x="740.85" y="322" width="16.15" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="338" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">41,850 / 95,872   ·   43.7%</text>
+<rect x="28" y="361" width="984.00" height="1" rx="4" fill="#bdccd6"/>
+<text x="30" y="396" text-anchor="start" font-size="20" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional by vocabulary component</text>
+<text x="30" y="437" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">First stage</text>
+<rect x="326.0" y="421" width="220.15" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="546.15" y="421" width="193.35" height="20" rx="0" fill="#5683bc"/>
+<rect x="739.49" y="421" width="17.51" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="437" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">39,075 / 79,872   ·   48.9%</text>
+<text x="30" y="473" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Learned pairs</text>
+<rect x="326.0" y="457" width="174.93" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="500.93" y="457" width="231.66" height="20" rx="0" fill="#5683bc"/>
+<rect x="732.59" y="457" width="24.41" height="20" rx="0" fill="#087462"/>
+<text x="1006" y="473" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">9,506 / 16,000   ·   59.4%</text>
+<text x="30" y="509" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Unicode coverage</text>
+<rect x="326.0" y="493" width="409.11" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="735.11" y="493" width="21.89" height="20" rx="0" fill="#5683bc"/>
+<text x="1006" y="509" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">26 / 512   ·   5.1%</text>
+<text x="30" y="545" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Extra Unicode</text>
+<rect x="326.0" y="529" width="426.62" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="752.62" y="529" width="4.38" height="20" rx="0" fill="#5683bc"/>
+<text x="1006" y="545" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">13 / 1,280   ·   1.0%</text>
+<text x="30" y="581" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Regional pairs</text>
+<rect x="326.0" y="565" width="410.80" height="20" rx="0" fill="#d5e0e7"/>
+<rect x="736.8" y="565" width="20.20" height="20" rx="0" fill="#5683bc"/>
+<text x="1006" y="581" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">24 / 512   ·   4.7%</text>
+<text x="30" y="617" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Each bar covers all content IDs in that row. The final target of each window is never fed back.</text>
+</svg>

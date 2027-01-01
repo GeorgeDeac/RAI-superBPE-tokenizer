@@ -39,9 +39,9 @@ On **3,126 Romanian documents**, the default **SuperBPE B Unicode + regional** u
 
 Each row compares identical Romanian inputs. We estimate the 95% intervals by resampling [whole documents](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#paired-savings-for-the-default-tokenizer) or [articles](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/parallel.md#reading-the-estimates) and comparing both tokenizers on each sample.
 
-[Quick start](#quick-start) · [Compatibility](#choosing-a-tokenizer-for-your-model) · [Features](#whats-new-since-rai-bpe-96k) · [Changelog](#changelog) · [Architecture](#how-superbpe-works) · [Benchmarks](#romanian-documents) · [Training](#training-data-and-attribution) · [References](#credits-and-references)
+[Quick start](#quick-start) · [Compatibility](#choosing-a-tokenizer-for-your-model) · [Features](#whats-new-since-rai-bpe-96k) · [Changelog](#changelog) · [Architecture](#how-superbpe-works) · [Benchmarks](#romanian-documents) · [Training](#training-data-and-attribution) · [Research](#tokenizer-research) · [References](#credits-and-references)
 
-**SuperBPE B Unicode + regional** is the 98,304-entry root tokenizer in v1.4.0. It ranked second of 68 on Romanian text. Compared with SuperBPE B Unicode it shortened 807 documents, lengthened none and cut mean G2 byte fallback by **46.50%**. Existing models should keep the tokenizer and ID layout they learned.
+**SuperBPE B Unicode + regional** is the 98,304-entry root tokenizer in v1.5.0. It ranked second of 68 on Romanian text. Compared with SuperBPE B Unicode it shortened 807 documents, lengthened none and cut mean G2 byte fallback by **46.50%**. Existing models should keep the tokenizer and ID layout they learned.
 
 ## Quick start
 
@@ -52,7 +52,7 @@ Choose either method below. Both run on CPU with Python 3.11 or newer and work w
 Install the `[hf]` extra to register the tokenizer with Transformers. This lets you load the Hub files with `trust_remote_code=False`. If you already cloned the [current source](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer), you can run `python -m pip install -e ".[hf]"` there. For the pinned release, use the following command.
 
 ```sh
-python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.4.0"
+python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.5.0"
 ```
 
 ```python
@@ -60,7 +60,7 @@ import rai_superbpe
 from transformers import AutoTokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "v1.4.0"
+revision = "v1.5.0"
 tok = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
 assert tok.is_fast and tok.vocab_size == 98_304
 assert tok.encode(" Č") == [96106]
@@ -81,13 +81,13 @@ You can also load the fast adapter directly from this repository.
 python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
 ```
 
-Review the [Python files at this revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.4.0) before enabling custom code. The pinned revision keeps the implementation and both learned stages together.
+Review the [Python files at this revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.5.0) before enabling custom code. The pinned revision keeps the implementation and both learned stages together.
 
 ```python
 from transformers import AutoTokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "v1.4.0"
+revision = "v1.5.0"
 tok = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=True)
 
 text = "Și-a luat o carte de la bibliotecă în 2026."
@@ -106,7 +106,7 @@ assert batch.attention_mask.sum(axis=1).tolist() == [3, 9]
 
 ## Choosing a tokenizer for your model
 
-**For a new model**, Python, the CLI and the [v1.4.0 Hub root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.4.0) all select **SuperBPE B Unicode + regional**. If the vocabulary must stay at 96,000 entries, SuperBPE B Reuse improves byte coverage within that limit.
+**For a new model**, Python, the CLI and the [v1.5.0 Hub root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.5.0) all select **SuperBPE B Unicode + regional**. If the vocabulary must stay at 96,000 entries, SuperBPE B Reuse improves byte coverage within that limit.
 
 **For an existing model**, match the tokenizer, normalization and ID layout it learned. The [v1.3.0 root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.3.0) used SuperBPE B Unicode. The [v1.2.0 root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0) used SuperBPE B. Both remain available by name.
 
@@ -136,7 +136,7 @@ Train the **1,792 new rows** in both the input embeddings and output head, or on
 
 </details>
 
-The [named copy of the root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.4.0/variants/ro65-digits-hyphens-b-unicode-regional) uses `variants/ro65-digits-hyphens-b-unicode-regional`. The catalog ID for offline loading is `quota-both-B-unicode-regional`.
+The [named copy of the root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.5.0/variants/ro65-digits-hyphens-b-unicode-regional) uses `variants/ro65-digits-hyphens-b-unicode-regional`. The catalog ID for offline loading is `quota-both-B-unicode-regional`.
 
 ### Load another variant
 
@@ -148,7 +148,7 @@ from transformers import AutoTokenizer
 
 tok_a = AutoTokenizer.from_pretrained(
     "XooR/RAI-superBPE-tokenizer",
-    revision="v1.4.0",
+    revision="v1.5.0",
     subfolder="variants/ro65-digits-hyphens-a",
     trust_remote_code=False,
 )
@@ -180,14 +180,14 @@ We verified the fast and portable adapters against standalone token IDs and norm
 
 ### Preserve original spelling
 
-Use `normalization="literal"` for historical spelling or decomposed Unicode. Both modes keep typed control markers in user content as plain text. Review the [pinned code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.4.0) before enabling it.
+Use `normalization="literal"` for historical spelling or decomposed Unicode. Both modes keep typed control markers in user content as plain text. Review the [pinned code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.5.0) before enabling it.
 
 ```python
 from transformers import AutoTokenizer
 
 raw = AutoTokenizer.from_pretrained(
     "XooR/RAI-superBPE-tokenizer",
-    revision="v1.4.0",
+    revision="v1.5.0",
     trust_remote_code=True,
     normalization="literal",
 )
@@ -208,6 +208,14 @@ assert raw.decode(raw.encode(source)) == source
 - **[Ecosystem support](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer#ecosystem-support).** The package supports Hugging Face Hub, Transformers, Datasets, PyTorch, NumPy, JAX, TensorFlow, MLX and ONNX Runtime. The [serving guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/serving.md#what-we-verified) covers vLLM and SGLang.
 
 ## Changelog
+
+### What changed in v1.5.0
+
+**SuperBPE B Unicode + regional keeps the same 98,304 IDs and default encoding as v1.4.0.** Existing models can upgrade without retokenizing their data.
+
+- [Optional UTF-8 boundary repair](#recovering-characters-with-existing-ids) avoids some split characters without adding tokens. It is off by default. Enabling it can change ID sequences, so keep the setting consistent across training, inference and cached prompts.
+- [New comparisons](#what-the-extra-vocabulary-buys) measure translation cost, vocabulary use, Unicode and regional coverage, and Romanian word boundaries. The [decoder study](#learning-merges-from-predictable-bytes) compares 19 settings across two seeds each. The alternative fits remain research checkpoints.
+- The [Unicode explorer](#explore-the-bytes) shows how the tokenizer builds each piece from bytes. The [research suite](#tokenizer-research) lets you rerun measurements or regenerate figures from saved results.
 
 ### What changed in v1.4.0
 
@@ -623,6 +631,50 @@ The tokenizer still encodes text in **two stages**. After BPE produces the initi
 The excerpts come from [Wikimedia’s November 2023 snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa). See the [source terms and overlap checks](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/regional.md#data-licensing-and-exclusions).
 
 [Rebuild the default](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md#rebuild-the-default-tokenizer) · [Dataset versions and filtering](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training-data.md) · [Training recipe](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md) · [Reproduce the results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer#reproduce-the-results)
+
+## Tokenizer research
+
+**SuperBPE B Unicode + regional remains the default.** We tested whether ideas from [TOFU](https://arxiv.org/abs/2612.35311) and [ByteSpan](https://arxiv.org/abs/2506.18639) could improve Unicode coverage, spelling robustness and decoder loss. The [research guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/research.md) separates changes to the encoder from changes that require training new vocabulary rows.
+
+### Recovering characters with existing IDs
+
+A space before `⁄` can leave a fraction slash split across two tokens. With the optional repair pass, the same two positions hold a space and a complete slash. **550 rules** do this without adding IDs. On the shared G2 corpus, partial tokens fell from 779 to 675. The rate averaged across five domains fell from **0.02198% to 0.01883%**. All 438,286 inputs in the [repair study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/repair/README.md) kept their lengths and decoded bytes.
+
+[![Partial tokens before and after repair across six 98,304-ID checkpoints](./assets/research-repair.png)](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/interactions/README.md)
+
+With v1.5.0 or later, pass `repair_boundaries=True` to `rai_superbpe.load()` or `RAISuperBPETokenizerFast.from_rai()`. The Hub root uses ordinary encoding. Saving a repaired tokenizer preserves the setting. Use the same mode for training, inference and prefix caches. See [runtime and Transformers support](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/repair.md) and the [frozen decoder check](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/interactions/README.md#turning-on-repair-after-training).
+
+### What the extra vocabulary buys
+
+| Experiment | Observation | Implication |
+|---|---|---|
+| [Translation cost](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/premiums/README.md) | Romanian used 18.82% more UTF-8 bytes and 4.29% more tokens than English on 2,009 aligned sentences. | Romanian used 12.23% fewer tokens per byte. Hungarian used 2.17 times the English rate. |
+| [Vocabulary exposure](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/utilization/summary.md) | On public Romanian, SuperBPE B Unicode + regional used 62,586 distinct IDs and released RAI BPE 96k used 58,743. | In a short decoder run, 44.61% versus 33.51% of evaluation targets had fewer than ten training lookups. |
+| [Unicode allocation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/optimized-unicode/README.md) | Ranking 1,280 slots by training evidence raised active new IDs from 476 to 664. | Held-out partial tokens rose from 2,753 to 3,918, mostly in maths. [Targeting 80 emoji](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/repair-probe/README.md) helped only on that alphabet. |
+| [Regional allocation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/adaptive-regional/README.md) | A minimum per language plus a shared pool saved 3.53% across five regional FLORES translations. | Adding a cross-language reward saved 3.47% there and performed best across all 204 subsets, but German and Hungarian got longer. |
+| [Romanian word boundaries](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/morphology/README.md) | On 256 synthetic forms, SuperBPE B Unicode + regional scored 26.62% F1 and RAI BPE 96k scored 26.01%. | The order reversed on the [separate clitic sample](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/morphology.md). The synthetic panel awaits human review. |
+
+### Learning merges from predictable bytes
+
+A four-gram byte model scored training text for [five matched fits](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/bytespan/README.md). Each kept 80,000 initial IDs and learned 16,000 merges. **SuperBPE B Frequency** used the fewest tokens on clean Romanian. **SuperBPE B Combined** cost 0.112% more there but saved 0.317% on web text after a letter swap and diacritic removal. The byte model runs only during fitting.
+
+[![Token cost on clean Romanian and edited web text](./assets/research-comparison.png)](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/bytespan/README.md)
+
+The [joint study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/interactions/README.md) compares **19 tokenizer settings and 38 decoder runs**. It uses separate controls for the 98,304-ID extensions and the 96,000-ID fits.
+
+**At 98,304 IDs**, the training-ranked Unicode fit with the published regional ranking lowered mean loss from 2.78582 to 2.77982 bits per byte. Adding repair to that fit changed two training IDs in one window and raised mean loss to 2.79279. On the released vocabulary, repair changed no IDs in these training or evaluation windows.
+
+**At 96,000 IDs**, SuperBPE B Surprisal had the lowest mean loss among the five refits (2.78848), but beat SuperBPE B Frequency on only one seed. SuperBPE B Entropy and SuperBPE B Seeded beat frequency on both. RAI BPE 96k still had the lowest mean loss in the group (2.75373). Two seeds give limited evidence about repeatability.
+
+[![Paired differences in decoder bits per byte at each vocabulary size](./assets/research-loss.png)](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/interactions/README.md#equal-byte-decoder-training)
+
+### Explore the bytes
+
+Download [the offline Unicode explorer](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/unicode-explorer/index.html) and open it locally. Inspect 951 characters, compare six RAI configurations, and step through a merge tree. Neurograf 80k and Qwen 3 8B have saved character comparisons. The [explorer guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/unicode-explorer.md) explains the difference between a complete character and a single token.
+
+[![Unicode coverage by script and tokenizer](./assets/research-coverage.png)](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/unicode-explorer.md)
+
+[All experiments and inputs](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/benchmark-index.md) · [Run the research suite](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/research.md#reproduce-the-studies) · [All 68 morphology comparisons](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/morphology/README.md)
 
 ## Credits and references
 

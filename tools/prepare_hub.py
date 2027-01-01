@@ -123,6 +123,10 @@ def asset_sources():
         "romanian-pairs": "romanian-pairs/overhead",
         "romanian-savings": "romanian-pairs/savings",
         "rewrite-sensitivity": "sensitivity/paired",
+        "research-repair": "interactions/repair",
+        "research-comparison": "bytespan/comparison",
+        "research-loss": "interactions/loss",
+        "research-coverage": "unicode-explorer/coverage",
         **{"compare-" + key: "leaderboards/" + key for key in (
             "rewrites", "rewrites-frontier", "noise", "noise-curves", "noise-fallback",
             "domains", "domains-languages", "rai108", "numbers", "technical",

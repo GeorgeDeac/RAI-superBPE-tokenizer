@@ -1,6 +1,6 @@
 # Romanian byte fallback · G2 corpus v0
 
-**SuperBPE B Unicode + regional**, the v1.4.0 default, ranked **7th for byte fallback** and **4th for fertility** among **57 candidates**. Compared with the v1.3.0 default, SuperBPE B Unicode, it reduced the mean fallback rate by **46.50%** and saved **3,580 tokens** across 3,806 documents. Its vocabulary grew from 96,512 to 98,304 entries.
+**SuperBPE B Unicode + regional**, the default, ranked **7th for byte fallback** and **4th for fertility** among **57 candidates**. Compared with the v1.3.0 default, SuperBPE B Unicode, it reduced the mean fallback rate by **46.50%** and saved **3,580 tokens** across 3,806 documents. Its vocabulary grew from 96,512 to 98,304 entries.
 
 [Fallback rankings](table.md#byte-fallback) · [Fertility and spelling rankings](table.md#fertility-and-spelling) · [CSV with 95% intervals](summary.csv) · [Counts by domain](domains.csv) · [Paired comparisons](paired.json)
 
@@ -20,7 +20,7 @@ Both stages of SuperBPE B learned from [515,238 documents](../../docs/training-d
 
 A **partial token** produces the replacement character U+FFFD when decoded alone. The [G2 metric](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/blob/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7/bakeoff/metrics.py) divides partial tokens by all content tokens in a domain, then averages the five rates equally. Unknown IDs count separately. A character can span multiple tokens, so we also count each split character once.
 
-All four SuperBPE B profiles recovered every normalised document exactly, emitted zero unknown IDs and kept all 540,020 Romanian diacritics intact. At the original 96,000-entry vocabulary size, SuperBPE B Reuse reduced mean fallback by 10.85% without changing any document’s length. SuperBPE B Unicode reduced mean fallback by 64.82% relative to SuperBPE B. The v1.4.0 default reduced it by **81.18%** relative to the same tokenizer.
+All four SuperBPE B profiles recovered every normalised document exactly, emitted zero unknown IDs and kept all 540,020 Romanian diacritics intact. At the original 96,000-entry vocabulary size, SuperBPE B Reuse reduced mean fallback by 10.85% without changing any document’s length. SuperBPE B Unicode reduced mean fallback by 64.82% relative to SuperBPE B. The default reduced it by **81.18%** relative to the same tokenizer.
 
 [Coverage designs](../coverage/README.md) · [Independent document checks](../coverage/g2.md#paired-comparisons) · [All ten paired comparisons](paired.json)
 

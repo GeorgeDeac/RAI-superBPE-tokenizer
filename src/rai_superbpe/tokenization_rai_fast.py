@@ -14,6 +14,7 @@ from transformers import BatchEncoding, PreTrainedTokenizerFast
 from transformers.tokenization_utils_base import PaddingStrategy, TruncationStrategy
 
 from .tokenization_rai import RAISuperBPETokenizer, _RAIBundle, _as_tensors
+from .runtime import Encoding as SuperEncoding
 
 
 # Encoding has no public constructor for an already tokenized row. Use its
@@ -22,15 +23,14 @@ from .tokenization_rai import RAISuperBPETokenizer, _RAIBundle, _as_tensors
 _PACKED = tokenizers.__version__ in {"0.23.2", "0.23.3"}
 
 
-def _pack(engine, ids, first):
+def _pack(engine, ids, row):
     """Construct one native alignment in bulk, in original character coordinates."""
-    groups, spans = first.word_ids, engine._offsets(first)
-    words, offsets = [], []
+    groups, offsets = row._base.word_ids, row.offsets
+    words = []
     start = word = 0
-    for idx in ids:
+    for idx in row._source:
         end = start + engine._widths[idx]
         words.append(word)
-        offsets.append((spans[start][0], spans[end - 1][1]))
         if end < len(groups) and groups[end - 1] != groups[end]:
             word += 1
         start = end
@@ -67,9 +67,11 @@ class _Alignments(Sequence):
         ids, source = row
         # Without offsets the fast ID-only pass keeps just the text. Reconstruct
         # stage-one spans on demand. Offset batches already have them.
-        first = (self.engine._raw.encode(source, add_special_tokens=False)
-                 if isinstance(source, str) else source)
-        enc = _pack(self.engine, ids, first)
+        if isinstance(source, str):
+            first = self.engine._raw.encode(source, add_special_tokens=False)
+            source = (self.engine._encodings([first])[0] if self.engine.repair_boundaries else
+                      SuperEncoding(first, ids, self.engine._widths, self.engine._shifts))
+        enc = _pack(self.engine, ids, source)
         if self.limit is not None and len(enc) > self.limit:
             enc.truncate(self.limit, stride=self.stride, direction=self.truncate)
             # The stock postprocessor assigns sequence IDs to overflow rows too.
@@ -115,18 +117,18 @@ class _TwoStage:
 
         def split(_, text):
             first = engine._normalized.encode(str(text), add_special_tokens=False)
-            ids = engine._second([first])[0]
-            words, offsets = first.word_ids, engine._offsets(first)
+            row = engine._encodings([first])[0]
+            words, offsets = first.word_ids, row.offsets
             cuts = []
             start = end = 0
-            for i, idx in enumerate(ids):
+            for i, idx in enumerate(row._source):
                 end += engine._widths[idx]
                 if end < len(words) and words[end - 1] == words[end]:
                     continue
                 # A cross-word merge joins the touched pre-tokenizer groups.
                 # Never cut a multi-byte character at an internal byte token.
-                cuts.append(offsets[end - 1][1])
-                groups.append(ids[start:i + 1])
+                cuts.append(offsets[i][1])
+                groups.append(row.ids[start:i + 1])
                 start = i + 1
             return list(_slices(text, cuts, 0, len(cuts)))
 
@@ -208,7 +210,7 @@ class RAISuperBPETokenizerFast(_RAIBundle, PreTrainedTokenizerFast):
             raise ValueError("max_length must be positive and greater than stride")
         if return_offsets_mapping:
             encoded = self.engine.encode_batch(texts, literal=True)
-            rows = [(row.ids, row._base) for row in encoded]
+            rows = [(row.ids, row) for row in encoded]
         else:
             rows = list(zip(self.engine.raw_batch(texts), texts, strict=True))
         side = padding_side or self.padding_side

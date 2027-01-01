@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Download CSV](extended.csv) · [All tests](extended-tests.json.gz) · [Methods](../../docs/flores-plus.md)
 
-We added three local profiles to the 55 PR rows. SuperBPE B Unicode + regional is the v1.4.0 default. SuperBPE B Reuse and SuperBPE B Unicode are the earlier additions. EuroLLM-9B uses a verified local control in this replay. Each rank is one plus the number of smaller totals. Ties share a rank. The combined total includes both translations.
+We added three local profiles to the 55 PR rows. SuperBPE B Unicode + regional is the default. SuperBPE B Reuse and SuperBPE B Unicode are the earlier additions. EuroLLM-9B uses a verified local control in this replay. Each rank is one plus the number of smaller totals. Ties share a rank. The combined total includes both translations.
 
 ## Length and efficiency
 

@@ -1,5 +1,9 @@
 # Reproduce the Romanian and English comparison
 
+For the [204 FLORES-200 language and script subsets](premiums.md), the follow-up
+separates the length of a translation in bytes from the number of tokens per byte.
+Both quantities contribute to the total token cost relative to English.
+
 [Main results](../README.md#romanian-and-english-on-the-same-content) · [All configurations](../reports/parallel/README.md) · [Vocabulary study](../reports/parallel/vocabulary.md) · [Calculator](../reports/parallel/index.html)
 
 The question is how much input space the same translated content takes. A community comparison of 12 tokenizers motivated this experiment. We retain its three controls, add SuperBPE and its single-stage parents, and test the savings in a second domain. All tokenizers are frozen for this evaluation. The percentages describe their [base training samples](training-data.md). SuperBPE B Unicode + regional also uses 512 merges fitted separately on [six Wikipedia editions](training-data.md#regional-pair-training).

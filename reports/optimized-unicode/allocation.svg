@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="407" viewBox="0 0 1040 407" role="img" aria-labelledby="name description">
+<title id="name">More of the new vocabulary appears in training</title><desc id="description">New IDs grouped by emitted occurrences in the screened training sample.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="407" rx="18" fill="#f4f7f9"/>
+<text x="32" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">More of the new vocabulary appears in training</text>
+<text x="32" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">SuperBPE B Unicode   /   1,280 additional IDs   /   14,336 training excerpts</text>
+<rect x="244" y="109" width="16.00" height="16" rx="3" fill="#087462"/>
+<text x="268" y="123" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">10 or more hits</text>
+<rect x="448" y="109" width="16.00" height="16" rx="3" fill="#3466af"/>
+<text x="472" y="123" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">1 to 9 hits</text>
+<rect x="638" y="109" width="16.00" height="16" rx="3" fill="#dbe4eb"/>
+<text x="662" y="123" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Unused IDs</text>
+<text x="1006" y="123" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Active IDs</text>
+<text x="32" y="171" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Previous</text>
+<rect x="244" y="145" width="38.50" height="40" rx="0" fill="#087462"/>
+<text x="263.25" y="171" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">77</text>
+<rect x="282.5" y="145" width="199.50" height="40" rx="0" fill="#3466af"/>
+<text x="382.25" y="171" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">399</text>
+<rect x="482.0" y="145" width="402.00" height="40" rx="0" fill="#dbe4eb"/>
+<text x="683.0" y="171" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">804</text>
+<text x="1006" y="172" text-anchor="end" font-size="21" font-weight="700" fill="#087462">476</text>
+<text x="32" y="232" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Training-ranked</text>
+<rect x="244" y="206" width="85.00" height="40" rx="0" fill="#087462"/>
+<text x="286.5" y="232" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">170</text>
+<rect x="329.0" y="206" width="247.00" height="40" rx="0" fill="#3466af"/>
+<text x="452.5" y="232" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">494</text>
+<rect x="576.0" y="206" width="308.00" height="40" rx="0" fill="#dbe4eb"/>
+<text x="730.0" y="232" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">616</text>
+<text x="1006" y="233" text-anchor="end" font-size="21" font-weight="700" fill="#087462">664</text>
+<text x="32" y="293" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Forced diagnostic</text>
+<rect x="244" y="267" width="85.50" height="40" rx="0" fill="#087462"/>
+<text x="286.75" y="293" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">171</text>
+<rect x="329.5" y="267" width="234.00" height="40" rx="0" fill="#3466af"/>
+<text x="446.5" y="293" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">468</text>
+<rect x="563.5" y="267" width="320.50" height="40" rx="0" fill="#dbe4eb"/>
+<text x="723.75" y="293" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">641</text>
+<text x="1006" y="294" text-anchor="end" font-size="21" font-weight="700" fill="#087462">639</text>
+<rect x="30" y="341" width="980.00" height="1" rx="4" fill="#c8d6df"/>
+<text x="32" y="375" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Activity counts emitted IDs. A prefix can enable many complete characters and never appear alone.</text>
+</svg>

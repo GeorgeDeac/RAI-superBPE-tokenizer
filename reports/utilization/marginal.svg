@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="541" viewBox="0 0 1040 541" role="img" aria-labelledby="name description">
+<title id="name">Token savings per 1,000 added entries</title><desc id="description">Adjacent prefixes of SuperBPE B Unicode + regional, with separate scales by corpus.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="541" rx="18" fill="#f4f7f9"/>
+<text x="30" y="42" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Where do extra vocabulary entries save tokens?</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Percent of previous tokens saved per 1,000 added entries   /   each column has its own scale</text>
+<text x="30" y="124" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Vocabulary size</text>
+<text x="248" y="124" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Romanian public</text>
+<text x="30" y="173" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">80,000 → 84,000</text>
+<rect x="248" y="158" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="158" width="144.00" height="18" rx="3" fill="#3466af"/>
+<text x="479" y="173" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">2.357%</text>
+<text x="30" y="220" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">84,000 → 88,000</text>
+<rect x="248" y="205" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="205" width="27.12" height="18" rx="3" fill="#3466af"/>
+<text x="479" y="220" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.444%</text>
+<text x="30" y="267" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">88,000 → 92,000</text>
+<rect x="248" y="252" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="252" width="18.79" height="18" rx="3" fill="#3466af"/>
+<text x="479" y="267" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.308%</text>
+<text x="30" y="314" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">92,000 → 96,000</text>
+<rect x="248" y="299" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="299" width="14.07" height="18" rx="3" fill="#3466af"/>
+<text x="479" y="314" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.230%</text>
+<text x="30" y="361" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">96,000 → 96,512</text>
+<rect x="248" y="346" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="346" width="9.16" height="18" rx="3" fill="#a55a0c"/>
+<text x="479" y="361" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">0.150%</text>
+<text x="30" y="408" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">96,512 → 97,792</text>
+<rect x="248" y="393" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="393" width="0.73" height="18" rx="3" fill="#a55a0c"/>
+<text x="479" y="408" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">0.012%</text>
+<text x="30" y="455" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">97,792 → 98,304</text>
+<rect x="248" y="440" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="248" y="440" width="17.19" height="18" rx="3" fill="#087462"/>
+<text x="479" y="455" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.281%</text>
+<text x="512" y="124" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Four held-out domains</text>
+<rect x="512" y="158" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="158" width="144.00" height="18" rx="3" fill="#3466af"/>
+<text x="743" y="173" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">2.737%</text>
+<rect x="512" y="205" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="205" width="31.48" height="18" rx="3" fill="#3466af"/>
+<text x="743" y="220" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.598%</text>
+<rect x="512" y="252" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="252" width="20.20" height="18" rx="3" fill="#3466af"/>
+<text x="743" y="267" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.384%</text>
+<rect x="512" y="299" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="299" width="15.22" height="18" rx="3" fill="#3466af"/>
+<text x="743" y="314" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.289%</text>
+<rect x="512" y="346" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="346" width="4.24" height="18" rx="3" fill="#a55a0c"/>
+<text x="743" y="361" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">0.081%</text>
+<rect x="512" y="393" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="393" width="4.11" height="18" rx="3" fill="#a55a0c"/>
+<text x="743" y="408" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">0.078%</text>
+<rect x="512" y="440" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="512" y="440" width="2.52" height="18" rx="3" fill="#087462"/>
+<text x="743" y="455" text-anchor="end" font-size="16" font-weight="650" fill="#087462">0.048%</text>
+<text x="776" y="124" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Five regional languages</text>
+<rect x="776" y="158" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="158" width="0.79" height="18" rx="3" fill="#3466af"/>
+<text x="1007" y="173" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.154%</text>
+<rect x="776" y="205" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="205" width="0.11" height="18" rx="3" fill="#3466af"/>
+<text x="1007" y="220" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.021%</text>
+<rect x="776" y="252" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="252" width="0.10" height="18" rx="3" fill="#3466af"/>
+<text x="1007" y="267" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.020%</text>
+<rect x="776" y="299" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="299" width="0.04" height="18" rx="3" fill="#3466af"/>
+<text x="1007" y="314" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">0.008%</text>
+<rect x="776" y="346" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="346" width="21.36" height="18" rx="3" fill="#a55a0c"/>
+<text x="1007" y="361" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">4.152%</text>
+<rect x="776" y="393" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="393" width="7.25" height="18" rx="3" fill="#a55a0c"/>
+<text x="1007" y="408" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">1.408%</text>
+<rect x="776" y="440" width="144.00" height="18" rx="3" fill="#dce6ed"/>
+<rect x="776" y="440" width="144.00" height="18" rx="3" fill="#087462"/>
+<text x="1007" y="455" text-anchor="end" font-size="16" font-weight="650" fill="#087462">27.991%</text>
+<rect x="30" y="478" width="16.00" height="16" rx="4" fill="#3466af"/>
+<text x="54" y="492" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Learned pairs</text>
+<rect x="278" y="478" width="16.00" height="16" rx="4" fill="#a55a0c"/>
+<text x="302" y="492" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Unicode additions</text>
+<rect x="541" y="478" width="16.00" height="16" rx="4" fill="#087462"/>
+<text x="565" y="492" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Regional pairs</text>
+<text x="30" y="523" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">SuperBPE B Unicode + regional   /   fixed merge order   /   normalized rates are local to each step</text>
+</svg>

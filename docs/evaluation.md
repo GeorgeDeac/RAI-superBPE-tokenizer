@@ -86,6 +86,12 @@ The public sample has informed repeated development decisions. The historical fi
 
 ## Extended experiments
 
+The [research suite](research.md) compares [token and byte premiums](premiums.md),
+[vocabulary use](utilization.md), [Romanian word boundaries](morphology.md)
+and [UTF-8 repair](repair.md). Its [joint tables](../reports/interactions/README.md)
+follow the same 19 settings from token counts to decoder loss.
+Use the [offline explorer](unicode-explorer.md) to inspect individual characters.
+
 The [archived records](../reports/experiments.md) include all four parent BPEs, three stage budgets per parent, and separate digit and hyphen ablations. The earlier archives use a `-BPE` suffix for the four parents. Select a configuration folder in [experiment](../reports/experiment/) and use `0` for BPE 96k, `64000` for SuperBPE A, `80000` for SuperBPE B or `88000` for SuperBPE C. The four `gate.json` files also include web and English diagnostics. The offline gate checks the public portion only.
 
 If the original supplemental data is available, the command below additionally verifies the **16** matrix rows against the archived per-document vectors. The optional JSONL directory must contain `web.jsonl`, `en.jsonl`, `code.jsonl` and `maths.jsonl`. The optional cleaned Wikipedia file contains one JSON string per article, in original extraction order. The sample takes the first 1,000 articles after a seed-42 shuffle. Omit either argument if that data is unavailable.

@@ -127,5 +127,5 @@
 <rect x="931" y="481" width="15.25" height="8" rx="3" fill="#a55a0c"/>
 <text x="970" y="471" text-anchor="middle" font-size="16" font-weight="650" fill="#a55a0c">0.1173%</text>
 <text x="32" y="556" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Replaced repeats the five-domain mean after changing only nonbreaking spaces to ordinary spaces.</text>
-<text x="32" y="590" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">* Local additions to the original G2 registry. The v1.4.0 default is SuperBPE B Unicode + regional.</text>
+<text x="32" y="590" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">* Local additions to the original G2 registry. The default is SuperBPE B Unicode + regional.</text>
 </svg>

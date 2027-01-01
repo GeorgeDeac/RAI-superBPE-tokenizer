@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="740" viewBox="0 0 1040 740" role="img" aria-labelledby="name description">
+<title id="name">Romanian morphology · boundary F1 and vocabulary coverage</title><desc id="description">Four RAI profiles and the six highest full F1 scores among unmodified external tokenizers.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="740" rx="18" fill="#f4f7f9"/>
+<text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" fill="#162f43">Boundary alignment and vocabulary coverage</text>
+<text x="28" y="70" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Synthetic pilot awaiting review   /   256 forms × 2 contexts   /   common scales from 0 to 100%</text>
+<text x="28" y="108" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">RAI profiles</text>
+<text x="390" y="108" text-anchor="start" font-size="16" font-weight="650" fill="#087462">Full F1</text>
+<text x="608" y="108" text-anchor="start" font-size="16" font-weight="650" fill="#3466af">Covered F1</text>
+<text x="824" y="108" text-anchor="start" font-size="16" font-weight="650" fill="#a55a0c">Coverage</text>
+<rect x="18" y="119" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="140" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode + regional</text>
+<text x="28" y="158" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">65% Romanian base · digits + hyphens</text>
+<rect x="390" y="136" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="136" width="33.28" height="12" rx="4" fill="#087462"/>
+<text x="572" y="148" text-anchor="end" font-size="17" font-weight="650" fill="#087462">26.6</text>
+<rect x="608" y="136" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="136" width="43.54" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="148" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">34.8</text>
+<rect x="824" y="136" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="136" width="64.70" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="148" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">51.8</text>
+<rect x="18" y="170" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="191" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B</text>
+<text x="28" y="209" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<rect x="390" y="187" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="187" width="33.28" height="12" rx="4" fill="#087462"/>
+<text x="572" y="199" text-anchor="end" font-size="17" font-weight="650" fill="#087462">26.6</text>
+<rect x="608" y="187" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="187" width="43.54" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="199" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">34.8</text>
+<rect x="824" y="187" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="187" width="64.70" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="199" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">51.8</text>
+<rect x="18" y="221" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="242" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 96k</text>
+<text x="28" y="260" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<rect x="390" y="238" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="238" width="32.84" height="12" rx="4" fill="#087462"/>
+<text x="572" y="250" text-anchor="end" font-size="17" font-weight="650" fill="#087462">26.3</text>
+<rect x="608" y="238" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="238" width="44.12" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="250" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">35.3</text>
+<rect x="824" y="238" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="238" width="68.36" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="250" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">54.7</text>
+<rect x="18" y="272" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="300" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">RAI BPE 96k (released)</text>
+<rect x="390" y="289" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="289" width="32.51" height="12" rx="4" fill="#087462"/>
+<text x="572" y="301" text-anchor="end" font-size="17" font-weight="650" fill="#087462">26.0</text>
+<rect x="608" y="289" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="289" width="47.62" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="301" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">38.1</text>
+<rect x="824" y="289" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="289" width="63.72" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="301" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">51.0</text>
+<text x="28" y="349" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">External tokenizers   /   six highest full F1 scores</text>
+<rect x="18" y="360" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="388" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Inkling 2 Mini</text>
+<rect x="390" y="377" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="377" width="57.91" height="12" rx="4" fill="#087462"/>
+<text x="572" y="389" text-anchor="end" font-size="17" font-weight="650" fill="#087462">46.3</text>
+<rect x="608" y="377" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="377" width="63.13" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="389" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">50.5</text>
+<rect x="824" y="377" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="377" width="56.15" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="389" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">44.9</text>
+<rect x="18" y="411" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="432" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">RoGemma 2 9B</text>
+<text x="28" y="450" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">OpenLLM-Ro</text>
+<rect x="390" y="428" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="428" width="53.84" height="12" rx="4" fill="#087462"/>
+<text x="572" y="440" text-anchor="end" font-size="17" font-weight="650" fill="#087462">43.1</text>
+<rect x="608" y="428" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="428" width="73.58" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="440" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">58.9</text>
+<rect x="824" y="428" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="428" width="46.63" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="440" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">37.3</text>
+<rect x="18" y="462" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="490" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Amazon Ergo</text>
+<rect x="390" y="479" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="479" width="53.40" height="12" rx="4" fill="#087462"/>
+<text x="572" y="491" text-anchor="end" font-size="17" font-weight="650" fill="#087462">42.7</text>
+<rect x="608" y="479" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="479" width="75.91" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="491" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">60.7</text>
+<rect x="824" y="479" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="479" width="44.19" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="491" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">35.4</text>
+<rect x="18" y="513" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="534" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Qwen4 35B A3B</text>
+<text x="28" y="552" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">compat</text>
+<rect x="390" y="530" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="530" width="53.11" height="12" rx="4" fill="#087462"/>
+<text x="572" y="542" text-anchor="end" font-size="17" font-weight="650" fill="#087462">42.5</text>
+<rect x="608" y="530" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="530" width="87.27" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="542" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">69.8</text>
+<rect x="824" y="530" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="530" width="39.55" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="542" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">31.6</text>
+<rect x="18" y="564" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="592" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Gemma 3 4B</text>
+<rect x="390" y="581" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="581" width="52.85" height="12" rx="4" fill="#087462"/>
+<text x="572" y="593" text-anchor="end" font-size="17" font-weight="650" fill="#087462">42.3</text>
+<rect x="608" y="581" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="581" width="77.76" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="593" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">62.2</text>
+<rect x="824" y="581" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="581" width="42.97" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="593" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">34.4</text>
+<rect x="18" y="615" width="1004.00" height="47" rx="4" fill="#ffffff"/>
+<text x="28" y="643" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Gemma 4 31B IT</text>
+<rect x="390" y="632" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="390" y="632" width="52.85" height="12" rx="4" fill="#087462"/>
+<text x="572" y="644" text-anchor="end" font-size="17" font-weight="650" fill="#087462">42.3</text>
+<rect x="608" y="632" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="608" y="632" width="77.76" height="12" rx="4" fill="#3466af"/>
+<text x="790" y="644" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">62.2</text>
+<rect x="824" y="632" width="125.00" height="12" rx="4" fill="#e5ecf1"/>
+<rect x="824" y="632" width="42.97" height="12" rx="4" fill="#a55a0c"/>
+<text x="1006" y="644" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">34.4</text>
+<text x="28" y="710" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Covered F1 uses each tokenizer’s own subset. Only full F1 uses every form for every model.</text>
+</svg>

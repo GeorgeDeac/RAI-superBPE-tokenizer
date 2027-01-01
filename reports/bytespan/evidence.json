@@ -1,0 +1,312 @@
+{
+  "training": {
+    "prefix_sha256": "c0121691e3556fec328043121276b248d9e4c68784ac19ea4b10d49c43e7a2b5",
+    "lm": {
+      "documents": 4096,
+      "bytes": 6405466,
+      "sha256": "ba6260af8b651603fc16580129d6327d7092f571e8aaf1f7bb5bebfc03150baa"
+    },
+    "fit": {
+      "documents": 8191,
+      "bytes": 12771344,
+      "sha256": "8922b5fe213d9534fe50ebca81899a83121ad4fe8c0ce686aba9cff5af2f4c26"
+    },
+    "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+    "contexts": [
+      1,
+      189,
+      7049,
+      53315
+    ],
+    "signals": {
+      "surprisal": {
+        "sha256": "98aca1a7ffecf5d602a2c8cddf3d07ac944e7730fb592fe91fb5704ba7ed48c3",
+        "mean_bits": 2.6426926428704056
+      },
+      "entropy": {
+        "sha256": "d3a116ed43dfd53af414a4651a5343bf352c3e7d8768e4c97b1f2f599bef6569",
+        "mean_bits": 2.5650549018791096
+      }
+    },
+    "stage1_tokens": 2607090
+  },
+  "validation": {
+    "wiki": {
+      "documents": 2759,
+      "bytes": 5254853,
+      "sha256": "80750eece7d97c504ea4867855d725cf2564738ada88146bac5f3df7fcbb5e92",
+      "unigram_bits": 26511063.51439064,
+      "surprisal_bits": 17352275.80241592,
+      "entropy_bits": 13752232.888426427
+    },
+    "books": {
+      "documents": 235,
+      "bytes": 2163009,
+      "sha256": "dda4440f207a8daf60eeed8cb752473acbece08e4aec6a89b1655dcd32bc7fea",
+      "unigram_bits": 10436266.577672802,
+      "surprisal_bits": 6393050.77755403,
+      "entropy_bits": 5308506.243266553
+    },
+    "legal": {
+      "documents": 132,
+      "bytes": 4252553,
+      "sha256": "d9dc09b0f5e7bdd7272b0d39dd011efa7396dc740bc91a7fcc058829b2ecd55e",
+      "unigram_bits": 19957591.651811622,
+      "surprisal_bits": 22341692.20756413,
+      "entropy_bits": 12157114.647065653
+    },
+    "web": {
+      "documents": 1526,
+      "bytes": 5226924,
+      "sha256": "44e134985bea7f8fd8e54feebf165c1a7d883c82a6c40893e8fe9ff74746fd55",
+      "unigram_bits": 24197597.528357293,
+      "surprisal_bits": 13902167.626230381,
+      "entropy_bits": 13439276.148389291
+    },
+    "en": {
+      "documents": 230,
+      "bytes": 1006754,
+      "sha256": "53f97472972c46ae723450d09114591df28841fbbfbea3aa672e120e4b107845",
+      "unigram_bits": 4958790.916657165,
+      "surprisal_bits": 3962811.8771937755,
+      "entropy_bits": 2849734.42834357
+    },
+    "code": {
+      "documents": 299,
+      "bytes": 1007518,
+      "sha256": "4abe54a29a5ba731a1dce00b2a90af471fd1a5354e3fc37fd04f3ec6115c52c8",
+      "unigram_bits": 5952457.798641054,
+      "surprisal_bits": 6025898.590685638,
+      "entropy_bits": 2901619.5341770397
+    },
+    "maths": {
+      "documents": 195,
+      "bytes": 1042734,
+      "sha256": "c3838ecdf06117111fbe4d46c4f2e0d497d4d409b81ab9a10ccb179dea0c6f26",
+      "unigram_bits": 5930799.163350077,
+      "surprisal_bits": 5337201.331520749,
+      "entropy_bits": 3031588.9590403493
+    }
+  },
+  "models": {
+    "frequency": {
+      "name": "SuperBPE B Frequency",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 167099,
+          "survived": 125884
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 167099,
+          "survived": 166740
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 167099,
+          "survived": 125614
+        }
+      },
+      "distinct_from_frequency": 0,
+      "nested": 3821,
+      "rules_sha256": "be71cfd8b06703787a00551d29cf1c0d130997f30dee1ba7fd3046fda8a58bdb",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 96000,
+      "min_documents": 4,
+      "replacements": 531883,
+      "documents": 8191,
+      "train_sha256": "8922b5fe213d9534fe50ebca81899a83121ad4fe8c0ce686aba9cff5af2f4c26",
+      "seed_rules": 0,
+      "seed_votes": 0,
+      "min_seed_votes": 0
+    },
+    "surprisal": {
+      "name": "SuperBPE B Surprisal",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 165889,
+          "survived": 124815
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 165889,
+          "survived": 165528
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 165889,
+          "survived": 124546
+        }
+      },
+      "distinct_from_frequency": 1135,
+      "nested": 4157,
+      "rules_sha256": "ec0945d362a69a8130c9dce423af55073dd9e42515e6b474b9e62a0f5be4cfaf",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 96000,
+      "min_documents": 4,
+      "replacements": 531592,
+      "documents": 8191,
+      "train_sha256": "8922b5fe213d9534fe50ebca81899a83121ad4fe8c0ce686aba9cff5af2f4c26",
+      "seed_rules": 0,
+      "seed_votes": 0,
+      "min_seed_votes": 0
+    },
+    "entropy": {
+      "name": "SuperBPE B Entropy",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 166165,
+          "survived": 124852
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 166165,
+          "survived": 165802
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 166165,
+          "survived": 124579
+        }
+      },
+      "distinct_from_frequency": 1033,
+      "nested": 3972,
+      "rules_sha256": "6ec1c8713f82c511ceecdd5fea82832010e07f1ca7179e29e82d1530d418c635",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 96000,
+      "min_documents": 4,
+      "replacements": 531680,
+      "documents": 8191,
+      "train_sha256": "8922b5fe213d9534fe50ebca81899a83121ad4fe8c0ce686aba9cff5af2f4c26",
+      "seed_rules": 0,
+      "seed_votes": 0,
+      "min_seed_votes": 0
+    },
+    "combined": {
+      "name": "SuperBPE B Combined",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 166274,
+          "survived": 127215
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 166274,
+          "survived": 165918
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 166274,
+          "survived": 126940
+        }
+      },
+      "distinct_from_frequency": 1306,
+      "nested": 4006,
+      "rules_sha256": "cb90817db57fa1920ce62eba46a45c6895ed78921d0dc6df4457f9414446cbef",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 96000,
+      "min_documents": 4,
+      "replacements": 531104,
+      "documents": 8191,
+      "train_sha256": "8922b5fe213d9534fe50ebca81899a83121ad4fe8c0ce686aba9cff5af2f4c26",
+      "seed_rules": 0,
+      "seed_votes": 0,
+      "min_seed_votes": 0
+    },
+    "seeded": {
+      "name": "SuperBPE B Seeded",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 166493,
+          "survived": 125474
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 166493,
+          "survived": 166117
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 166493,
+          "survived": 125185
+        }
+      },
+      "distinct_from_frequency": 1349,
+      "nested": 3767,
+      "rules_sha256": "dffebb7f5d151919a7d470bbf4a8b631b1b1e16da930f6ce9d58701a8e1807e0",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 96000,
+      "min_documents": 4,
+      "replacements": 528138,
+      "documents": 8191,
+      "train_sha256": "8922b5fe213d9534fe50ebca81899a83121ad4fe8c0ce686aba9cff5af2f4c26",
+      "seed_rules": 2048,
+      "seed_votes": 82596,
+      "min_seed_votes": 5
+    },
+    "packaged": {
+      "name": "SuperBPE B · 65% Romanian · digits + hyphens",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 161382,
+          "survived": 122506
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 161382,
+          "survived": 161065
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 161382,
+          "survived": 122271
+        }
+      },
+      "distinct_from_frequency": 6516,
+      "nested": 3473,
+      "rules_sha256": "0385523b257b63c58b7f306253cfdd7a213f0f02a84de7952d63cd2df41f5cd1",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 96000,
+      "min_documents": 100,
+      "replacements": 73626899,
+      "documents": 515238,
+      "train_sha256": "d4274c4d225f3aab6fc5df91852ed36fc06c14153d271af35f1296507418b961"
+    },
+    "regional": {
+      "name": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
+      "edits": {
+        "plain": {
+          "changed": 1096,
+          "clean_roots": 161382,
+          "survived": 122506
+        },
+        "typo": {
+          "changed": 1526,
+          "clean_roots": 161382,
+          "survived": 161065
+        },
+        "both": {
+          "changed": 1526,
+          "clean_roots": 161382,
+          "survived": 122271
+        }
+      },
+      "distinct_from_frequency": 6516,
+      "nested": 3473,
+      "rules_sha256": "d157259560510e7dc1748b21e572963fafa48857a7e595d7ce4ff6bd00bd4e0f",
+      "stage1_sha256": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+      "vocab": 98304,
+      "min_documents": 0,
+      "replacements": 73626899,
+      "documents": 515238,
+      "train_sha256": "d4274c4d225f3aab6fc5df91852ed36fc06c14153d271af35f1296507418b961"
+    }
+  },
+  "counts_sha256": "773a7b8fef2b009efb23e3dfbe0838d67fea36a91792ff33f2327b4c0d7cf2c8"
+}

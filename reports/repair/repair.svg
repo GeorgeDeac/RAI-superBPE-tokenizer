@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="498" viewBox="0 0 1040 498" role="img" aria-labelledby="name description">
+<title id="name">How many partial tokens does boundary repair remove?</title><desc id="description">G2 normalised fell from 779 to 675. Heldout documents fell from 2,753 to 2,647. FLORES-200 fell from 20,224,778 to 19,689,728. Emoji at 100% of sites fell from 8,350 to 8,328. Total token counts stayed the same.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="498" rx="18" fill="#f4f7f9"/>
+<text x="32" y="39" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI   /   OPTIONAL UTF-8 REPAIR</text>
+<text x="1008" y="39" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">98,304 IDs    /    550 rules</text>
+<text x="32" y="89" text-anchor="start" font-size="32" font-weight="700" fill="#162f43">How many partial tokens does boundary repair remove?</text>
+<text x="32" y="125" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Each repair removes two incomplete tokens and replaces them with two complete tokens.</text>
+<rect x="18" y="152" width="1004.00" height="278" rx="12" fill="#ffffff"/>
+<text x="34" y="185" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Evaluation</text>
+<text x="404" y="185" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Default</text>
+<text x="560" y="185" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Repaired</text>
+<text x="1004" y="185" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Reduction</text>
+<text x="592" y="185" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">0%</text>
+<rect x="592" y="198" width="1.00" height="207" rx="0" fill="#dce5eb"/>
+<text x="739" y="185" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">7.5%</text>
+<rect x="739" y="198" width="1.00" height="207" rx="0" fill="#dce5eb"/>
+<text x="886" y="185" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">15%</text>
+<rect x="886" y="198" width="1.00" height="207" rx="0" fill="#dce5eb"/>
+<text x="34" y="231" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">G2 normalised</text>
+<text x="404" y="231" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">779</text>
+<text x="560" y="231" text-anchor="end" font-size="18" font-weight="650" fill="#087462">675</text>
+<rect x="592" y="216" width="261.67" height="18" rx="3" fill="#087462"/>
+<text x="1004" y="231" text-anchor="end" font-size="18" font-weight="700" fill="#087462">13.35%</text>
+<text x="34" y="285" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Heldout documents</text>
+<text x="404" y="285" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">2,753</text>
+<text x="560" y="285" text-anchor="end" font-size="18" font-weight="650" fill="#087462">2,647</text>
+<rect x="592" y="270" width="75.47" height="18" rx="3" fill="#087462"/>
+<text x="1004" y="285" text-anchor="end" font-size="18" font-weight="700" fill="#087462">3.85%</text>
+<text x="34" y="339" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">FLORES-200</text>
+<text x="404" y="339" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">20,224,778</text>
+<text x="560" y="339" text-anchor="end" font-size="18" font-weight="650" fill="#087462">19,689,728</text>
+<rect x="592" y="324" width="51.85" height="18" rx="3" fill="#087462"/>
+<text x="1004" y="339" text-anchor="end" font-size="18" font-weight="700" fill="#087462">2.65%</text>
+<text x="34" y="393" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Emoji at 100% of sites</text>
+<text x="404" y="393" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">8,350</text>
+<text x="560" y="393" text-anchor="end" font-size="18" font-weight="650" fill="#087462">8,328</text>
+<rect x="592" y="378" width="5.16" height="18" rx="3" fill="#087462"/>
+<text x="1004" y="393" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.26%</text>
+<text x="32" y="469" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Bars show the relative decrease in partial tokens. The total number of IDs per input is unchanged.</text>
+</svg>

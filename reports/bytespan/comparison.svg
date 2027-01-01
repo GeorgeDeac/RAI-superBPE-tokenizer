@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="461" viewBox="0 0 1040 461" role="img" aria-labelledby="name description">
+<title id="name">Token counts and resistance to spelling edits</title><desc id="description">Change in Romanian tokens against the frequency fit and web edit stability.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="461" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Token counts and resistance to spelling edits</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">96,000 IDs per fit   ·   95% paired bootstrap intervals   ·   negative changes mean fewer tokens</text>
+<text x="30" y="115" text-anchor="start" font-size="15" font-weight="650" fill="#4b6477">Tokenizer</text>
+<text x="444" y="115" text-anchor="middle" font-size="15" font-weight="650" fill="#4b6477">Clean Romanian</text>
+<text x="724" y="115" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">Change</text>
+<text x="869" y="115" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">Edited web</text>
+<text x="1008" y="115" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">Survival</text>
+<rect x="285.0" y="151" width="1.50" height="210" rx="4" fill="#d7e1e9"/>
+<text x="285.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">-0.03%</text>
+<rect x="338.0" y="151" width="1.50" height="210" rx="4" fill="#4b6477"/>
+<text x="338.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">0%</text>
+<rect x="391.0" y="151" width="1.50" height="210" rx="4" fill="#d7e1e9"/>
+<text x="391.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">0.03%</text>
+<rect x="444.0" y="151" width="1.50" height="210" rx="4" fill="#d7e1e9"/>
+<text x="444.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">0.06%</text>
+<rect x="497.0" y="151" width="1.50" height="210" rx="4" fill="#d7e1e9"/>
+<text x="497.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">0.09%</text>
+<rect x="550.0" y="151" width="1.50" height="210" rx="4" fill="#d7e1e9"/>
+<text x="550.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">0.12%</text>
+<rect x="603.0" y="151" width="1.50" height="210" rx="4" fill="#d7e1e9"/>
+<text x="603.0" y="140" text-anchor="middle" font-size="13" font-weight="500" fill="#4b6477">0.15%</text>
+<text x="30" y="176" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Frequency</text>
+<rect x="338.0" y="168" width="0.00" height="4" rx="4" fill="#3466af"/>
+<circle cx="338.0" cy="170" r="6" fill="#3466af"/>
+<text x="724" y="176" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.000%</text>
+<text x="869" y="176" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">+0.000%</text>
+<text x="1008" y="176" text-anchor="end" font-size="17" font-weight="650" fill="#087462">75.17%</text>
+<text x="30" y="219" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Surprisal</text>
+<rect x="386.23" y="211" width="52.70" height="4" rx="4" fill="#3466af"/>
+<circle cx="411.47" cy="213" r="6" fill="#3466af"/>
+<text x="724" y="219" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.042%</text>
+<text x="869" y="219" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">+0.043%</text>
+<text x="1008" y="219" text-anchor="end" font-size="17" font-weight="650" fill="#087462">75.08%</text>
+<text x="30" y="262" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Entropy</text>
+<rect x="427.53" y="254" width="40.19" height="4" rx="4" fill="#3466af"/>
+<circle cx="446.92" cy="256" r="6" fill="#3466af"/>
+<text x="724" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.062%</text>
+<text x="869" y="262" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">+0.127%</text>
+<text x="1008" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#087462">74.97%</text>
+<text x="30" y="305" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Combined</text>
+<rect x="502.67" y="297" width="65.98" height="4" rx="4" fill="#3466af"/>
+<circle cx="535.98" cy="299" r="6" fill="#3466af"/>
+<text x="724" y="305" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.112%</text>
+<text x="869" y="305" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">-0.317%</text>
+<text x="1008" y="305" text-anchor="end" font-size="17" font-weight="650" fill="#087462">76.34%</text>
+<text x="30" y="348" text-anchor="start" font-size="17" font-weight="550" fill="#162f43">SuperBPE B Seeded</text>
+<rect x="424.76" y="340" width="58.38" height="4" rx="4" fill="#3466af"/>
+<circle cx="452.55" cy="342" r="6" fill="#3466af"/>
+<text x="724" y="348" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.065%</text>
+<text x="869" y="348" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">+0.058%</text>
+<text x="1008" y="348" text-anchor="end" font-size="17" font-weight="650" fill="#087462">75.19%</text>
+<text x="30" y="399" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Both changes use SuperBPE B Frequency on the same inputs. Web edits remove diacritics after a letter swap.</text>
+<text x="30" y="427" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Survival counts clean final merges that keep the same ID and character span after both edits.</text>
+</svg>

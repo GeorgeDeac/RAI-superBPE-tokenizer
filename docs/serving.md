@@ -4,7 +4,9 @@ One local API works with either inference engine. The client sends text or struc
 
 **Checkpoint requirement.** Use a text decoder trained with the same fit and ID layout as its tokenizer. Put the tokenizer in the checkpoint directory with `tok.save_pretrained(checkpoint)` at training time. The gateway checks the file digests, vocabulary size and configured special IDs. Only the training record can establish that every embedding row has the right meaning. Keep the original BPE with an existing BPE checkpoint.
 
-The v1.4.0 default, **SuperBPE B Unicode + regional**, requires 98,304 active input and output rows. A SuperBPE B Unicode checkpoint can have that many physical rows with only 96,512 trained. Keep the [matching tokenizer](transformers.md#sharing-on-the-hugging-face-hub) until the extra 1,792 rows have been trained. Rebuild cached prompts and discard incompatible KV caches when changing tokenizers.
+Local Transformers exports carry their [boundary repair setting](repair.md). Use v1.5.0 or newer to load a repaired export. Keep the ordinary encoding for models trained with it. Changing this setting can invalidate cached prompts even when their lengths stay the same.
+
+The v1.5.0 default, **SuperBPE B Unicode + regional**, requires 98,304 active input and output rows. A SuperBPE B Unicode checkpoint can have that many physical rows with only 96,512 trained. Keep the [matching tokenizer](transformers.md#sharing-on-the-hugging-face-hub) until the extra 1,792 rows have been trained. Rebuild cached prompts and discard incompatible KV caches when changing tokenizers.
 
 ## Install
 

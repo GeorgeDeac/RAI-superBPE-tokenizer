@@ -422,6 +422,40 @@ CATALOG = {
             "`rai150m`, adapted checkpoints, joined pairs, G4 inputs",
         ),
     ),
+    "research": (
+        Study("UTF-8 boundary repair", "reports/repair/README.md",
+              "Use existing IDs to restore character boundaries. Compare byte fragments, length, "
+              "reconstruction, offsets, streaming and Transformers compatibility.",
+              "`bakeoff`, `parallel`, `heldout`"),
+        Study("Translation premiums", "reports/premiums/README.md",
+              "Separate UTF-8 length from token cost on 204 FLORES-200 language and script subsets.",
+              "`parallel`"),
+        Study("Vocabulary use", "reports/utilization/summary.md",
+              "Rényi efficiency, effective vocabulary, unused IDs, imbalance, exposure and marginal savings.",
+              "`parallel`, `external`, `train`, `heldout`"),
+        Study("Unicode allocation", "reports/optimized-unicode/README.md",
+              "Rank 1,280 additions by corpus support and byte fragments. Isolate the emoji diagnostic.",
+              "Training partitions beside `train`, `emoji`, `heldout`"),
+        Study("Targeted emoji and repair", "reports/repair-probe/README.md",
+              "Cross the 80-character diagnostic with boundary repair at 98,304 IDs on three edit seeds.",
+              "Saved training evidence and public documents"),
+        Study("Regional allocation", "reports/adaptive-regional/README.md",
+              "Compare five allocations of 512 merges under a common training sample and vocabulary budget.",
+              "`g2`, cached Wikipedia excerpts, `parallel`, `heldout`"),
+        Study("Romanian morphology", "reports/morphology/README.md",
+              "Measure boundary precision, recall, F1 and segment coverage on annotated forms and clitics.",
+              "`parallel`, `external`"),
+        Study("ByteSpan-inspired fits", "reports/bytespan/README.md",
+              "Train a byte predictor and compare five ways of choosing the last 16,000 merges.",
+              "Recovery data containing `train` and `heldout`"),
+        Study("Joint checkpoint comparison", "reports/interactions/README.md",
+              "Cross two Unicode fits, three regional rankings and repair. Compare 96k refits separately. "
+              "Train a decoder for each tokenizer at two seeds.",
+              "Preceding fits, `g2`, `parallel`, `train`, `heldout`, BF16 CUDA"),
+        Study("Unicode explorer", "docs/unicode-explorer.md",
+              "Compare characters, byte fragments, token IDs and merge histories in an offline page.",
+              "`external` for fresh reference IDs"),
+    ),
     "reports": (
         Study(
             "Tables, figures and explorers",
@@ -479,6 +513,7 @@ INPUTS = {
     "heldout": "Directory with [locked](../reports/experiment/input_hashes.json) `web.jsonl`, `en.jsonl`, "
     "`code.jsonl` and `maths.jsonl`.",
     "train": "Independent Romanian proxy training file, `ro.jsonl`.",
+    "emoji": "Pinned Unicode 16.0 [emoji-test.txt](https://unicode.org/Public/emoji/16.0/emoji-test.txt).",
     "cuda": "Optional [nine-trial timing archive](../reports/default/cuda.json) for `rai-bench run` projections. "
     "The GPU study replay takes fresh timings.",
     "sample": "The 65% Romanian base mix, `sample.jsonl` in training order. Excludes the separate regional Wikipedia sample.",

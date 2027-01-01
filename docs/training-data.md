@@ -8,6 +8,10 @@ The original 65% sample contains 1,998,021,121 characters, including 711,780,738
 
 [![Original SuperBPE B training mix by dataset and comparison of the three character budgets](../reports/figures/training-mix.svg)](../reports/figures/training-mix.svg)
 
+See [the experimental stages](research.md#training-and-evaluation-stages) for the separate
+byte prediction, merge fitting and decoder training samples. These trials leave the
+published training mixture and vocabulary unchanged.
+
 ## How the 98,304 entries were built
 
 <!-- vocabulary-components -->
@@ -22,7 +26,7 @@ The original 65% sample contains 1,998,021,121 characters, including 711,780,738
 
 The last three rows extend the same ranked merge table. During encoding, the first stage produces BPE IDs and the second applies all 18,304 rules. The separately fitted regional pairs occupy IDs 97,792–98,303.
 
-The [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this SuperBPE B fit. SuperBPE B Reuse needs only the fitted vocabulary. SuperBPE B Unicode uses a Unicode inventory and the first 8,192 records of this sample to select 512 pairs. The [v1.4.0 default](training.md#rebuild-the-default-tokenizer) retains those pairs and adds 1,280 [Unicode rules](unicode-upgrade.md#selection-and-compatibility) before the regional pairs. The Unicode priorities also use character frequencies from that same prefix. Those records count once in the totals below.
+The [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this SuperBPE B fit. SuperBPE B Reuse needs only the fitted vocabulary. SuperBPE B Unicode uses a Unicode inventory and the first 8,192 records of this sample to select 512 pairs. The [default](training.md#rebuild-the-default-tokenizer) retains those pairs and adds 1,280 [Unicode rules](unicode-upgrade.md#selection-and-compatibility) before the regional pairs. The Unicode priorities also use character frequencies from that same prefix. Those records count once in the totals below.
 
 **Counting rule.** Count Python `len(text)` on the selected document strings before tokenization. A Unicode code point counts once, including spaces, punctuation and newlines inside documents. UTF-8 bytes measure the same text encoded without JSON, delimiters, length prefixes or special tokens. “Romanian” describes the source partition. A page may contain several languages. Percentages use each sample's actual total, with rounding only for display.
 

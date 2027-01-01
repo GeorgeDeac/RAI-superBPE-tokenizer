@@ -89,6 +89,6 @@
 <text x="718" y="698" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.5562%</text>
 <text x="861" y="698" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0217%</text>
 <text x="1004" y="698" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0031%</text>
-<text x="32" y="744" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Local additions to the 54 ready G2 entries. SuperBPE B Unicode + regional is the v1.4.0 default.</text>
+<text x="32" y="744" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Local additions to the 54 ready G2 entries. SuperBPE B Unicode + regional is the default.</text>
 <text x="32" y="773" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">G2 counts a token as partial if decoding it alone produces U+FFFD. Unknown IDs are counted separately.</text>
 </svg>

@@ -1,0 +1,2498 @@
+{
+  "panels": [
+    "wiki",
+    "books",
+    "legal",
+    "web",
+    "en",
+    "code",
+    "maths",
+    "ron_Latn",
+    "eng_Latn",
+    "deu_Latn",
+    "hun_Latn",
+    "ukr_Cyrl",
+    "bul_Cyrl",
+    "srp_Cyrl",
+    "arb_Arab",
+    "hin_Deva",
+    "zho_Hans",
+    "clean",
+    "train",
+    "lookups"
+  ],
+  "flores_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "sources": {
+    "wiki": {
+      "n": 2759,
+      "nbytes": 5254853,
+      "sha256": "08f9ede7e3650e80fe338bb21fcf788fbce91605e623dd841124ab4852387aaa"
+    },
+    "books": {
+      "n": 235,
+      "nbytes": 2163009,
+      "sha256": "d3f40abc67e4757136c63f1b29230b8004e7629a22d32378ecbd95d0a6257d3a"
+    },
+    "legal": {
+      "n": 132,
+      "nbytes": 4252553,
+      "sha256": "b7536d656603d7db856c28c979f7c08bff7fd98ce7b827cf9c4eaab1f4c57632"
+    },
+    "web": {
+      "n": 1526,
+      "nbytes": 5226924,
+      "sha256": "91cf9c5d800e6bfec617bfc042da75030432cd05356a85ca90610cda21b56668"
+    },
+    "en": {
+      "n": 230,
+      "nbytes": 1006754,
+      "sha256": "e2207ce58dd8e53cfca038d04fe81072c4821d8d89d9555862de2ed2cb30fb0e"
+    },
+    "code": {
+      "n": 299,
+      "nbytes": 1007518,
+      "sha256": "c1d1434dcdeaa03376344bcf2b772baa6adec1bd331516bba992de2dd97da0f1"
+    },
+    "maths": {
+      "n": 195,
+      "nbytes": 1042734,
+      "sha256": "679bd2440ab5d23b4d27ed6a8ab7a541fa4d8de8ece642d185e0d2a2b5ae7a18"
+    },
+    "ron_Latn": {
+      "n": 2009,
+      "nbytes": 305821,
+      "sha256": "16787b0e79a79bfcf8caf0eedf9ac9510f9051668fb841c8d4c4477f5904ffc1"
+    },
+    "eng_Latn": {
+      "n": 2009,
+      "nbytes": 257386,
+      "sha256": "cc8be2441ed9863672f9442f119ef86ca6abe916a480fde1af8daeb1b3a3a174"
+    },
+    "deu_Latn": {
+      "n": 2009,
+      "nbytes": 305294,
+      "sha256": "b20b4d1068ed504e713556da9bbb71585b740f1d41e65103a0897073e046fe68"
+    },
+    "hun_Latn": {
+      "n": 2009,
+      "nbytes": 297550,
+      "sha256": "c52ff75d9c175aab303b608c987e7dd0c9288739ad9986a9be028b7f9e064345"
+    },
+    "ukr_Cyrl": {
+      "n": 2009,
+      "nbytes": 481364,
+      "sha256": "67e60ae21193db2d70f576bdcc8f6f00383ce52bc377c73bc515d226c761a0d3"
+    },
+    "bul_Cyrl": {
+      "n": 2009,
+      "nbytes": 487874,
+      "sha256": "6c27e7643b6f899aa7b8740877516a3914c5f74a50339c4d4befb9d4eee0a71b"
+    },
+    "srp_Cyrl": {
+      "n": 2009,
+      "nbytes": 464427,
+      "sha256": "dc870bf255e8e3e3c74707d30cca068c3767f4b791fd4bb1c7533269e051122b"
+    },
+    "arb_Arab": {
+      "n": 2009,
+      "nbytes": 411839,
+      "sha256": "2b172d97d63b11bdc04f6bab950a989cb59292b85ba84d5bf05552508b9f8577"
+    },
+    "hin_Deva": {
+      "n": 2009,
+      "nbytes": 659326,
+      "sha256": "68403766def641ca0964fc80799b66a81b64ccd00f7ab1ba05c400ba3423d9e8"
+    },
+    "zho_Hans": {
+      "n": 2009,
+      "nbytes": 238057,
+      "sha256": "0183d7dd52f0285b480dd3d68137c2cdd4517e715902eef3e912a3ab9f226513"
+    },
+    "clean": {
+      "n": 256,
+      "nbytes": 93176,
+      "sha256": "4ac17b27f6ea78d1358aede2a1fd94c9c550f01c6ca64e79bd49feb69d6b928c"
+    },
+    "train": {
+      "n": 4096,
+      "nbytes": 1571728,
+      "sha256": "73b0220ecf93c02be5a2f3e7d2235ff0389df95cb71b86ad0633cac8f30915a6"
+    }
+  },
+  "models": {
+    "quota-both-B-unicode-regional": {
+      "checkpoint_sha256": "e1d47c11deee5c1463b19206bf8ffa22595da3f46c5e79a717ea08b1dcf8275d",
+      "size": 98304,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 30,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 183,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "c7f0afd4772a08e957df8471b11d089c286b7d0ffbdaffd972072ef3bf0c6f0f"
+    },
+    "quota-both-B-unicode": {
+      "checkpoint_sha256": "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c",
+      "size": 96512,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 30,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 183,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "2d196116f8a44a49e9cfeaffc40fd17ce9d39af90cba8441ad466035bae9540a"
+    },
+    "quota-both-B-reuse": {
+      "checkpoint_sha256": "4a3394f3f6f306adc4193bdcd5c2f1ca2eda5915eb6ff97129a69889f5f0dc1a",
+      "size": 96000,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 30,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 183,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "859327b7535f8652618b1a7a3ae6b2dd39540c153fe534694e2b313c86d8a954"
+    },
+    "quota-both-B": {
+      "checkpoint_sha256": "2363277257a38463e11dbef903825c12442f1d7604c9e2a3719252c54c69d3fc",
+      "size": 96000,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 30,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 183,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "c18fc60bba0233287ce382fef2c5529e4da95b102601566d7d8ca0b05da37be1"
+    },
+    "quota-both": {
+      "checkpoint_sha256": "47b95c69d6d1ac57c3d869570fda5f47f713bd54f56b3294be2f6a0ae32506b1",
+      "size": 96000,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 30,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 183,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "80eaf33f9db508bf7bee9cdddb79345585c11e850b3bbd6d938d8274ea767c23"
+    },
+    "ro70-baseline": {
+      "checkpoint_sha256": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+      "size": 96000,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 1,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 30,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 183,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "7e16b28e5b75bb535daecfea6f7218fc25b1881921c7a0433bf4779759a41b01"
+    },
+    "neurograf-80k": {
+      "checkpoint_sha256": "61fbd85090b4e263c4b826d965c49625109edc071c4ca8f7c09af534c096d46a",
+      "size": 80192,
+      "controls": [
+        80174,
+        80175,
+        80176,
+        80177,
+        80178,
+        80179,
+        80180,
+        80181,
+        80182,
+        80183,
+        80184,
+        80185,
+        80186,
+        80187,
+        80188,
+        80189,
+        80190,
+        80191
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "6ba6951729cf3693421f2160dc0077f03277bc01fcdcc2bb76dd72a13a7dd1d1"
+    },
+    "rai-300m-bpe-32k": {
+      "checkpoint_sha256": "679916ec84af74aeaba900a5874f9e13411a62071609e8722e2fb4f9dd4fe809",
+      "size": 32768,
+      "controls": [
+        0
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "15bb3f3bf7f9831866cfdb60469fccb62597520c553c2704d0e81cd386ce3bcb"
+    },
+    "salamandra-2b-256k": {
+      "checkpoint_sha256": "2e90b85b3e3b3ebfc6b9bafeb954b37f2435eed595738337e53f2a746d23d5a2",
+      "size": 256000,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 1,
+          "failures": 1,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 57,
+          "failures": 57,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 632,
+          "failures": 632,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "bbdef80ba9e5955394dd153b5d1a801f24b1cda4a51e3713343bd35e3672d421"
+    },
+    "eurollm-9b": {
+      "checkpoint_sha256": "a25fe2b15ebf63338f3a9bda8655ea6ffbb7eafe719fdd891f42a0e468aae982",
+      "size": 128000,
+      "controls": [
+        0,
+        1,
+        2
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "cd1e565d9fb0de6eba334f4ea1f01fb960e5af4b6d45762a4547d3b2de031f4c"
+    },
+    "ergo": {
+      "checkpoint_sha256": "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282",
+      "size": 262144,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        247,
+        248
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "e4fdbb26e9298ca0c6df2aae581d8c197ae5234006349b0cc2dc37997b451d2e"
+    },
+    "gemma4": {
+      "checkpoint_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "size": 262144,
+      "controls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        98,
+        100,
+        101,
+        105,
+        106,
+        255999,
+        256000,
+        258880,
+        258881,
+        258882,
+        258883,
+        258884
+      ],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "c28d82374340ac9dcd82117b4931a6af6bddc859241c312fe048ad3b1de0fbc8"
+    },
+    "o200k": {
+      "checkpoint_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+      "size": 199998,
+      "controls": [],
+      "diagnostics": {
+        "wiki": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "books": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "legal": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "web": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "en": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "code": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "maths": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ron_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "eng_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "deu_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hun_Latn": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "ukr_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "bul_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "srp_Cyrl": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "arb_Arab": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "hin_Deva": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "zho_Hans": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "clean": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        },
+        "train": {
+          "changed": 0,
+          "failures": 0,
+          "unknown": 0
+        }
+      },
+      "counts_sha256": "5b21cabd79b11e400db2e26910014da37feb0f66ce7ed2bd3b721add8b007c85"
+    }
+  }
+}

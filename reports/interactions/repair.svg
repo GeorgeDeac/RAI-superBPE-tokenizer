@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="448" viewBox="0 0 1040 448" role="img" aria-labelledby="name description">
+<title id="name">Repair reduces partial tokens across all six vocabularies</title><desc id="description">Gray shows counts before repair and green shows counts after. Each row uses 98,304 IDs.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="448" rx="18" fill="#f4f7f9"/>
+<text x="28" y="43" text-anchor="start" font-size="23" font-weight="700" fill="#162f43">Repair reduces partial tokens across all six vocabularies</text>
+<text x="28" y="75" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Gray shows counts before repair and green shows counts after. Each row uses 98,304 IDs.</text>
+<text x="28" y="121" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">SuperBPE checkpoint</text>
+<text x="405" y="121" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">G2 · 3,806 documents</text>
+<text x="714" y="121" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Held out · 2,250 documents</text>
+<text x="28" y="158" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode + regional</text>
+<rect x="405" y="143" width="123.48" height="8" rx="3" fill="#94a9bb"/>
+<rect x="405" y="154" width="106.99" height="8" rx="3" fill="#087462"/>
+<text x="554" y="158" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">779 → 675</text>
+<rect x="714" y="143" width="95.56" height="8" rx="3" fill="#94a9bb"/>
+<rect x="714" y="154" width="91.88" height="8" rx="3" fill="#087462"/>
+<text x="863" y="158" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">2,753 → 2,647</text>
+<text x="28" y="203" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode + new rotation</text>
+<rect x="405" y="188" width="123.48" height="8" rx="3" fill="#94a9bb"/>
+<rect x="405" y="199" width="106.99" height="8" rx="3" fill="#087462"/>
+<text x="554" y="203" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">779 → 675</text>
+<rect x="714" y="188" width="95.56" height="8" rx="3" fill="#94a9bb"/>
+<rect x="714" y="199" width="91.88" height="8" rx="3" fill="#087462"/>
+<text x="863" y="203" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">2,753 → 2,647</text>
+<text x="28" y="248" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode + shared</text>
+<rect x="405" y="233" width="123.48" height="8" rx="3" fill="#94a9bb"/>
+<rect x="405" y="244" width="106.99" height="8" rx="3" fill="#087462"/>
+<text x="554" y="248" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">779 → 675</text>
+<rect x="714" y="233" width="95.56" height="8" rx="3" fill="#94a9bb"/>
+<rect x="714" y="244" width="91.88" height="8" rx="3" fill="#087462"/>
+<text x="863" y="248" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">2,753 → 2,647</text>
+<text x="28" y="293" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B optimized + regional</text>
+<rect x="405" y="278" width="136.00" height="8" rx="3" fill="#94a9bb"/>
+<rect x="405" y="289" width="99.54" height="8" rx="3" fill="#087462"/>
+<text x="554" y="293" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">858 → 628</text>
+<rect x="714" y="278" width="136.00" height="8" rx="3" fill="#94a9bb"/>
+<rect x="714" y="289" width="122.88" height="8" rx="3" fill="#087462"/>
+<text x="863" y="293" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">3,918 → 3,540</text>
+<text x="28" y="338" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B optimized + new rotation</text>
+<rect x="405" y="323" width="136.00" height="8" rx="3" fill="#94a9bb"/>
+<rect x="405" y="334" width="99.54" height="8" rx="3" fill="#087462"/>
+<text x="554" y="338" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">858 → 628</text>
+<rect x="714" y="323" width="136.00" height="8" rx="3" fill="#94a9bb"/>
+<rect x="714" y="334" width="122.88" height="8" rx="3" fill="#087462"/>
+<text x="863" y="338" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">3,918 → 3,540</text>
+<text x="28" y="383" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B optimized + shared</text>
+<rect x="405" y="368" width="136.00" height="8" rx="3" fill="#94a9bb"/>
+<rect x="405" y="379" width="99.54" height="8" rx="3" fill="#087462"/>
+<text x="554" y="383" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">858 → 628</text>
+<rect x="714" y="368" width="136.00" height="8" rx="3" fill="#94a9bb"/>
+<rect x="714" y="379" width="122.88" height="8" rx="3" fill="#087462"/>
+<text x="863" y="383" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">3,918 → 3,540</text>
+<text x="28" y="427" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">G2 counts each partial token once. The ranking by domain-averaged rate can differ.</text>
+</svg>

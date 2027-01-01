@@ -24,6 +24,15 @@ def parser():
     register.add_argument("name")
     register.add_argument("--path", type=Path, required=True)
     register.add_argument("--description", default="")
+    repair = register.add_mutually_exclusive_group()
+    repair.add_argument(
+        "--repair-boundaries", action="store_true", default=None,
+        help="Enable UTF-8 boundary repair (default: inherit tokenizer_config.json, otherwise off)",
+    )
+    repair.add_argument(
+        "--no-repair-boundaries", dest="repair_boundaries", action="store_false",
+        help="Disable boundary repair even for a saved repaired tokenizer",
+    )
     for action in ("status", "history", "report"):
         command = sub.add_parser(action, help=f"Show {action} for one fit or all experiments")
         command.add_argument("name", nargs="?")
@@ -93,7 +102,7 @@ def execute(args):
     if action == "replay":
         return replay(args, home, inputs)
     if action == "register":
-        store.register(home, args.name, args.path, args.description)
+        store.register(home, args.name, args.path, args.description, repair_boundaries=args.repair_boundaries)
         print(f"Registered {args.name}")
         return True
     name = args.name
@@ -112,6 +121,7 @@ def execute(args):
                         key,
                         e["time"],
                         e["checkpoint"][:12],
+                        f"repair_boundaries={e.get('repair_boundaries', False)}",
                         "smoke" if e["smoke"] else "full",
                         e["suite"],
                         e["status"],
@@ -123,15 +133,12 @@ def execute(args):
                     ok &= reports.report(home, key, inputs, args.smoke, args.changed)
                 continue
             try:
-                fingerprint, _, states = engine.inspect(home, key, inputs, args.smoke)
-                print(
-                    key,
-                    fingerprint[:12],
-                    read(base / "fit.json").get("description", "") if (base / "fit.json").exists() else "",
-                )
+                fit = store.resolve_fit(home, key)
+                fingerprint, _, states = engine.inspect(home, key, inputs, args.smoke, fit=fit)
+                print(key, fingerprint[:12], f"repair_boundaries={fit.repair_boundaries}", fit.description)
                 for suite in engine.PRESETS["smoke"] if args.smoke else engine.MODULES:
                     print(f"  {suite:15} {states.get(suite, 'not run')}")
-            except (OSError, ValueError) as exc:
+            except (OSError, TypeError, ValueError) as exc:
                 print(f"{key}: {exc}")
                 ok = False
         return ok
@@ -183,7 +190,7 @@ def main(argv=None):
     os.environ.setdefault("RAYON_NUM_THREADS", "6")
     try:
         return 0 if execute(parser().parse_args(argv)) else 1
-    except (OSError, ImportError, ValueError, KeyError) as exc:
+    except (OSError, ImportError, TypeError, ValueError, KeyError) as exc:
         print(f"rai-bench: {exc}", file=sys.stderr)
         return 1
 

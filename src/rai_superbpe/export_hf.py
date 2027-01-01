@@ -3,7 +3,8 @@ from importlib.metadata import distribution
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import DEFAULT, display_name
+from . import DEFAULT, _local_options, display_name
+from .runtime import _data_folder
 
 
 def _notice(filename):
@@ -16,8 +17,9 @@ def _notice(filename):
     return path.locate().read_bytes()
 
 
-def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=False, normalization="romanian"):
-    """Export a catalog fit or a local trainer output. Never make a network request."""
+def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=False, normalization="romanian",
+                     repair_boundaries=None):
+    """Export a catalog fit or local bundle, inheriting any saved repair setting by default."""
     try:
         if fast:
             from .tokenization_rai_fast import RAISuperBPETokenizerFast as adapter
@@ -29,11 +31,17 @@ def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=F
     output = Path(output)
     if output.exists():
         raise FileExistsError(f"Choose a new export directory. {output} already exists.")
-    if source:
-        tok = adapter(manifest_file=Path(source) / "manifest.json", aligned=aligned, normalization=normalization)
+    repair_boundaries, digests = _local_options(source, repair_boundaries)
+    if source is not None:
+        source = Path(source).resolve()
+        if not (_data_folder(source) / "stage1.json").is_file():
+            raise ValueError("Expected a two-stage SuperBPE bundle for export-hf")
+        tok = adapter(manifest_file=source / "manifest.json", aligned=aligned, normalization=normalization,
+                      repair_boundaries=repair_boundaries, bundle_sha256=digests)
         title = "Custom SuperBPE"
     else:
-        tok = adapter.from_rai(name, aligned=aligned, normalization=normalization)
+        tok = adapter.from_rai(name, aligned=aligned, normalization=normalization,
+                               repair_boundaries=repair_boundaries)
         title = display_name(name)
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=output.parent) as temp:

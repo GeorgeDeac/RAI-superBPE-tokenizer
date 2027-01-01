@@ -1,5 +1,10 @@
 # Using RAI SuperBPE with Transformers
 
+The examples use the published encoding. To test [boundary repair](repair.md#runtime-details)
+with v1.5.0 or newer, use `RAISuperBPETokenizerFast.from_rai(repair_boundaries=True)`.
+The Python adapter accepts the same argument. Both save the setting in
+`tokenizer_config.json`. Use matching adapter code and keep caches separate for each setting.
+
 The [fast adapter](native-fast.md) adds character, word and sequence lookup. After installing `.[hf]`, import `rai_superbpe` to register it. The public Hub files can then load without executing code from the repository.
 
 ```python
@@ -7,7 +12,7 @@ import rai_superbpe
 from transformers import AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained(
-    "XooR/RAI-superBPE-tokenizer", revision="v1.4.0", trust_remote_code=False
+    "XooR/RAI-superBPE-tokenizer", revision="v1.5.0", trust_remote_code=False
 )
 assert tok.is_fast and tok.vocab_size == 98_304
 assert tok(" de la").word_ids() == [0]
@@ -15,7 +20,7 @@ assert tok(" de la").word_ids() == [0]
 
 Use `RAISuperBPETokenizerFast` for native alignment or `RAISuperBPETokenizer` for the lighter Python batch API. Both run [the same two stages](../README.md#how-superbpe-works) as the [standalone API](runtime.md). They work with all 15 bundled SuperBPE variants and new fits from `rai-train superbpe`.
 
-The [v1.4.0 release](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.4.0) defaults to **SuperBPE B Unicode + regional**. Load it offline from the wheel and verify that both the additional Unicode rules and the regional pairs survive a local export.
+The [v1.5.0 release](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.5.0) defaults to **SuperBPE B Unicode + regional**. Load it offline from the wheel and verify that both the additional Unicode rules and the regional pairs survive a local export.
 
 ```python
 from rai_superbpe import RAISuperBPETokenizerFast
@@ -118,11 +123,11 @@ Keep the directory intact. The bundle includes `stage1.json`, `rules.tsv`, `mani
 
 ### Sharing on the Hugging Face Hub
 
-The [v1.4.0 catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/v1.4.0/catalog.json) lists 15 SuperBPE variants with SHA-256 digests. All use learned merge-order IDs. The root and the named folder for SuperBPE B Unicode + regional contain the same tokenizer. To reproduce a previous root, pin its revision or use its `subfolder` on v1.4.0. Rebuild tokenized data and caches when changing tokenizers.
+The [v1.5.0 catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/v1.5.0/catalog.json) lists 15 SuperBPE variants with SHA-256 digests. All use learned merge-order IDs. The root and the named folder for SuperBPE B Unicode + regional contain the same tokenizer. To reproduce a previous root, pin its revision or use its `subfolder` on v1.5.0. Rebuild tokenized data and caches when changing tokenizers.
 
-| Tokenizer | Root revision | Local `from_rai` ID | v1.4.0 `subfolder` |
+| Tokenizer | Root revision | Local `from_rai` ID | v1.5.0 `subfolder` |
 |---|---|---|---|
-| SuperBPE B Unicode + regional | `v1.4.0` | `quota-both-B-unicode-regional` | `variants/ro65-digits-hyphens-b-unicode-regional` |
+| SuperBPE B Unicode + regional | `v1.4.0` and `v1.5.0` | `quota-both-B-unicode-regional` | `variants/ro65-digits-hyphens-b-unicode-regional` |
 | SuperBPE B Unicode | `v1.3.0` | `quota-both-B-unicode` | `variants/ro65-digits-hyphens-b-unicode` |
 | SuperBPE B | `v1.2.0` | `quota-both-B` | `variants/ro65-digits-hyphens-b` |
 
@@ -133,7 +138,7 @@ from transformers import AutoTokenizer
 from rai_superbpe import RAISuperBPETokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "v1.4.0"
+revision = "v1.5.0"
 default = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
 assert default.is_fast and default.vocab_size == 98_304
 local = RAISuperBPETokenizer.from_pretrained(repo, revision=revision)

@@ -16,7 +16,7 @@ Which tokenizer saves the most space, and which one changes least when the input
 
 ## Reading the comparisons
 
-- **SuperBPE B Unicode + regional** is the v1.4.0 default. Every study includes the previous **SuperBPE B Unicode** for comparison. The regional rules saved 20 IDs on the rewrite pairs and 37,588 IDs on the edited passages. Both tokenizers produced identical ID sequences for every RAI108 prompt, technical sentence and three-digit string in these probes.
+- **SuperBPE B Unicode + regional** is the default. Every study includes the previous **SuperBPE B Unicode** for comparison. The regional rules saved 20 IDs on the rewrite pairs and 37,588 IDs on the edited passages. Both tokenizers produced identical ID sequences for every RAI108 prompt, technical sentence and three-digit string in these probes.
 - The short probes cover the [full parallel roster](../parallel/README.md). Their pinned inputs and counts reproduce the overlapping results from [Romanian pairs](../romanian-pairs/README.md), [RAI108](../rai108.json), the [public benchmark](../public.json) and the [technical pilot](../../docs/domain.md).
 - Controlled edits, mixed domains and prompt reuse use the [same 29 tokenizers](../../benchmarks/compare_common.py), including all 15 SuperBPE configurations, three BPE tokenizers and eleven references. The 204-subset extension uses the five [coverage candidates](../coverage/domains.md) and those eleven references. All 59 CPU timings come from a single session with six Rayon workers and concurrent system load.
 - The compact figures show selected rows. Rankings use the full panel for each task. Raw lengths can reward information loss. Each report identifies changed text, unknown tokens or incomplete UTF-8 where relevant.

@@ -2,7 +2,7 @@
 from contextvars import ContextVar
 import hashlib
 from importlib import import_module
-from itertools import pairwise
+from itertools import pairwise, product
 import json
 import re
 from pathlib import Path
@@ -25,6 +25,10 @@ _ROUND = [{"type":"NFC"}] + [
 ]
 _NORMALIZER = {"type":"Sequence", "normalizers":_ROUND*2}
 _NORMALIZATIONS = ("romanian", "literal")
+# Standalone HF exports have no package catalog. Match the 96,512-ID
+# prefix by stage and ordered pairs, independent of training count columns.
+_REPAIR_STAGE1 = "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea"
+_REPAIR_PREFIX = "78b57f70c09416021a4f8dbfbe29d4b247781db6b43c000c118e01a0fbc14d18"
 # These two ranges contain only NFC-stable starters and no Hangul jamo.
 # Everything else (including decomposed accents) goes to the saved normalizer.
 _COMPLEX = re.compile(r"[^\x00-\u02ff\u2002-\u206f]")
@@ -79,12 +83,60 @@ def _data_folder(folder):
     return folder
 
 
+_BUNDLE_FILES = {
+    "manifest_file": "manifest.json", "stage1_file": "stage1.json", "rules_file": "rules.tsv",
+    "alignment_file": "alignment.json", "permutation_file": "fit_to_aligned.json",
+}
+
+
+def _repair_digests(digests):
+    # v1.4 ignores unknown options but requires an exact flat digest map.
+    # Version that map so old adapters reject a repaired checkpoint.
+    return {"format": "rai-boundary-repair-v1", "files": digests}
+
+
+def _bundle_digests(folder, expected=None):
+    data = _data_folder(folder)
+    paths = [(folder if name == "manifest.json" else data) / name for name in _BUNDLE_FILES.values()]
+    digests = {path.name: _sha(path) for path in paths if path.is_file()}
+    # Verify the source format independently of any explicit mode override.
+    if expected is not None and expected != digests and expected != _repair_digests(digests):
+        raise ValueError("RAI bundle does not match tokenizer_config.json")
+    return digests
+
+
 def _complete(piece):
     try:
         piece.decode("utf8")
         return True
     except UnicodeDecodeError:
         return False
+
+
+def _boundary_rules(pieces):
+    """Full-vocabulary counterpart of training.fit_coverage.reuse_rules.
+
+    Each input is incomplete, so the two complete outputs cannot trigger
+    another rule. Strict decoding treats a genuine U+FFFD as ordinary text.
+    """
+    ids = {piece: i for i, piece in pieces.items() if i >= 128}
+    partial = [i for piece, i in ids.items() if not _complete(piece)]
+    for a, b in product(partial, repeat=2):
+        data = pieces[a] + pieces[b]
+        # Match the historical fitter's exclusion of replacement text without
+        # ever classifying an intact U+FFFD token as an incomplete input.
+        if data in ids or not _complete(data) or b"\xef\xbf\xbd" in data:
+            continue
+        for cut in range(1, len(data)):
+            left, right = data[:cut], data[cut:]
+            if left in ids and right in ids and _complete(left) and _complete(right):
+                # The offset correction can transfer just the shared scalar.
+                # Refuse incompatible refits that would move more characters.
+                start, stop = sorted((cut, len(pieces[a])))
+                if any(_complete(data[:i]) for i in range(start + 1, stop)):
+                    raise ValueError("Boundary repair would move more than one scalar")
+                yield a, b, ids[left], ids[right]
+                break
 
 
 def _coverage_rules(profile, surface, cutoff):
@@ -125,9 +177,11 @@ def _spans(first, shifts):
 
 class Encoding:
     """IDs in the output vocabulary and character offsets in the original text."""
-    def __init__(self, base, ids, widths, shifts=None):
+    def __init__(self, base, ids, widths, shifts=None, *, source=None, moves=()):
         self._base = base
         self.ids = ids
+        self._source = ids if source is None else source
+        self._moves = moves
         self._widths = widths
         self._shifts = shifts
 
@@ -136,12 +190,18 @@ class Encoding:
         offsets = _spans(self._base, self._shifts)
         spans = []
         p = 0
-        for token in self.ids:
+        for token in self._source:
             q = p + self._widths[token]
             spans.append((offsets[p][0], offsets[q-1][1]))
             p = q
         if p != len(offsets):
             raise ValueError("Stage-2 length does not match stage 1")
+        # A replacement ID may have a completely different stage-one
+        # expansion. Move the shared scalar only after grouping source spans.
+        for i, move_left in self._moves:
+            left, right = spans[i], spans[i + 1]
+            cut = right[0] if move_left else left[1]
+            spans[i], spans[i + 1] = (left[0], cut), (cut, right[1])
         return spans
 
 
@@ -154,7 +214,8 @@ class SuperBPE:
     The default uses the saved stage-one normalizer. Pass normalization="literal"
     to preserve the input's UTF-8 bytes independently of control recognition.
     """
-    def __init__(self, folder, *, aligned=False, backend="auto", normalization="romanian"):
+    def __init__(self, folder, *, aligned=False, backend="auto", normalization="romanian",
+                 repair_boundaries=False):
         _validate_normalization(normalization)
         self.normalization = normalization
         if backend not in ("auto","portable","cython"):
@@ -162,6 +223,9 @@ class SuperBPE:
         if backend == "cython" and RankedPairs is None:
             raise ImportError("Run python -m rai_superbpe._native.build first")
         folder = Path(folder)
+        if type(repair_boundaries) is not bool:
+            raise TypeError("repair_boundaries must be a boolean")
+        self.repair_boundaries = repair_boundaries
         self.manifest = meta = json.loads((folder/"manifest.json").read_bytes())
         folder = _data_folder(folder)
         stage1, rules = folder/"stage1.json", folder/"rules.tsv"
@@ -216,6 +280,11 @@ class SuperBPE:
             raise ValueError("Coverage rule count differs from the manifest")
         if size!=meta["vocab"] or len(set(surface))!=size:
             raise ValueError("Invalid or duplicate token")
+        if repair_boundaries:
+            prefix = "".join(f"{a} {b}\n" for a, b in self.rules[:16512]).encode()
+            if (size != 98304 or profile is not None or meta["stage1_sha256"] != _REPAIR_STAGE1
+                    or hashlib.sha256(prefix).hexdigest() != _REPAIR_PREFIX):
+                raise ValueError("Boundary repair requires 98,304 IDs with the v1.4 SuperBPE B Unicode prefix")
         perm = list(range(size))
         if aligned:
             alignment = json.loads((folder/"alignment.json").read_bytes())
@@ -230,8 +299,6 @@ class SuperBPE:
         if self.coverage == "reuse":
             for a, b, x, y in profile["pairs"]:
                 self._repairs.setdefault(perm[a], {})[perm[b]] = (perm[x], perm[y])
-        self._starts = frozenset(self._repairs)
-        self._reused = frozenset(pair for table in self._repairs.values() for pair in table.values())
         self._vocab = dict(zip(surface,perm))
         self._surface = [""]*size
         self._expansion = [()] * size
@@ -260,6 +327,11 @@ class SuperBPE:
                         for i,s in enumerate(self._surface)}
         self._content = self._pieces.copy()
         self._content.update(dict.fromkeys(range(128), b""))
+        if repair_boundaries:
+            for a, b, x, y in _boundary_rules(self._pieces):
+                self._repairs.setdefault(a, {})[b] = (x, y)
+        self._starts = frozenset(self._repairs)
+        self._reused = frozenset(pair for table in self._repairs.values() for pair in table.values())
 
     def get_vocab_size(self):
         return len(self._vocab)
@@ -284,7 +356,7 @@ class SuperBPE:
     def _symbols(self, enc):
         return "".join(map(self._alphabet.__getitem__, enc.ids))
 
-    def _second(self, first):
+    def _merged(self, first):
         if self._merger is not None:
             rows = [self._merger.merge(e.ids) for e in first]
         else:
@@ -293,7 +365,10 @@ class SuperBPE:
                 rows = [self.tail.encode(symbols[0], add_special_tokens=False).ids]
             else:
                 rows = [e.ids for e in self.tail.encode_batch_fast(symbols, add_special_tokens=False)]
-        return self._repair_rows(rows)
+        return rows
+
+    def _second(self, first):
+        return self._repair_rows(self._merged(first))
 
     def _repair_rows(self, rows):
         if self._repairs:
@@ -301,28 +376,37 @@ class SuperBPE:
                 self._repair(row)
         return rows
 
-    def _repair(self, row):
+    def _repair(self, row, moves=None):
         if not self._starts.isdisjoint(row):
             for i in range(len(row) - 1):
                 right = self._repairs.get(row[i])
                 if right and (replacement := right.get(row[i + 1])):
+                    if moves is not None:
+                        moves.append((i, len(self._pieces[replacement[0]]) < len(self._pieces[row[i]])))
                     row[i], row[i + 1] = replacement
         return row
 
-    def _offsets(self, first):
-        return _spans(first, self._shifts)
+    def _encodings(self, first):
+        if not self.repair_boundaries:
+            return [Encoding(e, ids, self._widths, self._shifts)
+                    for e, ids in zip(first, self._second(first), strict=True)]
+        result = []
+        for e, source in zip(first, self._merged(first), strict=True):
+            moves = []
+            ids = self._repair(source.copy(), moves)
+            result.append(Encoding(e, ids, self._widths, source=source if moves else None, moves=moves))
+        return result
 
     def encode(self, text, add_special_tokens=False):
         model = self._raw if self.encode_special_tokens else self.base
         base = model.encode(text, add_special_tokens=add_special_tokens)
-        return Encoding(base,self._second([base])[0],self._widths,self._shifts)
+        return self._encodings([base])[0]
 
     def encode_batch(self, texts, add_special_tokens=False, *, literal=False):
         """Set literal=True to treat control spellings as text in either normalization mode."""
         model = self._raw if literal or self.encode_special_tokens else self.base
         first = model.encode_batch(texts, add_special_tokens=add_special_tokens)
-        second = self._second(first)
-        return [Encoding(e,ids,self._widths,self._shifts) for e,ids in zip(first,second,strict=True)]
+        return self._encodings(first)
 
     def raw_batch(self, texts, *, normalized=False):
         """Fast IDs without offsets. Set normalized only for already-normalized corpus text."""

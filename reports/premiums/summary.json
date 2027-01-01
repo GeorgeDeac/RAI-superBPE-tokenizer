@@ -1,0 +1,756 @@
+{
+  "flores_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "sources_sha256": {
+    "reports/coverage/domains.csv": "a0a5abeae9956aed17e8b8aa04ba7a449d6cb87ab777e64789720b0d7b2c2665",
+    "reports/leaderboards/domains.csv": "08fe9634767dc1f9ab9f7142a95d4b1aefdcc8e01746a79224e44e8054b209c1",
+    "reports/parallel/counts.json.gz": "4b69da0dbdbeee50381207540483ec22ff209f6ad434d4752b19317ac9f6cf86"
+  },
+  "regional_counts_sha256": "46bcf21e1fabde1a6b9f92ace79facc2de75c78fed7220840a58f2fe7661d06c",
+  "splits": {
+    "dev": 997,
+    "devtest": 1012
+  },
+  "english": "eng_Latn",
+  "languages": 204,
+  "scripts": 29,
+  "normalized_byte_total_differs": 33,
+  "models": {
+    "quota-both-B": {
+      "name": "SuperBPE B · 65% Romanian · digits + hyphens",
+      "total_tokens": 44796468,
+      "shortest": 0,
+      "changed": 18772,
+      "below_english_rate": 1,
+      "median_token_premium": 2.780029
+    },
+    "quota-both-B-reuse": {
+      "name": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
+      "total_tokens": 44796468,
+      "shortest": 0,
+      "changed": 18772,
+      "below_english_rate": 1,
+      "median_token_premium": 2.780029
+    },
+    "quota-both-B-unicode": {
+      "name": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
+      "total_tokens": 44464927,
+      "shortest": 0,
+      "changed": 18772,
+      "below_english_rate": 1,
+      "median_token_premium": 2.711727
+    },
+    "quota-both-B-unicode-regional": {
+      "name": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
+      "total_tokens": 42164138,
+      "shortest": 2,
+      "changed": 18772,
+      "below_english_rate": 1,
+      "median_token_premium": 2.673066
+    },
+    "ro70-baseline": {
+      "name": "RAI BPE 96k (released)",
+      "total_tokens": 45880556,
+      "shortest": 0,
+      "changed": 18772,
+      "below_english_rate": 1,
+      "median_token_premium": 2.30057
+    },
+    "neurograf-80k": {
+      "name": "Neurograf 80k · original",
+      "total_tokens": 46043538,
+      "shortest": 0,
+      "changed": 0,
+      "below_english_rate": 1,
+      "median_token_premium": 1.913322
+    },
+    "rai-300m-bpe-32k": {
+      "name": "RAI Lab 300M · released BPE 32,768",
+      "total_tokens": 45338071,
+      "shortest": 0,
+      "changed": 0,
+      "below_english_rate": 1,
+      "median_token_premium": 1.772082
+    },
+    "gemma-2-256k": {
+      "name": "RoGemma 2 9B · OpenLLM-Ro",
+      "total_tokens": 22535532,
+      "shortest": 23,
+      "changed": 0,
+      "below_english_rate": 28,
+      "median_token_premium": 1.860583
+    },
+    "salamandra-2b-256k": {
+      "name": "Salamandra 2B",
+      "total_tokens": 49293051,
+      "shortest": 36,
+      "changed": 0,
+      "below_english_rate": 12,
+      "median_token_premium": 1.92393
+    },
+    "eurollm-9b": {
+      "name": "EuroLLM 9B",
+      "total_tokens": 33854602,
+      "shortest": 1,
+      "changed": 0,
+      "below_english_rate": 23,
+      "median_token_premium": 1.879344
+    },
+    "llama-3-8b": {
+      "name": "Llama 3 8B",
+      "total_tokens": 32309666,
+      "shortest": 0,
+      "changed": 0,
+      "below_english_rate": 7,
+      "median_token_premium": 2.118819
+    },
+    "qwen3-152k": {
+      "name": "Qwen 3 8B",
+      "total_tokens": 30109806,
+      "shortest": 0,
+      "changed": 11274,
+      "below_english_rate": 2,
+      "median_token_premium": 2.114838
+    },
+    "gemma4": {
+      "name": "Gemma 4 31B IT",
+      "total_tokens": 20639725,
+      "shortest": 42,
+      "changed": 0,
+      "below_english_rate": 44,
+      "median_token_premium": 1.838192
+    },
+    "mistral-tekken-131k": {
+      "name": "Mistral Nemo · Tekken",
+      "total_tokens": 27756584,
+      "shortest": 10,
+      "changed": 0,
+      "below_english_rate": 36,
+      "median_token_premium": 1.931498
+    },
+    "deepseek": {
+      "name": "DeepSeek V4.1 Flash",
+      "total_tokens": 26643736,
+      "shortest": 3,
+      "changed": 0,
+      "below_english_rate": 5,
+      "median_token_premium": 2.074484
+    },
+    "o200k": {
+      "name": "OpenAI o200k_base",
+      "total_tokens": 22619705,
+      "shortest": 87,
+      "changed": 0,
+      "below_english_rate": 47,
+      "median_token_premium": 1.74968
+    }
+  },
+  "bootstrap": {
+    "articles": 562,
+    "draws": 10000,
+    "seed": 42,
+    "estimates": {
+      "ron_Latn": {
+        "byte_premium": [
+          1.18818,
+          1.1814,
+          1.194983
+        ],
+        "saved_vs_unicode_pct": [
+          0.022928,
+          0.008406,
+          0.039551
+        ],
+        "models": {
+          "quota-both-B": {
+            "token_premium": [
+              1.042994,
+              1.036863,
+              1.049432
+            ],
+            "relative_tokens_per_byte": [
+              0.877808,
+              0.872361,
+              0.883422
+            ]
+          },
+          "quota-both-B-reuse": {
+            "token_premium": [
+              1.042994,
+              1.036863,
+              1.049432
+            ],
+            "relative_tokens_per_byte": [
+              0.877808,
+              0.872361,
+              0.883422
+            ]
+          },
+          "quota-both-B-unicode": {
+            "token_premium": [
+              1.043002,
+              1.036871,
+              1.049437
+            ],
+            "relative_tokens_per_byte": [
+              0.877814,
+              0.872367,
+              0.883427
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              1.042853,
+              1.036689,
+              1.04929
+            ],
+            "relative_tokens_per_byte": [
+              0.877689,
+              0.872244,
+              0.883284
+            ]
+          },
+          "ro70-baseline": {
+            "token_premium": [
+              1.079593,
+              1.072856,
+              1.086418
+            ],
+            "relative_tokens_per_byte": [
+              0.90861,
+              0.904175,
+              0.913174
+            ]
+          },
+          "neurograf-80k": {
+            "token_premium": [
+              0.872581,
+              0.866299,
+              0.879043
+            ],
+            "relative_tokens_per_byte": [
+              0.734384,
+              0.73006,
+              0.738781
+            ]
+          },
+          "rai-300m-bpe-32k": {
+            "token_premium": [
+              0.883477,
+              0.877173,
+              0.889773
+            ],
+            "relative_tokens_per_byte": [
+              0.743554,
+              0.739253,
+              0.747873
+            ]
+          },
+          "gemma-2-256k": {
+            "token_premium": [
+              1.550874,
+              1.539288,
+              1.563008
+            ],
+            "relative_tokens_per_byte": [
+              1.305251,
+              1.297595,
+              1.313443
+            ]
+          },
+          "salamandra-2b-256k": {
+            "token_premium": [
+              1.230096,
+              1.222101,
+              1.238409
+            ],
+            "relative_tokens_per_byte": [
+              1.035277,
+              1.030515,
+              1.040169
+            ]
+          },
+          "eurollm-9b": {
+            "token_premium": [
+              1.433371,
+              1.423115,
+              1.444145
+            ],
+            "relative_tokens_per_byte": [
+              1.206358,
+              1.19957,
+              1.213547
+            ]
+          },
+          "llama-3-8b": {
+            "token_premium": [
+              1.866643,
+              1.850946,
+              1.883098
+            ],
+            "relative_tokens_per_byte": [
+              1.57101,
+              1.560474,
+              1.582059
+            ]
+          },
+          "qwen3-152k": {
+            "token_premium": [
+              1.857822,
+              1.841452,
+              1.874626
+            ],
+            "relative_tokens_per_byte": [
+              1.563586,
+              1.552348,
+              1.575382
+            ]
+          },
+          "gemma4": {
+            "token_premium": [
+              1.570148,
+              1.558133,
+              1.582703
+            ],
+            "relative_tokens_per_byte": [
+              1.321473,
+              1.313414,
+              1.32987
+            ]
+          },
+          "mistral-tekken-131k": {
+            "token_premium": [
+              1.603793,
+              1.591042,
+              1.617
+            ],
+            "relative_tokens_per_byte": [
+              1.349789,
+              1.341243,
+              1.358659
+            ]
+          },
+          "deepseek": {
+            "token_premium": [
+              1.858332,
+              1.842832,
+              1.874577
+            ],
+            "relative_tokens_per_byte": [
+              1.564015,
+              1.553565,
+              1.574622
+            ]
+          },
+          "o200k": {
+            "token_premium": [
+              1.62848,
+              1.616152,
+              1.641503
+            ],
+            "relative_tokens_per_byte": [
+              1.370566,
+              1.362886,
+              1.37872
+            ]
+          }
+        }
+      },
+      "eng_Latn": {
+        "byte_premium": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "saved_vs_unicode_pct": [
+          0.008696,
+          0.0,
+          0.020056
+        ],
+        "models": {
+          "quota-both-B": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "quota-both-B-reuse": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "quota-both-B-unicode": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "ro70-baseline": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "neurograf-80k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "rai-300m-bpe-32k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "gemma-2-256k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "salamandra-2b-256k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "eurollm-9b": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "llama-3-8b": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "qwen3-152k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "gemma4": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "mistral-tekken-131k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "deepseek": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "o200k": {
+            "token_premium": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "relative_tokens_per_byte": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "deu_Latn": {
+        "byte_premium": [
+          1.186133,
+          1.179043,
+          1.19326
+        ],
+        "saved_vs_unicode_pct": [
+          6.827185,
+          6.656134,
+          7.000251
+        ],
+        "models": {
+          "quota-both-B-unicode": {
+            "token_premium": [
+              2.326797,
+              2.299306,
+              2.354065
+            ],
+            "relative_tokens_per_byte": [
+              1.961666,
+              1.942791,
+              1.980614
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              2.168131,
+              2.143745,
+              2.191904
+            ],
+            "relative_tokens_per_byte": [
+              1.827899,
+              1.811465,
+              1.844469
+            ]
+          }
+        }
+      },
+      "hun_Latn": {
+        "byte_premium": [
+          1.156046,
+          1.148115,
+          1.163929
+        ],
+        "saved_vs_unicode_pct": [
+          10.835379,
+          10.639993,
+          11.028631
+        ],
+        "models": {
+          "quota-both-B-unicode": {
+            "token_premium": [
+              2.807753,
+              2.771043,
+              2.843738
+            ],
+            "relative_tokens_per_byte": [
+              2.428755,
+              2.403039,
+              2.454475
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              2.50374,
+              2.472888,
+              2.533401
+            ],
+            "relative_tokens_per_byte": [
+              2.165779,
+              2.144452,
+              2.18708
+            ]
+          }
+        }
+      },
+      "ukr_Cyrl": {
+        "byte_premium": [
+          1.870203,
+          1.858442,
+          1.88203
+        ],
+        "saved_vs_unicode_pct": [
+          18.698563,
+          18.515852,
+          18.878518
+        ],
+        "models": {
+          "quota-both-B-unicode": {
+            "token_premium": [
+              3.996761,
+              3.952582,
+              4.03981
+            ],
+            "relative_tokens_per_byte": [
+              2.137074,
+              2.116582,
+              2.157644
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              3.249706,
+              3.214892,
+              3.284321
+            ],
+            "relative_tokens_per_byte": [
+              1.737623,
+              1.721295,
+              1.754078
+            ]
+          }
+        }
+      },
+      "bul_Cyrl": {
+        "byte_premium": [
+          1.895495,
+          1.883899,
+          1.906973
+        ],
+        "saved_vs_unicode_pct": [
+          16.759934,
+          16.594099,
+          16.925435
+        ],
+        "models": {
+          "quota-both-B-unicode": {
+            "token_premium": [
+              3.69453,
+              3.651556,
+              3.73612
+            ],
+            "relative_tokens_per_byte": [
+              1.949111,
+              1.931429,
+              1.967334
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              3.075597,
+              3.041799,
+              3.108971
+            ],
+            "relative_tokens_per_byte": [
+              1.622582,
+              1.608475,
+              1.637045
+            ]
+          }
+        }
+      },
+      "srp_Cyrl": {
+        "byte_premium": [
+          1.804399,
+          1.793834,
+          1.81512
+        ],
+        "saved_vs_unicode_pct": [
+          21.141334,
+          20.981041,
+          21.298623
+        ],
+        "models": {
+          "quota-both-B-unicode": {
+            "token_premium": [
+              3.922736,
+              3.880398,
+              3.963775
+            ],
+            "relative_tokens_per_byte": [
+              2.173985,
+              2.153293,
+              2.19461
+            ]
+          },
+          "quota-both-B-unicode-regional": {
+            "token_premium": [
+              3.093686,
+              3.061747,
+              3.124919
+            ],
+            "relative_tokens_per_byte": [
+              1.714525,
+              1.698895,
+              1.730155
+            ]
+          }
+        }
+      }
+    }
+  }
+}

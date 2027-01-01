@@ -30,6 +30,11 @@ def fmt(value):
     return f"{value:,.{precision}f}".rstrip("0").rstrip(".")
 
 
+def _measurement_protocol(data):
+    # Repair changes the candidate's IDs, while the measurement itself is identical.
+    return {k: v for k, v in data["protocol"].items() if k != "repair_boundaries"}
+
+
 def compare(home, name, other, inputs, suites):
     _, results, states = inspect(home, name, inputs)
     reference = display_name(ALIASES[other]) if other in ALIASES else None
@@ -45,7 +50,7 @@ def compare(home, name, other, inputs, suites):
         result = data["result"]
         if reference:
             ref = result["references"].get(reference, {})
-        elif suite in against and against[suite]["protocol"] == data["protocol"]:
+        elif suite in against and _measurement_protocol(against[suite]) == _measurement_protocol(data):
             ref = against[suite]["result"]["metrics"]
         else:
             ref = {}

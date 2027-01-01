@@ -10,7 +10,13 @@ allocations and [training data](training-data.md) for the source mixtures.
 The [model index](model-index.md) lists the IDs used in commands.
 After training, [register the output directory](experiments.md) to compare a new fit with the published tokenizers.
 
-To reproduce the v1.4.0 default, [build SuperBPE B Unicode + regional](#rebuild-the-default-tokenizer)
+The [experimental training stages](research.md#training-and-evaluation-stages)
+show where the [byte predictor](bytespan.md), [training-ranked Unicode rules](optimized-unicode.md)
+and [regional allocation policies](adaptive-regional.md) enter the pipeline.
+Each experiment keeps the vocabulary budget fixed within its comparison.
+The [optional repair pass](repair.md) runs at encoding time and needs no additional rows.
+
+To reproduce the default, [build SuperBPE B Unicode + regional](#rebuild-the-default-tokenizer)
 from the bundled SuperBPE B Unicode tokenizer and the frozen regional pairs.
 This step works offline. A fresh 98,304-entry fit with `rai-train superbpe`
 would learn different rules.

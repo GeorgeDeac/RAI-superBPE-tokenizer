@@ -44,7 +44,7 @@ def figure(spaces):
             chart.box(x - 39, y + 10, 78 * rate / .6, 8, color, 3)
             chart.label(x, y, f"{rate:.4f}%", 16, color, 650, "middle")
     chart.label(32, 556, "Replaced repeats the five-domain mean after changing only nonbreaking spaces to ordinary spaces.", 17, INK)
-    chart.label(32, 590, "* Local additions to the original G2 registry. The v1.4.0 default is SuperBPE B Unicode + regional.", 16, MUTED)
+    chart.label(32, 590, "* Local additions to the original G2 registry. The default is SuperBPE B Unicode + regional.", 16, MUTED)
     return chart.svg() + "\n"
 
 
@@ -141,7 +141,7 @@ def leaderboard(rows):
         chart.items.append(f'<circle cx="{x:.2f}" cy="{y}" r="{radius}" fill="{dot}"/>')
         for col, value in ((811, f"{rate:.5f}%"), (919, f"{row['macro_fr']:.4f}"), (1005, row["fr_rank"])):
             chart.label(col, y + 6, value, 16, color, weight, "end")
-    chart.label(32, bottom + 29, "* Local additions to the original 54 entries. The v1.4.0 default is SuperBPE B Unicode + regional.", 16, INK, 600)
+    chart.label(32, bottom + 29, "* Local additions to the original 54 entries. The default is SuperBPE B Unicode + regional.", 16, INK, 600)
     chart.label(32, bottom + 59, "† Unknown IDs or text lost on decoding. A zero fallback rate can hide lost characters.", 16, INK, 500)
     chart.label(32, bottom + 89, "FR ranks tokens per word. Ties share a rank. The separate JSON controls are excluded from both rankings.", 16, MUTED)
     return chart.svg() + "\n"

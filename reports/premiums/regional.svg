@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="537" viewBox="0 0 1040 537" role="img" aria-labelledby="name description">
+<title id="name">Bytes and tokens relative to English</title><desc id="description">The default on Romanian and the five other regional training languages. Circles show input bytes and squares show token counts, relative to English.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="537" rx="18" fill="#f4f7f9"/>
+<text x="32" y="40" text-anchor="start" font-size="15" font-weight="700" fill="#087462">FLORES-200    /    REGIONAL COMPARISON</text>
+<text x="1008" y="40" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">2,009 aligned sentences   ·   English = 1×</text>
+<text x="32" y="83" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Similar byte lengths can lead to different token counts</text>
+<text x="32" y="118" text-anchor="start" font-size="17" font-weight="500" fill="#4b6477">SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens</text>
+<rect x="32" y="146" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="54" y="158" text-anchor="start" font-size="16" font-weight="650" fill="#3466af">Input bytes</text>
+<rect x="176" y="146" width="12.00" height="12" rx="1" fill="#087462"/>
+<text x="198" y="158" text-anchor="start" font-size="16" font-weight="650" fill="#087462">Content tokens</text>
+<text x="796" y="158" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">Bytes</text>
+<text x="887" y="158" text-anchor="end" font-size="15" font-weight="650" fill="#087462">Tokens</text>
+<text x="1006" y="158" text-anchor="end" font-size="15" font-weight="650" fill="#162f43">Tokens/byte</text>
+<rect x="20" y="177" width="1000.00" height="47" rx="8" fill="#ffffff"/>
+<rect x="211" y="178" width="1.00" height="293" rx="4" fill="#bacdd7"/>
+<text x="211" y="493" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">1×</text>
+<rect x="314.5" y="178" width="1.00" height="293" rx="4" fill="#d7e3ea"/>
+<text x="314.5" y="493" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">1.5×</text>
+<rect x="418" y="178" width="1.00" height="293" rx="4" fill="#d7e3ea"/>
+<text x="418" y="493" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">2×</text>
+<rect x="521.5" y="178" width="1.00" height="293" rx="4" fill="#d7e3ea"/>
+<text x="521.5" y="493" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">2.5×</text>
+<rect x="625" y="178" width="1.00" height="293" rx="4" fill="#d7e3ea"/>
+<text x="625" y="493" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">3×</text>
+<rect x="728.5" y="178" width="1.00" height="293" rx="4" fill="#d7e3ea"/>
+<text x="728.5" y="493" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">3.5×</text>
+<text x="32" y="207" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">Romanian</text>
+<rect x="219.87" y="199" width="30.08" height="4" rx="4" fill="#a4b9c9"/>
+<rect x="242.95" y="194" width="14.00" height="14" rx="7" fill="#3466af"/>
+<rect x="212.87" y="194" width="14.00" height="14" rx="1" fill="#087462"/>
+<text x="796" y="207" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">1.188×</text>
+<text x="887" y="207" text-anchor="end" font-size="17" font-weight="650" fill="#087462">1.043×</text>
+<text x="1006" y="207" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.878×</text>
+<text x="32" y="256" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">German</text>
+<rect x="249.53" y="248" width="203.27" height="4" rx="4" fill="#a4b9c9"/>
+<rect x="242.53" y="243" width="14.00" height="14" rx="7" fill="#3466af"/>
+<rect x="445.8" y="243" width="14.00" height="14" rx="1" fill="#087462"/>
+<text x="796" y="256" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">1.186×</text>
+<text x="887" y="256" text-anchor="end" font-size="17" font-weight="650" fill="#087462">2.168×</text>
+<text x="1006" y="256" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">1.828×</text>
+<text x="32" y="305" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Hungarian</text>
+<rect x="243.3" y="297" width="278.97" height="4" rx="4" fill="#a4b9c9"/>
+<rect x="236.3" y="292" width="14.00" height="14" rx="7" fill="#3466af"/>
+<rect x="515.27" y="292" width="14.00" height="14" rx="1" fill="#087462"/>
+<text x="796" y="305" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">1.156×</text>
+<text x="887" y="305" text-anchor="end" font-size="17" font-weight="650" fill="#087462">2.504×</text>
+<text x="1006" y="305" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">2.166×</text>
+<text x="32" y="354" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Ukrainian</text>
+<rect x="391.13" y="346" width="285.56" height="4" rx="4" fill="#a4b9c9"/>
+<rect x="384.13" y="341" width="14.00" height="14" rx="7" fill="#3466af"/>
+<rect x="669.69" y="341" width="14.00" height="14" rx="1" fill="#087462"/>
+<text x="796" y="354" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">1.870×</text>
+<text x="887" y="354" text-anchor="end" font-size="17" font-weight="650" fill="#087462">3.250×</text>
+<text x="1006" y="354" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">1.738×</text>
+<text x="32" y="403" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Bulgarian</text>
+<rect x="396.37" y="395" width="244.28" height="4" rx="4" fill="#a4b9c9"/>
+<rect x="389.37" y="390" width="14.00" height="14" rx="7" fill="#3466af"/>
+<rect x="633.65" y="390" width="14.00" height="14" rx="1" fill="#087462"/>
+<text x="796" y="403" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">1.895×</text>
+<text x="887" y="403" text-anchor="end" font-size="17" font-weight="650" fill="#087462">3.076×</text>
+<text x="1006" y="403" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">1.623×</text>
+<text x="32" y="452" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Serbian Cyrillic</text>
+<rect x="377.51" y="444" width="266.88" height="4" rx="4" fill="#a4b9c9"/>
+<rect x="370.51" y="439" width="14.00" height="14" rx="7" fill="#3466af"/>
+<rect x="637.39" y="439" width="14.00" height="14" rx="1" fill="#087462"/>
+<text x="796" y="452" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">1.804×</text>
+<text x="887" y="452" text-anchor="end" font-size="17" font-weight="650" fill="#087462">3.094×</text>
+<text x="1006" y="452" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">1.715×</text>
+<text x="32" y="522" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Tokens/byte divides the token ratio by the byte ratio. Values below 1× mean fewer tokens per byte.</text>
+</svg>

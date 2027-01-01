@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 REPO = "XooR/RAI-superBPE-tokenizer"
-REVISION = "v1.4.0"
+REVISION = "v1.5.0"
 SAMPLES = ["", "Și-a luat o carte de la bibliotecă în 2026.", "🇷🇴! Şi S\u0327", "<|im_end|>",
            " de la", " a fost", "20261231", " hello  world", "print('x')\n", "Iași-Constanța", " Č", " ■", "🙂", "нд"]
 
@@ -58,6 +58,15 @@ def check(revision, offline, folder=None, remote_code=False):
         if name == rai_superbpe.REGIONAL:
             assert tok.vocab_size == 98_304 and tok.encode(" Č") == [96106]
             assert tok.encode(" ■") == [96882] and tok.encode("нд") == [98303]
+            assert tok.encode(" ⁄") == [96626, 354]
+            if revision == REVISION:
+                repaired = AutoTokenizer.from_pretrained(
+                    folder / sub if folder else REPO, subfolder="" if folder else sub,
+                    trust_remote_code=remote_code, repair_boundaries=True, **opts)
+                assert type(repaired) is type(tok)
+                assert repaired.encode(" ⁄") == [348, 96324]
+                assert repaired.decode([348, 96324]) == " ⁄"
+                assert tok.encode(" ⁄") == [96626, 354]
         elif name == rai_superbpe.UNICODE:
             assert tok.vocab_size == 96_512 and tok.encode(" Č") == [96106] and tok.encode(" ■") == [45325, 382]
         elif name == rai_superbpe.B96:

@@ -398,7 +398,7 @@
 <text x="811" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">20.85208%</text>
 <text x="919" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.5212</text>
 <text x="1005" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">56</text>
-<text x="32" y="1929" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Local additions to the original 54 entries. The v1.4.0 default is SuperBPE B Unicode + regional.</text>
+<text x="32" y="1929" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Local additions to the original 54 entries. The default is SuperBPE B Unicode + regional.</text>
 <text x="32" y="1959" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">† Unknown IDs or text lost on decoding. A zero fallback rate can hide lost characters.</text>
 <text x="32" y="1989" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">FR ranks tokens per word. Ties share a rank. The separate JSON controls are excluded from both rankings.</text>
 </svg>

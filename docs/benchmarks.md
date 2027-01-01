@@ -2,6 +2,8 @@
 
 See the [benchmark and test index](benchmark-index.md) for all published studies and the [experiment guide](experiments.md) for CPU, Transformers, proxy training and CUDA measurements on new checkpoints.
 
+The [joint decoder experiment](research.md#what-the-decoder-sees) trains two seeds for each of 19 tokenizer settings. It also tests what happens when [boundary repair](repair.md) changes the input IDs for a decoder trained without it. Use [the paired loss tables](../reports/interactions/README.md#equal-byte-decoder-training) for those comparisons. They use their own training windows.
+
 Run these commands from the repository root with Python 3.11 or newer. The checkout
 contains the drivers, tokenizer bundles and public Romanian documents. The drivers
 do not download data or weights.

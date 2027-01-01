@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 
 from benchmarks.common import ROOT, read, sha
 
-from .store import checkpoint, digest, folder, resolve, save, tokenizer
+from .store import digest, folder, resolve_fit, save, tokenizer
 
 MODULES = {
     **dict.fromkeys(("compression", "fallback", "linguistic"), "romanian"),
@@ -55,7 +55,7 @@ def now():
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
-def signature(suite, inputs, smoke, device):
+def signature(suite, inputs, smoke, device, *, repair_boundaries=False):
     module = importlib.import_module("." + MODULES[suite], __package__)
     files = set(module.dependencies(suite, ROOT, {} if smoke and suite == "quality" else inputs))
     files.update((Path(__file__), Path(__file__).with_name("store.py"), Path(module.__file__)))
@@ -87,6 +87,7 @@ def signature(suite, inputs, smoke, device):
         "python": platform.python_version(),
         "device": device,
         "normalization": "romanian",
+        "repair_boundaries": repair_boundaries,
     }
     if MODULES[suite] == "systems":
         spec["machine"] = [
@@ -142,10 +143,10 @@ def state_path(home, name, smoke):
     return folder(home, name) / ("smoke" if smoke else "full")
 
 
-def inspect(home, name, inputs, smoke=False):
+def inspect(home, name, inputs, smoke=False, *, fit=None):
     """Do not silently include stale or damaged results in a comparison."""
-    path = resolve(home, name)
-    fingerprint = checkpoint(path)
+    fit = fit or resolve_fit(home, name)
+    fingerprint = fit.fingerprint
     results, states = {}, {}
     for marker in sorted(state_path(home, name, smoke).glob("*.json")):
         suite = marker.stem
@@ -156,7 +157,7 @@ def inspect(home, name, inputs, smoke=False):
             states[suite] = state["status"] + " " + state.get("reason", "")
         else:
             try:
-                spec = signature(suite, inputs, smoke, state["device"])
+                spec = signature(suite, inputs, smoke, state["device"], repair_boundaries=fit.repair_boundaries)
                 obj = home / "objects" / (state["object"] + ".json")
                 if digest(spec) != state["protocol"]:
                     states[suite] = "stale inputs or code"
@@ -175,8 +176,8 @@ def inspect(home, name, inputs, smoke=False):
 
 
 def run(home, name, inputs, suites, *, smoke=False, device="cpu", force=False, dry=False):
-    path = resolve(home, name, remember=not dry)
-    fingerprint = checkpoint(path)
+    fit = resolve_fit(home, name, remember=not dry)
+    fingerprint = fit.fingerprint
     base = folder(home, name)
     target = state_path(home, name, smoke)
     ok = True
@@ -188,6 +189,7 @@ def run(home, name, inputs, suites, *, smoke=False, device="cpu", force=False, d
             suite=suite,
             device=hardware,
             checkpoint=fingerprint,
+            repair_boundaries=fit.repair_boundaries,
             smoke=smoke,
             **extra,
         )
@@ -200,7 +202,7 @@ def run(home, name, inputs, suites, *, smoke=False, device="cpu", force=False, d
         if not dry:
             event("started")
         try:
-            spec = signature(suite, inputs, smoke, hardware)
+            spec = signature(suite, inputs, smoke, hardware, repair_boundaries=fit.repair_boundaries)
             uid, _ = (None, None) if force else lookup(home, fingerprint, spec)
             cached = bool(uid)
             print(f"{suite}: {'cached' if cached else 'measure'}", flush=True)
@@ -209,16 +211,15 @@ def run(home, name, inputs, suites, *, smoke=False, device="cpu", force=False, d
             if not cached:
                 module = importlib.import_module("." + MODULES[suite], __package__)
                 with TemporaryDirectory(dir=base) as temp:
-                    ctx = Context(
-                        tokenizer(name, path), path, name, ROOT, Path(temp), inputs, smoke, hardware
-                    )
+                    tok = tokenizer(name, fit.path, repair_boundaries=fit.repair_boundaries)
+                    ctx = Context(tok, fit.path, name, ROOT, Path(temp), inputs, smoke, hardware)
                     result = getattr(module, suite)(ctx)
                     check_result(result)
-                if signature(suite, inputs, smoke, hardware) != spec:
+                if signature(suite, inputs, smoke, hardware, repair_boundaries=fit.repair_boundaries) != spec:
                     raise ValueError("Dependencies changed during measurement")
                 data = {"protocol": spec, "checkpoint": fingerprint, "measured": now(), "result": result}
                 uid = digest(data)
-            if checkpoint(path) != fingerprint:
+            if resolve_fit(home, name).fingerprint != fingerprint:
                 raise ValueError("Checkpoint changed during the run")
             if not cached:
                 save(home / "objects" / (uid + ".json"), data)

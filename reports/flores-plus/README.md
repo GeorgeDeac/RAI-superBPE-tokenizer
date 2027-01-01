@@ -2,7 +2,7 @@
 
 [All 55 PR rows](frozen.md) · [58 with local profiles](extended.md) · [PR verification](pr-check.csv) · [Methods and replay](../../docs/flores-plus.md)
 
-**SuperBPE B Unicode + regional, the v1.4.0 default, used 48,133 tokens across the 1,012 translation pairs.** Its combined total ranked 5th among 58 tokenizers. It saved 9 tokens compared with the previous default, SuperBPE B Unicode. The [extended comparison](extended.md) keeps these local measurements separate from the published results.
+**SuperBPE B Unicode + regional, the default, used 48,133 tokens across the 1,012 translation pairs.** Its combined total ranked 5th among 58 tokenizers. It saved 9 tokens compared with the previous default, SuperBPE B Unicode. The [extended comparison](extended.md) keeps these local measurements separate from the published results.
 
 Romanian took more tokens overall but fewer tokens per word for 10 of the 55 original tokenizers. Under the G2 word rule, the pairs contain 23,777 Romanian words and 22,165 English words. In the frozen comparison SuperBPE B uses 24,581 Romanian tokens and 23,573 English tokens, a **+4.28% raw gap**. Dividing by words gives 1.0338 versus 1.0635 tokens per word, or **−2.79% overhead**.
 
@@ -72,7 +72,7 @@ Only 6 Romanian and 2 English articles change length between the two defaults. T
 | RAI BPE 96k | +20.21% [+19.59, +20.83] | −1.000 / 7.74e-44 | +17.57% [+16.99, +18.15] | −1.000 / 7.74e-44 |
 | EuroLLM 9B · local | +40.81% [+40.19, +41.44] | −1.000 / 7.74e-44 | +18.39% [+17.74, +19.03] | −1.000 / 8.08e-44 |
 
-On this sample, SuperBPE B Unicode + regional uses fewer tokens than RAI BPE 96k in both languages. Compared with the v1.4.0 default, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
+On this sample, SuperBPE B Unicode + regional uses fewer tokens than RAI BPE 96k in both languages. Compared with the default, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
 
 ### Differences across the extended roster
 

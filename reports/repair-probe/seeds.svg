@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="418" viewBox="0 0 1040 418" role="img" aria-labelledby="name description">
+<title id="name">What removes the last partial tokens in the emoji test?</title><desc id="description">Partial tokens on 288 passages. Each seed changes 10% of eligible positions.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="418" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="25" font-weight="700" fill="#162f43">What removes the last partial tokens in the emoji test?</text>
+<text x="30" y="76" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Partial tokens on 288 passages. Each seed changes 10% of eligible positions.</text>
+<text x="30" y="118" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">98,304 IDs</text>
+<text x="386" y="118" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Repair</text>
+<text x="547" y="118" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Clean</text>
+<text x="690" y="118" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">7,242</text>
+<text x="835" y="118" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">31,017</text>
+<text x="977" y="118" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">20,844</text>
+<text x="30" y="169" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B Unicode + regional</text>
+<text x="388" y="154" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Off</text>
+<rect x="454" y="135" width="2.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="547" y="154" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">22</text>
+<rect x="597" y="135" width="90.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="690" y="154" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">814</text>
+<rect x="742" y="135" width="92.22" height="23" rx="3" fill="#f7e3c9"/>
+<text x="835" y="154" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">830</text>
+<rect x="884" y="135" width="94.67" height="23" rx="3" fill="#f7e3c9"/>
+<text x="977" y="154" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">852</text>
+<text x="388" y="187" text-anchor="start" font-size="16" font-weight="400" fill="#087462">On</text>
+<rect x="454" y="168" width="0.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="547" y="187" text-anchor="end" font-size="17" font-weight="600" fill="#087462">0</text>
+<rect x="597" y="168" width="88.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="690" y="187" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">792</text>
+<rect x="742" y="168" width="89.78" height="23" rx="3" fill="#f7e3c9"/>
+<text x="835" y="187" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">808</text>
+<rect x="884" y="168" width="92.22" height="23" rx="3" fill="#f7e3c9"/>
+<text x="977" y="187" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">830</text>
+<text x="30" y="247" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B optimized + regional</text>
+<text x="388" y="232" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Off</text>
+<rect x="454" y="213" width="2.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="547" y="232" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">22</text>
+<rect x="597" y="213" width="90.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="690" y="232" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">814</text>
+<rect x="742" y="213" width="92.22" height="23" rx="3" fill="#f7e3c9"/>
+<text x="835" y="232" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">830</text>
+<rect x="884" y="213" width="94.67" height="23" rx="3" fill="#f7e3c9"/>
+<text x="977" y="232" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">852</text>
+<text x="388" y="265" text-anchor="start" font-size="16" font-weight="400" fill="#087462">On</text>
+<rect x="454" y="246" width="0.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="547" y="265" text-anchor="end" font-size="17" font-weight="600" fill="#087462">0</text>
+<rect x="597" y="246" width="88.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="690" y="265" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">792</text>
+<rect x="742" y="246" width="89.78" height="23" rx="3" fill="#f7e3c9"/>
+<text x="835" y="265" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">808</text>
+<rect x="884" y="246" width="92.22" height="23" rx="3" fill="#f7e3c9"/>
+<text x="977" y="265" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">830</text>
+<text x="30" y="325" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">SuperBPE B forced emoji diagnostic</text>
+<text x="388" y="310" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Off</text>
+<rect x="454" y="291" width="2.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="547" y="310" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">22</text>
+<rect x="597" y="291" width="2.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="690" y="310" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">22</text>
+<rect x="742" y="291" width="2.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="835" y="310" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">22</text>
+<rect x="884" y="291" width="2.44" height="23" rx="3" fill="#f7e3c9"/>
+<text x="977" y="310" text-anchor="end" font-size="17" font-weight="600" fill="#a55a0c">22</text>
+<text x="388" y="343" text-anchor="start" font-size="16" font-weight="400" fill="#087462">On</text>
+<rect x="454" y="324" width="0.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="547" y="343" text-anchor="end" font-size="17" font-weight="600" fill="#087462">0</text>
+<rect x="597" y="324" width="0.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="690" y="343" text-anchor="end" font-size="17" font-weight="600" fill="#087462">0</text>
+<rect x="742" y="324" width="0.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="835" y="343" text-anchor="end" font-size="17" font-weight="600" fill="#087462">0</text>
+<rect x="884" y="324" width="0.00" height="23" rx="3" fill="#f7e3c9"/>
+<text x="977" y="343" text-anchor="end" font-size="17" font-weight="600" fill="#087462">0</text>
+<text x="30" y="392" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">The forced arm targets the test alphabet. A zero here does not imply general emoji coverage.</text>
+</svg>

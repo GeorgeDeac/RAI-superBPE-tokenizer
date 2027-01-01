@@ -18,8 +18,8 @@ def lab(tmp_path, monkeypatch):
     src.mkdir()
     (src / "tokenizer.json").write_text("one")
     # The adapter tests exercise real tokenizers. Keep cache and interruption tests fast.
-    monkeypatch.setattr(store, "load_path", lambda p: object())
-    monkeypatch.setattr(engine, "tokenizer", lambda name, path: object())
+    monkeypatch.setattr(store, "load_path", lambda p, *, repair_boundaries: object())
+    monkeypatch.setattr(engine, "tokenizer", lambda name, path, *, repair_boundaries: object())
     from benchmarks.runner import panels, romanian, systems
 
     calls = []
@@ -139,6 +139,77 @@ def test_checkpoint_code_and_input_invalidation(lab, tmp_path):
     assert not (home / "experiments/fit/report/compression.md").exists()
     assert cli("run", "fit") == 0
     assert calls[-3:] == list(engine.QUICK)
+
+
+def test_boundary_repair_identity_and_inheritance(lab, tmp_path, capsys):
+    cli, home, calls = lab
+    src = tmp_path / "fit"
+    config = src / "tokenizer_config.json"
+    archived = read(ROOT / "reports/default/runner-inputs.json")["checkpoints"]
+    for model, fingerprint in archived.items():
+        assert store.checkpoint(MODELS / model) == fingerprint
+    ordinary = store.checkpoint(src)
+    repaired = store.checkpoint(src, repair_boundaries=True)
+    assert repaired != ordinary
+    assert cli("register", "on", "--path", src, "--repair-boundaries") == 0
+    assert cli("register", "off", "--path", src, "--no-repair-boundaries") == 0
+    assert read(store.folder(home, "on") / "fit.json")["repair_boundaries"] is True
+    assert read(store.folder(home, "off") / "fit.json")["repair_boundaries"] is False
+    for name in ("fit", "on", "off"):
+        assert cli("run", name, "--suite", "compression") == 0
+    assert calls == ["compression", "compression"]
+    assert cli("compare", "on", "off", "--suite", "compression") == 0
+    assert engine.inspect(home, "fit", {})[0] == ordinary
+    assert engine.inspect(home, "on", {})[0] == repaired
+
+    # Existing registrations lacking an override follow the current saved mode.
+    store.save(config, {"repair_boundaries": True})
+    assert store.checkpoint(src) == repaired
+    assert engine.inspect(home, "fit", {})[2] == {"compression": "stale checkpoint"}
+    assert engine.inspect(home, "off", {})[0] == ordinary
+    assert engine.inspect(home, "off", {})[2] == {"compression": "complete"}
+    capsys.readouterr()
+    assert cli("status", "fit") == 0
+    assert "repair_boundaries=True" in capsys.readouterr().out
+    assert cli("run", "fit", "--suite", "compression") == 0
+    assert calls == ["compression", "compression"]
+    assert read(store.folder(home, "fit") / "full/compression.json")["cached"]
+    assert engine.inspect(home, "fit", {})[1]["compression"]["protocol"]["repair_boundaries"] is True
+    assert cli("history", "fit") == 0
+    out = capsys.readouterr().out
+    assert "repair_boundaries=False" in out and "repair_boundaries=True" in out
+    config.unlink()
+    assert engine.inspect(home, "fit", {})[2] == {"compression": "stale checkpoint"}
+    assert engine.inspect(home, "on", {})[2] == {"compression": "complete"}
+
+
+def test_repair_change_mid_measurement_never_enters_cache(lab, tmp_path, monkeypatch):
+    from benchmarks.runner import romanian
+
+    cli, home, _ = lab
+    measure = romanian.compression
+
+    def change(ctx):
+        store.save(tmp_path / "fit/tokenizer_config.json", {"repair_boundaries": True})
+        return measure(ctx)
+
+    monkeypatch.setattr(romanian, "compression", change)
+    assert cli("run", "fit", "--suite", "compression") == 1
+    marker = read(store.folder(home, "fit") / "full/compression.json")
+    assert marker["status"] == "failed" and "Checkpoint changed" in marker["reason"]
+    assert not (home / "objects").exists() and not (home / "cache").exists()
+
+
+def test_invalid_repair_registration_does_not_create_a_fit(tmp_path, capsys):
+    path = tmp_path / "checkpoint"
+    path.mkdir()
+    store.save(path / "tokenizer_config.json", {"repair_boundaries": "false"})
+    assert main(["--home", str(tmp_path), "register", "bad", "--path", str(path)]) == 1
+    assert "boolean" in capsys.readouterr().err
+    assert main(["--home", str(tmp_path), "register", "bad", "--path", str(MODELS / UNICODE),
+                 "--repair-boundaries"]) == 1
+    assert "Boundary repair" in capsys.readouterr().err
+    assert not store.names(tmp_path)
 
 
 def test_cache_damage_force_and_smoke(lab):

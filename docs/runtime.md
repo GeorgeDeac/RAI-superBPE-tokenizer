@@ -6,6 +6,10 @@ For a checkpoint trained with the v1.3.0 default, use `load("quota-both-B-unicod
 
 For `AutoTokenizer`, tensor batches, chat templates and generation, see the [Transformers integration](transformers.md). Both APIs share the same two-stage encoder.
 
+In v1.5.0 and later, `load(repair_boundaries=True)` enables [optional UTF-8 boundary repair](repair.md)
+on SuperBPE B Unicode + regional. It preserves length and decoded bytes while changing some ID
+pairs. Keep it disabled for existing checkpoints trained with ordinary v1.4.0 encoding.
+
 ## Encoding and decoding
 
 ```python

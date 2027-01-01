@@ -63,6 +63,17 @@ The [base training records](training-data.md#source-datasets) document the five 
 - The [two earlier coverage profiles](training.md#rebuild-the-byte-coverage-profiles) use different strategies. SuperBPE B Reuse moves a boundary between existing IDs. SuperBPE B Unicode adds 512 merges selected from a character inventory and a sample of the original training data. G2 informed the design, so we also report [checks on other domains](../reports/coverage/domains.md).
 - [SuperBPE B Unicode + regional](training.md#rebuild-the-default-tokenizer) appends 1,280 [Unicode rules](unicode-upgrade.md) and 512 [regional pairs](regional.md) to SuperBPE B Unicode. The [selection study](../reports/selection/README.md#compression-and-fallback) separates this combination from the Unicode-only and regional-only experiments.
 
+## From byte prediction to decoder loss
+
+The [training stages](research.md#training-and-evaluation-stages) connect the two papers to distinct experiments.
+
+| Research question | How we test it |
+|---|---|
+| Can predictable bytes guide merge learning? | [Goriely et al., ByteSpan, §§2–3](https://arxiv.org/html/2506.18639v1#S2) motivate [five matched fits](bytespan.md). We estimate byte probabilities with a four-gram model. The edit-survival score and the Romanian cross-word constraints are local choices. |
+| Which languages benefit from shared entries? | [ByteSpan’s rotation](https://arxiv.org/pdf/2506.18639#page=7) and [VoCap](https://aclanthology.org/2021.emnlp-main.257/) motivate comparing [fixed, weighted and shared allocations](adaptive-regional.md). The [aligned translation study](premiums.md) separates differences in UTF-8 length from differences in tokens per byte. |
+| Does storing a character whole ensure a clean encoding? | Following [Liang et al., TOFU](https://arxiv.org/abs/2612.35311), the [explorer](unicode-explorer.md) distinguishes inventory coverage from emitted fragments. We compare [training-ranked additions](optimized-unicode.md) with [repair using existing IDs](repair.md). |
+| Do the changes help a model? | We measure [vocabulary exposure](utilization.md), [word boundaries](morphology.md) and [paired decoder loss](research.md#what-the-decoder-sees) on separate samples. These experiments use RAI data and models. |
+
 ## Paired efficiency and context tests
 
 Alostad, H. and Almutairi, Y. (2026), [Evaluating LLM Tokenization Efficiency on Kuwaiti Dialect, MSA and Other Arabic Dialects](https://doi.org/10.3390/bdcc10100356), *Big Data and Cognitive Computing* 10(10), 356. [Full article](https://www.mdpi.com/2504-2289/10/10/356) · [Companion code](https://github.com/hanaalostad/KuwaitiTokenizationEval).

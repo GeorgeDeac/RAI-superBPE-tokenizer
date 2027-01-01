@@ -99,6 +99,8 @@ TESTS = {
         "runner_systems::test_full_gpu_projections_match_only_the_selected_trials",
         "runner_systems::test_cuda_requires_hardware_or_suitable_trials",
     ),
+    "research": ("repair", "premiums", "utilization", "optimized_unicode", "adaptive_regional",
+                 "morphology", "bytespan", "interactions", "unicode_explorer"),
     "reports": ("names", "training_data", "hub_release", "runner", "runner_catalog"),
     "tests": (),
 }
@@ -142,6 +144,8 @@ def checks(out: Path) -> dict[str, list[Job]]:
         ],
         "quality": [_job("coverage", "coverage_report", "--check"), _job("g4", "g4_report", "--check"),
                     _job("scratch", "scratch", "--check")],
+        "research": [_job(key.replace("_", "-"), key, "--check")
+                     for key in (*TESTS["research"], "repair_probe")],
         "reports": [_job("report", "report", "--check")],
     }
     for suite, selectors in TESTS.items():
@@ -182,6 +186,18 @@ def renders(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, list[Jo
         ],
         "context": [_job("efficiency", "efficiency_stats"), _job("context", "compare_context", "--render")],
         "quality": [_job("g4", "g4_report")],
+        "research": [
+            _job("repair", "repair", "--render"),
+            _job("premiums", "premiums", "--output", reports / "premiums"),
+            _job("utilization", "utilization", "--render"),
+            _job("optimized-unicode", "optimized_unicode", "--render"),
+            _job("repair-probe", "repair_probe"),
+            _job("adaptive-regional", "adaptive_regional", "--render"),
+            _job("morphology", "morphology"),
+            _job("bytespan", "bytespan", "--render"),
+            _job("interactions", "interactions", "--render"),
+            _job("unicode-explorer", "unicode_explorer"),
+        ],
         # Keep the shared pages after their statistics, and stage the card last.
         "reports": [_job("report", "report")],
     }
@@ -275,6 +291,41 @@ def _integration(out: Path, corpora: tuple) -> list[Job]:
         _job(
             "json-regression-stress", "json_stress", "--all", *program, "--output", diagnostic / "stress.json"
         ),
+    ]
+
+
+def _research(out, external, heldout, parallel, train, g2, emoji) -> list[Job]:
+    fits = out / "bytespan/models"
+    optimized = out / "optimized/report"
+    work = out / "interactions"
+    args = ("--work", work, "--fits", fits)
+    return [
+        _job("repair", "repair", "--measure", "--flores", parallel / "flores.tgz",
+             "--extra", heldout, "--output", out / "repair"),
+        _job("premiums", "premiums", "--flores", parallel / "flores.tgz", "--output", out / "premiums"),
+        _job("utilization", "utilization", "--measure", "--inputs", parallel, "--external-dir", external,
+             "--extra-domains", heldout, "--train", train, "--out", out / "utilization"),
+        _job("optimized-unicode", "optimized_unicode", "--refresh", "--parts", train.parent,
+             "--heldout", heldout, "--emoji-test", emoji, "--checkpoint", out / "optimized/model",
+             "--report-dir", optimized),
+        _job("repair-probe", "repair_probe", "--measure", "--optimized-report", optimized,
+             "--out", out / "repair-probe"),
+        _job("adaptive-regional", "adaptive_regional", "--refresh", "--corpus", g2,
+             "--heldout", heldout, "--flores", parallel / "flores.tgz", "--output", out / "adaptive/model",
+             "--report-dir", out / "adaptive/report"),
+        _job("morphology", "morphology", "--measure", "--external-dir", external, "--inputs", parallel,
+             "--output", out / "morphology"),
+        _job("bytespan", "bytespan", "--refresh", "--recovery", train.parent.parent,
+             "--work", fits, "--report-dir", out / "bytespan/report"),
+        _job("interactions-build", "interactions", *args, "--build", "--g2", g2,
+             "--optimized-report", optimized),
+        _job("interactions-text", "interactions", *args, "--part", "text", "--g2", g2,
+             "--heldout", heldout, "--parallel", parallel),
+        _job("interactions-morphology", "interactions", *args, "--part", "morphology"),
+        _job("interactions-quality", "interactions", *args, "--part", "quality",
+             "--train", train, "--heldout", heldout, "--g2", g2),
+        _job("interactions", "interactions", *args, "--assemble", "--out", work / "report"),
+        _job("unicode-explorer", "unicode_explorer", "--external-dir", external, "--check"),
     ]
 
 
@@ -443,6 +494,9 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
             _job("proxy-inputs", "proxy", *training, "--check-inputs"),
             _job("g4-audit", "g4", "--audit-only"),
         ],
+        "research": _research(out / "research", external, heldout, parallel,
+                              path("train", "data/local/train.jsonl"), inputs.get("g2", bakeoff / "corpus"),
+                              path("emoji", "out/upgrade/unicode/emoji-test-16.0.txt")),
         "gpu": [
             _job("cuda", "runtime", "cuda", "project", "--out", gpu),
             _job(

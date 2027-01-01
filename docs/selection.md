@@ -4,7 +4,7 @@
 
 ## Which checkpoint should I use?
 
-Keep the tokenizer each model was trained with. **SuperBPE B Unicode + regional** is the v1.4.0 default. The comparisons below use the previous SuperBPE B Unicode as their reference. For a new pretraining run, choose the experiment that matches the constraint.
+Keep the tokenizer each model was trained with. **SuperBPE B Unicode + regional** is the default. The comparisons below use the previous SuperBPE B Unicode as their reference. For a new pretraining run, choose the experiment that matches the constraint.
 
 | Constraint | Candidate | Evidence and cost |
 |---|---|---|
