@@ -11,6 +11,12 @@ from rai_superbpe.names import BUDGETS, COVERAGE, RELEASE, initialization, label
 from rai_superbpe.train_mix import SHARES
 
 
+def markdown_prose(path):
+    markdown = path.read_text(encoding="utf-8")
+    prose = re.sub(r"^(`{3}|~{3}).*?^\1\s*$", "", markdown, flags=re.M | re.S)
+    return re.sub(r"`[^`\n]*`|\]\([^)]+\)", "", prose)
+
+
 def test_docs_keep_legacy_names_in_code_and_paths_only():
     # Commands, filenames and the ID index must stay copyable. Visible prose,
     # headings and link labels should describe the tokenizer instead.
@@ -18,10 +24,14 @@ def test_docs_keep_legacy_names_in_code_and_paths_only():
             *(ROOT / "reports").rglob("*.md"), *(ROOT / "data").rglob("*.md")]
     legacy = re.compile(r"\b(?:quotas?|ro70|ro48|baseline|original [ABC])\b", re.I)
     for path in docs:
-        markdown = path.read_text(encoding="utf-8")
-        prose = re.sub(r"^(`{3}|~{3}).*?^\1\s*$", "", markdown, flags=re.M | re.S)
-        prose = re.sub(r"`[^`\n]*`|\]\([^)]+\)", "", prose)
+        prose = markdown_prose(path)
         assert not legacy.search(prose), path.relative_to(ROOT)
+
+
+def test_readme_uses_full_superbpe_b_names():
+    for path in (ROOT / "README.md", ROOT / "deployment/huggingface/model-card.md"):
+        for line in markdown_prose(path).splitlines():
+            assert not re.search(r"(?<!SuperBPE )\bB\b", line), (path, line)
 
 
 def test_report_tables_use_the_catalog():

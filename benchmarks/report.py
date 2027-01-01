@@ -172,7 +172,7 @@ def romanian_summary(rows, parallel, *, parallel_url="reports/parallel/README.md
         results.append(result(f'[{corpus["n"]:,} {title} sentences]({parallel_url}#{anchor})',
                               reference["ro"]["tokens"], candidate["ro"]["tokens"],
                               reference["default_vs_row"]["ro"]["saved"]))
-    return table(["Romanian input", "RAI BPE 96k tokens", "B Unicode tokens", "Tokens saved", "95% interval"],
+    return table(["Romanian input", "RAI BPE 96k tokens", "SuperBPE B Unicode tokens", "Tokens saved", "95% interval"],
                  results)
 
 
