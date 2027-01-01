@@ -193,7 +193,11 @@ On **2,009 FLORES-200 sentence pairs**, SuperBPE B Unicode averaged **23.88 toke
 
 Across all pairs, B Unicode used **47,976 Romanian tokens** and **45,998 English tokens**. Compared with the released RAI BPE 96k, that saves **20.34% in Romanian** and **17.54% in English**. The language gap varies with the text. On [1,999 WMT16 news pairs](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/parallel/README.md#wmt16-news), B Unicode used 2.32% fewer tokens in Romanian than in English.
 
-The 96k B and B Reuse fits used eight more tokens on each side.
+**Tie** means equal token totals. On WMT16, B, B Reuse and B Unicode each used **43,938 Romanian tokens** and **44,980 English tokens**. B Unicode saved **18.72%** in Romanian and **15.11%** in English against the single-stage BPE trained on the same mix. On FLORES-200, B Unicode saved eight tokens per language compared with both B and B Reuse (about 0.017%).
+
+![B Unicode token savings by language on FLORES-200 and WMT16. B and B Reuse tie B Unicode on WMT16.](./assets/paired-savings.png)
+
+The [matched vocabulary chart](./assets/vocabulary.png) compares each variant with its single-stage parent on WMT16. They tie until the first cross-word rule enters the vocabulary.
 
 ![Pooled character and word rates on FLORES-200 and WMT16](./assets/translation-rates.png)
 
