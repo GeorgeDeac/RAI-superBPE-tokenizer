@@ -253,7 +253,7 @@ On the Romanian RRT treebank, 99% of measured grammatical dependencies span at m
 
 **SuperBPE B Unicode + regional used 16.15% fewer tokens** than released RAI BPE 96k and shortened **3,736 of 3,806 documents**. It averaged **5.152 characters per token** and **1.266 tokens per word**. The [G2 bake-off](reports/g2-bakeoff/README.md) weights five domains equally for these rates. Three overlap the Romanian leaderboard.
 
-We scored [57 candidates](reports/g2-bakeoff/table.md), including 54 entries from the original registry and three local additions. A [registered replay](reports/g2-bakeoff/README.md#registered-replay) verified the 56 entries proposed in [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6). The new default is the 57th entry.
+We scored [57 candidates](reports/g2-bakeoff/table.md). The three marked **local** were measured alongside the 54 ready entries in the original registry. [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) now includes all three. The [archived replay](reports/g2-bakeoff/README.md#registered-replay) verified 56 entries before SuperBPE B Unicode + regional joined the registry proposed in that PR.
 
 [![Characters per token and tokens per word with 95% intervals for selected G2 candidates](reports/figures/g2-rates.svg)](reports/g2-bakeoff/README.md#compression-and-paired-changes)
 
@@ -870,6 +870,8 @@ SuperBPE B Unicode + regional keeps the original 96,000 IDs and adds 2,304 entri
 
 **The final 512 merges account for 0.52% of the vocabulary.** Only these merges used a separate training sample. We fitted them on excerpts from [325 Wikipedia articles](docs/training-data.md#regional-pair-training) in Romanian, German, Hungarian, Ukrainian, Bulgarian and Serbian. We sampled about 500,000 UTF-8 bytes per language and required each pair to appear in at least three articles in one language.
 
+We ranked pairs within each language by the number of articles containing them, then by frequency. Each language took a turn contributing a new pair. [ByteSpan](https://arxiv.org/pdf/2506.18639#page=7) describes a similar rotation across languages. Our [regional fit](docs/regional.md#how-the-six-languages-share-the-vocabulary) used pairs of existing SuperBPE B Unicode tokens.
+
 The tokenizer still encodes text in **two stages**. After BPE produces the initial tokens, one ranked table applies all 18,304 second-stage rules, including the Unicode and regional additions. IDs 0–96,511 keep their earlier meanings, although a new merge can shorten the sequence.
 
 ### Train or rebuild a tokenizer
@@ -943,15 +945,21 @@ To explore results offline, open the [Romanian document explorer](reports/index.
 
 RAI SuperBPE builds on the [RAI training pipeline](https://github.com/pax-k/rai) and [RAI Lab](https://github.com/ursuciprian/rai-lab). We used [Raul Nastasie’s G2 bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff) for the shared Romanian corpus, word counts and byte fallback test.
 
+The [base training mix](docs/training-data.md#source-datasets) draws on [FineWeb-2](https://arxiv.org/abs/2506.20920), [HPLT 2.0](https://arxiv.org/abs/2503.10267), [FineWeb-Edu](https://arxiv.org/abs/2406.17557), [CodeParrot-clean](https://huggingface.co/datasets/codeparrot/codeparrot-clean) and [FineMath](https://arxiv.org/abs/2502.02737). [Wikimedia contributors](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa) supplied the articles for the separate [regional fit](docs/training-data.md#regional-pair-training).
+
 | Topic | Reading | Related results |
 |---|---|---|
-| Vocabulary learning | [BPE · Sennrich et al. (2016)](https://aclanthology.org/P16-1162/) and [SuperBPE · Liu et al. (2025)](https://arxiv.org/abs/2503.13423) | [How phrase vocabulary size affects compression](reports/parallel/vocabulary.md) |
+| Vocabulary learning | [BPE · Gage (1994)](https://jacobfilipp.com/DrDobbs/articles/CUJ/1994/9402/gage/gage.htm), [subword units · Sennrich et al. (2016)](https://aclanthology.org/P16-1162/) and [SuperBPE · Liu et al. (2025)](https://arxiv.org/abs/2503.13423) | [How phrase vocabulary size affects compression](reports/parallel/vocabulary.md) |
+| Regional vocabulary | [ByteSpan · Goriely et al. (2025)](https://arxiv.org/abs/2506.18639), [VoCap · Zheng et al. (2021)](https://aclanthology.org/2021.emnlp-main.257/) and [vocabulary overlap · Limisiewicz et al. (2023)](https://aclanthology.org/2023.findings-acl.350/) | [Six languages versus Romanian alone at the same budget](docs/regional.md#what-changed) |
+| Vocabulary extension | [Continued BPE · Purason et al. (2026)](https://aclanthology.org/2026.findings-eacl.341/) | [How RAI selects new pairs on a frozen vocabulary](docs/regional.md#how-the-six-languages-share-the-vocabulary) |
 | Streaming | [Formalizing BPE Tokenization · Berglund and van der Merwe (2023)](https://arxiv.org/abs/2309.08715) | [How much of a prompt can be reused](#cpu-speed-and-streaming) |
-| Romanian text | [Neurograf v1 · Rotaru (2026)](https://arxiv.org/abs/2610.13134) and [Unicode normalization](https://www.unicode.org/reports/tr15/) | [Compression and UTF-8 character splits](reports/coverage/g2.md) |
+| Romanian text | [Neurograf v1 · Rotaru (2026)](https://arxiv.org/abs/2610.13134), [Unicode normalization](https://www.unicode.org/reports/tr15/) and [Romanian cedillas · Unicode §7.1](https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G25377) | [Compression and UTF-8 character splits](reports/coverage/g2.md) |
+| Byte coverage | [TOFU · Liang et al. (2026, preprint)](https://arxiv.org/abs/2612.35311) and [Unicode Emoji 16.0](https://unicode.org/Public/emoji/16.0/emoji-test.txt) | [Partial tokens across domains and emoji tests](docs/unicode-upgrade.md#what-changed) |
 | Spelling | [Tokenization efficiency across Arabic dialects · Alostad and Almutairi (2026)](https://doi.org/10.3390/bdcc10100356) | [Overhead from missing diacritics and legacy cedillas](reports/efficiency/comparisons.md#spelling) |
 | Translations | [Tokenization across languages · Petrov et al. (2023)](https://arxiv.org/abs/2305.15425), [FLORES-200](https://arxiv.org/abs/2207.04672) and [WMT16](https://aclanthology.org/W16-2301/) | [Romanian and English token counts on matched sentences](reports/parallel/README.md) |
 | Paired comparisons | [Koehn (2004)](https://aclanthology.org/W04-3250/) and [Demšar (2006)](https://www.jmlr.org/papers/v7/demsar06a.html) | [Bootstrap intervals, signed ranks and effect sizes](reports/efficiency/README.md#paired-tests) |
-| Wording sensitivity | [Holm (1979)](https://www.jstor.org/stable/4615733) and [Lakens (2017)](https://doi.org/10.1177/1948550617697177) | [Multiple comparisons, equivalence and variation across templates](reports/sensitivity/README.md#statistical-methods) |
+| Wording sensitivity | [Language variation · Wegmann et al. (2025)](https://aclanthology.org/2025.findings-acl.572/), [Holm (1979)](https://www.jstor.org/stable/4615733) and [Lakens (2017)](https://doi.org/10.1177/1948550617697177) | [Multiple comparisons, equivalence and variation across templates](reports/sensitivity/README.md#statistical-methods) |
+| Vocabulary transfer | [Fast Vocabulary Transfer · Gee et al. (2022)](https://aclanthology.org/2022.emnlp-industry.41/) | [Reusing Rai-150M embeddings](docs/domain.md#paired-design) and [testing grammar after transfer](docs/g4.md) |
 | Model quality | [Tokenization Is More Than Compression · Schmidt et al. (2024)](https://aclanthology.org/2024.emnlp-main.40/) | [Compression and prediction loss](reports/efficiency/README.md#compression-and-model-loss) and [Rai-150M at four prompt lengths](reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) |
 
 The [FLORES+ and informal Romanian studies](docs/references.md#shared-romanian-evaluations) extend the RAI bake-off. The [G4 grammar pilot](https://github.com/Romanian-AI-Initiative/evaluation/pull/9) and [technical vocabulary study](docs/domain.md) provide the model checks.

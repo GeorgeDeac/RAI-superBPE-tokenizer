@@ -33,7 +33,7 @@ def verify(results, registry, previous=None):
     if len(summary) != 57 or REGIONAL not in summary or set(summary) != set(paired["models"]):
         raise ValueError("G2 roster changed")
     hashes = {}
-    # PR #6 predates the local v1.4 addition. Keep checking all 56 original adapters.
+    # This pinned revision of PR #6 predates the regional addition. Check all 56 original adapters.
     for old in sorted(summary.keys() - {REGIONAL}):
         name = old.removeprefix("local-")
         row = read_counts(results / name / "counts.json.gz")

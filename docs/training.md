@@ -49,6 +49,12 @@ and exercises the pipeline. Evaluate model quality on separate, held-out data.
 
 ## Documents and vocabulary
 
+[Gage (1994)](https://jacobfilipp.com/DrDobbs/articles/CUJ/1994/9402/gage/gage.htm) introduced
+byte pair encoding for compression. [Sennrich et al. (2016)](https://aclanthology.org/P16-1162/)
+adapted it to learn subword units. RAI starts with a byte alphabet and uses
+the [SuperBPE approach of Liu et al. (2025)](https://arxiv.org/abs/2503.13423)
+to learn merges across word boundaries in a second stage.
+
 * For UTF-8 text, each nonblank line is one document. The file's line ending
   is removed. Use `.jsonl` for documents containing newlines or significant
   whitespace. Each nonblank JSON line holds a string or an object such as
@@ -273,6 +279,10 @@ merges and 512 Unicode pairs of **SuperBPE B Unicode**. The two builders
 below append 1,792 rules in order. The [vocabulary breakdown](training-data.md#how-the-98304-entries-were-built)
 separates the 65% Romanian base mix from the regional Wikipedia fit.
 At inference, all 18,304 rules run in the same second stage.
+
+The [regional fitter](regional.md#how-the-six-languages-share-the-vocabulary)
+ranks pairs once on the frozen segmentation. See the [method comparison](references.md#regional-vocabulary)
+for how this relates to ByteSpan’s language allocation and continued BPE training.
 
 Use the source checkout with the benchmark dependencies installed and fresh output directories.
 

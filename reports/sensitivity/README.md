@@ -6,6 +6,8 @@
 
 ## Two ways to measure change
 
+[Wegmann, Nguyen and Jurgens (2025)](https://aclanthology.org/2025.findings-acl.572/) study when a change in language should affect a model’s answer. We measure token counts on 450 Romanian rewrites designed to preserve the answer. We keep the 100 answer-changing contrasts and the ambiguous pairs separate.
+
 For each question, subtract the standard prompt’s token count from the variant’s. The **net change** averages these differences. The **absolute change** averages their magnitudes. If one prompt grows by two tokens and another shrinks by two, the net change is zero and the absolute change is two.
 
 ![Directions of token changes and paired differences with family bootstrap intervals](paired.svg)

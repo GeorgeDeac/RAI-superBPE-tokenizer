@@ -4,7 +4,7 @@
 
 [All 57 on one chart](leaderboard.svg) · [Spelling overhead](spelling.svg) · [Spacing experiment](fallback.svg)
 
-**Rank** compares all 57 candidates. **Registry rank** compares only the 54 ready entries in the pinned registry. **Local** marks SuperBPE B Reuse, SuperBPE B Unicode and SuperBPE B Unicode + regional (the v1.4.0 default). Only the first two joined the [PR #6 replay](README.md#registered-replay). All candidates use the same test documents. Lower values rank first, with ties sharing a rank. Rates give each of the five domains equal weight. Counts pool all 3,806 documents.
+**Rank** compares all 57 candidates. **Registry rank** compares only the 54 ready entries in the pinned registry. **Local** marks the three profiles measured alongside that registry. [PR #6](README.md#registered-replay) includes all three. The archived replay covers SuperBPE B Reuse and SuperBPE B Unicode, before the addition of SuperBPE B Unicode + regional. All candidates use the same test documents. Lower values rank first, with ties sharing a rank. Rates give each of the five domains equal weight. Counts pool all 3,806 documents.
 
 ## Byte fallback
 

@@ -4,7 +4,7 @@
 
 [Fallback rankings](table.md#byte-fallback) · [Fertility and spelling rankings](table.md#fertility-and-spelling) · [CSV with 95% intervals](summary.csv) · [Counts by domain](domains.csv) · [Paired comparisons](paired.json)
 
-The [original registry](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7) had **54 ready entries**. We first added SuperBPE B Reuse and SuperBPE B Unicode locally, then [verified all 56](#registered-replay) against the proposed registry in [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6). SuperBPE B Unicode + regional is a **separate local addition**. We scored it with the same G2 harness and combined its counts with the earlier results. The [tables](table.md) distinguish the original registry ranks from the expanded ranks. Among the original 54, SuperBPE B ranked 4th for fertility and 19th for byte fallback.
+The [original registry](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7) had **54 ready entries**. We measured three additional profiles locally on the same corpus. [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) includes all three. The **local** labels in the [tables](table.md) identify how we obtained the measurements. The [archived replay](#registered-replay) covers the first two additions. Among the original 54, SuperBPE B ranked 4th for fertility and 19th for byte fallback.
 
 ## What changed for SuperBPE B?
 
@@ -147,9 +147,16 @@ For the optional controls, provide the three verified files listed in the [exter
 
 ## Registered replay
 
-[PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) adds the two coverage profiles directly to the shared registry. Its [pinned revision](https://github.com/GeorgeDeac/tokenizer-bakeoff/tree/6a4d4089b2a67a1258a07c8508a8f30b047a5c057bb46c29ceaf2839e8cc7abb) loads their tokenizer files from the Hub and verifies their hashes. We ran that checkout with all 56 entries on the same 3,806 documents. The measurement hashes matched the earlier run, including all six spelling and case forms, partial tokens and round-trip failures. The new names drop the `local-` prefix. The comparison excludes timestamps, registry identifiers, source metadata, library versions and machine-dependent timings.
+[PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) registered the profiles in two steps.
 
-To repeat, use the PR checkout as `out/bakeoff`, install its dependencies and prepare the corpus as above. Point `PYTHONPATH` at `src` and this checkout. Keep the two sets of results in separate folders.
+| Revision | Profiles added | Ready entries |
+|---|---|---:|
+| [`6a4d408`](https://github.com/GeorgeDeac/tokenizer-bakeoff/tree/6a4d4089b2a67a1258a07c8508a8f30b047a5c057bb46c29ceaf2839e8cc7abb) | SuperBPE B Reuse and SuperBPE B Unicode | 56 |
+| [`456cc68`](https://github.com/GeorgeDeac/tokenizer-bakeoff/tree/456cc68ab6cce05c9f4c7b927fdc63a14a8d73335a6f6e2a6bcc8323a94c055b) | SuperBPE B Unicode + regional | 57 |
+
+The [saved digests](registered.json) cover the **first revision**. That checkout loads the two profiles from the Hub and verifies their hashes. We ran all 56 entries on the same 3,806 documents. The measurement hashes matched the earlier run, including all six spelling and case forms, partial tokens and round-trip failures. The new names drop the `local-` prefix. The comparison excludes timestamps, registry identifiers, source metadata, library versions and machine-dependent timings.
+
+To repeat the archived replay, use revision `6a4d408` of the PR as `out/bakeoff`, install its dependencies and prepare the corpus as above. Point `PYTHONPATH` at `src` and this checkout. Keep the two sets of results in separate folders.
 
 ```sh
 python -m bakeoff.run --jobs 2 --results out/g2/registered

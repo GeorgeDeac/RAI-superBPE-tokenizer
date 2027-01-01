@@ -32,7 +32,7 @@ For `eurollm-9b`, the PR’s status is gated. We used a separate authorized [Mod
 
 ### Extended roster
 
-The [58-row comparison](../reports/flores-plus/extended.md) adds three local profiles to the frozen 55. Each runs through the [ProfileAdapter](../benchmarks/g2_controls.py), which checks the manifest and loads the corresponding stage 1 and merge files with their hashes. The local measurements share the frozen pair order, normalization and article identifiers.
+The [58-row comparison](../reports/flores-plus/extended.md) adds the three profiles in [bake-off PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) to the frozen 55. We measured all three locally through the [ProfileAdapter](../benchmarks/g2_controls.py), which checks the manifest and loads the corresponding stage 1 and merge files with their hashes. The local measurements share the frozen pair order, normalization and article identifiers.
 
 | Local profile ID | Vocabulary | Change from the original 96,000 IDs |
 |---|---:|---|

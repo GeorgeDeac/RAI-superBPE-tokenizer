@@ -29,6 +29,8 @@ Before continuation the untouched checkpoint scored 1.6195 technical and 1.6933 
 
 ### Paired design
 
+In [Fast Vocabulary Transfer](https://aclanthology.org/2022.emnlp-industry.41/), Gee et al. (2022) copy embeddings for shared tokens and average the embeddings of the source pieces for new tokens. The Rai-150M implementation checks the bytes of each token and handles partial UTF-8 sequences explicitly.
+
 * Each run started from the local [Rai-150M-Base](https://huggingface.co/rai-llm/rai-150m-base/tree/9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a) checkpoint, a 12-layer Qwen3 with 239,890,432 parameters and tied embeddings. No additional pretraining checkpoint, adapters or frozen layers were used.
 * All four arms used **96,519 physical vocabulary rows**, 240,421,888 parameters and 245,760 padded positions per seed. The dense projection computed every row. Inactive logits were masked before cross-entropy, leaving 96,000, 96,007, 96,512 and 96,519 active rows respectively. This matches the main tensor shapes and update count. It does not imply identical wall time or kernel-level FLOPs.
 * RAI BPE used the checkpoint tokenizer. RAI BPE +7 added seven single-word tokens. Both SuperBPE runs started with the literal, unaligned SuperBPE B Unicode tokenizer `quota-both-B-unicode`. The transfer matched 72,278 rows by exact bytes, including all 128 verified controls. It averaged original embeddings for 24,185 retokenized pieces and used original byte rows for 49 incomplete UTF-8 fragments. Every reconstructed byte sequence was verified. Each new row was initialized by averaging the term's embeddings in its own tokenizer family, RAI BPE or SuperBPE B Unicode. The output head remained tied.

@@ -17,6 +17,8 @@ The other candidates remain experimental. Equal size does not imply interchangea
 
 ## Where the rules came from
 
+[Wegmann et al. (2025)](https://aclanthology.org/2025.findings-acl.572/) study how tokenizer design affects sensitivity to language variation. Our [Romanian rewrite study](../reports/sensitivity/README.md) measures changes in token counts. The selection experiment below also tracks which individual merges survive a spelling edit.
+
 The [archived tail](../data/selection/pool-tail.tsv.gz) holds the final 16,000 numeric rows of a 32,000-rule training run. The first 16,000 rows match the packaged SuperBPE B rules byte for byte. The original source was `experiments/plus/evidence/pool/rules.tsv` at local research revision `0c5487d`. The [training code](../training/selection.py) checks the reassembled pool against its SHA-256. No access to that branch is required. The pool used the same 80,000-entry first stage and [65% Romanian mix](training-data.md) as the packaged model.
 
 We used the first 1,024 normalized characters of each of the same 8,192 training records used for the Unicode fit. The [evidence](../data/selection/evidence.json.gz) has one row per rule in pool order. It counts uses in clean text and uses that retain the original rule ID and character span after stripping Romanian diacritics or attempting one adjacent letter swap. It also stores two morphology flags as a sum and the number of letter-to-letter spaces. The [word candidates](../data/selection/words.json.gz) contain two first-stage IDs and the case-folded training frequency. These archives contain no document text.

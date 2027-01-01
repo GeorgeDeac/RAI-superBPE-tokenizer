@@ -145,6 +145,22 @@ def test_offline_explorer_and_rendered_figures():
             assert target.is_relative_to(ROOT) and target.exists(), (path, link)
 
 
+def test_readme_and_hub_credit_the_same_sources():
+    def credits(path):
+        body = (ROOT / path).read_text(encoding="utf-8").split("## Credits and references\n", 1)[1]
+        # The Hub links back to GitHub for reports and methods.
+        body = body.replace("https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/", "")
+        body = body.replace("https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/", "")
+        return re.findall(r"\]\(([^)]+)\)", body.split("\n## ", 1)[0])
+
+    readme = credits("README.md")
+    assert readme and readme == credits("deployment/huggingface/model-card.md")
+    bibliography = (ROOT / "docs/references.md").read_text(encoding="utf-8")
+    for url in readme:
+        if url.startswith("https://"):
+            assert f"]({url})" in bibliography, url
+
+
 def test_leaderboard_figures_are_embedded_in_topic_reports_and_both_cards():
     topics = {
         "reports/romanian-pairs/README.md": {"rewrites"},

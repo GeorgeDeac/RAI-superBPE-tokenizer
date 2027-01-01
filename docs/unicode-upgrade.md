@@ -18,6 +18,11 @@ point. It counts occurrences, including partial prefixes. An emoji sequence
 can span multiple complete tokens with zero fallback. Savings are measured
 against the same inputs encoded by the original tokenizer.
 
+In [TOFU](https://arxiv.org/abs/2612.35311), Liang et al. (2026) inspect which
+characters a tokenizer stores whole. The rates below depend on the input
+as well as the vocabulary. A single split character repeated a hundred
+times contributes partial tokens on every occurrence.
+
 | Extra IDs | Total IDs | Web fallback | Code | Math | 10% emoji edits | 100% emoji edits | All Unicode 16 emoji | Held-out tokens saved |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 96,512 | 0.0158% | 0.6662% | 1.4369% | 8.6115% | 42.9018% | 95.41% | 0 |

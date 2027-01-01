@@ -39,6 +39,16 @@ The main cost of reserving regional IDs is the Romanian compression forgone. At 
 
 All **2,072,440 encodings** reconstructed the exact input bytes. No extension lengthened an input. The [evaluation](../training/regional_eval.py) encodes each of 414,488 inputs independently in literal mode for every arm. It checks the decoded string, concatenated token bytes, reserved IDs, ID range and length against the base. FLORES uses the [locked archive](../data/parallel.json) after stripping sentence edges. The Romanian FLORES count for SuperBPE B Unicode is two tokens higher than the [normalized leaderboard](../reports/leaderboards/domains.csv) because literal mode preserves the original spelling. The CSV reports incomplete UTF-8 pieces, shorter documents and SHA-256 of compact JSON length vectors with a final LF. Savings are `100 × (base − candidate) / base` on token totals.
 
+## How the six languages share the vocabulary
+
+The [fitter](../training/regional_fit.py) encodes each article once with SuperBPE B Unicode. Each language ranks adjacent token pairs by how many of its articles contain them, then by total occurrences. A pair seen in ten articles outranks one repeated hundreds of times in just three. The fitter cycles through the six lists, taking the highest-ranked unused candidate on each turn.
+
+In [ByteSpan, Figure 5 and footnote 6](https://arxiv.org/pdf/2506.18639#page=7), Goriely et al. (2025) describe a similar round-robin allocation for spans discovered with a byte-level language model. [VoCap](https://aclanthology.org/2021.emnlp-main.257/), from Zheng et al. (2021), estimates a vocabulary size for each language. Our experiment gives each language the same opportunity to nominate a pair.
+
+A pair nominated by one language can still save tokens in several others. [Limisiewicz et al. (2023)](https://aclanthology.org/2023.findings-acl.350/) study how language-specific vocabulary and shared tokens affect different downstream tasks. We measure the savings for each language in the [FLORES comparison](#what-changed).
+
+The pair lists stay fixed throughout selection. [Purason et al. (2026)](https://aclanthology.org/2026.findings-eacl.341/) study a related way to extend an existing tokenizer by continuing BPE training and updating the candidates after each merge. In the [combined RAI tokenizer](training-data.md#regional-pair-training), the builder walks the saved list and skips pairs already covered by the 1,280 new Unicode rules. That changes the final language counts without changing the base fit.
+
 ## Data, licensing and exclusions
 
 Training excerpts come from Wikipedia contributors in the six editions of [Wikimedia's 2023-11-01 snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa). The dataset card lists CC BY-SA 3.0 and GFDL. See [Wikimedia's reuse terms](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content) for attribution and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) obligations on Wikipedia text. This repository stores pair IDs, aggregate evidence and hashes. The raw page data stays in the ignored cache. The [evaluation data notice](../THIRD_PARTY.md) covers the Romanian public sets and NLLB Team's FLORES-200 (CC BY-SA 4.0). The Romanian web split retains its source terms.

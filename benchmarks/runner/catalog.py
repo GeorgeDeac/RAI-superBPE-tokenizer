@@ -68,7 +68,7 @@ CATALOG = {
         Study(
             "Shared G2 bake-off",
             "reports/g2-bakeoff/README.md",
-            "Rank 57 tokenizers on 3,806 documents, including 54 registered entries and three local profiles. "
+            "Rank 57 tokenizers on 3,806 documents, including 54 original entries and three profiles measured locally. "
             "Audit spelling, whitespace, unknown IDs and partial UTF-8. Three other controls stay outside the ranking.",
             "`g2_harness`, `external`",
         ),
@@ -82,9 +82,9 @@ CATALOG = {
         Study(
             "G2 registry migration",
             "reports/g2-bakeoff/README.md#registered-replay",
-            "Compare the 56 entries registered in PR #6 across six spelling and case forms. "
-            "SuperBPE B Unicode + regional remains a local addition.",
-            "Manual [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) checkout",
+            "Compare six spelling and case forms for the 56 entries in the archived replay. "
+            "PR #6 later added SuperBPE B Unicode + regional as entry 57.",
+            "Manual [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) checkout at `6a4d408`",
         ),
         Study(
             "Coverage beyond Romanian",

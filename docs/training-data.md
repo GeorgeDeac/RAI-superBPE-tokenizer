@@ -98,9 +98,13 @@ These 512 entries make up **0.52% of the final vocabulary**. After accounting fo
 
 The excerpts come from [Wikimedia’s November 2023 Wikipedia snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa). The [regional data guide](regional.md#data-licensing-and-exclusions) gives per-language counts, licensing, exclusions and overlap checks. It also describes the Romanian-only comparison, which supplied no pairs to the default. The [source ranges](../reports/regional/sources.json) and vocabulary hashes let you check this stage separately from the training mixes.
 
+For the rationale behind rotating through language lists, see [how the six languages share the vocabulary](regional.md#how-the-six-languages-share-the-vocabulary) and the [related work on multilingual allocation](references.md#regional-vocabulary).
+
 ## Source datasets
 
 The table lists the five sources for the base fits. The [regional extension](#regional-pair-training) has its own Wikipedia snapshot and selection criteria.
+
+The [FineWeb2](https://arxiv.org/abs/2506.20920) and [HPLT v2](https://arxiv.org/abs/2503.10267) papers describe the two Romanian web sources. For the other three sources, see [Penedo et al. (2024)](https://arxiv.org/abs/2406.17557) on FineWeb-Edu, the [CodeParrot contributors’ dataset card](https://huggingface.co/datasets/codeparrot/codeparrot-clean) on Python deduplication and [Ben Allal et al. (2025)](https://arxiv.org/abs/2502.02737) on FineMath.
 
 | Dataset and card | Selection | Content and terms |
 |---|---|---|

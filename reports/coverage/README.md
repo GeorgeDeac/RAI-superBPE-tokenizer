@@ -12,7 +12,9 @@
 | Characters split across tokens | 2,414 | 2,214 | 685 | **344** |
 | Tokens saved over SuperBPE B | 0 | 0 | 1,729 | **5,309** |
 
-G2 helped identify the problem and serves as a regression check. The [expanded G2 leaderboard](../g2-bakeoff/table.md) ranks these three local profiles alongside 54 registered candidates and preserves the registry-only ranks. For a new model with a fixed budget of 96,000 rows, **SuperBPE B Reuse** reduces partial tokens without changing the token count.
+G2 helped identify the problem and serves as a regression check. The [expanded G2 leaderboard](../g2-bakeoff/table.md) ranks the three profiles in [PR #6](../g2-bakeoff/README.md#registered-replay) alongside the original 54 candidates and preserves the original ranks. For a new model with a fixed budget of 96,000 rows, **SuperBPE B Reuse** reduces partial tokens without changing the token count.
+
+[TOFU](https://arxiv.org/abs/2612.35311) examines which characters a vocabulary can represent whole. Our [byte coverage measurements](../../docs/references.md#unicode-and-byte-fallback) also account for how often a split occurs in the evaluation text.
 
 On the [wider evaluation](domains.md#per-input-checks), SuperBPE B Unicode + regional shortened **197,770 of 421,334 inputs** compared with SuperBPE B. No input became longer or gained partial tokens. The fallback rate rose on 4,072 inputs because the denominator shrank. The [48 emoji probes](domains.md#robustness-probes) produced 147 partial tokens, down from 450. Many non-Latin scripts still have high fallback.
 

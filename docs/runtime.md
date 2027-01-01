@@ -37,6 +37,8 @@ print(tok.decode(trusted.ids, skip_special_tokens=False))
 - **`"romanian"`** is the default. It runs the saved first-stage normalizer. RAI fits apply Unicode NFC and convert `ŞşŢţ` to `ȘșȚț` twice, preserving previous token sequences. For malformed inputs with many stacked cedillas, use `normalize(text)` first.
 - **`"literal"`** skips normalization. Decoding the complete content sequence preserves the UTF-8 bytes of the input string, including combining marks and legacy spellings. Use it for source code, archival text or other byte-sensitive data.
 
+[Unicode Standard §7.1](https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G25377) explains why legacy Romanian text can use cedillas in place of commas below. [NFC](https://www.unicode.org/reports/tr15/) alone leaves `ş` and `ș` distinct. The Romanian mapping is a separate step, which matters for languages such as Turkish that use `ş`.
+
 ```python
 from rai_superbpe import load
 
