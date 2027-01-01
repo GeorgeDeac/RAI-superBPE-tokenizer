@@ -1,6 +1,6 @@
 # Using SuperBPE
 
-The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B · 65% Romanian · digits + hyphens** (`quota-both-B`). See the [model index](model-index.md) for other available tokenizers. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
+The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B Unicode** (`quota-both-B-unicode`, 96,512 IDs). Use `load("quota-both-B")` for the earlier 96,000-ID fit. See the [model index](model-index.md) for other available tokenizers. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
 
 For `AutoTokenizer`, tensor batches, chat templates and generation, see the [Transformers integration](transformers.md). Both APIs share the same two-stage encoder.
 
@@ -24,8 +24,35 @@ print(tok.decode(trusted.ids, skip_special_tokens=False))
 
 - **Corpus and user payloads** use `raw_batch`. The package helper accepts both plain BPE and SuperBPE. Plain Tokenizers objects temporarily switch literal handling and should be owned by one concurrent caller. SuperBPE uses separate immutable encoders for each mode.
 - **Trusted templates** use `encode` or `encode_batch`. They recognize control spellings. Offsets refer to slices of the original Unicode text. Byte fragments can share a character span. Decode whole ID sequences to avoid replacement characters for partial UTF-8.
-- **Normalization** applies NFC followed by Romanian cedilla replacement. The saved first stage repeats the mapping twice. For malformed inputs with many stacked cedillas, call `normalize` before encoding. This mapping intentionally discards legacy spellings. Preserve the source if its original bytes matter. `tok.raw_batch(texts, normalized=True)` assumes prior normalization and skips that work.
 - **ID meanings** follow learned merge order by default. `load(aligned=True)` reads a saved permutation. For the 96k SuperBPE B tokenizer, 72,243 spellings have a counterpart in the released vocabulary, leaving 23,757 changed rows. Keep model weights, training labels and inference in one layout. Even shared spellings can occur in different contexts after re-segmentation.
+
+## Choosing normalization
+
+`load()`, `load_path()` and `SuperBPE(folder)` accept a `normalization` keyword. The choice applies to single strings, batches, streams and chat payloads. It leaves vocabulary IDs, merge rules and model files unchanged.
+
+- **`"romanian"`** is the default. It runs the saved first-stage normalizer. RAI fits apply Unicode NFC and convert `ŞşŢţ` to `ȘșȚț` twice, preserving previous token sequences. For malformed inputs with many stacked cedillas, use `normalize(text)` first.
+- **`"literal"`** skips normalization. Decoding the complete content sequence preserves the UTF-8 bytes of the input string, including combining marks and legacy spellings. Use it for source code, archival text or other byte-sensitive data.
+
+```python
+from rai_superbpe import load
+
+source = "Şi a\u0306 <|im_end|>"
+romanian = load()
+literal = load(normalization="literal")
+assert romanian.decode(romanian.raw_batch([source])[0]) == "Și ă <|im_end|>"
+assert literal.decode(literal.raw_batch([source])[0]) == source
+assert literal.encode(source).ids[-1] == 4
+assert min(literal.encode_batch([source], literal=True)[0].ids) >= 128
+```
+
+**Control recognition is independent.** The `literal=True` argument to `encode_batch` treats marker spellings as ordinary content in either mode. Use `raw_batch` for untrusted input. The separate `tok.raw_batch(texts, normalized=True)` shortcut skips normalization for corpora you have already prepared.
+
+The same modes apply to bundled single-stage BPEs. Named external tokenizers retain their own settings and reject a literal override. On the command line, put the option before the command. `compare` applies it to every tokenizer in the comparison.
+
+```sh
+rai-superbpe --normalization literal encode "Ştiri din Iaşi"
+rai-superbpe --path out/my-trained-fit --normalization literal compare "Ştiri din Iaşi"
+```
 
 ## Exact appends
 
@@ -61,7 +88,7 @@ stream.begin_message("assistant")
 print(stream.ids)
 ```
 
-Only the application inserts trusted controls. The message content remains literal, including strings split across input chunks. `end_message()` appends the turn delimiter. `control(marker)` is for explicitly trusted markers. The [Jinja template](../src/rai_superbpe/chat_template.jinja) documents the underlying convention. The tokenizer supplies formatting, while the model needs its own training to use it.
+Only the application inserts trusted controls. Message content follows the selected normalization mode. Control spellings inside it remain ordinary text, even when split across input chunks. `end_message()` appends the turn delimiter. `control(marker)` is for explicitly trusted markers. The [Jinja template](../src/rai_superbpe/chat_template.jinja) documents the underlying convention. The tokenizer supplies formatting, while the model needs its own training to use it.
 
 ## Acceleration
 

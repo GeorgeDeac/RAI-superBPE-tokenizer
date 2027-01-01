@@ -1,4 +1,5 @@
 """Verify the Transformers contract against both stages of the native engine."""
+import hashlib
 import json
 from pathlib import Path
 import pickle
@@ -184,15 +185,21 @@ def test_cli_export_and_standalone_reload(tok, tmp_path, monkeypatch):
 
 def test_hub_cache_pinned_revision(tmp_path):
     """Use HF's real offline repo-ID resolution without publishing anything."""
-    revision = "b" * 40
-    folder = tmp_path / "models--example--rai-superbpe" / "snapshots" / revision
-    tok = RAISuperBPETokenizer.from_rai(DEFAULT, aligned=True, model_max_length=256, padding_side="right")
+    folder = tmp_path / "models--example--rai-superbpe" / "snapshots" / "staging"
+    tok = RAISuperBPETokenizer.from_rai(DEFAULT, aligned=True, model_max_length=256, padding_side="right",
+                                       normalization="literal")
     files = tok.save_pretrained(folder)
     assert set(map(Path, files)) == set(folder.iterdir())
+    # Transformers caches Hub modules per revision independently of cache_dir.
+    # Give changed source a new revision so prior runs cannot supply stale code.
+    code = b"".join(p.read_bytes() for p in sorted(folder.glob("*.py")))
+    revision = hashlib.sha256(code).hexdigest()[:40]
+    folder.rename(folder.with_name(revision))
     for cls in (RAISuperBPETokenizer, AutoTokenizer):
         restored = cls.from_pretrained("example/rai-superbpe", cache_dir=tmp_path, revision=revision,
                                        trust_remote_code=cls is AutoTokenizer, local_files_only=True)
         assert restored.aligned and restored.model_max_length == 256 and restored.padding_side == "right"
+        assert restored.normalization == "literal"
         assert restored(CASES) == tok(CASES)
 
 
