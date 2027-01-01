@@ -439,7 +439,7 @@ At USD 1 per million input tokens, a million Romanian sentences like those in FL
 
 **X learned scored 2.6992 bits per byte** on the Romanian-only training run, versus 2.8034 for B Unicode. Lower loss means better prediction. These runs score every X field, use the same text and vary in sequence length and parameter count. Among the original 96k flat fits, SuperBPE A used the fewest tokens and SuperBPE C with 65% Romanian and standard splitting reached 2.7518 bits per byte.
 
-Across 16 distinct tokenizers with random embeddings, higher compression correlated with **higher early loss** (Spearman ρ = +0.837, permutation p = 0.000344). Each model saw the same text for 256 steps. Shorter sequences meant fewer prediction targets. Two seeds and a short run give limited evidence about a fully trained model. [Matched evaluation windows and statistical tests](reports/efficiency/README.md#compression-and-model-loss)
+Across the original 16 distinct tokenizers with random embeddings, higher compression correlated with **higher early loss** (Spearman ρ = +0.837, permutation p = 0.000344). Each model saw the same text for 256 steps. Shorter sequences meant fewer prediction targets. Two seeds and a short run give limited evidence about a fully trained model. [Matched evaluation windows and statistical tests](reports/efficiency/README.md#compression-and-model-loss)
 
 [![Compression against early loss for four BPE and twelve SuperBPE fits](reports/figures/compression-loss.svg)](reports/efficiency/README.md#compression-and-model-loss)
 

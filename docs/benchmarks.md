@@ -128,6 +128,8 @@ The three additional predictions change the work per step.
 
 ## Equal-byte language-model proxy
 
+The [joint loss chart](../reports/experiments.md#language-model-screen) includes the original 44 runs and eight additional B Unicode and B Reuse runs from the [coverage study](../reports/coverage/README.md). B Unicode uses 96,512 rows, so at width 256 it adds 131,072 tied parameters. All rows use the same training and evaluation windows.
+
 The archived runs used the first 4,096 eligible windows from the Romanian
 partition. All came from FineWeb-2. Of those source documents, 2,300 also
 trained the 65% tokenizer family and 4,096 trained the 70% family. See
