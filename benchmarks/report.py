@@ -156,7 +156,7 @@ def ranked_title(key, failures):
     return title + (" †" if failures else "")
 
 
-def romanian_summary(rows, parallel):
+def romanian_summary(rows, parallel, *, parallel_url="reports/parallel/README.md"):
     """Compare the default with released RAI BPE on the Romanian side of each study."""
     def result(title, reference, candidate, savings):
         point, low, high = savings
@@ -169,7 +169,7 @@ def romanian_summary(rows, parallel):
     for key, title, anchor in (("flores", "FLORES-200", "flores-200"), ("wmt", "WMT16 news", "wmt16-news")):
         corpus = parallel["corpora"][key]
         reference, candidate = (corpus["models"][k] for k in (RELEASE, DEFAULT))
-        results.append(result(f'[{corpus["n"]:,} {title} sentences](reports/parallel/README.md#{anchor})',
+        results.append(result(f'[{corpus["n"]:,} {title} sentences]({parallel_url}#{anchor})',
                               reference["ro"]["tokens"], candidate["ro"]["tokens"],
                               reference["default_vs_row"]["ro"]["saved"]))
     return table(["Romanian input", "RAI BPE 96k tokens", "B Unicode tokens", "Tokens saved", "95% interval"],
@@ -378,6 +378,12 @@ def render():
     parallel = read(REPORTS / "parallel/summary.json")
     for section, content in readme_tables(rows, parallel, snapshot["corpus"]).items():
         readme = replace_section(readme, section, content)
+    card = ROOT / "deployment/huggingface/model-card.md"
+    summary = romanian_summary(
+        rows, parallel,
+        parallel_url="https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/parallel/README.md",
+    )
+    hub_readme = replace_section(card.read_text(encoding="utf-8"), "romanian-summary", summary)
     context = read(REPORTS / "efficiency/statistics.json")["context"]
     readme = replace_section(readme, "context-results", efficiency_report.context_table(table, context, compact=True))
     directory = REPORTS / "linguistic"
@@ -387,7 +393,8 @@ def render():
             **parallel_report.outputs(parallel, REPORTS / "parallel", table),
             guide: training, REPORTS / "figures/training-mix.svg": training_data.chart(sources["mixes"]),
             ROOT / "docs/model-index.md": model_index(rows),
-            ROOT / "README.md": readme, REPORTS / "metrics.json": metrics, REPORTS / "index.html": page,
+            ROOT / "README.md": readme, card: hub_readme,
+            REPORTS / "metrics.json": metrics, REPORTS / "index.html": page,
             REPORTS / "comparison.md": extended(rows, snapshot["models"]), REPORTS / "experiments.md": experiments(),
             **{REPORTS / "figures" / (name+".svg"): svg for name, svg in figures(rows).items()}}
 
