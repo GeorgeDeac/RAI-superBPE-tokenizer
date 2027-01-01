@@ -156,6 +156,26 @@ def ranked_title(key, failures):
     return title + (" †" if failures else "")
 
 
+def romanian_summary(rows, parallel):
+    """Compare the default with released RAI BPE on the Romanian side of each study."""
+    def result(title, reference, candidate, savings):
+        point, low, high = savings
+        return [title, f"{reference:,}", f"{candidate:,}", f"**{point:.2f}%**", f"{low:.2f}–{high:.2f}%"]
+
+    doc = rows[RELEASE]["default_vs_row"]
+    n = parallel["layout"]["n"]
+    results = [result(f"[{n:,} Romanian documents](#romanian-documents)",
+                      rows[RELEASE]["tokens"], rows[DEFAULT]["tokens"], (doc["savings_pct"], *doc["ci95"]))]
+    for key, title, anchor in (("flores", "FLORES-200", "flores-200"), ("wmt", "WMT16 news", "wmt16-news")):
+        corpus = parallel["corpora"][key]
+        reference, candidate = (corpus["models"][k] for k in (RELEASE, DEFAULT))
+        results.append(result(f'[{corpus["n"]:,} {title} sentences](reports/parallel/README.md#{anchor})',
+                              reference["ro"]["tokens"], candidate["ro"]["tokens"],
+                              reference["default_vs_row"]["ro"]["saved"]))
+    return table(["Romanian input", "RAI BPE 96k tokens", "B Unicode tokens", "Tokens saved", "95% interval"],
+                 results)
+
+
 def readme_tables(rows, parallel, corpus):
     # The spacing study includes original lengths for nine extra references.
     # Keep CPU, linguistic and loss metrics confined to the runs that measured them.
@@ -186,6 +206,7 @@ def readme_tables(rows, parallel, corpus):
         translations.append([rank, title, *(f'{study[key][lang]["mean"][0]:.3f}'
                                             for study in (flores, news) for lang in ("ro", "en"))])
     return {
+        "romanian-summary": romanian_summary(rows, parallel),
         "highlights": table(header, [row for key, row in documents.items() if key in highlights], left=2),
         "documents": table(header, list(documents.values()), left=2),
         "translations": table(["Rank", "Tokenizer", "FLORES RO ↓", "FLORES EN", "WMT16 RO", "WMT16 EN"],

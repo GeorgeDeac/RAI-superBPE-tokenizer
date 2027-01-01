@@ -2,6 +2,8 @@
 
 [Liu et al. (2025), SuperBPE: Space Travel for Language Models](https://arxiv.org/abs/2503.13423) introduced the two-stage approach. The [RAI implementation](../README.md#how-superbpe-works) applies it to Romanian, with [rules for splitting words and learning phrases](training.md#how-the-second-stage-works). The [measurements](../README.md#romanian-leaderboard) come from this repository.
 
+[Vocabulary and streaming](#vocabulary-learning-and-streaming) · [Romanian data](#romanian-data-and-evaluation) · [Byte coverage](#unicode-and-byte-fallback) · [Paired tests](#paired-efficiency-and-context-tests) · [Model training](#the-small-language-model-experiment) · [Serving](#transformers-and-serving)
+
 ## Vocabulary learning and streaming
 
 | Reference | Connection to this repository |
@@ -17,19 +19,32 @@
 | Reference | Connection to this repository |
 |---|---|
 | Penedo et al. (2025). [FineWeb2](https://arxiv.org/abs/2506.20920) · Burchell et al. (2025). [HPLT v2](https://arxiv.org/abs/2503.10267) | Describe the two multilingual web corpora behind the Romanian partition. The [training data guide](training-data.md#source-datasets) records the configurations, filtering and measured shares. |
-| Unicode Consortium. [Unicode Normalization Forms, UAX #15](https://www.unicode.org/reports/tr15/) | Defines NFC. The [Romanian normalizer](../src/rai_superbpe/text.py) also maps legacy `ş` and `ţ` to `ș` and `ț` explicitly. |
+| Rotaru (2026). [Neurograf v1](https://arxiv.org/abs/2610.13134) | Describes the Romanian-first model family and its 80k byte-level BPE. The [Romanian leaderboard](../README.md#romanian-leaderboard) and [matched vocabulary experiment](../reports/parallel/vocabulary.md) include its tokenizer. |
+| Romanian AI Initiative. [G2 tokenizer bake-off, corpus v0](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7) | Supplies the five domains, normalization and word-counting rules for the [3,806-document comparison](../reports/g2-bakeoff/README.md). We added B Reuse and B Unicode locally to the 54 ready candidates. |
 | Barbu Mititelu and Irimia (2016). [Linguistic Data Retrievable from a Treebank](https://aclanthology.org/2016.clib-1.3/) | Describes the Romanian dependency treebank. We map [Romanian-RRT](https://universaldependencies.org/treebanks/ro_rrt/index.html) word pairs into token spans for the [window analysis](linguistic.md#dependencies-and-sliding-windows). |
-| Rust et al. (2021). [How Good is Your Tokenizer?](https://aclanthology.org/2021.acl-long.243/) | Studies language-specific tokenization in multilingual models. Our [G2 probe](../reports/linguistic/g2.md) counts tokens per whitespace-delimited word on four Romanian registers. |
+| Rust et al. (2021). [How Good is Your Tokenizer?](https://aclanthology.org/2021.acl-long.243/) | Studies language-specific tokenization in multilingual models. The earlier [24-paragraph G2 probe](../reports/linguistic/g2.md) uses whitespace words across four Romanian registers. Its word counts differ from the shared bake-off. |
 | Schmidt et al. (2024). [Tokenization Is More Than Compression](https://aclanthology.org/2024.emnlp-main.40/) | Tests whether shorter sequences predict better downstream results. Compare our [token counts](../README.md#romanian-leaderboard) with [held-out loss](../reports/experiments.md#language-model-screen) to see how the rankings differ. |
-| [FLORES-200](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) · [WMT16 translation task](https://www.statmt.org/wmt16/translation-task.html) | Provide the [aligned translations and news](parallel.md) used for the bilingual tests. |
+| NLLB Team et al. (2022). [No Language Left Behind](https://arxiv.org/abs/2207.04672) · [FLORES-200 dataset](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) | We use 2,009 Romanian–English sentence pairs for [translation lengths](../reports/parallel/README.md#flores-200) and 204 language and script sets for [byte coverage](../reports/coverage/domains.md). |
+| Bojar et al. (2016). [Findings of the 2016 Conference on Machine Translation](https://aclanthology.org/W16-2301/) · [WMT16 translation task](https://www.statmt.org/wmt16/translation-task.html) | The [news comparison](../reports/parallel/README.md#wmt16-news) uses 1,999 pairs from 93 articles. Each article stays together when we [resample](parallel.md#reading-the-estimates) the sentences. |
 | Petrov et al. (2023). [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425) · Ahia et al. (2023). [Do All Languages Cost the Same?](https://aclanthology.org/2023.emnlp-main.614/) | Motivate comparing translation lengths, character counts and input costs across languages. |
 | Koehn (2004). [Statistical Significance Tests for Machine Translation Evaluation](https://aclanthology.org/W04-3250/) | Background on paired bootstrap resampling. Our [compression intervals](evaluation.md#evidence-and-definitions) resample matched documents. The [loss comparison](benchmarks.md#equal-byte-language-model-proxy) resamples matched windows after averaging over seeds. |
 
-### Paired efficiency and context tests
+## Unicode and byte fallback
+
+- [UTF-8, RFC 3629 §3](https://www.rfc-editor.org/rfc/rfc3629#section-3) defines the byte sequences for Unicode code points. A token boundary can fall inside a multibyte character. Our [byte coverage checks](../reports/coverage/domains.md) count partial tokens and split characters separately.
+- [Unicode Normalization Forms, UAX #15](https://www.unicode.org/reports/tr15/) defines NFC. Mapping Romanian cedillas to comma-below letters is a separate choice in [RAI’s normalizer](../src/rai_superbpe/text.py). [Literal mode](runtime.md#choosing-normalization) skips both steps.
+- The [G2 metric implementation](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/blob/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7/bakeoff/metrics.py) checks for U+FFFD when decoding a token in isolation. Our [Romanian audit](../reports/coverage/g2.md#what-changed-on-normalised-text) cross-checked this against strict UTF-8 decoding. G2 gives each domain equal weight.
+- [B Reuse and B Unicode](training.md#rebuild-the-byte-coverage-profiles) are local extensions. Reuse moves a boundary between existing IDs. Unicode adds 512 merges selected from a character inventory and a sample of the original training data. G2 informed the design, so we also report [checks on other domains](../reports/coverage/domains.md).
+
+## Paired efficiency and context tests
 
 Alostad, H. and Almutairi, Y. (2026), [Evaluating LLM Tokenization Efficiency on Kuwaiti Dialect, MSA and Other Arabic Dialects](https://doi.org/10.3390/bdcc10100356), *Big Data and Cognitive Computing* 10(10), 356. [Full article](https://www.mdpi.com/2504-2289/10/10/356) · [Companion code](https://github.com/hanaalostad/KuwaitiTokenizationEval).
 
-Equation 7 and section 3.7 motivate the [spelling overhead and paired tests](../reports/efficiency/README.md#paired-tests). We adapt the reference condition to normalized Romanian and compare two spelling transformations. The paper compares classification macro-F1 across eight models. Our [prediction and generation experiment](../reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) instead varies the visible context of [Rai-150M-Base](https://huggingface.co/rai-llm/rai-150m-base/tree/9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a). Its released vocabulary stays fixed.
+We adapted the paper’s compression rate, fertility and token overhead measures to Romanian spelling. For each document we compare the normalized text with two versions, one without diacritics and one with legacy cedillas. [Definitions and results](../reports/efficiency/README.md#matched-documents) · [Per-tokenizer comparisons](../reports/efficiency/comparisons.md#spelling)
+
+- Demšar (2006), [Statistical Comparisons of Classifiers over Multiple Data Sets](https://www.jmlr.org/papers/v7/demsar06a.html), describes Friedman and Wilcoxon signed-rank tests for matched observations. Here the unit is a document. We report Kendall’s W, rank-biserial effects and Bonferroni-adjusted p-values. [Test families and tie handling](../reports/efficiency/README.md#paired-tests)
+- Dror et al. (2018), [The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing](https://aclanthology.org/P18-1128/), discuss the assumptions behind NLP significance tests. For [compression versus model loss](../reports/efficiency/README.md#compression-and-model-loss), we calculate Spearman’s ρ and permute scores only within matching training mixtures and splitting rules. [Implementation](../benchmarks/efficiency_stats.py)
+- The [Rai-150M-Base checkpoint](https://huggingface.co/rai-llm/rai-150m-base/tree/9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a) supplies the model and its original tokenizer for [prediction and greedy generation](../reports/efficiency/README.md#rai-150m-at-four-prompt-lengths). We vary the amount of visible context for the same continuation. A [separate comparison](../reports/efficiency/README.md#how-much-space-would-the-same-prompts-need) encodes those prompts with SuperBPE to measure input length.
 
 ## The small language-model experiment
 
@@ -38,3 +53,13 @@ The [four-layer decoder](../benchmarks/model.py) keeps the architecture fixed ac
 - **Attention.** Ainslie et al. (2023), [Grouped-query attention](https://aclanthology.org/2023.emnlp-main.298/), and Su et al. (2021), [RoFormer](https://arxiv.org/abs/2104.09864). Four query heads share two key/value heads, and rotary embeddings encode position.
 - **Normalization.** Zhang and Sennrich (2019), [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467), and Henry et al. (2020), [Query-Key Normalization for Transformers](https://aclanthology.org/2020.findings-emnlp.379/). This decoder applies RMSNorm to queries and keys within each head before the rotary transform.
 - **Feed-forward layers.** Shazeer (2020), [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202). Each decoder block uses the SwiGLU variant with a hidden width of 768.
+- **Shared embeddings.** Press and Wolf (2017), [Using the Output Embedding to Improve Language Models](https://arxiv.org/abs/1608.05859), describe weight tying. The decoder shares one matrix between input embeddings and output predictions, including the 512 additional rows for B Unicode.
+- **Optimization.** Loshchilov and Hutter (2019), [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101), describe AdamW. The [training runs](../benchmarks/proxy_model.py) use the same optimizer schedule across tokenizers.
+
+## Transformers and serving
+
+| Reference | What the integration does |
+|---|---|
+| Wolf et al. (2020). [Transformers](https://aclanthology.org/2020.emnlp-demos.6/) | The [fast adapter](native-fast.md) exposes both stages through `AutoTokenizer` with character offsets, word IDs and batch alignment. |
+| Kwon et al. (2023). [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180) | The [vLLM gateway](serving.md#launch-a-trained-checkpoint) passes token IDs to the engine. The engine manages the model’s KV cache. |
+| Zheng et al. (2023). [SGLang](https://arxiv.org/abs/2312.07104) | The [SGLang integration](serving.md#prefix-caching-and-token-identity) uses the same token IDs for prefix reuse. The [verification record](serving.md#what-we-verified) distinguishes tokenizer checks from GPU generation. |
