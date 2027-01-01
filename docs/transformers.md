@@ -64,6 +64,29 @@ assert tok.batch_decode(batch.input_ids, skip_special_tokens=True) == texts
 
 Tensor batches require equal lengths. Use padding for unequal examples. TensorFlow, JAX and MLX support covers eager tensor conversion and decoding. Training and generation tests use PyTorch.
 
+## Choosing normalization
+
+Both adapters accept `normalization="romanian"` or `normalization="literal"` in `from_rai()` and `from_pretrained()`. The [Romanian default](runtime.md#choosing-normalization) applies NFC and converts legacy cedillas to comma-below letters. Choose literal mode to preserve the original UTF-8 bytes. The setting also applies to batches, streams and text in chat messages. Both modes keep control spellings in user input as ordinary text.
+
+```python
+from rai_superbpe import RAISuperBPETokenizerFast
+
+source = "Şi a\u0306 <|im_end|>"
+tok = RAISuperBPETokenizerFast.from_rai(normalization="literal")
+encoded = tok(source, return_offsets_mapping=True)
+assert min(encoded.input_ids) >= 128
+assert tok.decode(encoded.input_ids) == source
+assert encoded.char_to_token(source.index("\u0306")) is not None
+tok.save_pretrained("out/literal")
+
+restored = RAISuperBPETokenizerFast.from_pretrained("out/literal")
+assert restored.normalization == "literal"
+romanian = RAISuperBPETokenizerFast.from_pretrained("out/literal", normalization="romanian")
+assert romanian.decode(romanian.encode(source)) == "Și ă <|im_end|>"
+```
+
+`save_pretrained()` records the mode in `tokenizer_config.json`. An explicit option at load time overrides the saved value. Older configurations without this field use Romanian normalization in the current adapter. For older Hub revisions, use the installed adapter to select literal mode. The Python code shipped with those revisions predates the option. Rebuild cached inputs if you change modes because the same source string can produce different tokens.
+
 ## Export and reload
 
 For a standalone directory with a README, license and notice, choose a **new destination**. These commands illustrate three independent exports.
@@ -71,7 +94,7 @@ For a standalone directory with a README, license and notice, choose a **new des
 ```sh
 rai-superbpe export-hf out/rai-superbpe --fast
 rai-superbpe --model quota-both-A --aligned export-hf out/aligned-a
-rai-superbpe --path out/my-trained-fit export-hf out/custom
+rai-superbpe --path out/my-trained-fit --normalization literal export-hf out/custom
 ```
 
 In Python, `tok.save_pretrained(directory)` writes the tokenizer files alone. Trainer uses the same method beside model weights. Existing model configuration is preserved. A tokenizer-only directory gets a minimal `config.json` so a pinned Hub snapshot can load offline.
