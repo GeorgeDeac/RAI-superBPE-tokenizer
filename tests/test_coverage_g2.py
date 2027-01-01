@@ -8,6 +8,7 @@ import pytest
 
 from benchmarks import coverage_g2 as g2
 from benchmarks.common import ROOT, read, sha
+from benchmarks.g2_audit import PROFILES, local_name
 from rai_superbpe import DEFAULT, MODELS
 
 
@@ -62,24 +63,31 @@ def test_provenance_and_independent_registry_replay(evidence):
     assert DEFAULT == g2.B
     assert set(results["models"]) == set(g2.SIZES)
     prior = ROOT / "reports" / "g2-bakeoff"
-    audit = read(prior / "audit.json")["models"]
+    check = read(prior / "audit.json")
+    audit = check["models"] | check["local_profiles"]
     with (prior / "summary.csv").open(encoding="utf-8", newline="") as stream:
         ready = {row["tokenizer"]: row for row in csv.DictReader(stream)}
-    assert len(ready) == 54
+    assert len(ready) == 56
+    ids = {**g2.REGISTERED, **{key: name for name, key in PROFILES.items()}}
     for key, model in results["models"].items():
         assert model["vocab"] == g2.SIZES[key]
         assert model["registry_id"] == g2.REGISTERED.get(key)
         for file, digest in model["sha256"].items():
             assert sha(MODELS / key / file) == digest
-        if key in g2.REGISTERED:
-            name = model["registry_id"]
-            assert model["document_counts_sha256"] == audit[name]["document_counts_sha256"]
-            assert model["normalised"]["splits"] == audit[name]["split_characters"]
-            assert model["normalised"]["macro_fallback_pct"][0] == float(ready[name]["macro_fallback_pct"])
-            for v in g2.VARIANTS:
-                assert model[v]["tokens"] == int(ready[name][v])
-        else:
-            assert model["registry_id"] is None
+        name = ids[key]
+        assert ready[name]["source"] == ("registry" if key in g2.REGISTERED else "local")
+        assert int(ready[name]["vocab"]) == model["vocab"]
+        assert model["document_counts_sha256"] == audit[name]["document_counts_sha256"]
+        assert model["normalised"]["splits"] == audit[name]["split_characters"]
+        assert model["normalised"]["ro_splits"] == audit[name]["split_romanian_diacritics"]
+        for v in g2.VARIANTS:
+            assert model[v]["tokens"] == int(ready[name][v])
+        for avg in ("macro", "pooled"):
+            assert float(ready[name][avg + "_fr"]) == pytest.approx(model["normalised"][avg + "_fr"][0], abs=6e-8)
+            for v, column, metric in (("normalised", "fallback", "fallback"), ("original", "original_fallback", "fallback"),
+                                      ("stripped", "to_stripped", "overhead"), ("cedilla", "to_cedilla", "overhead")):
+                values = [float(ready[name][f"{avg}_{column}_pct{s}"]) for s in ("", "_lo95", "_hi95")]
+                assert values == pytest.approx(model[v][f"{avg}_{metric}_pct"], abs=1.1e-8)
 
 
 def test_domain_counts_reproduce_every_headline_rate(evidence):
@@ -127,6 +135,10 @@ def test_no_document_regression_on_any_spelling(evidence):
 def test_paired_contrasts_and_chart(evidence):
     results, rows = evidence
     replay = read(ROOT / "reports" / "g2-bakeoff" / "paired.json")
+    comparisons = [{"model": local_name(p["candidate"]), "reference": local_name(p["reference"]),
+                    **{k: v for k, v in p.items() if k not in ("candidate", "reference")}}
+                   for p in replay["comparisons"]]
+    assert len(comparisons) == 6 and all(p in comparisons for p in results["paired"])
     assert len({(p["model"], p["reference"]) for p in results["paired"]}) == 6
     for pair in results["paired"]:
         a, b = [results["models"][k]["normalised"] for k in (pair["model"], pair["reference"])]

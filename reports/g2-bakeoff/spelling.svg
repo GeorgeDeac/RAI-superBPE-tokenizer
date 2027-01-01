@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="775" viewBox="0 0 1040 775" role="img" aria-labelledby="name description">
+<title id="name">How spelling changes token counts</title><desc id="description">Mean token overhead after removing Romanian diacritics or substituting legacy cedillas.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="775" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI    /    G2     •     CORPUS v0</text>
+<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">3,806 documents     /     5 equally weighted domains</text>
+<text x="32" y="84" text-anchor="start" font-size="34" font-weight="700" fill="#162f43">How spelling changes token counts</text>
+<text x="32" y="119" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">The same documents were encoded three ways. Positive values mean more tokens than on normalised text.</text>
+<rect x="18" y="140" width="1004.00" height="540" rx="10" fill="#ffffff"/>
+<text x="32" y="174" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Tokenizer</text>
+<text x="846" y="174" text-anchor="end" font-size="16" font-weight="700" fill="#087462">No diacritics</text>
+<text x="997" y="174" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">Cedillas</text>
+<rect x="19" y="227" width="1002.00" height="41" rx="3" fill="#e5f4f0"/>
+<rect x="19" y="268" width="1002.00" height="41" rx="3" fill="#e5f4f0"/>
+<text x="340" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">-5%</text>
+<rect x="340" y="184" width="1.00" height="494" rx="0" fill="#d3dfe7"/>
+<text x="430" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">0%</text>
+<rect x="430" y="184" width="1.00" height="494" rx="0" fill="#4b6477"/>
+<text x="520" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">+5%</text>
+<rect x="520" y="184" width="1.00" height="494" rx="0" fill="#d3dfe7"/>
+<text x="610" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">+10%</text>
+<rect x="610" y="184" width="1.00" height="494" rx="0" fill="#d3dfe7"/>
+<text x="700" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">+15%</text>
+<rect x="700" y="184" width="1.00" height="494" rx="0" fill="#d3dfe7"/>
+<text x="32" y="212" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">SuperBPE A</text>
+<rect x="430" y="196" width="19.60" height="8" rx="2" fill="#087462"/>
+<text x="846" y="212" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+1.089%</text>
+<circle cx="430" cy="212" r="3" fill="#3466af"/>
+<text x="997" y="212" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="253" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">SuperBPE B Unicode*</text>
+<rect x="430" y="237" width="17.75" height="8" rx="2" fill="#087462"/>
+<text x="846" y="253" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.986%</text>
+<circle cx="430" cy="253" r="3" fill="#3466af"/>
+<text x="997" y="253" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="294" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">SuperBPE B Reuse*</text>
+<rect x="430" y="278" width="17.74" height="8" rx="2" fill="#087462"/>
+<text x="846" y="294" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.986%</text>
+<circle cx="430" cy="294" r="3" fill="#3466af"/>
+<text x="997" y="294" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="335" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">SuperBPE B · default</text>
+<rect x="430" y="319" width="17.74" height="8" rx="2" fill="#087462"/>
+<text x="846" y="335" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.986%</text>
+<circle cx="430" cy="335" r="3" fill="#3466af"/>
+<text x="997" y="335" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="376" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">SuperBPE C</text>
+<rect x="430" y="360" width="16.29" height="8" rx="2" fill="#087462"/>
+<text x="846" y="376" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.905%</text>
+<circle cx="430" cy="376" r="3" fill="#3466af"/>
+<text x="997" y="376" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="417" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">RAI BPE 128k</text>
+<rect x="430" y="401" width="4.25" height="8" rx="2" fill="#087462"/>
+<text x="846" y="417" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.236%</text>
+<circle cx="430" cy="417" r="3" fill="#3466af"/>
+<text x="997" y="417" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="458" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">ROEN 96k</text>
+<rect x="430" y="442" width="1.95" height="8" rx="2" fill="#087462"/>
+<text x="846" y="458" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.108%</text>
+<circle cx="430" cy="458" r="3" fill="#3466af"/>
+<text x="997" y="458" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="499" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">ROEN Code Math 96k</text>
+<rect x="429.47" y="483" width="0.53" height="8" rx="2" fill="#087462"/>
+<text x="846" y="499" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−0.030%</text>
+<circle cx="430" cy="499" r="3" fill="#3466af"/>
+<text x="997" y="499" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="540" text-anchor="start" font-size="17" font-weight="700" fill="#162f43">RAI BPE 96k</text>
+<rect x="430" y="524" width="5.37" height="8" rx="2" fill="#087462"/>
+<text x="846" y="540" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.298%</text>
+<circle cx="430" cy="540" r="3" fill="#3466af"/>
+<text x="997" y="540" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0%</text>
+<text x="32" y="581" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">Neurograf 80k</text>
+<rect x="430" y="565" width="13.14" height="8" rx="2" fill="#087462"/>
+<text x="846" y="581" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+0.730%</text>
+<rect x="430" y="577" width="245.01" height="8" rx="2" fill="#3466af"/>
+<text x="997" y="581" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+13.611%</text>
+<text x="32" y="622" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">Gemma 2</text>
+<rect x="375.04" y="606" width="54.96" height="8" rx="2" fill="#087462"/>
+<text x="846" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−3.053%</text>
+<rect x="430" y="618" width="8.73" height="8" rx="2" fill="#3466af"/>
+<text x="997" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+0.485%</text>
+<text x="32" y="663" text-anchor="start" font-size="17" font-weight="450" fill="#162f43">Qwen 3</text>
+<rect x="304.03" y="647" width="125.97" height="8" rx="2" fill="#087462"/>
+<text x="846" y="663" text-anchor="end" font-size="17" font-weight="650" fill="#087462">−6.998%</text>
+<rect x="424.14" y="659" width="5.86" height="8" rx="2" fill="#3466af"/>
+<text x="997" y="663" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">−0.326%</text>
+<text x="32" y="714" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">* Local profiles. All five SuperBPE configurations shown use 65% Romanian and split digits and hyphens.</text>
+<text x="32" y="745" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">A shorter sequence after removing diacritics can still lose meaning. This test measures length only.</text>
+</svg>

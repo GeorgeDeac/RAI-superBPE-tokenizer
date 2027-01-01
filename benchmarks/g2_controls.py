@@ -1,14 +1,83 @@
-"""Separate controls for interpreting the official G2 fallback numbers."""
+"""Run local SuperBPE profiles, external controls or the G2 spacing experiment."""
 import argparse
 from collections import Counter
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, EXTERNAL, load, raw_batch
+from rai_superbpe import DEFAULT, EXTERNAL, MODELS, load, raw_batch
 
 from .common import ROOT, sha, write
-from .g2_audit import DEFAULT_B, MANIFEST, RELEASE, local_name
+from .coverage_g2 import SIZES
+from .g2_audit import DEFAULT_B, MANIFEST, PROFILES, REGISTRY, RELEASE, local_name
 
 LOCAL = ("llama-3-8b", "gemma-3-4b-pt", "eurollm-9b")
+
+
+class ProfileAdapter:
+    """G2 custom adapter with the full coverage rules and literal document encoding."""
+
+    def __init__(self, key, manifest_sha256):
+        from bakeoff.adapters import _unk_ids
+
+        if key not in PROFILES.values() or sha(MODELS / key / "manifest.json") != manifest_sha256:
+            raise ValueError(f"Unknown or changed coverage profile {key}")
+        self.tok = load(key)
+        self.tok.encode_special_tokens = True
+        self.vocab_size = self.tok.get_vocab_size()
+        self.unk_ids = _unk_ids(self.tok.base)
+        self.provenance = {"files": {"manifest.json": manifest_sha256}}
+
+    def encode(self, text):
+        return self.tok.encode(text, add_special_tokens=False).ids
+
+    def decode(self, ids):
+        return self.tok.decode(ids, skip_special_tokens=False)
+
+    def special_tokens(self):
+        return [t.content for t in self.tok.base.get_added_tokens_decoder().values() if t.special]
+
+
+def profile_entries():
+    return [{"name": name, "kind": "custom", "entrypoint": "benchmarks.g2_controls:ProfileAdapter",
+             "status": "ready", "group": "ro-native", "licence": "apache-2.0", "vocab_size": SIZES[key],
+             "options": {"key": key, "manifest_sha256": sha(MODELS / key / "manifest.json")}}
+            for name, key in PROFILES.items()]
+
+
+def combined_report(results, directory):
+    """Rebuild the upstream tables in a separate directory, with two extra rows."""
+    import shutil
+
+    import yaml
+    from bakeoff import report
+    from bakeoff.registry import DEFAULT_PATH, load_registry
+    from bakeoff.run import load_gz
+
+    profiles = directory / "profiles"
+    corpus = results / "corpus.json.gz"
+    data = load_gz(corpus)
+    if (sha(DEFAULT_PATH) != REGISTRY or data["corpus"] != MANIFEST
+            or load_gz(profiles / "corpus.json.gz") != data):
+        raise ValueError("Both runs must use the pinned G2 corpus in the same order")
+    destination = directory / "combined"
+    if destination.resolve() == results.resolve():
+        raise ValueError("Do not overwrite the registered run")
+    registry = directory / "combined.yaml"
+    spec = yaml.safe_load(DEFAULT_PATH.read_bytes())
+    spec["tokenizers"].extend(profile_entries())
+    registry.write_text(yaml.safe_dump(spec, allow_unicode=True), encoding="utf-8")
+    destination.mkdir(exist_ok=True)
+    shutil.copyfile(corpus, destination / corpus.name)
+    for entry in load_registry(registry).select():
+        name = entry["name"]
+        source = (profiles if name in PROFILES else results) / name
+        folder = destination / name
+        folder.mkdir(exist_ok=True)
+        for file in ("counts.json.gz", "speed.json", "flores.json.gz"):
+            if (source / file).is_file():
+                shutil.copyfile(source / file, folder / file)
+            elif file == "counts.json.gz" or (folder / file).exists():
+                raise ValueError(f"{name} missing {file} in source run")
+    return report.build(destination, registry)
 
 
 def extra_registry(directory, dest):
@@ -65,7 +134,8 @@ def spaces():
     b = load(DEFAULT)
     rows = {}
     for name, tok in [(RELEASE, load(local_name(RELEASE))), ("matched-bpe-96k", load(b.manifest["parent"])),
-                      ("stage1-80k", b.base), (DEFAULT_B, b)]:
+                      ("stage1-80k", b.base), (DEFAULT_B, b),
+                      *((name, load(key)) for name, key in PROFILES.items())]:
         rows[name] = {"normalised": measure(tok, norm, bs), "space": measure(tok, replaced, bs)}
         print(name, rows[name]["normalised"]["fallback_macro_pct"], rows[name]["space"]["fallback_macro_pct"],
               flush=True)
@@ -76,8 +146,25 @@ def spaces():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "out/g2")
-    parser.add_argument("--external-dir", type=Path, help="Run separate local JSON controls instead of the space test")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--external-dir", type=Path, help="Run the three separate local JSON controls")
+    group.add_argument("--profiles", action="store_true", help="Run Reuse and Unicode through the pinned G2 harness")
+    group.add_argument("--combine", type=Path, help="Build the full G2 report from a registered run and --profiles")
     args = parser.parse_args()
+    if args.combine:
+        raise SystemExit(combined_report(args.combine, args.output))
+    if args.profiles:
+        import yaml
+        from bakeoff.metrics import corpus_key
+        from bakeoff.registry import DEFAULT_PATH
+        from bakeoff.run import run
+
+        if corpus_key() != MANIFEST or sha(DEFAULT_PATH) != REGISTRY:
+            raise ValueError("Expected G2 corpus v0 and pinned registry")
+        registry = args.output / "profiles.yaml"
+        registry.parent.mkdir(parents=True, exist_ok=True)
+        registry.write_text(yaml.safe_dump({"version": 1, "tokenizers": profile_entries()}), encoding="utf-8")
+        raise SystemExit(run(registry_path=registry, results=args.output / "profiles", force=True, jobs=2))
     if args.external_dir:
         from bakeoff.run import run
         registry = args.output / "local.yaml"

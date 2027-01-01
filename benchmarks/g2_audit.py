@@ -1,4 +1,4 @@
-"""Replay the pinned RAI G2 adapter against our local release on every normalised document."""
+"""Audit registered IDs against G2 and local profiles against portable single-text encoding."""
 import argparse
 import hashlib
 import json
@@ -10,18 +10,23 @@ from pathlib import Path
 from rai_superbpe import MODELS, load, raw_batch
 from rai_superbpe.runtime import _byte_map
 
+from . import coverage_g2
 from .common import ROOT, sha, write
+from .coverage_g2 import MANIFEST, REGISTRY
 
-MANIFEST = "cf655fd4830dabd4e4cd78247cc2417f6e5eb64cfd85058765be5bb12f6d7997"
-REGISTRY = "4871dd6466e003404d6f004f538e808ccf1a050314f2169579ee9e4211e5bfb4"
-DEFAULT_B = "rai-superbpe-ro65-dh-b"
-RELEASE = "rai-bpe-96k"
+DEFAULT_B = coverage_g2.REGISTERED[coverage_g2.B]
+RELEASE = coverage_g2.REGISTERED[coverage_g2.RELEASE]
+REUSE = f"local-{DEFAULT_B}-reuse"
+UNICODE = f"local-{DEFAULT_B}-unicode"
+PROFILES = {REUSE: coverage_g2.REUSE, UNICODE: coverage_g2.UNICODE}
 ROMANIAN = frozenset("ăâîșțĂÂÎȘȚ")
 
 
 def local_name(name):
+    if name in PROFILES:
+        return PROFILES[name]
     if name == RELEASE:
-        return "ro70-baseline"
+        return coverage_g2.RELEASE
     mix, rules, stage = name.removeprefix("rai-superbpe-").split("-")
     return "-".join(({"ro65": "quota", "ro70": "ro70"}[mix],
                      {"dh": "both", "std": "baseline"}[rules], stage.upper()))
@@ -60,10 +65,21 @@ def inspect_bytes(text, chunks):
     return Counter(data[i:i + 4].decode("utf-8", errors="ignore")[0] for i in starts)
 
 
-def audit(entry, texts):
-    name = entry["name"]
+def audit(name, texts, entry=None):
     key = local_name(name)
-    tok, official = load(key), reference(entry, MODELS / key)
+    tok = load(key)
+    if name in PROFILES:
+        portable = load(key, backend="portable")
+        portable.encode_special_tokens = True
+
+        def encode(text):
+            return portable.encode(text).ids
+
+        def decode(ids):
+            return portable.decode(ids, skip_special_tokens=False)
+    else:
+        adapter = reference(entry, MODELS / key)
+        encode, decode = adapter.encode, adapter.decode
     alphabet = _byte_map()
     pieces, flags = {}, {}
     splits = Counter()
@@ -72,7 +88,7 @@ def audit(entry, texts):
     for start in range(0, len(texts), 32):
         batch = texts[start:start + 32]
         for i, (text, ids) in enumerate(zip(batch, raw_batch(tok, batch), strict=True), start):
-            if ids != official.encode(text) or tok.decode(ids, skip_special_tokens=False) != text:
+            if ids != encode(text) or tok.decode(ids, skip_special_tokens=False) != text:
                 raise ValueError(f"{name} document {i}: ID or decoding mismatch")
             for idx in set(ids).difference(pieces):
                 piece = pieces[idx] = bytes(map(alphabet.__getitem__, tok.id_to_token(idx)))
@@ -81,7 +97,7 @@ def audit(entry, texts):
                     flags[idx] = False
                 except UnicodeDecodeError:
                     flags[idx] = True
-                if flags[idx] != ("\ufffd" in official.decode([idx])):
+                if flags[idx] != ("\ufffd" in decode([idx])):
                     raise ValueError(f"{name} token {idx}: strict UTF-8 disagrees with G2")
             splits.update(inspect_bytes(text, list(map(pieces.__getitem__, ids))))
             count = sum(map(flags.__getitem__, ids))
@@ -110,11 +126,14 @@ def main():
         raise ValueError("A literal replacement character could bias the fallback count")
     results = {"corpus": MANIFEST, "registry": REGISTRY, "documents": len(texts),
                "romanian_diacritics": sum(sum(c in ROMANIAN for c in t) for t in texts),
-               "models": {}}
+               "models": {}, "local_profiles": {}}
     reg = load_registry()
     names = [e["name"] for e in reg.select() if e["name"].startswith("rai-superbpe-")]
     for name in dict.fromkeys([DEFAULT_B, RELEASE, *names]):
-        row = results["models"][name] = audit(reg.get(name), texts)
+        row = results["models"][name] = audit(name, texts, reg.get(name))
+        print(name, row, flush=True)
+    for name in PROFILES:
+        row = results["local_profiles"][name] = audit(name, texts)
         print(name, row, flush=True)
     write(args.output, results)
 

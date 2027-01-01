@@ -12,7 +12,7 @@ For an existing model, use its exact tokenizer. For a new 96,000-row model **B R
 | Characters split across tokens | 2,414 | 2,214 | **685** |
 | Extra tokens saved over B | 0 | 0 | **1,729** |
 
-G2 helped identify the problem. The [rules](../../training/fit_coverage.py) use the frozen vocabulary, a Unicode character inventory and a prefix of the training mix. G2 is a targeted regression check. The two profiles are local comparisons outside the 54 registered candidates.
+G2 helped identify the problem. The [rules](../../training/fit_coverage.py) use the frozen vocabulary, a Unicode character inventory and a prefix of the training mix. G2 is a targeted regression check. The [expanded G2 leaderboard](../g2-bakeoff/table.md) ranks these two local profiles alongside all 54 registered candidates and preserves the registry-only ranks.
 
 On the [wider evaluation](domains.md#per-input-checks), no input became longer or gained partial tokens. Reuse kept the length of all 421,334 inputs. Unicode shortened 101,515. The emoji probes were unchanged. Many non-Latin scripts still have high fallback. In a separate 1,000-document Romanian Wikipedia check, B and Reuse each used 674,692 tokens, versus 673,798 for Unicode. All three decoded the normalized documents exactly.
 

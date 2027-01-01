@@ -169,12 +169,14 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 
 A byte tokenizer can split a character like `Č` across tokens. The full sequence decodes correctly, but either fragment alone produces a replacement character. G2 counts the percentage of these partial tokens in each domain, then averages the five rates equally.
 
-| Tokenizer | Vocabulary | Mean fallback ↓ | Split characters ↓ | Total tokens ↓ |
-|---|---:|---:|---:|---:|
-| SuperBPE B Unicode | 96,512 | **0.0411%** | **685** | **2,568,982** |
-| SuperBPE B Reuse | 96,000 | 0.1041% | 2,214 | 2,570,711 |
-| SuperBPE B (default) | 96,000 | 0.1168% | 2,414 | 2,570,711 |
-| RAI BPE 96k | 96,000 | 0.2052% | 4,650 | 3,059,690 |
+The [56-candidate comparison](reports/g2-bakeoff/table.md) includes the 54 entries in the G2 registry and two profiles we evaluated locally with the same harness. The ranks below cover all 56. Fertility measures tokens per word, with each domain weighted equally.
+
+| Tokenizer | Vocabulary | Mean fallback ↓ | Fallback rank | Fertility rank | Split characters ↓ | Total tokens ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| SuperBPE B Unicode · local | 96,512 | **0.0411%** | 10 | 4 | **685** | **2,568,982** |
+| SuperBPE B Reuse · local | 96,000 | 0.1041% | 18 | 5 (tie) | 2,214 | 2,570,711 |
+| SuperBPE B (default) | 96,000 | 0.1168% | 21 | 5 (tie) | 2,414 | 2,570,711 |
+| RAI BPE 96k | 96,000 | 0.2052% | 32 | 26 | 4,650 | 3,059,690 |
 
 **Which should I use?** Keep the exact tokenizer for an existing checkpoint. For new training with a fixed 96,000-row vocabulary, **Reuse** moves a byte boundary between two existing tokens. For example, it encodes ` ■` as a space and a whole square. It can change the input sequence even when its length stays the same.
 
@@ -184,7 +186,9 @@ The **64.8%** reduction refers to the rate of partial tokens. The total sequence
 
 [![G2 byte fallback by domain with paired measurements for the two new profiles, B and RAI BPE](reports/coverage/g2.svg)](reports/coverage/g2.md)
 
-All three B configurations decoded all 3,806 normalized documents exactly and kept every one of the 540,020 Romanian diacritics intact. Reuse and Unicode are local comparisons on the same corpus. The [54 registered entries](reports/g2-bakeoff/table.md) retain their original ranking. [Spelling overhead and confidence intervals](reports/coverage/g2.md) · [Why spacing matters](reports/g2-bakeoff/README.md)
+All three B configurations decoded all 3,806 normalized documents exactly and kept every one of the 540,020 Romanian diacritics intact. B Unicode had the lowest fallback rate among the 14 RAI SuperBPE configurations. Nine candidates had lower rates overall, including three that lost text on decoding.
+
+[Full leaderboard chart](reports/g2-bakeoff/leaderboard.svg) · [Fertility and spelling overhead](reports/g2-bakeoff/table.md#fertility-and-spelling) · [Spacing experiment](reports/g2-bakeoff/README.md#why-spacing-matters) · [Paired confidence intervals](reports/coverage/g2.md#paired-comparisons)
 
 Across **409,836 sentences in 204 FLORES language and script sets**, neither option increased any sentence’s token count. Unicode also saved 649 tokens across 2,250 held-out web, English, code and mathematics documents. The size of the fallback improvement varies by script and domain.
 

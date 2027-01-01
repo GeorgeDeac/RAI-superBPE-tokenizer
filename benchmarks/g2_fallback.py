@@ -5,14 +5,13 @@ import hashlib
 import struct
 from pathlib import Path
 
-import numpy as np
-
 from rai_superbpe import EXTERNAL
 
 from .common import ROOT, read, sha, write
-from .figures import BLUE, INK, MUTED, PINE, Chart
-from .g2_audit import DEFAULT_B, MANIFEST, REGISTRY, RELEASE
-from .g2_controls import LOCAL
+from .coverage_g2 import paired
+from .g2_audit import DEFAULT_B, MANIFEST, PROFILES, REGISTRY, RELEASE, REUSE, UNICODE
+from .g2_controls import LOCAL, profile_entries
+from .g2_figures import FOCUS, figure, leaderboard, spelling
 
 
 def vectors(counts):
@@ -69,29 +68,37 @@ def summarise(name, counts, bs, profile):
 
 
 def paired_results(bs, rows):
-    """Keep the same document draws for both tokenizers and both sides of each ratio."""
-    def fallback(data):
-        a = bs.sums(data["partial_normalised"])
-        b = bs.sums(data["normalised"])
-        point = np.mean([a.point[d] / b.point[d] for d in bs.domains])
-        resampled = np.mean([a.replicates[d] / b.replicates[d] for d in bs.domains], axis=0)
-        return point, resampled
-
-    def interval(point, trials):
-        return [round(float(x), 8) for x in (point, *np.percentile(trials, [2.5, 97.5]))]
-
-    a, b = rows[DEFAULT_B], rows[RELEASE]
-    x, xr = fallback(a)
-    y, yr = fallback(b)
-    savings = bs.paired(a["normalised"], b["normalised"]).map(lambda z: -100 * z)
+    """Use the same stratified draws as the standalone coverage study for all six pairs."""
+    samples = {key: {"tokens": data["normalised"], "partial": data["partial_normalised"]}
+               for key, data in rows.items()}
+    comparisons = []
+    for candidate, reference in [(DEFAULT_B, RELEASE), (REUSE, DEFAULT_B), (UNICODE, DEFAULT_B),
+                                 (UNICODE, REUSE), (REUSE, RELEASE), (UNICODE, RELEASE)]:
+        rates = paired(bs, samples[candidate], samples[reference])
+        comparisons.append({"candidate": candidate, "reference": reference, **rates})
+    # Preserve the original top-level fields for readers of the two-model report.
+    first = comparisons[0]
     return {
         "candidate": DEFAULT_B, "reference": RELEASE,
         "estimates": "[value, lower 95%, upper 95%], paired bootstrap over documents within domains",
-        "macro_fallback_delta_pp": interval(100 * (x - y), 100 * (xr - yr)),
-        "macro_fallback_reduction_pct": interval(100 * (1 - x / y), 100 * (1 - xr / yr)),
-        "macro_token_savings_pct": savings.macro.as_list(8),
-        "pooled_token_savings_pct": savings.micro.as_list(8),
+        "macro_fallback_delta_pp": first["macro_fallback_delta_pp"],
+        "macro_fallback_reduction_pct": first["macro_fallback_reduction_pct"],
+        "macro_token_savings_pct": first["macro_savings_pct"],
+        "pooled_token_savings_pct": first["pooled_savings_pct"],
+        "comparisons": comparisons,
     }
+
+
+def rank_rows(rows):
+    """Keep both rankings. Equal measurements share the best position in their tie."""
+    registered = [r for r in rows if r["tokenizer"] not in PROFILES]
+    for row in rows:
+        local = row["tokenizer"] in PROFILES
+        row["source"] = "local" if local else "registry"
+        for col, metric in (("fr_rank", "macro_fr"), ("fallback_rank", "macro_fallback_pct")):
+            row[col] = 1 + sum(r[metric] < row[metric] for r in rows)
+            row["registry_" + col] = None if local else 1 + sum(r[metric] < row[metric] for r in registered)
+    rows.sort(key=lambda r: (r["fr_rank"], r["source"] == "local", r["tokenizer"]))
 
 
 def write_csv(path, rows):
@@ -101,52 +108,73 @@ def write_csv(path, rows):
         table.writerows(rows)
 
 
-def figure(spaces):
-    models = [spaces["models"][k] for k in (DEFAULT_B, RELEASE)]
-    labels = [("legal", "Legal texts"), ("wiki", "Wikipedia"), ("books", "Books"),
-              ("news", "News"), ("forums", "Forums")]
-    title = "Byte fallback in Romanian text"
-    description = "Share of tokens that start or end inside a UTF-8 character."
-    chart = Chart(655, title, description)
-    chart.label(32, 38, "RAI    /    G2     •     CORPUS v0", 16, PINE, 700)
-    chart.label(1006, 38, "3,806 documents     /     5 domains     /     96,000 vocabulary entries", 16, MUTED, 500, "end")
-    chart.label(32, 87, title, 34, INK, 700)
-    chart.label(32, 120, description, 18, MUTED)
-    for x, name, color in [(32, "SuperBPE B", PINE), (220, "RAI BPE", BLUE)]:
-        chart.box(x, 148, 18, 12, color, 3)
-        chart.label(x + 27, 161, name, 18, color, 700)
-    chart.label(1006, 161, "All bars use a 0–0.6% scale", 16, MUTED, anchor="end")
-    rows = [(label, [m["normalised"]["domain_pct"][key][0] for m in models]) for key, label in labels]
-    rows += [(label, [m[key]["fallback_macro_pct"][0] for m in models])
-             for key, label in [("normalised", "Domain average"), ("space", "Spaces replaced*")]]
-    chart.box(18, 463, 1004, 115, "#e5edf2", 10)
-    for j, (label, values) in enumerate(rows):
-        y = 206 + 55 * j + (10 if j >= 5 else 0)
-        chart.label(32, y + 6, label, 19, INK, 650 if j >= 5 else 500)
-        for value, color, offset in zip(values, (PINE, BLUE), (-11, 11), strict=True):
-            chart.box(238, y + offset - 6, 625, 12, "#d4e0e8", 2)
-            chart.box(238, y + offset - 6, 625 * value / .6, 12, color, 2)
-            chart.label(997, y + offset + 6, f"{value:.4f}%", 18, color, 700, "end")
-    chart.label(32, 610, "* We repeated the test after replacing only nonbreaking spaces (U+00A0) with ordinary spaces.", 17, INK, 500)
-    chart.label(32, 637, "Both averages give each domain equal weight. Data from the RAI G2 tokenizer bake-off, revision cc28cd6.", 16, MUTED)
-    return chart.svg()
+def markdown(rows, metric="fr"):
+    ranked = metric != "controls"
+    fallback = metric == "fallback"
+    columns = ["Rank", "Registry rank"] if ranked else []
+    columns += ["Tokenizer ID"]
+    if metric != "fr":
+        columns += ["Fallback %", "Raw %", "Partial / total", "UNK", "Lossy docs"]
+    if not fallback:
+        columns += ["FR", "TO% stripped", "TO% cedilla"]
+    if ranked:
+        columns += ["FR rank" if fallback else "Fallback rank"]
 
+    def line(cells):
+        return "| " + " | ".join(map(str, cells)) + " |"
 
-def markdown(rows):
-    lines = [
-        "| Tokenizer ID | Fallback % | Raw % | Partial / total | UNK | Lossy docs | FR | TO% stripped | TO% cedilla |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
-    ]
+    lines = [line(columns), line(["---" if c == "Tokenizer ID" else "---:" for c in columns])]
+    if fallback:
+        rows = sorted(rows, key=lambda r: (r["fallback_rank"], r["macro_fr"], r["tokenizer"]))
     for r in rows:
         name = r["tokenizer"]
         label = f"`{name}`"
-        if name == DEFAULT_B:
+        if name in FOCUS:
             label = f"**{label}**"
-        lines.append(f"| {label} | {r['macro_fallback_pct']:.5f} | {r['macro_original_fallback_pct']:.5f} | "
-                     f"{r['partial_normalised']:,} / {r['normalised']:,} | {r['unk_normalised']:,} | "
-                     f"{r['lossy_docs']:,} | {r['macro_fr']:.4f} | {r['macro_to_stripped_pct']:+.3f} | "
-                     f"{r['macro_to_cedilla_pct']:+.3f} |")
+        cells = []
+        if ranked:
+            cells.extend([r[metric + "_rank"], r["registry_" + metric + "_rank"] or "local"])
+        cells.append(label)
+        if metric != "fr":
+            cells.extend([f"{r['macro_fallback_pct']:.5f}", f"{r['macro_original_fallback_pct']:.5f}",
+                          f"{r['partial_normalised']:,} / {r['normalised']:,}", f"{r['unk_normalised']:,}",
+                          f"{r['lossy_docs']:,}"])
+        if not fallback:
+            cells.extend([f"{r['macro_fr']:.5f}", f"{r['macro_to_stripped_pct']:+.4f}",
+                          f"{r['macro_to_cedilla_pct']:+.4f}"])
+        if ranked:
+            cells.append(r["fr_rank" if fallback else "fallback_rank"])
+        lines.append(line(cells))
     return "\n".join(lines)
+
+
+def report_table(summary, extra):
+    registered = sum(r["source"] == "registry" for r in summary)
+    text = (
+        "# G2 Romanian tokenizer comparison\n\n"
+        "[Findings and methods](README.md) · [Fallback](#byte-fallback) · [Fertility](#fertility-and-spelling) · "
+        "[CSV with 95% intervals](summary.csv) · [Domain counts](domains.csv)\n\n"
+        f"[All {len(summary)} on one chart](leaderboard.svg) · [Spelling overhead](spelling.svg) · [Spacing experiment](fallback.svg)\n\n"
+        f"**Rank** compares all {len(summary)} candidates. **Registry rank** compares only the {registered} ready entries "
+        "in the pinned registry. The two rows marked **local** are SuperBPE B Reuse and B Unicode. "
+        "All candidates use the same test documents. Lower values rank first, with ties sharing a rank. "
+        "Rates give each of the five domains equal weight. Counts pool all 3,806 documents.\n\n"
+        "## Byte fallback\n\n"
+        "A partial token decodes to text containing U+FFFD in isolation. Fallback divides partial tokens by all "
+        "tokens on normalised text. Raw repeats this measure on the original sources. UNK counts unknown IDs, "
+        "which are excluded from the partial count. Lossy docs counts original documents that still differ after "
+        "normalising both sides of the round trip. Check these columns before interpreting a low rate.\n\n"
+        + markdown(summary, "fallback")
+        + "\n\n## Fertility and spelling\n\n"
+        "Fertility (FR) means tokens per word. Token overhead (TO) measures the percentage change in FR after "
+        "removing Romanian diacritics or substituting legacy cedillas. Positive values mean more tokens. "
+        "Ranks use the stored rates before display rounding.\n\n" + markdown(summary))
+    if extra:
+        text += ("\n\n## Additional local JSON controls\n\n"
+                 "These [separately sourced files](../../src/rai_superbpe/external.json) use the same harness. "
+                 "They are excluded from both rankings. The gated revisions remain unmeasured. "
+                 "[Control CSV](local.csv)\n\n" + markdown(extra, "controls"))
+    return text + "\n"
 
 
 def build(results, checks, output, local=None):
@@ -160,75 +188,77 @@ def build(results, checks, output, local=None):
         raise ValueError("Expected G2 corpus v0 and pinned registry")
     audit = read(checks / "audit.json")
     spaces = read(checks / "spaces.json")
-    if audit["corpus"] != MANIFEST or audit["registry"] != REGISTRY or spaces["corpus"] != MANIFEST:
+    if (audit["corpus"] != MANIFEST or audit["registry"] != REGISTRY or spaces["corpus"] != MANIFEST
+            or audit["documents"] != len(profile["domains"]) or audit["local_profiles"].keys() != PROFILES.keys()):
         raise ValueError("Incompatible audit data")
     bs = Bootstrap(profile["domains"])
-    official = read(results / "metrics.json")
+    combined = read(results / "metrics.json")
     registry = load_registry()
     entries = {e["name"]: e for e in registry.select()}
-    if official["corpus"] != MANIFEST or not entries.keys() <= official["tokenizers"].keys():
-        raise ValueError("Expected all ready G2 entries")
+    profiles = {e["name"]: e for e in profile_entries()}
+    if len(entries) != 54 or entries.keys() & profiles.keys() or combined["corpus"] != MANIFEST:
+        raise ValueError("Expected the pinned G2 run with distinct local additions")
+    candidates = entries | profiles
+    if (candidates.keys() != combined["tokenizers"].keys() or combined["documents"] != bs.n
+            or combined["bootstrap"]["seed"] != SEED or combined["bootstrap"]["replicates"] != REPLICATES):
+        raise ValueError("Use the full 56-candidate output of benchmarks.g2_controls --combine")
     if local and load_gz(local / "corpus.json.gz") != profile:
         raise ValueError("Local controls must use the same documents")
     summary, domains, extra, matched = [], [], [], {}
-    for name in [*entries, *(["local-" + k for k in LOCAL] if local else [])]:
-        registered = name in entries
-        c = load_gz((results if registered else local) / name / "counts.json.gz")
+    for name in [*candidates, *(["local-" + k for k in LOCAL] if local else [])]:
+        ranked = name in candidates
+        c = load_gz((results if ranked else local) / name / "counts.json.gz")
         if c["tokenizer"] != name or c["corpus"] != MANIFEST or c["docs"] != bs.n:
             raise ValueError(f"{name} has incompatible counts")
-        if registered:
-            if c["key"] != cache_key(entries[name], MANIFEST):
+        if ranked:
+            if c["key"] != cache_key(candidates[name], MANIFEST):
                 raise ValueError(f"{name} has stale counts")
         elif c["provenance"]["files"]["tokenizer.json"] != EXTERNAL[name.removeprefix("local-")]["sha256"]:
             raise ValueError(f"Unknown control {name}")
         row, detail, data = summarise(name, c, bs, profile)
-        if registered:
-            ref = official["tokenizers"][name]
+        if ranked:
+            ref = combined["tokenizers"][name]
+            for avg, source in (("macro", "macro"), ("pooled", "micro")):
+                if abs(row[f"{avg}_fr"] - ref["fertility"]["shared"][source][0]) > 5.51e-7:
+                    raise ValueError(f"{name} {avg} fertility differs from the G2 harness")
             for key, score in (("fallback", ref["split_chars"]), ("original_fallback", ref["split_chars_original"]),
                                ("to_stripped", ref["variants"]["stripped"]), ("to_cedilla", ref["variants"]["cedilla"])):
                 for avg, source in (("macro", "macro"), ("pooled", "micro")):
                     if abs(row[f"{avg}_{key}_pct"] / 100 - score[source][0]) > 5.01e-7:
-                        raise ValueError(f"{name} {avg} {key} differs from the official report")
-            if name.startswith("rai-superbpe-") or name == RELEASE:
+                        raise ValueError(f"{name} {avg} {key} differs from the G2 harness")
+            if name in profiles:
+                if c["vocab_size"] != profiles[name]["vocab_size"]:
+                    raise ValueError(f"{name} has a different vocabulary size")
+                check_replay(data, audit["local_profiles"][name])
+            elif name.startswith("rai-superbpe-") or name == RELEASE:
                 check_replay(data, audit["models"][name])
-            if name in (DEFAULT_B, RELEASE):
+            if name in FOCUS:
                 matched[name] = data
                 ctrl = spaces["models"][name]["normalised"]
                 if ctrl["tokens"] != row["normalised"] or ctrl["partial"] != row["partial_normalised"]:
                     raise ValueError(f"Unmatched spacing control for {name}")
-        (summary if registered else extra).append(row)
+        (summary if ranked else extra).append(row)
         domains.extend(detail)
 
     output.mkdir(parents=True, exist_ok=True)
-    summary.sort(key=lambda r: (r["macro_fr"], r["tokenizer"]))
+    rank_rows(summary)
     write_csv(output / "summary.csv", summary)
     write_csv(output / "domains.csv", domains)
     write(output / "audit.json", audit)
     write(output / "spaces.json", spaces)
     (output / "fallback.svg").write_text(figure(spaces), encoding="utf-8", newline="\n")
+    (output / "leaderboard.svg").write_text(leaderboard(summary), encoding="utf-8", newline="\n")
+    (output / "spelling.svg").write_text(spelling(summary), encoding="utf-8", newline="\n")
     write(output / "paired.json", {"corpus": MANIFEST, "seed": SEED, "replicates": REPLICATES,
                                    **paired_results(bs, matched)})
-    text = ("# Byte fallback and spelling overhead\n\n"
-            "[Interpretation and reproduction](README.md) · [CSV with 95% intervals](summary.csv) · "
-            "[Domain counts](domains.csv)\n\n"
-            "Each domain has equal weight in the rates. Fallback counts tokens that decode with U+FFFD "
-            "in isolation, excluding unknown IDs. Raw uses the original source spelling. Token counts are "
-            "pooled over normalised text. Lossy docs counts original documents that differ after a full "
-            "round trip even after NFC and Romanian cedilla correction on both sides. "
-            "FR means tokens per word. TO measures the percentage change in fertility against normalised "
-            "text after removing Romanian diacritics or substituting legacy cedillas.\n\n"
-            f"## G2 corpus v0 · {len(summary)} ready entries ordered by fertility\n\n" + markdown(summary))
     if extra:
         write_csv(output / "local.csv", extra)
-        text += ("\n\n## Additional local JSON controls\n\n"
-                 "These [separately sourced files](../../src/rai_superbpe/external.json) use the same harness. "
-                 "The official gated checkpoints remain unmeasured. [Control CSV](local.csv)\n\n" + markdown(extra))
-    (output / "table.md").write_text(text + "\n", encoding="utf-8", newline="\n")
+    (output / "table.md").write_text(report_table(summary, extra), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", required=True, type=Path, help="Output of bakeoff.run and bakeoff.report")
+    parser.add_argument("--results", required=True, type=Path, help="Combined G2 results from benchmarks.g2_controls --combine")
     parser.add_argument("--checks", type=Path, default=ROOT / "out/g2")
     parser.add_argument("--local", type=Path, help="Separate local controls directory")
     parser.add_argument("--output", type=Path, default=ROOT / "out/g2/report")
