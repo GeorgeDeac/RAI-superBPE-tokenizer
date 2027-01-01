@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="609" viewBox="0 0 1040 609" role="img" aria-labelledby="name description">
+<title id="name">Romanian and English on the same content</title><desc id="description">Each pair of bars compares the languages within one tokenizer. Rates pool all sentences on each side.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="609" rx="18" fill="#f4f7f9"/>
+<text x="32" y="36" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    TRANSLATIONS    •    FLORES-200 AND WMT16</text>
+<text x="32" y="80" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Romanian and English on the same content</text>
+<text x="32" y="112" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Each pair of bars compares the languages within one tokenizer. Rates pool all sentences on each side.</text>
+<rect x="32" y="137" width="17.00" height="10" rx="4" fill="#087462"/>
+<text x="57" y="148" text-anchor="start" font-size="16" font-weight="650" fill="#087462">Romanian</text>
+<rect x="169" y="137" width="17.00" height="10" rx="4" fill="#3466af"/>
+<text x="194" y="148" text-anchor="start" font-size="16" font-weight="650" fill="#3466af">English</text>
+<text x="1006" y="148" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">Romanian above  ·  English below</text>
+<rect x="20" y="170" width="496.00" height="378" rx="10" fill="#fff"/>
+<text x="36" y="200" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">FLORES-200   ·   2,009 pairs</text>
+<text x="40" y="228" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Characters / token ↑</text>
+<text x="280" y="228" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokens / word ↓</text>
+<text x="38" y="253" text-anchor="start" font-size="15" font-weight="650" fill="#162f43">SuperBPE B Unicode</text>
+<rect x="40" y="258" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="258" width="137.45" height="8" rx="4" fill="#087462"/>
+<text x="246" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.037</text>
+<rect x="280" y="258" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="258" width="76.44" height="8" rx="4" fill="#087462"/>
+<text x="486" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.033</text>
+<rect x="40" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="272" width="127.30" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">5.591</text>
+<rect x="280" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="272" width="79.43" height="8" rx="4" fill="#3466af"/>
+<text x="486" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.073</text>
+<text x="38" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">BPE 96k · same training mix</text>
+<rect x="40" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="308" width="111.74" height="8" rx="4" fill="#087462"/>
+<text x="246" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.907</text>
+<rect x="280" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="308" width="94.03" height="8" rx="4" fill="#087462"/>
+<text x="486" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.271</text>
+<rect x="40" y="322" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="322" width="108.29" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="331" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.756</text>
+<rect x="280" y="322" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="322" width="93.37" height="8" rx="4" fill="#3466af"/>
+<text x="486" y="331" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.262</text>
+<text x="38" y="353" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">RAI BPE 96k · released</text>
+<rect x="40" y="358" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="358" width="109.50" height="8" rx="4" fill="#087462"/>
+<text x="246" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.809</text>
+<rect x="280" y="358" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="358" width="95.95" height="8" rx="4" fill="#087462"/>
+<text x="486" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.297</text>
+<rect x="40" y="372" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="372" width="104.96" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="381" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.610</text>
+<rect x="280" y="372" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="372" width="96.33" height="8" rx="4" fill="#3466af"/>
+<text x="486" y="381" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.302</text>
+<text x="38" y="403" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">RAI BPE 128k</text>
+<rect x="40" y="408" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="408" width="111.70" height="8" rx="4" fill="#087462"/>
+<text x="246" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.906</text>
+<rect x="280" y="408" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="408" width="94.06" height="8" rx="4" fill="#087462"/>
+<text x="486" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.271</text>
+<rect x="40" y="422" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="422" width="107.27" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="431" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.711</text>
+<rect x="280" y="422" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="422" width="94.26" height="8" rx="4" fill="#3466af"/>
+<text x="486" y="431" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.274</text>
+<text x="38" y="453" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">Neurograf 80k</text>
+<rect x="40" y="458" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="458" width="111.23" height="8" rx="4" fill="#087462"/>
+<text x="246" y="467" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.885</text>
+<rect x="280" y="458" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="458" width="94.45" height="8" rx="4" fill="#087462"/>
+<text x="486" y="467" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.276</text>
+<rect x="40" y="472" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="472" width="86.18" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="481" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">3.785</text>
+<rect x="280" y="472" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="472" width="117.32" height="8" rx="4" fill="#3466af"/>
+<text x="486" y="481" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.585</text>
+<text x="38" y="503" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">OpenAI o200k_base</text>
+<rect x="40" y="508" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="508" width="77.26" height="8" rx="4" fill="#087462"/>
+<text x="246" y="517" text-anchor="end" font-size="14" font-weight="650" fill="#087462">3.393</text>
+<rect x="280" y="508" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="508" width="135.98" height="8" rx="4" fill="#087462"/>
+<text x="486" y="517" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.838</text>
+<rect x="40" y="522" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="40" y="522" width="111.72" height="8" rx="4" fill="#3466af"/>
+<text x="246" y="531" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.907</text>
+<rect x="280" y="522" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="280" y="522" width="90.50" height="8" rx="4" fill="#3466af"/>
+<text x="486" y="531" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.223</text>
+<rect x="524" y="170" width="496.00" height="378" rx="10" fill="#fff"/>
+<text x="540" y="200" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">WMT16 news   ·   1,999 pairs</text>
+<text x="544" y="228" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Characters / token ↑</text>
+<text x="784" y="228" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokens / word ↓</text>
+<text x="542" y="253" text-anchor="start" font-size="15" font-weight="650" fill="#162f43">SuperBPE B Unicode</text>
+<rect x="544" y="258" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="258" width="137.00" height="8" rx="4" fill="#087462"/>
+<text x="750" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#087462">6.017</text>
+<rect x="784" y="258" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="258" width="75.00" height="8" rx="4" fill="#087462"/>
+<text x="990" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.014</text>
+<rect x="544" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="272" width="124.83" height="8" rx="4" fill="#3466af"/>
+<text x="750" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">5.482</text>
+<rect x="784" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="272" width="79.15" height="8" rx="4" fill="#3466af"/>
+<text x="990" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.070</text>
+<text x="542" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">BPE 96k · same training mix</text>
+<rect x="544" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="308" width="111.36" height="8" rx="4" fill="#087462"/>
+<text x="750" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.891</text>
+<rect x="784" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="308" width="92.27" height="8" rx="4" fill="#087462"/>
+<text x="990" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.247</text>
+<rect x="544" y="322" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="322" width="105.96" height="8" rx="4" fill="#3466af"/>
+<text x="750" y="331" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.654</text>
+<rect x="784" y="322" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="322" width="93.24" height="8" rx="4" fill="#3466af"/>
+<text x="990" y="331" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.260</text>
+<text x="542" y="353" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">RAI BPE 96k · released</text>
+<rect x="544" y="358" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="358" width="108.62" height="8" rx="4" fill="#087462"/>
+<text x="750" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.770</text>
+<rect x="784" y="358" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="358" width="94.60" height="8" rx="4" fill="#087462"/>
+<text x="990" y="367" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.278</text>
+<rect x="544" y="372" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="372" width="102.97" height="8" rx="4" fill="#3466af"/>
+<text x="750" y="381" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.522</text>
+<rect x="784" y="372" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="372" width="95.95" height="8" rx="4" fill="#3466af"/>
+<text x="990" y="381" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.297</text>
+<text x="542" y="403" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">RAI BPE 128k</text>
+<rect x="544" y="408" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="408" width="110.47" height="8" rx="4" fill="#087462"/>
+<text x="750" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.852</text>
+<rect x="784" y="408" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="408" width="93.01" height="8" rx="4" fill="#087462"/>
+<text x="990" y="417" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.257</text>
+<rect x="544" y="422" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="422" width="105.02" height="8" rx="4" fill="#3466af"/>
+<text x="750" y="431" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.612</text>
+<rect x="784" y="422" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="422" width="94.08" height="8" rx="4" fill="#3466af"/>
+<text x="990" y="431" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.271</text>
+<text x="542" y="453" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">Neurograf 80k</text>
+<rect x="544" y="458" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="458" width="110.20" height="8" rx="4" fill="#087462"/>
+<text x="750" y="467" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.840</text>
+<rect x="784" y="458" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="458" width="93.24" height="8" rx="4" fill="#087462"/>
+<text x="990" y="467" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.260</text>
+<rect x="544" y="472" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="472" width="86.96" height="8" rx="4" fill="#3466af"/>
+<text x="750" y="481" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">3.819</text>
+<rect x="784" y="472" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="472" width="113.62" height="8" rx="4" fill="#3466af"/>
+<text x="990" y="481" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.535</text>
+<text x="542" y="503" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">OpenAI o200k_base</text>
+<rect x="544" y="508" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="508" width="78.49" height="8" rx="4" fill="#087462"/>
+<text x="750" y="517" text-anchor="end" font-size="14" font-weight="650" fill="#087462">3.447</text>
+<rect x="784" y="508" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="508" width="130.91" height="8" rx="4" fill="#087462"/>
+<text x="990" y="517" text-anchor="end" font-size="14" font-weight="650" fill="#087462">1.769</text>
+<rect x="544" y="522" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="544" y="522" width="108.64" height="8" rx="4" fill="#3466af"/>
+<text x="750" y="531" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">4.771</text>
+<rect x="784" y="522" width="148.00" height="8" rx="4" fill="#e5edf2"/>
+<rect x="784" y="522" width="90.94" height="8" rx="4" fill="#3466af"/>
+<text x="990" y="531" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.229</text>
+<text x="32" y="576" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Bars start at zero and use the same scales in both datasets. A word is a whitespace-delimited string.</text>
+</svg>

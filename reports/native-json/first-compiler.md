@@ -2,9 +2,9 @@
 
 These measurements belong to [the first compiler](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/689695a2becac5612bc47e6e3171a4e265aa233a). Use that revision for the commands below. [Current results](README.md)
 
-The default **SuperBPE B** export reproduced all **2,241,911 IDs** and their character offsets in 3,126 Romanian documents. It still changed **10 of 299 code samples**. Use the [two-stage adapter](../../docs/native-fast.md) for checkpoints. Use the compiler to study portability and test inputs from your own domain.
+The 96k **SuperBPE B** export reproduced all **2,241,911 IDs** and their character offsets in 3,126 Romanian documents. It still changed **10 of 299 code samples**. Use the [two-stage adapter](../../docs/native-fast.md) for checkpoints. Use the compiler to study portability and test inputs from your own domain.
 
-[Build a stock export](../../README.md#experimental-stock-transformers-export) · [Measurements](compiled.json) · [CPU timings](speed.json) · [Earlier experiment](earlier.md)
+[Build a stock export](README.md#try-the-experimental-export) · [Measurements](compiled.json) · [CPU timings](speed.json) · [Earlier experiment](earlier.md)
 
 ## What the compiler does
 
@@ -12,7 +12,7 @@ In the trained tokenizer, the first pass has its own word and number boundaries.
 
 The [compiler](../../src/rai_superbpe/native_json.py) takes the vocabulary, split pattern and merge ranks from the selected fit. It uses no evaluation documents as input. The rules were developed by analyzing previous failures, so these results measure regression coverage. They do not establish parity on unseen inputs.
 
-1. **Compile boundaries.** Shared prefixes go into a trie. Branches with identical continuations share a character class. The compiler tests short continuations against the first-stage model and builds guards for indentation, hyphens, digits, punctuation and line endings. On the default fit this reduced the preliminary prototype's pattern from 770,537 to **145,810 characters**.
+1. **Compile boundaries.** Shared prefixes go into a trie. Branches with identical continuations share a character class. The compiler tests short continuations against the first-stage model and builds guards for indentation, hyphens, digits, punctuation and line endings. On the 96k B fit this reduced the preliminary prototype's pattern from 770,537 to **145,810 characters**.
 2. **Check competing merges.** An earlier merge on the right can take a token away from the pair to its left. The compiler looks ahead at bounded chains of competing pairs, including closing parentheses in list labels. Longer interactions and partial words can still defeat the approximation.
 3. **Add alternate paths.** The compiler probes learned whitespace and punctuation strings. When two adjacent pieces concatenate to an existing second-stage phrase, it can append that pair without changing the original ranks or allocating IDs. It repeats until no new pair remains and fails if eight passes are insufficient. The default adds **346** rules. Four spaces followed by `def` now give the trained ID `80023`, where the [earlier split](earlier.md) gave `[457, 807]`. Of 600 targeted phrase probes, 15 still fail in isolation. Some trailing-space probes qualify only when followed by a digit.
 4. **Save and reload.** The exporter validates the entire vocabulary, literal controls and both decode modes through stock Transformers before moving the folder into place. It declines to overwrite existing files. The benchmarks use learned IDs. The default also has focused tests for the aligned permutation.
@@ -38,7 +38,7 @@ Each cell counts inputs with at least one different ID, compared with the corres
 
 The public Romanian total fell from **1,244 to 365** mismatches in 37,512 comparisons. This includes **125 new failures**. Across all groups, 4,672 mismatches fell to **815 in 432,768 comparisons**, including 224 new failures. There were 815 inputs with changed offsets and zero normalized decoding failures. Three fits match every public Romanian document. Every fit has at least one code mismatch.
 
-### Default SuperBPE B by domain
+### 96k SuperBPE B by domain
 
 | Input | Samples | Earlier ID differences | Compiled ID differences | Compiled offset differences |
 |---|---:|---:|---:|---:|
@@ -66,7 +66,7 @@ The public Romanian total fell from **1,244 to 365** mismatches in 37,512 compar
 | WMT16 Romanian | 1,999 | 0 | 0 | 0 |
 | WMT16 English | 1,999 | 0 | 0 | 0 |
 
-The default changed 10 sequences in 36,064 checks, down from 415. One of those 10 had matched before. In code, 12 spans differed across the 10 samples. For instance, an indented `println` can start with one trained token for four spaces and `print`, while the compiled tokenizer emits a three-space token and a separate token for the last space and `print`. Both versions recover the same text. They select different embedding rows.
+The 96k B export changed 10 sequences in 36,064 checks, down from 415. One of those 10 had matched before. In code, 12 spans differed across the 10 samples. For instance, an indented `println` can start with one trained token for four spaces and `print`, while the compiled tokenizer emits a three-space token and a separate token for the last space and `print`. Both versions recover the same text. They select different embedding rows.
 
 The two FLORES views use the same pairs before and after trimming outer whitespace. WMT is a separate collection. The prompt tests include both the prefix and extended text, and the collapsed-space tests reuse public documents. These counts describe the checks performed, without implying statistical independence. See [evaluation data and licenses](../../THIRD_PARTY.md) and [input verification](../../benchmarks/json_compiler.py).
 

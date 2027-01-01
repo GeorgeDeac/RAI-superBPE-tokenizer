@@ -13,6 +13,8 @@ from .common import ROOT, write
 
 def sample(mode, directory):
     import psutil
+    import tokenizers
+    import transformers
     from transformers import AutoTokenizer
 
     from rai_superbpe import DEFAULT, RAISuperBPETokenizerFast
@@ -32,11 +34,24 @@ def sample(mode, directory):
         )
     rows = tokenizer(texts, return_attention_mask=False).input_ids
     fingerprint = digest(rows)
-    assert tokenizer.batch_decode(rows) == texts
+    if tokenizer.batch_decode(rows) != texts or len(tokenizer) != 96_512:
+        raise ValueError(f"{mode} B Unicode round trip or vocabulary failed")
     del rows
     gc.collect()
     after = process.memory_info().rss
-    print(json.dumps({"before": before, "after": after, "delta": after - before, "ids": fingerprint}))
+    print(
+        json.dumps(
+            {
+                "model": DEFAULT,
+                "tokenizers": tokenizers.__version__,
+                "transformers": transformers.__version__,
+                "before": before,
+                "after": after,
+                "delta": after - before,
+                "ids": fingerprint,
+            }
+        )
+    )
 
 
 def main():

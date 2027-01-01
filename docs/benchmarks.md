@@ -36,6 +36,10 @@ throughput interpretation. To run the regression tests, install `.[test]` and
 run `python -m pytest -q tests/test_benchmarks.py`. The proxy integration test
 skips when the optional model dependencies are missing.
 
+For the two optional B profiles, the [byte coverage report](../reports/coverage/README.md)
+compares both seeds, CPU throughput, streaming, Transformers and CUDA estimates.
+It includes separate commands for replaying this experiment alongside the original matrix.
+
 ## What the reports cover
 
 Fresh results go under `out/benchmarks/` or `out/smoke/`. Use `--out DIR` to

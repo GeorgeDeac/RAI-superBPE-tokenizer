@@ -21,29 +21,45 @@ from .json_stress import cases
 from .native_compile import digest
 
 
+def variants():
+    """Include the two manifest-only profiles which share B's stage-one files."""
+    return sorted(p.parent.name for p in MODELS.glob("*/manifest.json"))
+
+
 def exported(folder, name, aligned):
     if not folder.exists():
         export_rust(folder, name=name, aligned=aligned)
     info = read(folder / "rust_native.json")
     if (info["model"], info["aligned"]) != (name, aligned):
         raise ValueError(f"Incorrect export at {folder}")
+    if (
+        info.get("manifest_sha256") != _sha(MODELS / name / "manifest.json")
+        or info["tokenizers"] != tokenizers.__version__
+    ):
+        raise ValueError(f"Stale model or wheel at {folder}")
     for key, file in (("tokenizer", "tokenizer.json"), ("config", "tokenizer_config.json")):
         if _sha(folder / file) != info[key + "_sha256"]:
             raise ValueError(f"Changed export at {folder}")
     raw = tokenizers.Tokenizer.from_file(str(folder / "tokenizer.json"))
     hf = AutoTokenizer.from_pretrained(folder, local_files_only=True, trust_remote_code=False)
+    if not all(isinstance(t.model, tokenizers.models.SuperBPE) for t in (raw, hf.backend_tokenizer)):
+        raise ValueError(f"Expected two native models for {folder}")
     if not raw.encode_special_tokens or not hf.is_fast or not hf.split_special_tokens:
         raise ValueError(f"Unexpected control policy or wrapper for {folder}")
     return raw, hf
 
 
-def compare(batch, engine, raw, hf, aligned, permutation):
+def compare(batch, engine, raw, hf, aligned, hf_aligned, permutation):
     gold = engine.encode_batch(batch, literal=True)
     ids = [row.ids for row in gold]
     rows = raw.encode_batch(batch, add_special_tokens=False)
     fast = raw.encode_batch_fast(batch, add_special_tokens=False)
     call = hf(batch, add_special_tokens=False, return_offsets_mapping=True, return_attention_mask=False)
     mapped = aligned.encode_batch(batch, add_special_tokens=False)
+    mapped_fast = aligned.encode_batch_fast(batch, add_special_tokens=False)
+    mapped_call = hf_aligned(
+        batch, add_special_tokens=False, return_offsets_mapping=True, return_attention_mask=False
+    )
     decoded = raw.decode_batch(ids, skip_special_tokens=False)
     aligned_decoded = aligned.decode_batch([row.ids for row in mapped], skip_special_tokens=False)
     for i, text in enumerate(batch):
@@ -51,9 +67,17 @@ def compare(batch, engine, raw, hf, aligned, permutation):
         spans = gold[i].offsets
         checks = {
             "ids": rows[i].ids == fast[i].ids == call.input_ids[i] == expected,
-            "offsets": rows[i].offsets == mapped[i].offsets == call.offset_mapping[i] == spans,
+            "offsets": rows[i].offsets
+            == mapped[i].offsets
+            == call.offset_mapping[i]
+            == mapped_call.offset_mapping[i]
+            == spans,
             "controls": all(idx >= 128 for idx in expected),
-            "aligned": mapped[i].ids == [permutation[idx] for idx in expected],
+            "aligned": mapped[i].ids
+            == mapped_fast[i].ids
+            == mapped_call.input_ids[i]
+            == [permutation[idx] for idx in expected],
+            "words": rows[i].word_ids == mapped[i].word_ids,
             "decode": decoded[i] == aligned_decoded[i] == normalize(text),
         }
         if not all(checks.values()):
@@ -79,7 +103,26 @@ def measure(name, directory, groups, expected, seed, count):
             result[key] = controls(ref, tok, path)
             if result[key]["bare_json_errors"]:
                 raise ValueError(f"{name} bare JSON interpreted literal controls")
-        args = reference.engine, raw, hf, aligned, mapped.engine.perm
+        args = reference.engine, raw, hf, aligned, hf_aligned, mapped.engine.perm
+        result["vocab"] = raw.get_vocab_size()
+        result["coverage_rules"] = 0
+        if reference.engine.coverage:
+            # Exercise each rule directly, even when BPE on standalone text
+            # would choose a different first-stage segmentation.
+            pairs = reference.engine.manifest["coverage"]["pairs"]
+            original = raw.model
+            permuted = aligned.model
+            probes = []
+            for i, (a, b, *out) in enumerate(pairs):
+                expected_ids = out or [96_000 + i]
+                if original.merge_ids([a, b]) != expected_ids or permuted.merge_ids([a, b]) != [
+                    mapped.engine.perm[t] for t in expected_ids
+                ]:
+                    raise ValueError(f"{name} coverage rule {i} failed")
+                surface = reference.engine.decode([a, b])
+                probes.extend([surface, "de la" + surface + ". Și text."])
+            compare(probes, *args)
+            result["coverage_rules"] = len(pairs)
         for key, samples in groups.items():
             rows = []
             for start in range(0, len(samples), 64):
@@ -135,7 +178,7 @@ def main():
         "models": {},
     }
     expected = read(ROOT / "reports/public.json")["models"]
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
+    names = variants() if args.all else [DEFAULT]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         runs = {
             pool.submit(

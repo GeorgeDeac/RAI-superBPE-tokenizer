@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="418" viewBox="0 0 1040 418" role="img" aria-labelledby="name description">
+<title id="name">Language-model loss with fewer UTF-8 splits</title><desc id="description">Each dot shows one seed. Lower bits per byte indicate better prediction on the same Romanian text.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="418" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Language-model loss with fewer UTF-8 splits</text>
+<text x="30" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">256 held-out windows   ·   4,096 training windows   ·   lower bits per byte is better</text>
+<text x="200" y="120" text-anchor="start" font-size="19" font-weight="600" fill="#162f43">Random embeddings</text>
+<text x="552" y="120" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">Mean</text>
+<rect x="200" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="200" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.76</text>
+<rect x="288" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="288" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.78</text>
+<rect x="376" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="376" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.80</text>
+<rect x="464" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="464" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.82</text>
+<text x="30" y="173" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B</text>
+<rect x="357.0573736559407" y="165" width="48.50" height="4" rx="2" fill="#abd0d0"/>
+<rect x="351.0573736559407" y="161" width="12.00" height="12" rx="6" fill="#087462"/>
+<rect x="399.5578449403107" y="161" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="552" y="173" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2.8012</text>
+<text x="30" y="225" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B Reuse</text>
+<rect x="362.13288059338515" y="217" width="32.50" height="4" rx="2" fill="#abd0d0"/>
+<rect x="388.63400849063305" y="213" width="12.00" height="12" rx="6" fill="#087462"/>
+<rect x="356.13288059338515" y="213" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="552" y="225" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2.8005</text>
+<text x="30" y="277" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B Unicode</text>
+<rect x="340.6662965118986" y="269" width="100.35" height="4" rx="2" fill="#abd0d0"/>
+<rect x="435.01507241081634" y="265" width="12.00" height="12" rx="6" fill="#087462"/>
+<rect x="334.6662965118986" y="265" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="552" y="277" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2.8034</text>
+<text x="608" y="120" text-anchor="start" font-size="19" font-weight="600" fill="#162f43">Composed embeddings</text>
+<text x="960" y="120" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">Mean</text>
+<rect x="608" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="608" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.76</text>
+<rect x="696" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="696" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.78</text>
+<rect x="784" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="784" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.80</text>
+<rect x="872" y="144" width="1.00" height="150" rx="0" fill="#d0dce3"/>
+<text x="872" y="318" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">2.82</text>
+<rect x="638.7445269283262" y="165" width="157.44" height="4" rx="2" fill="#abd0d0"/>
+<rect x="790.1799819466456" y="161" width="12.00" height="12" rx="6" fill="#087462"/>
+<rect x="632.7445269283262" y="161" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="960" y="173" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2.7849</text>
+<rect x="648.9881517729225" y="217" width="123.99" height="4" rx="2" fill="#abd0d0"/>
+<rect x="766.9793372944606" y="213" width="12.00" height="12" rx="6" fill="#087462"/>
+<rect x="642.9881517729225" y="213" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="960" y="225" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2.7834</text>
+<rect x="675.24176494369" y="269" width="117.71" height="4" rx="2" fill="#abd0d0"/>
+<rect x="669.24176494369" y="265" width="12.00" height="12" rx="6" fill="#087462"/>
+<rect x="786.9471139581767" y="265" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="960" y="277" text-anchor="end" font-size="17" font-weight="600" fill="#162f43">2.7887</text>
+<rect x="30" y="348" width="12.00" height="12" rx="6" fill="#087462"/>
+<text x="50" y="360" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Seed 42</text>
+<rect x="150" y="348" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="170" y="360" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Seed 73</text>
+<text x="30" y="393" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">Only 26 of the 512 added Unicode IDs appeared in this small training sample.</text>
+</svg>

@@ -12,7 +12,7 @@ from tokenizers import AddedToken
 from transformers import BatchEncoding, PreTrainedTokenizer
 from transformers.tokenization_utils_base import PaddingStrategy, TruncationStrategy
 
-from .runtime import SuperBPE, _sha
+from .runtime import SuperBPE, _data_folder, _sha
 from .stream import TokenStream
 from .rai_chat import RAIChatMixin, chat_batch
 
@@ -54,7 +54,7 @@ class _RAIBundle(RAIChatMixin):
         from . import DEFAULT, _verified_path
 
         folder = _verified_path(DEFAULT if name is None else name)
-        if not (folder / "stage1.json").is_file():
+        if not (_data_folder(folder) / "stage1.json").is_file():
             raise ValueError("Expected a SuperBPE bundle. Use rai_superbpe.load for single-stage BPE.")
         return cls(manifest_file=folder / "manifest.json", **kwargs)
 
@@ -66,8 +66,8 @@ class _RAIBundle(RAIChatMixin):
         self.aligned = aligned
         self.runtime_backend = runtime_backend
         self.engine = SuperBPE(self._folder, aligned=aligned, backend=runtime_backend)
-        self._digests = {name: _sha(self._folder / name) for name in self.vocab_files_names.values()
-                         if (self._folder / name).is_file()}
+        self._digests = {name: _sha(self._file(name)) for name in self.vocab_files_names.values()
+                         if self._file(name).is_file()}
         if bundle_sha256 is not None and bundle_sha256 != self._digests:
             raise ValueError("RAI bundle does not match tokenizer_config.json")
         if chat_template is None:
@@ -295,8 +295,11 @@ class _RAIBundle(RAIChatMixin):
         yield {k: take(v, len(a)) + (take(second[k], len(b or [])) if second is not None else [])
                for k, v in first.items()}
 
+    def _file(self, name):
+        return (self._folder if name == "manifest.json" else _data_folder(self._folder)) / name
+
     def _check_files(self):
-        if any(_sha(self._folder / name) != digest for name, digest in self._digests.items()):
+        if any(_sha(self._file(name)) != digest for name, digest in self._digests.items()):
             raise ValueError("Tokenizer files changed since loading")
 
     def save_pretrained(self, save_directory, legacy_format=None, filename_prefix=None,
@@ -335,7 +338,7 @@ class _RAIBundle(RAIChatMixin):
         self._check_files()
         files = []
         for name in self._digests:
-            src = self._folder / name
+            src = self._file(name)
             dst = Path(save_directory) / ((filename_prefix + "-" if filename_prefix else "") + name)
             if src.resolve() != dst.resolve():
                 shutil.copyfile(src, dst)

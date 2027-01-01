@@ -12,7 +12,7 @@ import tokenizers
 import transformers
 from transformers import AutoTokenizer
 
-from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast, normalize
+from rai_superbpe import B96, MODELS, RAISuperBPETokenizerFast, normalize
 from rai_superbpe.native_json import DEFAULT_PROGRAM, check_export, export_native_json, native_chat_ids
 from rai_superbpe.verified import VerifiedEncoder
 
@@ -307,13 +307,13 @@ def main():
     }
     expected = read(ROOT / "reports/public.json")["models"]
     saved = read(ROOT / "reports/native-json/verified.json")["models"] if args.check else None
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
+    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [B96]
     if args.workers < 1:
         parser.error("--workers must be positive")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         runs = {
             name: pool.submit(measure, name, args.exports, groups, expected[name]["domains"], args.program)
-            for name in sorted(names, key=lambda x: x != DEFAULT)
+            for name in sorted(names, key=lambda x: x != B96)
         }
         for name, run in runs.items():
             report["models"][name] = run.result()

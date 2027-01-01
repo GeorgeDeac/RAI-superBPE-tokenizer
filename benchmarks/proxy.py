@@ -11,6 +11,7 @@ import random
 from statistics import mean
 
 from rai_superbpe import load
+from rai_superbpe.names import COVERAGE
 
 from .common import (
     EXPERIMENT, MATRIX, MODELS, domains, output_dir, read, report_name, require_cuda, texts, write,
@@ -74,7 +75,7 @@ def sample_inputs(corpus, training, protocol, *, on_accept=None):
 def variants(names, matrix, compose):
     for name in names:
         yield name, False
-        if name.endswith(("-A", "-B", "-C")) and (compose or (matrix and "-both-" in name)):
+        if (name.endswith(("-A", "-B", "-C")) or name in COVERAGE) and (compose or (matrix and "-both-" in name)):
             yield name, True
 
 

@@ -7,15 +7,15 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
-from .names import display_name
-from .runtime import SuperBPE, _sha
+from .names import B96, COVERAGE, display_name
+from .runtime import SuperBPE, _data_folder, _sha
 from .stream import TokenStream, TokenDelta
 from .text import normalize
 
 __all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
-           "display_name", "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch",
+           "display_name", "DEFAULT", "B96", "MODELS", "EXTERNAL", "load_path", "raw_batch",
            "register_transformers"]
-DEFAULT = "quota-both-B"
+DEFAULT = COVERAGE[1]
 _ROOT = Path(__file__).resolve().parent
 MODELS = _ROOT / "models"
 EXTERNAL = json.loads((_ROOT / "external.json").read_bytes())
@@ -31,7 +31,8 @@ def available():
 def load_path(path, *, aligned=False, backend="auto"):
     """Read an explicit training output folder or a single BPE tokenizer.json."""
     path = Path(path)
-    if path.is_dir() and (path / "stage1.json").is_file():
+    if path.is_dir() and (_data_folder(path.resolve()) / "stage1.json").is_file():
+        path = path.resolve()
         return SuperBPE(path, aligned=aligned, backend=backend)
     if aligned or backend != "auto":
         raise ValueError("ID alignment and selectable backends require SuperBPE")
@@ -46,8 +47,9 @@ def _verified_path(name, external_dir=None):
     name = name.removesuffix("-BPE")
     if name in _NAMES:
         path = MODELS / name
+        prefixes = (name + "/", _data_folder(path).name + "/")
         for key, digest in _CHECKS.items():
-            if key.startswith(name + "/") and _sha(MODELS / key) != digest:
+            if key.startswith(prefixes) and _sha(MODELS / key) != digest:
                 raise ValueError(f"SHA-256 mismatch for {key}")
     elif name in EXTERNAL:
         if external_dir is None:

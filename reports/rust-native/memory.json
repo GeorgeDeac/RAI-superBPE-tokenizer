@@ -2,48 +2,66 @@
   "samples": {
     "portable": [
       {
-        "before": 475529216,
-        "after": 632303616,
-        "delta": 156774400,
-        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+        "model": "quota-both-B-unicode",
+        "tokenizers": "0.23.3+superbpe.2",
+        "transformers": "5.27.1",
+        "before": 73093120,
+        "after": 226689024,
+        "delta": 153595904,
+        "ids": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b"
       },
       {
-        "before": 475561984,
-        "after": 622641152,
-        "delta": 147079168,
-        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+        "model": "quota-both-B-unicode",
+        "tokenizers": "0.23.3+superbpe.2",
+        "transformers": "5.27.1",
+        "before": 73207808,
+        "after": 227041280,
+        "delta": 153833472,
+        "ids": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b"
       },
       {
-        "before": 476200960,
-        "after": 624214016,
-        "delta": 148013056,
-        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+        "model": "quota-both-B-unicode",
+        "tokenizers": "0.23.3+superbpe.2",
+        "transformers": "5.27.1",
+        "before": 73060352,
+        "after": 225984512,
+        "delta": 152924160,
+        "ids": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b"
       }
     ],
     "rust": [
       {
-        "before": 475537408,
-        "after": 533889024,
-        "delta": 58351616,
-        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+        "model": "quota-both-B-unicode",
+        "tokenizers": "0.23.3+superbpe.2",
+        "transformers": "5.27.1",
+        "before": 74092544,
+        "after": 125812736,
+        "delta": 51720192,
+        "ids": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b"
       },
       {
-        "before": 475668480,
-        "after": 532172800,
-        "delta": 56504320,
-        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+        "model": "quota-both-B-unicode",
+        "tokenizers": "0.23.3+superbpe.2",
+        "transformers": "5.27.1",
+        "before": 74059776,
+        "after": 126459904,
+        "delta": 52400128,
+        "ids": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b"
       },
       {
-        "before": 475086848,
-        "after": 532905984,
-        "delta": 57819136,
-        "ids": "b792c7ed8a015906385572f15f0fa4783e76eddf9d2aa95d24e00d2230df2ad9"
+        "model": "quota-both-B-unicode",
+        "tokenizers": "0.23.3+superbpe.2",
+        "transformers": "5.27.1",
+        "before": 73080832,
+        "after": 125583360,
+        "delta": 52502528,
+        "ids": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b"
       }
     ]
   },
   "median_delta_bytes": {
-    "portable": 148013056,
-    "rust": 57819136
+    "portable": 153595904,
+    "rust": 52400128
   },
   "platform": "win32"
 }

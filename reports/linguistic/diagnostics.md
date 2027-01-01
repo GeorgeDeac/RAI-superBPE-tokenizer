@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](diagnostics.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
 
 ## Second-stage savings
 
@@ -12,7 +12,9 @@ Each merge replaces two IDs with one. **Gross savings** compare final IDs to the
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,633,135 | 2,235,267 | 397,868 | 69.4% | 17,940 / 32,000 | 17 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,641,444 | 2,239,366 | 402,078 | 70.0% | 18,736 / 32,000 | 17 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,575,158 | 2,240,189 | 334,969 | 69.8% | 9,973 / 16,512 | 17 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,580,545 | 2,242,420 | 338,125 | 70.9% | 10,383 / 16,000 | 17 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 2,551,634 | 2,269,227 | 282,407 | 67.9% | 5,256 / 8,000 | 14 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 2,557,638 | 2,271,295 | 286,343 | 68.6% | 5,555 / 8,000 | 14 |
@@ -23,7 +25,9 @@ Each merge replaces two IDs with one. **Gross savings** compare final IDs to the
 | SuperBPE C · 65% Romanian · standard | 2,665,649 | 2,371,093 | 294,556 | 65.8% | 5,302 / 8,000 | 14 |
 | SuperBPE C · 70% Romanian · standard | 2,671,425 | 2,373,149 | 298,276 | 66.5% | 5,596 / 8,000 | 14 |
 
-All 37,512 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,152 complete encodings. Width counts stage-one pieces.
+The Unicode count includes 512 additional merge rules. Reuse moves the boundary between two tokens while keeping both positions, so it adds no tail entries or token savings.
+
+All 43,764 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,344 complete encodings. Width counts stage-one pieces.
 
 ### Frequent merges
 
@@ -33,7 +37,9 @@ The five most frequent final stage-two tokens per model. The visible ␠ marks a
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | `,␠` 3,799 | `,␠în` 2,853 | `␠din␠` 2,500 | `␠la␠` 2,323 | `␠a␠fost` 2,244 |
 | SuperBPE A · 70% Romanian · digits + hyphens | `,␠` 3,796 | `,␠în` 2,833 | `␠din␠` 2,502 | `␠la␠` 2,302 | `␠a␠fost` 2,149 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| SuperBPE B · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
 | SuperBPE B · 70% Romanian · digits + hyphens | `,␠` 3,934 | `,␠în` 3,036 | `␠din␠` 2,507 | `␠a␠fost` 2,450 | `␠de␠la` 2,383 |
 | SuperBPE C · 65% Romanian · digits + hyphens | `,␠` 3,939 | `,␠în` 3,595 | `␠a␠fost` 2,876 | `␠de␠la` 2,683 | `␠din␠` 2,517 |
 | SuperBPE C · 70% Romanian · digits + hyphens | `,␠` 3,935 | `,␠în` 3,564 | `␠a␠fost` 2,876 | `␠de␠la` 2,684 | `␠din␠` 2,519 |
@@ -63,7 +69,9 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | SuperBPE C · 65% Romanian · standard | 11.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.69% | 4 |
 | BPE 96k · 65% Romanian · digits + hyphens | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.94% | 4 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 16.0% | 94.2% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 11.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.62% | 4 |
 | BPE 96k · 65% Romanian · digits | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.95% | 4 |
 | BPE 96k · 65% Romanian · hyphens | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.99% | 4 |

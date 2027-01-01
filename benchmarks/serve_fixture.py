@@ -8,8 +8,8 @@ from transformers import LlamaConfig, LlamaForCausalLM
 from rai_superbpe import RAISuperBPETokenizer, RAISuperBPETokenizerFast
 
 
-def build(dest, *, fast=False):
-    tok = (RAISuperBPETokenizerFast if fast else RAISuperBPETokenizer).from_rai()
+def build(dest, *, fast=False, name=None):
+    tok = (RAISuperBPETokenizerFast if fast else RAISuperBPETokenizer).from_rai(name)
     model = LlamaForCausalLM(LlamaConfig(
         vocab_size=len(tok), hidden_size=128, intermediate_size=256, num_hidden_layers=1,
         num_attention_heads=2, num_key_value_heads=1, max_position_embeddings=2048,
@@ -45,5 +45,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--fast", action="store_true", help="Use the local fast tokenizer export")
+    parser.add_argument("--model", help="Bundled SuperBPE ID, including coverage profiles")
     args = parser.parse_args()
-    build(args.destination, fast=args.fast)
+    build(args.destination, fast=args.fast, name=args.model)

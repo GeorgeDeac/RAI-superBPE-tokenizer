@@ -12,7 +12,7 @@ import tokenizers
 import transformers
 from transformers import AutoTokenizer
 
-from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast
+from rai_superbpe import B96, MODELS, RAISuperBPETokenizerFast
 from rai_superbpe.native_json import DEFAULT_PROGRAM, check_export, export_native_json
 from rai_superbpe.verified import VerifiedEncoder
 
@@ -119,8 +119,8 @@ def main():
         "transformers": transformers.__version__,
         "models": {},
     }
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
-    for name in sorted(names, key=lambda x: x != DEFAULT):
+    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [B96]
+    for name in sorted(names, key=lambda x: x != B96):
         row = benchmark(name, args.exports / name, samples, size, args.repeats, args.program)
         report["models"][name] = row
         print(name, row["MB_s"], flush=True)

@@ -4,7 +4,7 @@
 
 ![WMT16 trajectories and marginal savings by allocation](../figures/vocabulary.svg)
 
-Each row keeps the indicated number of non-special vocabulary entries, including the alphabet. The RAI models reserve another 128 controls. We prune the learned vocabulary in order without retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing fits. A separately trained model at that size may behave differently.
+Each row keeps the indicated number of non-special vocabulary entries, including the alphabet. The RAI models reserve another 128 controls. We prune the learned vocabulary in order without retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing fits. A separately trained model at that size may behave differently. The sweep uses B’s trained prefixes. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-b) measures B Reuse and B Unicode separately. Their coverage rules apply after B’s learned merges.
 
 ## Common budget of 80,174 entries
 

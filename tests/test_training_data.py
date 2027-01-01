@@ -6,7 +6,8 @@ import pytest
 
 from benchmarks.common import ROOT, read
 from benchmarks.training_data import CONTEXT, DATASETS, chart, section, table_rows, totals, validate
-from rai_superbpe import MODELS
+from rai_superbpe import B96, MODELS
+from rai_superbpe.names import COVERAGE
 from training.trace_sources import key, summarize
 
 
@@ -25,9 +26,17 @@ def test_training_trace_matches_artifacts_and_reports():
         assert record["framed_sha256"] in (ROOT / "docs/training.md").read_text(encoding="utf-8")
     for recipe in ("quota", "ro70"):
         manifests = list(MODELS.glob(f"{recipe}-*/manifest.json"))
-        assert len(manifests) == 6
+        fits = [p for p in manifests if "coverage" not in read(p)]
+        assert len(fits) == 6
+        assert {p.parent.name for p in manifests if p not in fits} == {
+            name for name in COVERAGE if name.startswith(recipe + "-")
+        }
         for path in manifests:
             manifest = read(path)
+            if "coverage" in manifest:
+                parent = read(MODELS / B96 / "manifest.json")
+                for field in ("train_sha256", "stage1_sha256", "rules_sha256"):
+                    assert manifest[field] == parent[field]
             assert manifest["documents"] == expected[recipe][0]
             assert manifest["sample_sha256"] == read(CONTEXT / (recipe + ".json"))["sha256"]
     assert data["proxy"]["sources"]["fineweb2"] == {"windows": 4096, "utf8_bytes": 1571728}

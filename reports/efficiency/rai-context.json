@@ -1,0 +1,3550 @@
+{
+  "revision": "9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a",
+  "files": {
+    "model.safetensors": "c945b45443bcb005807c3696cd3a5eb93f6bf4ecaa54282ad9cee8dfd35dde7e",
+    "config.json": "37c6352de9a953c356489ca520b4bbd946952a2eec2b4b0269fe234164587404",
+    "tokenizer.json": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a"
+  },
+  "widths": [
+    256,
+    1024,
+    2048,
+    3968
+  ],
+  "target": 64,
+  "batch": 4,
+  "device": "NVIDIA GeForce RTX 3090",
+  "dtype": "torch.bfloat16",
+  "torch": "2.8.0+cu126",
+  "transformers": "5.27.1",
+  "documents": [
+    {
+      "domain": "wiki",
+      "index": 2758,
+      "sha256": "0abf8133ffe1dff6152b0c9640dda62f871801121ccd55d4c6be0d6726484f97",
+      "stop": 5427,
+      "nbytes": 187,
+      "runs": {
+        "256": {
+          "bits": 220.71078997384384,
+          "correct": 35,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 234.8890725794994,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 25,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 239.08964116862325,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 24,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 154.31623397895464,
+          "correct": 43,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 15
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2545,
+      "sha256": "0d40cdda9b08642a8ebd16dc4855bbdcb851db0b95cd1e87a33a1a76f10412ce",
+      "stop": 4616,
+      "nbytes": 223,
+      "runs": {
+        "256": {
+          "bits": 352.9120921389364,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 347.05320704363265,
+          "correct": 26,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 348.1502748870646,
+          "correct": 26,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 348.41442119725366,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2536,
+      "sha256": "0da86267f65dcb2688ec439aef8b9017969b229e7703f92a922ce4687f30ac31",
+      "stop": 6790,
+      "nbytes": 275,
+      "runs": {
+        "256": {
+          "bits": 261.1940124415537,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 33,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 243.50149988318162,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 4
+        },
+        "2048": {
+          "bits": 244.4142862734162,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 4
+        },
+        "3968": {
+          "bits": 241.04399382381516,
+          "correct": 35,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 20,
+          "overlap": 4
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1517,
+      "sha256": "1092c694730b4243f7815543d2a5dd30e6f8a70e8a164480aa98cce87409c2a4",
+      "stop": 5890,
+      "nbytes": 289,
+      "runs": {
+        "256": {
+          "bits": 317.3147256703972,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 51,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 292.00533345750637,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 51,
+          "overlap": 1
+        },
+        "2048": {
+          "bits": 268.2995551309516,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 51,
+          "overlap": 1
+        },
+        "3968": {
+          "bits": 270.1798831416644,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 51,
+          "overlap": 1
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 579,
+      "sha256": "13ccb6c125d4bed080eefb5cfd96ff9cdef91f48e33a72c3c885d53d2e2a2a9e",
+      "stop": 7463,
+      "nbytes": 196,
+      "runs": {
+        "256": {
+          "bits": 388.1229827352167,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 356.2601147341138,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 344.1912999303363,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 57,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 343.16598349153475,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 57,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1994,
+      "sha256": "14d99e3553a841c9933ea06345c3647b9d65b4b29d0ad27ac50c98eec8ec5c32",
+      "stop": 5836,
+      "nbytes": 325,
+      "runs": {
+        "256": {
+          "bits": 360.983650155271,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 352.2377265688201,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 11,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 350.4587106588687,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 9,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 352.84747292940796,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 370,
+      "sha256": "20088c6639ca3f692ef9982fadfabb8b9f17ac4d24456242be9802ac3472b20f",
+      "stop": 4385,
+      "nbytes": 337,
+      "runs": {
+        "256": {
+          "bits": 294.8184663568551,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 15,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 287.42945958479464,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 19,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 286.65358653339604,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 36,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 288.1295794236918,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 23,
+          "overlap": 2
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1063,
+      "sha256": "235d44b035155205e3fce8e882195615f21287c9b116aa9991e6ae6d9e54cc87",
+      "stop": 3975,
+      "nbytes": 190,
+      "runs": {
+        "256": {
+          "bits": 192.75354907543453,
+          "correct": 38,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 36,
+          "overlap": 13
+        },
+        "1024": {
+          "bits": 189.6203501455328,
+          "correct": 38,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 19,
+          "overlap": 12
+        },
+        "2048": {
+          "bits": 188.42017835811407,
+          "correct": 38,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 19,
+          "overlap": 12
+        },
+        "3968": {
+          "bits": 186.95933069646554,
+          "correct": 39,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 19,
+          "overlap": 12
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 188,
+      "sha256": "2674aea4f2fa1eae9cc2c7278b41acdcda510d7b1ea42815a4bae2dec11720e0",
+      "stop": 6326,
+      "nbytes": 354,
+      "runs": {
+        "256": {
+          "bits": 367.72744097387243,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 35,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 368.2661990450257,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 18,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 368.3104644031258,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 22,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 367.4960929902995,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1036,
+      "sha256": "281683f30cbbaead58397124b08f95082ce54970a7c4e70137eece8d411c677d",
+      "stop": 7655,
+      "nbytes": 230,
+      "runs": {
+        "256": {
+          "bits": 187.36623158263527,
+          "correct": 42,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 30,
+          "overlap": 26
+        },
+        "1024": {
+          "bits": 103.31833278577288,
+          "correct": 50,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 30,
+          "overlap": 26
+        },
+        "2048": {
+          "bits": 110.29396798435704,
+          "correct": 49,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 30,
+          "overlap": 22
+        },
+        "3968": {
+          "bits": 108.01646020705688,
+          "correct": 50,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 27
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2474,
+      "sha256": "2841ab6ebb0daefceb755d5c64800091b55076092708539f929f11c324b6148b",
+      "stop": 4560,
+      "nbytes": 269,
+      "runs": {
+        "256": {
+          "bits": 261.7517929356708,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 251.2722439493126,
+          "correct": 29,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 1
+        },
+        "2048": {
+          "bits": 248.25770671953623,
+          "correct": 29,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 37,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 244.16016886833168,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 12,
+          "overlap": 2
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 811,
+      "sha256": "2a2da6eb3fbf25ea8ffa13cc83af1b270b3e2000c4a63a5c767b112a1a3cc623",
+      "stop": 4086,
+      "nbytes": 317,
+      "runs": {
+        "256": {
+          "bits": 323.3065197409431,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 321.0990703789309,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 327.56144375968233,
+          "correct": 26,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 307.486871217112,
+          "correct": 28,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 9,
+          "overlap": 1
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2541,
+      "sha256": "2c3775faf3c756f190f94a5ebf3e94c086a41ed82224899c0b3b6ffd8572ef56",
+      "stop": 4183,
+      "nbytes": 336,
+      "runs": {
+        "256": {
+          "bits": 290.4820202136406,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 47,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 269.73504142422087,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 47,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 265.28807420108484,
+          "correct": 26,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 24,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 264.4216587785354,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 34,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1467,
+      "sha256": "32663dac6e9139c7f0541b771ffd158bf56df0019d62ff71bfa977eaa7ba0eb1",
+      "stop": 6218,
+      "nbytes": 223,
+      "runs": {
+        "256": {
+          "bits": 445.0810604536058,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 57,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 352.6617206997269,
+          "correct": 26,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 8,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 341.23658781626983,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 337.7148529356713,
+          "correct": 28,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2046,
+      "sha256": "363ead0ea67f772a99a356fa79521af80df32f559daf5ee14318a7e756902e88",
+      "stop": 6314,
+      "nbytes": 352,
+      "runs": {
+        "256": {
+          "bits": 323.3886404307545,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 34,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 316.57716045352356,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 319.56758331939653,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 320.50594867673954,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1130,
+      "sha256": "37e869b7fd0d2e72138c19b254a3cf4d7ba5da0a7729af19c33b3ecb3346c302",
+      "stop": 11014,
+      "nbytes": 367,
+      "runs": {
+        "256": {
+          "bits": 306.739027880852,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 5,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 278.18065333428837,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 20,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 277.6054638132016,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 30,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 277.51796824688887,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 20,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1333,
+      "sha256": "39dc6588baa85161d0f081ff3ef4af45d5c3fd81c748cd57313ed761c6ac3c4f",
+      "stop": 5065,
+      "nbytes": 344,
+      "runs": {
+        "256": {
+          "bits": 296.6235326540225,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 4
+        },
+        "1024": {
+          "bits": 281.23727640102015,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 10,
+          "overlap": 5
+        },
+        "2048": {
+          "bits": 279.65813748346255,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 9,
+          "overlap": 4
+        },
+        "3968": {
+          "bits": 275.4671519909367,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 4,
+          "overlap": 4
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2223,
+      "sha256": "3d2731f04678c53275c647114368550b50cbc304d0ebe4dda3e567ac44145d4f",
+      "stop": 3978,
+      "nbytes": 358,
+      "runs": {
+        "256": {
+          "bits": 383.8500236389002,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 7,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 384.9543206452498,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 15,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 369.0256918270123,
+          "correct": 22,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 368.86327805604685,
+          "correct": 22,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 776,
+      "sha256": "612f5ec3a6e0c69e1bd49c5bb3d769d29b0cfb75c792927ffa36ee1499e37e88",
+      "stop": 4745,
+      "nbytes": 143,
+      "runs": {
+        "256": {
+          "bits": 271.883624141929,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 25,
+          "overlap": 10
+        },
+        "1024": {
+          "bits": 266.1748276276759,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 10
+        },
+        "2048": {
+          "bits": 267.34330909408607,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 10
+        },
+        "3968": {
+          "bits": 268.8310776392576,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 10
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1914,
+      "sha256": "64d11a2f5e9fdc16762b98b45a02f6565c7478bc9de2acdc958225fc9202de54",
+      "stop": 4555,
+      "nbytes": 120,
+      "runs": {
+        "256": {
+          "bits": 231.92098903455513,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 37,
+          "overlap": 4
+        },
+        "1024": {
+          "bits": 198.6363108787612,
+          "correct": 37,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 2
+        },
+        "2048": {
+          "bits": 199.8888840800681,
+          "correct": 36,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 49,
+          "overlap": 2
+        },
+        "3968": {
+          "bits": 200.10922259775208,
+          "correct": 35,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 36,
+          "overlap": 5
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1392,
+      "sha256": "6c402c50adab37e5e279fe6a8ac706c66a17143444e442e60fde30d20fade9ea",
+      "stop": 7691,
+      "nbytes": 137,
+      "runs": {
+        "256": {
+          "bits": 153.85489335453224,
+          "correct": 42,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 23
+        },
+        "1024": {
+          "bits": 155.254679476476,
+          "correct": 44,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 22,
+          "overlap": 22
+        },
+        "2048": {
+          "bits": 155.92525086711723,
+          "correct": 44,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 22,
+          "overlap": 22
+        },
+        "3968": {
+          "bits": 155.94743673666215,
+          "correct": 43,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 22,
+          "overlap": 22
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1007,
+      "sha256": "7092379abf20150ce8cf02a43f6f1d7e7d552b70100a2518f1e28193eb3d299e",
+      "stop": 4751,
+      "nbytes": 342,
+      "runs": {
+        "256": {
+          "bits": 380.24413391081066,
+          "correct": 23,
+          "generated": 58,
+          "eos": true,
+          "exact": false,
+          "grams": 55,
+          "repeated": 13,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 350.2690147469179,
+          "correct": 23,
+          "generated": 42,
+          "eos": true,
+          "exact": false,
+          "grams": 39,
+          "repeated": 1,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 345.8893039263634,
+          "correct": 22,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 343.54302180868956,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 15,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 2693,
+      "sha256": "860313d6717d859f9f6ffea072d606bc053df0420d8aa9794227db5a07918806",
+      "stop": 5871,
+      "nbytes": 308,
+      "runs": {
+        "256": {
+          "bits": 280.9207547231716,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 259.1289915459328,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 1
+        },
+        "2048": {
+          "bits": 254.62711403054305,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 25,
+          "overlap": 1
+        },
+        "3968": {
+          "bits": 253.2305294140362,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 5
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "index": 1797,
+      "sha256": "b1fd3d5accad534c9d81872fe9d7264e1de47cc015b153da93841ce538509e06",
+      "stop": 4020,
+      "nbytes": 285,
+      "runs": {
+        "256": {
+          "bits": 447.8387313875513,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 442.5668877827403,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 25,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 420.5343161839996,
+          "correct": 14,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 22,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 386.46486941788925,
+          "correct": 17,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 105,
+      "sha256": "0499d777ccc7696cb5ab3eb8ed4def7fc177ce8316911a620df45efa738a4bd4",
+      "stop": 4434,
+      "nbytes": 345,
+      "runs": {
+        "256": {
+          "bits": 421.48152081083424,
+          "correct": 14,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 422.55452916198175,
+          "correct": 15,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 419.7803851146971,
+          "correct": 15,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 416.1748789284091,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 201,
+      "sha256": "0b336d17b228dfd3c7eb7db9cbe7ca4a393d59186bb02def2be931b61f9d8824",
+      "stop": 4544,
+      "nbytes": 275,
+      "runs": {
+        "256": {
+          "bits": 421.82814056089774,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 44,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 410.27628744481694,
+          "correct": 14,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 384.0027054121917,
+          "correct": 17,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 33,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 385.2599880404177,
+          "correct": 17,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 23,
+      "sha256": "0e53945d82d1c57f51532b3bb75d6fd0f8bbf4de682668678d022588f000c5e7",
+      "stop": 4694,
+      "nbytes": 264,
+      "runs": {
+        "256": {
+          "bits": 363.5431688860553,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 363.7037151958348,
+          "correct": 15,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 361.1025304109575,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 359.66308872825374,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 29,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 14,
+      "sha256": "198eae667b183eaf59c9b1f30e80b9caae08d138d87410b92f5210313f446b20",
+      "stop": 4494,
+      "nbytes": 191,
+      "runs": {
+        "256": {
+          "bits": 323.1698199946503,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 5
+        },
+        "1024": {
+          "bits": 324.4641392994086,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 312.0105346346319,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 311.66688037763834,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 171,
+      "sha256": "1f201baa8cb5f6851194ed1ad6ca1a3602dd1798fe6ef1ed50761a20b1490132",
+      "stop": 3981,
+      "nbytes": 288,
+      "runs": {
+        "256": {
+          "bits": 365.4522467751492,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 34,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 356.7027415720645,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 48,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 358.00765260472554,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 48,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 357.4596668478978,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 161,
+      "sha256": "2f88243bff8c19306dfdfcfd4e282073ddc6b8972787d4c9f051c668ec4ba93a",
+      "stop": 6064,
+      "nbytes": 216,
+      "runs": {
+        "256": {
+          "bits": 476.8768693160597,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 24,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 112.53496079283778,
+          "correct": 54,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 78.51601134881501,
+          "correct": 55,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 11,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 74.03515306622636,
+          "correct": 56,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 36,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 149,
+      "sha256": "31f5fa3fc1b3fe3b1af60816b015a238aac63f591f200c022550b203053be49a",
+      "stop": 4015,
+      "nbytes": 234,
+      "runs": {
+        "256": {
+          "bits": 419.9669695534779,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 47,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 354.92264794089306,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 44,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 350.39242340187,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 43,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 341.64229866890673,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 43,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 172,
+      "sha256": "37a1451296eafa292f01b3b670683b72b2a9094579e53b3f87a7ca3b730dcdf8",
+      "stop": 5060,
+      "nbytes": 255,
+      "runs": {
+        "256": {
+          "bits": 337.9131286349722,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 339.28071496649636,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 338.98195286387437,
+          "correct": 26,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 342.5462671293964,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 120,
+      "sha256": "391786d0abe5354c95d7c15480bc60c6a0f8cc349409541af02a213e3aa9c6a9",
+      "stop": 7564,
+      "nbytes": 291,
+      "runs": {
+        "256": {
+          "bits": 413.86019344647264,
+          "correct": 9,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 35,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 407.85244043277027,
+          "correct": 9,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 399.992644668215,
+          "correct": 10,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 398.1570494158253,
+          "correct": 10,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 64,
+      "sha256": "3a93c23a489b8259d22403cf38b46d86b32d3e2a66696ec44af5ecb7d462c4d7",
+      "stop": 4067,
+      "nbytes": 227,
+      "runs": {
+        "256": {
+          "bits": 411.80232440488066,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 380.90453246132284,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 51,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 370.9749312162557,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 57,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 358.5102129145101,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 194,
+      "sha256": "52563a5df410cf7651674fc0083ed515a06cdd733b631088c22858788c9304e5",
+      "stop": 24620,
+      "nbytes": 338,
+      "runs": {
+        "256": {
+          "bits": 306.0401206891068,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 35,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 308.8061596104088,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 33,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 307.90106727335916,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 52,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 306.95821064808194,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 121,
+      "sha256": "5624db69959f2503d3ea300ef5f4858a5f80fb4b749225fa682d583340b98ac4",
+      "stop": 6922,
+      "nbytes": 152,
+      "runs": {
+        "256": {
+          "bits": 380.44668367474867,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 50,
+          "overlap": 2
+        },
+        "1024": {
+          "bits": 321.1720539631725,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 58,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 295.5624854801725,
+          "correct": 28,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 43,
+          "overlap": 2
+        },
+        "3968": {
+          "bits": 263.2283925187846,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 2
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 86,
+      "sha256": "6663592582881cb6fad74dc54a8874239af4b88c041b2dc55dc3d1258ee012f6",
+      "stop": 6019,
+      "nbytes": 272,
+      "runs": {
+        "256": {
+          "bits": 407.1006940795718,
+          "correct": 17,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 397.7848621909238,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 396.25726964769905,
+          "correct": 17,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 34,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 390.87525938914655,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 36,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 174,
+      "sha256": "87a86530e66032d9818bf007465cb9dce479acaf0a8f1d608a80dba7d495d717",
+      "stop": 12030,
+      "nbytes": 277,
+      "runs": {
+        "256": {
+          "bits": 393.8146692687549,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 388.5750265729016,
+          "correct": 15,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 43,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 389.02761336586155,
+          "correct": 15,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 382.2296268878058,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 47,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 2,
+      "sha256": "913a2e4bc9769928cf0a4dd6d16a86909daf5129331e8aafc72f1d2115cbd2ba",
+      "stop": 8689,
+      "nbytes": 299,
+      "runs": {
+        "256": {
+          "bits": 345.5361382341971,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 42,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 343.8630619361613,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 341.2512740500207,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 30,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 341.34553515046997,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 40,
+      "sha256": "a308c6c6220fa321adc5423a3b05b6af8b23e3f999929b3583b8fe2ce1125f1a",
+      "stop": 5225,
+      "nbytes": 308,
+      "runs": {
+        "256": {
+          "bits": 427.0298555341998,
+          "correct": 14,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 43,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 414.75969777949433,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 48,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 415.701285863426,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 413.92216779846717,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 43,
+      "sha256": "ad9d92fd73b46776867fbda3359169c3f73dcf5e71a171f19c5c7496579373b6",
+      "stop": 9506,
+      "nbytes": 233,
+      "runs": {
+        "256": {
+          "bits": 508.0497518169646,
+          "correct": 6,
+          "generated": 5,
+          "eos": true,
+          "exact": false,
+          "grams": 2,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 375.98282270041034,
+          "correct": 16,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 20,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 331.5108200657957,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 24,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 338.2608465060601,
+          "correct": 20,
+          "generated": 9,
+          "eos": true,
+          "exact": false,
+          "grams": 6,
+          "repeated": 0,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 81,
+      "sha256": "ae8ebbe3f8b1589267ec07a65e51ed549cffe5a778bd592cca6bb550a71ed624",
+      "stop": 4149,
+      "nbytes": 315,
+      "runs": {
+        "256": {
+          "bits": 301.4705586630698,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 299.7437891908093,
+          "correct": 22,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 299.82255695531353,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 37,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 298.778593995306,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 31,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 30,
+      "sha256": "b4e4e9c4f4f54f76b747ae0e4c15a968f7c9065ac8774601a3a453678426886e",
+      "stop": 40252,
+      "nbytes": 254,
+      "runs": {
+        "256": {
+          "bits": 375.5890717079509,
+          "correct": 17,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 45,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 379.08067355666185,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 43,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 380.1482393099062,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 380.1522728070923,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 164,
+      "sha256": "b9f9d888786183a561bc345380205df7e4fac6f650c68ac66543729427352cb9",
+      "stop": 4133,
+      "nbytes": 279,
+      "runs": {
+        "256": {
+          "bits": 348.0714284790845,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 338.02196280156494,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 337.89747457859477,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 42,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 335.22330049642727,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 93,
+      "sha256": "c0ceeffd5a935098527e03403dac81b643ffffe67ba08752cf7d72e0460b5921",
+      "stop": 9146,
+      "nbytes": 334,
+      "runs": {
+        "256": {
+          "bits": 374.3387542258862,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 374.9327371968289,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 376.46755531031425,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 375.1334608157256,
+          "correct": 20,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 175,
+      "sha256": "c4dfb0062b13244342e17713d9c2045b596342b5857f9ad25d6dc1f3ac1ddb23",
+      "stop": 4519,
+      "nbytes": 248,
+      "runs": {
+        "256": {
+          "bits": 500.158480677961,
+          "correct": 11,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 498.9775862703436,
+          "correct": 11,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 48,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 490.2374357142128,
+          "correct": 13,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 488.4076992424997,
+          "correct": 12,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 214,
+      "sha256": "d304c65a1b01988355fe08c586745776093892099e67ab9125766c68e97d0fa1",
+      "stop": 13368,
+      "nbytes": 342,
+      "runs": {
+        "256": {
+          "bits": 405.52151439314054,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 24,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 396.0712560357957,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 394.7916460131508,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 389.52951397706966,
+          "correct": 21,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "books",
+      "index": 50,
+      "sha256": "d7e15b390c614997a1e4f4bb6ed74411b16f29a240cf27e90596f1c0440379ee",
+      "stop": 7291,
+      "nbytes": 249,
+      "runs": {
+        "256": {
+          "bits": 369.5064473335383,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 12,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 369.36656315916935,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 4,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 369.09995604076283,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 38,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 370.5397068246603,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 29,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 93,
+      "sha256": "0152bcb6ea6d925fd4a08e06611b0aaccd8997c9697df5f2cf31118cae3e9617",
+      "stop": 6645,
+      "nbytes": 363,
+      "runs": {
+        "256": {
+          "bits": 225.6500754939725,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 215.1158136430462,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 3
+        },
+        "2048": {
+          "bits": 214.27087057155,
+          "correct": 35,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 2,
+          "overlap": 1
+        },
+        "3968": {
+          "bits": 211.1623215177484,
+          "correct": 36,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 13,
+          "overlap": 1
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 0,
+      "sha256": "01e092ddd0b57c66a480a04ca41d74a7a7bf9290870d39d15c956a8a35c10b6d",
+      "stop": 5340,
+      "nbytes": 165,
+      "runs": {
+        "256": {
+          "bits": 530.161823823657,
+          "correct": 11,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 536.7641249105423,
+          "correct": 9,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 537.0886288328533,
+          "correct": 9,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 55,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 540.2744312653589,
+          "correct": 9,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 62,
+      "sha256": "0775e6755d3bee9d96aec8774b3fa2bbd137dc4b942ca5ff5a72404cc2d8608e",
+      "stop": 72189,
+      "nbytes": 341,
+      "runs": {
+        "256": {
+          "bits": 244.3132175964622,
+          "correct": 37,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 9,
+          "overlap": 3
+        },
+        "1024": {
+          "bits": 33.57988400477235,
+          "correct": 62,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 27
+        },
+        "2048": {
+          "bits": 33.657743917789816,
+          "correct": 62,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 23
+        },
+        "3968": {
+          "bits": 35.50426579944485,
+          "correct": 62,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 23
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 130,
+      "sha256": "0ac2e0642ac1d4d2518b1f38d33ce2b2813b3722b4ad4faa285f6c656c94bd39",
+      "stop": 6506,
+      "nbytes": 339,
+      "runs": {
+        "256": {
+          "bits": 198.71480165542306,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 2
+        },
+        "1024": {
+          "bits": 199.80291729138804,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 2
+        },
+        "2048": {
+          "bits": 199.58378988854773,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 2
+        },
+        "3968": {
+          "bits": 201.32947356717398,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 2
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 126,
+      "sha256": "0c1faecc8afa9de052c2b1b2951ee4fd27ac917df64e7ce562246924bcaf32cb",
+      "stop": 109920,
+      "nbytes": 438,
+      "runs": {
+        "256": {
+          "bits": 289.6867346845155,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 7,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 282.76219923496603,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 29,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 279.64766395550714,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 8,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 277.675988414442,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 110,
+      "sha256": "221ff1575980f634f9af3098ffa00d0a098e1369dcfc446b3a61ff3b3d37f9d9",
+      "stop": 13100,
+      "nbytes": 133,
+      "runs": {
+        "256": {
+          "bits": 242.18667033661202,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 132.99069010825485,
+          "correct": 41,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 118.64607417095954,
+          "correct": 45,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 33,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 113.03353809871955,
+          "correct": 43,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 26,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 39,
+      "sha256": "274b949334ddd9ab0e099c8991ac65c4cb04f23ca64aa2a301c1e7c91e17a53d",
+      "stop": 8965,
+      "nbytes": 268,
+      "runs": {
+        "256": {
+          "bits": 264.5808199931176,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 260.06174248912004,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 52,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 259.91806784601386,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 52,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 267.6037038477043,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 52,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 38,
+      "sha256": "2d6635993d848950026cc8d9cbe6562ca18a50751782a7b414cbf4c2e6b4a04d",
+      "stop": 7482,
+      "nbytes": 193,
+      "runs": {
+        "256": {
+          "bits": 214.7310493622829,
+          "correct": 28,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 138.94991695410266,
+          "correct": 38,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 23,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 110.11484703708108,
+          "correct": 43,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 110.6196133186145,
+          "correct": 41,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 19,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 92,
+      "sha256": "2ed6103688f1c531c219b22f3cca2fe842af3c546e7d9b04eb76b3f01bb4299f",
+      "stop": 4111,
+      "nbytes": 286,
+      "runs": {
+        "256": {
+          "bits": 192.41727593823376,
+          "correct": 45,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 4
+        },
+        "1024": {
+          "bits": 190.5500635770753,
+          "correct": 44,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 23,
+          "overlap": 5
+        },
+        "2048": {
+          "bits": 188.87589030600765,
+          "correct": 45,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 9
+        },
+        "3968": {
+          "bits": 186.3134792144167,
+          "correct": 44,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 27,
+          "overlap": 5
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 91,
+      "sha256": "333541bb15eebea7b8c7efe95e6684ba5e939acc2c8d2146bea2bb27372b4c6e",
+      "stop": 6653,
+      "nbytes": 154,
+      "runs": {
+        "256": {
+          "bits": 394.5090868737215,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 33,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 1.0834873829623686,
+          "correct": 64,
+          "generated": 64,
+          "eos": false,
+          "exact": true,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 61
+        },
+        "2048": {
+          "bits": 0.9033268310976748,
+          "correct": 64,
+          "generated": 64,
+          "eos": false,
+          "exact": true,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 61
+        },
+        "3968": {
+          "bits": 0.910960624328721,
+          "correct": 64,
+          "generated": 64,
+          "eos": false,
+          "exact": true,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 61
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 51,
+      "sha256": "34b2423879298035c9d1e8965ce445e93feabcce9f3915d6881659b0accbf347",
+      "stop": 4709,
+      "nbytes": 365,
+      "runs": {
+        "256": {
+          "bits": 212.22894776420122,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 22,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 157.25976864051665,
+          "correct": 36,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 3,
+          "overlap": 11
+        },
+        "2048": {
+          "bits": 154.34125287118735,
+          "correct": 38,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 11
+        },
+        "3968": {
+          "bits": 155.14780504238567,
+          "correct": 38,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 11
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 60,
+      "sha256": "37dd6ad32e6faf5a062e3f280ffeac19b2dbae6414e5c4fc0579207b06d878e5",
+      "stop": 6033,
+      "nbytes": 392,
+      "runs": {
+        "256": {
+          "bits": 307.4781213619296,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 297.73184449450144,
+          "correct": 25,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 46,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 296.034838953999,
+          "correct": 27,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 23,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 294.1345220851877,
+          "correct": 28,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 21,
+          "overlap": 2
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 107,
+      "sha256": "3d27d741e582d8fe78c9530ce239f8099f56f94811aff29a60f7a8eecdece9ef",
+      "stop": 4139,
+      "nbytes": 294,
+      "runs": {
+        "256": {
+          "bits": 173.49926734619976,
+          "correct": 43,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 13
+        },
+        "1024": {
+          "bits": 169.9649066514823,
+          "correct": 41,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 31,
+          "overlap": 3
+        },
+        "2048": {
+          "bits": 171.51377349308402,
+          "correct": 39,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 35,
+          "overlap": 2
+        },
+        "3968": {
+          "bits": 188.2998628469009,
+          "correct": 39,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 3
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 19,
+      "sha256": "43e2833d0e9d07a1cb9680a456695d789ca7c84df2b51871bf2cd9ab0c69a1c8",
+      "stop": 5760,
+      "nbytes": 189,
+      "runs": {
+        "256": {
+          "bits": 169.7848993494697,
+          "correct": 42,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 3
+        },
+        "1024": {
+          "bits": 173.0189443773633,
+          "correct": 41,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 8
+        },
+        "2048": {
+          "bits": 173.38989890417588,
+          "correct": 40,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 8
+        },
+        "3968": {
+          "bits": 174.11757486122823,
+          "correct": 40,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 12,
+          "overlap": 13
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 118,
+      "sha256": "4d0d604608705c2ce267973a793692cd2a1cd9724b6acd084c941ceb70a07727",
+      "stop": 5020,
+      "nbytes": 353,
+      "runs": {
+        "256": {
+          "bits": 182.72848459390408,
+          "correct": 48,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 17,
+          "overlap": 17
+        },
+        "1024": {
+          "bits": 170.87209074158906,
+          "correct": 48,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 18,
+          "overlap": 25
+        },
+        "2048": {
+          "bits": 167.9220714255752,
+          "correct": 48,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 18,
+          "overlap": 25
+        },
+        "3968": {
+          "bits": 168.01220447994842,
+          "correct": 48,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 18,
+          "overlap": 25
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 108,
+      "sha256": "4d1c6352e44afcc2ff1df1a3e3096ce22c5c73eba4a753ce498f1933951bf841",
+      "stop": 5965,
+      "nbytes": 640,
+      "runs": {
+        "256": {
+          "bits": 236.91427330976933,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 44,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 225.44773100510037,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 223.84096044548008,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 56,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 212.51854151419752,
+          "correct": 35,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 2,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 23,
+      "sha256": "509da2987018178556d329e3e90dce81494c88a6450bb6da074b22d7fc9cedac",
+      "stop": 4131,
+      "nbytes": 164,
+      "runs": {
+        "256": {
+          "bits": 234.66343286602398,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 52,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 237.09550712105676,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 31,
+          "overlap": 1
+        },
+        "2048": {
+          "bits": 236.88410354211882,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 31,
+          "overlap": 1
+        },
+        "3968": {
+          "bits": 240.59238593578175,
+          "correct": 32,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 44,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 86,
+      "sha256": "55e4eb82e1aaf88626ad3ed2b3242c2eaa1e327f31bea0a9bd577914ba0bdcbb",
+      "stop": 5790,
+      "nbytes": 178,
+      "runs": {
+        "256": {
+          "bits": 398.9085145262063,
+          "correct": 22,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 3
+        },
+        "1024": {
+          "bits": 400.6786928039863,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 54,
+          "overlap": 3
+        },
+        "2048": {
+          "bits": 387.14682083857434,
+          "correct": 23,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 3
+        },
+        "3968": {
+          "bits": 389.32618103739406,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 53,
+          "overlap": 3
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 61,
+      "sha256": "59dc8c4390e41adb933dfc573d22a346eaff9215b7598900f9b0db2a525a91e5",
+      "stop": 11491,
+      "nbytes": 343,
+      "runs": {
+        "256": {
+          "bits": 169.4442950594164,
+          "correct": 35,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 1
+        },
+        "1024": {
+          "bits": 171.73355339684207,
+          "correct": 34,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 171.4531488916686,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 118.92013996455896,
+          "correct": 39,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 1,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 127,
+      "sha256": "5bcb087e9b50302adc5cba2ac9301714a9edbcc5d226812cadf420aea3c19249",
+      "stop": 8824,
+      "nbytes": 275,
+      "runs": {
+        "256": {
+          "bits": 247.0937997014183,
+          "correct": 29,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 13,
+          "overlap": 12
+        },
+        "1024": {
+          "bits": 247.51350650948837,
+          "correct": 29,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 12
+        },
+        "2048": {
+          "bits": 247.48139961012734,
+          "correct": 28,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 28,
+          "overlap": 12
+        },
+        "3968": {
+          "bits": 247.20083247898216,
+          "correct": 29,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 14,
+          "overlap": 12
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 58,
+      "sha256": "5eda8112cb30df79805758a12894fb4c97c5e16cb1ee2ba8b049b0bad9182fee",
+      "stop": 4195,
+      "nbytes": 285,
+      "runs": {
+        "256": {
+          "bits": 178.75965131778295,
+          "correct": 43,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 29,
+          "overlap": 4
+        },
+        "1024": {
+          "bits": 178.18151375864764,
+          "correct": 42,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 29,
+          "overlap": 4
+        },
+        "2048": {
+          "bits": 178.3240461937999,
+          "correct": 41,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 34,
+          "overlap": 4
+        },
+        "3968": {
+          "bits": 177.78495394809553,
+          "correct": 44,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 34,
+          "overlap": 4
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 11,
+      "sha256": "71c10c5446a06477a87deb4d9bf4b9b13787b8619752429c332622bc008d22eb",
+      "stop": 12049,
+      "nbytes": 355,
+      "runs": {
+        "256": {
+          "bits": 255.6760920893395,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 26,
+          "overlap": 2
+        },
+        "1024": {
+          "bits": 255.14745790469863,
+          "correct": 30,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 20,
+          "overlap": 5
+        },
+        "2048": {
+          "bits": 254.17658556172236,
+          "correct": 31,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 32,
+          "overlap": 2
+        },
+        "3968": {
+          "bits": 249.94323759705554,
+          "correct": 33,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 40,
+          "overlap": 2
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 59,
+      "sha256": "746293c5e80442f023cbd59e45d8b714f1e9f17eeb1ddad38b67920a71eb1c3c",
+      "stop": 4459,
+      "nbytes": 414,
+      "runs": {
+        "256": {
+          "bits": 282.1567429818979,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 13,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 283.7163737743923,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 6,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 282.28639320337714,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 7,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 278.6304609719222,
+          "correct": 24,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 3,
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "domain": "legal",
+      "index": 80,
+      "sha256": "748642b8bdbf2c13b82c64055bad282781c3aa5e11e36767f725c2eafacfb542",
+      "stop": 5447,
+      "nbytes": 400,
+      "runs": {
+        "256": {
+          "bits": 300.38035177131104,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 16,
+          "overlap": 0
+        },
+        "1024": {
+          "bits": 295.1045298307338,
+          "correct": 18,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 0,
+          "overlap": 0
+        },
+        "2048": {
+          "bits": 294.6407379614588,
+          "correct": 19,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 16,
+          "overlap": 0
+        },
+        "3968": {
+          "bits": 281.6334254068256,
+          "correct": 22,
+          "generated": 64,
+          "eos": false,
+          "exact": false,
+          "grams": 61,
+          "repeated": 13,
+          "overlap": 0
+        }
+      }
+    }
+  ]
+}

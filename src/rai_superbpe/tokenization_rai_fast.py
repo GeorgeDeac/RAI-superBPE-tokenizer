@@ -19,12 +19,12 @@ from .tokenization_rai import RAISuperBPETokenizer, _RAIBundle, _as_tensors
 # Encoding has no public constructor for an already tokenized row. Use its
 # in-memory state format only on tested versions, never with external state.
 # Other versions go through the public Tokenizers callback below.
-_PACKED = tokenizers.__version__ in {"0.23.2", "0.23.3", "0.23.3+superbpe.1"}
+_PACKED = tokenizers.__version__ in {"0.23.2", "0.23.3", "0.23.3+superbpe.1", "0.23.3+superbpe.2"}
 
 
 def _pack(engine, ids, first):
     """Construct one native alignment in bulk, in original character coordinates."""
-    groups, spans = first.word_ids, first.offsets
+    groups, spans = first.word_ids, engine._offsets(first)
     words, offsets = [], []
     start = word = 0
     for idx in ids:
@@ -116,7 +116,7 @@ class _TwoStage:
         def split(_, text):
             first = engine._normalized.encode(str(text), add_special_tokens=False)
             ids = engine._second([first])[0]
-            words, offsets = first.word_ids, first.offsets
+            words, offsets = first.word_ids, engine._offsets(first)
             cuts = []
             start = end = 0
             for i, idx in enumerate(ids):
@@ -172,6 +172,10 @@ class RAISuperBPETokenizerFast(_RAIBundle, PreTrainedTokenizerFast):
         self._build_backend(list(kwargs["added_tokens_decoder"].values()))
 
     def _build_backend(self, controls):
+        if self.engine.backend == "rust":
+            self._tokenizer = self.engine._rust_tokenizer()
+            self._lock = RLock()
+            return
         # All input spans have tokens before WordLevel runs. The vocabulary
         # supplies the original surfaces, conversion between IDs and pieces,
         # and a fail-closed lookup for any accidentally unhandled span.
@@ -260,7 +264,7 @@ class RAISuperBPETokenizerFast(_RAIBundle, PreTrainedTokenizerFast):
         if kwargs.get("return_overflowing_tokens") and kwargs.get("max_length") is not None:
             if not 0 <= kwargs.get("stride", 0) < kwargs["max_length"]:
                 raise ValueError("stride must be smaller than max_length")
-        if (_PACKED and text_pair is None and not kwargs.get("return_overflowing_tokens")
+        if (self.engine.backend != "rust" and _PACKED and text_pair is None and not kwargs.get("return_overflowing_tokens")
                 and (isinstance(text, str) or (isinstance(text, (list, tuple))
                                              and all(isinstance(s, str) for s in text)))):
             return self._plain_batch(text, return_tensors=return_tensors, **kwargs)

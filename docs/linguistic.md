@@ -2,7 +2,7 @@
 
 [Stable IDs](model-index.md) · [Overview](../reports/linguistic/README.md) · [G2](../reports/linguistic/g2.md) · [Syntax](../reports/linguistic/syntax.md) · [Diagnostics](../reports/linguistic/diagnostics.md) · [Curated gate](../reports/linguistic/gate.md)
 
-The G2 and dependency reports compare **56 configurations**. Of these, 25 ship with the tokenizer package. The repository also contains 19 experimental controls. Eleven external tokenizers and a second run of Neurograf with the Romanian spelling normalizer complete the comparison. Several references share a vocabulary or produce identical results. The gate and runtime diagnostics focus on the 25 packaged models.
+The G2 and dependency reports compare **58 configurations**. Of these, 27 ship with the tokenizer package. The repository also contains 19 experimental controls. Eleven external tokenizers and a second run of Neurograf with the Romanian spelling normalizer complete the comparison. Several references share a vocabulary or produce identical results. The gate and runtime diagnostics focus on the 27 packaged models.
 
 ## Reproduce the results
 
@@ -14,7 +14,7 @@ python -m benchmarks.linguistic --models ro70-baseline quota-both-B --check
 python -m benchmarks.linguistic --check
 ```
 
-The first run selects **BPE 96k (released) · 70% Romanian · standard** and **SuperBPE B · 65% Romanian · digits + hyphens**. The second runs the 44 local G2 and UD configurations and all 25 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
+The first run selects **BPE 96k (released) · 70% Romanian · standard** and **SuperBPE B · 65% Romanian · digits + hyphens**. The second runs the 46 local G2 and UD configurations and all 27 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
 
 To reproduce the external rows, place each pinned tokenizer at `external/<name>/tokenizer.json` according to [external.json](../src/rai_superbpe/external.json), observing the individual licenses. The loader verifies each checksum. **Neurograf 80k · Romanian normalization** reuses the file for **Neurograf 80k · original**. To regenerate Markdown from existing results, use the second command below.
 
@@ -43,7 +43,7 @@ Hyphens flanked by letters are counted separately inside and between syntactic w
 
 ### Merge verification and robustness
 
-For each SuperBPE model, the benchmark independently expands full-budget BPE parent IDs down to the stage-one cutoff. It verifies those IDs against both direct stage-one encoding and expansion of the final IDs on every public document. A heap replays the lowest-ranked pair with leftmost tie breaking on the first 32 documents of each domain. Rule operands are checked against the training exclusions.
+For each SuperBPE model, the benchmark independently expands full-budget BPE parent IDs down to the stage-one cutoff. It verifies those IDs against both direct stage-one encoding and expansion of the final IDs on every public document. A heap replays the lowest-ranked pair with leftmost tie breaking on the first 32 documents of each domain. The learned phrase rules obey the training exclusions. For B Unicode the audit separately checks that the 512 additional rules join incomplete UTF-8 fragments into complete text. For B Reuse it replays the two-token replacements after the ranked merges.
 
 An occurrence of a final token containing k stage-one pieces saves k − 1 IDs. The across-word category requires a letter on each side of whitespace inside that token. The histogram must account for the entire reduction from stage one. A full-size BPE parent has more ordinary BPE rules than the truncated first stage, so the net gain against that parent can be smaller.
 

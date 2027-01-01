@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="681" viewBox="0 0 1040 681" role="img" aria-labelledby="name description">
+<title id="name">Byte fallback in Romanian text</title><desc id="description">Partial tokens by domain, plus the mean before and after replacing nonbreaking spaces.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="681" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI    /    SuperBPE B     •     G2 CORPUS v0</text>
+<text x="1006" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">3,806 documents     /     5 domains     /     All bars use a 0–0.6% scale</text>
+<text x="32" y="87" text-anchor="start" font-size="34" font-weight="700" fill="#162f43">Byte fallback in Romanian text</text>
+<text x="32" y="121" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Each bar shows the percentage of tokens that split a UTF-8 character.</text>
+<rect x="18" y="147" width="1004.00" height="309" rx="10" fill="#ffffff"/>
+<rect x="18" y="465" width="1004.00" height="111" rx="10" fill="#e5edf2"/>
+<text x="32" y="180" text-anchor="start" font-size="17" font-weight="600" fill="#4b6477">Source</text>
+<text x="32" y="226" text-anchor="start" font-size="18" font-weight="500" fill="#162f43">Legal texts</text>
+<text x="32" y="278" text-anchor="start" font-size="18" font-weight="500" fill="#162f43">Wikipedia</text>
+<text x="32" y="330" text-anchor="start" font-size="18" font-weight="500" fill="#162f43">Books</text>
+<text x="32" y="382" text-anchor="start" font-size="18" font-weight="500" fill="#162f43">News</text>
+<text x="32" y="434" text-anchor="start" font-size="18" font-weight="500" fill="#162f43">Forums</text>
+<text x="32" y="501" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Domain mean</text>
+<text x="32" y="553" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Spaces replaced</text>
+<text x="301" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="#162f43">B 96k</text>
+<rect x="212" y="214" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="214" width="14.49" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="226" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.0966%</text>
+<rect x="212" y="266" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="266" width="49.54" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="278" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.3302%</text>
+<rect x="212" y="318" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="318" width="20.73" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="330" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.1382%</text>
+<rect x="212" y="370" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="370" width="2.27" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="382" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.0151%</text>
+<rect x="212" y="422" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="422" width="0.57" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="434" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.0038%</text>
+<rect x="212" y="489" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="489" width="17.52" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="501" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.1168%</text>
+<rect x="212" y="541" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="212" y="541" width="17.53" height="12" rx="3" fill="#162f43"/>
+<text x="390" y="553" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">0.1169%</text>
+<text x="503" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="#3466af">B Reuse*</text>
+<rect x="414" y="214" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="214" width="13.58" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="226" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.0905%</text>
+<rect x="414" y="266" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="266" width="46.95" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="278" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.3130%</text>
+<rect x="414" y="318" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="318" width="14.90" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="330" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.0993%</text>
+<rect x="414" y="370" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="370" width="2.09" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="382" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.0140%</text>
+<rect x="414" y="422" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="422" width="0.57" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="434" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.0038%</text>
+<rect x="414" y="489" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="489" width="15.62" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="501" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.1041%</text>
+<rect x="414" y="541" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="414" y="541" width="15.63" height="12" rx="3" fill="#3466af"/>
+<text x="592" y="553" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">0.1042%</text>
+<text x="705" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="#087462">B Unicode*</text>
+<rect x="616" y="214" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="214" width="2.44" height="12" rx="3" fill="#087462"/>
+<text x="794" y="226" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0163%</text>
+<rect x="616" y="266" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="266" width="12.81" height="12" rx="3" fill="#087462"/>
+<text x="794" y="278" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0854%</text>
+<rect x="616" y="318" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="318" width="13.99" height="12" rx="3" fill="#087462"/>
+<text x="794" y="330" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0932%</text>
+<rect x="616" y="370" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="370" width="1.57" height="12" rx="3" fill="#087462"/>
+<text x="794" y="382" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0105%</text>
+<rect x="616" y="422" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="422" width="0.00" height="12" rx="3" fill="#087462"/>
+<text x="794" y="434" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0000%</text>
+<rect x="616" y="489" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="489" width="6.16" height="12" rx="3" fill="#087462"/>
+<text x="794" y="501" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0411%</text>
+<rect x="616" y="541" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="616" y="541" width="6.20" height="12" rx="3" fill="#087462"/>
+<text x="794" y="553" text-anchor="end" font-size="17" font-weight="650" fill="#087462">0.0413%</text>
+<text x="907" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="#a55a0c">RAI BPE 96k</text>
+<rect x="818" y="214" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="214" width="83.44" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="226" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.5562%</text>
+<rect x="818" y="266" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="266" width="45.12" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="278" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.3008%</text>
+<rect x="818" y="318" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="318" width="21.61" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="330" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.1441%</text>
+<rect x="818" y="370" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="370" width="3.25" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="382" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.0217%</text>
+<rect x="818" y="422" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="422" width="0.47" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="434" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.0031%</text>
+<rect x="818" y="489" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="489" width="30.78" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="501" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.2052%</text>
+<rect x="818" y="541" width="90.00" height="12" rx="3" fill="#d4e0e8"/>
+<rect x="818" y="541" width="17.60" height="12" rx="3" fill="#a55a0c"/>
+<text x="996" y="553" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">0.1173%</text>
+<text x="32" y="610" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">The last row repeats the equal-domain mean after replacing only U+00A0 with ordinary spaces.</text>
+<text x="32" y="646" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">* Reuse and Unicode are local additions. Unicode uses 96,512 entries. The other three use 96,000.</text>
+</svg>

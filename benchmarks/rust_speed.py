@@ -11,12 +11,12 @@ from time import perf_counter_ns
 import tokenizers
 import transformers
 
-from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast
+from rai_superbpe import DEFAULT, RAISuperBPETokenizerFast
 from rai_superbpe.tokenization_rai_fast import _PACKED
 
 from .common import ROOT, write
 from .json_speed import speed_corpus
-from .rust_native import exported
+from .rust_native import exported, variants
 
 
 def measure(name, directory, texts, size, repeats):
@@ -70,7 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--exports", type=Path, default=ROOT / "out/rust/exports")
-    parser.add_argument("--output", type=Path, default=ROOT / "out/rust/rust-speed.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "out/rust/speed.json")
     parser.add_argument("--repeats", type=int, default=5)
     args = parser.parse_args()
     if args.repeats < 1:
@@ -88,7 +88,7 @@ def main():
         "transformers": transformers.__version__,
         "models": {},
     }
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [DEFAULT]
+    names = variants() if args.all else [DEFAULT]
     for name in sorted(names, key=lambda x: x != DEFAULT):
         row = measure(name, args.exports, samples, size, args.repeats)
         report["models"][name] = row

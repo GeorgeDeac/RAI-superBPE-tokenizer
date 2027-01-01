@@ -10,12 +10,35 @@ use std::collections::{BinaryHeap, HashMap};
 use std::convert::{TryFrom, TryInto};
 use std::path::{Path, PathBuf};
 
+type Pair = (u32, u32);
+type Repair = (u32, u32, u32, u32);
+
+// A different shape is intentional. Readers which only understand ranked
+// pairs must reject a Reuse file instead of silently skipping the repairs.
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[serde(untagged)]
+enum Program {
+    Ranked(Vec<Pair>),
+    Reuse {
+        merges: Vec<Pair>,
+        repairs: Vec<Repair>,
+    },
+}
+
+impl Program {
+    fn merges(&self) -> &[Pair] {
+        match self {
+            Self::Ranked(merges) | Self::Reuse { merges, .. } => merges,
+        }
+    }
+}
+
 #[derive(Deserialize)]
 struct Definition {
     #[serde(default, rename = "type")]
     kind: Option<String>,
     base: BPE,
-    pairs: Vec<(u32, u32)>,
+    pairs: Program,
     #[serde(default)]
     id_map: Option<Vec<u32>>,
     #[serde(default)]
@@ -28,8 +51,10 @@ struct Definition {
 #[serde(try_from = "Definition")]
 pub struct SuperBPE {
     pub(crate) base: BPE,
-    pairs: Vec<(u32, u32)>,
-    ranks: AHashMap<(u32, u32), u32>,
+    pairs: Program,
+    ranks: AHashMap<Pair, u32>,
+    // Always addressed in fit order, before applying the embedding layout.
+    repairs: AHashMap<Pair, (Pair, bool)>,
     // Indexed by learned rank. IDs presented to callers can have a different order.
     id_map: Vec<u32>,
     surfaces: Vec<String>,
@@ -46,7 +71,7 @@ impl TryFrom<Definition> for SuperBPE {
         if spec.kind.is_some_and(|kind| kind != "SuperBPE") {
             return Err("Expected SuperBPE model type".into());
         }
-        Self::new(
+        Self::build(
             spec.base,
             spec.pairs,
             spec.id_map,
@@ -93,6 +118,91 @@ impl SuperBPE {
         reserved: u32,
         literal_special_tokens: bool,
     ) -> Result<Self> {
+        Self::build(
+            base,
+            Program::Ranked(pairs),
+            id_map,
+            reserved,
+            literal_special_tokens,
+        )
+    }
+
+    /// ByteLevel-only, two-for-two UTF-8 repairs following all ranked merges.
+    pub fn with_repairs(mut self, repairs: Vec<Repair>) -> Result<Self> {
+        if repairs.is_empty() {
+            return Ok(self);
+        }
+        let Program::Ranked(merges) = self.pairs else {
+            return Err("SuperBPE repairs already configured".into());
+        };
+        self.pairs = Program::Reuse { merges, repairs };
+        self.validate_repairs()?;
+        Ok(self)
+    }
+
+    fn validate_repairs(&mut self) -> Result<()> {
+        let Program::Reuse { repairs, .. } = &self.pairs else {
+            return Ok(());
+        };
+        if repairs.is_empty() {
+            return Err("Expected nonempty SuperBPE repairs".into());
+        }
+        let alphabet: AHashMap<_, _> = crate::pre_tokenizers::byte_level::bytes_char()
+            .into_iter()
+            .map(|(byte, ch)| (ch, byte))
+            .collect();
+        let (reserved, cutoff, surfaces) =
+            (self.reserved, self.base.get_vocab_size(), &self.surfaces);
+        let bytes = |id: u32| -> Result<Vec<u8>> {
+            if id < reserved || id as usize >= cutoff {
+                return Err("Invalid base ID in SuperBPE repair".into());
+            }
+            surfaces[id as usize]
+                .chars()
+                .map(|ch| {
+                    alphabet
+                        .get(&ch)
+                        .copied()
+                        .ok_or_else(|| "Expected ByteLevel repair".into())
+                })
+                .collect()
+        };
+        for &(a, b, x, y) in repairs {
+            let (left, right, head, tail) = (bytes(a)?, bytes(b)?, bytes(x)?, bytes(y)?);
+            let valid = |piece: &[u8]| std::str::from_utf8(piece).is_ok();
+            // The input boundary splits one UTF-8 character. The new boundary
+            // must hug that same character on the left or on the right.
+            let prefix = std::str::from_utf8(&left).err().map(|e| e.valid_up_to());
+            let suffix = right.iter().take_while(|&&v| v & 0xc0 == 0x80).count();
+            if prefix.is_none()
+                || valid(&right)
+                || !valid(&head)
+                || !valid(&tail)
+                || !left.iter().chain(&right).eq(head.iter().chain(&tail))
+                || (Some(head.len()) != prefix && head.len() != left.len() + suffix)
+                || head
+                    .windows(3)
+                    .chain(tail.windows(3))
+                    .any(|w| w == [0xef, 0xbf, 0xbd])
+                || self
+                    .repairs
+                    .insert((a, b), ((x, y), head.len() < left.len()))
+                    .is_some()
+            {
+                return Err("Invalid or duplicate SuperBPE UTF-8 repair".into());
+            }
+        }
+        Ok(())
+    }
+
+    fn build(
+        base: BPE,
+        program: Program,
+        id_map: Option<Vec<u32>>,
+        reserved: u32,
+        literal_special_tokens: bool,
+    ) -> Result<Self> {
+        let pairs = program.merges();
         let cutoff: u32 = base.get_vocab_size().try_into()?;
         let size = cutoff
             .checked_add(pairs.len().try_into()?)
@@ -148,9 +258,10 @@ impl SuperBPE {
             }
             surfaces.push(surface);
         }
-        Ok(Self {
+        let mut model = Self {
             base,
-            pairs,
+            pairs: program,
+            repairs: AHashMap::new(),
             ranks,
             id_map,
             surfaces,
@@ -158,7 +269,9 @@ impl SuperBPE {
             inverse,
             reserved,
             literal_special_tokens,
-        })
+        };
+        model.validate_repairs()?;
+        Ok(model)
     }
 
     fn enqueue(&self, links: &[Link], i: usize, heap: &mut Queue) {
@@ -173,7 +286,13 @@ impl SuperBPE {
 
     // Replacing a pair only changes its two outside edges. Leftmost ties
     // are broken by the original index, which survives every replacement.
-    fn reduce(&self, ids: &[u32], mut emit: impl FnMut(usize, usize, u32, u32)) {
+    fn reduce(
+        &self,
+        ids: &[u32],
+        offsets: impl Fn(usize) -> (usize, usize),
+        byte_alphabet: bool,
+        mut emit: impl FnMut(usize, usize, u32, u32, (usize, usize)),
+    ) {
         let mut links: Vec<_> = ids
             .iter()
             .enumerate()
@@ -191,7 +310,7 @@ impl SuperBPE {
             let j = links[i].next;
             if j >= links.len()
                 || (links[i].id, links[j].id)
-                    != self.pairs[rank as usize - self.base.get_vocab_size()]
+                    != self.pairs.merges()[rank as usize - self.base.get_vocab_size()]
             {
                 continue;
             }
@@ -208,15 +327,61 @@ impl SuperBPE {
         let mut i = 0;
         while i < links.len() {
             let node = &links[i];
+            // Complete atoms cannot be inputs to another repair. Consume both
+            // outputs together so repairs never compete with ranked merges.
+            if !self.repairs.is_empty() && node.next < links.len() {
+                let right = &links[node.next];
+                if let Some(&((x, y), move_left)) = self.repairs.get(&(node.id, right.id)) {
+                    let start = offsets(i).0;
+                    let end = offsets(right.next - 1).1;
+                    let cut = if byte_alphabet {
+                        // Model::tokenize receives the printable alphabet itself.
+                        start + self.surfaces[x as usize].len()
+                    } else if move_left {
+                        offsets(node.next).0
+                    } else {
+                        offsets(node.next - 1).1
+                    };
+                    emit(i, node.next, x, self.id_map[x as usize], (start, cut));
+                    emit(
+                        node.next,
+                        right.next,
+                        y,
+                        self.id_map[y as usize],
+                        (cut, end),
+                    );
+                    i = right.next;
+                    continue;
+                }
+            }
             // Tokens added after model construction live beyond the model IDs.
             let output = self
                 .id_map
                 .get(node.id as usize)
                 .copied()
                 .unwrap_or(node.id);
-            emit(i, node.next, node.id, output);
+            emit(
+                i,
+                node.next,
+                node.id,
+                output,
+                (offsets(i).0, offsets(node.next - 1).1),
+            );
             i = node.next;
         }
+    }
+
+    /// Execute stage two on stage-one IDs in fit order, including controls.
+    pub fn merge_ids(&self, ids: &[u32]) -> Result<Vec<u32>> {
+        if ids
+            .iter()
+            .any(|&id| id as usize >= self.base.get_vocab_size())
+        {
+            return Err("Expected first-stage IDs in fit order".into());
+        }
+        let mut output = Vec::with_capacity(ids.len());
+        self.reduce(ids, |_| (0, 0), false, |_, _, _, id, _| output.push(id));
+        Ok(output)
     }
 
     fn compose(
@@ -230,27 +395,26 @@ impl SuperBPE {
         let offsets = first.get_offsets();
         let mut output = Vec::with_capacity(first.len());
         let mut word = word_idx.unwrap_or(0);
-        self.reduce(first.get_ids(), |start, end, rank, id| {
-            let row = if kind == OffsetType::None {
-                (id, String::new(), (0, 0), None, 0)
-            } else {
-                let piece = self
-                    .surfaces
-                    .get(rank as usize)
-                    .unwrap_or(&first.get_tokens()[start]);
-                (
-                    id,
-                    piece.clone(),
-                    (offsets[start].0, offsets[end - 1].1),
-                    Some(word),
-                    type_id,
-                )
-            };
-            output.push(row);
-            if word_idx.is_none() && end < groups.len() && groups[end - 1] != groups[end] {
-                word += 1;
-            }
-        });
+        self.reduce(
+            first.get_ids(),
+            |i| offsets[i],
+            false,
+            |start, end, rank, id, span| {
+                let row = if kind == OffsetType::None {
+                    (id, String::new(), (0, 0), None, 0)
+                } else {
+                    let piece = self
+                        .surfaces
+                        .get(rank as usize)
+                        .unwrap_or(&first.get_tokens()[start]);
+                    (id, piece.clone(), span, Some(word), type_id)
+                };
+                output.push(row);
+                if word_idx.is_none() && end < groups.len() && groups[end - 1] != groups[end] {
+                    word += 1;
+                }
+            },
+        );
         output.into_iter().collect()
     }
 }
@@ -278,13 +442,18 @@ impl Model for SuperBPE {
         let first = self.base.tokenize(sequence)?;
         let ids: Vec<_> = first.iter().map(|t| t.id).collect();
         let mut out = Vec::with_capacity(first.len());
-        self.reduce(&ids, |start, end, rank, id| {
-            out.push(Token {
-                id,
-                value: self.surfaces[rank as usize].clone(),
-                offsets: (first[start].offsets.0, first[end - 1].offsets.1),
-            });
-        });
+        self.reduce(
+            &ids,
+            |i| first[i].offsets,
+            true,
+            |_, _, rank, id, offsets| {
+                out.push(Token {
+                    id,
+                    value: self.surfaces[rank as usize].clone(),
+                    offsets,
+                });
+            },
+        );
         Ok(out)
     }
     fn token_to_id(&self, token: &str) -> Option<u32> {
@@ -385,6 +554,48 @@ mod tests {
         let wrapper: ModelWrapper =
             serde_json::from_str(&serde_json::to_string(&model).unwrap()).unwrap();
         assert_eq!(wrapper, ModelWrapper::SuperBPE(model));
+    }
+
+    #[test]
+    fn repairs_follow_merges_before_permutation() {
+        // ByteLevel for " é" and "é " with the 0xc3/0xa9 boundary split.
+        // Build an independent base to exercise both moves and reserved IDs.
+        let vocab = ["<c>", "Ġ", "Ã", "©", "ĠÃ", "©Ġ", "Ã©", "x"]
+            .iter()
+            .enumerate()
+            .map(|(i, s)| (s.to_string(), i as u32))
+            .collect::<AHashMap<_, _>>();
+        let base = BPE::builder()
+            .vocab_and_merges(vocab, vec![])
+            .build()
+            .unwrap();
+        let model = SuperBPE::new(
+            base,
+            vec![(3, 7)],
+            Some(vec![0, 6, 5, 4, 3, 2, 1, 7, 8]),
+            1,
+            true,
+        )
+        .unwrap();
+        for bad in [
+            vec![(4, 3, 0, 6)],
+            vec![(4, 3, 1, 8)],
+            vec![(4, 3, 6, 1)],
+            vec![(4, 3, 1, 6); 2],
+        ] {
+            assert!(model.clone().with_repairs(bad).is_err());
+        }
+        let model = model
+            .with_repairs(vec![(4, 3, 1, 6), (2, 5, 6, 1)])
+            .unwrap();
+        assert_eq!(
+            model.merge_ids(&[4, 3, 0, 2, 5]).unwrap(),
+            vec![6, 1, 0, 1, 6]
+        );
+        assert_eq!(model.merge_ids(&[4, 3, 7]).unwrap(), vec![3, 8]);
+        assert!(model.merge_ids(&[8]).is_err());
+        let json = serde_json::to_string(&model).unwrap();
+        assert_eq!(serde_json::from_str::<SuperBPE>(&json).unwrap(), model);
     }
 
     #[test]

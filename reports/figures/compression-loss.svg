@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="565" viewBox="0 0 1040 565" role="img" aria-labelledby="name description">
+<title id="name">Shorter sequences did not predict lower early loss</title><desc id="description">Each point represents one 96k tokenizer. Loss averages two seeds on the same 256 evaluation windows.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="565" rx="18" fill="#f4f7f9"/>
+<text x="32" y="36" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    SMALL DECODERS    •    256 TRAINING STEPS</text>
+<text x="32" y="80" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Shorter sequences did not predict lower early loss</text>
+<text x="32" y="112" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Each point represents one 96k tokenizer. Loss averages two seeds on the same 256 evaluation windows.</text>
+<rect x="96" y="165" width="630.00" height="306" rx="4" fill="#fff"/>
+<text x="96" y="150" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Bits per UTF-8 byte  ·  lower is better</text>
+<rect x="96" y="454.0" width="630.00" height="1" rx="4" fill="#dce6ec"/>
+<text x="81" y="459.0" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">2.75</text>
+<rect x="96" y="386.0" width="630.00" height="1" rx="4" fill="#dce6ec"/>
+<text x="81" y="391.0" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">2.77</text>
+<rect x="96" y="318.0" width="630.00" height="1" rx="4" fill="#dce6ec"/>
+<text x="81" y="323.0" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">2.79</text>
+<rect x="96" y="250.0" width="630.00" height="1" rx="4" fill="#dce6ec"/>
+<text x="81" y="255.0" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">2.81</text>
+<rect x="96" y="182.0" width="630.00" height="1" rx="4" fill="#dce6ec"/>
+<text x="81" y="187.0" text-anchor="end" font-size="15" font-weight="400" fill="#4b6477">2.83</text>
+<text x="141.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.1</text>
+<text x="231.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.2</text>
+<text x="321.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.3</text>
+<text x="411.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.4</text>
+<text x="501.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.5</text>
+<text x="591.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.6</text>
+<text x="681.0" y="495" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">4.7</text>
+<circle cx="256.92" cy="355.12" r="5.6" fill="#4b6477" stroke="#fff" stroke-width="1.2"><title>BPE 96k · 70% Romanian · digits + hyphens · CR 4.2288 · BPB 2.7791</title></circle>
+<circle cx="702.99" cy="186.86" r="5.6" fill="#a55a0c" stroke="#fff" stroke-width="1.2"><title>SuperBPE A · 70% Romanian · digits + hyphens · CR 4.7244 · BPB 2.8286</title></circle>
+<circle cx="690.18" cy="297.15" r="5.6" fill="#3466af" stroke="#fff" stroke-width="1.2"><title>SuperBPE B · 70% Romanian · digits + hyphens · CR 4.7102 · BPB 2.7961</title></circle>
+<circle cx="650.43" cy="332.0" r="5.6" fill="#087462" stroke="#fff" stroke-width="1.2"><title>SuperBPE C · 70% Romanian · digits + hyphens · CR 4.6660 · BPB 2.7859</title></circle>
+<circle cx="135.88" cy="426.07" r="5.6" fill="#4b6477" stroke="#fff" stroke-width="1.2"><title>BPE 96k (released) · 70% Romanian · standard · CR 4.0943 · BPB 2.7582</title></circle>
+<circle cx="593.8" cy="351.13" r="5.6" fill="#a55a0c" stroke="#fff" stroke-width="1.2"><title>SuperBPE A · 70% Romanian · standard · CR 4.6031 · BPB 2.7803</title></circle>
+<circle cx="578.23" cy="398.65" r="5.6" fill="#3466af" stroke="#fff" stroke-width="1.2"><title>SuperBPE B · 70% Romanian · standard · CR 4.5858 · BPB 2.7663</title></circle>
+<circle cx="529.73" cy="446.7" r="5.6" fill="#087462" stroke="#fff" stroke-width="1.2"><title>SuperBPE C · 70% Romanian · standard · CR 4.5319 · BPB 2.7521</title></circle>
+<circle cx="254.58" cy="418.15" r="5.6" fill="#4b6477" stroke="#fff" stroke-width="1.2"><title>BPE 96k · 65% Romanian · digits + hyphens · CR 4.2262 · BPB 2.7605</title></circle>
+<circle cx="689.51" cy="221.18" r="5.6" fill="#a55a0c" stroke="#fff" stroke-width="1.2"><title>SuperBPE A · 65% Romanian · digits + hyphens · CR 4.7095 · BPB 2.8185</title></circle>
+<circle cx="670.1" cy="279.9" r="5.6" fill="#3466af" stroke="#fff" stroke-width="1.2"><title>SuperBPE B · 65% Romanian · digits + hyphens · CR 4.6879 · BPB 2.8012</title></circle>
+<circle cx="670.1" cy="279.9" r="10" stroke="#3466af" fill="none" stroke-width="1.6"/>
+<circle cx="641.65" cy="307.56" r="5.6" fill="#087462" stroke="#fff" stroke-width="1.2"><title>SuperBPE C · 65% Romanian · digits + hyphens · CR 4.6563 · BPB 2.7931</title></circle>
+<circle cx="135.88" cy="432.54" r="5.6" fill="#4b6477" stroke="#fff" stroke-width="1.2"><title>BPE 96k · 65% Romanian · standard · CR 4.0943 · BPB 2.7563</title></circle>
+<circle cx="574.2" cy="282.9" r="5.6" fill="#a55a0c" stroke="#fff" stroke-width="1.2"><title>SuperBPE A · 65% Romanian · standard · CR 4.5813 · BPB 2.8003</title></circle>
+<circle cx="551.21" cy="377.44" r="5.6" fill="#3466af" stroke="#fff" stroke-width="1.2"><title>SuperBPE B · 65% Romanian · standard · CR 4.5558 · BPB 2.7725</title></circle>
+<circle cx="520.83" cy="447.89" r="5.6" fill="#087462" stroke="#fff" stroke-width="1.2"><title>SuperBPE C · 65% Romanian · standard · CR 4.5220 · BPB 2.7518</title></circle>
+<text x="410" y="535" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Unicode characters per token  ·  higher compresses more</text>
+<rect x="765" y="184" width="12.00" height="12" rx="6" fill="#4b6477"/>
+<text x="790" y="196" text-anchor="start" font-size="17" font-weight="600" fill="#4b6477">Single-stage BPE</text>
+<rect x="765" y="220" width="12.00" height="12" rx="6" fill="#a55a0c"/>
+<text x="790" y="232" text-anchor="start" font-size="17" font-weight="600" fill="#a55a0c">SuperBPE A</text>
+<rect x="765" y="256" width="12.00" height="12" rx="6" fill="#3466af"/>
+<text x="790" y="268" text-anchor="start" font-size="17" font-weight="600" fill="#3466af">SuperBPE B</text>
+<rect x="765" y="292" width="12.00" height="12" rx="6" fill="#087462"/>
+<text x="790" y="304" text-anchor="start" font-size="17" font-weight="600" fill="#087462">SuperBPE C</text>
+<text x="765" y="350" text-anchor="start" font-size="16" font-weight="400" fill="#3466af">Ring = 96k B</text>
+<text x="765" y="412" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">Spearman ρ = +0.837</text>
+<text x="765" y="445" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Four training recipes</text>
+<text x="765" y="469" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Random embeddings</text>
+<text x="765" y="493" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Equal training text</text>
+</svg>

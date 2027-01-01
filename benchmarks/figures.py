@@ -51,7 +51,7 @@ def segments():
         if "".join(parts) != sentence:
             raise ValueError("Illustration needs byte-complete tokens")
         x, y = 32, 138 + j*91
-        heading = display_name(name) + ("   (80k + 16k)" if name == DEFAULT else "")
+        heading = display_name(name) + ("   (80k + 16k + 512)" if name == DEFAULT else "")
         chart.label(32, y-12, heading, 18, "#fff", 600)
         chart.label(1006, y-12, f"{len(ids)} tokens", 18, "#fff", 600, "end")
         for i, piece in enumerate(parts):
@@ -72,7 +72,7 @@ def bars(title, subtitle, entries, fmt, unit):
     chart.label(30, 73, subtitle, 16, MUTED)
     chart.label(1008, 41, unit, 16, MUTED, 600, "end")
     if models:
-        chart.label(30, 103, budget_key(), 15, PINE, 600)
+        chart.label(30, 103, budget_key() + "     ·     B Reuse = 96k     ·     B Unicode = 96,512", 15, PINE, 600)
     maximum = max(v for _, v, _ in entries)
     for i, (name, value, color) in enumerate(entries):
         y = start+i*step

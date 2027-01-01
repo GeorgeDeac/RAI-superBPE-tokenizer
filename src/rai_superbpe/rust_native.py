@@ -8,18 +8,11 @@ from tempfile import TemporaryDirectory
 
 import tokenizers
 
-from . import DEFAULT, SuperBPE, display_name, load
+from . import DEFAULT, MODELS, SuperBPE, display_name, load
 from .export_hf import _notice
 from .native_json import _validate
+from .runtime import _require_rust as require_backend
 from .runtime import _sha
-
-
-def require_backend():
-    if not hasattr(tokenizers.models, "SuperBPE"):
-        raise ImportError(
-            "Install the SuperBPE build of tokenizers from docs/rust-native.md "
-            "in an isolated environment before using export-rust."
-        )
 
 
 def rust_tokenizer(engine: SuperBPE) -> tokenizers.Tokenizer:
@@ -27,16 +20,7 @@ def rust_tokenizer(engine: SuperBPE) -> tokenizers.Tokenizer:
     require_backend()
     if not isinstance(engine, SuperBPE):
         raise TypeError("The Rust exporter requires a two-stage SuperBPE checkpoint")
-    spec = json.loads(engine.base.to_str())
-    spec["model"] = {
-        "type": "SuperBPE",
-        "base": spec["model"],
-        "pairs": engine.rules,
-        "id_map": engine.perm if any(i != v for i, v in enumerate(engine.perm)) else None,
-        "reserved": 128,
-        "literal_special_tokens": True,
-    }
-    return tokenizers.Tokenizer.from_str(json.dumps(spec, ensure_ascii=False))
+    return engine._rust_tokenizer()
 
 
 def export_rust(output, *, name=DEFAULT, aligned=False):
@@ -68,14 +52,29 @@ def export_rust(output, *, name=DEFAULT, aligned=False):
         _validate(folder, engine, controls)
         path = folder / "tokenizer.json"
         raw = tokenizers.Tokenizer.from_file(str(path))
-        probes = controls + [" de la", "    def", "\n\t\tiffoo", "Şi eu am fost la Iaşi."]
+        probes = controls + [
+            " de la",
+            "    def",
+            " Č",
+            " ■",
+            "Žilina ← Ệ",
+            "\n\t\tiffoo",
+            "Şi eu am fost la Iaşi.",
+        ]
         rows = raw.encode_batch(probes, add_special_tokens=False)
-        if not raw.encode_special_tokens or [r.ids for r in rows] != engine.raw_batch(probes):
+        reference = engine.encode_batch(probes, literal=True)
+        if not raw.encode_special_tokens or any(
+            (row.ids, row.offsets) != (gold.ids, gold.offsets)
+            for row, gold in zip(rows, reference, strict=True)
+        ):
             raise ValueError("The bare JSON did not preserve the trained IDs or control policy")
         for filename in ("LICENSE", "NOTICE"):
             (folder / filename).write_bytes(_notice(filename))
         meta = {
             "model": name,
+            "vocab": engine.get_vocab_size(),
+            "coverage": engine.coverage,
+            "manifest_sha256": _sha(MODELS / name / "manifest.json"),
             "aligned": aligned,
             "tokenizers": tokenizers.__version__,
             "stage1_sha256": engine.manifest["stage1_sha256"],

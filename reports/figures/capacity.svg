@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="555" viewBox="0 0 1040 555" role="img" aria-labelledby="name description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="647" viewBox="0 0 1040 647" role="img" aria-labelledby="name description">
 <title id="name">Illustrative input cost and nominal context capacity</title><desc id="description">FLORES Romanian sentences at one dollar per million tokens and a window of 8,192 tokens.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="555" rx="18" fill="#f4f7f9"/>
+<rect x="0" y="0" width="1040.00" height="647" rx="18" fill="#f4f7f9"/>
 <text x="25" y="40" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">What could the shorter input buy?</text>
 <text x="25" y="72" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">FLORES-200 Romanian   /   $1 per million input tokens   /   8,192 available input tokens   /   no prompt overhead</text>
 <text x="25" y="116" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Tokenizer</text>
@@ -11,63 +11,79 @@
 <text x="25" y="169" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="146" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="266" y="146" width="123.62" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$23.59</text>
+<text x="603" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$23.592</text>
 <rect x="663" y="146" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="663" y="146" width="252.71" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#087462">347.2</text>
-<rect x="12" y="180" width="1016.00" height="42" rx="4" fill="#d5eee7"/>
-<text x="25" y="198" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B</text>
+<text x="1000" y="160" text-anchor="end" font-size="17" font-weight="650" fill="#087462">347.23</text>
+<text x="25" y="198" text-anchor="start" font-size="16" font-weight="600" fill="#087462">SuperBPE B</text>
 <text x="25" y="215" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="192" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="266" y="192" width="125.15" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="206" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$23.88</text>
+<text x="603" y="206" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$23.885</text>
 <rect x="663" y="192" width="262.00" height="17" rx="4" fill="#dee7ed"/>
 <rect x="663" y="192" width="249.62" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="206" text-anchor="end" font-size="17" font-weight="650" fill="#087462">343.0</text>
-<text x="25" y="244" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 96k (parent)</text>
+<text x="1000" y="206" text-anchor="end" font-size="17" font-weight="650" fill="#087462">342.98</text>
+<text x="25" y="244" text-anchor="start" font-size="16" font-weight="600" fill="#087462">SuperBPE B Reuse</text>
 <text x="25" y="261" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="238" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="266" y="238" width="153.93" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="252" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$29.38</text>
+<rect x="266" y="238" width="125.15" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="252" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$23.885</text>
 <rect x="663" y="238" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="663" y="238" width="202.95" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="252" text-anchor="end" font-size="17" font-weight="650" fill="#087462">278.9</text>
-<text x="25" y="290" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 128k</text>
-<text x="25" y="307" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
+<rect x="663" y="238" width="249.62" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="252" text-anchor="end" font-size="17" font-weight="650" fill="#087462">342.98</text>
+<rect x="12" y="272" width="1016.00" height="42" rx="4" fill="#d5eee7"/>
+<text x="25" y="290" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode</text>
+<text x="25" y="307" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="284" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="266" y="284" width="153.98" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="298" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$29.39</text>
+<rect x="266" y="284" width="125.13" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="298" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$23.881</text>
 <rect x="663" y="284" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="663" y="284" width="202.88" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="298" text-anchor="end" font-size="17" font-weight="650" fill="#087462">278.8</text>
-<text x="25" y="336" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 96k (released)</text>
-<text x="25" y="353" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
+<rect x="663" y="284" width="249.66" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="298" text-anchor="end" font-size="17" font-weight="650" fill="#087462">343.04</text>
+<text x="25" y="336" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 96k (parent)</text>
+<text x="25" y="353" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <rect x="266" y="330" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="266" y="330" width="157.08" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="344" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$29.98</text>
+<rect x="266" y="330" width="153.93" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="344" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$29.376</text>
 <rect x="663" y="330" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="663" y="330" width="198.88" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="344" text-anchor="end" font-size="17" font-weight="650" fill="#087462">273.3</text>
-<text x="25" y="389" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Amazon Ergo</text>
+<rect x="663" y="330" width="202.95" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="344" text-anchor="end" font-size="17" font-weight="650" fill="#087462">278.87</text>
+<text x="25" y="382" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 128k</text>
+<text x="25" y="399" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
 <rect x="266" y="376" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="266" y="376" width="207.53" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="390" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$39.61</text>
+<rect x="266" y="376" width="153.98" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="390" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$29.386</text>
 <rect x="663" y="376" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="663" y="376" width="150.53" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="390" text-anchor="end" font-size="17" font-weight="650" fill="#087462">206.8</text>
-<text x="25" y="435" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">OpenAI o200k_base</text>
+<rect x="663" y="376" width="202.88" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="390" text-anchor="end" font-size="17" font-weight="650" fill="#087462">278.77</text>
+<text x="25" y="428" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">BPE 96k (released)</text>
+<text x="25" y="445" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
 <rect x="266" y="422" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="266" y="422" width="222.61" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="436" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$42.48</text>
+<rect x="266" y="422" width="157.08" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="436" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$29.977</text>
 <rect x="663" y="422" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="663" y="422" width="140.34" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="436" text-anchor="end" font-size="17" font-weight="650" fill="#087462">192.8</text>
-<text x="25" y="481" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Llama 3 8B</text>
+<rect x="663" y="422" width="198.88" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="436" text-anchor="end" font-size="17" font-weight="650" fill="#087462">273.28</text>
+<text x="25" y="481" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Amazon Ergo</text>
 <rect x="266" y="468" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="266" y="468" width="257.86" height="17" rx="4" fill="#a55a0c"/>
-<text x="603" y="482" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$49.21</text>
+<rect x="266" y="468" width="207.53" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="482" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$39.606</text>
 <rect x="663" y="468" width="262.00" height="17" rx="4" fill="#dee7ed"/>
-<rect x="663" y="468" width="121.15" height="17" rx="4" fill="#087462"/>
-<text x="1000" y="482" text-anchor="end" font-size="17" font-weight="650" fill="#087462">166.5</text>
-<text x="25" y="538" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Projections from mean input lengths. Actual prices, answer quality and usable context require measurements on a model.</text>
+<rect x="663" y="468" width="150.53" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="482" text-anchor="end" font-size="17" font-weight="650" fill="#087462">206.84</text>
+<text x="25" y="527" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">OpenAI o200k_base</text>
+<rect x="266" y="514" width="262.00" height="17" rx="4" fill="#dee7ed"/>
+<rect x="266" y="514" width="222.61" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="528" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$42.482</text>
+<rect x="663" y="514" width="262.00" height="17" rx="4" fill="#dee7ed"/>
+<rect x="663" y="514" width="140.34" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="528" text-anchor="end" font-size="17" font-weight="650" fill="#087462">192.83</text>
+<text x="25" y="573" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Llama 3 8B</text>
+<rect x="266" y="560" width="262.00" height="17" rx="4" fill="#dee7ed"/>
+<rect x="266" y="560" width="257.86" height="17" rx="4" fill="#a55a0c"/>
+<text x="603" y="574" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">$49.210</text>
+<rect x="663" y="560" width="262.00" height="17" rx="4" fill="#dee7ed"/>
+<rect x="663" y="560" width="121.15" height="17" rx="4" fill="#087462"/>
+<text x="1000" y="574" text-anchor="end" font-size="17" font-weight="650" fill="#087462">166.47</text>
+<text x="25" y="630" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Projections from mean input lengths. Actual prices, answer quality and usable context require measurements on a model.</text>
 </svg>

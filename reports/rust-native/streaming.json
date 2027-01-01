@@ -1,0 +1,101 @@
+{
+  "quota-both-B": {
+    "prompts": 512,
+    "prefix_chars": 4096,
+    "append_chars": 80,
+    "backend": "rust",
+    "tokens": 399010,
+    "median_chars": 149.0,
+    "reused": 390562,
+    "previous": 391098,
+    "seconds": {
+      "full": [
+        0.2968075000680983,
+        0.28476360021159053,
+        0.31639110017567873,
+        0.24686049995943904,
+        0.2652737000025809
+      ],
+      "append": [
+        0.08576329983770847,
+        0.03328130021691322,
+        0.03080939967185259,
+        0.045658400282263756,
+        0.03358619986101985
+      ]
+    },
+    "speedup": 8.478589462039354,
+    "prefix_ids_sha256": "0b632220cb84e4337cc691bfa8fabfdb2eaa180fd26df71b8e8b05840c157cb3",
+    "full_ids_sha256": "87623b161ca175b69bee828279730fbd5b7f5e647606ec484218ef860bdd43fc",
+    "tokenizers": "0.23.3+superbpe.2",
+    "workers": "6",
+    "smoke": false,
+    "samples_sha256": "a210ab0eceb40d60c51f1e272b70cc75f82b8771d6391f11e2dd7ce56dc0d9a3"
+  },
+  "quota-both-B-reuse": {
+    "prompts": 512,
+    "prefix_chars": 4096,
+    "append_chars": 80,
+    "backend": "rust",
+    "tokens": 399010,
+    "median_chars": 149.0,
+    "reused": 390562,
+    "previous": 391098,
+    "seconds": {
+      "full": [
+        0.3613220998086035,
+        0.3582709999755025,
+        0.3452339000068605,
+        0.3285652999766171,
+        0.3346249000169337
+      ],
+      "append": [
+        0.04037029994651675,
+        0.02734109992161393,
+        0.03936449997127056,
+        0.02914129989221692,
+        0.03526220005005598
+      ]
+    },
+    "speedup": 9.790481011303559,
+    "prefix_ids_sha256": "fed714397da56564c449b909415b65516a9880c05a4b6bce1626756fdaed2504",
+    "full_ids_sha256": "06c99beef5b036a63a56260c3f6d175a9eee9303da4b6f13a77f217af356f12b",
+    "tokenizers": "0.23.3+superbpe.2",
+    "workers": "6",
+    "smoke": false,
+    "samples_sha256": "a210ab0eceb40d60c51f1e272b70cc75f82b8771d6391f11e2dd7ce56dc0d9a3"
+  },
+  "quota-both-B-unicode": {
+    "prompts": 512,
+    "prefix_chars": 4096,
+    "append_chars": 80,
+    "backend": "rust",
+    "tokens": 398691,
+    "median_chars": 149.0,
+    "reused": 390258,
+    "previous": 390794,
+    "seconds": {
+      "full": [
+        0.417801299598068,
+        0.4148318003863096,
+        0.4398597003892064,
+        0.4105950999073684,
+        0.4337928998284042
+      ],
+      "append": [
+        0.0340769998729229,
+        0.035295600071549416,
+        0.034118699841201305,
+        0.030506299808621407,
+        0.03362949984148145
+      ]
+    },
+    "speedup": 12.260507120817493,
+    "prefix_ids_sha256": "b7953c38bd22575a7b7353e4f6b6a0d7fe7dd9da7894c12634280ffb1c2b1971",
+    "full_ids_sha256": "f917a4fe60274d6c40ec447a2609748dec81fb5f70c53a1f8ec49f2debbe2c2a",
+    "tokenizers": "0.23.3+superbpe.2",
+    "workers": "6",
+    "smoke": false,
+    "samples_sha256": "a210ab0eceb40d60c51f1e272b70cc75f82b8771d6391f11e2dd7ce56dc0d9a3"
+  }
+}

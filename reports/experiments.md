@@ -1,6 +1,6 @@
 # SuperBPE experiment record
 
-The package loads **SuperBPE B · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
+The package loads **SuperBPE B Unicode · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
 
 The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.
 
@@ -95,5 +95,11 @@ The chart and table rank 22 training configurations by mean bits per UTF-8 byte 
 | SuperBPE A · 65% Romanian · digits + hyphens | Composed | 2.8241 | 2.8212 | 2.8227 | 2.9480 | +0.0645 | 266,154 |
 | SuperBPE A · 70% Romanian · digits + hyphens | Composed | 2.8228 | 2.8228 | 2.8228 | 2.9506 | +0.0646 | 264,484 |
 | SuperBPE A · 70% Romanian · digits + hyphens | Random | 2.8250 | 2.8322 | 2.8286 | 2.9567 | +0.0704 | 264,484 |
+
+## Does better compression predict lower loss?
+
+Across the 16 distinct tokenizers with random initialization, higher compression correlated with **higher** early loss. The [paired analysis](efficiency/README.md#compression-and-model-loss) uses the exact evaluation windows scored by the models. It keeps both seeds together.
+
+![Characters per token versus mean loss across four training recipes](figures/compression-loss.svg)
 
 [Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 model results](experiment/proxy.json) · [Reproduction](../docs/benchmarks.md)

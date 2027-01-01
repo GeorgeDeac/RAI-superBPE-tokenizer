@@ -43,10 +43,10 @@ index 5adfc8e..c57cb9d 100644
  WordLevel = models.WordLevel
  WordPiece = models.WordPiece
 diff --git a/bindings/python/py_src/tokenizers/models/__init__.pyi b/bindings/python/py_src/tokenizers/models/__init__.pyi
-index a4c8066..d2f73c8 100644
+index a4c8066..3c21ab9 100644
 --- a/bindings/python/py_src/tokenizers/models/__init__.pyi
 +++ b/bindings/python/py_src/tokenizers/models/__init__.pyi
-@@ -7,6 +7,20 @@ from typing import Any, final
+@@ -7,6 +7,22 @@ from typing import Any, final
  
  from tokenizers import Token
  
@@ -59,16 +59,18 @@ index a4c8066..d2f73c8 100644
 +        base: BPE,
 +        pairs: Sequence[tuple[int, int]],
 +        *,
++        repairs: Sequence[tuple[int, int, int, int]] | None = None,
 +        id_map: Sequence[int] | None = None,
 +        reserved: int = 0,
 +        literal_special_tokens: bool = False,
 +    ) -> None: ...
++    def merge_ids(self, ids: Sequence[int]) -> list[int]: ...
 +
  @final
  class BPE(Model):
      """
 diff --git a/bindings/python/src/models.rs b/bindings/python/src/models.rs
-index 2386b52..9075c3c 100644
+index 2386b52..6355b46 100644
 --- a/bindings/python/src/models.rs
 +++ b/bindings/python/src/models.rs
 @@ -10,6 +10,7 @@ use pyo3::prelude::*;
@@ -111,7 +113,7 @@ index 2386b52..9075c3c 100644
      /// See [`Model::tokenize_in_pretokenized`] for the lock-once rationale.
      fn tokenize_in_pretokenized(&self, pretokenized: &mut PreTokenizedString) -> tk::Result<()> {
          let guard = self.model.read().unwrap();
-@@ -1004,6 +1023,45 @@ impl PyUnigram {
+@@ -1004,6 +1023,64 @@ impl PyUnigram {
      }
  }
  
@@ -121,11 +123,27 @@ index 2386b52..9075c3c 100644
 +
 +#[pymethods]
 +impl PySuperBPE {
++    /// Apply stage two to a single sequence of first-stage IDs in fit order.
++    fn merge_ids(self_: PyRef<Self>, ids: Vec<u32>) -> PyResult<Vec<u32>> {
++        let model = self_
++            .as_ref()
++            .model
++            .read()
++            .map_err(|e| exceptions::PyRuntimeError::new_err(e.to_string()))?;
++        match &*model {
++            ModelWrapper::SuperBPE(m) => m
++                .merge_ids(&ids)
++                .map_err(|e| exceptions::PyValueError::new_err(e.to_string())),
++            _ => Err(exceptions::PyTypeError::new_err("Expected SuperBPE")),
++        }
++    }
++
 +    #[new]
-+    #[pyo3(signature = (base=None, pairs=None, *, id_map=None, reserved=0, literal_special_tokens=false))]
++    #[pyo3(signature = (base=None, pairs=None, *, repairs=None, id_map=None, reserved=0, literal_special_tokens=false))]
 +    fn new(
 +        base: Option<PyRef<'_, PyModel>>,
 +        pairs: Option<Vec<(u32, u32)>>,
++        repairs: Option<Vec<(u32, u32, u32, u32)>>,
 +        id_map: Option<Vec<u32>>,
 +        reserved: u32,
 +        literal_special_tokens: bool,
@@ -136,10 +154,12 @@ index 2386b52..9075c3c 100644
 +                ModelWrapper::BPE(bpe) => bpe.clone(),
 +                _ => return Err(exceptions::PyTypeError::new_err("Expected a BPE base")),
 +            },
-+            None if pairs.is_none() && id_map.is_none() && reserved == 0 => BPE::builder()
-+                .vocab_and_merges(AHashMap::from([(String::from("a"), 0)]), vec![])
-+                .build()
-+                .map_err(|e| exceptions::PyValueError::new_err(e.to_string()))?,
++            None if pairs.is_none() && repairs.is_none() && id_map.is_none() && reserved == 0 => {
++                BPE::builder()
++                    .vocab_and_merges(AHashMap::from([(String::from("a"), 0)]), vec![])
++                    .build()
++                    .map_err(|e| exceptions::PyValueError::new_err(e.to_string()))?
++            }
 +            None => return Err(exceptions::PyTypeError::new_err("Expected a BPE base")),
 +        };
 +        let model = SuperBPE::new(
@@ -149,6 +169,7 @@ index 2386b52..9075c3c 100644
 +            reserved,
 +            literal_special_tokens,
 +        )
++        .and_then(|model| model.with_repairs(repairs.unwrap_or_default()))
 +        .map_err(|e| exceptions::PyValueError::new_err(e.to_string()))?;
 +        Ok(PyClassInitializer::<PyModel>::from(PyModel::from(model)).add_subclass(PySuperBPE {}))
 +    }
@@ -157,7 +178,7 @@ index 2386b52..9075c3c 100644
  /// Models Module
  #[pymodule(gil_used = false)]
  pub mod models {
-@@ -1012,6 +1070,8 @@ pub mod models {
+@@ -1012,6 +1089,8 @@ pub mod models {
      #[pymodule_export]
      pub use super::PyModel;
      #[pymodule_export]

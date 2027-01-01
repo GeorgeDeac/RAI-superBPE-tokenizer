@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="714" viewBox="0 0 1040 714" role="img" aria-labelledby="name description">
+<title id="name">Byte fallback with SuperBPE B on Romanian text</title><desc id="description">Share of partial tokens on normalised text, averaged across five domains. B 96k 0.1168%, B Reuse 0.1041%, B Unicode 0.0411%, RAI BPE 0.2052%</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="714" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI   /   G2   •   CORPUS v0</text>
+<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">Local replay    /    3,806 documents    /    Normalised text</text>
+<text x="32" y="85" text-anchor="start" font-size="34" font-weight="700" fill="#162f43">Byte fallback with SuperBPE B on Romanian text</text>
+<text x="32" y="119" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Dots show the mean share of partial tokens across five domains. Lines show 95% bootstrap intervals.</text>
+<rect x="18" y="142" width="1004.00" height="246" rx="12" fill="#ffffff"/>
+<text x="34" y="174" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Tokenizer</text>
+<text x="232" y="174" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Vocabulary</text>
+<text x="840" y="174" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Mean</text>
+<text x="1004" y="174" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Partial tokens</text>
+<rect x="282" y="188" width="1.00" height="180" rx="0" fill="#dce5eb"/>
+<text x="282" y="174" text-anchor="middle" font-size="16" font-weight="500" fill="#4b6477">0.0%</text>
+<rect x="407.0" y="188" width="1.00" height="180" rx="0" fill="#dce5eb"/>
+<text x="407.0" y="174" text-anchor="middle" font-size="16" font-weight="500" fill="#4b6477">0.1%</text>
+<rect x="532.0" y="188" width="1.00" height="180" rx="0" fill="#dce5eb"/>
+<text x="532.0" y="174" text-anchor="middle" font-size="16" font-weight="500" fill="#4b6477">0.2%</text>
+<rect x="657.0" y="188" width="1.00" height="180" rx="0" fill="#dce5eb"/>
+<text x="657.0" y="174" text-anchor="middle" font-size="16" font-weight="500" fill="#4b6477">0.3%</text>
+<text x="34" y="213" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">B 96k</text>
+<text x="232" y="213" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">96,000</text>
+<rect x="374.04" y="205" width="125.53" height="4" rx="2" fill="#162f43"/>
+<circle cx="427.99" cy="207" r="8" fill="#162f43" stroke="white" stroke-width="2"/>
+<text x="840" y="213" text-anchor="end" font-size="19" font-weight="700" fill="#162f43">0.1168%</text>
+<text x="1004" y="213" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">4,922</text>
+<text x="34" y="260" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">B Reuse*</text>
+<text x="232" y="260" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">96,000</text>
+<rect x="362.38" y="252" width="117.84" height="4" rx="2" fill="#3466af"/>
+<circle cx="412.15" cy="254" r="8" fill="#3466af" stroke="white" stroke-width="2"/>
+<text x="840" y="260" text-anchor="end" font-size="19" font-weight="700" fill="#3466af">0.1041%</text>
+<text x="1004" y="260" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">4,522</text>
+<text x="34" y="307" text-anchor="start" font-size="18" font-weight="650" fill="#087462">B Unicode*</text>
+<text x="232" y="307" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">96,512</text>
+<rect x="314.4" y="299" width="50.59" height="4" rx="2" fill="#087462"/>
+<circle cx="333.35" cy="301" r="8" fill="#087462" stroke="white" stroke-width="2"/>
+<text x="840" y="307" text-anchor="end" font-size="19" font-weight="700" fill="#087462">0.0411%</text>
+<text x="1004" y="307" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">1,464</text>
+<text x="34" y="354" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">RAI BPE</text>
+<text x="232" y="354" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">96,000</text>
+<rect x="395.18" y="346" width="314.26" height="4" rx="2" fill="#a55a0c"/>
+<circle cx="538.5" cy="348" r="8" fill="#a55a0c" stroke="white" stroke-width="2"/>
+<text x="840" y="354" text-anchor="end" font-size="19" font-weight="700" fill="#a55a0c">0.2052%</text>
+<text x="1004" y="354" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">9,417</text>
+<text x="32" y="432" text-anchor="start" font-size="23" font-weight="700" fill="#162f43">Fallback by domain</text>
+<text x="1008" y="432" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">Partial tokens as a share of each domain’s token count</text>
+<text x="321" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">Wikipedia</text>
+<text x="492" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">Books</text>
+<text x="663" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">Legal</text>
+<text x="834" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">News</text>
+<text x="1005" y="472" text-anchor="end" font-size="17" font-weight="600" fill="#4b6477">Forums</text>
+<rect x="18" y="483" width="1004.00" height="35" rx="5" fill="#e5edf2"/>
+<text x="34" y="507" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">B 96k</text>
+<text x="321" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.3302%</text>
+<text x="492" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.1382%</text>
+<text x="663" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0966%</text>
+<text x="834" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0151%</text>
+<text x="1005" y="507" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0038%</text>
+<text x="34" y="543" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">B Reuse</text>
+<text x="321" y="543" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.3130%</text>
+<text x="492" y="543" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0993%</text>
+<text x="663" y="543" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0905%</text>
+<text x="834" y="543" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0140%</text>
+<text x="1005" y="543" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0038%</text>
+<rect x="18" y="555" width="1004.00" height="35" rx="5" fill="#e5edf2"/>
+<text x="34" y="579" text-anchor="start" font-size="18" font-weight="650" fill="#087462">B Unicode</text>
+<text x="321" y="579" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0854%</text>
+<text x="492" y="579" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0932%</text>
+<text x="663" y="579" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0163%</text>
+<text x="834" y="579" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0105%</text>
+<text x="1005" y="579" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0000%</text>
+<text x="34" y="615" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">RAI BPE</text>
+<text x="321" y="615" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.3008%</text>
+<text x="492" y="615" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.1441%</text>
+<text x="663" y="615" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.5562%</text>
+<text x="834" y="615" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0217%</text>
+<text x="1005" y="615" text-anchor="end" font-size="18" font-weight="500" fill="#162f43">0.0031%</text>
+<text x="32" y="661" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Reuse and Unicode are local experiments outside the 54 ready G2 entries.</text>
+<text x="32" y="690" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">G2 counts a token as partial if decoding it alone produces U+FFFD. Unknown IDs are counted separately.</text>
+</svg>

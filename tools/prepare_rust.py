@@ -55,7 +55,7 @@ def prepare(destination, source=SOURCE):
         data = path.read_text(encoding="utf-8")
         if data.count(prefix + '"') != 1:
             raise ValueError(f"Unexpected crate version in {path}")
-        path.write_text(data.replace(prefix, prefix + "+superbpe.1"), encoding="utf-8", newline="\n")
+        path.write_text(data.replace(prefix, prefix + "+superbpe.2"), encoding="utf-8", newline="\n")
     return dest
 
 

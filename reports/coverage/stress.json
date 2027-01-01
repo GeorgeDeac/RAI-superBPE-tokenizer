@@ -1,0 +1,16 @@
+{
+  "seed": 742909,
+  "inputs_sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+  "models": {
+    "quota-both-B-reuse": {
+      "checked": 200000,
+      "changed": 496,
+      "saved": 0
+    },
+    "quota-both-B-unicode": {
+      "checked": 200000,
+      "changed": 496,
+      "saved": 496
+    }
+  }
+}

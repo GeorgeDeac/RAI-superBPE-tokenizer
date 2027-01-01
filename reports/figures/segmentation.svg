@@ -63,7 +63,7 @@
 <text x="790.5" y="254" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">6</text>
 <rect x="813" y="229" width="35.00" height="39" rx="6" fill="#e7eff5"/>
 <text x="830.5" y="254" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">.</text>
-<text x="32" y="308" text-anchor="start" font-size="18" font-weight="600" fill="#fff">SuperBPE B · 65% Romanian · digits + hyphens   (80k + 16k)</text>
+<text x="32" y="308" text-anchor="start" font-size="18" font-weight="600" fill="#fff">SuperBPE B Unicode · 65% Romanian · digits + hyphens   (80k + 16k + 512)</text>
 <text x="1006" y="308" text-anchor="end" font-size="18" font-weight="600" fill="#fff">9 tokens</text>
 <rect x="32" y="320" width="68.00" height="39" rx="6" fill="#9ae6cd"/>
 <text x="66.0" y="345" text-anchor="middle" font-size="17" font-weight="500" fill="#162f43">Și-a</text>

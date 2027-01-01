@@ -7,9 +7,10 @@ from xml.etree import ElementTree
 import pytest
 
 from benchmarks.common import ROOT, read
-from benchmarks.public import DOMAINS, candidate, check, corpus, paired, score
+from benchmarks.public import DOMAINS, EXTRA, PATCH, candidate, check, corpus, paired, score
 from benchmarks.supplement import prompts, count
-from rai_superbpe import DEFAULT, EXTERNAL, MODELS, load
+from rai_superbpe import B96, DEFAULT, EXTERNAL, MODELS, available, load
+from rai_superbpe.names import COVERAGE
 
 REPORTS = ROOT / "reports"
 
@@ -19,7 +20,9 @@ def test_public_inputs_and_scores():
     _, actual = corpus()
     assert actual == snapshot["corpus"]
     assert sum(r["docs"] for r in actual.values()) == 3126
-    assert len(snapshot["models"]) == 56
+    assert len(available()) == 27
+    assert len(snapshot["models"]) == 58
+    assert set(snapshot["models"]) == set(available()) | set(EXTRA) | set(EXTERNAL) | {PATCH}
     for name, row in snapshot["models"].items():
         assert sum(d["tokens"] for d in row["domains"].values()) == row["tokens"]
         assert sum(d["failures"] for d in row["domains"].values()) == row["failures"]
@@ -30,10 +33,39 @@ def test_public_inputs_and_scores():
             assert evidence["active"] <= row["active"] <= row["vocab"]
         if row["kind"] == "SuperBPE":
             assert row["failures"] == 0
-            assert row["vocab"] == 96000
+            expected = 96512 if name == "quota-both-B-unicode" else 96000
+            assert row["vocab"] == expected == read(MODELS/name/"manifest.json")["vocab"]
     assert snapshot["models"][DEFAULT]["triples"] == 1000
-    assert snapshot["models"][DEFAULT]["tokens"] == 2241911
+    assert snapshot["models"][DEFAULT]["tokens"] == 2240189
     assert snapshot["models"]["ro70-baseline"]["tokens"] == 2652516
+
+
+def test_coverage_public_counts_and_ordered_ids():
+    models = read(REPORTS / "public.json")["models"]
+    b, reuse, unicode = (models[n] for n in (B96, "quota-both-B-reuse", "quota-both-B-unicode"))
+    assert (reuse["tokens"], unicode["tokens"]) == (2241911, 2240189)
+    assert (reuse["collapsed"], unicode["collapsed"]) == (2202194, 2200474)
+    assert all(models[n]["kind"] == "SuperBPE" and models[n]["triples"] == 1000 for n in COVERAGE)
+    for domain, original in b["domains"].items():
+        assert reuse["domains"][domain]["counts"] == original["counts"]
+        counts = unicode["domains"][domain]["counts"]
+        assert all(x <= y for x, y in zip(counts, original["counts"], strict=True))
+    for row in (reuse, unicode):
+        assert all(row["domains"][d]["ids_sha256"] != b["domains"][d]["ids_sha256"] for d in DOMAINS)
+    comparison = (REPORTS / "comparison.md").read_text(encoding="utf-8")
+    assert "| 96,512 | -1,335 | -96 | -291 | -1,722 | -1,720 | 199 | 0 |" in comparison
+
+
+def test_throughput_matches_public_sample():
+    public = read(REPORTS / "public.json")["models"]
+    speed = read(REPORTS / "throughput.json")
+    assert set(speed["models"]) == set(public)
+    for name, row in speed["models"].items():
+        expected = sum(sum(public[name]["domains"][d]["counts"][:n]) for d, n in speed["documents"].items())
+        assert row["tokens"] == expected
+        for direction in ("encode", "decode"):
+            assert len(row["nanoseconds"][direction]) == speed["repeats"]
+            assert row[direction + "_MBps"] > 0
 
 
 def test_artifact_integrity():
@@ -54,10 +86,11 @@ def test_loader_refuses_wrong_external_bytes(tmp_path):
         candidate(path.name, tmp_path)
 
 
-def test_rai108():
-    tok = load()
-    actual = {name: count(tok, docs) for name, docs in prompts().items()}
-    assert actual == read(REPORTS/"rai108.json")["models"][DEFAULT]
+@pytest.mark.parametrize("name", [B96, *COVERAGE])
+def test_rai108(name):
+    tok = load(name)
+    actual = {key: count(tok, docs) for key, docs in prompts().items()}
+    assert actual == read(REPORTS/"rai108.json")["models"][name]
 
 
 def test_literal_measurement_and_paired_direction():
@@ -88,8 +121,20 @@ def test_offline_explorer_and_rendered_figures():
     html = (REPORTS/"index.html").read_text(encoding="utf-8")
     payload = html.split('<script type="application/json" id="evidence">')[1].split("</script>")[0]
     assert json.loads(payload) == read(REPORTS/"metrics.json")
+    assert "Explore 58 configurations" in html
+    assert f'byId("candidate").value="{DEFAULT}"' in html
     for path in (REPORTS/"figures").glob("*.svg"):
-        assert ElementTree.parse(path).getroot().tag.endswith("svg")
+        root = ElementTree.parse(path).getroot()
+        assert root.tag.endswith("svg")
+        if path.stem in {"public", "layout", "g2", "ud", "parallel", "paired-savings", "capacity"}:
+            labels = {node.text for node in root.iterfind(".//{*}text")}
+            if path.stem == "paired-savings":
+                # Unicode is the candidate. A self-comparison would always be zero.
+                assert any(t.startswith("SuperBPE B Unicode ·") for t in labels if t)
+                assert {"SuperBPE B", "SuperBPE B Reuse"} <= labels
+                assert "SuperBPE B Unicode" not in labels
+            else:
+                assert {"SuperBPE B Reuse", "SuperBPE B Unicode"} <= labels
     for path in [ROOT/"README.md", ROOT/"THIRD_PARTY.md",
                  *ROOT.glob("docs/*.md"), *REPORTS.rglob("*.md"), *ROOT.glob("data/*/README.md")]:
         for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):

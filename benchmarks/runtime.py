@@ -15,6 +15,7 @@ from time import perf_counter
 
 import tokenizers
 from rai_superbpe import display_name, SuperBPE, TokenStream, load, raw_batch
+from rai_superbpe.names import COVERAGE
 
 from . import cuda
 from .common import MATRIX, MODELS, PUBLIC, domains, output_dir, read, report_name, require_cuda, sha, write
@@ -155,7 +156,7 @@ def time_stream(tok, texts, repeats):
     )
 
 
-def streaming(corpus, models, out, smoke):
+def streaming(corpus, models, out, smoke, *, backend="auto"):
     pool = [doc for k in (*PUBLIC, "web") for doc in corpus.get(k, []) if len(doc) >= 4176]
     random.Random(232).shuffle(pool)
     texts = [doc[:4176] for doc in pool[:2 if smoke else 512]]
@@ -164,8 +165,18 @@ def streaming(corpus, models, out, smoke):
     digest = hashlib.sha256("\0".join(texts).encode()).hexdigest()
     results = {}
     for name in models:
-        if name.endswith(("-A", "-B", "-C")):
-            row = results[name] = time_stream(load(name), texts, 1 if smoke else 5)
+        if name.endswith(("-A", "-B", "-C")) or name in COVERAGE:
+            tok = load(name, backend=backend)
+            row = results[name] = time_stream(tok, texts, 1 if smoke else 5)
+            if tok.backend == "rust":
+                from .native_compile import digest as ids_digest
+                portable = load(name, backend="portable")
+                for key, batch in (("prefix", [s[:4096] for s in texts]), ("full", texts)):
+                    ids = tok.raw_batch(batch)
+                    if ids != portable.raw_batch(batch):
+                        raise ValueError(f"{name} Rust and portable IDs disagree on {key}")
+                    row[key + "_ids_sha256"] = ids_digest(ids)
+                row.update(tokenizers=tokenizers.__version__, workers=os.environ.get("RAYON_NUM_THREADS"))
             row.update(smoke=smoke, samples_sha256=digest)
             print(display_name(name), row["prompts"], "prompts, speedup", round(row["speedup"], 2), flush=True)
             write(out / "streaming.json", results)
@@ -243,6 +254,8 @@ def main(argv=None):
     parser.add_argument("--models", nargs="+", choices=MODELS, metavar="ID",
                         help="Defaults to four BPE parents and their 12 SuperBPE tokenizers")
     parser.add_argument("--extra-domains", type=Path, help="Directory with web/en/code/maths JSONL files")
+    parser.add_argument("--stream-backend", choices=("auto", "cython", "portable", "rust"), default="auto",
+                        help="Encoder for the streaming action only")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--cuda-json", type=Path, help="GPU timing input for project (default OUT/cuda.json)")
     parser.add_argument("--smoke", action="store_true", help="Short timings on two tokenizers or one tiny GPU shape")
@@ -259,8 +272,10 @@ def main(argv=None):
                 run_cuda(out, args.smoke)
             elif action == "project":
                 project(corpus, models, out, args.cuda_json or out / "cuda.json")
+            elif action == "streaming":
+                streaming(corpus, models, out, args.smoke, backend=args.stream_backend)
             else:
-                {"cpu": cpu, "streaming": streaming}[action](corpus, models, out, args.smoke)
+                cpu(corpus, models, out, args.smoke)
         print("Reports written to", out)
     except (ImportError, OSError, ValueError) as error:
         parser.error(str(error))

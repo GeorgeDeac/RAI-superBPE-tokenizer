@@ -2,8 +2,8 @@
 from html import escape
 import math
 
-from rai_superbpe import DEFAULT
-from rai_superbpe.names import RELEASE, label_for
+from rai_superbpe import B96, DEFAULT
+from rai_superbpe.names import COVERAGE, RELEASE, label_for
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .parallel_stats import ARMS, FOCUS, NEURO, PARENT, RAI128, REFS
 from .pruning import GRID
@@ -43,7 +43,7 @@ def name_at(c, name, y):
         title, note = item.title, item.detail
     if name == PARENT:
         title += " (parent)"
-    color = PINE if name in ARMS or name.startswith("ro70-both-") else INK
+    color = PINE if name in (*ARMS, *COVERAGE) or name.startswith("ro70-both-") else INK
     c.label(25, y-2 if note else y+5, title, 16, color, 700 if name == DEFAULT else 600)
     if note:
         c.label(25, y+15, note, 13, MUTED)
@@ -64,7 +64,7 @@ def parallel(data):
     for x0, lang, color in [(283, "Romanian", BLUE), (410, "English", GOLD)]:
         dot(c, x0, 100, color, color == GOLD)
         c.label(x0+13, 106, lang, 15, color, 650)
-    for x0, title in [(609, "RO"), (667, "EN"), (747, "RO vs EN"), (1016, "Collapsing repeated spaces")]:
+    for x0, title in [(609, "RO"), (670, "EN"), (747, "RO vs EN"), (1016, "Collapsing repeated spaces")]:
         c.label(x0, 106, title, 15, MUTED, 600, "end")
 
     def x(v):
@@ -91,8 +91,8 @@ def parallel(data):
         line(c, x(r[0]), y, x(e[0]), y, "#97a9b5", 2)
         whisker(c, x, y-2, r, BLUE)
         whisker(c, x, y+2, e, GOLD, True)
-        for cx, v, color in ((609, r[0], BLUE), (667, e[0], GOLD)):
-            c.label(cx, y+6, f"{v:.2f}", 16, color, 600, "end")
+        for cx, v, color in ((609, r[0], BLUE), (670, e[0], GOLD)):
+            c.label(cx, y+6, f"{v:.3f}", 15, color, 600, "end")
         c.label(747, y+6, f'{row["gap"][0]:+.1f}%', 16, INK, 600, "end")
         whisker(c, z, y, s, MUTED)
         c.label(1016, y+6, f"{s[0]:.2f}%", 15, MUTED, 500, "end")
@@ -102,7 +102,7 @@ def parallel(data):
     c.label(25, bottom+71, "Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).", 15, MUTED)
     vs = models[RAI128]["default_vs_row"]
     c.box(18, bottom+88, 1004, 97, INK, 10)
-    c.label(38, bottom+118, "SuperBPE B · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
+    c.label(38, bottom+118, "SuperBPE B Unicode · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
     for pos, value, note in [
             (38, vs["ro"]["saved"][0], "fewer RO tokens"),
             (342, vs["en"]["saved"][0], "fewer EN tokens"),
@@ -113,13 +113,13 @@ def parallel(data):
 
 
 def savings(data):
-    names = [PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
+    names = [B96, COVERAGE[0], PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
              "inkling", "glm54", "deepseek", "llama-3-8b", "kimi"]
     bottom = 149 + 45*len(names)
-    c = Chart(bottom+53, "Token savings for SuperBPE B on two parallel corpora",
+    c = Chart(bottom+53, "Token savings for SuperBPE B Unicode on two parallel corpora",
               "Savings against each named reference, separately for Romanian and English.")
     c.label(24, 40, "Does the advantage hold on news?", 26, INK, 700)
-    c.label(24, 71, "SuperBPE B · 65% Romanian · digits + hyphens   /   fewer tokens than each reference", 17, MUTED)
+    c.label(24, 71, "SuperBPE B Unicode · 65% Romanian · digits + hyphens   /   token savings relative to each reference", 17, MUTED)
     c.label(24, 114, "Compared with", 16, INK, 600)
     for offset, lang, title in [(248, "ro", "Romanian"), (647, "en", "English")]:
         c.label(offset, 113, title, 19, INK, 700)
@@ -137,8 +137,9 @@ def savings(data):
                 value = data["corpora"][key]["models"][name]["default_vs_row"][lang]["saved"]
                 y = mid+dy
                 line(c, offset, y, offset+5*value[0], y, color+"44", 4)
-                whisker(c, lambda a: offset+5*a, y, value, color, dy > 0)
-                c.label(offset+350, y+5, f"{value[0]:.1f}%", 14, color, 600, "end")
+                whisker(c, lambda a, x=offset: x+5*a, y, value, color, dy > 0)
+                places = 3 if 0 < abs(value[0]) < 0.1 else 1
+                c.label(offset+350, y+5, f"{value[0]:.{places}f}%", 14, color, 600, "end")
     c.label(24, bottom+43, "Same sentence pairs within each corpus. Each interval resamples whole articles and keeps both tokenizers together.", 14, MUTED)
     return c.svg()
 
@@ -216,8 +217,9 @@ def vocabulary(data):
 
 def capacity(data):
     rows = data["corpora"]["flores"]["models"]
-    names = [ARMS[0], DEFAULT, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
-    c = Chart(555, "Illustrative input cost and nominal context capacity",
+    names = [ARMS[0], B96, *COVERAGE, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
+    bottom = 170 + 46 * len(names)
+    c = Chart(bottom + 17, "Illustrative input cost and nominal context capacity",
               "FLORES Romanian sentences at one dollar per million tokens and a window of 8,192 tokens.")
     c.label(25, 40, "What could the shorter input buy?", 26, INK, 700)
     c.label(25, 72, "FLORES-200 Romanian   /   $1 per million input tokens   /   8,192 available input tokens   /   no prompt overhead", 16, MUTED)
@@ -231,11 +233,11 @@ def capacity(data):
         name_at(c, name, y)
         row = rows[name]["ro"]
         a, b = row["usd_per_million_sentences"], row["sentences_per_window"]
-        for x, w, text, color in [(266, a/50, f"${a:.2f}", GOLD),(663, b/360, f"{b:.1f}", PINE)]:
+        for x, w, text, color in [(266, a/50, f"${a:.3f}", GOLD),(663, b/360, f"{b:.2f}", PINE)]:
             c.box(x, y-8, 262, 17, "#dee7ed")
             c.box(x, y-8, 262*w, 17, color)
             c.label(x+337, y+6, text, 17, color, 650, "end")
-    c.label(25, 538, "Projections from mean input lengths. Actual prices, answer quality and usable context require measurements on a model.", 15, MUTED)
+    c.label(25, bottom, "Projections from mean input lengths. Actual prices, answer quality and usable context require measurements on a model.", 15, MUTED)
     return c.svg()
 
 

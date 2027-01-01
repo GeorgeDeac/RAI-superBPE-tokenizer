@@ -6,7 +6,7 @@ import random
 
 from rai_superbpe import display_name, EXTERNAL, available, normalize, raw_batch
 
-from .common import EXPERIMENT, ROOT, MATRIX, read, report_name, sha, texts, write
+from .common import COVERAGE, EXPERIMENT, ROOT, MATRIX, read, report_name, sha, texts, write
 from .g2 import PLAIN
 from .public import EXTRA, PATCH, candidate
 
@@ -79,7 +79,7 @@ def main():
         scores = {key: count(tok, docs) for key, docs in data.items()}
         if args.check and archived[name] != scores:
             raise ValueError(f"{name} RAI108 changed")
-        if name in MATRIX:
+        if name in MATRIX or name in COVERAGE:
             scores.update({key: count(tok, docs) for key, docs in extra.items()})
             if args.check:
                 verify(name, scores, summaries)

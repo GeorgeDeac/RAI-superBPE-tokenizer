@@ -10,7 +10,8 @@ from tokenizers import processors
 from benchmarks import diagnostics, g2, gate, linguistic, linguistic_report, robustness, syntax
 from benchmarks.common import ROOT, read, sha
 from benchmarks.public import EXTRA, PATCH
-from rai_superbpe import EXTERNAL, available, load
+from rai_superbpe import B96, EXTERNAL, available, load
+from rai_superbpe.names import COVERAGE
 
 
 def published(topic):
@@ -102,6 +103,7 @@ def test_snapshot_inputs_and_model_coverage():
     g, s = published("g2"), published("syntax")
     gate_data, audit = published("gate"), published("diagnostics")
     packaged = set(available())
+    assert len(g["models"]) == 58 and len(packaged) == 27
     assert set(g["models"]) == set(s["models"]) == packaged | set(EXTRA) | set(EXTERNAL) | {PATCH}
     assert set(gate_data["models"]) == set(audit["models"]) == packaged
     assert g["sha256"] == sha(g2.PROBES)
@@ -114,11 +116,18 @@ def test_snapshot_inputs_and_model_coverage():
         assert row["overall"]["count"] == sum(f["count"] for f in row["by_family"].values()) == 208940
         assert row["hyphens"] == {"between_words": 3140, "within_word": 469}
     for name, row in audit["models"].items():
+        assert ("stage2" in row) == row["stage2_grouping_checked"]
         if "stage2" in row:
             tail = row["stage2"]
+            assert tail["cutoff"] + tail["rules"] == g["models"][name]["vocab_size"]
             assert tail["stage1_tokens"] - sum(tail["savings"].values()) == tail["final_tokens"]
             assert tail["verified_documents"] == 3126 and tail["rank_replays"] == 96
             assert tail["final_tokens"] == gate_data["models"][name]["tokens"]
+    base = audit["models"][B96]["stage2"]
+    for name in COVERAGE:
+        tail = audit["models"][name]["stage2"]
+        assert tail["parent"] == base["parent"]
+        assert tail["stage1_tokens"] == base["stage1_tokens"]
 
 
 def test_curated_gate_matches_independent_public_counts():

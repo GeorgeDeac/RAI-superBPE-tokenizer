@@ -132,7 +132,9 @@ Use `sglang` in both commands to run the other backend. The check starts a tempo
 
 ### What we verified
 
-Both launchers ran on an NVIDIA GeForce RTX 3090 with Linux containers under Docker Desktop. The scripted fixture used the default SuperBPE B vocabulary. The [live test](../benchmarks/serve_check.py) checked all 269 input IDs and 17 output IDs for a chat request, non-streamed and streamed text, a tool call, reasoning, usage and an append that forced a token rollback. Both engines reported nonzero reuse on the repeated chat and on the extended prompt. These are interoperability checks. They do not measure throughput or the quality of a trained Romanian model. The cache counts below came from a fresh server run. A second run can find the complete extended prompt in cache.
+The [B Reuse and B Unicode checks](../reports/coverage/README.md#runtime-and-integration) cover both engines’ tokenizer loaders, fast and Python exports, and CPU generation with the gateway. Use `python -m benchmarks.serve_fixture out/unicode-fixture --fast --model quota-both-B-unicode` to build a scripted 96,512-row checkpoint. Replace the ID with `quota-both-B-reuse` for the 96,000-row version. The live GPU cache measurements below apply to 96k B only.
+
+Both launchers ran on an NVIDIA GeForce RTX 3090 with Linux containers under Docker Desktop. The scripted fixture used the 96k SuperBPE B vocabulary. The [live test](../benchmarks/serve_check.py) checked all 269 input IDs and 17 output IDs for a chat request, non-streamed and streamed text, a tool call, reasoning, usage and an append that forced a token rollback. Both engines reported nonzero reuse on the repeated chat and on the extended prompt. These are interoperability checks. They do not measure throughput or the quality of a trained Romanian model. The cache counts below came from a fresh server run. A second run can find the complete extended prompt in cache.
 
 | Check | vLLM 0.36.0 | SGLang 1.0.1 |
 |---|---|---|

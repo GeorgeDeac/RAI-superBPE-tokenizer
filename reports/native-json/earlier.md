@@ -2,7 +2,7 @@
 
 This page records the earlier split for comparison. [Current compiler and measurements](README.md)
 
-**The current candidate still changes model inputs.** On the default SuperBPE B, the number of documents with different IDs fell from 1,015 to **87 of 3,126**. Decoding the new IDs gave the original text every time. A model would still see a different sequence in those 87 documents. Use the [released two-stage adapter](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.1.0#hugging-face-transformers) with trained checkpoints.
+**The current candidate still changes model inputs.** On the 96k SuperBPE B, the number of documents with different IDs fell from 1,015 to **87 of 3,126**. Decoding the new IDs gave the original text every time. A model would still see a different sequence in those 87 documents. Use the [released two-stage adapter](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.1.0#hugging-face-transformers) with trained checkpoints.
 
 ## What changed
 
@@ -29,7 +29,7 @@ The test checks the trained ID digest for each of the three Romanian collections
 
 ## Two remaining problems
 
-1. **Merge order and whitespace.** Both implementations return ID 80002 for `" de la"`. For four spaces followed by `def`, the trained tokenizer returns `[80023]`, the new split returns `[457, 807]` and the unsplit BPE returns `[404, 1734]`. All decode to the same string. Adding an internal split prevents a single token from spanning the string. Leaving the string whole already fails with these ranks. We found 449 such strings for the default fit. This rules out a fix based solely on adding splits to this merge list. The measurements do not rule out other ways to construct a tokenizer.
+1. **Merge order and whitespace.** Both implementations return ID 80002 for `" de la"`. For four spaces followed by `def`, the trained tokenizer returns `[80023]`, the new split returns `[457, 807]` and the unsplit BPE returns `[404, 1734]`. All decode to the same string. Adding an internal split prevents a single token from spanning the string. Leaving the string whole already fails with these ranks. We found 449 such strings for the 96k B fit. This rules out a fix based solely on adding splits to this merge list. The measurements do not rule out other ways to construct a tokenizer.
 2. **Literal controls after reload.** With the special-token metadata intact, all 128 control spellings typed as user text become reserved IDs. Removing that metadata lets the tokenizer read them literally, but `decode(..., skip_special_tokens=True)` now retains all 128 controls. The adapter distinguishes trusted template controls from identical user text.
 
 The `affected_documents` field counts documents containing at least one of the blocked IDs in the trained reference. It is a diagnostic. Context can change which merges run, so this count need not equal the number of documents with changed IDs.

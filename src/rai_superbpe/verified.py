@@ -70,6 +70,10 @@ class VerifiedEncoder:
         """
         if self._invalid.intersection(ids) or any(i < 0 or i >= len(self._parts) for i in ids):
             return False
+        if self.engine.coverage == "reuse":
+            # A two-to-two rewrite can change the boundary between two intact
+            # tokens. The binary-merge crossing proof below does not cover it.
+            return self.engine._second([SimpleNamespace(ids=first_ids)])[0] == ids
         if self.engine.expand(ids) != first_ids:
             return False
         parts = self._parts
@@ -94,7 +98,8 @@ class VerifiedEncoder:
             for i, ids in zip(rejected, repaired, strict=True):
                 rows[i] = ids
         if offsets:
-            rows = [Encoding(base, row, engine._widths) for base, row in zip(first, rows, strict=True)]
+            rows = [Encoding(base, row, engine._widths, engine._shifts)
+                    for base, row in zip(first, rows, strict=True)]
         return rows, rejected
 
     def _batch(self, texts, offsets):

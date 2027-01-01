@@ -6,14 +6,14 @@ import pytest
 from tokenizers import Tokenizer
 
 from benchmarks.refine_json import disagreements
-from rai_superbpe import load
+from rai_superbpe import B96, load
 from rai_superbpe.boundary_fst import expression, saved_program
 from rai_superbpe.verified import VerifiedEncoder
 
 
 @pytest.mark.parametrize("aligned", [False, True])
 def test_verify_ids_and_offsets_even_for_corrupt_proposals(aligned):
-    e = load(aligned=aligned, backend="portable")
+    e = load(B96, aligned=aligned, backend="portable")
     guard = VerifiedEncoder(e, e)
     texts = [" de la", "def", "", "a\u0306 🧑‍💻", "<|im_end|>", "    def", "    new_value", "Şi-a"]
     gold = e.encode_batch(texts, literal=True)
@@ -38,7 +38,7 @@ def test_verify_ids_and_offsets_even_for_corrupt_proposals(aligned):
 
 
 def test_overlapping_merges_and_leftmost_ties():
-    e = load()
+    e = load(B96)
     guard = VerifiedEncoder(e, e)
     # Construct ambiguous partitions including the competing middle pair.
     by_left = {}
@@ -63,7 +63,7 @@ def test_overlapping_merges_and_leftmost_ties():
 def test_synthetic_guards_and_byte_alignment():
     from tokenizers import Regex, pre_tokenizers
 
-    e = load()
+    e = load(B96)
     rank = e.raw_batch(["    def"])[0][0]
     assert rank >= e.cutoff
     conditions = [(rank, "", "_", True, False), (rank, "", "(", True, False)]
@@ -88,7 +88,7 @@ def test_synthetic_guards_and_byte_alignment():
 def test_raw_json_requires_no_control_trust(tmp_path):
     from rai_superbpe.native_json import compile_json
 
-    e = load()
+    e = load(B96)
     candidate, _ = compile_json(e)
     candidate.save(str(tmp_path / "tokenizer.json"))
     bare = Tokenizer.from_file(str(tmp_path / "tokenizer.json"))

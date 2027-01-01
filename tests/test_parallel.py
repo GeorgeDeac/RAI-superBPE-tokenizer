@@ -10,7 +10,8 @@ from benchmarks.parallel import ALL, DEST, PARENT, RAI128, check, read_counts, s
 from benchmarks.parallel_inputs import LOCK, Pairs, parse_sgm, pattern_from_source, verified
 from benchmarks.parallel_stats import FOCUS, comparison, draws, label, projection
 from benchmarks.pruning import GRID, prefix_lengths, rai_curve
-from rai_superbpe import DEFAULT, load, raw_batch
+from rai_superbpe import B96, DEFAULT, load, raw_batch
+from rai_superbpe.names import COVERAGE
 
 
 def test_paired_article_bootstrap_preserves_ratios_and_weights():
@@ -113,7 +114,9 @@ def test_paired_evidence_and_offline_calculator():
     html = (DEST/"index.html").read_text(encoding="utf-8")
     page = json.loads(html.split('<script type="application/json" id="evidence">')[1].split("</script>")[0])
     assert page["labels"] == {n: label(n) for n in ALL}
-    assert len(set(ALL)) == 65 and len(set(page["labels"].values())) == 65
+    assert len(ALL) == len(set(ALL)) == len(set(page["labels"].values())) == 67
+    assert "across 67 tokenizer configurations" in html
+    assert set(data["models"]) == set(summary["layout"]["models"]) == set(ALL)
     assert data["archives"] == {k:v["sha256"] for k,v in LOCK["archives"].items()}
     assert data["inputs"]["flores"]["groups"] == data["inputs"]["raw"]["groups"]
     for k, size, articles in (("flores", 2009, 562), ("raw", 2009, 562), ("wmt", 1999, 93)):
@@ -127,23 +130,43 @@ def test_paired_evidence_and_offline_calculator():
                 assert min(counts) > 0 and len(counts) == size and sum(counts) == side["tokens"]
                 assert page["corpora"][k]["rows"][n][lang]["tokens"] == side["tokens"]
                 assert abs(side["mean"][0] - side["tokens"]/size) <= 0.000001
-                if n == DEFAULT:
+                if n in (B96, *COVERAGE):
                     assert side["failures"] == 0
     rows = summary["corpora"]["flores"]["models"]
     assert [round(rows[n]["gap"][0], 1) for n in FOCUS[-12:]] == [
         8.2, -12.7, 49.8, 57.0, 57.5, 62.8, 64.3, 54.8, 72.3, 85.8, 86.7, 89.6]
-    assert rows[DEFAULT]["ro"]["tokens"] == 47984
-    assert rows[DEFAULT]["en"]["tokens"] == 46006
+    assert rows[DEFAULT]["ro"]["tokens"] == 47976
+    assert rows[DEFAULT]["en"]["tokens"] == 45998
     assert rows[DEFAULT]["vs_parent"] == rows[PARENT]["default_vs_row"]
-    assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47984/59037))
+    assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47976/59037))
     assert summary["corpora"]["wmt"]["models"][DEFAULT]["gap"][2] < 0
     assert summary["layout"]["removed"]["legal"] == 570416
+
+
+def test_coverage_length_changes_on_matched_inputs():
+    pairs = read_counts(DEST / "counts.json.gz")["models"]
+    spacing = read_counts(DEST / "spacing.json.gz")["models"]
+    assert set(spacing) == set(ALL)
+    reuse, unicode = "quota-both-B-reuse", "quota-both-B-unicode"
+    assert pairs[reuse] == pairs[B96]
+    assert spacing[reuse] == spacing[B96]
+
+    def check_reduction(before, after, saved):
+        assert all(0 < y <= x for x, y in zip(before, after, strict=True))
+        assert sum(before) - sum(after) == saved
+
+    for corpus, saved in (("flores", 8), ("raw", 8), ("wmt", 0)):
+        for lang in ("ro", "en"):
+            check_reduction(pairs[B96][corpus][lang]["counts"], pairs[unicode][corpus][lang]["counts"], saved)
+    for field, saved in (("before", 1722), ("after", 1720)):
+        check_reduction(spacing[B96][field], spacing[unicode][field], saved)
 
 
 def test_saved_sweep_shares_parent_until_second_stage():
     data = read_counts(DEST/"sweep.json.gz")
     assert data["grid"] == GRID and len(GRID) == 32
     assert sum(map(len, data["models"].values())) == 379
+    assert set(COVERAGE).isdisjoint(data["models"])
     for parent in (PARENT, "ro70-both"):
         for letter, cutoff in zip("ABC", (63872, 79872, 87872), strict=True):
             rows = data["models"][parent + "-" + letter]
@@ -165,7 +188,16 @@ def test_readme_leaderboards_use_full_field_ranks():
     docs, translations = rows("documents"), rows("translations")
     highlights = rows("highlights")
     assert all(row in docs for row in highlights)
-    assert any(label(DEFAULT) in row[1] for row in highlights)
+    corpus = read(ROOT / "reports/public.json")["corpus"]
+    for row in docs:
+        tokens = int(row[2].replace(",", ""))
+        assert row[3] == f"{tokens/sum(d['words'] for d in corpus.values()):.3f}"
+        assert row[4] == f"{sum(d['chars'] for d in corpus.values())/tokens:.3f}"
+    assert {label(n) for n in (B96, *COVERAGE)} <= {row[1].removesuffix(" †").strip("*") for row in highlights}
+    means = {label(n): [f'{summary["corpora"][c]["models"][n][s]["mean"][0]:.3f}'
+                        for c in ("flores", "wmt") for s in ("ro", "en")] for n in ALL}
+    for row in translations:
+        assert [field.strip() for field in row[2:]] == means[row[1].removesuffix(" †").strip("*")]
     for ranking, totals in (
         (docs, {label(n): r["original"] for n, r in summary["layout"]["models"].items()}),
         (translations, {label(n): r["ro"]["tokens"] for n, r in summary["corpora"]["flores"]["models"].items()}),

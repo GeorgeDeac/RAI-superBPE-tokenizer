@@ -43,7 +43,7 @@ def test_every_layout_and_backend(name, aligned):
 
 
 def test_vocabulary_and_ids(tok):
-    assert len(tok) == tok.vocab_size == 96000
+    assert len(tok) == tok.vocab_size == 96512
     assert (tok.bos_token_id, tok.eos_token_id, tok.pad_token_id) == (0, 1, 2)
     assert sorted(tok.all_special_ids) == list(range(128))
     assert tok.num_special_tokens_to_add() == 0

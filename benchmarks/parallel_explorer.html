@@ -41,7 +41,7 @@ small{display:block;margin-top:12px}
 <main>
 <nav><a href="../index.html">Romanian documents</a><a href="../figures/parallel.svg">Translation pairs</a><a href="../figures/vocabulary.svg">Matched vocabulary</a><a href="README.md">Results</a><a href="../../docs/parallel.md">Method</a></nav>
 <header><h1>How much text fits?</h1>
-<p>Compare the same translated sentences across 65 tokenizer configurations. Adjust the common token price and the space left for input.</p></header>
+<p>Compare the same translated sentences across __COUNT__ tokenizer configurations. Adjust the common token price and the space left for input.</p></header>
 <form id="settings">
 <div class="pair">
 <label>Candidate<select id="candidate"></select></label>
@@ -111,7 +111,7 @@ function show(){
       const track=cell.appendChild(document.createElement("span"));
       track.className="track";
       track.appendChild(document.createElement("i")).style.width=100*x.tokens/largest+"%";
-      for(const field of [fmt(mean,2),fmt(x.mean[1],2)+"–"+fmt(x.mean[2],2),"$"+fmt(price*mean,2),fmt(available/mean,1)])
+      for(const field of [fmt(mean,3),fmt(x.mean[1],3)+"–"+fmt(x.mean[2],3),"$"+fmt(price*mean,3),fmt(available/mean,2)])
         row.insertCell().textContent=field;
     }
   }
