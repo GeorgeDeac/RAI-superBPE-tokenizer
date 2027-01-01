@@ -96,4 +96,10 @@ The chart and table rank 22 training configurations by mean bits per UTF-8 byte 
 | SuperBPE A · 70% Romanian · digits + hyphens | Composed | 2.8228 | 2.8228 | 2.8228 | 2.9506 | +0.0646 | 264,484 |
 | SuperBPE A · 70% Romanian · digits + hyphens | Random | 2.8250 | 2.8322 | 2.8286 | 2.9567 | +0.0704 | 264,484 |
 
+## Does better compression predict lower loss?
+
+Across the 16 distinct tokenizers with random initialization, higher compression correlated with **higher** early loss. The [paired analysis](efficiency/README.md#compression-and-model-loss) uses the exact evaluation windows scored by the models. It keeps both seeds together.
+
+![Characters per token versus mean loss across four training recipes](figures/compression-loss.svg)
+
 [Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 model results](experiment/proxy.json) · [Reproduction](../docs/benchmarks.md)

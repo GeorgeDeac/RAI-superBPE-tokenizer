@@ -58,8 +58,16 @@ def test_every_published_rate_from_domain_counts():
         assert {d["domain"] for d in parts} == {"books", "forums", "legal", "news", "wiki"}
         assert sum(d["docs"] for d in parts) == 3806
         for key in ("normalised", "partial_normalised", "original", "partial_original",
-                    "unk_normalised", "cedilla", "stripped", "affected_docs", "inexact_docs", "lossy_docs"):
+                    "unk_normalised", "cedilla", "stripped", "affected_docs", "inexact_docs", "lossy_docs",
+                    "words", "characters"):
             assert row[key] == sum(d[key] for d in parts)
+        for key, a, b in [("cr", "characters", "normalised"), ("fr", "normalised", "words")]:
+            for d in parts:
+                assert d[key] == pytest.approx(d[a] / d[b], abs=5.1e-8)
+            for avg, expected in (("macro", mean(d[a] / d[b] for d in parts)), ("pooled", row[a] / row[b])):
+                metric = f"{avg}_{key}"
+                assert row[metric] == pytest.approx(expected, abs=5.1e-8)
+                assert row[metric+"_lo95"] <= row[metric] <= row[metric+"_hi95"]
         for key, a, b, delta in [
             ("fallback", "partial_normalised", "normalised", 0),
             ("original_fallback", "partial_original", "original", 0),
@@ -150,6 +158,10 @@ def test_spelling_and_readme_tables_follow_stored_scores():
                 f"{r['macro_fr']:.4f} | {stripped:+.2f}% | {end} |")
         assert line.replace("-", "−") in report
         if key in FOCUS:
+            intervals = []
+            for col in ("macro_cr", "macro_fr"):
+                intervals.append(f"{r[col]:.4f} [{r[col+'_lo95']:.4f}, {r[col+'_hi95']:.4f}]")
+            assert f"| {label.split(' · ')[0]} | {' | '.join(intervals)} |" in report
             result = (audit["models"] | audit["local_profiles"])[key]
             tie = " (tie)" if sum(x["fr_rank"] == r["fr_rank"] for x in rows) > 1 else ""
             assert (f"| {r['vocab']:,} | {r['macro_fallback_pct']:.4f}% | {r['fallback_rank']} | "

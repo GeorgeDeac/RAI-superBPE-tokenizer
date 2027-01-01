@@ -21,6 +21,7 @@ dependencies = ["tokenizers==0.23.3"]
 
 [project.optional-dependencies]
 bench = ["numpy>=1.26"]
+analysis = ["numpy>=1.26", "scipy>=1.11"]
 parallel = ["numpy>=1.26", "tiktoken==0.14.0"]
 test = ["pytest>=8", "hypothesis>=6", "numpy>=1.26"]
 native = ["Cython>=3.0", "setuptools>=75"]

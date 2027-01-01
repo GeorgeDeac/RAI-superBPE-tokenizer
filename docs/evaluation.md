@@ -5,13 +5,14 @@ Use the repository root. The installed package alone includes the model catalog.
 ## Offline path
 
 ```sh
-python -m pip install -e ".[test]"
+python -m pip install -e ".[test,analysis]"
 python -m pytest -q
 python -m benchmarks.public --check
 python -m benchmarks.linguistic --check
 python -m benchmarks.supplement --check
 python -m benchmarks.throughput
 python -m benchmarks.parallel_stats --check
+python -m benchmarks.efficiency_stats --check
 python -m benchmarks.report --check
 ```
 
@@ -72,3 +73,34 @@ python -m benchmarks.supplement --check --extra-domains heldout --lab-wiki clean
 ```
 
 [Runtime and neural benchmarks](benchmarks.md) cover CPU, cached appends, a small model with fresh and composed embeddings, and output-head costs. The archived training runs retain metrics, learning curves and checkpoint hashes. Model binaries and generated completion text are excluded. [Historical studies](../reports/context/README.md) keep different evaluation protocols and units separate.
+
+## Paired efficiency and continuation tests
+
+The [study](../reports/efficiency/README.md) combines document-level length comparisons, a reanalysis of archived decoder runs and a separate generation test. Use the repository root for these commands. The first check recomputes 7,838 signed-rank tests, Friedman statistics, conditional Spearman permutation tests and paired bootstrap intervals from bundled inputs. The second regenerates the tables and figures in memory. Neither command needs model weights or network access.
+
+```sh
+python -m pip install -e ".[analysis]"
+python -m benchmarks.efficiency_stats --check
+python -m benchmarks.report --check
+```
+
+The Python 3.12 run used NumPy 2.6.0 and SciPy 1.18.1. [Ordered G2 counts](../reports/g2-bakeoff/paired-counts.json.gz) hold domain labels, character and shared word counts and three token-length vectors per tokenizer. [Public counts](../reports/parallel/spacing.json.gz) follow the document order in `data/public`. Each [pair record](../reports/efficiency/pairs.json.gz) uses first minus second. The fields `fewer` and `more` compare the named metric, so a higher CR means fewer tokens. Spelling pairs hold the tokenizer fixed. The [tables](../reports/efficiency/comparisons.md) orient the comparisons toward the candidate and always count sequence lengths.
+
+### Regenerate from source
+
+1. Follow the [G2 replay](../reports/g2-bakeoff/README.md#reproduce) in its own pinned environment. Compare the decompressed `out/g2/report/paired-counts.json.gz` with the archived counts. That replay uses existing tokenizers. It has no training step.
+2. In the main environment, restore the pinned [translation archives](parallel.md) to `out/parallel-inputs` and the [supplemental web split](training-data.md#what-trained-the-small-language-models) to `heldout/web.jsonl`. Run the following to rebuild word, character, proxy and prompt counts. The script checks translation hashes, evaluation window order and archived target lengths. The web split is required only to replay these inputs.
+
+```sh
+python -m benchmarks.efficiency_inputs --extra-domains heldout --output out/denominators.json
+```
+
+3. For the separate generation run, install the model dependencies and fetch only the three pinned public files. The script verifies their hashes before inference. It uses the original BPE vocabulary and loads no remote model code. The archived run used PyTorch 2.8.0 with CUDA 12.6 and Transformers 5.27.1. On a CPU add `--device cpu` for float32. Accelerator, precision and library differences can change greedy outputs.
+
+```sh
+python -m pip install -e ".[lm]"
+hf download rai-llm/rai-150m-base model.safetensors config.json tokenizer.json --revision 9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a --local-dir out/rai-150m-base
+python -m benchmarks.rai_context --checkpoint out/rai-150m-base --output out/rai-context.json
+```
+
+Compare both outputs against [the archived inputs and scores](../reports/efficiency/). To rebuild the published study after a deliberate measurement change, use the matching `reports/efficiency/` output paths for those two files, then run `python -m benchmarks.efficiency_stats` and `python -m benchmarks.report`. Keep the same data locks and rerun the sensitivity check if the prompt set changes.

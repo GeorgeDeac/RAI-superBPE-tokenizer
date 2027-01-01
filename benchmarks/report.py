@@ -9,7 +9,7 @@ from rai_superbpe import DEFAULT, EXTERNAL, available, display_name
 from rai_superbpe.names import COVERAGE, RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
 from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
-from . import linguistic_report, parallel_report, training_data
+from . import efficiency_report, linguistic_report, parallel_report, training_data
 from .parallel_inputs import REFS
 from .parallel_stats import PARENT, RAI128, label
 from .public import DOMAINS, EXTRA, PATCH, paired
@@ -45,7 +45,7 @@ def metric_rows(snapshot):
     expected = set(available()) | set(EXTRA) | set(EXTERNAL) | {PATCH}
     if not expected == set(models) == set(g2) == set(ud) == set(cpu) == set(questions):
         raise ValueError("Inconsistent tokenizer rosters")
-    words, nbytes = (sum(r[k] for r in snapshot["corpus"].values()) for k in ("words", "bytes"))
+    words, chars, nbytes = (sum(r[k] for r in snapshot["corpus"].values()) for k in ("words", "chars", "bytes"))
     for name in sorted(models, key=lambda n: (models[n]["tokens"], n)):
         r, g, u, c = models[name], g2[name], ud[name], cpu[name]
         if g["vocab_size"] != r["vocab"] or u["vocab_size"] != r["vocab"]:
@@ -65,7 +65,7 @@ def metric_rows(snapshot):
                    "External" if name in EXTERNAL or name == PATCH else "RAI BPE"),
             vocab=r["vocab"], active=r["active"], tokens=r["tokens"], failures=r["failures"],
             **{d: r["domains"][d]["tokens"] for d in DOMAINS},
-            collapsed=r["collapsed"], fertility=r["tokens"]/words, bpt=nbytes/r["tokens"],
+            collapsed=r["collapsed"], fertility=r["tokens"]/words, cr=chars/r["tokens"], bpt=nbytes/r["tokens"],
             window=256*words/r["tokens"], triples=r["triples"],
             g2=g["overall"]["tok_per_word"], stripped=g["overall"]["strip_diac_inflation_pct"],
             rai108=questions[name]["rai108"]["tokens"], plain108=questions[name]["rai108_plain"]["tokens"],
@@ -84,15 +84,18 @@ def leaderboard(rows, names):
         if name in (DEFAULT, A):
             label = f"**{label}**"
         data.append([label, f"{d['vocab']:,}", f"{d['tokens']:,}", f"{d['fertility']:.3f}",
-                     f"{d['bpt']:.2f}", f"{d['window']:.1f}", f"{d['g2']:.3f}", d["p99"],
+                     f"{d['cr']:.3f}", f"{d['bpt']:.2f}", f"{d['window']:.1f}", f"{d['g2']:.3f}", d["p99"],
                      f"{d['vs_release']:+.2f}%", d["failures"]])
-    return table(["Tokenizer", "Vocab", "Public IDs ↓", "IDs/word ↓", "B/ID ↑", "W256 ↑",
+    return table(["Tokenizer", "Vocab", "Public IDs ↓", "IDs/word ↓", "Chars/ID ↑", "B/ID ↑", "W256 ↑",
                   "G2 ↓", "P99 ↓", "Saved", "Lossy docs"], data)
 
 
 def extended(rows):
     speed = read(REPORTS / "throughput.json")
     contents = ["# Matched Romanian evaluation", COMPARISON, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.""",
+                "Characters, words and UTF-8 bytes use pooled totals. "
+                "[Paired tests for the full 67](efficiency/comparisons.md#romanian-documents) · "
+                "[Separate 3,806-document G2 bake-off](g2-bakeoff/README.md)",
                 leaderboard(rows, rows),
                 "## Coverage variants of SuperBPE B",
                 ("Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. "
@@ -163,17 +166,18 @@ def readme_tables(rows, parallel, corpus):
             or any(counts[k] != r["tokens"] for k, r in rows.items())):
         raise ValueError("Inconsistent inputs for the README leaderboards")
     words = sum(d["words"] for d in corpus.values())
+    chars = sum(d["chars"] for d in corpus.values())
     highlights = {A, DEFAULT, *COVERAGE, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
                   PARENT, RAI128, RELEASE, "bpe-64k-ro70", "neurograf-80k",
                   "rai-300m-bpe-32k", "o200k", "gemma4", "eurollm-9b", "mistral-tekken-131k",
                   "deepseek", "llama-3-8b", "qwen3-152k"}
-    header = ["Rank", "Tokenizer", "Tokens ↓", "Tokens / word", "vs RAI 96k"]
+    header = ["Rank", "Tokenizer", "Tokens ↓", "Tokens / word ↓", "Chars / token ↑", "vs RAI 96k"]
     documents = {}
     for key, rank in ranked(counts):
         total = counts[key]
         delta = "Reference" if key == RELEASE else f"{100 * (total / counts[RELEASE] - 1):+.2f}%"
         title = ranked_title(key, rows.get(key, {}).get("failures"))
-        documents[key] = [rank, title, f"{total:,}", f"{total / words:.3f}", delta]
+        documents[key] = [rank, title, f"{total:,}", f"{total / words:.3f}", f"{chars / total:.3f}", delta]
     translations = []
     for key, rank in ranked({k: r["ro"]["tokens"] for k, r in flores.items()}):
         title = ranked_title(key, any(study[key][lang]["failures"]
@@ -236,6 +240,11 @@ def experiments():
              """The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
              "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",
              loss_table(proxy),
+             "## Does better compression predict lower loss?",
+             "Across the 16 distinct tokenizers with random initialization, higher compression correlated with "
+             "**higher** early loss. The [paired analysis](efficiency/README.md#compression-and-model-loss) "
+             "uses the exact evaluation windows scored by the models. It keeps both seeds together.",
+             "![Characters per token versus mean loss across four training recipes](figures/compression-loss.svg)",
              """[Detailed scores](experiment/summary.json) · [Paired comparisons](experiment/paired.json) · [Timing](experiment/runtime.json) · [GPU trials](experiment/cuda.json) · [Projections](experiment/projection.json) · [44 model results](experiment/proxy.json) · [Reproduction](../docs/benchmarks.md)"""]
     return "\n\n".join(parts)
 
@@ -334,9 +343,12 @@ def render():
     parallel = read(REPORTS / "parallel/summary.json")
     for section, content in readme_tables(rows, parallel, snapshot["corpus"]).items():
         readme = replace_section(readme, section, content)
+    context = read(REPORTS / "efficiency/statistics.json")["context"]
+    readme = replace_section(readme, "context-results", efficiency_report.context_table(table, context, compact=True))
     directory = REPORTS / "linguistic"
     data = {k: read(directory / f"{k}.json") for k in linguistic_report.PAGES}
     return {**linguistic_report.pages(directory, data),
+            **efficiency_report.outputs(table),
             **parallel_report.outputs(parallel, REPORTS / "parallel", table),
             guide: training, REPORTS / "figures/training-mix.svg": training_data.chart(sources["mixes"]),
             ROOT / "docs/model-index.md": model_index(rows),

@@ -6,6 +6,8 @@
 
 ## What changed for SuperBPE B?
 
+**We used the existing checkpoints throughout.** Both stages of B learned from [515,238 documents](../../docs/training-data.md#65-romanian) with a 65% Romanian character budget. Reuse derives rules from that vocabulary. Unicode also uses a character inventory and the first 8,192 records in the same training sample. The G2 documents served as evaluation inputs. G2 diagnostics influenced the design of the coverage rules, so we treat this as a regression check.
+
 We ran Reuse and Unicode through [Raul Nastasie’s G2 bake-off](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7) with a separate local registry. The comparison combines these two additions with all 54 ready entries at `cc28cd6`. The [tables](table.md) show both rankings. Among the original 54, default B remains 4th for fertility and 19th for byte fallback.
 
 | Tokenizer | Vocabulary | Mean fallback (95% interval) | Partial / total tokens | Split characters | Affected documents |
@@ -52,6 +54,25 @@ Nine candidates had lower fallback rates than B Unicode. All nine used more toke
 **Token overhead (TO)** follows [equation 7 of the Kuwaiti dialect study](https://www.mdpi.com/2504-2289/10/10/356). In each domain we compute `100 × (FR_variant / FR_normalised − 1)` with the same word count for both spellings. All three B profiles map legacy ş/ţ to ș/ț internally, so the cedilla overhead is zero by construction. Stripping diacritics raised their fertility by about 0.99%. Unicode still used 2,596,996 tokens on stripped text compared with 3,070,933 for RAI BPE.
 
 ![Token overhead for 12 tokenizers with diacritics removed or with legacy cedillas. All three B profiles have zero overhead for cedillas.](spelling.svg)
+
+## Compression and paired changes
+
+![Characters per token and tokens per word with domain-averaged 95% intervals](../figures/g2-rates.svg)
+
+The [full table](table.md#fertility-and-spelling) shows compression rate (CR, Unicode characters per token) alongside fertility (FR, tokens per shared word). Both rates use the same normalized text. The [CSV](summary.csv) includes equal-domain and pooled results with 95% intervals. The [domain breakdown](domains.csv) includes the character and word counts behind each rate.
+
+| Candidate | CR ↑ [95%] | FR ↓ [95%] |
+|---|---:|---:|
+| SuperBPE B | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] |
+| SuperBPE B Reuse | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] |
+| SuperBPE B Unicode | 5.1480 [5.0115, 5.2643] | 1.2669 [1.2322, 1.3242] |
+| RAI BPE 96k | 4.2787 [4.1800, 4.3677] | 1.5199 [1.4867, 1.5709] |
+
+![Matched documents by direction of token-count change](../figures/g2-paired.svg)
+
+B used fewer tokens than RAI BPE on 3,725 documents. B Unicode shortened 204 documents compared with B and left the other 3,602 unchanged. Every change favored Unicode, yet the median document saved zero tokens. Removing diacritics had a mixed effect on B, with 2,115 longer sequences and 725 shorter ones.
+
+The [Friedman and signed-rank tests](../efficiency/README.md#paired-tests) use each document as a matched observation. See the [56-candidate comparisons](../efficiency/comparisons.md#shared-g2-corpus) and [spelling comparisons](../efficiency/comparisons.md#spelling) for ties, rank-biserial effects and Bonferroni-adjusted p-values. The [ordered counts](paired-counts.json.gz) contain no document text.
 
 ## Why spacing matters
 

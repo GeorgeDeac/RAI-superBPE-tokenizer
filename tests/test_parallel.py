@@ -188,6 +188,11 @@ def test_readme_leaderboards_use_full_field_ranks():
     docs, translations = rows("documents"), rows("translations")
     highlights = rows("highlights")
     assert all(row in docs for row in highlights)
+    corpus = read(ROOT / "reports/public.json")["corpus"]
+    for row in docs:
+        tokens = int(row[2].replace(",", ""))
+        assert row[3] == f"{tokens/sum(d['words'] for d in corpus.values()):.3f}"
+        assert row[4] == f"{sum(d['chars'] for d in corpus.values())/tokens:.3f}"
     assert {label(n) for n in (DEFAULT, *COVERAGE)} <= {row[1].removesuffix(" †").strip("*") for row in highlights}
     means = {label(n): [f'{summary["corpora"][c]["models"][n][s]["mean"][0]:.3f}'
                         for c in ("flores", "wmt") for s in ("ro", "en")] for n in ALL}

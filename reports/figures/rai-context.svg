@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="630" viewBox="0 0 1040 630" role="img" aria-labelledby="name description">
+<title id="name">What changes when the model sees more of the document?</title><desc id="description">Change from a 256-token prompt. Dots show estimates for 72 documents. Lines show paired 95% intervals.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="630" rx="18" fill="#f4f7f9"/>
+<text x="32" y="36" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    RAI-150M-BASE    •    RELEASED BPE ONLY</text>
+<text x="32" y="80" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">What changes when the model sees more of the document?</text>
+<text x="32" y="112" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Change from a 256-token prompt. Dots show estimates for 72 documents. Lines show paired 95% intervals.</text>
+<rect x="25" y="140" width="486.00" height="195" rx="10" fill="#fff"/>
+<text x="43" y="172" text-anchor="start" font-size="18" font-weight="650" fill="#087462">Loss  ·  bits per byte ↓</text>
+<rect x="357.71" y="189" width="1.60" height="112" rx="4" fill="#91a6b6"/>
+<text x="122.0" y="321" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-0.24</text>
+<text x="357.71" y="321" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0</text>
+<text x="397.0" y="321" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0.04</text>
+<text x="43" y="212" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">1,024</text>
+<rect x="191.91" y="205.4" width="116.01" height="3.2" rx="1" fill="#087462"/>
+<rect x="253.67000000000002" y="202" width="10.00" height="10" rx="5" fill="#087462"/>
+<text x="490" y="212" text-anchor="end" font-size="16" font-weight="600" fill="#087462">-0.101</text>
+<text x="43" y="249" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">2,048</text>
+<rect x="172.41" y="242.4" width="122.94" height="3.2" rx="1" fill="#087462"/>
+<rect x="237.45" y="239" width="10.00" height="10" rx="5" fill="#087462"/>
+<text x="490" y="249" text-anchor="end" font-size="16" font-weight="600" fill="#087462">-0.117</text>
+<text x="43" y="286" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">3,968</text>
+<rect x="157.8" y="279.4" width="124.07" height="3.2" rx="1" fill="#087462"/>
+<rect x="223.09" y="276" width="10.00" height="10" rx="5" fill="#087462"/>
+<text x="490" y="286" text-anchor="end" font-size="16" font-weight="600" fill="#087462">-0.132</text>
+<rect x="529" y="140" width="486.00" height="195" rx="10" fill="#fff"/>
+<text x="547" y="172" text-anchor="start" font-size="18" font-weight="650" fill="#087462">Next-token accuracy  ·  points ↑</text>
+<rect x="671.83" y="189" width="1.60" height="112" rx="4" fill="#91a6b6"/>
+<text x="626.0" y="321" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-2</text>
+<text x="671.83" y="321" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0</text>
+<text x="901.0" y="321" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">10</text>
+<text x="547" y="212" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">1,024</text>
+<rect x="706.65" y="205.4" width="133.28" height="3.2" rx="1" fill="#087462"/>
+<rect x="760.83" y="202" width="10.00" height="10" rx="5" fill="#087462"/>
+<text x="994" y="212" text-anchor="end" font-size="16" font-weight="600" fill="#087462">+4.10</text>
+<text x="547" y="249" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">2,048</text>
+<rect x="716.59" y="242.4" width="139.25" height="3.2" rx="1" fill="#087462"/>
+<rect x="774.26" y="239" width="10.00" height="10" rx="5" fill="#087462"/>
+<text x="994" y="249" text-anchor="end" font-size="16" font-weight="600" fill="#087462">+4.69</text>
+<text x="547" y="286" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">3,968</text>
+<rect x="741.96" y="279.4" width="137.26" height="3.2" rx="1" fill="#087462"/>
+<rect x="798.62" y="276" width="10.00" height="10" rx="5" fill="#087462"/>
+<text x="994" y="286" text-anchor="end" font-size="16" font-weight="600" fill="#087462">+5.75</text>
+<rect x="25" y="347" width="486.00" height="195" rx="10" fill="#fff"/>
+<text x="43" y="379" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">Generated 4-gram overlap  ·  points ↑</text>
+<rect x="177.0" y="396" width="1.60" height="112" rx="4" fill="#91a6b6"/>
+<text x="122.0" y="528" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-2</text>
+<text x="177.0" y="528" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0</text>
+<text x="397.0" y="528" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">8</text>
+<text x="43" y="419" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">1,024</text>
+<rect x="172.89" y="412.4" width="156.97" height="3.2" rx="1" fill="#3466af"/>
+<rect x="232.06" y="409" width="10.00" height="10" rx="5" fill="#3466af"/>
+<text x="490" y="419" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+2.18</text>
+<text x="43" y="456" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">2,048</text>
+<rect x="166.89" y="449.4" width="155.53" height="3.2" rx="1" fill="#3466af"/>
+<rect x="225.0" y="446" width="10.00" height="10" rx="5" fill="#3466af"/>
+<text x="490" y="456" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+1.93</text>
+<text x="43" y="493" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">3,968</text>
+<rect x="187.02" y="486.4" width="161.65" height="3.2" rx="1" fill="#3466af"/>
+<rect x="249.13" y="483" width="10.00" height="10" rx="5" fill="#3466af"/>
+<text x="490" y="493" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+2.80</text>
+<rect x="529" y="347" width="486.00" height="195" rx="10" fill="#fff"/>
+<text x="547" y="379" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">Repeated 4-grams  ·  points ↓</text>
+<rect x="809.33" y="396" width="1.60" height="112" rx="4" fill="#91a6b6"/>
+<text x="626.0" y="528" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">-12</text>
+<text x="809.33" y="528" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">0</text>
+<text x="901.0" y="528" text-anchor="middle" font-size="14" font-weight="400" fill="#4b6477">6</text>
+<text x="547" y="419" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">1,024</text>
+<rect x="677.15" y="412.4" width="167.61" height="3.2" rx="1" fill="#3466af"/>
+<rect x="754.73" y="409" width="10.00" height="10" rx="5" fill="#3466af"/>
+<text x="994" y="419" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">-3.25</text>
+<text x="547" y="456" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">2,048</text>
+<rect x="701.47" y="449.4" width="172.90" height="3.2" rx="1" fill="#3466af"/>
+<rect x="783.78" y="446" width="10.00" height="10" rx="5" fill="#3466af"/>
+<text x="994" y="456" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">-1.35</text>
+<text x="547" y="493" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">3,968</text>
+<rect x="649.91" y="486.4" width="194.50" height="3.2" rx="1" fill="#3466af"/>
+<rect x="743.36" y="483" width="10.00" height="10" rx="5" fill="#3466af"/>
+<text x="994" y="493" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">-3.99</text>
+<text x="32" y="581" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">Top row uses the true preceding tokens. Bottom row scores greedy generation against one continuation.</text>
+<text x="32" y="607" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Every prompt ends at the same passage within its document. Percentage changes are in percentage points.</text>
+</svg>

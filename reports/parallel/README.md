@@ -11,6 +11,10 @@ How many input tokens do translations of the same sentence take? The paired test
 
 The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. Brackets give 95% percentile intervals over 10,000 paired resamples of articles. A small language gap can also come from expensive English. Check both lengths.
 
+![Pooled character and word rates in Romanian and English on FLORES-200 and WMT16](../figures/translation-rates.svg)
+
+[All 67 on FLORES-200](#flores-200-compression-and-fertility) · [All 67 on WMT16](#wmt16-news-compression-and-fertility)
+
 ## How the coverage variants compare with B
 
 Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. The table gives the change in total token count from B on each side. Negative values mean fewer tokens.
@@ -25,6 +29,8 @@ Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 
 ## Reading the tables
 
 ID counts are totals and means are tokens per sentence. The language gap is `100 × (RO tokens / EN tokens − 1)`. **Per char** compares tokens per Unicode character in the same way. **Changed** counts decoded strings differing from their input. **Failed** counts differences that remain after NFC and Romanian cedilla mapping on both sides. Treat any row with failures as a diagnostic. No sentences were dropped. Ties can reflect shared vocabularies.
+
+Each **compression and fertility** table divides pooled Unicode characters by tokens (CR) and tokens by whitespace words (FR), separately per language. Translation changes both denominators. The [G2 spelling experiment](../efficiency/comparisons.md#spelling) instead keeps the words fixed.
 
 ![SuperBPE B savings against named references on each corpus](../figures/paired-savings.svg)
 
@@ -103,6 +109,80 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | Qwen 2.5 7B | 100,092 | 53,876 | 49.82 | 26.82 | +85.78% [84.15, 87.46] | +64.96% | 0 / 0 | 0 / 0 |
 | Qwen 3 8B | 100,092 | 53,876 | 49.82 | 26.82 | +85.78% [84.15, 87.46] | +64.96% | 0 / 0 | 0 / 0 |
 | Kimi K3.1 Pro | 100,354 | 52,921 | 49.95 | 26.34 | +89.63% [88.00, 91.32] | +68.38% | 0 / 0 | 0 / 0 |
+
+### FLORES-200 compression and fertility
+
+46,446 Romanian words and 42,855 English words.
+
+| Configuration | RO chars/token ↑ | EN chars/token ↑ | RO tokens/word ↓ | EN tokens/word ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE A · 70% Romanian · digits + hyphens | 6.155 | 5.400 | 1.013 | 1.111 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 6.110 | 5.638 | 1.020 | 1.064 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 6.082 | 5.373 | 1.025 | 1.117 |
+| SuperBPE A · 70% Romanian · standard | 6.046 | 5.306 | 1.031 | 1.131 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 6.037 | 5.591 | 1.033 | 1.073 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 6.036 | 5.590 | 1.033 | 1.074 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 6.036 | 5.590 | 1.033 | 1.074 |
+| SuperBPE A · 65% Romanian · standard | 6.004 | 5.536 | 1.038 | 1.084 |
+| SuperBPE B · 70% Romanian · standard | 5.970 | 5.279 | 1.044 | 1.137 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 5.935 | 5.290 | 1.051 | 1.134 |
+| SuperBPE B · 65% Romanian · standard | 5.928 | 5.487 | 1.052 | 1.094 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 5.899 | 5.486 | 1.057 | 1.094 |
+| SuperBPE C · 70% Romanian · standard | 5.825 | 5.202 | 1.070 | 1.154 |
+| SuperBPE C · 65% Romanian · standard | 5.796 | 5.387 | 1.076 | 1.114 |
+| Pilot BPE 96k · Wikipedia · digits + hyphens | 4.935 | 4.101 | 1.264 | 1.463 |
+| BPE 96k · 70% Romanian · digits + hyphens | 4.917 | 4.682 | 1.268 | 1.282 |
+| BPE 96k · 65% Romanian · digits + hyphens | 4.907 | 4.756 | 1.271 | 1.262 |
+| BPE 128k · 70% Romanian · standard | 4.906 | 4.711 | 1.271 | 1.274 |
+| Pilot BPE 96k · Wikipedia · digits | 4.894 | 4.107 | 1.274 | 1.461 |
+| Neurograf 80k · Romanian normalization | 4.885 | 3.785 | 1.276 | 1.585 |
+| Neurograf 80k · original | 4.885 | 3.785 | 1.276 | 1.585 |
+| BPE 96k · 70% Romanian · digits | 4.877 | 4.681 | 1.279 | 1.282 |
+| Early BPE 128k · 70% Romanian · standard | 4.873 | 4.596 | 1.280 | 1.306 |
+| BPE 96k · 65% Romanian · digits | 4.867 | 4.754 | 1.281 | 1.262 |
+| Pilot BPE 96k · Wikipedia · hyphens | 4.866 | 4.051 | 1.282 | 1.481 |
+| BPE 128k · 47.5% Romanian · standard | 4.861 | 4.815 | 1.283 | 1.246 |
+| BPE 96k · 70% Romanian · hyphens | 4.850 | 4.611 | 1.286 | 1.301 |
+| BPE 96k · 65% Romanian · hyphens | 4.840 | 4.681 | 1.288 | 1.282 |
+| Early BPE 128k · 47.5% Romanian · standard | 4.827 | 4.777 | 1.292 | 1.256 |
+| Pilot BPE 96k · Wikipedia · standard | 4.825 | 4.054 | 1.292 | 1.480 |
+| BPE 96k (released) · 70% Romanian · standard | 4.809 | 4.610 | 1.297 | 1.302 |
+| BPE 96k · 65% Romanian · standard | 4.800 | 4.680 | 1.299 | 1.282 |
+| Early BPE 96k · 70% Romanian · standard | 4.779 | 4.479 | 1.305 | 1.340 |
+| BPE 96k · 47.5% Romanian · standard | 4.753 | 4.745 | 1.312 | 1.265 |
+| Early BPE 96k · 47.5% Romanian · standard | 4.726 | 4.703 | 1.320 | 1.276 |
+| Lab BPE 64,512 · 5% stripped copies | 4.722 | 3.862 | 1.321 | 1.554 |
+| BPE 64k · 70% Romanian · standard | 4.642 | 4.428 | 1.343 | 1.355 |
+| Early BPE 64k · 70% Romanian · standard | 4.618 | 4.287 | 1.350 | 1.400 |
+| BPE 64k · 47.5% Romanian · standard | 4.571 | 4.611 | 1.364 | 1.301 |
+| Early BPE 64k · 47.5% Romanian · standard | 4.548 | 4.571 | 1.371 | 1.313 |
+| Pilot BPE 32k · Wikipedia · digits + hyphens | 4.413 | 3.365 | 1.413 | 1.783 |
+| Lab BPE 32,768 · full Wikipedia refit | 4.401 | 3.453 | 1.417 | 1.738 |
+| RAI Lab 300M · released BPE 32,768 | 4.401 | 3.453 | 1.417 | 1.738 |
+| Lab BPE 32,768 · no augmentation | 4.398 | 3.446 | 1.418 | 1.741 |
+| Lab BPE 32,768 · 5% stripped copies | 4.391 | 3.446 | 1.420 | 1.741 |
+| Pilot BPE 32k · Wikipedia · digits | 4.386 | 3.369 | 1.422 | 1.781 |
+| Pilot BPE 32k · Wikipedia · hyphens | 4.367 | 3.333 | 1.428 | 1.800 |
+| Pilot BPE 32k · Wikipedia · standard | 4.341 | 3.334 | 1.437 | 1.800 |
+| Lab Unigram 32,768 · 5% stripped copies | 4.272 | 3.117 | 1.460 | 1.925 |
+| Salamandra 2B | 4.075 | 4.451 | 1.530 | 1.348 |
+| Amazon Ergo | 3.640 | 4.841 | 1.713 | 1.240 |
+| EuroLLM 9B | 3.586 | 4.564 | 1.739 | 1.315 |
+| RoGemma 2 9B · OpenLLM-Ro | 3.533 | 4.865 | 1.765 | 1.233 |
+| Gemma 3 4B | 3.481 | 4.853 | 1.792 | 1.237 |
+| Gemma 4 31B IT | 3.481 | 4.853 | 1.792 | 1.237 |
+| Qwen4 35B A3B · compat | 3.425 | 4.789 | 1.821 | 1.253 |
+| OpenAI o200k_base | 3.393 | 4.907 | 1.838 | 1.223 |
+| Mistral Nemo · Tekken | 3.325 | 4.735 | 1.875 | 1.267 |
+| NemoChonk Nano 95B A7B Preview | 3.279 | 4.782 | 1.902 | 1.255 |
+| Inkling 2 Mini | 3.276 | 4.502 | 1.904 | 1.333 |
+| GLM 5.4 | 3.171 | 4.852 | 1.966 | 1.237 |
+| DeepSeek V4.1 Flash | 2.955 | 4.876 | 2.110 | 1.231 |
+| Llama 3 8B | 2.929 | 4.855 | 2.129 | 1.236 |
+| RoLlama 3.1 8B · OpenLLM-Ro | 2.929 | 4.855 | 2.129 | 1.236 |
+| Qwen 2.5 7B | 2.893 | 4.773 | 2.155 | 1.257 |
+| Qwen 3 8B | 2.893 | 4.773 | 2.155 | 1.257 |
+| Kimi K3.1 Pro | 2.886 | 4.859 | 2.161 | 1.235 |
 
 ### SuperBPE B savings on FLORES-200
 
@@ -248,6 +328,80 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | Qwen 2.5 7B | 89,816 | 53,121 | 44.93 | 26.57 | +69.08% [64.60, 73.63] | +57.70% | 0 / 0 | 0 / 0 |
 | Qwen 3 8B | 89,816 | 53,121 | 44.93 | 26.57 | +69.08% [64.60, 73.63] | +57.70% | 0 / 0 | 0 / 0 |
 | Kimi K3.1 Pro | 90,272 | 52,199 | 45.16 | 26.11 | +72.94% [68.29, 77.69] | +61.30% | 0 / 0 | 0 / 0 |
+
+### WMT16 news compression and fertility
+
+43,352 Romanian words and 42,055 English words.
+
+| Configuration | RO chars/token ↑ | EN chars/token ↑ | RO tokens/word ↓ | EN tokens/word ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE A · 70% Romanian · digits + hyphens | 6.131 | 5.324 | 0.995 | 1.101 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 6.111 | 5.542 | 0.998 | 1.058 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 6.046 | 5.279 | 1.009 | 1.111 |
+| SuperBPE A · 70% Romanian · standard | 6.020 | 5.233 | 1.013 | 1.121 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 6.017 | 5.482 | 1.014 | 1.070 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 6.017 | 5.482 | 1.014 | 1.070 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 6.017 | 5.482 | 1.014 | 1.070 |
+| SuperBPE A · 65% Romanian · standard | 5.998 | 5.447 | 1.017 | 1.077 |
+| SuperBPE B · 70% Romanian · standard | 5.927 | 5.190 | 1.029 | 1.130 |
+| SuperBPE B · 65% Romanian · standard | 5.908 | 5.388 | 1.032 | 1.088 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 5.885 | 5.189 | 1.036 | 1.130 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 5.857 | 5.373 | 1.041 | 1.091 |
+| SuperBPE C · 70% Romanian · standard | 5.774 | 5.105 | 1.056 | 1.149 |
+| SuperBPE C · 65% Romanian · standard | 5.750 | 5.279 | 1.061 | 1.111 |
+| BPE 96k · 65% Romanian · digits + hyphens | 4.891 | 4.654 | 1.247 | 1.260 |
+| BPE 96k · 70% Romanian · digits + hyphens | 4.889 | 4.592 | 1.247 | 1.277 |
+| BPE 128k · 70% Romanian · standard | 4.852 | 4.612 | 1.257 | 1.271 |
+| BPE 96k · 65% Romanian · digits | 4.843 | 4.652 | 1.259 | 1.260 |
+| BPE 96k · 70% Romanian · digits | 4.842 | 4.591 | 1.260 | 1.277 |
+| Neurograf 80k · Romanian normalization | 4.840 | 3.819 | 1.260 | 1.535 |
+| Neurograf 80k · original | 4.840 | 3.819 | 1.260 | 1.535 |
+| Early BPE 128k · 70% Romanian · standard | 4.828 | 4.512 | 1.263 | 1.299 |
+| BPE 128k · 47.5% Romanian · standard | 4.824 | 4.699 | 1.264 | 1.248 |
+| BPE 96k · 65% Romanian · hyphens | 4.818 | 4.584 | 1.266 | 1.279 |
+| BPE 96k · 70% Romanian · hyphens | 4.816 | 4.524 | 1.266 | 1.296 |
+| Early BPE 128k · 47.5% Romanian · standard | 4.787 | 4.669 | 1.274 | 1.256 |
+| BPE 96k · 65% Romanian · standard | 4.772 | 4.582 | 1.278 | 1.280 |
+| BPE 96k (released) · 70% Romanian · standard | 4.770 | 4.522 | 1.278 | 1.297 |
+| Early BPE 96k · 70% Romanian · standard | 4.740 | 4.404 | 1.286 | 1.331 |
+| BPE 96k · 47.5% Romanian · standard | 4.722 | 4.626 | 1.291 | 1.267 |
+| Early BPE 96k · 47.5% Romanian · standard | 4.697 | 4.606 | 1.298 | 1.273 |
+| Pilot BPE 96k · Wikipedia · digits + hyphens | 4.692 | 4.092 | 1.300 | 1.433 |
+| Pilot BPE 96k · Wikipedia · digits | 4.652 | 4.097 | 1.311 | 1.431 |
+| Pilot BPE 96k · Wikipedia · hyphens | 4.626 | 4.042 | 1.318 | 1.450 |
+| BPE 64k · 70% Romanian · standard | 4.617 | 4.358 | 1.321 | 1.345 |
+| Early BPE 64k · 70% Romanian · standard | 4.588 | 4.226 | 1.329 | 1.387 |
+| Pilot BPE 96k · Wikipedia · standard | 4.585 | 4.044 | 1.330 | 1.450 |
+| BPE 64k · 47.5% Romanian · standard | 4.561 | 4.509 | 1.337 | 1.300 |
+| Lab BPE 64,512 · 5% stripped copies | 4.534 | 3.858 | 1.345 | 1.520 |
+| Early BPE 64k · 47.5% Romanian · standard | 4.528 | 4.473 | 1.347 | 1.311 |
+| Lab BPE 32,768 · full Wikipedia refit | 4.241 | 3.462 | 1.438 | 1.694 |
+| RAI Lab 300M · released BPE 32,768 | 4.241 | 3.462 | 1.438 | 1.694 |
+| Lab BPE 32,768 · 5% stripped copies | 4.220 | 3.446 | 1.445 | 1.702 |
+| Pilot BPE 32k · Wikipedia · digits + hyphens | 4.209 | 3.364 | 1.449 | 1.743 |
+| Lab BPE 32,768 · no augmentation | 4.196 | 3.443 | 1.453 | 1.703 |
+| Pilot BPE 32k · Wikipedia · digits | 4.181 | 3.367 | 1.459 | 1.742 |
+| Pilot BPE 32k · Wikipedia · hyphens | 4.162 | 3.332 | 1.465 | 1.760 |
+| Pilot BPE 32k · Wikipedia · standard | 4.135 | 3.332 | 1.475 | 1.760 |
+| Lab Unigram 32,768 · 5% stripped copies | 4.114 | 3.109 | 1.482 | 1.886 |
+| Salamandra 2B | 4.065 | 4.373 | 1.500 | 1.341 |
+| Amazon Ergo | 3.638 | 4.668 | 1.676 | 1.256 |
+| EuroLLM 9B | 3.564 | 4.430 | 1.711 | 1.324 |
+| RoGemma 2 9B · OpenLLM-Ro | 3.546 | 4.687 | 1.720 | 1.251 |
+| Gemma 3 4B | 3.498 | 4.672 | 1.743 | 1.255 |
+| Gemma 4 31B IT | 3.498 | 4.672 | 1.743 | 1.255 |
+| Qwen4 35B A3B · compat | 3.466 | 4.663 | 1.759 | 1.257 |
+| OpenAI o200k_base | 3.447 | 4.771 | 1.769 | 1.229 |
+| Mistral Nemo · Tekken | 3.329 | 4.599 | 1.832 | 1.275 |
+| NemoChonk Nano 95B A7B Preview | 3.306 | 4.643 | 1.844 | 1.263 |
+| Inkling 2 Mini | 3.263 | 4.349 | 1.869 | 1.348 |
+| GLM 5.4 | 3.198 | 4.718 | 1.907 | 1.243 |
+| DeepSeek V4.1 Flash | 3.000 | 4.715 | 2.033 | 1.244 |
+| Llama 3 8B | 2.982 | 4.718 | 2.045 | 1.243 |
+| RoLlama 3.1 8B · OpenLLM-Ro | 2.982 | 4.718 | 2.045 | 1.243 |
+| Qwen 2.5 7B | 2.944 | 4.642 | 2.072 | 1.263 |
+| Qwen 3 8B | 2.944 | 4.642 | 2.072 | 1.263 |
+| Kimi K3.1 Pro | 2.929 | 4.724 | 2.082 | 1.241 |
 
 ### SuperBPE B savings on WMT16 news
 
@@ -465,6 +619,78 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 | Qwen 2.5 7B | 100,182 | 53,876 | 49.87 | 26.82 | +85.95% [84.31, 87.63] | +65.06% | 0 / 0 | 0 / 0 |
 | Qwen 3 8B | 100,182 | 53,876 | 49.87 | 26.82 | +85.95% [84.31, 87.63] | +65.06% | 0 / 0 | 0 / 0 |
 | Kimi K3.1 Pro | 100,445 | 52,921 | 50.00 | 26.34 | +89.80% [88.18, 91.49] | +68.48% | 0 / 0 | 0 / 0 |
+
+### Untrimmed compression and fertility
+
+| Configuration | RO chars/token ↑ | EN chars/token ↑ | RO tokens/word ↓ | EN tokens/word ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE A · 70% Romanian · digits + hyphens | 6.145 | 5.400 | 1.015 | 1.111 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 6.101 | 5.638 | 1.022 | 1.064 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 6.073 | 5.373 | 1.027 | 1.117 |
+| SuperBPE A · 70% Romanian · standard | 6.036 | 5.306 | 1.033 | 1.131 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 6.027 | 5.591 | 1.035 | 1.073 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 6.026 | 5.590 | 1.035 | 1.074 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 6.026 | 5.590 | 1.035 | 1.074 |
+| SuperBPE A · 65% Romanian · standard | 5.995 | 5.536 | 1.040 | 1.084 |
+| SuperBPE B · 70% Romanian · standard | 5.961 | 5.279 | 1.046 | 1.137 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 5.926 | 5.290 | 1.053 | 1.134 |
+| SuperBPE B · 65% Romanian · standard | 5.919 | 5.487 | 1.054 | 1.094 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 5.890 | 5.486 | 1.059 | 1.094 |
+| SuperBPE C · 70% Romanian · standard | 5.816 | 5.202 | 1.072 | 1.154 |
+| SuperBPE C · 65% Romanian · standard | 5.787 | 5.387 | 1.078 | 1.114 |
+| Pilot BPE 96k · Wikipedia · digits + hyphens | 4.929 | 4.101 | 1.266 | 1.463 |
+| BPE 96k · 70% Romanian · digits + hyphens | 4.911 | 4.682 | 1.270 | 1.282 |
+| BPE 96k · 65% Romanian · digits + hyphens | 4.901 | 4.756 | 1.273 | 1.262 |
+| BPE 128k · 70% Romanian · standard | 4.900 | 4.711 | 1.273 | 1.274 |
+| Pilot BPE 96k · Wikipedia · digits | 4.888 | 4.107 | 1.276 | 1.461 |
+| Neurograf 80k · Romanian normalization | 4.879 | 3.785 | 1.278 | 1.585 |
+| Neurograf 80k · original | 4.879 | 3.785 | 1.278 | 1.585 |
+| BPE 96k · 70% Romanian · digits | 4.871 | 4.681 | 1.281 | 1.282 |
+| Early BPE 128k · 70% Romanian · standard | 4.867 | 4.596 | 1.281 | 1.306 |
+| BPE 96k · 65% Romanian · digits | 4.861 | 4.754 | 1.283 | 1.262 |
+| Pilot BPE 96k · Wikipedia · hyphens | 4.860 | 4.051 | 1.283 | 1.481 |
+| BPE 128k · 47.5% Romanian · standard | 4.856 | 4.815 | 1.285 | 1.246 |
+| BPE 96k · 70% Romanian · hyphens | 4.844 | 4.611 | 1.288 | 1.301 |
+| BPE 96k · 65% Romanian · hyphens | 4.834 | 4.681 | 1.290 | 1.282 |
+| Early BPE 128k · 47.5% Romanian · standard | 4.821 | 4.777 | 1.294 | 1.256 |
+| Pilot BPE 96k · Wikipedia · standard | 4.819 | 4.054 | 1.294 | 1.480 |
+| BPE 96k (released) · 70% Romanian · standard | 4.803 | 4.610 | 1.299 | 1.302 |
+| BPE 96k · 65% Romanian · standard | 4.794 | 4.680 | 1.301 | 1.282 |
+| Early BPE 96k · 70% Romanian · standard | 4.774 | 4.479 | 1.307 | 1.340 |
+| BPE 96k · 47.5% Romanian · standard | 4.747 | 4.745 | 1.314 | 1.265 |
+| Early BPE 96k · 47.5% Romanian · standard | 4.720 | 4.703 | 1.321 | 1.276 |
+| Lab BPE 64,512 · 5% stripped copies | 4.716 | 3.862 | 1.323 | 1.554 |
+| BPE 64k · 70% Romanian · standard | 4.637 | 4.428 | 1.345 | 1.355 |
+| Early BPE 64k · 70% Romanian · standard | 4.613 | 4.287 | 1.352 | 1.400 |
+| BPE 64k · 47.5% Romanian · standard | 4.566 | 4.611 | 1.366 | 1.301 |
+| Early BPE 64k · 47.5% Romanian · standard | 4.543 | 4.571 | 1.373 | 1.313 |
+| Pilot BPE 32k · Wikipedia · digits + hyphens | 4.409 | 3.365 | 1.415 | 1.783 |
+| Lab BPE 32,768 · full Wikipedia refit | 4.397 | 3.453 | 1.419 | 1.738 |
+| RAI Lab 300M · released BPE 32,768 | 4.397 | 3.453 | 1.419 | 1.738 |
+| Lab BPE 32,768 · no augmentation | 4.394 | 3.446 | 1.420 | 1.741 |
+| Lab BPE 32,768 · 5% stripped copies | 4.387 | 3.446 | 1.422 | 1.741 |
+| Pilot BPE 32k · Wikipedia · digits | 4.381 | 3.369 | 1.424 | 1.781 |
+| Pilot BPE 32k · Wikipedia · hyphens | 4.363 | 3.333 | 1.430 | 1.800 |
+| Pilot BPE 32k · Wikipedia · standard | 4.336 | 3.334 | 1.438 | 1.800 |
+| Lab Unigram 32,768 · 5% stripped copies | 4.268 | 3.117 | 1.462 | 1.925 |
+| Salamandra 2B | 4.071 | 4.451 | 1.532 | 1.348 |
+| Amazon Ergo | 3.637 | 4.841 | 1.715 | 1.240 |
+| EuroLLM 9B | 3.583 | 4.564 | 1.741 | 1.315 |
+| RoGemma 2 9B · OpenLLM-Ro | 3.530 | 4.865 | 1.767 | 1.233 |
+| Gemma 3 4B | 3.478 | 4.853 | 1.794 | 1.237 |
+| Gemma 4 31B IT | 3.478 | 4.853 | 1.794 | 1.237 |
+| Qwen4 35B A3B · compat | 3.422 | 4.789 | 1.823 | 1.253 |
+| OpenAI o200k_base | 3.391 | 4.907 | 1.840 | 1.223 |
+| Mistral Nemo · Tekken | 3.323 | 4.735 | 1.877 | 1.267 |
+| NemoChonk Nano 95B A7B Preview | 3.276 | 4.782 | 1.904 | 1.255 |
+| Inkling 2 Mini | 3.273 | 4.502 | 1.905 | 1.333 |
+| GLM 5.4 | 3.169 | 4.852 | 1.968 | 1.237 |
+| DeepSeek V4.1 Flash | 2.953 | 4.876 | 2.112 | 1.231 |
+| Llama 3 8B | 2.928 | 4.855 | 2.130 | 1.236 |
+| RoLlama 3.1 8B · OpenLLM-Ro | 2.928 | 4.855 | 2.130 | 1.236 |
+| Qwen 2.5 7B | 2.892 | 4.773 | 2.157 | 1.257 |
+| Qwen 3 8B | 2.892 | 4.773 | 2.157 | 1.257 |
+| Kimi K3.1 Pro | 2.884 | 4.859 | 2.163 | 1.235 |
 
 ### Repeated spaces in Romanian documents
 

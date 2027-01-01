@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="539" viewBox="0 0 1040 539" role="img" aria-labelledby="name description">
+<title id="name">How often did the sequence get shorter?</title><desc id="description">Each row compares the left side with the right side on the same 3,806 Romanian documents.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="539" rx="18" fill="#f4f7f9"/>
+<text x="32" y="36" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    G2    •    MATCHED DOCUMENTS</text>
+<text x="32" y="80" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">How often did the sequence get shorter?</text>
+<text x="32" y="112" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Each row compares the left side with the right side on the same 3,806 Romanian documents.</text>
+<rect x="708" y="147" width="11.00" height="11" rx="2" fill="#087462"/>
+<text x="795" y="159" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Shorter</text>
+<rect x="809" y="147" width="11.00" height="11" rx="2" fill="#c8d6df"/>
+<text x="896" y="159" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Same</text>
+<rect x="915" y="147" width="11.00" height="11" rx="2" fill="#a55a0c"/>
+<text x="1002" y="159" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Longer</text>
+<text x="32" y="159" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Tokenizer or spelling</text>
+<text x="320" y="159" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Share of documents</text>
+<text x="32" y="207" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B  vs  RAI BPE 96k</text>
+<rect x="320.0" y="191" width="347.44" height="20" rx="0" fill="#087462"/>
+<text x="795" y="207" text-anchor="end" font-size="18" font-weight="600" fill="#087462">3,725</text>
+<rect x="667.44" y="191" width="3.54" height="20" rx="0" fill="#c8d6df"/>
+<text x="896" y="207" text-anchor="end" font-size="18" font-weight="600" fill="#4b6477">38</text>
+<rect x="670.99" y="191" width="4.01" height="20" rx="0" fill="#a55a0c"/>
+<text x="1002" y="207" text-anchor="end" font-size="18" font-weight="600" fill="#a55a0c">43</text>
+<text x="32" y="257" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B Reuse  vs  B</text>
+<rect x="320.0" y="241" width="0.00" height="20" rx="0" fill="#087462"/>
+<text x="795" y="257" text-anchor="end" font-size="18" font-weight="600" fill="#087462">0</text>
+<rect x="320.0" y="241" width="355.00" height="20" rx="0" fill="#c8d6df"/>
+<text x="896" y="257" text-anchor="end" font-size="18" font-weight="600" fill="#4b6477">3,806</text>
+<rect x="675.0" y="241" width="0.00" height="20" rx="0" fill="#a55a0c"/>
+<text x="1002" y="257" text-anchor="end" font-size="18" font-weight="600" fill="#a55a0c">0</text>
+<text x="32" y="307" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B Unicode  vs  B</text>
+<rect x="320.0" y="291" width="19.03" height="20" rx="0" fill="#087462"/>
+<text x="795" y="307" text-anchor="end" font-size="18" font-weight="600" fill="#087462">204</text>
+<rect x="339.03" y="291" width="335.97" height="20" rx="0" fill="#c8d6df"/>
+<text x="896" y="307" text-anchor="end" font-size="18" font-weight="600" fill="#4b6477">3,602</text>
+<rect x="675.0" y="291" width="0.00" height="20" rx="0" fill="#a55a0c"/>
+<text x="1002" y="307" text-anchor="end" font-size="18" font-weight="600" fill="#a55a0c">0</text>
+<text x="32" y="373" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B stripped  vs  standard</text>
+<rect x="320.0" y="357" width="67.62" height="20" rx="0" fill="#087462"/>
+<text x="795" y="373" text-anchor="end" font-size="18" font-weight="600" fill="#087462">725</text>
+<rect x="387.62" y="357" width="90.10" height="20" rx="0" fill="#c8d6df"/>
+<text x="896" y="373" text-anchor="end" font-size="18" font-weight="600" fill="#4b6477">966</text>
+<rect x="477.73" y="357" width="197.27" height="20" rx="0" fill="#a55a0c"/>
+<text x="1002" y="373" text-anchor="end" font-size="18" font-weight="600" fill="#a55a0c">2,115</text>
+<text x="32" y="423" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">B cedillas  vs  standard</text>
+<rect x="320.0" y="407" width="0.00" height="20" rx="0" fill="#087462"/>
+<text x="795" y="423" text-anchor="end" font-size="18" font-weight="600" fill="#087462">0</text>
+<rect x="320.0" y="407" width="355.00" height="20" rx="0" fill="#c8d6df"/>
+<text x="896" y="423" text-anchor="end" font-size="18" font-weight="600" fill="#4b6477">3,806</text>
+<rect x="675.0" y="407" width="0.00" height="20" rx="0" fill="#a55a0c"/>
+<text x="1002" y="423" text-anchor="end" font-size="18" font-weight="600" fill="#a55a0c">0</text>
+<rect x="32" y="325" width="970.00" height="1" rx="4" fill="#c8d6df"/>
+<text x="32" y="479" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode saves 1,729 tokens across the corpus. Most documents keep exactly the same length.</text>
+<text x="32" y="508" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">The last two rows change only the spelling. B normalizes legacy Romanian cedillas before encoding.</text>
+</svg>

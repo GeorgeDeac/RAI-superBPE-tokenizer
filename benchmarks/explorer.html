@@ -100,7 +100,7 @@ const byId=id=>document.getElementById(id);
 const data=JSON.parse(byId("evidence").textContent);
 const fields={
  tokens:["Public tokens",0],wiki:["Wikipedia tokens",0],books:["Book tokens",0],legal:["Legal tokens",0],
- collapsed:["Tokens after space collapse",0],fertility:["Public tokens / word",3],bpt:["UTF-8 bytes / token",3,true],
+ collapsed:["Tokens after space collapse",0],fertility:["Public tokens / word",3],cr:["Characters / token",3,true],bpt:["UTF-8 bytes / token",3,true],
  window:["Words per 256 tokens",1,true],triples:["Single-token triples",0,true],
  g2:["G2 tokens / word",4],rai108:["RAI108 tokens",0],plain108:["RAI108 stripped tokens",0],
  clitics:["Contextual clitic tokens",2],inflections:["Contextual inflection tokens",2],

@@ -12,6 +12,7 @@ from .coverage_g2 import paired
 from .g2_audit import DEFAULT_B, MANIFEST, PROFILES, REGISTRY, RELEASE, REUSE, UNICODE
 from .g2_controls import LOCAL, profile_entries
 from .g2_figures import FOCUS, figure, leaderboard, spelling
+from .parallel import save
 
 
 def vectors(counts):
@@ -50,10 +51,17 @@ def summarise(name, counts, bs, profile):
         "to_stripped": bs.paired(sums["stripped"], norm),
         "to_cedilla": bs.paired(sums["cedilla"], norm),
     }
-    fertility = bs.ratio(norm, profile["words"]["shared"])
+    words = bs.sums(profile["words"]["shared"])
+    chars = bs.sums(profile["chars"]["normalised"])
+    fertility = bs.ratio(norm, words)
+    compression = bs.ratio(chars, norm)
     head = {"tokenizer": name, "vocab": counts["vocab_size"]}
     row = {**head, **{k: sum(v) for k, v in data.items()},
-           "macro_fr": round(fertility.macro.value, 7), "pooled_fr": round(fertility.micro.value, 7)}
+           "characters": sum(profile["chars"]["normalised"]), "words": sum(profile["words"]["shared"])}
+    for metric, rate in (("fr", fertility), ("cr", compression)):
+        for key, est in (("macro", rate.macro), ("pooled", rate.micro)):
+            for suffix, value in zip(("", "_lo95", "_hi95"), est.as_list(7), strict=True):
+                row[f"{key}_{metric}{suffix}"] = value
     for label, rate in rates.items():
         for key, est in (("macro", rate.macro), ("pooled", rate.micro)):
             for suffix, value in zip(("", "_lo95", "_hi95"), (est.value, est.lo, est.hi), strict=True):
@@ -62,6 +70,8 @@ def summarise(name, counts, bs, profile):
     for d in bs.domains:
         breakdown.append({**head, "domain": d, "docs": profile["domains"].count(d),
                           **{k: int(v.point[d]) for k, v in sums.items()},
+                          "characters": int(chars.point[d]), "words": int(words.point[d]),
+                          "cr": round(compression.domains[d].value, 7),
                           "fr": round(fertility.domains[d].value, 7),
                           **{k + "_pct": round(v.domains[d].value * 100, 8) for k, v in rates.items()}})
     return row, breakdown, data
@@ -116,7 +126,7 @@ def markdown(rows, metric="fr"):
     if metric != "fr":
         columns += ["Fallback %", "Raw %", "Partial / total", "UNK", "Lossy docs"]
     if not fallback:
-        columns += ["FR", "TO% stripped", "TO% cedilla"]
+        columns += ["CR ↑", "FR ↓", "TO% stripped", "TO% cedilla"]
     if ranked:
         columns += ["FR rank" if fallback else "Fallback rank"]
 
@@ -140,7 +150,7 @@ def markdown(rows, metric="fr"):
                           f"{r['partial_normalised']:,} / {r['normalised']:,}", f"{r['unk_normalised']:,}",
                           f"{r['lossy_docs']:,}"])
         if not fallback:
-            cells.extend([f"{r['macro_fr']:.5f}", f"{r['macro_to_stripped_pct']:+.4f}",
+            cells.extend([f"{r['macro_cr']:.4f}", f"{r['macro_fr']:.5f}", f"{r['macro_to_stripped_pct']:+.4f}",
                           f"{r['macro_to_cedilla_pct']:+.4f}"])
         if ranked:
             cells.append(r["fr_rank" if fallback else "fallback_rank"])
@@ -166,7 +176,8 @@ def report_table(summary, extra):
         "normalising both sides of the round trip. Check these columns before interpreting a low rate.\n\n"
         + markdown(summary, "fallback")
         + "\n\n## Fertility and spelling\n\n"
-        "Fertility (FR) means tokens per word. Token overhead (TO) measures the percentage change in FR after "
+        "Compression rate (CR) counts Unicode characters per token. Higher is better. "
+        "Fertility (FR) counts tokens per word and determines rank here. Token overhead (TO) measures the percentage change in FR after "
         "removing Romanian diacritics or substituting legacy cedillas. Positive values mean more tokens. "
         "Ranks use the stored rates before display rounding.\n\n" + markdown(summary))
     if extra:
@@ -205,6 +216,8 @@ def build(results, checks, output, local=None):
     if local and load_gz(local / "corpus.json.gz") != profile:
         raise ValueError("Local controls must use the same documents")
     summary, domains, extra, matched = [], [], [], {}
+    evidence = dict(corpus=MANIFEST, registry=REGISTRY, domains=profile["domains"], words=profile["words"]["shared"],
+                    chars=profile["chars"]["normalised"], models={})
     for name in [*candidates, *(["local-" + k for k in LOCAL] if local else [])]:
         ranked = name in candidates
         c = load_gz((results if ranked else local) / name / "counts.json.gz")
@@ -218,9 +231,14 @@ def build(results, checks, output, local=None):
         row, detail, data = summarise(name, c, bs, profile)
         if ranked:
             ref = combined["tokenizers"][name]
+            evidence["models"][name] = {k: data[k] for k in ("normalised", "stripped", "cedilla")}
+            if any(profile["chars"][v] != evidence["chars"] for v in ("stripped", "cedilla")):
+                raise ValueError("The spelling comparisons require equal code point counts")
             for avg, source in (("macro", "macro"), ("pooled", "micro")):
-                if abs(row[f"{avg}_fr"] - ref["fertility"]["shared"][source][0]) > 5.51e-7:
-                    raise ValueError(f"{name} {avg} fertility differs from the G2 harness")
+                for metric, score in (("fr", ref["fertility"]["shared"]), ("cr", ref["chars_per_token"])):
+                    for suffix, target in zip(("", "_lo95", "_hi95"), score[source], strict=True):
+                        if abs(row[f"{avg}_{metric}{suffix}"] - target) > 5.51e-7:
+                            raise ValueError(f"{name} {avg} {metric} differs from the G2 harness")
             for key, score in (("fallback", ref["split_chars"]), ("original_fallback", ref["split_chars_original"]),
                                ("to_stripped", ref["variants"]["stripped"]), ("to_cedilla", ref["variants"]["cedilla"])):
                 for avg, source in (("macro", "macro"), ("pooled", "micro")):
@@ -244,6 +262,7 @@ def build(results, checks, output, local=None):
     rank_rows(summary)
     write_csv(output / "summary.csv", summary)
     write_csv(output / "domains.csv", domains)
+    save(output / "paired-counts.json.gz", evidence)
     write(output / "audit.json", audit)
     write(output / "spaces.json", spaces)
     (output / "fallback.svg").write_text(figure(spaces), encoding="utf-8", newline="\n")
