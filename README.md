@@ -2,9 +2,9 @@
 
 [![Hugging Face tokenizers](https://img.shields.io/badge/Hugging%20Face-Tokenizers-FFD21E?logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/XooR/RAI-superBPE-tokenizer) [![Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-315EA8?style=flat-square)](LICENSE)
 
-RAI SuperBPE is a two-stage tokenizer for the language models of the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**. We built it at [capablanca.ai](https://capablanca.ai) to fit more Romanian text into each model’s context window.
+RAI SuperBPE is a two-stage tokenizer developed at [capablanca.ai](https://capablanca.ai/) for the **[Romanian AI initiative (RAI)](https://www.romania-ai.com/)**.
 
-The first stage uses byte pair encoding (BPE) to learn word fragments and whole words from UTF-8 bytes. The second stage learns which tokens to merge across spaces, so a common phrase like `de la` can take a single token.
+The first stage uses byte pair encoding (BPE) to learn word fragments and whole words from UTF-8 bytes. The second learns to merge tokens across spaces. A common phrase like `de la` can then take a single token, leaving room for more Romanian text in the same context window.
 
 On **3,126 Romanian documents**, the default **SuperBPE B Unicode + regional** used **15.68% fewer tokens** than released RAI BPE 96k. It averaged **4.97 characters per token** and **1.40 tokens per word**, compared with 4.19 and 1.66 for RAI BPE.
 
@@ -18,16 +18,29 @@ On **3,126 Romanian documents**, the default **SuperBPE B Unicode + regional** u
 
 Each row compares identical Romanian inputs. We estimate the 95% intervals by resampling [whole documents](reports/comparison.md#paired-savings-for-the-default-tokenizer) or [articles](docs/parallel.md#reading-the-estimates) and comparing both tokenizers on each sample.
 
-[Quick start](#quick-start) · [Architecture](#how-superbpe-works) · [68-tokenizer leaderboard](#romanian-leaderboard) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Short answers](#rai-150m-after-vocabulary-transfer) · [Benchmarks](#benchmark-plots) · [Transformers](#hugging-face-transformers) · [Training](#training) · [References](#credits-and-references)
+[Quick start](#quick-start) · [Features](#whats-new-since-rai-bpe-96k) · [Changelog](#changelog) · [Architecture](#how-superbpe-works) · [68-tokenizer leaderboard](#romanian-leaderboard) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Short answers](#rai-150m-after-vocabulary-transfer) · [Benchmarks](#benchmark-plots) · [Transformers](#hugging-face-transformers) · [Training](#training) · [References](#credits-and-references)
 
-## What changed in v1.4.0
+## What’s new since RAI BPE 96k
 
-- **More text per window.** Compared with SuperBPE B Unicode, the new default saved 3,570 tokens across 807 Romanian documents. The other 2,319 kept the same length. On [five regional languages](reports/selection/README.md#translation-held-out-text-and-proxy-training) it saved **15.88%** overall.
-- **Fewer split characters.** On [G2](#byte-fallback-on-the-shared-g2-corpus), the mean byte fallback rate fell from **0.0411% to 0.0220%**. The new rules encode `🙂` as one token and keep all 1,000 three-digit strings intact.
-- **Spelling** is configurable. By default, the tokenizer composes accents and maps legacy `ş/ţ` to `ș/ț`, including uppercase. It leaves missing diacritics alone. [Literal mode](docs/runtime.md#choosing-normalization) preserves the original bytes.
-- **[CPU and streaming](#cpu-speed-and-streaming).** The optional Cython encoder ranked sixth of 59 on 90 documents. Updating 512 cached prompts took about a quarter of the time needed to encode them again.
+- **Romanian words and phrases.** [SuperBPE B Unicode + regional](#how-superbpe-works) can encode `Și-a` and `de la` in one token each. It also keeps [every three-digit string](reports/leaderboards/numbers.md) from `000` to `999` intact. RAI BPE 96k uses three tokens for each of those numbers.
+- **Fewer split characters.** On the [G2 corpus](#byte-fallback-on-the-shared-g2-corpus), the default split 344 characters across tokens, compared with 4,650 for RAI BPE 96k. Mean byte fallback fell from **0.2052% to 0.0220%**.
+- **Control over spelling.** By default, the tokenizer composes accents and maps legacy `ş/ţ` to `ș/ț`, including uppercase forms. It leaves missing diacritics alone. [Literal mode](docs/runtime.md#choosing-normalization) preserves the original bytes.
+- **CPU speed.** On the [same 90 documents](reports/leaderboards/throughput.md), the optional Cython backend encoded at **13.12 MB/s** and decoded at **33.72 MB/s**. RAI BPE 96k reached 5.34 and 16.04 MB/s respectively.
+- **Streaming prompts.** When we extended 512 cached prompts, [incremental updates](#cpu-speed-and-streaming) reused **99.86%** of existing IDs and ran **4.20× as fast** as encoding each prompt from scratch. Both methods returned identical IDs.
+- **Training tools.** Train BPE and SuperBPE on the same text, [keep shared token IDs](docs/runtime.md#encoding-and-decoding) and [initialize phrase embeddings](docs/runtime.md#initializing-a-new-model) from their component tokens.
+- **[Ecosystem support](#ecosystem-support).** The package supports Hugging Face Hub, Transformers, Datasets, PyTorch, NumPy, JAX, TensorFlow, MLX and ONNX Runtime. The [serving guide](docs/serving.md#what-we-verified) covers vLLM and SGLang.
 
-**Training a model?** The new vocabulary has **98,304 entries**. Existing models should keep their trained tokenizer. [Choose a compatible version or migrate](#choosing-a-tokenizer-for-your-model).
+## Changelog
+
+### What changed in v1.4.0
+
+**SuperBPE B Unicode + regional** became the [default tokenizer](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.4.0). It preserved the meanings of IDs 0–96,511 and added [1,280 Unicode and 512 regional merges](#how-the-98304-entries-were-built), bringing the vocabulary to **98,304 entries**.
+
+- Compared with SuperBPE B Unicode, it saved **3,570 tokens** across 807 Romanian documents. The other 2,319 kept the same length. On [five regional languages](reports/selection/README.md#translation-held-out-text-and-proxy-training) it saved **15.88%** overall.
+- Mean [G2 byte fallback](#byte-fallback-on-the-shared-g2-corpus) fell from **0.0411% to 0.0220%**. The new rules encode `🙂` in one token instead of three.
+- The release added [literal mode](docs/runtime.md#choosing-normalization) and a faster [CPU encoder](#cpu-speed-and-streaming). The optional Cython encoder ranked sixth of 59 on the 90-document test.
+
+**Using an existing model?** Keep the tokenizer and ID layout it learned. [Choose a compatible version or migrate](#choosing-a-tokenizer-for-your-model).
 
 <details>
 <summary>📊 &nbsp;<strong>Why choose this vocabulary?</strong> &nbsp;<kbd>12 candidates tested</kbd></summary>
@@ -49,6 +62,22 @@ The [Unicode-only extension](docs/unicode-upgrade.md) had slightly lower byte fa
 On [Romanian FLORES-200 and WMT16](reports/selection/README.md#translation-held-out-text-and-proxy-training), SuperBPE B Unicode + regional saved 11 and 4 tokens respectively compared with SuperBPE B Unicode. SuperBPE B balanced + extensions used 96 and 21 more. The [broader emoji check](docs/unicode-upgrade.md) also exposed gaps that the synthetic substitutions missed.
 
 </details>
+
+### v1.3.0 · SuperBPE B Unicode became the default
+
+Python, the CLI and the [Hugging Face root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.3.0) switched to **SuperBPE B Unicode**. IDs 0–95,999 kept their meanings. The 512 new IDs brought the vocabulary to **96,512**. Models trained with the previous default can still load SuperBPE B with `load("quota-both-B")`.
+
+### v1.2.0 · Two ways to reduce byte fallback
+
+[SuperBPE B Reuse and SuperBPE B Unicode](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0/variants) brought the catalog to **14 configurations**. SuperBPE B Reuse moves token boundaries without changing token counts. SuperBPE B Unicode adds 512 merges that keep more characters intact. SuperBPE B remained the 96,000-entry default.
+
+### v1.1.0 · Fast tokenizer for Transformers
+
+All 12 original variants gained a [fast Transformers adapter](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/v1.1.0/README.md#hugging-face-transformers) with word and character alignment on demand. The installed package registers the adapter locally. Transformers users can also load it from a reviewed Hub revision.
+
+### v1.0.0 · First release
+
+The [original package](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/8f9c756ca1ff197d3162c0396a3691c9b6bd34c1/README.md) bundled 12 SuperBPE variants and 13 BPE tokenizers for offline use. The default **SuperBPE B** used **15.48% fewer tokens** than RAI BPE 96k on 3,126 Romanian documents. Both tokenizers had 96,000 entries.
 
 ## How SuperBPE works
 
