@@ -4,6 +4,8 @@ SuperBPE B Unicode reduced partial tokens on FLORES-200 from 16 to 0 for Romania
 
 ![Partial-token rates for four models across six datasets](domains.svg)
 
+[Compare 28 tokenizers across domains](../leaderboards/domains.md) · [See the 15-tokenizer script comparison](../leaderboards/domains-languages.svg)
+
 ## Matched sentences and heldout documents
 
 Each cell shows **total tokens / partial tokens**. A partial token starts or ends inside a UTF-8 code point. Fallback is the share of all tokens that are partial. A four-byte character can count as several partial tokens but only one split code point.

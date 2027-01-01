@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="525" viewBox="0 0 1040 525" role="img" aria-labelledby="name description">
+<title id="name">Compression and sensitivity to Romanian rewrites</title><desc id="description">450 pairs  ·  Lower left is better  ·  Identical points overlap</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="525" rx="18" fill="#f4f7f9"/>
+<text x="28" y="37" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Compression and sensitivity to Romanian rewrites</text>
+<text x="28" y="66" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">450 pairs  ·  Lower left is better  ·  Identical points overlap</text>
+<text x="28" y="110" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Mean absolute change in tokens per pair</text>
+<path d="M81.00 401.00 L981.00 401.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="406.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">0.8</text>
+<path d="M81.00 351.00 L981.00 351.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="356.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.0</text>
+<path d="M81.00 301.00 L981.00 301.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="306.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.2</text>
+<path d="M81.00 251.00 L981.00 251.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="256.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.4</text>
+<path d="M81.00 201.00 L981.00 201.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="206.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.6</text>
+<path d="M81.00 151.00 L981.00 151.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="68" y="156.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.8</text>
+<path d="M81.00 135.00 L81.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="81.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">11,000</text>
+<path d="M181.00 135.00 L181.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="181.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">12,000</text>
+<path d="M281.00 135.00 L281.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="281.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">13,000</text>
+<path d="M381.00 135.00 L381.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="381.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">14,000</text>
+<path d="M481.00 135.00 L481.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="481.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">15,000</text>
+<path d="M581.00 135.00 L581.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="581.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">16,000</text>
+<path d="M681.00 135.00 L681.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="681.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">17,000</text>
+<path d="M781.00 135.00 L781.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="781.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">18,000</text>
+<path d="M881.00 135.00 L881.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="881.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">19,000</text>
+<path d="M981.00 135.00 L981.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
+<text x="981.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">20,000</text>
+<text x="530" y="481" text-anchor="middle" font-size="17" font-weight="600" fill="#162f43">Total tokens across both versions</text>
+<polyline points="105.10,394.89 109.50,398.22 127.70,402.67 144.30,408.22" fill="none" stroke-width="3" stroke="#087462" stroke-linejoin="round"/>
+<g><title>BPE 128k · 47.5% Romanian · standard · 13,030 tokens · 0.827 absolute change</title>
+<circle cx="284.00" cy="394.33" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 128k · 70% Romanian · standard · 12,922 tokens · 0.778 absolute change</title>
+<circle cx="273.20" cy="406.56" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 64k · 47.5% Romanian · standard · 13,639 tokens · 0.816 absolute change</title>
+<circle cx="344.90" cy="397.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 64k · 70% Romanian · standard · 13,445 tokens · 0.833 absolute change</title>
+<circle cx="325.50" cy="392.67" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 47.5% Romanian · standard · 13,257 tokens · 0.811 absolute change</title>
+<circle cx="306.70" cy="398.22" r="4" fill="#4b6477"/>
+</g>
+<g><title>DeepSeek V4.1 Flash · 19,304 tokens · 1.391 absolute change</title>
+<circle cx="911.40" cy="253.22" r="4" fill="#3466af"/>
+</g>
+<g><title>Early BPE 128k · 47.5% Romanian · standard · 13,070 tokens · 0.844 absolute change</title>
+<circle cx="288.00" cy="389.89" r="4" fill="#4b6477"/>
+</g>
+<g><title>Early BPE 128k · 70% Romanian · standard · 12,983 tokens · 0.776 absolute change</title>
+<circle cx="279.30" cy="407.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>Early BPE 64k · 47.5% Romanian · standard · 13,772 tokens · 0.902 absolute change</title>
+<circle cx="358.20" cy="375.44" r="4" fill="#4b6477"/>
+</g>
+<g><title>Early BPE 64k · 70% Romanian · standard · 13,463 tokens · 0.802 absolute change</title>
+<circle cx="327.30" cy="400.44" r="4" fill="#4b6477"/>
+</g>
+<g><title>Early BPE 96k · 47.5% Romanian · standard · 13,322 tokens · 0.809 absolute change</title>
+<circle cx="313.20" cy="398.78" r="4" fill="#4b6477"/>
+</g>
+<g><title>Early BPE 96k · 70% Romanian · standard · 13,219 tokens · 0.816 absolute change</title>
+<circle cx="302.90" cy="397.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>Amazon Ergo · 16,908 tokens · 1.218 absolute change</title>
+<circle cx="671.80" cy="296.56" r="4" fill="#3466af"/>
+</g>
+<g><title>EuroLLM 9B · 17,125 tokens · 1.282 absolute change</title>
+<circle cx="693.50" cy="280.44" r="4" fill="#3466af"/>
+</g>
+<g><title>RoGemma 2 9B · OpenLLM-Ro · 17,002 tokens · 1.276 absolute change</title>
+<circle cx="681.20" cy="282.11" r="4" fill="#3466af"/>
+</g>
+<g><title>Gemma 3 4B · 17,304 tokens · 1.302 absolute change</title>
+<circle cx="711.40" cy="275.44" r="4" fill="#3466af"/>
+</g>
+<g><title>Gemma 4 31B IT · 17,304 tokens · 1.302 absolute change</title>
+<circle cx="711.40" cy="275.44" r="4" fill="#3466af"/>
+</g>
+<g><title>GLM 5.4 · 18,377 tokens · 1.180 absolute change</title>
+<circle cx="818.70" cy="306.0" r="4" fill="#3466af"/>
+</g>
+<g><title>Inkling 2 Mini · 17,806 tokens · 1.169 absolute change</title>
+<circle cx="761.60" cy="308.78" r="4" fill="#3466af"/>
+</g>
+<g><title>Kimi K3.1 Pro · 19,538 tokens · 1.364 absolute change</title>
+<circle cx="934.80" cy="259.89" r="4" fill="#3466af"/>
+</g>
+<g><title>Lab BPE 32,768 · 5% stripped copies · 14,348 tokens · 1.796 absolute change</title>
+<circle cx="415.80" cy="152.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>Lab BPE 32,768 · no augmentation · 14,357 tokens · 1.838 absolute change</title>
+<circle cx="416.70" cy="141.56" r="4" fill="#4b6477"/>
+</g>
+<g><title>Lab BPE 64,512 · 5% stripped copies · 13,567 tokens · 1.793 absolute change</title>
+<circle cx="337.70" cy="152.67" r="4" fill="#4b6477"/>
+</g>
+<g><title>Lab BPE 32,768 · full Wikipedia refit · 14,339 tokens · 1.793 absolute change</title>
+<circle cx="414.90" cy="152.67" r="4" fill="#4b6477"/>
+</g>
+<g><title>Lab Unigram 32,768 · 5% stripped copies · 14,533 tokens · 1.540 absolute change</title>
+<rect x="430.30" y="212.00" width="8" height="8" fill="white" stroke="#4b6477" stroke-width="2.3"/>
+</g>
+<g><title>Llama 3 8B · 19,379 tokens · 1.469 absolute change</title>
+<circle cx="918.90" cy="233.78" r="4" fill="#3466af"/>
+</g>
+<g><title>RoLlama 3.1 8B · OpenLLM-Ro · 19,379 tokens · 1.469 absolute change</title>
+<circle cx="918.90" cy="233.78" r="4" fill="#3466af"/>
+</g>
+<g><title>Mistral Nemo · Tekken · 18,418 tokens · 1.262 absolute change</title>
+<circle cx="822.80" cy="285.44" r="4" fill="#3466af"/>
+</g>
+<g><title>NemoChonk Nano 95B A7B Preview · 17,613 tokens · 1.224 absolute change</title>
+<circle cx="742.30" cy="294.89" r="4" fill="#3466af"/>
+</g>
+<g><title>Neurograf 80k · original · 12,901 tokens · 1.700 absolute change</title>
+<circle cx="271.10" cy="176.0" r="4" fill="#3466af"/>
+</g>
+<g><title>Neurograf 80k · Romanian normalization · 12,504 tokens · 0.818 absolute change</title>
+<circle cx="231.40" cy="396.56" r="4" fill="#4b6477"/>
+</g>
+<g><title>OpenAI o200k_base · 17,159 tokens · 1.087 absolute change</title>
+<circle cx="696.90" cy="329.33" r="4" fill="#3466af"/>
+</g>
+<g><title>Pilot BPE 32k · Wikipedia · standard · 14,855 tokens · 0.953 absolute change</title>
+<circle cx="466.50" cy="362.67" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 32k · Wikipedia · digits + hyphens · 14,306 tokens · 0.911 absolute change</title>
+<circle cx="411.60" cy="373.22" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 32k · Wikipedia · digits · 14,324 tokens · 0.898 absolute change</title>
+<circle cx="413.40" cy="376.56" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 32k · Wikipedia · hyphens · 14,857 tokens · 0.967 absolute change</title>
+<circle cx="466.70" cy="359.33" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 96k · Wikipedia · standard · 13,708 tokens · 0.916 absolute change</title>
+<circle cx="351.80" cy="372.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 96k · Wikipedia · digits + hyphens · 13,090 tokens · 0.876 absolute change</title>
+<circle cx="290.00" cy="382.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 96k · Wikipedia · digits · 13,113 tokens · 0.851 absolute change</title>
+<circle cx="292.30" cy="388.22" r="4" fill="#4b6477"/>
+</g>
+<g><title>Pilot BPE 96k · Wikipedia · hyphens · 13,680 tokens · 0.929 absolute change</title>
+<circle cx="349.00" cy="368.78" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 65% Romanian · standard · 13,178 tokens · 0.840 absolute change</title>
+<circle cx="298.80" cy="391.0" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE A · 65% Romanian · standard · 11,897 tokens · 0.864 absolute change</title>
+<circle cx="170.70" cy="384.89" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE B · 65% Romanian · standard · 12,238 tokens · 0.836 absolute change</title>
+<circle cx="204.80" cy="392.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE C · 65% Romanian · standard · 12,282 tokens · 0.836 absolute change</title>
+<circle cx="209.20" cy="392.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 65% Romanian · digits + hyphens · 12,532 tokens · 0.867 absolute change</title>
+<circle cx="234.20" cy="384.33" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE C · 65% Romanian · digits + hyphens · 11,666 tokens · 0.773 absolute change</title>
+<circle cx="147.60" cy="407.67" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 65% Romanian · digits · 12,588 tokens · 0.787 absolute change</title>
+<circle cx="239.80" cy="404.33" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 65% Romanian · hyphens · 13,122 tokens · 0.920 absolute change</title>
+<circle cx="293.20" cy="371.0" r="4" fill="#4b6477"/>
+</g>
+<g><title>Qwen 2.5 7B · 19,949 tokens · 1.420 absolute change</title>
+<circle cx="975.90" cy="246.0" r="4" fill="#3466af"/>
+</g>
+<g><title>Qwen 3 8B · 19,949 tokens · 1.420 absolute change</title>
+<circle cx="975.90" cy="246.0" r="4" fill="#3466af"/>
+</g>
+<g><title>Qwen4 35B A3B · compat · 17,772 tokens · 1.151 absolute change</title>
+<circle cx="758.20" cy="313.22" r="4" fill="#3466af"/>
+</g>
+<g><title>RAI Lab 300M · released BPE 32,768 · 14,339 tokens · 1.793 absolute change</title>
+<circle cx="414.90" cy="152.67" r="4" fill="#3466af"/>
+</g>
+<g><title>RAI BPE 96k (released) · 13,155 tokens · 0.824 absolute change</title>
+<circle cx="296.50" cy="394.89" r="4" fill="#a55a0c"/>
+</g>
+<g><title>SuperBPE A · 70% Romanian · standard · 11,843 tokens · 0.896 absolute change</title>
+<circle cx="165.30" cy="377.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE B · 70% Romanian · standard · 12,196 tokens · 0.876 absolute change</title>
+<circle cx="200.60" cy="382.11" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE C · 70% Romanian · standard · 12,293 tokens · 0.842 absolute change</title>
+<circle cx="210.30" cy="390.44" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 70% Romanian · digits + hyphens · 12,522 tokens · 0.840 absolute change</title>
+<circle cx="233.20" cy="391.0" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE C · 70% Romanian · digits + hyphens · 11,670 tokens · 0.800 absolute change</title>
+<circle cx="148.00" cy="401.0" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 70% Romanian · digits · 12,565 tokens · 0.771 absolute change</title>
+<circle cx="237.50" cy="408.22" r="4" fill="#4b6477"/>
+</g>
+<g><title>BPE 96k · 70% Romanian · hyphens · 13,107 tokens · 0.904 absolute change</title>
+<circle cx="291.70" cy="374.89" r="4" fill="#4b6477"/>
+</g>
+<g><title>Salamandra 2B · 15,262 tokens · 1.342 absolute change</title>
+<circle cx="507.20" cy="265.44" r="4" fill="#3466af"/>
+</g>
+<g><title>SuperBPE A · 65% Romanian · digits + hyphens · 11,285 tokens · 0.811 absolute change</title>
+<circle cx="109.50" cy="398.22" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
+<circle cx="144.30" cy="408.22" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
+<circle cx="144.30" cy="408.22" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE A · 70% Romanian · digits + hyphens · 11,241 tokens · 0.824 absolute change</title>
+<circle cx="105.10" cy="394.89" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE B · 70% Romanian · digits + hyphens · 11,467 tokens · 0.793 absolute change</title>
+<circle cx="127.70" cy="402.67" r="6" fill="#087462"/>
+</g>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
+<circle cx="144.30" cy="408.22" r="6" fill="#087462"/>
+</g>
+<path d="M144.30 408.22 L277.00 418.00" fill="none" stroke="#087462" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="283" y="423" text-anchor="start" font-size="15" font-weight="650" fill="#087462">SuperBPE B Unicode</text>
+<path d="M296.50 394.89 L320.00 328.00" fill="none" stroke="#a55a0c" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="326" y="333" text-anchor="start" font-size="15" font-weight="650" fill="#a55a0c">RAI BPE 96k</text>
+<path d="M271.10 176.00 L298.00 166.00" fill="none" stroke="#3466af" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="304" y="171" text-anchor="start" font-size="15" font-weight="650" fill="#3466af">Neurograf 80k</text>
+<path d="M696.90 329.33 L733.00 356.00" fill="none" stroke="#3466af" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="739" y="361" text-anchor="start" font-size="15" font-weight="650" fill="#3466af">OpenAI o200k_base</text>
+<path d="M975.90 246.00 L956.00 190.00" fill="none" stroke="#3466af" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="950" y="195" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">Qwen 3 8B</text>
+<circle cx="552.00" cy="60" r="4" fill="#087462"/>
+<text x="564" y="65" text-anchor="start" font-size="15" font-weight="550" fill="#087462">Frontier</text>
+<circle cx="654.00" cy="60" r="4" fill="#a55a0c"/>
+<text x="666" y="65" text-anchor="start" font-size="15" font-weight="550" fill="#a55a0c">Released RAI BPE</text>
+<circle cx="821.00" cy="60" r="4" fill="#3466af"/>
+<text x="833" y="65" text-anchor="start" font-size="15" font-weight="550" fill="#3466af">External</text>
+<circle cx="931.00" cy="60" r="4" fill="#4b6477"/>
+<text x="943" y="65" text-anchor="start" font-size="15" font-weight="550" fill="#4b6477">Other</text>
+<text x="28" y="510" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Open square = unresolved text loss. This tokenizer is excluded from the frontier.</text>
+</svg>

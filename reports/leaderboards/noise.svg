@@ -1,0 +1,400 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1253" viewBox="0 0 1040 1253" role="img" aria-labelledby="name description">
+<title id="name">How much do edits increase token counts?</title><desc id="description">Area under the increase curve (% of clean tokens) · Passage-level reductions are counted separately.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="1253" rx="18" fill="#f4f7f9"/>
+<text x="24" y="34" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI   /   ROMANIAN TOKENIZERS</text>
+<text x="1016" y="34" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">288 passages    /    28 tokenizers</text>
+<text x="24" y="78" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">How much do edits increase token counts?</text>
+<text x="24" y="110" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Area under the increase curve (% of clean tokens) · Passage-level reductions are counted separately.</text>
+<text x="24" y="168" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Tokenizer</text>
+<text x="474" y="168" text-anchor="middle" font-size="15" font-weight="650" fill="#4b6477">Cedillas</text>
+<text x="555" y="168" text-anchor="middle" font-size="15" font-weight="650" fill="#4b6477">Stripped</text>
+<text x="636" y="168" text-anchor="middle" font-size="15" font-weight="650" fill="#4b6477">Spaces</text>
+<text x="717" y="168" text-anchor="middle" font-size="15" font-weight="650" fill="#4b6477">Latin</text>
+<text x="798" y="168" text-anchor="middle" font-size="15" font-weight="650" fill="#4b6477">Emoji</text>
+<text x="879" y="168" text-anchor="middle" font-size="15" font-weight="650" fill="#087462">Mean</text>
+<text x="1015" y="147" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">Edited</text>
+<text x="1015" y="168" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">tokens</text>
+<text x="636" y="143" text-anchor="middle" font-size="16" font-weight="650" fill="#a55a0c">Increase by edit family (%)</text>
+<rect x="12" y="181" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="202" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">DeepSeek V4.1 Flash</text>
+<rect x="435" y="182" width="78.00" height="30" rx="4" fill="#fffffe"/>
+<text x="474" y="202" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.64</text>
+<rect x="516" y="182" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="202" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="597" y="182" width="78.00" height="30" rx="4" fill="#fef3e7"/>
+<text x="636" y="202" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">15.79</text>
+<rect x="678" y="182" width="78.00" height="30" rx="4" fill="#feecd7"/>
+<text x="717" y="202" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">26.25</text>
+<rect x="759" y="182" width="78.00" height="30" rx="4" fill="#feead3"/>
+<text x="798" y="202" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">29.28</text>
+<text x="879" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">14.39</text>
+<text x="1015" y="202" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,116,769</text>
+<text x="24" y="236" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">Qwen 3 8B</text>
+<rect x="435" y="216" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="236" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="216" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="236" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="597" y="216" width="78.00" height="30" rx="4" fill="#fef4e8"/>
+<text x="636" y="236" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">15.15</text>
+<rect x="678" y="216" width="78.00" height="30" rx="4" fill="#feecd7"/>
+<text x="717" y="236" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">26.48</text>
+<rect x="759" y="216" width="78.00" height="30" rx="4" fill="#fde9d1"/>
+<text x="798" y="236" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">30.54</text>
+<text x="879" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">14.43</text>
+<text x="1015" y="236" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,206,388</text>
+<rect x="12" y="249" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="270" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">Llama 3 8B</text>
+<rect x="435" y="250" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="270" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="250" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="270" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="597" y="250" width="78.00" height="30" rx="4" fill="#fef4e8"/>
+<text x="636" y="270" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">15.44</text>
+<rect x="678" y="250" width="78.00" height="30" rx="4" fill="#feecd7"/>
+<text x="717" y="270" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">26.17</text>
+<rect x="759" y="250" width="78.00" height="30" rx="4" fill="#fde8d0"/>
+<text x="798" y="270" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">31.02</text>
+<text x="879" y="270" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">14.53</text>
+<text x="1015" y="270" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,165,763</text>
+<text x="24" y="304" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">RoGemma 2 9B · OpenLLM-Ro</text>
+<rect x="435" y="284" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="304" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.25</text>
+<rect x="516" y="284" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="304" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.04</text>
+<rect x="597" y="284" width="78.00" height="30" rx="4" fill="#fef0e0"/>
+<text x="636" y="304" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">20.45</text>
+<rect x="678" y="284" width="78.00" height="30" rx="4" fill="#feead4"/>
+<text x="717" y="304" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">28.59</text>
+<rect x="759" y="284" width="78.00" height="30" rx="4" fill="#fee9d3"/>
+<text x="798" y="304" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">29.47</text>
+<text x="879" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">15.76</text>
+<text x="1015" y="304" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,945,921</text>
+<rect x="12" y="317" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="338" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">OpenAI o200k_base</text>
+<rect x="435" y="318" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="338" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.11</text>
+<rect x="516" y="318" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="338" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.01</text>
+<rect x="597" y="318" width="78.00" height="30" rx="4" fill="#fef2e5"/>
+<text x="636" y="338" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">17.38</text>
+<rect x="678" y="318" width="78.00" height="30" rx="4" fill="#feead4"/>
+<text x="717" y="338" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">28.44</text>
+<rect x="759" y="318" width="78.00" height="30" rx="4" fill="#fde7cc"/>
+<text x="798" y="338" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">33.55</text>
+<text x="879" y="338" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">15.90</text>
+<text x="1015" y="338" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,946,475</text>
+<text x="24" y="372" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">Gemma 4 31B IT</text>
+<rect x="435" y="352" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="372" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.32</text>
+<rect x="516" y="352" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="372" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.03</text>
+<rect x="597" y="352" width="78.00" height="30" rx="4" fill="#fef0df"/>
+<text x="636" y="372" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.03</text>
+<rect x="678" y="352" width="78.00" height="30" rx="4" fill="#feead3"/>
+<text x="717" y="372" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">29.00</text>
+<rect x="759" y="352" width="78.00" height="30" rx="4" fill="#fde8cf"/>
+<text x="798" y="372" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">32.02</text>
+<text x="879" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">16.48</text>
+<text x="1015" y="372" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,997,018</text>
+<rect x="12" y="385" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="406" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">Mistral Nemo · Tekken</text>
+<rect x="435" y="386" width="78.00" height="30" rx="4" fill="#fffdfb"/>
+<text x="474" y="406" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">2.90</text>
+<rect x="516" y="386" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="406" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.08</text>
+<rect x="597" y="386" width="78.00" height="30" rx="4" fill="#fef3e6"/>
+<text x="636" y="406" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">16.77</text>
+<rect x="678" y="386" width="78.00" height="30" rx="4" fill="#feead4"/>
+<text x="717" y="406" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">28.67</text>
+<rect x="759" y="386" width="78.00" height="30" rx="4" fill="#fcdab3"/>
+<text x="798" y="406" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">50.00</text>
+<text x="879" y="406" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">19.69</text>
+<text x="1015" y="406" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,072,523</text>
+<text x="24" y="440" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">Neurograf 80k · original</text>
+<rect x="435" y="420" width="78.00" height="30" rx="4" fill="#fffaf5"/>
+<text x="474" y="440" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">6.62</text>
+<rect x="516" y="420" width="78.00" height="30" rx="4" fill="#fffefe"/>
+<text x="555" y="440" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.87</text>
+<rect x="597" y="420" width="78.00" height="30" rx="4" fill="#fef2e5"/>
+<text x="636" y="440" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">17.14</text>
+<rect x="678" y="420" width="78.00" height="30" rx="4" fill="#fde2c2"/>
+<text x="717" y="440" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">40.25</text>
+<rect x="759" y="420" width="78.00" height="30" rx="4" fill="#fddfbd"/>
+<text x="798" y="440" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">43.95</text>
+<text x="879" y="440" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">21.77</text>
+<text x="1015" y="440" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,060,700</text>
+<rect x="12" y="453" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="474" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">EuroLLM 9B</text>
+<rect x="435" y="454" width="78.00" height="30" rx="4" fill="#fffffe"/>
+<text x="474" y="474" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.65</text>
+<rect x="516" y="454" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="555" y="474" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.12</text>
+<rect x="597" y="454" width="78.00" height="30" rx="4" fill="#fef1e1"/>
+<text x="636" y="474" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">19.70</text>
+<rect x="678" y="454" width="78.00" height="30" rx="4" fill="#fde8d0"/>
+<text x="717" y="474" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">31.00</text>
+<rect x="759" y="454" width="78.00" height="30" rx="4" fill="#fbc990"/>
+<text x="798" y="474" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">73.46</text>
+<text x="879" y="474" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">24.99</text>
+<text x="1015" y="474" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,124,075</text>
+<text x="24" y="508" text-anchor="start" font-size="14" font-weight="650" fill="#087462">SuperBPE B Unicode · 65% Romanian · digits + hyphens</text>
+<rect x="435" y="488" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="508" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="488" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="508" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.30</text>
+<rect x="597" y="488" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="508" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.89</text>
+<rect x="678" y="488" width="78.00" height="30" rx="4" fill="#fde2c4"/>
+<text x="717" y="508" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">39.29</text>
+<rect x="759" y="488" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="798" y="508" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.90</text>
+<text x="879" y="508" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">25.08</text>
+<text x="1015" y="508" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,426,312</text>
+<rect x="12" y="521" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="542" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">RAI BPE 96k (released)</text>
+<rect x="435" y="522" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="542" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="522" width="78.00" height="30" rx="4" fill="#fffefe"/>
+<text x="555" y="542" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.82</text>
+<rect x="597" y="522" width="78.00" height="30" rx="4" fill="#feefdd"/>
+<text x="636" y="542" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">22.24</text>
+<rect x="678" y="522" width="78.00" height="30" rx="4" fill="#fcd9b1"/>
+<text x="717" y="542" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">51.71</text>
+<rect x="759" y="522" width="78.00" height="30" rx="4" fill="#fcdab2"/>
+<text x="798" y="542" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">51.31</text>
+<text x="879" y="542" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">25.22</text>
+<text x="1015" y="542" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,624,053</text>
+<text x="24" y="576" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">BPE 128k · 70% Romanian · standard</text>
+<rect x="435" y="556" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="576" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="556" width="78.00" height="30" rx="4" fill="#fffefe"/>
+<text x="555" y="576" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.79</text>
+<rect x="597" y="556" width="78.00" height="30" rx="4" fill="#feeedd"/>
+<text x="636" y="576" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">22.79</text>
+<rect x="678" y="556" width="78.00" height="30" rx="4" fill="#fcd9b0"/>
+<text x="717" y="576" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">52.52</text>
+<rect x="759" y="556" width="78.00" height="30" rx="4" fill="#fcd9b1"/>
+<text x="798" y="576" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">51.71</text>
+<text x="879" y="576" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">25.56</text>
+<text x="1015" y="576" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,588,710</text>
+<rect x="12" y="589" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="610" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">BPE 96k · 65% Romanian · digits + hyphens</text>
+<rect x="435" y="590" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="610" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="590" width="78.00" height="30" rx="4" fill="#fffefe"/>
+<text x="555" y="610" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.91</text>
+<rect x="597" y="590" width="78.00" height="30" rx="4" fill="#feeedc"/>
+<text x="636" y="610" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">23.04</text>
+<rect x="678" y="590" width="78.00" height="30" rx="4" fill="#fcd8ae"/>
+<text x="717" y="610" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">53.41</text>
+<rect x="759" y="590" width="78.00" height="30" rx="4" fill="#fcd8af"/>
+<text x="798" y="610" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">53.18</text>
+<text x="879" y="610" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">26.11</text>
+<text x="1015" y="610" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,576,892</text>
+<text x="24" y="644" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE C · 65% Romanian · standard</text>
+<rect x="435" y="624" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="644" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="624" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="644" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.23</text>
+<rect x="597" y="624" width="78.00" height="30" rx="4" fill="#fef0e0"/>
+<text x="636" y="644" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">20.84</text>
+<rect x="678" y="624" width="78.00" height="30" rx="4" fill="#fcd3a4"/>
+<text x="717" y="644" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">60.33</text>
+<rect x="759" y="624" width="78.00" height="30" rx="4" fill="#fcd3a4"/>
+<text x="798" y="644" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">60.02</text>
+<text x="879" y="644" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">28.48</text>
+<text x="1015" y="644" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,517,943</text>
+<rect x="12" y="657" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="678" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">RAI Lab 300M · released BPE 32,768</text>
+<rect x="435" y="658" width="78.00" height="30" rx="4" fill="#fffbf6"/>
+<text x="474" y="678" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">5.87</text>
+<rect x="516" y="658" width="78.00" height="30" rx="4" fill="#fffefc"/>
+<text x="555" y="678" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.82</text>
+<rect x="597" y="658" width="78.00" height="30" rx="4" fill="#fef3e7"/>
+<text x="636" y="678" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">15.99</text>
+<rect x="678" y="658" width="78.00" height="30" rx="4" fill="#fde6ca"/>
+<text x="717" y="678" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">34.86</text>
+<rect x="759" y="658" width="78.00" height="30" rx="4" fill="#fbc180"/>
+<text x="798" y="678" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">84.25</text>
+<text x="879" y="678" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">28.56</text>
+<text x="1015" y="678" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,306,979</text>
+<text x="24" y="712" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE C · 70% Romanian · standard</text>
+<rect x="435" y="692" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="712" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="692" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="712" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.20</text>
+<rect x="597" y="692" width="78.00" height="30" rx="4" fill="#fef0df"/>
+<text x="636" y="712" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">20.98</text>
+<rect x="678" y="692" width="78.00" height="30" rx="4" fill="#fcd3a3"/>
+<text x="717" y="712" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">60.88</text>
+<rect x="759" y="692" width="78.00" height="30" rx="4" fill="#fcd3a4"/>
+<text x="798" y="712" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">60.48</text>
+<text x="879" y="712" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">28.71</text>
+<text x="1015" y="712" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,518,157</text>
+<rect x="12" y="725" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="746" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE B · 65% Romanian · standard</text>
+<rect x="435" y="726" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="746" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="726" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="746" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.27</text>
+<rect x="597" y="726" width="78.00" height="30" rx="4" fill="#fef0df"/>
+<text x="636" y="746" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.20</text>
+<rect x="678" y="726" width="78.00" height="30" rx="4" fill="#fcd2a3"/>
+<text x="717" y="746" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">61.21</text>
+<rect x="759" y="726" width="78.00" height="30" rx="4" fill="#fcd2a3"/>
+<text x="798" y="746" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">61.17</text>
+<text x="879" y="746" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">28.97</text>
+<text x="1015" y="746" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,510,186</text>
+<text x="24" y="780" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE A · 65% Romanian · standard</text>
+<rect x="435" y="760" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="780" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="760" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="780" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.26</text>
+<rect x="597" y="760" width="78.00" height="30" rx="4" fill="#fef0df"/>
+<text x="636" y="780" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.12</text>
+<rect x="678" y="760" width="78.00" height="30" rx="4" fill="#fcd2a2"/>
+<text x="717" y="780" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">61.57</text>
+<rect x="759" y="760" width="78.00" height="30" rx="4" fill="#fcd2a2"/>
+<text x="798" y="780" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">61.39</text>
+<text x="879" y="780" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.07</text>
+<text x="1015" y="780" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,512,511</text>
+<rect x="12" y="793" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="814" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE B · 70% Romanian · standard</text>
+<rect x="435" y="794" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="814" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="794" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="814" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.26</text>
+<rect x="597" y="794" width="78.00" height="30" rx="4" fill="#feefdf"/>
+<text x="636" y="814" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.35</text>
+<rect x="678" y="794" width="78.00" height="30" rx="4" fill="#fcd2a2"/>
+<text x="717" y="814" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">61.89</text>
+<rect x="759" y="794" width="78.00" height="30" rx="4" fill="#fcd2a2"/>
+<text x="798" y="814" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">61.88</text>
+<text x="879" y="814" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.27</text>
+<text x="1015" y="814" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,509,643</text>
+<text x="24" y="848" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE A · 70% Romanian · standard</text>
+<rect x="435" y="828" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="848" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="828" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="848" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.25</text>
+<rect x="597" y="828" width="78.00" height="30" rx="4" fill="#feefdf"/>
+<text x="636" y="848" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.30</text>
+<rect x="678" y="828" width="78.00" height="30" rx="4" fill="#fcd2a1"/>
+<text x="717" y="848" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.24</text>
+<rect x="759" y="828" width="78.00" height="30" rx="4" fill="#fcd2a1"/>
+<text x="798" y="848" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.15</text>
+<text x="879" y="848" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.39</text>
+<text x="1015" y="848" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,511,071</text>
+<rect x="12" y="861" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="882" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE C · 65% Romanian · digits + hyphens</text>
+<rect x="435" y="862" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="882" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="862" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="882" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.25</text>
+<rect x="597" y="862" width="78.00" height="30" rx="4" fill="#feefdf"/>
+<text x="636" y="882" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.52</text>
+<rect x="678" y="862" width="78.00" height="30" rx="4" fill="#fcd2a1"/>
+<text x="717" y="882" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.32</text>
+<rect x="759" y="862" width="78.00" height="30" rx="4" fill="#fcd2a1"/>
+<text x="798" y="882" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.00</text>
+<text x="879" y="882" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.42</text>
+<text x="1015" y="882" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,478,939</text>
+<text x="24" y="916" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE C · 70% Romanian · digits + hyphens</text>
+<rect x="435" y="896" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="916" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="896" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="916" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.23</text>
+<rect x="597" y="896" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="916" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.67</text>
+<rect x="678" y="896" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="717" y="916" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.93</text>
+<rect x="759" y="896" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="798" y="916" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">62.86</text>
+<text x="879" y="916" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.74</text>
+<text x="1015" y="916" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,479,737</text>
+<rect x="12" y="929" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="950" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE B · 65% Romanian · digits + hyphens</text>
+<rect x="435" y="930" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="950" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="930" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="950" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.30</text>
+<rect x="597" y="930" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="950" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.86</text>
+<rect x="678" y="930" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="717" y="950" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.21</text>
+<rect x="759" y="930" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="798" y="950" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.17</text>
+<text x="879" y="950" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.91</text>
+<text x="1015" y="950" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,472,491</text>
+<text x="24" y="984" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE B Reuse · 65% Romanian · digits + hyphens</text>
+<rect x="435" y="964" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="984" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="964" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="984" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.30</text>
+<rect x="597" y="964" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="984" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.86</text>
+<rect x="678" y="964" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="717" y="984" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.21</text>
+<rect x="759" y="964" width="78.00" height="30" rx="4" fill="#fcd1a0"/>
+<text x="798" y="984" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.17</text>
+<text x="879" y="984" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.91</text>
+<text x="1015" y="984" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,472,491</text>
+<rect x="12" y="997" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="1018" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE A · 65% Romanian · digits + hyphens</text>
+<rect x="435" y="998" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="1018" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="998" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="1018" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.32</text>
+<rect x="597" y="998" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="1018" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.74</text>
+<rect x="678" y="998" width="78.00" height="30" rx="4" fill="#fcd19f"/>
+<text x="717" y="1018" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.46</text>
+<rect x="759" y="998" width="78.00" height="30" rx="4" fill="#fcd19f"/>
+<text x="798" y="1018" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.25</text>
+<text x="879" y="1018" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">29.95</text>
+<text x="1015" y="1018" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,476,757</text>
+<text x="24" y="1052" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE B · 70% Romanian · digits + hyphens</text>
+<rect x="435" y="1032" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="1052" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="1032" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="1052" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.27</text>
+<rect x="597" y="1032" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="1052" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.99</text>
+<rect x="678" y="1032" width="78.00" height="30" rx="4" fill="#fcd09f"/>
+<text x="717" y="1052" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.77</text>
+<rect x="759" y="1032" width="78.00" height="30" rx="4" fill="#fcd09f"/>
+<text x="798" y="1052" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">63.75</text>
+<text x="879" y="1052" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">30.16</text>
+<text x="1015" y="1052" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,472,456</text>
+<rect x="12" y="1065" width="1016.00" height="32" rx="4" fill="#ffffff"/>
+<text x="24" y="1086" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">SuperBPE A · 70% Romanian · digits + hyphens</text>
+<rect x="435" y="1066" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="1086" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.00</text>
+<rect x="516" y="1066" width="78.00" height="30" rx="4" fill="#fffefd"/>
+<text x="555" y="1086" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">1.29</text>
+<rect x="597" y="1066" width="78.00" height="30" rx="4" fill="#feefde"/>
+<text x="636" y="1086" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">21.93</text>
+<rect x="678" y="1066" width="78.00" height="30" rx="4" fill="#fcd09e"/>
+<text x="717" y="1086" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">64.10</text>
+<rect x="759" y="1066" width="78.00" height="30" rx="4" fill="#fcd09e"/>
+<text x="798" y="1086" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">64.02</text>
+<text x="879" y="1086" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">30.27</text>
+<text x="1015" y="1086" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">1,474,733</text>
+<text x="24" y="1120" text-anchor="start" font-size="14" font-weight="500" fill="#162f43">Salamandra 2B †</text>
+<rect x="435" y="1100" width="78.00" height="30" rx="4" fill="#ffffff"/>
+<text x="474" y="1120" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.01</text>
+<rect x="516" y="1100" width="78.00" height="30" rx="4" fill="#fffffe"/>
+<text x="555" y="1120" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">0.55</text>
+<rect x="597" y="1100" width="78.00" height="30" rx="4" fill="#feecd7"/>
+<text x="636" y="1120" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">26.61</text>
+<rect x="678" y="1100" width="78.00" height="30" rx="4" fill="#fdddba"/>
+<text x="717" y="1120" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">45.90</text>
+<rect x="759" y="1100" width="78.00" height="30" rx="4" fill="#fab76a"/>
+<text x="798" y="1120" text-anchor="middle" font-size="15" font-weight="550" fill="#162f43">98.72</text>
+<text x="879" y="1120" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">34.36</text>
+<text x="1015" y="1120" text-anchor="end" font-size="15" font-weight="600" fill="#3466af">2,012,071</text>
+<text x="24" y="1170" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Shading spans 0–100%. The mean gives each family equal weight. Lower values indicate less growth.</text>
+<text x="24" y="1196" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Edited tokens count all 25 edited batches. Tokenizers with low relative growth can still cost more overall.</text>
+<text x="24" y="1222" text-anchor="start" font-size="16" font-weight="400" fill="#a55a0c">† Decoded text lost a leading space on some passages. Counts include these cases.</text>
+</svg>

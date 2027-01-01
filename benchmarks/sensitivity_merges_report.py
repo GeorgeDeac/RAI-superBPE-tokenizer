@@ -85,6 +85,8 @@ Across 14 configurations, **{spread("rules_survival_pct")}** of learned merges i
 
 ![Learned merge survival and changes on intact words](merges.svg)
 
+[Compare word boundaries and prefix reuse across 28 tokenizers](../leaderboards/context.md#replacing-completed-prompts)
+
 ## What changed for {display_name(DEFAULT)}?
 
 - **{d["rules_survived"]} of {d["rules_standard"]}** learned rule applications survive ({ci["rules_survival_pct"][0]:.1f}%, 95% interval {ci["rules_survival_pct"][1]:.1f}–{ci["rules_survival_pct"][2]:.1f}%). Of {lost} losses, {d["rules_lost_edit"]} intersect edits and {d["rules_lost_context"]} are wholly on unchanged text. The variant gains {gained} applications, {d["rules_gained_edit"]} across edits and {d["rules_gained_context"]} on unchanged text. Among visible tokens spanning multiple words, {d["multi_survived"]} of {d["multi_standard"]} survive.

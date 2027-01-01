@@ -50,6 +50,14 @@ SuperBPE A with 70% Romanian and digit and hyphen splitting used the fewest toke
 
 Across the 12 original configurations, digit and hyphen splitting reduced mean absolute movement by 0.063 tokens [0.014, 0.110] compared with standard splitting. The 65% versus 70% Romanian recipe difference was −0.023 [−0.049, +0.002]. The recipes also differ in their other sources. On the separate 3,126-document benchmark, omitting one source at a time moved the default between ranks 2 and 4 for token count among the same 23 tokenizers. [Matched comparisons and source mix](tables.md#which-configuration-choices-matter)
 
+### How does the ranking change outside the RAI family?
+
+SuperBPE B Unicode tied for first on absolute change, both with and without the legacy spelling controls. When we divide the total absolute change by each tokenizer’s starting count, it ranks 29th. A tokenizer can start from a shorter prompt and still have a larger percentage change.
+
+![Absolute and relative sensitivity on the 67-tokenizer panel](../leaderboards/rewrites.svg)
+
+[Full tables and paired intervals](../leaderboards/rewrites.md) · [Compression frontier](../leaderboards/rewrites-frontier.svg) · [Short Romanian prompts](../leaderboards/rai108.md)
+
 ## Additional experiments
 
 | Question | What we measured |

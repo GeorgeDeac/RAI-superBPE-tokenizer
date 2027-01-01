@@ -275,6 +275,8 @@ The candidate is **SuperBPE B Unicode · 65% Romanian · digits + hyphens**. Sav
 
 ## CPU throughput
 
+[View both speed rankings with the CPU chart](leaderboards/throughput.md)
+
 Decimal MB/s of original UTF-8 input. The mixed batch contains 90 documents (309,695 bytes). Each configuration used a fresh tokenizer, a warm-up and 5 repetitions in each direction with 6 Rayon workers. Timing excludes loading and includes materializing all outputs. Serialization, model inference and concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. See [measurements](throughput.json) and [protocol](../docs/evaluation.md).
 
 | Tokenizer | Backend | Encode MB/s ↑ | Decode MB/s ↑ | Lossy sample docs |

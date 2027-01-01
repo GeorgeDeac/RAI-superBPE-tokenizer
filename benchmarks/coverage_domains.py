@@ -272,6 +272,8 @@ def markdown(index, info):
         "",
         "![Partial-token rates for four models across six datasets](domains.svg)",
         "",
+        "[Compare 28 tokenizers across domains](../leaderboards/domains.md) · [See the 15-tokenizer script comparison](../leaderboards/domains-languages.svg)",
+        "",
         "## Matched sentences and heldout documents",
         "",
         ("Each cell shows **total tokens / partial tokens**. A partial token starts or ends inside a UTF-8 code "

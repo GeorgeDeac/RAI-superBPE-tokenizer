@@ -6,6 +6,8 @@ These are synthetic edits to natural Romanian text. The doses describe the exper
 
 ![Two artificial substitution tests at six doses for all five tokenizers](noise.svg)
 
+[Compare all 28 tokenizers](../leaderboards/noise.md) · [Growth curves](../leaderboards/noise-curves.svg) · [UTF-8 breakdown](../leaderboards/noise-fallback.svg)
+
 ## Clean Romanian passages
 
 Each tokenizer saw the same 288 normalized passages. A partial token starts or ends inside a UTF-8 code point. **Byte fallback** is the percentage of all tokens that are partial. Several partial tokens can represent one split character. Savings use total token counts on identical text.

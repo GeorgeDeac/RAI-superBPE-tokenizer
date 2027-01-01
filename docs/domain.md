@@ -104,6 +104,12 @@ All 16 occurrences of the seven terms in the 12 proxy sentences were covered. Su
 
 The [benchmark](../benchmarks/domain.py) verifies the four external held-out files against [the corpus manifest](../data/training.json) and uses the [RRT test split](../data/ud/README.md). None of the 3,259 rows exactly matched a discovery row. Every variant round-tripped all 8,409,283 bytes without control IDs. Percentile intervals resample paired rows 1,000 times with seed 42. They describe this sample only. No claim is made about latency, generation quality or BPB for the fitted budgets.
 
+### Comparison with other tokenizers
+
+The [67-tokenizer leaderboard](../reports/leaderboards/technical.md) compares the same 40 sentences without fitting any new vocabulary. It separates the 12 target sentences from new contexts for the same words and sentences covering other technical terms.
+
+![Technical compression across three groups of sentences](../reports/leaderboards/technical.svg)
+
 ## Reproduction
 
 Run in the repository root with Python 3.12, the project test and LM dependencies and PyArrow. The machine used for these results had local copies of the [bakeoff corpus](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/1ad383a158c60275e8803e4ae505d7c3bcbbe2446bfd08ab0c4800c31f18b26a/corpus), the [Wikipedia snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ro), the training mix, the evaluation files and the checkpoint. Substitute equivalent local paths if necessary. Only the continuation command needs CUDA.

@@ -6,6 +6,8 @@ Across 14 configurations, **68.8–73.7%** of learned merges in the standard pro
 
 ![Learned merge survival and changes on intact words](merges.svg)
 
+[Compare word boundaries and prefix reuse across 28 tokenizers](../leaderboards/context.md#replacing-completed-prompts)
+
 ## What changed for SuperBPE B Unicode · 65% Romanian · digits + hyphens?
 
 - **406 of 590** learned rule applications survive (68.8%, 95% interval 62.8–74.4%). Of 184 losses, 169 intersect edits and 15 are wholly on unchanged text. The variant gains 48 applications, 41 across edits and 7 on unchanged text. Among visible tokens spanning multiple words, 245 of 358 survive.

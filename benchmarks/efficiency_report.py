@@ -324,6 +324,7 @@ def context_sections(table, stats, prompts):
         ),
         "### How much space would the same prompts need?",
         "![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)",
+        "[Compare 28 tokenizers on these prompts](../leaderboards/context.md) · [View lengths and intervals](../leaderboards/context.svg)",
         (
             f"Re-encoding the longest prompt texts with SuperBPE B Unicode took **{saved:.2f}% fewer tokens** than "
             "re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that "

@@ -89,6 +89,8 @@ def tables(data):
         "",
         "![Compression and stability frontier for all 14 SuperBPE configurations](frontier.svg)",
         "",
+        "[Compare all 67 tokenizers on both measures](../leaderboards/rewrites.md) · [See the wider frontier](../leaderboards/rewrites-frontier.svg)",
+        "",
         (
             "A tokenizer is on the frontier when no other tested tokenizer has both a lower or equal total and "
             "a lower or equal absolute change, with at least one strict improvement. The percentage is the share of "

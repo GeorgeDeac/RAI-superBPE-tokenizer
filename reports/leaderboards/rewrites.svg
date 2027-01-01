@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="721" viewBox="0 0 1040 721" role="img" aria-labelledby="name description">
+<title id="name">How much does a rewrite change the token count?</title><desc id="description">Rank by mean absolute change  ·  450 pairs, then 405 without legacy spelling</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="721" rx="18" fill="#f4f7f9"/>
+<text x="27" y="38" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">How much does a rewrite change the token count?</text>
+<text x="27" y="66" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Rank by mean absolute change  ·  450 pairs, then 405 without legacy spelling</text>
+<text x="55" y="102" text-anchor="end" font-size="14" font-weight="600" fill="#4b6477">Rank</text>
+<text x="72" y="102" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokenizer</text>
+<text x="350.0" y="102" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">All pairs</text>
+<text x="571.3333333333334" y="102" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">No cedillas</text>
+<text x="792.6666666666667" y="102" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Relative % · all</text>
+<rect x="18" y="110" width="1004.00" height="28" rx="4" fill="#d9f1ea"/>
+<text x="54" y="129" text-anchor="end" font-size="15" font-weight="650" fill="#087462">1</text>
+<text x="72" y="129" text-anchor="start" font-size="15" font-weight="650" fill="#087462">SuperBPE B Unicode</text>
+<rect x="350.0" y="119" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="119" width="57.62" height="10" rx="4" fill="#087462"/>
+<text x="557.3333333333334" y="129" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.771</text>
+<rect x="571.3333333333334" y="119" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="119" width="79.16" height="10" rx="4" fill="#087462"/>
+<text x="778.6666666666667" y="129" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.857</text>
+<rect x="792.6666666666667" y="119" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="119" width="67.30" height="10" rx="4" fill="#087462"/>
+<text x="1000.0000000000001" y="129" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.05</text>
+<rect x="18" y="140" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="159" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">1</text>
+<text x="72" y="159" text-anchor="start" font-size="15" font-weight="500" fill="#4b6477">BPE 96k · 70% digits</text>
+<rect x="350.0" y="149" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="149" width="57.62" height="10" rx="4" fill="#4b6477"/>
+<text x="557.3333333333334" y="159" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.771</text>
+<rect x="571.3333333333334" y="149" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="149" width="79.16" height="10" rx="4" fill="#4b6477"/>
+<text x="778.6666666666667" y="159" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.857</text>
+<rect x="792.6666666666667" y="149" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="149" width="61.72" height="10" rx="4" fill="#4b6477"/>
+<text x="1000.0000000000001" y="159" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">5.54</text>
+<rect x="18" y="170" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="189" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">7</text>
+<text x="72" y="189" text-anchor="start" font-size="15" font-weight="500" fill="#4b6477">RAI BPE 128k</text>
+<rect x="350.0" y="179" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="179" width="58.12" height="10" rx="4" fill="#4b6477"/>
+<text x="557.3333333333334" y="189" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.778</text>
+<rect x="571.3333333333334" y="179" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="179" width="79.84" height="10" rx="4" fill="#4b6477"/>
+<text x="778.6666666666667" y="189" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.864</text>
+<rect x="792.6666666666667" y="179" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="179" width="60.48" height="10" rx="4" fill="#4b6477"/>
+<text x="1000.0000000000001" y="189" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">5.43</text>
+<rect x="18" y="200" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="219" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">11</text>
+<text x="72" y="219" text-anchor="start" font-size="15" font-weight="500" fill="#4b6477">Early BPE 64k · 70% standard</text>
+<rect x="350.0" y="209" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="209" width="59.95" height="10" rx="4" fill="#4b6477"/>
+<text x="557.3333333333334" y="219" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.802</text>
+<rect x="571.3333333333334" y="209" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="209" width="82.35" height="10" rx="4" fill="#4b6477"/>
+<text x="778.6666666666667" y="219" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.891</text>
+<rect x="792.6666666666667" y="209" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="209" width="60.01" height="10" rx="4" fill="#4b6477"/>
+<text x="1000.0000000000001" y="219" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">5.39</text>
+<rect x="18" y="230" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="249" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">17</text>
+<text x="72" y="249" text-anchor="start" font-size="15" font-weight="500" fill="#4b6477">Neurograf 80k · Romanian mapping</text>
+<rect x="350.0" y="239" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="239" width="61.11" height="10" rx="4" fill="#4b6477"/>
+<text x="557.3333333333334" y="249" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.818</text>
+<rect x="571.3333333333334" y="239" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="239" width="83.95" height="10" rx="4" fill="#4b6477"/>
+<text x="778.6666666666667" y="249" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.909</text>
+<rect x="792.6666666666667" y="239" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="239" width="65.84" height="10" rx="4" fill="#4b6477"/>
+<text x="1000.0000000000001" y="249" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">5.91</text>
+<rect x="18" y="260" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="279" text-anchor="end" font-size="15" font-weight="650" fill="#a55a0c">18</text>
+<text x="72" y="279" text-anchor="start" font-size="15" font-weight="650" fill="#a55a0c">RAI BPE 96k</text>
+<rect x="350.0" y="269" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="269" width="61.61" height="10" rx="4" fill="#a55a0c"/>
+<text x="557.3333333333334" y="279" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.824</text>
+<rect x="571.3333333333334" y="269" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="269" width="84.64" height="10" rx="4" fill="#a55a0c"/>
+<text x="778.6666666666667" y="279" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.916</text>
+<rect x="792.6666666666667" y="269" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="269" width="63.09" height="10" rx="4" fill="#a55a0c"/>
+<text x="1000.0000000000001" y="279" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">5.67</text>
+<rect x="18" y="290" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="309" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">18</text>
+<text x="72" y="309" text-anchor="start" font-size="15" font-weight="500" fill="#4b6477">SuperBPE A · 70% digits + hyphens</text>
+<rect x="350.0" y="299" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="299" width="61.61" height="10" rx="4" fill="#4b6477"/>
+<text x="557.3333333333334" y="309" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.824</text>
+<rect x="571.3333333333334" y="299" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="299" width="84.64" height="10" rx="4" fill="#4b6477"/>
+<text x="778.6666666666667" y="309" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.916</text>
+<rect x="792.6666666666667" y="299" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="299" width="74.69" height="10" rx="4" fill="#4b6477"/>
+<text x="1000.0000000000001" y="309" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.71</text>
+<rect x="18" y="320" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="339" text-anchor="end" font-size="15" font-weight="650" fill="#4b6477">30</text>
+<text x="72" y="339" text-anchor="start" font-size="15" font-weight="500" fill="#4b6477">BPE 96k (matched)</text>
+<rect x="350.0" y="329" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="329" width="64.76" height="10" rx="4" fill="#4b6477"/>
+<text x="557.3333333333334" y="339" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.867</text>
+<rect x="571.3333333333334" y="329" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="329" width="88.97" height="10" rx="4" fill="#4b6477"/>
+<text x="778.6666666666667" y="339" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.963</text>
+<rect x="792.6666666666667" y="329" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="329" width="69.33" height="10" rx="4" fill="#4b6477"/>
+<text x="1000.0000000000001" y="339" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.23</text>
+<rect x="18" y="350" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="369" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">43</text>
+<text x="72" y="369" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">OpenAI o200k_base</text>
+<rect x="350.0" y="359" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="359" width="81.20" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="369" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.087</text>
+<rect x="571.3333333333334" y="359" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="359" width="109.27" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="369" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.183</text>
+<rect x="792.6666666666667" y="359" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="359" width="62.41" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="369" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">5.61</text>
+<rect x="18" y="380" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="399" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">49</text>
+<text x="72" y="399" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">Mistral Nemo</text>
+<rect x="350.0" y="389" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="389" width="94.32" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="399" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.262</text>
+<rect x="571.3333333333334" y="389" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="389" width="115.66" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="399" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.252</text>
+<rect x="792.6666666666667" y="389" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="389" width="67.97" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="399" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.11</text>
+<rect x="18" y="410" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="429" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">50</text>
+<text x="72" y="429" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">RoGemma 2 9B</text>
+<rect x="350.0" y="419" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="419" width="95.32" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="429" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.276</text>
+<rect x="571.3333333333334" y="419" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="419" width="127.52" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="429" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.380</text>
+<rect x="792.6666666666667" y="419" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="419" width="74.24" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="429" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.67</text>
+<rect x="18" y="440" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="459" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">51</text>
+<text x="72" y="459" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">EuroLLM 9B</text>
+<rect x="350.0" y="449" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="449" width="95.82" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="459" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.282</text>
+<rect x="571.3333333333334" y="449" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="449" width="121.59" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="459" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.316</text>
+<rect x="792.6666666666667" y="449" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="449" width="74.81" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="459" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.72</text>
+<rect x="18" y="470" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="489" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">52</text>
+<text x="72" y="489" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">Gemma 4 31B IT</text>
+<rect x="350.0" y="479" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="479" width="97.31" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="489" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.302</text>
+<rect x="571.3333333333334" y="479" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="479" width="126.16" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="489" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.365</text>
+<rect x="792.6666666666667" y="479" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="479" width="74.48" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="489" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.69</text>
+<rect x="18" y="500" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="519" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">54</text>
+<text x="72" y="519" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">Salamandra 2B</text>
+<rect x="350.0" y="509" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="509" width="100.30" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="519" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.342</text>
+<rect x="571.3333333333334" y="509" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="509" width="121.59" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="519" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.316</text>
+<rect x="792.6666666666667" y="509" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="509" width="88.01" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="519" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">7.91</text>
+<rect x="18" y="530" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="549" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">56</text>
+<text x="72" y="549" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">DeepSeek V4.1 Flash</text>
+<rect x="350.0" y="539" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="539" width="103.95" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="549" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.391</text>
+<rect x="571.3333333333334" y="539" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="539" width="133.46" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="549" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.444</text>
+<rect x="792.6666666666667" y="539" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="539" width="70.76" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="549" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.36</text>
+<rect x="18" y="560" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="579" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">57</text>
+<text x="72" y="579" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">Qwen 3 8B</text>
+<rect x="350.0" y="569" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="569" width="106.11" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="579" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.420</text>
+<rect x="571.3333333333334" y="569" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="569" width="137.33" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="579" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.486</text>
+<rect x="792.6666666666667" y="569" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="569" width="69.91" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="579" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.28</text>
+<rect x="18" y="590" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="609" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">59</text>
+<text x="72" y="609" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">Llama 3 8B</text>
+<rect x="350.0" y="599" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="599" width="109.77" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="609" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.469</text>
+<rect x="571.3333333333334" y="599" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="599" width="136.19" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="609" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.474</text>
+<rect x="792.6666666666667" y="599" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="599" width="74.22" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="609" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">6.67</text>
+<rect x="18" y="620" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="639" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">62</text>
+<text x="72" y="639" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">Neurograf 80k</text>
+<rect x="350.0" y="629" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="629" width="127.04" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="639" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.700</text>
+<rect x="571.3333333333334" y="629" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="629" width="83.95" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="639" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">0.909</text>
+<rect x="792.6666666666667" y="629" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="629" width="136.86" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="639" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">12.29</text>
+<rect x="18" y="650" width="1004.00" height="28" rx="4" fill="white"/>
+<text x="54" y="669" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">63</text>
+<text x="72" y="669" text-anchor="start" font-size="15" font-weight="500" fill="#3466af">RAI Lab 300M</text>
+<rect x="350.0" y="659" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="350.0" y="659" width="134.01" height="10" rx="4" fill="#3466af"/>
+<text x="557.3333333333334" y="669" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.793</text>
+<rect x="571.3333333333334" y="659" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="571.3333333333334" y="659" width="106.31" height="10" rx="4" fill="#3466af"/>
+<text x="778.6666666666667" y="669" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">1.151</text>
+<rect x="792.6666666666667" y="659" width="137.33" height="10" rx="4" fill="#e9eff4"/>
+<rect x="792.6666666666667" y="659" width="129.68" height="10" rx="4" fill="#3466af"/>
+<text x="1000.0000000000001" y="669" text-anchor="end" font-size="15" font-weight="550" fill="#162f43">11.65</text>
+<text x="27" y="707" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Selected rows  ·  Ranks among 67 tokenizers  ·  Ties share a rank  ·  Each column has its own scale</text>
+</svg>

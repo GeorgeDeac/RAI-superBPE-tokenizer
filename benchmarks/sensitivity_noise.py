@@ -262,6 +262,8 @@ def markdown(index):
         "",
         "![Two artificial substitution tests at six doses for all five tokenizers](noise.svg)",
         "",
+        "[Compare all 28 tokenizers](../leaderboards/noise.md) · [Growth curves](../leaderboards/noise-curves.svg) · [UTF-8 breakdown](../leaderboards/noise-fallback.svg)",
+        "",
         "## Clean Romanian passages",
         "",
         (

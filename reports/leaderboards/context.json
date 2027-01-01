@@ -1,0 +1,5615 @@
+{
+  "sha256": "3b620100e45dd1f68da08b42cba643a0e3c2f032b61a6c933ee3d67a2ed5e102",
+  "models": {
+    "ro70-both-A": {
+      "label": "SuperBPE A · 70% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15631,
+          "mean": 217.09722,
+          "exact_n": 26,
+          "exact_total": 5677,
+          "fit": 72,
+          "shorter": 42,
+          "saving": [
+            -0.2559017,
+            -1.0269626,
+            0.6181415
+          ]
+        },
+        "1024": {
+          "total": 62428,
+          "mean": 867.05556,
+          "exact_n": 22,
+          "exact_total": 19843,
+          "fit": 72,
+          "shorter": 50,
+          "saving": [
+            -0.517396,
+            -1.1032285,
+            0.0935337
+          ]
+        },
+        "2048": {
+          "total": 125153,
+          "mean": 1738.23611,
+          "exact_n": 31,
+          "exact_total": 54867,
+          "fit": 72,
+          "shorter": 53,
+          "saving": [
+            -0.5209623,
+            -1.0731626,
+            0.0762312
+          ]
+        },
+        "3968": {
+          "total": 241264,
+          "mean": 3350.88889,
+          "exact_n": 25,
+          "exact_total": 83574,
+          "fit": 72,
+          "shorter": 53,
+          "saving": [
+            -0.57406,
+            -1.0565484,
+            -0.033463
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.6684492,
+          -0.1294139,
+          1.4770443
+        ],
+        "prefill": [
+          -0.2733333,
+          -0.4022222,
+          -0.1422222
+        ],
+        "removed": [
+          -0.01,
+          -0.0322222,
+          0.0122222
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5530,
+        "changed": 405,
+        "rolled_back_ids": 4060,
+        "max_rollback": 17,
+        "p95": 14,
+        "prefix_ids": 1470,
+        "prefill": 4241
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3484,
+        "changed": 415,
+        "rolled_back_ids": 458,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3026,
+        "prefill": 8215
+      },
+      "edits": {
+        "standard": 5530,
+        "variant": 5711,
+        "prefix_ids": 1470,
+        "words_changed": 111,
+        "rollback_bytes": 645,
+        "id_edits": 1123,
+        "old_context_changed": 117,
+        "old_edit_overlap": 738,
+        "flips": 135
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 45703,
+        "changed": 556,
+        "rolled_back_ids": 705,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 44998,
+        "prefill": 23526
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41472,
+        "changed": 556,
+        "rolled_back_ids": 705,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 40767,
+        "prefill": 21971
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5055,
+          "changed": 80,
+          "rolled_back_ids": 81,
+          "max_rollback": 2,
+          "p95": 1,
+          "prefix_ids": 4974,
+          "prefill": 4624
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4687,
+          "changed": 476,
+          "rolled_back_ids": 624,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4063,
+          "prefill": 4980
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11804,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11804,
+          "prefill": 4108
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 12921,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12921,
+          "prefill": 5060
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11236,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11236,
+          "prefill": 4754
+        }
+      }
+    },
+    "ro70-both-B": {
+      "label": "SuperBPE B · 70% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15657,
+          "mean": 217.45833,
+          "exact_n": 26,
+          "exact_total": 5669,
+          "fit": 72,
+          "shorter": 43,
+          "saving": [
+            -0.0894169,
+            -0.5645462,
+            0.4664334
+          ]
+        },
+        "1024": {
+          "total": 62597,
+          "mean": 869.40278,
+          "exact_n": 22,
+          "exact_total": 19795,
+          "fit": 72,
+          "shorter": 48,
+          "saving": [
+            -0.2460182,
+            -0.6193507,
+            0.160647
+          ]
+        },
+        "2048": {
+          "total": 125526,
+          "mean": 1743.41667,
+          "exact_n": 31,
+          "exact_total": 54877,
+          "fit": 72,
+          "shorter": 55,
+          "saving": [
+            -0.2222647,
+            -0.6022365,
+            0.1820586
+          ]
+        },
+        "3968": {
+          "total": 242114,
+          "mean": 3362.69444,
+          "exact_n": 25,
+          "exact_total": 83949,
+          "fit": 72,
+          "shorter": 52,
+          "saving": [
+            -0.2209703,
+            -0.5348736,
+            0.1349284
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.0802139,
+          -0.5590502,
+          0.6582647
+        ],
+        "prefill": [
+          -0.1355556,
+          -0.2066667,
+          -0.0666667
+        ],
+        "removed": [
+          0.0022222,
+          -0.0066667,
+          0.0144444
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5660,
+        "changed": 405,
+        "rolled_back_ids": 4156,
+        "max_rollback": 17,
+        "p95": 15,
+        "prefix_ids": 1504,
+        "prefill": 4303
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3540,
+        "changed": 430,
+        "rolled_back_ids": 469,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3071,
+        "prefill": 8396
+      },
+      "edits": {
+        "standard": 5660,
+        "variant": 5807,
+        "prefix_ids": 1504,
+        "words_changed": 89,
+        "rollback_bytes": 626,
+        "id_edits": 1091,
+        "old_context_changed": 99,
+        "old_edit_overlap": 753,
+        "flips": 102
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 45580,
+        "changed": 551,
+        "rolled_back_ids": 687,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 44893,
+        "prefill": 23531
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41341,
+        "changed": 551,
+        "rolled_back_ids": 687,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 40654,
+        "prefill": 21981
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5009,
+          "changed": 72,
+          "rolled_back_ids": 72,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 4937,
+          "prefill": 4619
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4649,
+          "changed": 479,
+          "rolled_back_ids": 615,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4034,
+          "prefill": 4966
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11810,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11810,
+          "prefill": 4126
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 12914,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12914,
+          "prefill": 5033
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11198,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11198,
+          "prefill": 4787
+        }
+      }
+    },
+    "ro70-both-C": {
+      "label": "SuperBPE C · 70% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15836,
+          "mean": 219.94444,
+          "exact_n": 26,
+          "exact_total": 5742,
+          "fit": 72,
+          "shorter": 20,
+          "saving": [
+            1.0419298,
+            0.4372,
+            1.6373788
+          ]
+        },
+        "1024": {
+          "total": 63391,
+          "mean": 880.43056,
+          "exact_n": 22,
+          "exact_total": 19867,
+          "fit": 72,
+          "shorter": 12,
+          "saving": [
+            1.009607,
+            0.3831687,
+            1.5380274
+          ]
+        },
+        "2048": {
+          "total": 127005,
+          "mean": 1763.95833,
+          "exact_n": 31,
+          "exact_total": 55268,
+          "fit": 72,
+          "shorter": 11,
+          "saving": [
+            0.9448447,
+            0.2952832,
+            1.4806332
+          ]
+        },
+        "3968": {
+          "total": 245211,
+          "mean": 3405.70833,
+          "exact_n": 25,
+          "exact_total": 85014,
+          "fit": 72,
+          "shorter": 12,
+          "saving": [
+            1.0448145,
+            0.5681878,
+            1.4881042
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -0.5347594,
+          -1.0830423,
+          -0.0823491
+        ],
+        "prefill": [
+          0.0511111,
+          -0.0266667,
+          0.1333333
+        ],
+        "removed": [
+          -0.0022222,
+          -0.0066667,
+          0.0
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5771,
+        "changed": 405,
+        "rolled_back_ids": 4259,
+        "max_rollback": 17,
+        "p95": 15,
+        "prefix_ids": 1512,
+        "prefill": 4387
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3548,
+        "changed": 430,
+        "rolled_back_ids": 465,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3083,
+        "prefill": 8587
+      },
+      "edits": {
+        "standard": 5771,
+        "variant": 5899,
+        "prefix_ids": 1512,
+        "words_changed": 66,
+        "rollback_bytes": 620,
+        "id_edits": 1076,
+        "old_context_changed": 82,
+        "old_edit_overlap": 763,
+        "flips": 90
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 46118,
+        "changed": 536,
+        "rolled_back_ids": 645,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 45473,
+        "prefill": 23827
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41805,
+        "changed": 536,
+        "rolled_back_ids": 645,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 41160,
+        "prefill": 22272
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5028,
+          "changed": 57,
+          "rolled_back_ids": 57,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 4971,
+          "prefill": 4721
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4652,
+          "changed": 479,
+          "rolled_back_ids": 588,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4064,
+          "prefill": 5063
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11968,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11968,
+          "prefill": 4194
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13039,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13039,
+          "prefill": 5066
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11431,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11431,
+          "prefill": 4783
+        }
+      }
+    },
+    "ro70-baseline-A": {
+      "label": "SuperBPE A · 70% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 16131,
+          "mean": 224.04167,
+          "exact_n": 26,
+          "exact_total": 5960,
+          "fit": 72,
+          "shorter": 25,
+          "saving": [
+            2.8516521,
+            1.6641443,
+            4.0922104
+          ]
+        },
+        "1024": {
+          "total": 64400,
+          "mean": 894.44444,
+          "exact_n": 22,
+          "exact_total": 20635,
+          "fit": 72,
+          "shorter": 21,
+          "saving": [
+            2.560559,
+            1.6478361,
+            3.5771121
+          ]
+        },
+        "2048": {
+          "total": 128951,
+          "mean": 1790.98611,
+          "exact_n": 31,
+          "exact_total": 56538,
+          "fit": 72,
+          "shorter": 25,
+          "saving": [
+            2.4396864,
+            1.52178,
+            3.4794824
+          ]
+        },
+        "3968": {
+          "total": 248285,
+          "mean": 3448.40278,
+          "exact_n": 25,
+          "exact_total": 87693,
+          "fit": 72,
+          "shorter": 28,
+          "saving": [
+            2.269972,
+            1.358745,
+            3.3206628
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.802139,
+          -0.02636,
+          1.6680446
+        ],
+        "prefill": [
+          0.2111111,
+          0.0399444,
+          0.3845
+        ],
+        "removed": [
+          -0.0322222,
+          -0.06,
+          -0.0033333
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5823,
+        "changed": 405,
+        "rolled_back_ids": 4262,
+        "max_rollback": 19,
+        "p95": 15,
+        "prefix_ids": 1561,
+        "prefill": 4459
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3628,
+        "changed": 395,
+        "rolled_back_ids": 438,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3190,
+        "prefill": 8653
+      },
+      "edits": {
+        "standard": 5823,
+        "variant": 6020,
+        "prefix_ids": 1561,
+        "words_changed": 116,
+        "rollback_bytes": 621,
+        "id_edits": 1122,
+        "old_context_changed": 86,
+        "old_edit_overlap": 748,
+        "flips": 124
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 48122,
+        "changed": 556,
+        "rolled_back_ids": 706,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 47416,
+        "prefill": 24548
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 43613,
+        "changed": 556,
+        "rolled_back_ids": 706,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 42907,
+        "prefill": 22939
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5287,
+          "changed": 80,
+          "rolled_back_ids": 81,
+          "max_rollback": 2,
+          "p95": 1,
+          "prefix_ids": 5206,
+          "prefill": 4804
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4873,
+          "changed": 476,
+          "rolled_back_ids": 625,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4248,
+          "prefill": 5159
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 12403,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12403,
+          "prefill": 4374
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13642,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13642,
+          "prefill": 5257
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11917,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11917,
+          "prefill": 4954
+        }
+      }
+    },
+    "ro70-baseline-B": {
+      "label": "SuperBPE B · 70% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 16184,
+          "mean": 224.77778,
+          "exact_n": 26,
+          "exact_total": 5970,
+          "fit": 72,
+          "shorter": 17,
+          "saving": [
+            3.1697973,
+            2.1357184,
+            4.3039701
+          ]
+        },
+        "1024": {
+          "total": 64673,
+          "mean": 898.23611,
+          "exact_n": 22,
+          "exact_total": 20586,
+          "fit": 72,
+          "shorter": 13,
+          "saving": [
+            2.9718739,
+            2.1669751,
+            3.8990009
+          ]
+        },
+        "2048": {
+          "total": 129511,
+          "mean": 1798.76389,
+          "exact_n": 31,
+          "exact_total": 56645,
+          "fit": 72,
+          "shorter": 14,
+          "saving": [
+            2.861533,
+            2.0570716,
+            3.7939637
+          ]
+        },
+        "3968": {
+          "total": 249411,
+          "mean": 3464.04167,
+          "exact_n": 25,
+          "exact_total": 88169,
+          "fit": 72,
+          "shorter": 16,
+          "saving": [
+            2.7111876,
+            1.8801297,
+            3.6690239
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.0,
+          -0.62446,
+          0.5585257
+        ],
+        "prefill": [
+          0.48,
+          0.3311111,
+          0.6355556
+        ],
+        "removed": [
+          -0.0477778,
+          -0.07,
+          -0.0255556
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6012,
+        "changed": 405,
+        "rolled_back_ids": 4408,
+        "max_rollback": 21,
+        "p95": 16,
+        "prefix_ids": 1604,
+        "prefill": 4580
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3682,
+        "changed": 390,
+        "rolled_back_ids": 424,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3258,
+        "prefill": 8938
+      },
+      "edits": {
+        "standard": 6012,
+        "variant": 6184,
+        "prefix_ids": 1604,
+        "words_changed": 86,
+        "rollback_bytes": 582,
+        "id_edits": 1097,
+        "old_context_changed": 63,
+        "old_edit_overlap": 768,
+        "flips": 88
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 48066,
+        "changed": 550,
+        "rolled_back_ids": 685,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 47381,
+        "prefill": 24572
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 43538,
+        "changed": 550,
+        "rolled_back_ids": 685,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 42853,
+        "prefill": 22967
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5250,
+          "changed": 71,
+          "rolled_back_ids": 71,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 5179,
+          "prefill": 4803
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4841,
+          "changed": 479,
+          "rolled_back_ids": 614,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4227,
+          "prefill": 5149
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 12416,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12416,
+          "prefill": 4397
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13659,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13659,
+          "prefill": 5232
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11900,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11900,
+          "prefill": 4991
+        }
+      }
+    },
+    "ro70-baseline-C": {
+      "label": "SuperBPE C · 70% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 16376,
+          "mean": 227.44444,
+          "exact_n": 26,
+          "exact_total": 6046,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            4.3050806,
+            3.2788806,
+            5.4098891
+          ]
+        },
+        "1024": {
+          "total": 65537,
+          "mean": 910.23611,
+          "exact_n": 22,
+          "exact_total": 20692,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            4.2510338,
+            3.3827781,
+            5.1622335
+          ]
+        },
+        "2048": {
+          "total": 131128,
+          "mean": 1821.22222,
+          "exact_n": 31,
+          "exact_total": 57105,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            4.0593923,
+            3.1867553,
+            4.9605146
+          ]
+        },
+        "3968": {
+          "total": 252820,
+          "mean": 3511.38889,
+          "exact_n": 25,
+          "exact_total": 89311,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            4.0230203,
+            3.199875,
+            4.9126321
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -0.5347594,
+          -1.1454754,
+          -0.081676
+        ],
+        "prefill": [
+          0.5622222,
+          0.4066667,
+          0.7177778
+        ],
+        "removed": [
+          -0.0522222,
+          -0.0744444,
+          -0.03
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6073,
+        "changed": 405,
+        "rolled_back_ids": 4470,
+        "max_rollback": 22,
+        "p95": 16,
+        "prefix_ids": 1603,
+        "prefill": 4617
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3682,
+        "changed": 385,
+        "rolled_back_ids": 420,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3262,
+        "prefill": 9031
+      },
+      "edits": {
+        "standard": 6073,
+        "variant": 6220,
+        "prefix_ids": 1603,
+        "words_changed": 66,
+        "rollback_bytes": 586,
+        "id_edits": 1075,
+        "old_context_changed": 51,
+        "old_edit_overlap": 778,
+        "flips": 77
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 48622,
+        "changed": 536,
+        "rolled_back_ids": 646,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 47976,
+        "prefill": 24906
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 44012,
+        "changed": 536,
+        "rolled_back_ids": 646,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 43366,
+        "prefill": 23295
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5261,
+          "changed": 57,
+          "rolled_back_ids": 57,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 5204,
+          "prefill": 4906
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4835,
+          "changed": 479,
+          "rolled_back_ids": 589,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4246,
+          "prefill": 5251
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 12582,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12582,
+          "prefill": 4480
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13800,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13800,
+          "prefill": 5277
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 12144,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12144,
+          "prefill": 4992
+        }
+      }
+    },
+    "quota-both-A": {
+      "label": "SuperBPE A · 65% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15608,
+          "mean": 216.77778,
+          "exact_n": 26,
+          "exact_total": 5670,
+          "fit": 72,
+          "shorter": 36,
+          "saving": [
+            -0.4036392,
+            -0.889183,
+            0.0819838
+          ]
+        },
+        "1024": {
+          "total": 62451,
+          "mean": 867.375,
+          "exact_n": 22,
+          "exact_total": 19880,
+          "fit": 72,
+          "shorter": 43,
+          "saving": [
+            -0.4803766,
+            -0.8357576,
+            -0.1302593
+          ]
+        },
+        "2048": {
+          "total": 125260,
+          "mean": 1739.72222,
+          "exact_n": 31,
+          "exact_total": 55017,
+          "fit": 72,
+          "shorter": 46,
+          "saving": [
+            -0.435095,
+            -0.7650564,
+            -0.1036038
+          ]
+        },
+        "3968": {
+          "total": 241489,
+          "mean": 3354.01389,
+          "exact_n": 25,
+          "exact_total": 83579,
+          "fit": 72,
+          "shorter": 48,
+          "saving": [
+            -0.4803531,
+            -0.7734314,
+            -0.1979017
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.802139,
+          0.2414147,
+          1.4492754
+        ],
+        "prefill": [
+          -0.2688889,
+          -0.4,
+          -0.1355
+        ],
+        "removed": [
+          -0.0122222,
+          -0.0322222,
+          0.0066667
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5554,
+        "changed": 405,
+        "rolled_back_ids": 4066,
+        "max_rollback": 17,
+        "p95": 14,
+        "prefix_ids": 1488,
+        "prefill": 4243
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3504,
+        "changed": 415,
+        "rolled_back_ids": 456,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3048,
+        "prefill": 8237
+      },
+      "edits": {
+        "standard": 5554,
+        "variant": 5731,
+        "prefix_ids": 1488,
+        "words_changed": 116,
+        "rollback_bytes": 640,
+        "id_edits": 1124,
+        "old_context_changed": 122,
+        "old_edit_overlap": 738,
+        "flips": 134
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 45781,
+        "changed": 551,
+        "rolled_back_ids": 689,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 45092,
+        "prefill": 23603
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41535,
+        "changed": 551,
+        "rolled_back_ids": 689,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 40846,
+        "prefill": 22038
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5049,
+          "changed": 80,
+          "rolled_back_ids": 81,
+          "max_rollback": 2,
+          "p95": 1,
+          "prefix_ids": 4968,
+          "prefill": 4653
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4676,
+          "changed": 471,
+          "rolled_back_ids": 608,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4068,
+          "prefill": 5010
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11887,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11887,
+          "prefill": 4129
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 12941,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12941,
+          "prefill": 5033
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11228,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11228,
+          "prefill": 4778
+        }
+      }
+    },
+    "quota-both-B": {
+      "label": "SuperBPE B · 65% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15682,
+          "mean": 217.80556,
+          "exact_n": 26,
+          "exact_total": 5678,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0701441,
+            0.0064008,
+            0.1479333
+          ]
+        },
+        "1024": {
+          "total": 62790,
+          "mean": 872.08333,
+          "exact_n": 22,
+          "exact_total": 19847,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0621118,
+            0.0080924,
+            0.1475328
+          ]
+        },
+        "2048": {
+          "total": 125897,
+          "mean": 1748.56944,
+          "exact_n": 31,
+          "exact_total": 55163,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0730756,
+            0.0063689,
+            0.183913
+          ]
+        },
+        "3968": {
+          "total": 242749,
+          "mean": 3371.51389,
+          "exact_n": 25,
+          "exact_total": 84008,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0411948,
+            0.0053425,
+            0.1007195
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "prefill": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "removed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5740,
+        "changed": 405,
+        "rolled_back_ids": 4211,
+        "max_rollback": 17,
+        "p95": 15,
+        "prefix_ids": 1529,
+        "prefill": 4364
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3584,
+        "changed": 430,
+        "rolled_back_ids": 467,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3117,
+        "prefill": 8516
+      },
+      "edits": {
+        "standard": 5740,
+        "variant": 5893,
+        "prefix_ids": 1529,
+        "words_changed": 86,
+        "rollback_bytes": 620,
+        "id_edits": 1086,
+        "old_context_changed": 98,
+        "old_edit_overlap": 748,
+        "flips": 102
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 45601,
+        "changed": 546,
+        "rolled_back_ids": 681,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 44920,
+        "prefill": 23553
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41353,
+        "changed": 546,
+        "rolled_back_ids": 681,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 40672,
+        "prefill": 22005
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 4992,
+          "changed": 72,
+          "rolled_back_ids": 72,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 4920,
+          "prefill": 4626
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4631,
+          "changed": 474,
+          "rolled_back_ids": 609,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4022,
+          "prefill": 4970
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11800,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11800,
+          "prefill": 4124
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 12933,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12933,
+          "prefill": 5006
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11245,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11245,
+          "prefill": 4827
+        }
+      }
+    },
+    "quota-both-C": {
+      "label": "SuperBPE C · 65% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15862,
+          "mean": 220.30556,
+          "exact_n": 26,
+          "exact_total": 5749,
+          "fit": 72,
+          "shorter": 13,
+          "saving": [
+            1.2041357,
+            0.8274682,
+            1.5819841
+          ]
+        },
+        "1024": {
+          "total": 63548,
+          "mean": 882.61111,
+          "exact_n": 22,
+          "exact_total": 19988,
+          "fit": 72,
+          "shorter": 11,
+          "saving": [
+            1.2541701,
+            0.8791521,
+            1.5838109
+          ]
+        },
+        "2048": {
+          "total": 127361,
+          "mean": 1768.90278,
+          "exact_n": 31,
+          "exact_total": 55572,
+          "fit": 72,
+          "shorter": 9,
+          "saving": [
+            1.2217241,
+            0.8408831,
+            1.5416149
+          ]
+        },
+        "3968": {
+          "total": 245896,
+          "mean": 3415.22222,
+          "exact_n": 25,
+          "exact_total": 85123,
+          "fit": 72,
+          "shorter": 9,
+          "saving": [
+            1.3204769,
+            1.0107231,
+            1.6054628
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -0.5347594,
+          -0.9556994,
+          -0.1625554
+        ],
+        "prefill": [
+          0.02,
+          -0.0511111,
+          0.0955556
+        ],
+        "removed": [
+          -0.0022222,
+          -0.0066667,
+          0.0
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5782,
+        "changed": 405,
+        "rolled_back_ids": 4271,
+        "max_rollback": 18,
+        "p95": 15,
+        "prefix_ids": 1511,
+        "prefill": 4373
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3546,
+        "changed": 430,
+        "rolled_back_ids": 465,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3081,
+        "prefill": 8585
+      },
+      "edits": {
+        "standard": 5782,
+        "variant": 5884,
+        "prefix_ids": 1511,
+        "words_changed": 66,
+        "rollback_bytes": 620,
+        "id_edits": 1070,
+        "old_context_changed": 92,
+        "old_edit_overlap": 768,
+        "flips": 90
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 46051,
+        "changed": 531,
+        "rolled_back_ids": 637,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 45414,
+        "prefill": 23831
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41746,
+        "changed": 531,
+        "rolled_back_ids": 637,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 41109,
+        "prefill": 22273
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 4999,
+          "changed": 57,
+          "rolled_back_ids": 57,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 4942,
+          "prefill": 4721
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4622,
+          "changed": 474,
+          "rolled_back_ids": 580,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4042,
+          "prefill": 5066
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11950,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11950,
+          "prefill": 4179
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13041,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13041,
+          "prefill": 5042
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11439,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11439,
+          "prefill": 4823
+        }
+      }
+    },
+    "quota-baseline-A": {
+      "label": "SuperBPE A · 65% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 16124,
+          "mean": 223.94444,
+          "exact_n": 26,
+          "exact_total": 5960,
+          "fit": 72,
+          "shorter": 23,
+          "saving": [
+            2.8094766,
+            1.7778233,
+            3.9116893
+          ]
+        },
+        "1024": {
+          "total": 64452,
+          "mean": 895.16667,
+          "exact_n": 22,
+          "exact_total": 20686,
+          "fit": 72,
+          "shorter": 21,
+          "saving": [
+            2.6391733,
+            1.8233083,
+            3.565873
+          ]
+        },
+        "2048": {
+          "total": 129111,
+          "mean": 1793.20833,
+          "exact_n": 31,
+          "exact_total": 56704,
+          "fit": 72,
+          "shorter": 15,
+          "saving": [
+            2.5605874,
+            1.7606116,
+            3.4860744
+          ]
+        },
+        "3968": {
+          "total": 248550,
+          "mean": 3452.08333,
+          "exact_n": 25,
+          "exact_total": 87718,
+          "fit": 71,
+          "shorter": 23,
+          "saving": [
+            2.3741702,
+            1.5564375,
+            3.3036964
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.802139,
+          0.2414147,
+          1.4492754
+        ],
+        "prefill": [
+          0.2244444,
+          0.0555556,
+          0.3955556
+        ],
+        "removed": [
+          -0.0344444,
+          -0.0588889,
+          -0.01
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5853,
+        "changed": 405,
+        "rolled_back_ids": 4274,
+        "max_rollback": 19,
+        "p95": 15,
+        "prefix_ids": 1579,
+        "prefill": 4465
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3648,
+        "changed": 395,
+        "rolled_back_ids": 436,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3212,
+        "prefill": 8685
+      },
+      "edits": {
+        "standard": 5853,
+        "variant": 6044,
+        "prefix_ids": 1579,
+        "words_changed": 116,
+        "rollback_bytes": 616,
+        "id_edits": 1118,
+        "old_context_changed": 91,
+        "old_edit_overlap": 748,
+        "flips": 121
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 48180,
+        "changed": 549,
+        "rolled_back_ids": 689,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 47491,
+        "prefill": 24610
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 43664,
+        "changed": 549,
+        "rolled_back_ids": 689,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 42975,
+        "prefill": 22995
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5275,
+          "changed": 78,
+          "rolled_back_ids": 79,
+          "max_rollback": 2,
+          "p95": 1,
+          "prefix_ids": 5196,
+          "prefill": 4830
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4862,
+          "changed": 471,
+          "rolled_back_ids": 610,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4252,
+          "prefill": 5178
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 12480,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12480,
+          "prefill": 4399
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13658,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13658,
+          "prefill": 5224
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11905,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11905,
+          "prefill": 4979
+        }
+      }
+    },
+    "quota-baseline-B": {
+      "label": "SuperBPE B · 65% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 16209,
+          "mean": 225.125,
+          "exact_n": 26,
+          "exact_total": 5979,
+          "fit": 72,
+          "shorter": 10,
+          "saving": [
+            3.3191437,
+            2.4064163,
+            4.3210448
+          ]
+        },
+        "1024": {
+          "total": 64865,
+          "mean": 900.90278,
+          "exact_n": 22,
+          "exact_total": 20647,
+          "fit": 72,
+          "shorter": 5,
+          "saving": [
+            3.2590765,
+            2.5388136,
+            4.0861013
+          ]
+        },
+        "2048": {
+          "total": 129897,
+          "mean": 1804.125,
+          "exact_n": 31,
+          "exact_total": 56947,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            3.1501882,
+            2.4338761,
+            3.9708434
+          ]
+        },
+        "3968": {
+          "total": 250119,
+          "mean": 3473.875,
+          "exact_n": 25,
+          "exact_total": 88219,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            2.9865784,
+            2.2507591,
+            3.8445437
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.1336898,
+          0.0,
+          0.4106242
+        ],
+        "prefill": [
+          0.5133333,
+          0.3688889,
+          0.6644444
+        ],
+        "removed": [
+          -0.0444444,
+          -0.0666667,
+          -0.0222222
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6028,
+        "changed": 405,
+        "rolled_back_ids": 4413,
+        "max_rollback": 21,
+        "p95": 16,
+        "prefix_ids": 1615,
+        "prefill": 4595
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3708,
+        "changed": 390,
+        "rolled_back_ids": 427,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3281,
+        "prefill": 8957
+      },
+      "edits": {
+        "standard": 6028,
+        "variant": 6210,
+        "prefix_ids": 1615,
+        "words_changed": 91,
+        "rollback_bytes": 586,
+        "id_edits": 1090,
+        "old_context_changed": 62,
+        "old_edit_overlap": 763,
+        "flips": 94
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 48105,
+        "changed": 545,
+        "rolled_back_ids": 679,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 47426,
+        "prefill": 24608
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 43569,
+        "changed": 545,
+        "rolled_back_ids": 679,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 42890,
+        "prefill": 23007
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5229,
+          "changed": 71,
+          "rolled_back_ids": 71,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 5158,
+          "prefill": 4814
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4824,
+          "changed": 474,
+          "rolled_back_ids": 608,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4216,
+          "prefill": 5148
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 12419,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12419,
+          "prefill": 4403
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13681,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13681,
+          "prefill": 5207
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11952,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11952,
+          "prefill": 5036
+        }
+      }
+    },
+    "quota-baseline-C": {
+      "label": "SuperBPE C · 65% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 16409,
+          "mean": 227.90278,
+          "exact_n": 26,
+          "exact_total": 6061,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            4.4975318,
+            3.5606036,
+            5.4878189
+          ]
+        },
+        "1024": {
+          "total": 65704,
+          "mean": 912.55556,
+          "exact_n": 22,
+          "exact_total": 20813,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            4.4943991,
+            3.7750951,
+            5.2841686
+          ]
+        },
+        "2048": {
+          "total": 131493,
+          "mean": 1826.29167,
+          "exact_n": 31,
+          "exact_total": 57411,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            4.3257056,
+            3.6200802,
+            5.0965741
+          ]
+        },
+        "3968": {
+          "total": 253518,
+          "mean": 3521.08333,
+          "exact_n": 25,
+          "exact_total": 89430,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            4.2872695,
+            3.5652275,
+            5.0823956
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -0.4278075,
+          -0.8182255,
+          -0.0836791
+        ],
+        "prefill": [
+          0.5555556,
+          0.4021667,
+          0.7111111
+        ],
+        "removed": [
+          -0.0522222,
+          -0.0744444,
+          -0.03
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6071,
+        "changed": 405,
+        "rolled_back_ids": 4474,
+        "max_rollback": 22,
+        "p95": 16,
+        "prefix_ids": 1597,
+        "prefill": 4614
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3670,
+        "changed": 385,
+        "rolled_back_ids": 420,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3250,
+        "prefill": 9032
+      },
+      "edits": {
+        "standard": 6071,
+        "variant": 6211,
+        "prefix_ids": 1597,
+        "words_changed": 70,
+        "rollback_bytes": 586,
+        "id_edits": 1073,
+        "old_context_changed": 56,
+        "old_edit_overlap": 778,
+        "flips": 77
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 48576,
+        "changed": 531,
+        "rolled_back_ids": 637,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 47939,
+        "prefill": 24898
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 43983,
+        "changed": 531,
+        "rolled_back_ids": 637,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 43346,
+        "prefill": 23286
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5242,
+          "changed": 57,
+          "rolled_back_ids": 57,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 5185,
+          "prefill": 4910
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4818,
+          "changed": 474,
+          "rolled_back_ids": 580,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4238,
+          "prefill": 5251
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 12573,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12573,
+          "prefill": 4460
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 13794,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13794,
+          "prefill": 5248
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 12149,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12149,
+          "prefill": 5029
+        }
+      }
+    },
+    "quota-both-B-reuse": {
+      "label": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15682,
+          "mean": 217.80556,
+          "exact_n": 26,
+          "exact_total": 5678,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0701441,
+            0.0064008,
+            0.1479333
+          ]
+        },
+        "1024": {
+          "total": 62790,
+          "mean": 872.08333,
+          "exact_n": 22,
+          "exact_total": 19847,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0621118,
+            0.0080924,
+            0.1475328
+          ]
+        },
+        "2048": {
+          "total": 125897,
+          "mean": 1748.56944,
+          "exact_n": 31,
+          "exact_total": 55163,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0730756,
+            0.0063689,
+            0.183913
+          ]
+        },
+        "3968": {
+          "total": 242749,
+          "mean": 3371.51389,
+          "exact_n": 25,
+          "exact_total": 84008,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0411948,
+            0.0053425,
+            0.1007195
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "prefill": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "removed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5740,
+        "changed": 405,
+        "rolled_back_ids": 4211,
+        "max_rollback": 17,
+        "p95": 15,
+        "prefix_ids": 1529,
+        "prefill": 4364
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3584,
+        "changed": 430,
+        "rolled_back_ids": 467,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3117,
+        "prefill": 8516
+      },
+      "edits": {
+        "standard": 5740,
+        "variant": 5893,
+        "prefix_ids": 1529,
+        "words_changed": 86,
+        "rollback_bytes": 620,
+        "id_edits": 1086,
+        "old_context_changed": 98,
+        "old_edit_overlap": 748,
+        "flips": 102
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 45601,
+        "changed": 546,
+        "rolled_back_ids": 681,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 44920,
+        "prefill": 23553
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41353,
+        "changed": 546,
+        "rolled_back_ids": 681,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 40672,
+        "prefill": 22005
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 4992,
+          "changed": 72,
+          "rolled_back_ids": 72,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 4920,
+          "prefill": 4626
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4631,
+          "changed": 474,
+          "rolled_back_ids": 609,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4022,
+          "prefill": 4970
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11800,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11800,
+          "prefill": 4124
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 12933,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12933,
+          "prefill": 5006
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11245,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11245,
+          "prefill": 4827
+        }
+      }
+    },
+    "quota-both-B-unicode": {
+      "label": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 15671,
+          "mean": 217.65278,
+          "exact_n": 26,
+          "exact_total": 5671,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1024": {
+          "total": 62751,
+          "mean": 871.54167,
+          "exact_n": 22,
+          "exact_total": 19820,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "2048": {
+          "total": 125805,
+          "mean": 1747.29167,
+          "exact_n": 31,
+          "exact_total": 55149,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "3968": {
+          "total": 242649,
+          "mean": 3370.125,
+          "exact_n": 25,
+          "exact_total": 83992,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "prefill": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "removed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 5740,
+        "changed": 405,
+        "rolled_back_ids": 4211,
+        "max_rollback": 17,
+        "p95": 15,
+        "prefix_ids": 1529,
+        "prefill": 4364
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3584,
+        "changed": 430,
+        "rolled_back_ids": 467,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3117,
+        "prefill": 8516
+      },
+      "edits": {
+        "standard": 5740,
+        "variant": 5893,
+        "prefix_ids": 1529,
+        "words_changed": 86,
+        "rollback_bytes": 620,
+        "id_edits": 1086,
+        "old_context_changed": 98,
+        "old_edit_overlap": 748,
+        "flips": 102
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 45548,
+        "changed": 546,
+        "rolled_back_ids": 681,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 44867,
+        "prefill": 23515
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 41309,
+        "changed": 546,
+        "rolled_back_ids": 681,
+        "max_rollback": 4,
+        "p95": 2,
+        "prefix_ids": 40628,
+        "prefill": 21969
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 4990,
+          "changed": 72,
+          "rolled_back_ids": 72,
+          "max_rollback": 1,
+          "p95": 1,
+          "prefix_ids": 4918,
+          "prefill": 4621
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 4630,
+          "changed": 474,
+          "rolled_back_ids": 609,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4021,
+          "prefill": 4964
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 11777,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11777,
+          "prefill": 4119
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 12912,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12912,
+          "prefill": 4992
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 11239,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 11239,
+          "prefill": 4819
+        }
+      }
+    },
+    "ro70-baseline": {
+      "label": "RAI BPE 96k (released)",
+      "prompts": {
+        "256": {
+          "total": 18429,
+          "mean": 255.95833,
+          "exact_n": 26,
+          "exact_total": 6654,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            14.9655434,
+            13.4204878,
+            16.4984485
+          ]
+        },
+        "1024": {
+          "total": 73725,
+          "mean": 1023.95833,
+          "exact_n": 22,
+          "exact_total": 22527,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            14.8850458,
+            13.5086652,
+            16.2462078
+          ]
+        },
+        "2048": {
+          "total": 147453,
+          "mean": 2047.95833,
+          "exact_n": 31,
+          "exact_total": 63486,
+          "fit": 72,
+          "shorter": 2,
+          "saving": [
+            14.6812883,
+            13.3229379,
+            15.9797932
+          ]
+        },
+        "3968": {
+          "total": 285693,
+          "mean": 3967.95833,
+          "exact_n": 25,
+          "exact_total": 99200,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            15.0665225,
+            13.795761,
+            16.3087618
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          1.18,
+          0.9622222,
+          1.3978333
+        ],
+        "removed": [
+          -0.09,
+          -0.1277778,
+          -0.0555556
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6547,
+        "changed": 405,
+        "rolled_back_ids": 4834,
+        "max_rollback": 23,
+        "p95": 17,
+        "prefix_ids": 1713,
+        "prefill": 4895
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3890,
+        "changed": 360,
+        "rolled_back_ids": 386,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3504,
+        "prefill": 9651
+      },
+      "edits": {
+        "standard": 6547,
+        "variant": 6608,
+        "prefix_ids": 1713,
+        "words_changed": 20,
+        "rollback_bytes": 496,
+        "id_edits": 1074,
+        "old_context_changed": 30,
+        "old_edit_overlap": 838,
+        "flips": 45
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 53784,
+        "changed": 479,
+        "rolled_back_ids": 547,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 53237,
+        "prefill": 27159
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 48610,
+        "changed": 479,
+        "rolled_back_ids": 547,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 48063,
+        "prefill": 25384
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5805,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 5805,
+          "prefill": 5354
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5318,
+          "changed": 479,
+          "rolled_back_ids": 547,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4771,
+          "prefill": 5695
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 13883,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13883,
+          "prefill": 5149
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 15121,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 15121,
+          "prefill": 5716
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 13657,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13657,
+          "prefill": 5245
+        }
+      }
+    },
+    "quota-both": {
+      "label": "BPE 96k · 65% Romanian · digits + hyphens",
+      "prompts": {
+        "256": {
+          "total": 17731,
+          "mean": 246.26389,
+          "exact_n": 26,
+          "exact_total": 6310,
+          "fit": 72,
+          "shorter": 2,
+          "saving": [
+            11.61807,
+            10.1798087,
+            13.0650218
+          ]
+        },
+        "1024": {
+          "total": 71134,
+          "mean": 987.97222,
+          "exact_n": 22,
+          "exact_total": 21651,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            11.7848005,
+            10.455331,
+            13.1092575
+          ]
+        },
+        "2048": {
+          "total": 142521,
+          "mean": 1979.45833,
+          "exact_n": 31,
+          "exact_total": 61411,
+          "fit": 72,
+          "shorter": 5,
+          "saving": [
+            11.7287979,
+            10.4376758,
+            12.9911064
+          ]
+        },
+        "3968": {
+          "total": 276307,
+          "mean": 3837.59722,
+          "exact_n": 25,
+          "exact_total": 94359,
+          "fit": 72,
+          "shorter": 4,
+          "saving": [
+            12.181378,
+            10.9442476,
+            13.4009435
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          0.6422222,
+          0.4888889,
+          0.8
+        ],
+        "removed": [
+          -0.0277778,
+          -0.0611111,
+          -0.0011111
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6263,
+        "changed": 405,
+        "rolled_back_ids": 4647,
+        "max_rollback": 19,
+        "p95": 16,
+        "prefix_ids": 1616,
+        "prefill": 4653
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3774,
+        "changed": 415,
+        "rolled_back_ids": 442,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3332,
+        "prefill": 9200
+      },
+      "edits": {
+        "standard": 6263,
+        "variant": 6269,
+        "prefix_ids": 1616,
+        "words_changed": 20,
+        "rollback_bytes": 580,
+        "id_edits": 1102,
+        "old_context_changed": 81,
+        "old_edit_overlap": 833,
+        "flips": 58
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 50952,
+        "changed": 476,
+        "rolled_back_ids": 540,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 50412,
+        "prefill": 25921
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 46101,
+        "changed": 476,
+        "rolled_back_ids": 540,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 45561,
+        "prefill": 24206
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5538,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 5538,
+          "prefill": 5125
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5101,
+          "changed": 476,
+          "rolled_back_ids": 540,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4561,
+          "prefill": 5470
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 13161,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13161,
+          "prefill": 4835
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 14293,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 14293,
+          "prefill": 5461
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 12859,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 12859,
+          "prefill": 5030
+        }
+      }
+    },
+    "bpe-128k-ro70": {
+      "label": "BPE 128k · 70% Romanian · standard",
+      "prompts": {
+        "256": {
+          "total": 18028,
+          "mean": 250.38889,
+          "exact_n": 26,
+          "exact_total": 6515,
+          "fit": 72,
+          "shorter": 4,
+          "saving": [
+            13.0741069,
+            11.3756209,
+            14.7831963
+          ]
+        },
+        "1024": {
+          "total": 72143,
+          "mean": 1001.98611,
+          "exact_n": 22,
+          "exact_total": 21979,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            13.0185881,
+            11.5547063,
+            14.4541614
+          ]
+        },
+        "2048": {
+          "total": 144277,
+          "mean": 2003.84722,
+          "exact_n": 31,
+          "exact_total": 62136,
+          "fit": 72,
+          "shorter": 4,
+          "saving": [
+            12.8031495,
+            11.3802039,
+            14.1851168
+          ]
+        },
+        "3968": {
+          "total": 279619,
+          "mean": 3883.59722,
+          "exact_n": 25,
+          "exact_total": 96966,
+          "fit": 72,
+          "shorter": 5,
+          "saving": [
+            13.2215622,
+            11.8960857,
+            14.5509322
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          1.0666667,
+          0.8244444,
+          1.3066667
+        ],
+        "removed": [
+          -0.0944444,
+          -0.1344444,
+          -0.0577778
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6443,
+        "changed": 405,
+        "rolled_back_ids": 4808,
+        "max_rollback": 23,
+        "p95": 17,
+        "prefix_ids": 1635,
+        "prefill": 4844
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3724,
+        "changed": 360,
+        "rolled_back_ids": 382,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3342,
+        "prefill": 9580
+      },
+      "edits": {
+        "standard": 6443,
+        "variant": 6479,
+        "prefix_ids": 1635,
+        "words_changed": 20,
+        "rollback_bytes": 496,
+        "id_edits": 1053,
+        "old_context_changed": 32,
+        "old_edit_overlap": 832,
+        "flips": 40
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 52472,
+        "changed": 483,
+        "rolled_back_ids": 549,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 51923,
+        "prefill": 26482
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 47430,
+        "changed": 483,
+        "rolled_back_ids": 549,
+        "max_rollback": 4,
+        "p95": 1,
+        "prefix_ids": 46881,
+        "prefill": 24748
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5651,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 5651,
+          "prefill": 5223
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5188,
+          "changed": 483,
+          "rolled_back_ids": 549,
+          "max_rollback": 4,
+          "p95": 2,
+          "prefix_ids": 4639,
+          "prefill": 5555
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 13509,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13509,
+          "prefill": 5079
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 14778,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 14778,
+          "prefill": 5547
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 13346,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13346,
+          "prefill": 5078
+        }
+      }
+    },
+    "neurograf-80k": {
+      "label": "Neurograf 80k · original",
+      "prompts": {
+        "256": {
+          "total": 22615,
+          "mean": 314.09722,
+          "exact_n": 26,
+          "exact_total": 10176,
+          "fit": 72,
+          "shorter": 0,
+          "saving": [
+            30.7052841,
+            20.7467844,
+            39.9630981
+          ]
+        },
+        "1024": {
+          "total": 91008,
+          "mean": 1264.0,
+          "exact_n": 22,
+          "exact_total": 33436,
+          "fit": 71,
+          "shorter": 1,
+          "saving": [
+            31.0489188,
+            20.5842356,
+            40.9441584
+          ]
+        },
+        "2048": {
+          "total": 180440,
+          "mean": 2506.11111,
+          "exact_n": 31,
+          "exact_total": 91550,
+          "fit": 67,
+          "shorter": 1,
+          "saving": [
+            30.278763,
+            20.463226,
+            39.3872298
+          ]
+        },
+        "3968": {
+          "total": 346951,
+          "mean": 4818.76389,
+          "exact_n": 25,
+          "exact_total": 106289,
+          "fit": 53,
+          "shorter": 0,
+          "saving": [
+            30.0624584,
+            20.9339398,
+            38.1904797
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          0.7733333,
+          0.6,
+          0.9488889
+        ],
+        "removed": [
+          -0.0977778,
+          -0.1389167,
+          -0.0577778
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6223,
+        "changed": 405,
+        "rolled_back_ids": 4654,
+        "max_rollback": 20,
+        "p95": 16,
+        "prefix_ids": 1569,
+        "prefill": 4712
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 3598,
+        "changed": 372,
+        "rolled_back_ids": 379,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3219,
+        "prefill": 9285
+      },
+      "edits": {
+        "standard": 6223,
+        "variant": 6281,
+        "prefix_ids": 1569,
+        "words_changed": 20,
+        "rollback_bytes": 512,
+        "id_edits": 1103,
+        "old_context_changed": 71,
+        "old_edit_overlap": 822,
+        "flips": 43
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 53571,
+        "changed": 478,
+        "rolled_back_ids": 549,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 53022,
+        "prefill": 27163
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 48399,
+        "changed": 478,
+        "rolled_back_ids": 549,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 47850,
+        "prefill": 25277
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5657,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 5657,
+          "prefill": 5288
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5177,
+          "changed": 478,
+          "rolled_back_ids": 549,
+          "max_rollback": 3,
+          "p95": 2,
+          "prefix_ids": 4628,
+          "prefill": 5623
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 13748,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13748,
+          "prefill": 5037
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 15099,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 15099,
+          "prefill": 5680
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 13890,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13890,
+          "prefill": 5535
+        }
+      }
+    },
+    "rai-300m-bpe-32k": {
+      "label": "RAI Lab 300M · released BPE 32,768",
+      "prompts": {
+        "256": {
+          "total": 24367,
+          "mean": 338.43056,
+          "exact_n": 26,
+          "exact_total": 10487,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            35.6876103,
+            27.6751135,
+            43.4638685
+          ]
+        },
+        "1024": {
+          "total": 98420,
+          "mean": 1366.94444,
+          "exact_n": 22,
+          "exact_total": 35187,
+          "fit": 71,
+          "shorter": 1,
+          "saving": [
+            36.2416176,
+            27.906964,
+            44.5340333
+          ]
+        },
+        "2048": {
+          "total": 195457,
+          "mean": 2714.68056,
+          "exact_n": 31,
+          "exact_total": 97835,
+          "fit": 67,
+          "shorter": 1,
+          "saving": [
+            35.6354595,
+            27.9270345,
+            43.1388183
+          ]
+        },
+        "3968": {
+          "total": 376760,
+          "mean": 5232.77778,
+          "exact_n": 25,
+          "exact_total": 115738,
+          "fit": 9,
+          "shorter": 1,
+          "saving": [
+            35.59587,
+            28.4245329,
+            42.1998989
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.0962567,
+          -2.1064069,
+          -0.1109596
+        ],
+        "prefill": [
+          1.8222222,
+          1.56,
+          2.0977778
+        ],
+        "removed": [
+          -0.11,
+          -0.1522222,
+          -0.0677778
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 6928,
+        "changed": 405,
+        "rolled_back_ids": 5042,
+        "max_rollback": 22,
+        "p95": 18,
+        "prefix_ids": 1886,
+        "prefill": 5184
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 4254,
+        "changed": 359,
+        "rolled_back_ids": 368,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 3886,
+        "prefill": 10112
+      },
+      "edits": {
+        "standard": 6928,
+        "variant": 7070,
+        "prefix_ids": 1886,
+        "words_changed": 45,
+        "rollback_bytes": 483,
+        "id_edits": 1415,
+        "old_context_changed": 90,
+        "old_edit_overlap": 980,
+        "flips": 74
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 54836,
+        "changed": 470,
+        "rolled_back_ids": 547,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 54289,
+        "prefill": 27802
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 49416,
+        "changed": 470,
+        "rolled_back_ids": 547,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 48869,
+        "prefill": 25783
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5861,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 5861,
+          "prefill": 5299
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5378,
+          "changed": 470,
+          "rolled_back_ids": 547,
+          "max_rollback": 3,
+          "p95": 2,
+          "prefix_ids": 4831,
+          "prefill": 5611
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 14051,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 14051,
+          "prefill": 4992
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 15770,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 15770,
+          "prefill": 5885
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 13776,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 13776,
+          "prefill": 6015
+        }
+      }
+    },
+    "gemma-2-256k": {
+      "label": "RoGemma 2 9B · OpenLLM-Ro",
+      "prompts": {
+        "256": {
+          "total": 23866,
+          "mean": 331.47222,
+          "exact_n": 26,
+          "exact_total": 8110,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            34.3375513,
+            31.3857516,
+            37.0308623
+          ]
+        },
+        "1024": {
+          "total": 95690,
+          "mean": 1329.02778,
+          "exact_n": 22,
+          "exact_total": 27032,
+          "fit": 72,
+          "shorter": 5,
+          "saving": [
+            34.4226147,
+            31.6219149,
+            36.9697208
+          ]
+        },
+        "2048": {
+          "total": 192024,
+          "mean": 2667.0,
+          "exact_n": 31,
+          "exact_total": 80472,
+          "fit": 72,
+          "shorter": 5,
+          "saving": [
+            34.4847519,
+            31.7974644,
+            36.9414378
+          ]
+        },
+        "3968": {
+          "total": 374980,
+          "mean": 5208.05556,
+          "exact_n": 25,
+          "exact_total": 127718,
+          "fit": 6,
+          "shorter": 3,
+          "saving": [
+            35.2901488,
+            32.8536994,
+            37.5036864
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          3.8955556,
+          3.5155556,
+          4.28
+        ],
+        "removed": [
+          -0.1477778,
+          -0.1888889,
+          -0.1077778
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 8608,
+        "changed": 405,
+        "rolled_back_ids": 6346,
+        "max_rollback": 30,
+        "p95": 24,
+        "prefix_ids": 2262,
+        "prefill": 6117
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 4970,
+        "changed": 317,
+        "rolled_back_ids": 334,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 4636,
+        "prefill": 12351
+      },
+      "edits": {
+        "standard": 8608,
+        "variant": 8379,
+        "prefix_ids": 2262,
+        "words_changed": 20,
+        "rollback_bytes": 477,
+        "id_edits": 1334,
+        "old_context_changed": 118,
+        "old_edit_overlap": 1054,
+        "flips": 54
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 63654,
+        "changed": 467,
+        "rolled_back_ids": 505,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 63149,
+        "prefill": 32001
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 57221,
+        "changed": 467,
+        "rolled_back_ids": 505,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 56716,
+        "prefill": 29895
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6289,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6289,
+          "prefill": 6343
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5619,
+          "changed": 467,
+          "rolled_back_ids": 505,
+          "max_rollback": 2,
+          "p95": 2,
+          "prefix_ids": 5114,
+          "prefill": 6663
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 16562,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16562,
+          "prefill": 6201
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 18485,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 18485,
+          "prefill": 6500
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 16699,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16699,
+          "prefill": 6294
+        }
+      }
+    },
+    "salamandra-2b-256k": {
+      "label": "Salamandra 2B",
+      "prompts": {
+        "256": {
+          "total": 21273,
+          "mean": 295.45833,
+          "exact_n": 26,
+          "exact_total": 7411,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            26.3338504,
+            24.0279371,
+            28.4831747
+          ]
+        },
+        "1024": {
+          "total": 85341,
+          "mean": 1185.29167,
+          "exact_n": 22,
+          "exact_total": 25221,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            26.4702781,
+            24.2677039,
+            28.453515
+          ]
+        },
+        "2048": {
+          "total": 171300,
+          "mean": 2379.16667,
+          "exact_n": 31,
+          "exact_total": 73370,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            26.558669,
+            24.4947036,
+            28.4384369
+          ]
+        },
+        "3968": {
+          "total": 333322,
+          "mean": 4629.47222,
+          "exact_n": 25,
+          "exact_total": 114790,
+          "fit": 7,
+          "shorter": 0,
+          "saving": [
+            27.2028249,
+            25.4868709,
+            28.8097561
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7914439,
+          -2.6625059,
+          -0.9839639
+        ],
+        "prefill": [
+          2.6422222,
+          2.3355556,
+          2.9511667
+        ],
+        "removed": [
+          -0.15,
+          -0.1922222,
+          -0.1088889
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 184,
+          "inputs": 288,
+          "lossy": 184,
+          "removed_leading_space": 184,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 334,
+          "inputs": 5000,
+          "lossy": 334,
+          "removed_leading_space": 334,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 7640,
+        "changed": 405,
+        "rolled_back_ids": 5500,
+        "max_rollback": 24,
+        "p95": 20,
+        "prefix_ids": 2140,
+        "prefill": 5553
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 4714,
+        "changed": 321,
+        "rolled_back_ids": 332,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 4382,
+        "prefill": 10951
+      },
+      "edits": {
+        "standard": 7640,
+        "variant": 7693,
+        "prefix_ids": 2140,
+        "words_changed": 19,
+        "rollback_bytes": 474,
+        "id_edits": 1309,
+        "old_context_changed": 64,
+        "old_edit_overlap": 953,
+        "flips": 43
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 59138,
+        "changed": 479,
+        "rolled_back_ids": 515,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 58623,
+        "prefill": 29941
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 53230,
+        "changed": 479,
+        "rolled_back_ids": 515,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 52715,
+        "prefill": 27926
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 5957,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 5957,
+          "prefill": 5796
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5352,
+          "changed": 479,
+          "rolled_back_ids": 515,
+          "max_rollback": 3,
+          "p95": 2,
+          "prefix_ids": 4837,
+          "prefill": 6136
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 15354,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 15354,
+          "prefill": 5629
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 17192,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 17192,
+          "prefill": 6208
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 15283,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 15283,
+          "prefill": 6172
+        }
+      }
+    },
+    "eurollm-9b": {
+      "label": "EuroLLM 9B",
+      "prompts": {
+        "256": {
+          "total": 24438,
+          "mean": 339.41667,
+          "exact_n": 26,
+          "exact_total": 8378,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            35.8744578,
+            33.3234728,
+            38.2241584
+          ]
+        },
+        "1024": {
+          "total": 97824,
+          "mean": 1358.66667,
+          "exact_n": 22,
+          "exact_total": 27925,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            35.8531649,
+            33.3765373,
+            38.1104356
+          ]
+        },
+        "2048": {
+          "total": 196038,
+          "mean": 2722.75,
+          "exact_n": 31,
+          "exact_total": 82360,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            35.8262174,
+            33.4724246,
+            38.0008033
+          ]
+        },
+        "3968": {
+          "total": 382204,
+          "mean": 5308.38889,
+          "exact_n": 25,
+          "exact_total": 130913,
+          "fit": 1,
+          "shorter": 0,
+          "saving": [
+            36.5132233,
+            34.431067,
+            38.4637024
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          4.1511111,
+          3.8022222,
+          4.5133333
+        ],
+        "removed": [
+          -0.1733333,
+          -0.2177778,
+          -0.1311111
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 8587,
+        "changed": 405,
+        "rolled_back_ids": 6325,
+        "max_rollback": 30,
+        "p95": 23,
+        "prefix_ids": 2262,
+        "prefill": 6232
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 4948,
+        "changed": 299,
+        "rolled_back_ids": 311,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 4637,
+        "prefill": 12444
+      },
+      "edits": {
+        "standard": 8587,
+        "variant": 8494,
+        "prefix_ids": 2262,
+        "words_changed": 20,
+        "rollback_bytes": 451,
+        "id_edits": 1402,
+        "old_context_changed": 91,
+        "old_edit_overlap": 1078,
+        "flips": 53
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 65260,
+        "changed": 464,
+        "rolled_back_ids": 502,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 64758,
+        "prefill": 32948
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 58482,
+        "changed": 464,
+        "rolled_back_ids": 502,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 57980,
+        "prefill": 30724
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6396,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6396,
+          "prefill": 6452
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5705,
+          "changed": 464,
+          "rolled_back_ids": 502,
+          "max_rollback": 3,
+          "p95": 2,
+          "prefix_ids": 5203,
+          "prefill": 6756
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 16837,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16837,
+          "prefill": 6112
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 19135,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 19135,
+          "prefill": 6654
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 17187,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 17187,
+          "prefill": 6974
+        }
+      }
+    },
+    "llama-3-8b": {
+      "label": "Llama 3 8B",
+      "prompts": {
+        "256": {
+          "total": 27084,
+          "mean": 376.16667,
+          "exact_n": 26,
+          "exact_total": 8967,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            42.1392704,
+            39.1291463,
+            44.891796
+          ]
+        },
+        "1024": {
+          "total": 108746,
+          "mean": 1510.36111,
+          "exact_n": 22,
+          "exact_total": 29545,
+          "fit": 72,
+          "shorter": 2,
+          "saving": [
+            42.2958086,
+            39.3576476,
+            44.9625472
+          ]
+        },
+        "2048": {
+          "total": 218316,
+          "mean": 3032.16667,
+          "exact_n": 31,
+          "exact_total": 90230,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            42.3748145,
+            39.4579344,
+            44.9629778
+          ]
+        },
+        "3968": {
+          "total": 428618,
+          "mean": 5953.02778,
+          "exact_n": 25,
+          "exact_total": 142669,
+          "fit": 3,
+          "shorter": 1,
+          "saving": [
+            43.3880518,
+            40.8008093,
+            45.7291566
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7914439,
+          -2.6625059,
+          -0.9839639
+        ],
+        "prefill": [
+          5.5111111,
+          5.0266667,
+          6.0244444
+        ],
+        "removed": [
+          -0.1833333,
+          -0.2233333,
+          -0.1477778
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 9915,
+        "changed": 405,
+        "rolled_back_ids": 7231,
+        "max_rollback": 32,
+        "p95": 27,
+        "prefix_ids": 2684,
+        "prefill": 6844
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 5800,
+        "changed": 287,
+        "rolled_back_ids": 302,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 5498,
+        "prefill": 13945
+      },
+      "edits": {
+        "standard": 9915,
+        "variant": 9528,
+        "prefix_ids": 2684,
+        "words_changed": 19,
+        "rollback_bytes": 389,
+        "id_edits": 1502,
+        "old_context_changed": 154,
+        "old_edit_overlap": 1234,
+        "flips": 80
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 70338,
+        "changed": 418,
+        "rolled_back_ids": 455,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 69883,
+        "prefill": 35945
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 63248,
+        "changed": 418,
+        "rolled_back_ids": 455,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 62793,
+        "prefill": 33528
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6957,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6957,
+          "prefill": 7097
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 6147,
+          "changed": 418,
+          "rolled_back_ids": 455,
+          "max_rollback": 2,
+          "p95": 2,
+          "prefix_ids": 5692,
+          "prefill": 7414
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 18379,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 18379,
+          "prefill": 7013
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 20506,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 20506,
+          "prefill": 7172
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 18349,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 18349,
+          "prefill": 7249
+        }
+      }
+    },
+    "qwen3-152k": {
+      "label": "Qwen 3 8B",
+      "prompts": {
+        "256": {
+          "total": 27685,
+          "mean": 384.51389,
+          "exact_n": 26,
+          "exact_total": 9276,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            43.3953404,
+            40.5627133,
+            45.9595689
+          ]
+        },
+        "1024": {
+          "total": 111088,
+          "mean": 1542.88889,
+          "exact_n": 22,
+          "exact_total": 30447,
+          "fit": 72,
+          "shorter": 2,
+          "saving": [
+            43.5123506,
+            40.7257883,
+            46.0375956
+          ]
+        },
+        "2048": {
+          "total": 222831,
+          "mean": 3094.875,
+          "exact_n": 31,
+          "exact_total": 92108,
+          "fit": 72,
+          "shorter": 1,
+          "saving": [
+            43.5424156,
+            40.8243385,
+            45.9751188
+          ]
+        },
+        "3968": {
+          "total": 436775,
+          "mean": 6066.31944,
+          "exact_n": 25,
+          "exact_total": 146995,
+          "fit": 2,
+          "shorter": 0,
+          "saving": [
+            44.4453094,
+            42.0060198,
+            46.6449586
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7914439,
+          -2.6625059,
+          -0.9839639
+        ],
+        "prefill": [
+          6.0466667,
+          5.5621667,
+          6.5578333
+        ],
+        "removed": [
+          -0.2055556,
+          -0.2477778,
+          -0.1655556
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 10176,
+        "changed": 405,
+        "rolled_back_ids": 7451,
+        "max_rollback": 33,
+        "p95": 27,
+        "prefix_ids": 2725,
+        "prefill": 7085
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 5844,
+        "changed": 267,
+        "rolled_back_ids": 282,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 5562,
+        "prefill": 14424
+      },
+      "edits": {
+        "standard": 10176,
+        "variant": 9810,
+        "prefix_ids": 2725,
+        "words_changed": 19,
+        "rollback_bytes": 365,
+        "id_edits": 1487,
+        "old_context_changed": 123,
+        "old_edit_overlap": 1237,
+        "flips": 67
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 73159,
+        "changed": 417,
+        "rolled_back_ids": 455,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 72704,
+        "prefill": 37252
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 65757,
+        "changed": 417,
+        "rolled_back_ids": 455,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 65302,
+        "prefill": 34748
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 7220,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 7220,
+          "prefill": 7323
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 6366,
+          "changed": 417,
+          "rolled_back_ids": 455,
+          "max_rollback": 2,
+          "p95": 2,
+          "prefix_ids": 5911,
+          "prefill": 7621
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 19100,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 19100,
+          "prefill": 7321
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 21356,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 21356,
+          "prefill": 7408
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 19117,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 19117,
+          "prefill": 7579
+        }
+      }
+    },
+    "gemma4": {
+      "label": "Gemma 4 31B IT",
+      "prompts": {
+        "256": {
+          "total": 24238,
+          "mean": 336.63889,
+          "exact_n": 26,
+          "exact_total": 8213,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            35.3453255,
+            32.5200824,
+            37.959698
+          ]
+        },
+        "1024": {
+          "total": 97289,
+          "mean": 1351.23611,
+          "exact_n": 22,
+          "exact_total": 27477,
+          "fit": 72,
+          "shorter": 5,
+          "saving": [
+            35.5004163,
+            32.7430487,
+            38.0242561
+          ]
+        },
+        "2048": {
+          "total": 195168,
+          "mean": 2710.66667,
+          "exact_n": 31,
+          "exact_total": 81503,
+          "fit": 72,
+          "shorter": 4,
+          "saving": [
+            35.54015,
+            32.8979581,
+            37.9540586
+          ]
+        },
+        "3968": {
+          "total": 381463,
+          "mean": 5298.09722,
+          "exact_n": 25,
+          "exact_total": 129476,
+          "fit": 5,
+          "shorter": 3,
+          "saving": [
+            36.3898989,
+            33.9868399,
+            38.5934264
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          4.1422222,
+          3.7621667,
+          4.5311111
+        ],
+        "removed": [
+          -0.1422222,
+          -0.1822222,
+          -0.1033333
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 8759,
+        "changed": 405,
+        "rolled_back_ids": 6465,
+        "max_rollback": 31,
+        "p95": 23,
+        "prefix_ids": 2294,
+        "prefill": 6228
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 5046,
+        "changed": 316,
+        "rolled_back_ids": 339,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 4707,
+        "prefill": 12574
+      },
+      "edits": {
+        "standard": 8759,
+        "variant": 8522,
+        "prefix_ids": 2294,
+        "words_changed": 20,
+        "rollback_bytes": 477,
+        "id_edits": 1375,
+        "old_context_changed": 114,
+        "old_edit_overlap": 1105,
+        "flips": 68
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 65152,
+        "changed": 461,
+        "rolled_back_ids": 491,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 64661,
+        "prefill": 32986
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 58586,
+        "changed": 461,
+        "rolled_back_ids": 491,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 58095,
+        "prefill": 30780
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6443,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6443,
+          "prefill": 6492
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5758,
+          "changed": 461,
+          "rolled_back_ids": 491,
+          "max_rollback": 2,
+          "p95": 2,
+          "prefix_ids": 5267,
+          "prefill": 6793
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 16946,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16946,
+          "prefill": 6276
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 18948,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 18948,
+          "prefill": 6603
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 17057,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 17057,
+          "prefill": 6822
+        }
+      }
+    },
+    "mistral-tekken-131k": {
+      "label": "Mistral Nemo · Tekken",
+      "prompts": {
+        "256": {
+          "total": 24676,
+          "mean": 342.72222,
+          "exact_n": 26,
+          "exact_total": 8391,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            36.4929486,
+            33.7649996,
+            39.03656
+          ]
+        },
+        "1024": {
+          "total": 99126,
+          "mean": 1376.75,
+          "exact_n": 22,
+          "exact_total": 27721,
+          "fit": 72,
+          "shorter": 2,
+          "saving": [
+            36.6957206,
+            34.0406565,
+            39.1272026
+          ]
+        },
+        "2048": {
+          "total": 198921,
+          "mean": 2762.79167,
+          "exact_n": 31,
+          "exact_total": 83367,
+          "fit": 72,
+          "shorter": 2,
+          "saving": [
+            36.7563002,
+            34.1773117,
+            39.1079172
+          ]
+        },
+        "3968": {
+          "total": 389208,
+          "mean": 5405.66667,
+          "exact_n": 25,
+          "exact_total": 131956,
+          "fit": 3,
+          "shorter": 0,
+          "saving": [
+            37.6557008,
+            35.3596899,
+            39.7701303
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          4.8333333,
+          4.4711111,
+          5.2089444
+        ],
+        "removed": [
+          -0.1866667,
+          -0.2344444,
+          -0.1411111
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 9303,
+        "changed": 405,
+        "rolled_back_ids": 6788,
+        "max_rollback": 30,
+        "p95": 24,
+        "prefix_ids": 2515,
+        "prefill": 6539
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 5436,
+        "changed": 281,
+        "rolled_back_ids": 299,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 5137,
+        "prefill": 13220
+      },
+      "edits": {
+        "standard": 9303,
+        "variant": 9054,
+        "prefix_ids": 2515,
+        "words_changed": 20,
+        "rollback_bytes": 414,
+        "id_edits": 1405,
+        "old_context_changed": 83,
+        "old_edit_overlap": 1176,
+        "flips": 75
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 65812,
+        "changed": 457,
+        "rolled_back_ids": 496,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 65316,
+        "prefill": 33313
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 59164,
+        "changed": 457,
+        "rolled_back_ids": 496,
+        "max_rollback": 3,
+        "p95": 1,
+        "prefix_ids": 58668,
+        "prefill": 31058
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6625,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6625,
+          "prefill": 6516
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5914,
+          "changed": 457,
+          "rolled_back_ids": 496,
+          "max_rollback": 3,
+          "p95": 2,
+          "prefix_ids": 5418,
+          "prefill": 6830
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 17186,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 17186,
+          "prefill": 6425
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 19155,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 19155,
+          "prefill": 6687
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 16932,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16932,
+          "prefill": 6855
+        }
+      }
+    },
+    "deepseek": {
+      "label": "DeepSeek V4.1 Flash",
+      "prompts": {
+        "256": {
+          "total": 26662,
+          "mean": 370.30556,
+          "exact_n": 26,
+          "exact_total": 8781,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            41.2234641,
+            37.9903048,
+            44.1362157
+          ]
+        },
+        "1024": {
+          "total": 107166,
+          "mean": 1488.41667,
+          "exact_n": 22,
+          "exact_total": 29067,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            41.4450479,
+            38.3633116,
+            44.2358667
+          ]
+        },
+        "2048": {
+          "total": 215138,
+          "mean": 2988.02778,
+          "exact_n": 31,
+          "exact_total": 88492,
+          "fit": 72,
+          "shorter": 6,
+          "saving": [
+            41.5235802,
+            38.4851124,
+            44.2449499
+          ]
+        },
+        "3968": {
+          "total": 422247,
+          "mean": 5864.54167,
+          "exact_n": 25,
+          "exact_total": 140471,
+          "fit": 6,
+          "shorter": 4,
+          "saving": [
+            42.5338724,
+            39.765753,
+            45.015428
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7914439,
+          -2.6625059,
+          -0.9839639
+        ],
+        "prefill": [
+          5.5133333,
+          5.0243889,
+          6.0289444
+        ],
+        "removed": [
+          -0.1566667,
+          -0.2011111,
+          -0.1155556
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 9849,
+        "changed": 405,
+        "rolled_back_ids": 7210,
+        "max_rollback": 34,
+        "p95": 27,
+        "prefix_ids": 2639,
+        "prefill": 6845
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 5758,
+        "changed": 305,
+        "rolled_back_ids": 326,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 5432,
+        "prefill": 13901
+      },
+      "edits": {
+        "standard": 9849,
+        "variant": 9484,
+        "prefix_ids": 2639,
+        "words_changed": 19,
+        "rollback_bytes": 483,
+        "id_edits": 1517,
+        "old_context_changed": 170,
+        "old_edit_overlap": 1233,
+        "flips": 92
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 68674,
+        "changed": 423,
+        "rolled_back_ids": 460,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 68214,
+        "prefill": 35070
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 61729,
+        "changed": 423,
+        "rolled_back_ids": 460,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 61269,
+        "prefill": 32693
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6740,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6740,
+          "prefill": 6920
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5969,
+          "changed": 423,
+          "rolled_back_ids": 460,
+          "max_rollback": 2,
+          "p95": 2,
+          "prefix_ids": 5509,
+          "prefill": 7239
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 17947,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 17947,
+          "prefill": 6796
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 20157,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 20157,
+          "prefill": 7045
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 17861,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 17861,
+          "prefill": 7070
+        }
+      }
+    },
+    "o200k": {
+      "label": "OpenAI o200k_base",
+      "prompts": {
+        "256": {
+          "total": 23751,
+          "mean": 329.875,
+          "exact_n": 26,
+          "exact_total": 8016,
+          "fit": 72,
+          "shorter": 4,
+          "saving": [
+            34.0196202,
+            30.9655645,
+            36.8239327
+          ]
+        },
+        "1024": {
+          "total": 95491,
+          "mean": 1326.26389,
+          "exact_n": 22,
+          "exact_total": 26396,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            34.2859537,
+            31.3766365,
+            36.9640344
+          ]
+        },
+        "2048": {
+          "total": 192037,
+          "mean": 2667.18056,
+          "exact_n": 31,
+          "exact_total": 80119,
+          "fit": 72,
+          "shorter": 3,
+          "saving": [
+            34.489187,
+            31.6536567,
+            37.0582106
+          ]
+        },
+        "3968": {
+          "total": 376268,
+          "mean": 5225.94444,
+          "exact_n": 25,
+          "exact_total": 125667,
+          "fit": 6,
+          "shorter": 1,
+          "saving": [
+            35.5116566,
+            32.9864139,
+            37.8171003
+          ]
+        }
+      },
+      "paired": {
+        "words_pp": [
+          -1.7647059,
+          -2.6455264,
+          -0.9544436
+        ],
+        "prefill": [
+          3.9888889,
+          3.6066667,
+          4.3977778
+        ],
+        "removed": [
+          -0.1344444,
+          -0.1788889,
+          -0.0944444
+        ]
+      },
+      "audit": {
+        "prompts": {
+          "changed": 0,
+          "inputs": 288,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "public": {
+          "changed": 0,
+          "inputs": 5000,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        },
+        "synthetic": {
+          "changed": 0,
+          "inputs": 1350,
+          "lossy": 0,
+          "removed_leading_space": 0,
+          "unknown": 0
+        }
+      },
+      "rewrites": {
+        "n": 450,
+        "previous_ids": 8723,
+        "changed": 405,
+        "rolled_back_ids": 6446,
+        "max_rollback": 27,
+        "p95": 24,
+        "prefix_ids": 2277,
+        "prefill": 6159
+      },
+      "branches": {
+        "n": 900,
+        "previous_ids": 5034,
+        "changed": 329,
+        "rolled_back_ids": 346,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 4688,
+        "prefill": 12471
+      },
+      "edits": {
+        "standard": 8723,
+        "variant": 8436,
+        "prefix_ids": 2277,
+        "words_changed": 20,
+        "rollback_bytes": 494,
+        "id_edits": 1341,
+        "old_context_changed": 124,
+        "old_edit_overlap": 1112,
+        "flips": 58
+      },
+      "public": {
+        "n": 2500,
+        "previous_ids": 63027,
+        "changed": 447,
+        "rolled_back_ids": 482,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 62545,
+        "prefill": 32122
+      },
+      "exact_public": {
+        "n": 2333,
+        "previous_ids": 56729,
+        "changed": 447,
+        "rolled_back_ids": 482,
+        "max_rollback": 2,
+        "p95": 1,
+        "prefix_ids": 56247,
+        "prefill": 29968
+      },
+      "groups": {
+        "word": {
+          "n": 500,
+          "previous_ids": 6306,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 6306,
+          "prefill": 6350
+        },
+        "inside": {
+          "n": 500,
+          "previous_ids": 5657,
+          "changed": 447,
+          "rolled_back_ids": 482,
+          "max_rollback": 2,
+          "p95": 2,
+          "prefix_ids": 5175,
+          "prefill": 6648
+        },
+        "sentence": {
+          "n": 500,
+          "previous_ids": 16525,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16525,
+          "prefill": 6177
+        },
+        "colon": {
+          "n": 500,
+          "previous_ids": 18257,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 18257,
+          "prefill": 6476
+        },
+        "newline": {
+          "n": 500,
+          "previous_ids": 16282,
+          "changed": 0,
+          "rolled_back_ids": 0,
+          "max_rollback": 0,
+          "p95": 0,
+          "prefix_ids": 16282,
+          "prefill": 6471
+        }
+      }
+    }
+  },
+  "words": 3740,
+  "gaps": 21864,
+  "equal": 45,
+  "empty": 97,
+  "prompt_bytes": [
+    82084,
+    332049,
+    664606,
+    1302234
+  ]
+}

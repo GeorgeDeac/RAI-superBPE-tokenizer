@@ -8,6 +8,8 @@ Each row covers 450 synthetic pairs with the same intended answer. Total counts 
 
 ![Compression and stability frontier for all 14 SuperBPE configurations](frontier.svg)
 
+[Compare all 67 tokenizers on both measures](../leaderboards/rewrites.md) · [See the wider frontier](../leaderboards/rewrites-frontier.svg)
+
 A tokenizer is on the frontier when no other tested tokenizer has both a lower or equal total and a lower or equal absolute change, with at least one strict improvement. The percentage is the share of 5,000 resamples in which the tokenizer qualifies among all 23. Ties stay together. This frequency describes stability under template resampling. Deployment traffic may have a different mix.
 
 | Tokenizer | Total | Shorter | Same | Longer | Net | Absolute | P95 | Frontier | In draws |

@@ -118,6 +118,11 @@ def render_assets(dest):
         "romanian-pairs": "romanian-pairs/overhead",
         "romanian-savings": "romanian-pairs/savings",
         "rewrite-sensitivity": "sensitivity/paired",
+        **{"compare-" + key: "leaderboards/" + key for key in (
+            "rewrites", "rewrites-frontier", "noise", "noise-curves", "noise-fallback",
+            "domains", "domains-languages", "rai108", "numbers", "technical",
+            "context", "context-cache", "throughput"
+        )},
         "domain-bpb": "domain/bpb",
         "g4-answers": "g4/answers",
     }.items():

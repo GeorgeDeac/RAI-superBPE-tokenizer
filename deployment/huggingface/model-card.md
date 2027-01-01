@@ -287,6 +287,23 @@ G2 helped guide the coverage rules. We verified the same [56 results](https://gi
 
 [Rule selection](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md#rebuild-the-byte-coverage-profiles) · [Paired intervals](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/coverage/g2.md#paired-comparisons) · [Spelling tests](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/efficiency/comparisons.md#spelling)
 
+<details>
+<summary>🌍 &nbsp;<strong>Compare compression and fallback across domains and scripts</strong> &nbsp;<kbd>28 tokenizers · 204 FLORES subsets</kbd></summary>
+
+On 2,250 held-out documents, SuperBPE B Unicode used the second fewest tokens across Romanian web text, English, code and math. Llama 3 8B used the fewest tokens on code. Romanian web text supplied 63.1% of the input bytes.
+
+![Compression and fallback across four domains](./assets/compare-domains.png)
+
+Across tokenizers we flag IDs that decode in isolation to a replacement character. For SuperBPE B Unicode this counts 184 intact replacement characters in math, giving 0.380% compared with 0.3684% using exact byte boundaries.
+
+Of the 15 tokenizers evaluated across 204 FLORES-200 language and script subsets, SuperBPE B Unicode used the fewest tokens on Romanian and English. Gemma 4 31B IT used the fewest across all subsets combined.
+
+![Token counts and partial UTF-8 rates by script group](./assets/compare-domains-languages.png)
+
+[Full tables, reconstruction checks and per-subset counts](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/domains.md)
+
+</details>
+
 ## Informal Romanian and spelling
 
 The [Romanian pairs study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/romanian-pairs/README.md) includes 26 published pairs and 631 synthetic pairs awaiting independent review. On 450 synthetic rewrites intended to preserve the answer, SuperBPE B Unicode saved **12.33%** against RAI BPE 96k on standard wording and **10.82%** on variants. Across both, it used **11.57% fewer tokens** (95% interval 10.12–13.02%).
@@ -303,6 +320,55 @@ The average net increase was 0.34 tokens for SuperBPE B Unicode and 0.14 for RAI
 The intervals resample 90 template families. Neither difference passed the adjusted 5% threshold across 40 signed-rank tests. [Statistical analysis](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/sensitivity/README.md) · [Overhead by topic](./assets/romanian-pairs.png) · [Which merges survive](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/sensitivity/merges.md)
 
 Romanian normalization gave identical token IDs for all 45 pairs with modern and legacy diacritics. Literal mode kept the source spelling and used 699 tokens for modern forms and 1,048 for legacy forms. [Compare all tokenizers](./assets/romanian-savings.png) · [Data and review](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/data/romanian_pairs/README.md)
+
+**How does the default compare across 67 tokenizers?** SuperBPE B Unicode tied for the smallest mean absolute change at 0.771 tokens per pair. Dividing the sum of absolute changes by its shorter starting prompts gives 6.05%, placing it 29th by that measure.
+
+<details>
+<summary>🏆 &nbsp;<strong>Compare sensitivity to Romanian rewrites</strong> &nbsp;<kbd>67 tokenizers</kbd></summary>
+
+| Absolute rank | Tokenizer | Both versions, tokens | Absolute change per pair | Relative change |
+|---:|---|---:|---:|---:|
+| 1 | SuperBPE B Unicode | 11,633 | 0.771 | 6.05% |
+| 18 | SuperBPE A · 70% Romanian · digits + hyphens | 11,241 | 0.824 | 6.71% |
+| 18 | RAI BPE 96k | 13,155 | 0.824 | 5.67% |
+| 43 | OpenAI o200k_base | 17,159 | 1.087 | 5.61% |
+| 62 | Neurograf 80k | 12,901 | 1.700 | 12.29% |
+
+![Absolute and relative token changes with a second view excluding legacy spelling](./assets/compare-rewrites.png)
+
+The 45 legacy-spelling controls account for 397 of Neurograf’s 765 tokens of movement and zero for SuperBPE B Unicode. After removing them, the two averages are 0.909 and 0.857. The frontier below compares compression with stability. Lab Unigram failed normalized decoding on 60 variants and is excluded from the frontier.
+
+![Compression versus absolute change on all 450 pairs](./assets/compare-rewrites-frontier.png)
+
+[Full rankings, paired intervals and 405-pair analysis](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/rewrites.md)
+
+</details>
+
+<details>
+<summary>🧪 &nbsp;<strong>Compare five controlled edits at five intensities</strong> &nbsp;<kbd>28 tokenizers</kbd></summary>
+
+Across 7,200 edited passages, SuperBPE B Unicode used the fewest tokens (1,426,312). DeepSeek V4.1 Flash had the smallest percentage increase from clean text (10.27%) and used 2,116,769 tokens. The starting lengths explain how these rankings can differ.
+
+![Net growth as more sites are edited](./assets/compare-noise-curves.png)
+
+![Area under each increase curve alongside total edited token counts](./assets/compare-noise.png)
+
+[UTF-8 fallback by dose](./assets/compare-noise-fallback.png) · [Methods and paired estimates](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/noise.md)
+
+</details>
+
+<details>
+<summary>🔢 &nbsp;<strong>Compare prompts without diacritics and three-digit numbers</strong> &nbsp;<kbd>67 tokenizers</kbd></summary>
+
+After stripping diacritics from 108 Romanian prompts, SuperBPE B Unicode tied for fourth by token count. Its length rose from 3,340 to 3,398 tokens. Separately, it was one of 15 tokenizers to encode every isolated string from `000` through `999` in a single token.
+
+![RAI108 length with and without diacritics](./assets/compare-rai108.png)
+
+![Coverage of isolated triples and total IDs](./assets/compare-numbers.png)
+
+[RAI108 results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/rai108.md) · [Digit grouping results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/numbers.md)
+
+</details>
 
 ## Romanian and English on the same content
 
@@ -344,6 +410,17 @@ On the longest prompts from 72 documents, SuperBPE B Unicode took **15.07% fewer
 
 ![Prompt lengths with SuperBPE B Unicode and released RAI BPE](./assets/prompt-savings.png)
 
+<details>
+<summary>📏 &nbsp;<strong>Compare all four prompt lengths</strong> &nbsp;<kbd>28 tokenizers</kbd></summary>
+
+At the longest setting, all 72 prompts fit in 4,096 tokens with SuperBPE B Unicode, compared with 53 for Neurograf 80k. The budget reserves no space for an answer.
+
+![Mean prompt length and paired savings at the longest setting](./assets/compare-context.png)
+
+[All lengths, intervals and decoding checks](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/context.md)
+
+</details>
+
 ![Rai-150M generation at four prompt lengths using its own tokenizer](./assets/rai-context.png)
 
 The [Rai-150M study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) scored the same continuations at four prompt lengths. Prediction improved with more context. The next experiment measures answer accuracy after adapting the vocabulary.
@@ -366,6 +443,15 @@ Seven extra terms shortened technical examples but increased prediction loss in 
 
 ![Technical and general bits per byte after adding seven maintenance terms](./assets/domain-bpb.png)
 
+<details>
+<summary>🛠️ &nbsp;<strong>Compare technical Romanian</strong> &nbsp;<kbd>67 tokenizers</kbd></summary>
+
+The same 40 sentences took 474 tokens with SuperBPE B Unicode, 490 with Neurograf 80k and 506 with released RAI BPE 96k. The [full table](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/technical.md) separates fitted vocabulary extensions from unmodified tokenizers.
+
+![Token counts for three groups of technical sentences](./assets/compare-technical.png)
+
+</details>
+
 ## Alignment and performance
 
 Use `tok.encode_batch_fast(texts)` for IDs alone or `tok(texts, return_offsets_mapping=True)` for offsets. Word and character lookups build an alignment object on first access to each row. A token can span several words, so use character spans for annotations based on external word boundaries.
@@ -377,9 +463,29 @@ In a [90-document Romanian benchmark](https://github.com/GeorgeDeac/RAI-superBPE
 | Encode | 6.11 MB/s | 4.73 MB/s |
 | Decode | 16.85 MB/s | 38.32 MB/s |
 
+<details>
+<summary>⚡ &nbsp;<strong>Compare batch encoding and decoding speeds</strong> &nbsp;<kbd>58 tokenizers</kbd></summary>
+
+SuperBPE B Unicode ranked fifth for decoding and 56th for encoding on this CPU workload. The [full timing table](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/throughput.md) includes the backend and decoding checks.
+
+![CPU throughput on the same 90 Romanian documents](./assets/compare-throughput.png)
+
+</details>
+
 The [portable Transformers fast adapter](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/coverage/README.md#runtime-and-integration) encoded IDs at **4.75 MB/s** for SuperBPE B, **4.84 MB/s** for SuperBPE B Reuse and **4.96 MB/s** for SuperBPE B Unicode. Timings depend on the backend, hardware and input.
 
 **Streaming** can reuse an existing prompt even when the last tokens change. With Cython, appending 80 characters to each of 512 prompts of 4,096 characters took **33 ms** per batch versus **222 ms** for a full pass. SuperBPE B Unicode reused **99.86%** of existing IDs and every result matched a fresh encoding. [Streaming API](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/runtime.md#exact-appends) · [Measured times](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/coverage/streaming.json)
+
+<details>
+<summary>↪️ &nbsp;<strong>Compare prefix reuse across tokenizers</strong> &nbsp;<kbd>28 tokenizers</kbd></summary>
+
+On a different set of 2,500 shorter appends, 21.84% required replacing earlier IDs with SuperBPE B Unicode, compared with 19.16% for RAI BPE 96k. The average new tokens needed after prefix reuse were 9.41 and 10.86 respectively. These are counts only.
+
+![Rollback and prompt processing after appends and rewrites](./assets/compare-context-cache.png)
+
+[Method and full tables](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/context.md#prefix-reuse-on-public-text) · [All comparisons](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/README.md)
+
+</details>
 
 Keep the entire `save_pretrained()` directory. The two stages use a Python bridge. Transformers needs either the local RAI package or the reviewed code in this repository. A single stock `tokenizer.json` changes the trained IDs.
 

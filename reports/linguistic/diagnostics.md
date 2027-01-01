@@ -86,6 +86,10 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | BPE 96k · 70% Romanian · digits | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.93% | 4 |
 | BPE 96k · 70% Romanian · hyphens | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.98% | 4 |
 
+[Compare prefix reuse and rollback across 28 tokenizers](../leaderboards/context.md)
+
 ## Literal controls and numbers
 
 Every model encoded all 128 control strings as content and decoded 1,000 numeric templates exactly. SuperBPE also preserved the digit groups produced by each stage-one model. These checks test tokenization only. The tokenizer never has to predict or calculate a result.
+
+[Compare three-digit grouping across 67 tokenizers](../leaderboards/numbers.md)

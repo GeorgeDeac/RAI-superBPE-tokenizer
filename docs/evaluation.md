@@ -24,6 +24,10 @@ For a new tokenizer from [training](training.md), run the following. New fits sh
 python -m benchmarks.public --path out/super --output out/my-fit.json
 ```
 
+## Comparing tokenizers by task
+
+The [leaderboard guide](../reports/leaderboards/README.md) lists which tokenizers share a workload, where the original RAI observations are verified and how to rerun each comparison. The [67-tokenizer sensitivity ranking](../reports/leaderboards/rewrites.md) reports paired family intervals and a second ranking without the 45 legacy-spelling controls. The wider ranks are descriptive. The original significance tests retain their predefined comparisons.
+
 ## Replaying the 67 bilingual configurations
 
 The [parallel guide](parallel.md) covers FLORES-200, WMT16, the document spacing control and the matched vocabulary experiment. The [Romanian leaderboard](../README.md#romanian-leaderboard) ranks all 67 configurations by the original token totals in the [spacing study](../reports/parallel/README.md#repeated-spaces-in-romanian-documents). The report generator checks 58 totals against the public benchmark and uses the same word count across all 67. The statistics command above rebuilds the estimates using archived lengths. Re-encoding translations requires external corpora. The nine extra references have no entries in the 58-row speed and syntax comparisons.

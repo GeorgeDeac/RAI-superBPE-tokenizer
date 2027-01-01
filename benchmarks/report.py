@@ -126,6 +126,7 @@ def extended(rows, models):
                         p["shorter"], p["same"], p["longer"]]
                        for k, p in ((n, v["default_vs_row"]) for n, v in rows.items())]),
                 "## CPU throughput",
+                "[View both speed rankings with the CPU chart](leaderboards/throughput.md)",
                 (f"Decimal MB/s of original UTF-8 input. The mixed batch contains {sum(speed['documents'].values())} "
                  f"documents ({speed['source_bytes']:,} bytes). Each configuration used a fresh tokenizer, a warm-up "
                  f"and {speed['repeats']} repetitions in each direction with {speed['workers']} Rayon workers. "

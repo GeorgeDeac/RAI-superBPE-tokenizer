@@ -219,6 +219,7 @@ def diagnostics(data):
     yield table(["Tokenizer", "Word", "Inside", "Sentence", "Colon", "Newline", "Prefix reuse", "Max"], (
         prefix_row(n, r) for n, r in sorted(models.items())
     ))
+    yield "[Compare prefix reuse and rollback across 28 tokenizers](../leaderboards/context.md)"
     yield "## Literal controls and numbers"
     yield (
         f"Every model encoded all {first['literal_controls']} control strings as content and decoded "
@@ -226,6 +227,7 @@ def diagnostics(data):
         "groups produced by each stage-one model. These checks test tokenization only. "
         "The tokenizer never has to predict or calculate a result."
     )
+    yield "[Compare three-digit grouping across 67 tokenizers](../leaderboards/numbers.md)"
 
 
 def gate(data):

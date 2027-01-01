@@ -123,6 +123,8 @@ Documents must fit the largest prompt plus its target. Within each domain, sort 
 
 ![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)
 
+[Compare 28 tokenizers on these prompts](../leaderboards/context.md) · [View lengths and intervals](../leaderboards/context.svg)
+
 Re-encoding the longest prompt texts with SuperBPE B Unicode took **15.07% fewer tokens** than re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width.
 
 | Tokenizer | 256 prompt | 1,024 prompt | 2,048 prompt | 3,968 prompt | Saved at 3,968 |
