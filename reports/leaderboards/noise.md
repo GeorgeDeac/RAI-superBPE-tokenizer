@@ -1,6 +1,6 @@
 # How much do Romanian text edits cost across tokenizers?
 
-**DeepSeek V4.1 Flash** had the smallest pooled increase (10.27%) and the smallest area under the degradation curve (14.39%). **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** used the fewest tokens across all edited inputs (1,388,724 versus 2,116,769 for DeepSeek V4.1 Flash). On clean text the two used 47,863 and 76,787, respectively. A larger clean denominator can make a given increase look smaller.
+**DeepSeek V4.1 Flash** had the smallest pooled increase (10.27%) and the smallest area under the degradation curve (14.39%). **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** used the fewest tokens across all edited inputs (1,388,724 versus 2,116,769 for DeepSeek V4.1 Flash). On clean text the two used 47,863 and 76,787, respectively. A larger clean denominator can make a given increase look smaller.
 
 We ran all 29 tokenizers on the same 288 clean passages and 25 edited versions of each. The experiment measures token use and text reconstruction. The artificial doses do not estimate how often these edits occur or how well a language model understands them.
 
@@ -16,7 +16,7 @@ The curves include both increases and decreases. The heatmap above keeps only in
 
 The clean column counts one pass over 288 windows. The edited column counts 7,200 windows, excluding clean. **Net growth** is `100 × (edited / (25 × clean) − 1)`. Each dose has equal weight. Added and saved count tokens separately on longer and shorter versions of each passage. Subtracting saved from added gives the net token difference. Cost rank uses edited tokens alone.
 
-Brackets show paired 95% intervals. The last column subtracts the default (SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens) on each draw, in percentage points. All ranks use point estimates before display rounding, with equal estimates sharing a rank. Small rank gaps can reflect sampling noise.
+Brackets show paired 95% intervals. The last column subtracts the default (SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens) on each draw, in percentage points. All ranks use point estimates before display rounding, with equal estimates sharing a rank. Small rank gaps can reflect sampling noise.
 
 Qwen 3 8B was only 0.01 [-0.07, 0.09] percentage points above DeepSeek V4.1 Flash in net growth. This descriptive interval includes zero. It holds the two observed leaders fixed after selection.
 
@@ -29,7 +29,7 @@ Qwen 3 8B was only 0.01 [-0.07, 0.09] percentage points above DeepSeek V4.1 Flas
 | 5 | RoGemma 2 9B · OpenLLM-Ro | 69,715 | 1,945,921 | 19 | 208,664 | 5,618 | 11.65 [11.20, 12.11] | -4.41 [-5.00, -3.82] |
 | 6 | Gemma 4 31B IT | 71,222 | 1,997,018 | 21 | 222,848 | 6,380 | 12.16 [11.67, 12.64] | -3.90 [-4.47, -3.35] |
 | 7 | Mistral Nemo · Tekken | 72,313 | 2,072,523 | 24 | 270,471 | 5,773 | 14.64 [14.10, 15.21] | -1.42 [-1.92, -0.92] |
-| 8 | SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 47,863 | 1,388,724 | 1 | 192,466 | 317 | 16.06 [15.14, 17.02] | 0.00 [0.00, 0.00] |
+| 8 | SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 47,863 | 1,388,724 | 1 | 192,466 | 317 | 16.06 [15.14, 17.02] | 0.00 [0.00, 0.00] |
 | 9 | Neurograf 80k · original | 70,732 | 2,060,700 | 23 | 292,565 | 165 | 16.54 [15.14, 18.11] | 0.48 [-0.34, 1.41] |
 | 10 | EuroLLM 9B | 71,549 | 2,124,075 | 26 | 339,633 | 4,283 | 18.75 [18.00, 19.52] | 2.69 [2.30, 3.10] |
 | 11 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 47,930 | 1,426,312 | 2 | 228,389 | 327 | 19.03 [17.98, 20.14] | 2.97 [2.83, 3.13] |
@@ -69,7 +69,7 @@ The regional rules reduced the mean increase area by 3.91 [3.72, 4.11] percentag
 | 5 | OpenAI o200k_base | 15.90 [15.34, 16.48] | 0.65 [0.62, 0.69] | -5.27 [-6.05, -4.50] |
 | 6 | Gemma 4 31B IT | 16.48 [15.85, 17.12] | 0.47 [0.44, 0.50] | -4.68 [-5.42, -3.96] |
 | 7 | Mistral Nemo · Tekken | 19.69 [18.97, 20.43] | 0.42 [0.38, 0.45] | -1.48 [-2.14, -0.83] |
-| 8 | SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 21.16 [19.96, 22.42] | 0.03 [0.02, 0.04] | 0.00 [0.00, 0.00] |
+| 8 | SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 21.16 [19.96, 22.42] | 0.03 [0.02, 0.04] | 0.00 [0.00, 0.00] |
 | 9 | Neurograf 80k · original | 21.77 [19.92, 23.87] | 0.01 [0.01, 0.02] | 0.61 [-0.47, 1.84] |
 | 10 | EuroLLM 9B | 24.99 [24.02, 26.01] | 0.31 [0.29, 0.33] | 3.82 [3.31, 4.34] |
 | 11 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 25.08 [23.67, 26.53] | 0.03 [0.02, 0.04] | 3.91 [3.72, 4.11] |
@@ -109,7 +109,7 @@ At the same 2,425 positions, the default produced 26 partial tokens out of 51,72
 | OpenAI o200k_base | 0.123 | 3.905 | 24.808 | 6.236 | 39.214 |
 | Gemma 4 31B IT | 0.230 | 0.486 | 1.842 | 0.354 | 1.081 |
 | Mistral Nemo · Tekken | 0.586 | 5.198 | 31.315 | 9.640 | 50.388 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 0.046 | 0.050 | 0.066 | 1.563 | 9.419 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 0.046 | 0.050 | 0.066 | 1.563 | 9.419 |
 | Neurograf 80k · original | 0.424 | 6.419 | 36.155 | 7.043 | 38.844 |
 | EuroLLM 9B | 0.296 | 1.585 | 8.742 | 9.415 | 42.595 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 0.096 | 0.097 | 0.094 | 8.612 | 42.902 |

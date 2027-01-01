@@ -33,7 +33,10 @@ trusted chat controls. Text is normalized to NFC and Romanian cedillas are mappe
 to comma-below letters. Pair checkpoints with their exact tokenizer and ID layout.
 
 SuperBPE B Unicode + regional keeps the 96,512 IDs of SuperBPE B Unicode
-and appends 1,280 Unicode rules and 512 regional pairs. The model needs
+and appends 1,280 Unicode rules and 512 regional pairs. The 65% Romanian share
+describes the base training mix. Only the final 512 pairs used a separate
+[six-language Wikipedia sample](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training-data.md#regional-pair-training).
+All additions run in the second stage. The model needs
 98,304 trained input and output rows, even if it already reserves that much
 space. Rebuild pretokenized data and prompt caches when changing tokenizers.
 

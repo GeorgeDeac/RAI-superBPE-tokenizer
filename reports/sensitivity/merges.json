@@ -18122,7 +18122,7 @@
       }
     },
     "quota-both-B-unicode-regional": {
-      "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+      "label": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
       "cutoff": 80000,
       "learned_rules": 16000,
       "manifest_sha256": "e1d47c11deee5c1463b19206bf8ffa22595da3f46c5e79a717ea08b1dcf8275d",

@@ -1,12 +1,13 @@
 """Check the published dataset breakdown without fetching any of the corpora."""
 import hashlib
+from collections import Counter
 from xml.etree import ElementTree
 
 import pytest
 
 from benchmarks.common import ROOT, read, sha
 from benchmarks.training_data import CONTEXT, DATASETS, chart, section, table_rows, totals, validate
-from rai_superbpe import B96, MODELS, REGIONAL, UNICODE
+from rai_superbpe import B96, MODELS, REGIONAL, UNICODE, load
 from rai_superbpe.names import COVERAGE
 from training.trace_sources import key, summarize
 
@@ -60,11 +61,44 @@ def test_regional_training_trace():
     vocab = ROOT / "reports/regional/vocab.json"
     assert regional["vocab_sha256"] == sha(vocab)
     assert regional["arm"] == "mixed"
-    rows = read(vocab)["training"][regional["arm"]]
+    spec = read(vocab)
+    rows = spec["training"][regional["arm"]]
     assert set(rows) == {"ro", "de", "hu", "uk", "bg", "sr"}
     assert tuple(sum(row[key] for row in rows.values()) for key in ("articles", "characters", "bytes")) == (
         325, 2_281_407, 2_999_999
     )
+
+    # The Unicode upgrade can cover a nominated pair. Count the pairs that
+    # actually made it into the released rules, in their original ID layout.
+    nominations = {(a, b): lang for a, b, lang, *_ in spec[regional["arm"]]}
+    added = load(REGIONAL).rules[-regional["extra"]:]
+    assert Counter(nominations[pair] for pair in added) == {
+        "ro": 87, "de": 87, "hu": 87, "bg": 86, "uk": 84, "sr": 81
+    }
+
+
+def test_vocabulary_breakdown_matches_all_three_pages():
+    rows = [
+        ("Stage 1 · BPE", 80_000, 80_000),
+        ("Stage 2 · SuperBPE", 16_000, 96_000),
+        ("Unicode coverage", 512, 96_512),
+        ("Extended Unicode coverage", 1_280, 97_792),
+        ("Regional vocabulary", 512, 98_304),
+    ]
+    blocks = []
+    for path in ("README.md", "docs/training-data.md", "deployment/huggingface/model-card.md"):
+        text = (ROOT / path).read_text(encoding="utf-8")
+        before, rest = text.split("<!-- vocabulary-components -->")
+        assert "training-mix." in before
+        block, _ = rest.split("<!-- /vocabulary-components -->")
+        blocks.append(block)
+        for line, (label, added, total) in zip(block.strip().splitlines()[2:], rows, strict=True):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            assert cells[0] == label
+            assert cells[2:] == [f"{added:,}", f"{total:,}"]
+        assert "325 articles" in block and "6 Wikipedia editions" in block
+        assert "0.52%" in text
+    assert len(set(blocks)) == 1
 
 
 def test_chart_displays_observed_shares():

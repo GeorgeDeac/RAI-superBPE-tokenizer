@@ -158,6 +158,6 @@
 <path d="M885.18 538.00 L885.18 546.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
 <circle cx="879.05" cy="542" r="4.5" fill="#3466af"/>
 <text x="1002" y="547" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">2.2889</text>
-<text x="32" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">All SuperBPE rows use digit and hyphen splitting and 65% Romanian training text unless marked 70%.</text>
+<text x="32" y="615" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">SuperBPE uses digit and hyphen splitting. The base mix is 65% Romanian unless marked 70%.</text>
 <text x="32" y="639" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">For differences between tokenizers, use the paired tests on the same documents.</text>
 </svg>

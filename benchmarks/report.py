@@ -27,6 +27,7 @@ SHORT = [A, B96, *COVERAGE, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro7
 COMPARISON = (
     f"The package loads **{display_name(DEFAULT)}** by default. "
     f"The released RAI reference is **{display_name(RELEASE)}**. "
+    "The [base mix](../docs/training-data.md) excludes the separate Wikipedia sample used for the last 512 regional merges. "
     "[Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)"
 )
 
@@ -354,7 +355,8 @@ def model_index(rows):
         f"**{display_name(DEFAULT)}** loads by default. "
         f"Use **{display_name('quota-both')}** to compare the default with its own single-stage parent.",
         ("Three extensions share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
-         "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. **SuperBPE B Unicode + regional** adds a further 1,792 for a total of 98,304. "
+         "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. **SuperBPE B Unicode + regional** adds 1,280 Unicode rules and 512 regional merges for a total of 98,304. "
+         "Its 65% Romanian label describes the base fit. The final 512 merges use a [separate Wikipedia sample](training-data.md#regional-pair-training). "
          "See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) "
          "and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-superbpe-b)."),
         table(["Tokenizer", "Stable ID", "Source"], [
@@ -410,6 +412,11 @@ def render():
         parallel_url="https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/parallel/README.md",
     )
     hub_readme = replace_section(card.read_text(encoding="utf-8"), "romanian-summary", summary)
+    components = table(["Component", "Training input", "New entries", "Running total"],
+                       training_data.vocabulary_rows(), left=2)
+    readme = replace_section(readme, "vocabulary-components", components)
+    hub_readme = replace_section(hub_readme, "vocabulary-components", components)
+    training = replace_section(training, "vocabulary-components", components)
     context = read(REPORTS / "efficiency/statistics.json")["context"]
     readme = replace_section(readme, "context-results", efficiency_report.context_table(table, context, compact=True))
     directory = REPORTS / "linguistic"

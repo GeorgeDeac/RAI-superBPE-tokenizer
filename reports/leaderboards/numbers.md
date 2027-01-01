@@ -21,7 +21,7 @@ This exhaustive probe measures a representation choice. It says nothing about ar
 | 1 | SuperBPE B · 65% Romanian · digits + hyphens | 1000 | 1,000 | 1 |
 | 1 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 1000 | 1,000 | 1 |
 | 1 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 1000 | 1,000 | 1 |
-| 1 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 1000 | 1,000 | 1 |
+| 1 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 1000 | 1,000 | 1 |
 | 1 | SuperBPE C · 65% Romanian · digits + hyphens | 1000 | 1,000 | 1 |
 | 1 | BPE 96k · 65% Romanian · digits | 1000 | 1,000 | 1 |
 | 17 | BPE 96k · 70% Romanian · digits | 999 | 1,001 | 2 |

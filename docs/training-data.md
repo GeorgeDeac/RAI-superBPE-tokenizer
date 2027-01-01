@@ -2,11 +2,25 @@
 
 [README](../README.md#training) · [Exact counts](#the-three-training-samples) · [Dataset versions](#source-datasets) · [Filtering](#from-raw-documents-to-the-training-pool) · [Holdouts](#what-was-held-out) · [Loss experiment](#what-trained-the-small-language-models) · [Verification](#verify-the-counts)
 
-**SuperBPE B Unicode + regional** uses the original SuperBPE B fit on **515,238 documents** and a [separate sample of 325 Wikipedia articles](#regional-pair-training) for its final 512 regional pairs. The chart and three tables below describe the original training mixtures. Their totals exclude those Wikipedia excerpts.
+**SuperBPE B Unicode + regional** uses the original SuperBPE B fit on **515,238 documents** and a [separate sample of 325 Wikipedia articles](#regional-pair-training) for its final 512 regional pairs. The chart and the three base sample totals exclude the Wikipedia excerpts.
 
 The original 65% sample contains 1,998,021,121 characters, including 711,780,738 from FineWeb-2 and 586,933,114 from HPLT 2.0. Those two Romanian sources supplied **65.00% of characters** and **76.08% of documents**. Python files tend to be longer, so 19,701 files account for about 10% of characters.
 
 [![Original SuperBPE B training mix by dataset and comparison of the three character budgets](../reports/figures/training-mix.svg)](../reports/figures/training-mix.svg)
+
+## How the 98,304 entries were built
+
+<!-- vocabulary-components -->
+| Component | Training input | New entries | Running total |
+| --- | --- | ---: | ---: |
+| Stage 1 · BPE | Base sample of 515,238 documents | 80,000 | 80,000 |
+| Stage 2 · SuperBPE | Pairs found in at least 100 of those documents | 16,000 | 96,000 |
+| Unicode coverage | Character inventory and counts from the first 8,192 documents | 512 | 96,512 |
+| Extended Unicode coverage | Curated characters and counts from the same subset | 1,280 | 97,792 |
+| Regional vocabulary | Excerpts from 325 articles across 6 Wikipedia editions | 512 | 98,304 |
+<!-- /vocabulary-components -->
+
+The last three rows extend the same ranked merge table. During encoding, the first stage produces BPE IDs and the second applies all 18,304 rules. The separately fitted regional pairs occupy IDs 97,792–98,303.
 
 The [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this SuperBPE B fit. SuperBPE B Reuse needs only the fitted vocabulary. SuperBPE B Unicode uses a Unicode inventory and the first 8,192 records of this sample to select 512 pairs. The [v1.4.0 default](training.md#rebuild-the-default-tokenizer) retains those pairs and adds 1,280 [Unicode rules](unicode-upgrade.md#selection-and-compatibility) before the regional pairs. The Unicode priorities also use character frequencies from that same prefix. Those records count once in the totals below.
 
@@ -78,11 +92,15 @@ The historical standard BPE 64k, 96k and 128k controls use the same ordered proc
 
 ## Regional pair training
 
-The final 512 pairs in **SuperBPE B Unicode + regional** come from a [frozen vocabulary](../reports/regional/vocab.json) fitted on excerpts from **325 articles**, totaling **2,281,407 characters** and **2,999,999 UTF-8 bytes**. The mixed sample allocates about 500,000 bytes each to Romanian, German, Hungarian, Ukrainian, Bulgarian and Serbian. A pair needs support from at least three articles in the language that nominates it. The builder rotates through the six languages, skipping duplicate or incompatible pairs.
+The final 512 pairs in **SuperBPE B Unicode + regional** come from a [frozen vocabulary](../reports/regional/vocab.json) fitted on excerpts from **325 articles**, totaling **2,281,407 characters** and **2,999,999 UTF-8 bytes**. The mixed sample allocates about 500,000 bytes each to Romanian, German, Hungarian, Ukrainian, Bulgarian and Serbian. A pair needs support from at least three articles in the language that nominates it. The fitter rotates through the six languages. The builder then skips any pairs the Unicode upgrade already covers.
+
+These 512 entries make up **0.52% of the final vocabulary**. After accounting for overlap with the Unicode upgrade, Romanian, German and Hungarian each contributed 87 pairs, Bulgarian 86, Ukrainian 84 and Serbian 81. These counts identify the Wikipedia edition that supplied each pair. A merge can apply to text in any language.
 
 The excerpts come from [Wikimedia’s November 2023 Wikipedia snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa). The [regional data guide](regional.md#data-licensing-and-exclusions) gives per-language counts, licensing, exclusions and overlap checks. It also describes the Romanian-only comparison, which supplied no pairs to the default. The [source ranges](../reports/regional/sources.json) and vocabulary hashes let you check this stage separately from the training mixes.
 
 ## Source datasets
+
+The table lists the five sources for the base fits. The [regional extension](#regional-pair-training) has its own Wikipedia snapshot and selection criteria.
 
 | Dataset and card | Selection | Content and terms |
 |---|---|---|
@@ -172,7 +190,7 @@ The [historical loss chart](../reports/experiments.md#language-model-screen) cov
 
 The [sampler](../benchmarks/proxy.py) uses seed 127 for text selection. It samples 64 documents per evaluation domain in the order shown, chooses a character offset per text and caps each window at 384 UTF-8 bytes, dropping a partial final code point. It then reads the Romanian partition in order and takes the first 4,096 distinct training windows of at least 350 bytes that differ from every clean and stripped evaluation window. The 256 updates use 16 windows each. [Training protocol](benchmarks.md#equal-byte-language-model-proxy) · [Window digests](../reports/experiment/proxy.json)
 
-**Why this matters.** The tokenizer and decoder fits drew on the same training pool. Exact full-document matching found 2,300 of the 4,096 decoder training documents in the 65% tokenizer sample and all 4,096 in the 70% sample. The 47.5% sample also contains all 4,096, although it has no row in the loss chart. This measures shared training material. It gives no evidence that evaluation passages were used for training. A broader experiment should stratify the decoder training sample by source and control overlap with tokenizer training across recipes.
+**Why this matters.** The base tokenizer and decoder fits drew on the same training pool. The separate regional Wikipedia sample supplied no decoder training windows. Exact full-document matching found 2,300 of the 4,096 decoder training documents in the 65% tokenizer sample and all 4,096 in the 70% sample. The 47.5% sample also contains all 4,096, although it has no row in the loss chart. This measures shared training material. It gives no evidence that evaluation passages were used for training. A broader experiment should stratify the decoder training sample by source and control overlap with tokenizer training across recipes.
 
 ## Other tokenizer controls
 

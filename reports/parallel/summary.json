@@ -4891,7 +4891,7 @@
             "changed": 1,
             "failures": 0
           },
-          "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+          "label": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
           "per_char_gap": -7.400502,
           "vs_parent": {
             "ro": {
@@ -11631,7 +11631,7 @@
             "changed": 0,
             "failures": 0
           },
-          "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+          "label": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
           "per_char_gap": -8.888443,
           "vs_parent": {
             "ro": {
@@ -18371,7 +18371,7 @@
             "changed": 1,
             "failures": 0
           },
-          "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+          "label": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
           "per_char_gap": -7.254923,
           "vs_parent": {
             "ro": {

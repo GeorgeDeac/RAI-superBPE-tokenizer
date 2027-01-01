@@ -14,7 +14,7 @@ python -m benchmarks.runtime project --models ro70-baseline quota-both-B-unicode
 
 The first benchmark checks encoding, decoding and incremental appends. The
 second compares **BPE 96k (released) · 70% Romanian · standard** with
-**SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**. It recounts tokens on all
+**SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens**. It recounts tokens on all
 3,126 public documents and combines them with [saved GPU timings](../reports/default/cuda.json).
 Both run without PyTorch. The optional Cython backend can be built
 with a C++ compiler, `python -m pip install -e ".[native]"` and
@@ -74,7 +74,7 @@ The first command compares the parent and the last two defaults on the bundled t
 |---|---|---|
 | BPE 96k · 65% Romanian · digits + hyphens | `quota-both` | CPU |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | `quota-both-B-unicode` | CPU and streaming |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | `quota-both-B-unicode-regional` | CPU and streaming |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | `quota-both-B-unicode-regional` | CPU and streaming |
 
 Without `--models`, full runs use the historical four BPE parents and their 12 SuperBPE variants.
 Smoke runs select the current default and its BPE parent.
@@ -163,7 +163,7 @@ python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/l
 ```
 
 The first command compares **BPE 96k · 65% Romanian · digits + hyphens**
-with **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** on the public domains.
+with **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** on the public domains.
 It repeats SuperBPE B Unicode + regional with composed embeddings. This is a new
 comparison. Use `--models quota-both quota-both-B` for the original 96k pair.
 See the [run index](model-index.md#language-model-run-keys) for the historical
@@ -221,7 +221,7 @@ python -m benchmarks.proxy_replay --matrix out/matrix --coverage out/coverage-ma
    candidate. The 95% interval describes variation across windows. It does
    not measure training-seed uncertainty. Comparisons appear when the
    corresponding reference is present. In the archived JSON, `vs_improved`
-   always uses BPE 96k with the same mix and digits + hyphens. For standard
+   always uses BPE 96k with the same base mix and digits + hyphens. For standard
    splits, use the standard BPE row to compare with the matching parent.
    `vs_released` uses the released BPE. `vs_uncomposed` uses the same
    tokenizer with random embeddings.

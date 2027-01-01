@@ -63,7 +63,7 @@ def test_report_tables_use_the_catalog():
 def test_catalog_covers_the_comparison_and_legacy_ids():
     metrics = read(ROOT / "reports/metrics.json")
     assert len(set(map(display_name, metrics))) == len(metrics) == 59
-    assert display_name(DEFAULT) == "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens"
+    assert display_name(DEFAULT) == "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens"
     assert display_name(B96) == "SuperBPE B · 65% Romanian · digits + hyphens"
     assert display_name("quota-baseline-C") == "SuperBPE C · 65% Romanian · standard"
     assert display_name("bpe-96k-ro70") == display_name(RELEASE) == display_name("ro70-baseline-BPE")

@@ -2802,7 +2802,7 @@
       }
     },
     "quota-both-B-unicode-regional": {
-      "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+      "label": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
       "prompts": {
         "256": {
           "total": 15652,

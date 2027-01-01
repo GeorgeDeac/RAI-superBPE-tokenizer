@@ -96,7 +96,7 @@ def quality(proxy):
                   "BPE and SuperBPE on the same passages. Each row has two seeds and their mean.")
     chart.label(26, 40, "Language-model loss across seeds", 26, INK, 700)
     chart.label(1014, 39, "Bits per UTF-8 byte ↓", 16, MUTED, 600, "end")
-    chart.label(26, 70, "27.7–28.3M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better",
+    chart.label(26, 70, "27.7–28.3M parameters · 1.57 MB training text · percentages describe the base tokenizer fit · lower BPB is better",
                 16, MUTED)
     chart.label(26, 99, PROFILE_SIZES, 15, PINE, 600)
     for x, color, name in [(26, BLUE, "BPE"), (118, PINE, "SuperBPE"), (256, GOLD, "SuperBPE with composed embeddings")]:
@@ -111,7 +111,7 @@ def quality(proxy):
         dot(pos, 129, INK, seed == 73)
         chart.label(pos+13, 134, f"Seed {seed}", 15, INK)
 
-    for x, text in [(26, "Tokenizer"), (262, "Training mix"), (383, "Split rules"), (514, "Embeddings")]:
+    for x, text in [(26, "Tokenizer"), (255, "Base mix"), (392, "Split rules"), (519, "Embeddings")]:
         chart.label(x, 180, text, 13, MUTED, 600)
     chart.label(1014, 180, "Mean BPB", 15, MUTED, 600, "end")
 
@@ -128,9 +128,9 @@ def quality(proxy):
         color = GOLD if init == "Composed" else (PINE if model.title.startswith("SuperBPE") else BLUE)
         chart.items.append(f'<g><title>{escape(model.text)} · {init.lower()} embeddings</title>')
         chart.label(26, y+5, model.title, 13, color, 700)
-        chart.label(262, y+5, model.mixture, 13)
-        chart.label(383, y+5, model.split, 13)
-        chart.label(514, y+5, init, 13, color, 600)
+        chart.label(255, y+5, model.mixture, 13)
+        chart.label(392, y+5, model.split, 13)
+        chart.label(519, y+5, init, 13, color, 600)
         values = {r["seed"]: position(r["bpb"]) for r in row["runs"]}
         left, right = values[42], values[73]
         # Separate the marks vertically even when the loss values coincide.

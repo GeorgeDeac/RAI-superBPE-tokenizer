@@ -2,7 +2,7 @@
 
 [Main results](../README.md#romanian-and-english-on-the-same-content) · [All configurations](../reports/parallel/README.md) · [Vocabulary study](../reports/parallel/vocabulary.md) · [Calculator](../reports/parallel/index.html)
 
-The question is how much input space the same translated content takes. A community comparison of 12 tokenizers motivated this experiment. We retain its three controls, add SuperBPE and its single-stage parents, and test the savings in a second domain. The [training samples](training-data.md) and existing tokenizer files are unchanged.
+The question is how much input space the same translated content takes. A community comparison of 12 tokenizers motivated this experiment. We retain its three controls, add SuperBPE and its single-stage parents, and test the savings in a second domain. All tokenizers are frozen for this evaluation. The percentages describe their [base training samples](training-data.md). SuperBPE B Unicode + regional also uses 512 merges fitted separately on [six Wikipedia editions](training-data.md#regional-pair-training).
 
 ## Check the archived run offline
 

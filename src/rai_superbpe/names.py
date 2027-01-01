@@ -70,7 +70,7 @@ def _catalog():
     labels["bpe-96k-ro70"] = labels[RELEASE]
     for key in COVERAGE:
         labels[key] = Label(f"SuperBPE B {key.rsplit('-', 1)[-1].title()}", MIXES["quota"], SPLITS["both"])
-    labels[REGIONAL] = Label("SuperBPE B Unicode + regional", MIXES["quota"], SPLITS["both"])
+    labels[REGIONAL] = Label("SuperBPE B Unicode + regional", MIXES["quota"] + " base", SPLITS["both"])
     return labels
 
 

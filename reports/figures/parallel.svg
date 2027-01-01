@@ -86,10 +86,10 @@
 <circle cx="844.46" cy="183" r="4.5" fill="#4b6477"/>
 <text x="1016" y="189" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">1.80%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · RO 23.875 · EN 22.894 · gap +4.29% · spacing 1.78%</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · RO 23.875 · EN 22.894 · gap +4.29% · spacing 1.78%</title>
 <rect x="12" y="206" width="1016.00" height="40" rx="4" fill="#d5eee7"/>
 <text x="25" y="223" text-anchor="start" font-size="14" font-weight="700" fill="#087462">SuperBPE B Unicode + regional</text>
-<text x="25" y="240" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<text x="25" y="240" text-anchor="start" font-size="12" font-weight="400" fill="#4b6477">65% Romanian base · digits + hyphens</text>
 <path d="M304.88 225.00 L296.05 225.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
 <path d="M300.95 223.00 L308.91 223.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
 <path d="M300.95 219.00 L300.95 227.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
@@ -482,7 +482,7 @@
 <text x="1016" y="1075" text-anchor="end" font-size="16" font-weight="600" fill="#162f43">Tokens saved (%, log scale)</text>
 <text x="25" y="1101" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).</text>
 <rect x="18" y="1118" width="1004.00" height="97" rx="10" fill="#162f43"/>
-<text x="38" y="1148" text-anchor="start" font-size="17" font-weight="600" fill="#dce9ef">SuperBPE B Unicode + regional · 65% Romanian vs RAI BPE 128k   /   FLORES-200</text>
+<text x="38" y="1148" text-anchor="start" font-size="17" font-weight="600" fill="#dce9ef">SuperBPE B Unicode + regional · 65% Romanian base vs RAI BPE 128k   /   FLORES-200</text>
 <text x="38" y="1193" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">18.75%</text>
 <text x="143" y="1192" text-anchor="start" font-size="17" font-weight="500" fill="white">fewer RO tokens</text>
 <text x="342" y="1193" text-anchor="start" font-size="26" font-weight="700" fill="#8ce5cb">15.74%</text>

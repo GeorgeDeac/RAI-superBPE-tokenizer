@@ -107,7 +107,7 @@
     "quota-baseline-C": "SuperBPE C · 65% Romanian · standard",
     "quota-both-B-reuse": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
     "quota-both-B-unicode": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
-    "quota-both-B-unicode-regional": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+    "quota-both-B-unicode-regional": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
     "ro70-baseline": "RAI BPE 96k (released)",
     "quota-both": "BPE 96k · 65% Romanian · digits + hyphens",
     "bpe-128k-ro70": "BPE 128k · 70% Romanian · standard",

@@ -53,7 +53,7 @@ Within each article, multiplying every tokenizer’s RO/EN ratio by the same wor
 
 ![Selected tokenizers ranked on combined tokens, with translation means and 95% article intervals](translation.svg)
 
-The three local profiles use the same SuperBPE B training mix. SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 entries and saves six tokens in each language. SuperBPE B Unicode + regional adds another 1,792 entries. Relative to SuperBPE B Unicode, it saves 7 tokens in 6 Romanian sentences and 2 tokens in 2 English sentences. No sentence gets longer.
+All three local profiles share the SuperBPE B base fit. Only SuperBPE B Unicode + regional uses a [separate Wikipedia sample](../../docs/training-data.md#regional-pair-training) for its final 512 merges. SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 entries and saves six tokens in each language. SuperBPE B Unicode + regional adds another 1,792 entries. Relative to SuperBPE B Unicode, it saves 7 tokens in 6 Romanian sentences and 2 tokens in 2 English sentences. No sentence gets longer.
 
 Only 6 Romanian and 2 English articles change length between the two defaults. The exact fertility tests give p = 0.03125 and 0.5 before correction. Both adjusted p-values are 1. The large signed effects reflect very few nonzero differences, so this sample gives little evidence of a general length advantage.
 

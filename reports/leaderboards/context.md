@@ -2,7 +2,7 @@
 
 [Per-input counts](context-counts.json.gz) · [Totals and intervals](context.json) · [Original prompt study](../efficiency/README.md) · [Merge audit](../sensitivity/merges.md) · [Append probes](../linguistic/diagnostics.md)
 
-**SuperBPE A · 70% Romanian · digits + hyphens** used the fewest IDs on the longest prompts (241,264). The default, **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**, used 242,465 IDs, saving 15.13% against RAI BPE 96k (released) and 30.12% against Neurograf 80k · original, the shortest external tokenizer with exact reconstruction on all four widths.
+**SuperBPE A · 70% Romanian · digits + hyphens** used the fewest IDs on the longest prompts (241,264). The default, **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens**, used 242,465 IDs, saving 15.13% against RAI BPE 96k (released) and 30.12% against Neurograf 80k · original, the shortest external tokenizer with exact reconstruction on all four widths.
 
 Compared with SuperBPE B Unicode, the regional rules saved 184 IDs across the 72 longest prompts and 85 prefill IDs across the 2,500 public appends. Both tokenizers rolled back on 546 appends.
 
@@ -25,7 +25,7 @@ Rows follow the 3,968-ID window totals. **Fit** counts prompts that need at most
 | SuperBPE A · 70% Romanian · digits + hyphens | 217.10 | 867.06 | 1,738.24 | 3,350.89 | 72 | -0.50 [-1.00, +0.06] | 3,342.96 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 216.78 | 867.38 | 1,739.72 | 3,354.01 | 72 | -0.40 [-0.72, -0.10] | 3,343.16 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 217.46 | 869.40 | 1,743.42 | 3,362.69 | 72 | -0.14 [-0.47, +0.22] | 3,357.96 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 217.39 | 870.62 | 1,745.50 | 3,367.57 | 72 | Reference | 3,355.68 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 217.39 | 870.62 | 1,745.50 | 3,367.57 | 72 | Reference | 3,355.68 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 217.65 | 871.54 | 1,747.29 | 3,370.12 | 72 | +0.08 [+0.03, +0.13] | 3,359.68 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 217.81 | 872.08 | 1,748.57 | 3,371.51 | 72 | +0.12 [+0.04, +0.22] | 3,360.32 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 217.81 | 872.08 | 1,748.57 | 3,371.51 | 72 | +0.12 [+0.04, +0.22] | 3,360.32 |
@@ -62,7 +62,7 @@ Each public prefix contains up to 120 characters. We appended 40 characters at f
 
 | Tokenizer | Rollback | Removed | p95 / max | Reused / old IDs | Prefix reuse | Prefill | Exact prefill |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 21.84% | 0.273 | 2 / 4 | 44,775 / 45,457 | 98.50% | 9.372 | 9.385 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 21.84% | 0.273 | 2 / 4 | 44,775 / 45,457 | 98.50% | 9.372 | 9.385 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 21.84% | 0.272 | 2 / 4 | 44,867 / 45,548 | 98.50% | 9.406 | 9.417 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 22.24% | 0.282 | 2 / 4 | 44,998 / 45,703 | 98.46% | 9.410 | 9.417 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 22.04% | 0.275 | 2 / 4 | 44,893 / 45,580 | 98.49% | 9.412 | 9.422 |
@@ -98,7 +98,7 @@ Word cuts precede a space and a letter. Inside cuts fall between letters. Senten
 
 | Tokenizer | Word | Inside | Sentence | Colon | Newline |
 |---|---:|---:|---:|---:|---:|
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% |
 | SuperBPE A · 70% Romanian · digits + hyphens | 16.0% | 95.2% | 0.0% | 0.0% | 0.0% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 14.4% | 95.8% | 0.0% | 0.0% | 0.0% |
@@ -141,7 +141,7 @@ We aligned characters by minimum edit distance using the original merge audit’
 | SuperBPE A · 70% Romanian · digits + hyphens | 135 | 111 | 645 | 9.022 | 26.58% | 9.424 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 134 | 116 | 640 | 9.036 | 26.79% | 9.429 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 102 | 89 | 626 | 9.236 | 26.57% | 9.562 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.653 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.653 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.698 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.698 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.698 |
@@ -177,7 +177,7 @@ For each pair we encode its longest common character prefix in isolation, then c
 | SuperBPE A · 70% Romanian · digits + hyphens | 46.11% | 0.509 | 1 / 2 | 3,026 / 3,484 | 86.85% | 9.128 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 46.11% | 0.507 | 1 / 2 | 3,048 / 3,504 | 86.99% | 9.152 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47.78% | 0.521 | 1 / 2 | 3,071 / 3,540 | 86.75% | 9.329 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.440 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.440 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.462 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.462 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.462 |
@@ -206,14 +206,14 @@ For each pair we encode its longest common character prefix in isolation, then c
 
 ## Paired differences on synthetic inputs
 
-Each estimate subtracts **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** from the row. Positive values mean more affected words (percentage points), more prefill IDs per completed replacement, or more removed IDs per branch. We resample the 90 template families within phenomena, retaining each pair and both branches together for all tokenizers. Brackets give pointwise 95% percentile intervals from 5,000 draws (seed 20270101). These intervals describe the sampled templates. They do not estimate traffic frequencies or adjust for multiple comparisons.
+Each estimate subtracts **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** from the row. Positive values mean more affected words (percentage points), more prefill IDs per completed replacement, or more removed IDs per branch. We resample the 90 template families within phenomena, retaining each pair and both branches together for all tokenizers. Brackets give pointwise 95% percentile intervals from 5,000 draws (seed 20270101). These intervals describe the sampled templates. They do not estimate traffic frequencies or adjust for multiple comparisons.
 
 | Tokenizer | Words (pp) | Rewrite prefill | Removed per branch |
 |---|---:|---:|---:|
 | SuperBPE A · 70% Romanian · digits + hyphens | +0.668 [-0.129, +1.477] | -0.229 [-0.371, -0.087] | -0.010 [-0.032, +0.012] |
 | SuperBPE A · 65% Romanian · digits + hyphens | +0.802 [+0.241, +1.449] | -0.224 [-0.367, -0.082] | -0.012 [-0.032, +0.007] |
 | SuperBPE B · 70% Romanian · digits + hyphens | +0.080 [-0.559, +0.658] | -0.091 [-0.178, +0.000] | +0.002 [-0.007, +0.014] |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
 | SuperBPE B · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.044 [+0.000, +0.100] | +0.000 [+0.000, +0.000] |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.044 [+0.000, +0.100] | +0.000 [+0.000, +0.000] |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.044 [+0.000, +0.100] | +0.000 [+0.000, +0.000] |

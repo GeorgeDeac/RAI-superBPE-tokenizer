@@ -58,7 +58,7 @@
 <rect x="267.0" y="601" width="90.00" height="23" rx="3" fill="#def4ee"/>
 <text x="312" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.787</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · RO · 47,965 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · RO · 47,965 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="655" width="90.00" height="23" rx="3" fill="#67cfb1"/>
 <text x="312" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.376</text>
 </g>
@@ -122,7 +122,7 @@
 <rect x="360.0" y="601" width="90.00" height="23" rx="3" fill="#b0e6d6"/>
 <text x="405" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.568</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · EN · 45,994 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · EN · 45,994 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="655" width="90.00" height="23" rx="3" fill="#67cfb1"/>
 <text x="405" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.596</text>
 </g>
@@ -186,7 +186,7 @@
 <rect x="453.0" y="601" width="90.00" height="23" rx="3" fill="#a0e1ce"/>
 <text x="498" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.856</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Latin¹ · 14,439,437 tokens · 675,368 flagged · 9,296 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Latin¹ · 14,439,437 tokens · 675,368 flagged · 9,296 changed · 0 normalized mismatches</title>
 <rect x="453.0" y="655" width="90.00" height="23" rx="3" fill="#e1f6f0"/>
 <text x="498" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.504</text>
 </g>
@@ -250,7 +250,7 @@
 <rect x="546.0" y="601" width="90.00" height="23" rx="3" fill="#a5e3d1"/>
 <text x="591" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.036</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Arabic · 4,835,620 tokens · 848,930 flagged · 581 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Arabic · 4,835,620 tokens · 848,930 flagged · 581 changed · 0 normalized mismatches</title>
 <rect x="546.0" y="655" width="90.00" height="23" rx="3" fill="#d8f3eb"/>
 <text x="591" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.918</text>
 </g>
@@ -314,7 +314,7 @@
 <rect x="639.0" y="601" width="90.00" height="23" rx="3" fill="#a9e4d3"/>
 <text x="684" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.067</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Cyrillic · 2,120,322 tokens · 245,380 flagged · 0 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Cyrillic · 2,120,322 tokens · 245,380 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="639.0" y="655" width="90.00" height="23" rx="3" fill="#e9f8f4"/>
 <text x="684" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.788</text>
 </g>
@@ -378,7 +378,7 @@
 <rect x="732.0" y="601" width="90.00" height="23" rx="3" fill="#90dcc6"/>
 <text x="777" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.020</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Devanagari · 2,847,890 tokens · 1,948,023 flagged · 2,840 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Devanagari · 2,847,890 tokens · 1,948,023 flagged · 2,840 changed · 0 normalized mismatches</title>
 <rect x="732.0" y="655" width="90.00" height="23" rx="3" fill="#e3f6f0"/>
 <text x="777" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.291</text>
 </g>
@@ -442,7 +442,7 @@
 <rect x="825.0" y="601" width="90.00" height="23" rx="3" fill="#f2fbf9"/>
 <text x="870" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.335</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Other · 17,826,910 tokens · 16,507,077 flagged · 6,053 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Other · 17,826,910 tokens · 16,507,077 flagged · 6,053 changed · 0 normalized mismatches</title>
 <rect x="825.0" y="655" width="90.00" height="23" rx="3" fill="#fafdfc"/>
 <text x="870" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.158</text>
 </g>
@@ -506,7 +506,7 @@
 <rect x="918.0" y="601" width="90.00" height="23" rx="3" fill="#cdefe5"/>
 <text x="963" y="617" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">2.336</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Pooled · 42,164,138 tokens · 20,224,780 flagged · 18,772 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Pooled · 42,164,138 tokens · 20,224,780 flagged · 18,772 changed · 0 normalized mismatches</title>
 <rect x="918.0" y="655" width="90.00" height="23" rx="3" fill="#ecf9f6"/>
 <text x="963" y="671" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.875</text>
 </g>
@@ -570,7 +570,7 @@
 <rect x="267.0" y="625" width="90.00" height="23" rx="3" fill="#fdf0e3"/>
 <text x="312" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.012%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · RO · 47,965 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · RO · 47,965 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="679" width="90.00" height="23" rx="3" fill="#ffffff"/>
 <text x="312" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0%</text>
 </g>
@@ -634,7 +634,7 @@
 <rect x="360.0" y="625" width="90.00" height="23" rx="3" fill="#fce0c5"/>
 <text x="405" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.014%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · EN · 45,994 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · EN · 45,994 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="679" width="90.00" height="23" rx="3" fill="#fef6ed"/>
 <text x="405" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.004%</text>
 </g>
@@ -698,7 +698,7 @@
 <rect x="453.0" y="625" width="90.00" height="23" rx="3" fill="#fdf0e2"/>
 <text x="498" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.71%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Latin¹ · 14,439,437 tokens · 675,368 flagged · 9,296 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Latin¹ · 14,439,437 tokens · 675,368 flagged · 9,296 changed · 0 normalized mismatches</title>
 <rect x="453.0" y="679" width="90.00" height="23" rx="3" fill="#fad4ae"/>
 <text x="498" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.68%</text>
 </g>
@@ -762,7 +762,7 @@
 <rect x="546.0" y="625" width="90.00" height="23" rx="3" fill="#fdf0e3"/>
 <text x="591" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">15.57%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Arabic · 4,835,620 tokens · 848,930 flagged · 581 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Arabic · 4,835,620 tokens · 848,930 flagged · 581 changed · 0 normalized mismatches</title>
 <rect x="546.0" y="679" width="90.00" height="23" rx="3" fill="#fdeedf"/>
 <text x="591" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">17.56%</text>
 </g>
@@ -826,7 +826,7 @@
 <rect x="639.0" y="625" width="90.00" height="23" rx="3" fill="#fdebd9"/>
 <text x="684" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.23%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Cyrillic · 2,120,322 tokens · 245,380 flagged · 0 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Cyrillic · 2,120,322 tokens · 245,380 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="639.0" y="679" width="90.00" height="23" rx="3" fill="#f9c898"/>
 <text x="684" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">11.57%</text>
 </g>
@@ -890,7 +890,7 @@
 <rect x="732.0" y="625" width="90.00" height="23" rx="3" fill="#fffdfc"/>
 <text x="777" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.82%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Devanagari · 2,847,890 tokens · 1,948,023 flagged · 2,840 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Devanagari · 2,847,890 tokens · 1,948,023 flagged · 2,840 changed · 0 normalized mismatches</title>
 <rect x="732.0" y="679" width="90.00" height="23" rx="3" fill="#f9c490"/>
 <text x="777" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">68.40%</text>
 </g>
@@ -954,7 +954,7 @@
 <rect x="825.0" y="625" width="90.00" height="23" rx="3" fill="#f8bc81"/>
 <text x="870" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">76.86%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Other · 17,826,910 tokens · 16,507,077 flagged · 6,053 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Other · 17,826,910 tokens · 16,507,077 flagged · 6,053 changed · 0 normalized mismatches</title>
 <rect x="825.0" y="679" width="90.00" height="23" rx="3" fill="#f6ae66"/>
 <text x="870" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">92.60%</text>
 </g>
@@ -1018,7 +1018,7 @@
 <rect x="918.0" y="625" width="90.00" height="23" rx="3" fill="#fad1a8"/>
 <text x="963" y="641" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">37.39%</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Pooled · 42,164,138 tokens · 20,224,780 flagged · 18,772 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · Pooled · 42,164,138 tokens · 20,224,780 flagged · 18,772 changed · 0 normalized mismatches</title>
 <rect x="918.0" y="679" width="90.00" height="23" rx="3" fill="#f9c38f"/>
 <text x="963" y="695" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">47.97%</text>
 </g>
@@ -1062,7 +1062,7 @@
 <text x="24" y="630" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">EuroLLM 9B</text>
 <rect x="12" y="662" width="5.00" height="35" rx="2" fill="#087462"/>
 <text x="24" y="677" text-anchor="start" font-size="14" font-weight="650" fill="#087462">SuperBPE B Unicode + regional</text>
-<text x="24" y="694" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<text x="24" y="694" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian base · digits + hyphens</text>
 <text x="24" y="731" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode</text>
 <text x="24" y="748" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
 <text x="24" y="785" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Reuse</text>

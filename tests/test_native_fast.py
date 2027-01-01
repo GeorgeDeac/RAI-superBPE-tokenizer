@@ -101,6 +101,8 @@ def test_overflow_thread_safety_and_padding(fast):
 def test_local_hub_registration(tmp_path):
     folder = tmp_path / "models--example--rai" / "snapshots" / ("a" * 40)
     export_tokenizer(folder)
+    card = (folder / "README.md").read_text(encoding="utf-8")
+    assert "65% Romanian base" in card and "six Wikipedia editions" in card
     for file in folder.glob("*.py"):
         file.write_text("raise AssertionError('Executed Hub code')", encoding="utf-8")
     assert rai_superbpe.register_transformers() is RAISuperBPETokenizerFast

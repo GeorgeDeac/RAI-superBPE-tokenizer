@@ -74,7 +74,7 @@ def g2_rates(g2):
     c.label(
         32,
         615,
-        "All SuperBPE rows use digit and hyphen splitting and 65% Romanian training text unless marked 70%.",
+        "SuperBPE uses digit and hyphen splitting. The base mix is 65% Romanian unless marked 70%.",
         16,
         INK,
     )
@@ -91,7 +91,7 @@ def translation_rates(corpora, totals):
     )
     names = {
         DEFAULT: DEFAULT_TITLE,
-        PARENT: "BPE 96k · same training mix",
+        PARENT: "BPE 96k · same base mix",
         NATIVE_BPE: "RAI BPE 96k · released",
         RAI128: "RAI BPE 128k",
         NEURO: "Neurograf 80k",

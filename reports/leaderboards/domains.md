@@ -15,7 +15,7 @@ The final column lists **changed / remaining / UNK**. The first count is inputs 
 | Tokenizer | RO web | English | Code | Math | Pooled | Tokens | Changed / remaining / UNK |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | SuperBPE A · 65% Romanian · digits + hyphens | 6.013 / 0.052% | **5.549 / 0.268%** | 3.752 / 0.931% | **4.306 / 2.05%** | **5.305 / 0.538%** | 1,561,423 | 0 / 0 / 0 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 5.950 / 0.008% | 5.492 / 0.178% | 3.787 / 0.519% | 4.277 / 0.476% | 5.271 / 0.187% | 1,571,683 | 0 / 0 / 0 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 5.950 / 0.008% | 5.492 / 0.178% | 3.787 / 0.519% | 4.277 / 0.476% | 5.271 / 0.187% | 1,571,683 | 0 / 0 / 0 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 5.947 / 0.016% | 5.491 / 0.197% | 3.784 / 0.666% | 4.254 / 1.51% | 5.264 / 0.380% | 1,573,642 | 0 / 0 / 0 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 5.947 / 0.028% | 5.489 / 0.245% | 3.781 / 0.793% | 4.248 / 1.74% | 5.262 / 0.450% | 1,574,291 | 0 / 0 / 0 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 5.947 / 0.037% | 5.489 / 0.248% | 3.781 / 0.801% | 4.248 / 1.78% | 5.262 / 0.462% | 1,574,291 | 0 / 0 / 0 |
@@ -46,7 +46,7 @@ The final column lists **changed / remaining / UNK**. The first count is inputs 
 
 ## FLORES-200 across 204 language and script subsets
 
-**Gemma 4 31B IT** used the fewest tokens across all 409,836 sentences (20,639,725). Its fallback rate was 0.582%. **OpenAI o200k_base** led the most individual subsets (87 of 204). The default **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** used the fewest tokens on Romanian and English in this panel.
+**Gemma 4 31B IT** used the fewest tokens across all 409,836 sentences (20,639,725). Its fallback rate was 0.582%. **OpenAI o200k_base** led the most individual subsets (87 of 204). The default **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** used the fewest tokens on Romanian and English in this panel.
 
 Across all subsets, SuperBPE B Unicode + regional used 42,164,138 tokens with 47.97% flagged, compared with 44,464,927 and 54.13% for SuperBPE B Unicode. The default’s rate was 0% on Romanian and 68.40% across the Devanagari subsets.
 
@@ -64,7 +64,7 @@ This comparison includes the five models in the [RAI coverage study](../coverage
 | Qwen 3 8B | 3.055 / 0% | 4.777 / 0% | 2.626 / 23.78% | 30,109,806 | 0 | 11,274 / 0 / 0 |
 | Llama 3 8B | 3.093 / 0.036% | 4.860 / 0% | 2.447 / 40.75% | 32,309,666 | 0 | 0 / 0 / 0 |
 | EuroLLM 9B | 3.787 / 0.012% | 4.568 / 0.014% | 2.336 / 37.39% | 33,854,602 | 1 | 0 / 0 / 0 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | **6.376 / 0%** | **5.596 / 0.004%** | 1.875 / 47.97% | 42,164,138 | 2 | 18,772 / 0 / 0 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | **6.376 / 0%** | **5.596 / 0.004%** | 1.875 / 47.97% | 42,164,138 | 2 | 18,772 / 0 / 0 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 6.374 / 0% | 5.596 / 0.004% | 1.778 / 54.13% | 44,464,927 | 0 | 18,772 / 0 / 0 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 6.373 / 0.033% | 5.595 / 0.035% | 1.765 / 54.04% | 44,796,468 | 0 | 18,772 / 0 / 0 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 6.373 / 0.033% | 5.595 / 0.039% | 1.765 / 55.21% | 44,796,468 | 0 | 18,772 / 0 / 0 |
@@ -78,7 +78,7 @@ This comparison includes the five models in the [RAI coverage study](../coverage
 - **Compression** divides UTF-8 bytes supplied to the tokenizer by total content IDs. The held-out reader applies NFC and Romanian normalization uniformly. FLORES sentences have edge whitespace trimmed before each tokenizer applies its own rules. The numerator stays fixed across models. UTF-8 width varies by script, so compare tokenizers on the same text.
 - **Round trips** use full sequences without inserted controls. RAI normalization changes 18,772 FLORES sentences, including non-Romanian text. A match after normalization does not guarantee literal fidelity. The counts measure tokenization only.
 - **Fallback** counts occurrences of non-UNK IDs that decode to a string containing U+FFFD in isolation, divided by all IDs. One split character can contribute several flags yet decode perfectly in context. A literal U+FFFD can also trigger a flag. The inputs include 261 such characters in math and two in Marathi. Zero flags alone cannot establish losslessness.
-- **Source data.** We use the five RAI models’ verified byte-boundary counts and reconstruction checks from [the original evidence](../coverage/domains.csv) where there is no literal U+FFFD. We reran math and Marathi for these models using the same isolated-ID test as the references. On SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens, intact replacement characters added 184 flags in math and 2 in Marathi relative to the byte-boundary test.
+- **Source data.** We use the five RAI models’ verified byte-boundary counts and reconstruction checks from [the original evidence](../coverage/domains.csv) where there is no literal U+FFFD. We reran math and Marathi for these models using the same isolated-ID test as the references. On SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens, intact replacement characters added 184 flags in math and 2 in Marathi relative to the byte-boundary test.
 
 ## Reproduce on CPU
 

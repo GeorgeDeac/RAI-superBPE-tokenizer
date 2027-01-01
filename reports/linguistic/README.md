@@ -2,7 +2,7 @@
 
 [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. SuperBPE B Unicode + regional keeps all 96,512 Unicode IDs and adds 1,792 entries for a total of 98,304. In the tables, bold marks the package default, **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**, when present.
+Romanian shares describe the base training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. SuperBPE B Unicode + regional keeps all 96,512 earlier IDs and adds 1,280 Unicode rules and 512 pairs learned separately from six Wikipedia editions, for a total of 98,304. In the tables, bold marks the package default, **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens**, when present.
 
 **SuperBPE A · 70% Romanian · digits + hyphens** produced the shortest sequences on both benchmarks, with 776 tokens for 704 G2 words and 209,878 tokens on Romanian-RRT. **27 of 28** packaged models met the curated gate.
 
@@ -26,7 +26,7 @@ Ordered by G2 token count. Clitics and inflections count tokens overlapping a fo
 | SuperBPE B · 65% Romanian · digits + hyphens | 789 | 1.1207 | 1.50 | 1.35 | 212,926 | 24 | 40 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 789 | 1.1207 | 1.50 | 1.35 | 212,926 | 24 | 40 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 789 | 1.1207 | 1.50 | 1.35 | 212,913 | 24 | 40 |
-| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 789 | 1.1207 | 1.50 | 1.35 | 212,885 | 24 | 40 |
+| **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 789 | 1.1207 | 1.50 | 1.35 | 212,885 | 24 | 40 |
 | SuperBPE A · 70% Romanian · standard | 789 | 1.1207 | 1.67 | 1.38 | 213,858 | 24 | 49 |
 | SuperBPE A · 65% Romanian · standard | 792 | 1.1250 | 1.67 | 1.40 | 215,435 | 24 | 47 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 794 | 1.1278 | 1.47 | 1.33 | 216,972 | 24 | 49 |
@@ -48,6 +48,6 @@ Ordered by G2 token count. Clitics and inflections count tokens overlapping a fo
 | BPE 64k · 70% Romanian · standard | 940 | 1.3352 | 2.27 | 1.40 | 266,183 | 30 | 133 |
 | BPE 64k · 47.5% Romanian · standard | 959 | 1.3622 | 2.30 | 1.52 | 271,527 | 31 | 138 |
 
-**SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** uses 14.99% fewer UD tokens than BPE 96k · 65% Romanian · digits + hyphens. Their clitic means are 1.50 and 1.43 respectively. A shorter sentence can still leave a particular word split across more pieces.
+**SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** uses 14.99% fewer UD tokens than BPE 96k · 65% Romanian · digits + hyphens. Their clitic means are 1.50 and 1.43 respectively. A shorter sentence can still leave a particular word split across more pieces.
 
 G2 uses a small set of written examples. UD pools three treebank splits to measure token distances. Neither measures model accuracy. A configuration can share the same vocabulary or output as another reference.

@@ -14,7 +14,7 @@ python -m benchmarks.linguistic --models ro70-baseline quota-both-B-unicode-regi
 python -m benchmarks.linguistic --check
 ```
 
-The first run selects **BPE 96k (released) · 70% Romanian · standard** and the default **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**. The second runs the 47 local G2 and UD configurations and all 28 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
+The first run selects **BPE 96k (released) · 70% Romanian · standard** and the default **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens**. The second runs the 47 local G2 and UD configurations and all 28 gate and diagnostic rows offline. Each writes four JSON files, four tables and an index under `out/linguistic/`. Use `--output` to change this directory. The `--check` option compares the selected rows and protocol metadata with the published JSON. A mismatch stops the run before writing results.
 
 To reproduce the external rows, place each pinned tokenizer at `external/<name>/tokenizer.json` according to [external.json](../src/rai_superbpe/external.json), observing the individual licenses. The loader verifies each checksum. **Neurograf 80k · Romanian normalization** reuses the file for **Neurograf 80k · original**. To regenerate Markdown from existing results, use the second command below.
 

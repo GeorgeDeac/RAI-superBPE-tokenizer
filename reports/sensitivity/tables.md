@@ -15,7 +15,7 @@ A tokenizer is on the frontier when no other tested tokenizer has both a lower o
 | SuperBPE A · 70% Romanian · digits + hyphens | 11,241 | 60 | 225 | 165 | +0.402 | 0.824 | 3 | Yes | 94.9% |
 | SuperBPE A · 65% Romanian · digits + hyphens | 11,285 | 68 | 223 | 159 | +0.393 | 0.811 | 3 | Yes | 72.1% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 11,467 | 65 | 249 | 136 | +0.327 | 0.793 | 3 | Yes | 62.6% |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 11,613 | 72 | 246 | 132 | +0.296 | 0.749 | 3 | Yes | 80.5% |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 11,613 | 72 | 246 | 132 | +0.296 | 0.749 | 3 | Yes | 80.5% |
 | SuperBPE B · 65% Romanian · digits + hyphens | 11,633 | 67 | 246 | 137 | +0.340 | 0.771 | 3 | — | 9.9% |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 11,633 | 67 | 246 | 137 | +0.340 | 0.771 | 3 | — | 9.9% |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 11,633 | 67 | 246 | 137 | +0.340 | 0.771 | 3 | — | 9.9% |
@@ -135,4 +135,4 @@ Change the source mix of the 3,126-document benchmark using the same 24 tokenize
 | Equal character budgets | 2 | 15.38% | SuperBPE A · 65% Romanian · digits + hyphens |
 | Without Wikipedia | 2 | 14.58% | SuperBPE A · 65% Romanian · digits + hyphens |
 | Without books | 2 | 15.95% | SuperBPE A · 65% Romanian · digits + hyphens |
-| Without legal text | 1 | 16.17% | SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens |
+| Without legal text | 1 | 16.17% | SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens |

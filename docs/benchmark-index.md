@@ -115,7 +115,7 @@ Set paths with `--input KEY=PATH` before `replay` or add them to `[inputs]` in `
 | `heldout` | Directory with [locked](../reports/experiment/input_hashes.json) `web.jsonl`, `en.jsonl`, `code.jsonl` and `maths.jsonl`. |
 | `train` | Independent Romanian proxy training file, `ro.jsonl`. |
 | `cuda` | Optional [nine-trial timing archive](../reports/default/cuda.json) for `rai-bench run` projections. The GPU study replay takes fresh timings. |
-| `sample` | The 65% Romanian tokenizer mixture, `sample.jsonl` in training order. |
+| `sample` | The 65% Romanian base mix, `sample.jsonl` in training order. Excludes the separate regional Wikipedia sample. |
 | `lab_wiki` | The full RAI Lab cleaned Wikipedia file, `clean.jsonl`. |
 | `parts` | Optional [training partitions](training-data.md#verify-the-counts) for the source trace. |
 | `capped` | Capped Parquet directory. The optional source trace runs when both `parts` and `capped` are set. |

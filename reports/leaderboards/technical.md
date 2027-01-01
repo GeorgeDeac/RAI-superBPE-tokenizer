@@ -28,7 +28,7 @@ These [pilot variants](../../docs/domain.md) have access to domain vocabulary an
 | 4 | SuperBPE B · 65% Romanian · digits + hyphens | 474 | 150 | 169 | 155 |
 | 4 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 474 | 150 | 169 | 155 |
 | 4 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 474 | 150 | 169 | 155 |
-| 4 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 474 | 150 | 169 | 155 |
+| 4 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 474 | 150 | 169 | 155 |
 | 9 | SuperBPE A · 70% Romanian · standard | 475 | 147 | 171 | 157 |
 | 9 | SuperBPE C · 70% Romanian · standard | 475 | 151 | 169 | 155 |
 | 9 | SuperBPE A · 70% Romanian · digits + hyphens | 475 | 147 | 171 | 157 |

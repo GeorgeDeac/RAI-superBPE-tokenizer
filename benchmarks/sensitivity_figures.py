@@ -163,7 +163,8 @@ def frontier(r):
         dot(c, 652, cy - 5, PINE, r=13)
         c.label(652, cy, i, 15, "white", 700, "middle")
         item = label_for(key)
-        c.label(678, cy, item.title + " · " + item.mixture.split()[0], 16, INK, 650)
+        share = item.mixture.replace(" Romanian", "")
+        c.label(678, cy, f"{item.title} · {share}", 16, INK, 650)
         c.label(
             678,
             cy + 25,
@@ -171,7 +172,7 @@ def frontier(r):
             16,
             MUTED,
         )
-    c.label(635, 505, "Percentages give the Romanian training share.", 16, MUTED)
+    c.label(635, 505, "Percentages give the base mix’s Romanian share.", 16, MUTED)
     c.label(635, 530, "All four use digit and hyphen splitting.", 16, MUTED)
     c.label(
         32,

@@ -6,7 +6,7 @@ Across 15 configurations, **68.8–73.7%** of learned merges in the standard pro
 
 ![Learned merge survival and changes on intact words](merges.svg)
 
-## What changed for SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens?
+## What changed for SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens?
 
 - **406 of 590** learned rule applications survive (68.8%, 95% interval 62.8–74.4%). Of 184 losses, 169 intersect edits and 15 are wholly on unchanged text. The variant gains 48 applications, 41 across edits and 7 on unchanged text. Among visible tokens spanning multiple words, 245 of 358 survive.
 - **Learned merges save 590 IDs on the standard prompts and 454 on the variants.** First-stage totals rise from 6,330 to 6,347 (+17). The variants lose 136 net savings from learned merges but save 20 IDs through added Unicode rules. The final gap is +133 (5,740 → 5,873). The paired change in learned savings per pair is -0.302 (95% interval -0.391 to -0.218). Learned savings fall on 141 pairs, rise on 10 and stay level on 299. Equal savings can hide replacement merges.
@@ -34,7 +34,7 @@ Each cell gives survivors / standard occurrences. **Rules** include nested binar
 | SuperBPE C · 65% Romanian · standard | 379 / 514 | 339 / 474 | 219 / 299 | 379 / 389 | 125 | 10 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 406 / 590 | 365 / 549 | 245 / 358 | 406 / 421 | 169 | 15 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 406 / 590 | 365 / 549 | 245 / 358 | 406 / 421 | 169 | 15 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 406 / 590 | 365 / 549 | 245 / 358 | 406 / 421 | 169 | 15 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 406 / 590 | 365 / 549 | 245 / 358 | 406 / 421 | 169 | 15 |
 
 ## What does the second stage save?
 
@@ -56,7 +56,7 @@ Counts run from standard to variant. Each configuration uses its own first-stage
 | SuperBPE C · 65% Romanian · standard | 6,585 → 6,636 | 6,071 → 6,211 | 514 → 425 | 0 → 0 | -0.198 [-0.278, -0.120] |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 6,330 → 6,347 | 5,740 → 5,893 | 590 → 454 | 0 → 0 | -0.302 [-0.391, -0.218] |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 6,330 → 6,347 | 5,740 → 5,893 | 590 → 454 | 0 → 0 | -0.302 [-0.391, -0.218] |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 6,330 → 6,347 | 5,740 → 5,873 | 590 → 454 | 0 → 20 | -0.302 [-0.391, -0.218] |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 6,330 → 6,347 | 5,740 → 5,873 | 590 → 454 | 0 → 20 | -0.302 [-0.391, -0.218] |
 
 ## How far does an edit travel?
 
@@ -78,7 +78,7 @@ Every cell compares **first stage → final output**. Words are intact words wit
 | SuperBPE C · 65% Romanian · standard | 20 → 70 | 4 → 6 | 1,074 → 1,073 | 1,737 → 1,597 | 4,848 → 4,474 | 476 → 586 | 380 → 420 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 20 → 86 | 4 → 7 | 1,113 → 1,086 | 1,659 → 1,529 | 4,671 → 4,211 | 560 → 620 | 437 → 467 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 20 → 86 | 4 → 7 | 1,113 → 1,086 | 1,659 → 1,529 | 4,671 → 4,211 | 560 → 620 | 437 → 467 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 20 → 86 | 4 → 7 | 1,113 → 1,071 | 1,659 → 1,529 | 4,671 → 4,211 | 560 → 620 | 437 → 467 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 20 → 86 | 4 → 7 | 1,113 → 1,071 | 1,659 → 1,529 | 4,671 → 4,211 | 560 → 620 | 437 → 467 |
 
 ### How much of a prompt can other tokenizers reuse?
 
@@ -86,7 +86,7 @@ The [29-tokenizer comparison](../leaderboards/context.md#replacing-completed-pro
 
 ![Earlier IDs replaced after appends and intact words affected by rewrites](../leaderboards/context-cache.svg)
 
-## Where do savings change for SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens?
+## Where do savings change for SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens?
 
 The 45 legacy cedilla pairs become identical under Romanian normalization. Excluding them gives 68.5% rule survival over 405 changed pairs. Topic totals are descriptive. A small number of repeated templates can dominate a row.
 

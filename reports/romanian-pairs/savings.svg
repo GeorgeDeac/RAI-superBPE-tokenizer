@@ -57,10 +57,10 @@
 <text x="900" y="227" text-anchor="end" font-size="16" font-weight="500" fill="#162f43">5,660</text>
 <text x="1013" y="227" text-anchor="end" font-size="16" font-weight="500" fill="#162f43">5,807</text>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · +0.00% [+0.00, +0.00]</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens · +0.00% [+0.00, +0.00]</title>
 <rect x="12" y="244" width="1016.00" height="40" rx="4" fill="#d5eee7"/>
 <text x="25" y="262" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional</text>
-<text x="25" y="279" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<text x="25" y="279" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian base · digits + hyphens</text>
 <path d="M338.25 264.00 L338.25 264.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
 <path d="M338.25 260.00 L338.25 268.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M338.25 260.00 L338.25 268.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>

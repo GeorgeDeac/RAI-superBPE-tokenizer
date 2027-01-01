@@ -1,6 +1,6 @@
 # SuperBPE experiment record
 
-The package loads **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
+The package loads **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. The [base mix](../docs/training-data.md) excludes the separate Wikipedia sample used for the last 512 regional merges. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
 
 The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.
 
@@ -97,7 +97,7 @@ The chart and table rank 28 training configurations by mean bits per UTF-8 byte 
 | SuperBPE C · 70% Romanian · digits + hyphens | Composed | 2.7654 | 2.7664 | 2.7659 | 2.8878 | +0.0077 | 273,830 |
 | SuperBPE B · 70% Romanian · standard | Random | 2.7655 | 2.7671 | 2.7663 | 2.8876 | +0.0081 | 273,146 |
 | SuperBPE B · 65% Romanian · standard | Random | 2.7804 | 2.7646 | 2.7725 | 2.8904 | +0.0143 | 274,830 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | Composed | 2.7747 | 2.7716 | 2.7731 | 2.8931 | +0.0170 | 269,095 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | Composed | 2.7747 | 2.7716 | 2.7731 | 2.8931 | +0.0170 | 269,095 |
 | SuperBPE B · 70% Romanian · digits + hyphens | Composed | 2.7742 | 2.7760 | 2.7751 | 2.8961 | +0.0169 | 267,520 |
 | BPE 96k · 70% Romanian · digits + hyphens | Random | 2.7890 | 2.7692 | 2.7791 | 2.8974 | +0.0209 | 321,647 |
 | SuperBPE C · 65% Romanian · digits + hyphens | Composed | 2.7847 | 2.7758 | 2.7802 | 2.8983 | +0.0220 | 275,355 |
@@ -106,7 +106,7 @@ The chart and table rank 28 training configurations by mean bits per UTF-8 byte 
 | SuperBPE B · 65% Romanian · digits + hyphens | Composed | 2.8028 | 2.7670 | 2.7849 | 2.9036 | +0.0267 | 269,180 |
 | SuperBPE C · 70% Romanian · digits + hyphens | Random | 2.7914 | 2.7804 | 2.7859 | 2.9071 | +0.0277 | 273,830 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | Composed | 2.7753 | 2.8020 | 2.7887 | 2.9084 | +0.0308 | 269,142 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | Random | 2.7914 | 2.7918 | 2.7916 | 2.9118 | +0.0354 | 269,095 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | Random | 2.7914 | 2.7918 | 2.7916 | 2.9118 | +0.0354 | 269,095 |
 | SuperBPE C · 65% Romanian · digits + hyphens | Random | 2.7874 | 2.7987 | 2.7931 | 2.9106 | +0.0349 | 275,355 |
 | SuperBPE B · 70% Romanian · digits + hyphens | Random | 2.7921 | 2.8002 | 2.7961 | 2.9195 | +0.0379 | 267,520 |
 | SuperBPE A · 65% Romanian · standard | Random | 2.8041 | 2.7965 | 2.8003 | 2.9238 | +0.0421 | 271,498 |

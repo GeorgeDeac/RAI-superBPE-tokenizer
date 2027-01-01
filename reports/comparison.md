@@ -1,6 +1,6 @@
 # Matched Romanian evaluation
 
-The package loads **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
+The package loads **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. The [base mix](../docs/training-data.md) excludes the separate Wikipedia sample used for the last 512 regional merges. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
 
 Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.
 
@@ -9,7 +9,7 @@ Characters, words and UTF-8 bytes use pooled totals. [Paired tests for the full 
 | Tokenizer | Vocab | Public IDs ↓ | IDs/word ↓ | Chars/ID ↑ | Bytes/ID ↑ | W256 ↑ | G2 ↓ | P99 ↓ | Saved | Lossy docs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **SuperBPE A · 65% Romanian · digits + hyphens** | 96,000 | 2,235,267 | 1.396 | 4.969 | 5.22 | 183.4 | 1.107 | 24 | +15.73% | 0 |
-| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 98,304 | 2,236,619 | 1.397 | 4.966 | 5.22 | 183.3 | 1.121 | 24 | +15.68% | 0 |
+| **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 98,304 | 2,236,619 | 1.397 | 4.966 | 5.22 | 183.3 | 1.121 | 24 | +15.68% | 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 96,000 | 2,239,366 | 1.399 | 4.960 | 5.21 | 183.0 | 1.102 | 23 | +15.58% | 0 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 96,512 | 2,240,189 | 1.399 | 4.958 | 5.21 | 183.0 | 1.121 | 24 | +15.54% | 0 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 96,000 | 2,241,911 | 1.400 | 4.954 | 5.21 | 182.8 | 1.121 | 24 | +15.48% | 0 |
@@ -76,7 +76,7 @@ SuperBPE B Reuse replaces selected pairs of partial UTF-8 tokens with two comple
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 96,000 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 96,512 | -1,335 | -96 | -291 | -1,722 | -1,720 | 199 | 0 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 98,304 | -4,417 | -312 | -563 | -5,292 | -5,291 | 871 | 0 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 98,304 | -4,417 | -312 | -563 | -5,292 | -5,291 | 871 | 0 |
 
 SuperBPE B Reuse matched SuperBPE B’s token count on every document. Their [ordered ID digests](public.json) differ in all three domains. Equal lengths do not imply identical token sequences.
 
@@ -87,7 +87,7 @@ Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces 
 | Tokenizer | Wiki | Books | Legal | Collapsed | Active | Triples | UD tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 1,089,042 | 425,473 | 720,752 | 2,195,082 | 61,930 | 798 | 211,468 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 1,085,688 | 426,662 | 724,269 | 2,196,903 | 62,586 | 1,000 | 212,885 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 1,085,688 | 426,662 | 724,269 | 2,196,903 | 62,586 | 1,000 | 212,885 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 1,088,001 | 425,473 | 725,892 | 2,190,249 | 62,779 | 515 | 209,878 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 1,088,770 | 426,878 | 724,541 | 2,200,474 | 62,159 | 1,000 | 212,913 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 1,090,105 | 426,974 | 724,832 | 2,202,194 | 62,000 | 1,000 | 212,926 |
@@ -159,7 +159,7 @@ The first two columns compare 108 passage and question pairs before and after re
 | Tokenizer | RAI108 | Stripped | G2 stripped | Cedilla | Clitics | Inflections |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 3298 | 3374 | +2.44% | 100.0% | 1.60 | 1.40 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 3340 | 3398 | +1.52% | 100.0% | 1.50 | 1.35 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 3340 | 3398 | +1.52% | 100.0% | 1.50 | 1.35 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 3280 | 3334 | +2.19% | 100.0% | 1.57 | 1.38 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 3340 | 3398 | +1.52% | 100.0% | 1.50 | 1.35 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 3340 | 3398 | +1.52% | 100.0% | 1.50 | 1.35 |
@@ -226,12 +226,12 @@ The [68-tokenizer RAI108 ranking](leaderboards/rai108.md) orders rows by strippe
 
 ## Paired savings for the default tokenizer
 
-The candidate is **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.
+The candidate is **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.
 
 | Reference tokenizer | Saved | 95% interval | Shorter | Tie | Longer |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | -0.06% | -0.29% to +0.18% | 1353 | 515 | 1258 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | +0.00% | +0.00% to +0.00% | 0 | 3126 | 0 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | +0.00% | +0.00% to +0.00% | 0 | 3126 | 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | +0.12% | -0.48% to +0.86% | 1238 | 401 | 1487 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | +0.16% | +0.13% to +0.19% | 807 | 2319 | 0 |
 | SuperBPE B · 65% Romanian · digits + hyphens | +0.24% | +0.18% to +0.32% | 871 | 2255 | 0 |
@@ -301,7 +301,7 @@ Decimal MB/s of original UTF-8 input. The mixed batch contains 90 documents (309
 | SuperBPE B · 65% Romanian · digits + hyphens | cython | 14.94 | 38.63 | 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | cython | 14.25 | 36.38 | 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | cython | 13.25 | 34.18 | 0 |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | cython | 13.12 | 33.72 | 0 |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | cython | 13.12 | 33.72 | 0 |
 | SuperBPE A · 65% Romanian · standard | cython | 12.66 | 31.42 | 0 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | cython | 12.58 | 35.79 | 0 |
 | SuperBPE C · 65% Romanian · digits + hyphens | cython | 12.58 | 33.16 | 0 |

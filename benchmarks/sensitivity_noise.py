@@ -285,7 +285,8 @@ def markdown(index):
             "The four SuperBPE profiles share the same 80,000-entry prefix and "
             "16,000 learned merges. SuperBPE B Reuse can resegment partial tokens with existing IDs. "
             "SuperBPE B Unicode has 512 additional entries. SuperBPE B Unicode + regional extends that vocabulary "
-            "with 1,280 more Unicode rules and 512 regional pairs. The matched BPE 96k parent shares the 65% Romanian "
+            "with 1,280 more Unicode rules and 512 pairs learned separately from six Wikipedia editions. "
+            "The BPE 96k parent shares the 65% Romanian base "
             "training mix and digit and hyphen splitting rules. The released RAI BPE 96k uses a 70% Romanian mix "
             "and standard splitting."
         ),

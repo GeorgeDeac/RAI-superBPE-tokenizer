@@ -4,6 +4,8 @@ The six-language fit saved **15.55%** of tokens with 512 extra IDs and **20.40%*
 
 [Per-language counts](../reports/regional/counts.csv) · [Frozen pairs and training hashes](../reports/regional/vocab.json) · [Source ranges](../reports/regional/sources.json) · [Overlap audit](../reports/regional/overlap.json)
 
+The [v1.4.0 default](training-data.md#how-the-98304-entries-were-built) uses the same 65% Romanian base fit. Only the regional vocabulary uses the separate Wikipedia sample. The builder skips pairs already covered by the Unicode upgrade and takes the next compatible pairs. This changes [how many pairs each language contributes](training-data.md#regional-pair-training) in the combined tokenizer.
+
 The [combined experiment](../reports/selection/README.md#translation-held-out-text-and-proxy-training) added 1,280 Unicode rules alongside the 512 regional pairs and used Romanian normalization. That 98,304-entry tokenizer saved 15.88% across the same five languages. The table below isolates the regional pairs and preserves the original bytes.
 
 ## What changed
@@ -54,21 +56,22 @@ Training excerpts come from Wikipedia contributors in the six editions of [Wikim
 
 1. [Preparation](../training/regional_prepare.py) downloads the footer and first row group of shard zero in each edition. The twelve pinned ranges total 55,567,180 bytes. A server ignoring the byte range or serving a different digest fails the check. The initial pool includes 1,000 articles per language.
 2. Sort by SHA-256 of `42/{language}/{page_id}`. Exclude Romanian Wikipedia IDs from the public sample and tokenizer-bakeoff manifest, matching normalized documents and paragraphs of at least 40 characters, repeated normalized articles and articles under 512 bytes. Keep original text up to 16,384 bytes per article. Stop at the language's byte budget, dropping any incomplete final code point. The Romanian mixed portion uses the beginning of the same selection as the larger control. The training hashes cover compact UTF-8 JSON arrays of page ID and excerpt pairs, with a final LF.
-3. [Fitting](../training/regional_fit.py) counts adjacent frozen IDs inside each article. A pair needs support in at least three articles in the nominating language. Sort by decreasing article support, decreasing occurrence count and ascending ID pair. Require a new, complete UTF-8 sequence of letters with at most one leading ASCII space. Each language takes one turn per round, skipping collisions. The first 512 pairs receive 86 Romanian, 86 German and 85 each of the other four nominations. A language nomination does not restrict where a pair may fire. The table keeps 128 reserve pairs beyond 1,024 for composition with other checkpoints.
+3. [Fitting](../training/regional_fit.py) counts adjacent frozen IDs inside each article. A pair needs support in at least three articles in the nominating language. Sort by decreasing article support, decreasing occurrence count and ascending ID pair. Require a new, complete UTF-8 sequence of letters with at most one leading ASCII space. Each language takes one turn per round, skipping collisions. In the standalone experiment, the first 512 pairs receive 86 Romanian, 86 German and 85 each of the other four nominations. A language nomination does not restrict where a pair may fire. The table keeps 128 reserve pairs beyond 1,024 for composition with other checkpoints.
 4. The post-fit overlap audit examined 407,994 distinct FLORES sentences after Romanian normalization and whitespace folding. No complete training record matched. No sentence from the six study languages or English occurred inside an excerpt. Two three-byte rows in other subsets matched substrings, a short placeholder in Central Kurdish and a single Tifinagh character. The audit records their indices. No training paragraph matched any of the 64,234 public and web paragraph hashes. FLORES is absent from preparation and fitting.
 
 These are exploratory compression results on one small, early-page Wikipedia sample. The comparison varies both the data mixture and the allocation by language. Equal byte totals leave different character and article counts. Exact screening cannot exclude paraphrases or overlap with the original base training. The experiment gives no estimate of downstream quality, encoding speed or savings on code-switched conversations.
 
 ## Build or replay
 
-Use the source checkout. The frozen extension needs no training cache or network. The destination must be new.
+To reproduce the standalone 97,024-entry experiment, start with SuperBPE B Unicode. For the 98,304-entry default, use the [combined build](training.md#rebuild-the-default-tokenizer). The frozen extension needs no training cache or network. The destination must be new.
 
 ```python
-from rai_superbpe import DEFAULT, MODELS, load_path
+from rai_superbpe import MODELS, UNICODE, load_path
 from training.regional import extend_checkpoint
 
-path = extend_checkpoint(MODELS / DEFAULT, "out/upgrade/regional/demo", extra=512)
+path = extend_checkpoint(MODELS / UNICODE, "out/upgrade/regional/demo", extra=512)
 tok = load_path(path, normalization="literal")
+assert tok.get_vocab_size() == 97_024
 text = "La Cluj, München, Київ și Београд."
 assert tok.decode(tok.raw_batch([text])[0]) == text
 ```

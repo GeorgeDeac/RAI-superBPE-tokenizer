@@ -57,6 +57,11 @@ def _card(tok, title, source):
         "reuse": " Reuse redistributes split UTF-8 bytes between two existing token IDs.",
         "unicode": " Unicode adds 512 UTF-8 completion merges. The model needs 96,512 usable input and output rows.",
     }[tok.engine.coverage]
+    if not source and "regional" in tok.engine.manifest:
+        coverage = (
+            " The 65% Romanian share describes the base training mix. The last 512 merges were fitted "
+            "separately on six Wikipedia editions and run in the same second stage."
+        )
     return f"""---
 library_name: transformers
 {license_line}tags:

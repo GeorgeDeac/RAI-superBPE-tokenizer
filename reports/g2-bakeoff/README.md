@@ -8,7 +8,7 @@ The [original registry](https://github.com/Romanian-AI-Initiative/tokenizer-bake
 
 ## What changed for SuperBPE B?
 
-Both stages of SuperBPE B learned from [515,238 documents](../../docs/training-data.md#65-romanian) with a 65% Romanian character budget. SuperBPE B Reuse moves boundaries between existing tokens. SuperBPE B Unicode adds 512 completion entries using a character inventory and the first 8,192 records in the same training sample. SuperBPE B Unicode + regional appends 1,280 Unicode entries and 512 regional entries to that vocabulary. G2 diagnostics influenced the coverage rules, so we treat these measurements as a regression check.
+Both stages of SuperBPE B learned from [515,238 documents](../../docs/training-data.md#65-romanian) with a 65% Romanian character budget. SuperBPE B Reuse moves boundaries between existing tokens. SuperBPE B Unicode adds 512 completion entries using a character inventory and the first 8,192 records in the same training sample. SuperBPE B Unicode + regional appends 1,280 Unicode entries and 512 pairs learned separately from [six Wikipedia editions](../../docs/training-data.md#regional-pair-training). G2 diagnostics influenced the coverage rules, so we treat these measurements as a regression check.
 
 | Tokenizer | Vocabulary | Mean fallback (95% interval) | Partial / total tokens | Split characters | Affected documents |
 |---|---:|---:|---:|---:|---:|
@@ -26,7 +26,7 @@ All four SuperBPE B profiles recovered every normalised document exactly, emitte
 
 ## How do the other candidates compare?
 
-The ranks below use all 57 candidates. Lower is better for both metrics. Equal scores share a rank. The six SuperBPE configurations shown here use the 65% Romanian mix with digit and hyphen splitting.
+The ranks below use all 57 candidates. Lower is better for both metrics. Equal scores share a rank. The six SuperBPE configurations shown here share a 65% Romanian base mix with digit and hyphen splitting.
 
 | Selected tokenizer | Fallback rank | Mean fallback | Fertility rank | Tokens per word | TO without diacritics | TO with cedillas |
 |---|---:|---:|---:|---:|---:|---:|

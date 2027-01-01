@@ -270,8 +270,11 @@ for file in ("stage1.json", "rules.tsv", "fit_to_aligned.json"):
 
 **SuperBPE B Unicode + regional** keeps the 80,000 first-stage IDs, 16,000 learned
 merges and 512 Unicode pairs of **SuperBPE B Unicode**. The two builders
-below append 1,792 rules in order. Use the source checkout with the
-benchmark dependencies installed and fresh output directories.
+below append 1,792 rules in order. The [vocabulary breakdown](training-data.md#how-the-98304-entries-were-built)
+separates the 65% Romanian base mix from the regional Wikipedia fit.
+At inference, all 18,304 rules run in the same second stage.
+
+Use the source checkout with the benchmark dependencies installed and fresh output directories.
 
 ~~~python
 from rai_superbpe import MODELS, REGIONAL, UNICODE, load_path

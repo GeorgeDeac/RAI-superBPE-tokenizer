@@ -40,7 +40,7 @@ The [58-row comparison](../reports/flores-plus/extended.md) adds three local pro
 | `rai-superbpe-ro65-dh-b-unicode` | 96,512 | Adds 512 Unicode completion entries |
 | `rai-superbpe-ro65-dh-b-unicode-regional` | 98,304 | Retains the 512 completions and appends 1,280 Unicode and 512 regional entries |
 
-SuperBPE B Unicode + regional is the v1.4.0 default and the focus of the extended comparisons. The frozen tables retain the original 96,000-entry SuperBPE B as their focus. All three profiles use the 65% Romanian mix and digit and hyphen splitting. In the SuperBPE IDs, `ro70` denotes the 70% mixture, `std` standard splitting and `dh` digit and hyphen splitting. SuperBPE A, SuperBPE B and SuperBPE C allocate 64k, 80k and 88k IDs to stage 1 respectively within the original 96k budget.
+SuperBPE B Unicode + regional is the v1.4.0 default and the focus of the extended comparisons. The frozen tables retain the original 96,000-entry SuperBPE B as their focus. All three profiles share a 65% Romanian base mix and digit and hyphen splitting. SuperBPE B Unicode + regional also uses a [separate Wikipedia sample](training-data.md#regional-pair-training) for the final 512 merges. In the SuperBPE IDs, `ro70` denotes the 70% mixture, `std` standard splitting and `dh` digit and hyphen splitting. SuperBPE A, SuperBPE B and SuperBPE C allocate 64k, 80k and 88k IDs to stage 1 respectively within the original 96k budget.
 
 ## Estimates and uncertainty
 

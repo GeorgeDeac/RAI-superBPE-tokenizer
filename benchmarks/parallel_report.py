@@ -95,7 +95,9 @@ def main_report(data, table, totals):
         "[Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)",
         "How many input tokens do translations of the same sentence take? The paired tests encode each side "
         "separately, without a template or added control tokens. The table compares **" + label(DEFAULT) +
-        "** (98,304 entries) with its single-stage parent, **" + label(PARENT) + "** (96,000 entries).",
+        "** (98,304 entries) with its single-stage parent, **" + label(PARENT) + "** (96,000 entries). "
+        "They share the same base mix and splitting rules. The default also uses 512 merges learned "
+        "from a [separate Wikipedia sample](../../docs/training-data.md#regional-pair-training).",
         headline(data, table),
         "The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. "
         "Brackets give 95% percentile intervals over 10,000 paired resamples of articles. "

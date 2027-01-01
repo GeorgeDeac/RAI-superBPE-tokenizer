@@ -17,7 +17,7 @@ Recorded on Windows with AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD, Pyt
 | 3 | SuperBPE B · 65% Romanian · digits + hyphens | cython | 58,560 | 14.94 | 38.63 | 3 | 0 |
 | 4 | SuperBPE A · 65% Romanian · digits + hyphens | cython | 58,389 | 14.25 | 36.38 | 4 | 0 |
 | 5 | SuperBPE B · 70% Romanian · digits + hyphens | cython | 58,408 | 13.25 | 34.18 | 7 | 0 |
-| 6 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | cython | 58,431 | 13.12 | 33.72 | 8 | 0 |
+| 6 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | cython | 58,431 | 13.12 | 33.72 | 8 | 0 |
 | 7 | SuperBPE A · 65% Romanian · standard | cython | 60,450 | 12.66 | 31.42 | 10 | 0 |
 | 8 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | cython | 58,560 | 12.58 | 35.79 | 5 | 0 |
 | 9 | SuperBPE C · 65% Romanian · digits + hyphens | cython | 59,254 | 12.58 | 33.16 | 9 | 0 |

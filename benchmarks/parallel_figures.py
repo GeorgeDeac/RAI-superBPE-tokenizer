@@ -46,7 +46,7 @@ def name_at(c, name, y):
     color = PINE if name in (*ARMS, *COVERAGE, DEFAULT) or name.startswith("ro70-both-") else INK
     c.label(25, y-2 if note else y+5, title, 14 if name == DEFAULT else 16, color, 700 if name == DEFAULT else 600)
     if note:
-        c.label(25, y+15, note, 13, MUTED)
+        c.label(25, y+15, note, 12 if name == DEFAULT else 13, MUTED)
 
 
 def parallel(data):
@@ -102,7 +102,7 @@ def parallel(data):
     c.label(25, bottom+71, "Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).", 15, MUTED)
     vs = models[RAI128]["default_vs_row"]
     c.box(18, bottom+88, 1004, 97, INK, 10)
-    c.label(38, bottom+118, f"{label_for(DEFAULT).title} · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
+    c.label(38, bottom+118, f"{label_for(DEFAULT).title} · {label_for(DEFAULT).mixture} vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
     for pos, value, note in [
             (38, vs["ro"]["saved"][0], "fewer RO tokens"),
             (342, vs["en"]["saved"][0], "fewer EN tokens"),

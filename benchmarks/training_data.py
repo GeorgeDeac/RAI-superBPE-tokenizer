@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 
+from rai_superbpe import B96, MODELS, REGIONAL
 from rai_superbpe.names import MIXES
 from .common import EXPERIMENT, ROOT, read
 from .figures import BLUE, Chart, INK, MUTED, PINE
@@ -81,13 +82,37 @@ def table_rows(rows):
     yield ["**Total**", *(f'**{total[k]:,}**' for k in FIELDS), "**100%**"]
 
 
+def vocabulary_rows():
+    """Keep the base fit and the later additions distinct from runtime stages."""
+    base = read(MODELS / B96 / "manifest.json")
+    default = read(MODELS / REGIONAL / "manifest.json")
+    upgrade, regional = default["unicode_upgrade"], default["regional"]
+    prefix = upgrade["source_coverage"]["training_records"]
+    sample = read(ROOT / "reports/regional/vocab.json")["training"][regional["arm"]]
+    articles = sum(row["articles"] for row in sample.values())
+    components = [
+        ("Stage 1 · BPE", base["cutoff"], f'Base sample of {base["documents"]:,} documents'),
+        ("Stage 2 · SuperBPE", base["rules"], f'Pairs found in at least {base["min_documents"]} of those documents'),
+        ("Unicode coverage", len(upgrade["source_coverage"]["pairs"]),
+         f'Character inventory and counts from the first {prefix:,} documents'),
+        ("Extended Unicode coverage", upgrade["extra"], "Curated characters and counts from the same subset"),
+        ("Regional vocabulary", regional["extra"], f'Excerpts from {articles:,} articles across {len(sample)} Wikipedia editions'),
+    ]
+    total = 0
+    for name, count, source in components:
+        total += count
+        yield [name, source, f"{count:,}", f"{total:,}"]
+    if total != default["vocab"]:
+        raise ValueError("Vocabulary components disagree with the default tokenizer")
+
+
 def chart(mixes):
     rows = mixes["quota"]["sources"]
     total = totals(rows)
     caption = " · ".join(f'{name} {rows[s]["characters"] / total["characters"]:.2%}'
                          for s, (name, _, _) in DATASETS.items())
-    figure = Chart(640, "Tokenizer training data by source",
-                   f"65% Romanian mix. {caption}. Bars compare all three samples by character count.")
+    figure = Chart(640, "Base tokenizer training data by source",
+                   f"65% Romanian base mix. {caption}. The regional fit uses a separate Wikipedia sample.")
     label = figure.label
     label(32, 44, "What trained the shared 96k SuperBPE B vocabulary?", 27, INK, 700)
     label(32, 76, f'{total["characters"]:,} Unicode characters   /   {total["documents"]:,} whole documents',
@@ -117,8 +142,8 @@ def chart(mixes):
         label(904, y, f'{row["documents"]:,}', 18, INK, 400, "end")
         label(1008, y, f"{share:.2%}", 18, INK, 700, "end")
     figure.box(32, 402, 976, 1, "#ccd8de", 0)
-    label(32, 441, "How the training mixes compare", 22, INK, 700)
-    label(1008, 440, "Share of all characters in each sample", 16, MUTED, 400, "end")
+    label(32, 441, "How the base mixes compare", 22, INK, 700)
+    label(1008, 440, "Character shares exclude the regional Wikipedia sample", 16, MUTED, 400, "end")
     maths = {}
     for i, (key, name) in enumerate(MIXES.items()):
         y = 462 + i*46

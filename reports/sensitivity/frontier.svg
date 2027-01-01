@@ -67,7 +67,7 @@
 <g><title>SuperBPE C · 65% Romanian · standard</title>
 <circle cx="534.98" cy="311.83326000000005" r="6" fill="#4b6477"/>
 </g>
-<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens</title>
 <circle cx="274.07" cy="454.833315" r="6" fill="#087462"/>
 </g>
 <text x="639" y="164" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">On the frontier</text>
@@ -89,9 +89,9 @@
 <text x="262.07" y="474.833315" text-anchor="middle" font-size="16" font-weight="700" fill="#087462">4</text>
 <circle cx="652.00" cy="442" r="13" fill="#087462"/>
 <text x="652" y="447" text-anchor="middle" font-size="15" font-weight="700" fill="white">4</text>
-<text x="678" y="447" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional · 65%</text>
+<text x="678" y="447" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional · 65% base</text>
 <text x="678" y="472" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">11,613 tokens   /   0.749 change</text>
-<text x="635" y="505" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Percentages give the Romanian training share.</text>
+<text x="635" y="505" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Percentages give the base mix’s Romanian share.</text>
 <text x="635" y="530" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">All four use digit and hyphen splitting.</text>
 <text x="32" y="578" text-anchor="start" font-size="16" font-weight="400" fill="#162f43">At point 4 the default used 20 fewer tokens than SuperBPE B Unicode, all on emoji-bearing variants.</text>
 </svg>

@@ -8063,7 +8063,7 @@
       ]
     },
     "quota-both-B-unicode-regional": {
-      "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+      "label": "SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens",
       "clean": 47863,
       "edited": 1388724,
       "extra": 192466,

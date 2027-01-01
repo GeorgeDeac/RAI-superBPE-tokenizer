@@ -318,12 +318,12 @@ def pages(directory, results):
             links.append(f"[Stable IDs]({index})")
         if stem != "README":
             links.append(f"[JSON]({stem}.json)")
-        key = ("Romanian shares refer to the tokenizer training mix by character count. "
+        key = ("Romanian shares describe the base training mix by character count. "
                "SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. ")
         if any(n in results["g2"]["models"] for n in COVERAGE):
             key += "SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. "
         if REGIONAL in results["g2"]["models"]:
-            key += "SuperBPE B Unicode + regional keeps all 96,512 Unicode IDs and adds 1,792 entries for a total of 98,304. "
+            key += "SuperBPE B Unicode + regional keeps all 96,512 earlier IDs and adds 1,280 Unicode rules and 512 pairs learned separately from six Wikipedia editions, for a total of 98,304. "
         key += f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present."
         documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
     return documents

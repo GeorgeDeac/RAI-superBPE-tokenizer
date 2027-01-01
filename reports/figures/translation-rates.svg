@@ -27,7 +27,7 @@
 <rect x="280" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="280" y="272" width="79.42" height="8" rx="4" fill="#3466af"/>
 <text x="486" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.073</text>
-<text x="38" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">BPE 96k · same training mix</text>
+<text x="38" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">BPE 96k · same base mix</text>
 <rect x="40" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="40" y="308" width="111.74" height="8" rx="4" fill="#087462"/>
 <text x="246" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.907</text>
@@ -109,7 +109,7 @@
 <rect x="784" y="272" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="784" y="272" width="79.14" height="8" rx="4" fill="#3466af"/>
 <text x="990" y="281" text-anchor="end" font-size="14" font-weight="650" fill="#3466af">1.069</text>
-<text x="542" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">BPE 96k · same training mix</text>
+<text x="542" y="303" text-anchor="start" font-size="15" font-weight="500" fill="#162f43">BPE 96k · same base mix</text>
 <rect x="544" y="308" width="148.00" height="8" rx="4" fill="#e5edf2"/>
 <rect x="544" y="308" width="111.36" height="8" rx="4" fill="#087462"/>
 <text x="750" y="317" text-anchor="end" font-size="14" font-weight="650" fill="#087462">4.891</text>

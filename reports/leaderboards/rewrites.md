@@ -24,7 +24,7 @@ We resample whole families within each phenomenon 5,000 times with seed 20270101
 
 | Abs. rank | Tokenizer | Total IDs | Size rank | Net | Absolute | Relative | Rel. rank | P95 | Frontier |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 11,613 | 4 | +0.296 | 0.749 | 5.871% | 23 | 3 | Yes |
+| 1 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 11,613 | 4 | +0.296 | 0.749 | 5.871% | 23 | 3 | Yes |
 | 2 | SuperBPE B · 65% Romanian · digits + hyphens | 11,633 | 5 | +0.340 | 0.771 | 6.045% | 30 | 3 | No |
 | 2 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 11,633 | 5 | +0.340 | 0.771 | 6.045% | 30 | 3 | No |
 | 2 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 11,633 | 5 | +0.340 | 0.771 | 6.045% | 30 | 3 | No |
@@ -100,7 +100,7 @@ The difference is the row’s mean absolute change minus that of SuperBPE B Unic
 
 | Rank | Tokenizer | Absolute 95% CI | Relative 95% CI (%) | Difference [95% CI] | Frontier draws | Changed | Loss | UNK |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 0.607 to 0.893 | 4.78 to 7.01 | +0.000 [+0.000, +0.000] | 80.5% | 45 | 0 | 0 |
+| 1 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 0.607 to 0.893 | 4.78 to 7.01 | +0.000 [+0.000, +0.000] | 80.5% | 45 | 0 | 0 |
 | 2 | SuperBPE B · 65% Romanian · digits + hyphens | 0.624 to 0.922 | 4.87 to 7.26 | +0.022 [-0.022, +0.078] | 9.9% | 45 | 0 | 0 |
 | 2 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.624 to 0.922 | 4.87 to 7.26 | +0.022 [-0.022, +0.078] | 9.9% | 45 | 0 | 0 |
 | 2 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 0.624 to 0.922 | 4.87 to 7.26 | +0.022 [-0.022, +0.078] | 9.9% | 45 | 0 | 0 |
@@ -175,7 +175,7 @@ The difference is the row’s mean absolute change minus that of SuperBPE B Unic
 
 | Abs. rank | Tokenizer | Total IDs | Size rank | Net | Absolute | Relative | Rel. rank | P95 | Frontier |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 10,215 | 4 | +0.328 | 0.832 | 6.685% | 32 | 3 | Yes |
+| 1 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 10,215 | 4 | +0.328 | 0.832 | 6.685% | 32 | 3 | Yes |
 | 2 | SuperBPE B · 65% Romanian · digits + hyphens | 10,235 | 5 | +0.378 | 0.857 | 6.884% | 42 | 3 | No |
 | 2 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 10,235 | 5 | +0.378 | 0.857 | 6.884% | 42 | 3 | No |
 | 2 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 10,235 | 5 | +0.378 | 0.857 | 6.884% | 42 | 3 | No |
@@ -251,7 +251,7 @@ The difference is the row’s mean absolute change minus that of SuperBPE B Unic
 
 | Rank | Tokenizer | Absolute 95% CI | Relative 95% CI (%) | Difference [95% CI] | Frontier draws | Changed | Loss | UNK |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 0.679 to 0.995 | 5.44 to 8.02 | +0.000 [+0.000, +0.000] | 81.5% | 0 | 0 | 0 |
+| 1 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 0.679 to 0.995 | 5.44 to 8.02 | +0.000 [+0.000, +0.000] | 81.5% | 0 | 0 | 0 |
 | 2 | SuperBPE B · 65% Romanian · digits + hyphens | 0.696 to 1.022 | 5.57 to 8.26 | +0.025 [-0.025, +0.086] | 11.0% | 0 | 0 | 0 |
 | 2 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.696 to 1.022 | 5.57 to 8.26 | +0.025 [-0.025, +0.086] | 11.0% | 0 | 0 | 0 |
 | 2 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 0.696 to 1.022 | 5.57 to 8.26 | +0.025 [-0.025, +0.086] | 11.0% | 0 | 0 | 0 |

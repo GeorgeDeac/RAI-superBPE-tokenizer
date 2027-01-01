@@ -133,7 +133,7 @@ Re-encoding the longest prompt texts with SuperBPE B Unicode + regional took **1
 | SuperBPE A · 70% Romanian · digits + hyphens | 15,631 | 62,428 | 125,153 | 241,264 | +15.55% |
 | SuperBPE A · 65% Romanian · digits + hyphens | 15,608 | 62,451 | 125,260 | 241,489 | +15.47% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 15,657 | 62,597 | 125,526 | 242,114 | +15.25% |
-| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 15,652 | 62,685 | 125,676 | 242,465 | +15.13% |
+| SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens | 15,652 | 62,685 | 125,676 | 242,465 | +15.13% |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 15,671 | 62,751 | 125,805 | 242,649 | +15.07% |
 | SuperBPE B · 65% Romanian · digits + hyphens | 15,682 | 62,790 | 125,897 | 242,749 | +15.03% |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 15,682 | 62,790 | 125,897 | 242,749 | +15.03% |

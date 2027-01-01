@@ -18,7 +18,7 @@ python -m benchmarks.efficiency_stats --check
 python -m benchmarks.report --check
 ```
 
-The first evaluation scores **47 local configurations** from the 28 bundled tokenizers and 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B-unicode-regional` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**. Add `quota-both-B-unicode` for the previous default. The [model index](model-index.md) maps figure labels to command arguments.
+The first evaluation scores **47 local configurations** from the 28 bundled tokenizers and 19 [historical controls](../data/controls/README.md). Use `--models ro70-baseline quota-both-B-unicode-regional` to compare **BPE 96k (released) · 70% Romanian · standard** with **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens**. Add `quota-both-B-unicode` for the previous default. The [model index](model-index.md) maps figure labels to command arguments.
 
 The linguistic command accepts package names for its subset mode. The supplement covers RAI108. The throughput command repeats the protocol and records new timings. Only deterministic outputs are checked for equality. The report command verifies the generated README tables, model index, comparison and experiment reports, linguistic pages, [training data tables](training-data.md), [paired-corpus reports](parallel.md), figures, offline HTML tools and joined metrics against the complete saved evidence. Omit its `--check` to rebuild those files.
 

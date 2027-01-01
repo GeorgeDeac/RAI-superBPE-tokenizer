@@ -84,13 +84,13 @@ def chart(name, metric, rows, lower):
         color = "#097762" if key == name else "#6d88ae"
         label = candidate if key == name else key
         font_size = 13 if len(label) > 55 else 14
-        text = label if len(label) <= 64 else label[:61] + "…"
+        text = label if len(label) <= 72 else label[:71] + "…"
         svg.extend(
             [
                 f'<g transform="translate(0 {y})" font-size="14"><title>{html.escape(label)}</title>',
                 f'<text x="26" y="5" fill="#526982">{rank}</text>',
                 f'<text x="64" y="5" font-size="{font_size}">{html.escape(text)}</text>',
-                f'<rect x="548" y="-10" width="{350 * value / maximum:.3f}" height="20" rx="4" fill="{color}"/>',
+                f'<rect x="588" y="-10" width="{310 * value / maximum:.3f}" height="20" rx="4" fill="{color}"/>',
                 f'<text x="1032" y="5" text-anchor="end" font-weight="bold">{fmt(value)}</text></g>',
             ]
         )

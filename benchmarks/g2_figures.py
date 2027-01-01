@@ -94,7 +94,7 @@ def spelling(rows):
                 chart.items.append(f'<circle cx="485" cy="{y + offset}" r="3" fill="{color}"/>')
             number = f"{value:+.3f}%".replace("-", "−") if value else "0%"
             chart.label(edge, y + 6, number, 17, color, 650, "end")
-    chart.label(32, bottom + 34, "* Local profiles. The six SuperBPE configurations shown use 65% Romanian and split digits and hyphens.", 16, INK)
+    chart.label(32, bottom + 34, "* Local profiles. All six SuperBPE tokenizers share a 65% Romanian base mix and split digits and hyphens.", 16, INK)
     chart.label(32, bottom + 65, "A shorter sequence after removing diacritics can still lose meaning. This test measures length only.", 16, MUTED)
     return chart.svg() + "\n"
 

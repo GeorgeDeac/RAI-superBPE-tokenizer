@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="name description">
-<title id="name">Tokenizer training data by source</title><desc id="description">65% Romanian mix. FineWeb-2 35.62% · HPLT 2.0 29.38% · FineWeb-Edu 20.00% · CodeParrot-clean 10.00% · FineMath 5.00%. Bars compare all three samples by character count.</desc>
+<title id="name">Base tokenizer training data by source</title><desc id="description">65% Romanian base mix. FineWeb-2 35.62% · HPLT 2.0 29.38% · FineWeb-Edu 20.00% · CodeParrot-clean 10.00% · FineMath 5.00%. The regional fit uses a separate Wikipedia sample.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="640" rx="18" fill="#f4f7f9"/>
 <text x="32" y="44" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">What trained the shared 96k SuperBPE B vocabulary?</text>
@@ -47,8 +47,8 @@
 <text x="904" y="354" text-anchor="end" font-size="18" font-weight="400" fill="#162f43">19,619</text>
 <text x="1008" y="354" text-anchor="end" font-size="18" font-weight="700" fill="#162f43">5.00%</text>
 <rect x="32" y="402" width="976.00" height="1" rx="0" fill="#ccd8de"/>
-<text x="32" y="441" text-anchor="start" font-size="22" font-weight="700" fill="#162f43">How the training mixes compare</text>
-<text x="1008" y="440" text-anchor="end" font-size="16" font-weight="400" fill="#4b6477">Share of all characters in each sample</text>
+<text x="32" y="441" text-anchor="start" font-size="22" font-weight="700" fill="#162f43">How the base mixes compare</text>
+<text x="1008" y="440" text-anchor="end" font-size="16" font-weight="400" fill="#4b6477">Character shares exclude the regional Wikipedia sample</text>
 <text x="32" y="483" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">65% Romanian</text>
 <g><title>65% Romanian · FineWeb-2 · 35.6243%</title>
 <rect x="213" y="462" width="283.21" height="31" rx="0" fill="#087462"/>

@@ -50,6 +50,8 @@ def release_rows(fits, release):
                 row["coverage"] = meta["coverage"]["mode"]
             rows.append(row)
         for row in rows:
+            if row["id"] == REGIONAL:
+                row["name"] = display_name(REGIONAL)
             row["subfolder"] = variant_path(row["id"], DEFAULT)
     return rows
 

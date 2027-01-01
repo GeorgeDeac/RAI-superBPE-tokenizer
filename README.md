@@ -32,7 +32,7 @@ Each row compares identical Romanian inputs. We estimate the 95% intervals by re
 <details>
 <summary>📊 &nbsp;<strong>Why choose this vocabulary?</strong> &nbsp;<kbd>12 candidates tested</kbd></summary>
 
-The [selection study](reports/selection/README.md) compares 12 candidates with the previous default, released RAI BPE 96k and Neurograf 80k. The regional extension keeps existing ID meanings while reducing both token count and byte fallback.
+The [selection study](reports/selection/README.md) compares 12 candidates with the previous default, released RAI BPE 96k and Neurograf 80k. The combined Unicode and regional extensions preserve existing ID meanings and reduce both token count and byte fallback.
 
 | Tokenizer | Active IDs | Romanian tokens ↓ | G2 fallback ↓ | Overhead without diacritics ↓ |
 |---|---:|---:|---:|---:|
@@ -55,15 +55,15 @@ On [Romanian FLORES-200 and WMT16](reports/selection/README.md#translation-held-
 Consider **“Și-a luat o carte de la bibliotecă în 2026.”** The released RAI tokenizer needs **15 tokens** for this sentence. The default SuperBPE tokenizer needs **9**.
 
 1. **First stage · 80,000 entries.** The Romanian splitting rules let SuperBPE B keep `Și-a` together and group the digits of `2026` into `202` and `6`. At this point the sentence takes **12 tokens**.
-2. **Second stage · 16,000 entries.** Each new merge must appear in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
+2. **Second stage · 16,000 base merges.** Each pair in the original SuperBPE B fit appeared in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
 
-**Another 2,304 entries improve coverage.** SuperBPE B Unicode added 512 merges for sequences such as ` Č`. SuperBPE B Unicode + regional adds [1,280 more Unicode merges](docs/unicode-upgrade.md) and [512 regional merges](docs/regional.md). For example, `нд` now takes one token. The sentence above still takes nine. Each token is one integer and uses a standard embedding table.
+**The default adds 2,304 rules to the second stage.** Two Unicode extensions help keep characters intact. We learned the final 512 merges separately from six Wikipedia editions. For example, `нд` now takes one token. The sentence above still takes nine. [How the 98,304 entries were built](#training)
 
 Each block below represents one token. Dots mark spaces.
 
 [![The example sentence splits into 15 tokens with released RAI BPE, 12 with the matching single-stage BPE and 9 with SuperBPE B Unicode + regional.](reports/figures/segmentation.svg)](reports/figures/segmentation.svg)
 
-Each of the [12 original SuperBPE variants](docs/model-index.md) has **96,000 vocabulary entries**. SuperBPE A reserves 32,000 for the second stage, SuperBPE B reserves 16,000 and SuperBPE C reserves 8,000. We trained each with either 65% or 70% Romanian text by character count, using standard splitting or the Romanian digit and hyphen rules. The three coverage profiles extend the version of SuperBPE B trained on 65% Romanian text with digit and hyphen rules.
+Each of the [12 original SuperBPE variants](docs/model-index.md) has **96,000 vocabulary entries**. SuperBPE A reserves 32,000 for the second stage, SuperBPE B reserves 16,000 and SuperBPE C reserves 8,000. We trained each with either 65% or 70% Romanian text by character count, using standard splitting or the Romanian digit and hyphen rules. All three coverage profiles extend the same SuperBPE B fit with digit and hyphen splitting. In the leaderboard, **65% Romanian base** describes that original sample. The separate Wikipedia excerpts are excluded from the percentage.
 
 ## Romanian leaderboard
 
@@ -77,7 +77,7 @@ The table shows selected rows from the full ranking of 68 tokenizers. **Fertilit
 | Rank | Tokenizer | Tokens ↓ | Tokens / word ↓ | Chars / token ↑ | vs RAI 96k |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 1.396 | 4.969 | -15.73% |
-| 2 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 2,236,619 | 1.397 | 4.966 | -15.68% |
+| 2 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 2,236,619 | 1.397 | 4.966 | -15.68% |
 | 3 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 1.399 | 4.960 | -15.58% |
 | 4 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,240,189 | 1.399 | 4.958 | -15.54% |
 | 5 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,241,911 | 1.400 | 4.954 | -15.48% |
@@ -109,7 +109,7 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 | Rank | Tokenizer | Tokens ↓ | Tokens / word ↓ | Chars / token ↑ | vs RAI 96k |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 1.396 | 4.969 | -15.73% |
-| 2 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 2,236,619 | 1.397 | 4.966 | -15.68% |
+| 2 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 2,236,619 | 1.397 | 4.966 | -15.68% |
 | 3 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 1.399 | 4.960 | -15.58% |
 | 4 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,240,189 | 1.399 | 4.958 | -15.54% |
 | 5 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,241,911 | 1.400 | 4.954 | -15.48% |
@@ -199,7 +199,7 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 
 SuperBPE B Unicode + regional saved **415,897 tokens** across Wikipedia, books and legislation. With this mix, 256 tokens hold about **183 words** with the default and **155** with released RAI BPE. That gives the same window room for roughly **18.6% more text**. [How we estimate capacity](reports/comparison.md#matched-romanian-evaluation)
 
-Compared with RAI BPE, the default shortened **3,056 of 3,126 documents**, tied on 36 and lengthened 34. Against a single-stage BPE with the same base training mix and digit and hyphen rules, it saved **11.64%** overall. [Paired results by tokenizer](reports/comparison.md#paired-savings-for-the-default-tokenizer)
+Compared with RAI BPE, the default shortened **3,056 of 3,126 documents**, tied on 36 and lengthened 34. Against a single-stage BPE with the same base training mix and digit and hyphen rules, it saved **11.64%** overall. That comparison includes the larger vocabulary and the separate Wikipedia fit. [Paired results by tokenizer](reports/comparison.md#paired-savings-for-the-default-tokenizer)
 
 [![Romanian token counts on 3,126 documents. SuperBPE A leads with 2,235,267 tokens and SuperBPE B Unicode + regional uses 2,236,619.](reports/figures/public.svg)](reports/figures/public.svg)
 
@@ -389,7 +389,7 @@ Removing diacritics from the 108 RAI prompts raised the SuperBPE B Unicode + reg
 
 On **2,009 FLORES-200 translation pairs**, SuperBPE B Unicode + regional used **47,965 Romanian tokens** and **45,994 English tokens**. On **1,999 WMT16 news pairs** it used **43,934 and 44,976** respectively. Romanian took 4.29% more tokens on FLORES and 2.32% fewer on WMT16.
 
-Against a single-stage 96k BPE trained on the same base mix, the default saved **18.73%** on Romanian FLORES text and **18.72%** on WMT16 news.
+Compared with the single-stage 96k BPE trained on the same base mix, the default saved **18.73%** on Romanian FLORES text and **18.72%** on WMT16 news.
 
 [![Characters per token and tokens per word on both sides of FLORES-200 and WMT16](reports/figures/translation-rates.svg)](reports/parallel/README.md#flores-200-compression-and-fertility)
 
@@ -407,7 +407,7 @@ Each number is the average tokens per sentence. Rank follows the Romanian FLORES
 | 2 | SuperBPE A · 65% Romanian · digits + hyphens | 23.592 | 22.703 | 21.643 | 22.259 |
 | 3 | SuperBPE B · 70% Romanian · digits + hyphens | 23.702 | 23.824 | 21.876 | 23.368 |
 | 4 | SuperBPE A · 70% Romanian · standard | 23.844 | 24.125 | 21.970 | 23.574 |
-| 5 | **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 23.875 | 22.894 | 21.978 | 22.499 |
+| 5 | **SuperBPE B Unicode + regional · 65% Romanian base · digits + hyphens** | 23.875 | 22.894 | 21.978 | 22.499 |
 | 6 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 23.881 | 22.896 | 21.980 | 22.501 |
 | 7 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 23.885 | 22.900 | 21.980 | 22.501 |
 | 7 | SuperBPE B · 65% Romanian · digits + hyphens | 23.885 | 22.900 | 21.980 | 22.501 |
@@ -668,7 +668,7 @@ python -m pip install -e .
 rai-superbpe compare "Și-a luat o carte de la bibliotecă în 2026."
 ```
 
-The command prints token IDs, counts and decoded text. You should see **15** tokens for released RAI BPE, **12** for the single-stage BPE and **9** for SuperBPE B Unicode + regional. The last two tokenizers share the same training mix. To try it in Python, encode a batch and decode the first result.
+The command prints token IDs, counts and decoded text. You should see **15** tokens for released RAI BPE, **12** for the single-stage BPE and **9** for SuperBPE B Unicode + regional. The last two share the same base training mix. SuperBPE B Unicode + regional also uses [512 merges learned from Wikipedia](#training). To try it in Python, encode a batch and decode the first result.
 
 ```python
 from rai_superbpe import load, raw_batch
@@ -821,13 +821,33 @@ Replace `vllm` with `sglang` in both commands to switch engines. The API listens
 
 ## Training
 
-The two stages of the original 96k SuperBPE B tokenizer learned from the same **515,238 documents** containing **1,998,021,121 characters**. By character count, **65%** came from Romanian FineWeb-2 and HPLT, **20%** from English FineWeb-Edu, **10%** from CodeParrot-clean and **5%** from FineMath. Romanian text is normalized to NFC and legacy `ş` and `ţ` are mapped to `ș` and `ț`. Missing diacritics are left as written.
+We trained both stages of the original 96,000-entry SuperBPE B tokenizer on **515,238 documents** (1,998,021,121 characters). The **65% Romanian base** label refers to the share of characters from Romanian FineWeb-2 and HPLT. English FineWeb-Edu supplied **20%**, CodeParrot-clean **10%** and FineMath **5%**.
 
-[![The base training data by source, with the two other training mixtures for comparison.](reports/figures/training-mix.svg)](reports/figures/training-mix.svg)
+[![Base training mixes by character count, excluding the separate Wikipedia sample](reports/figures/training-mix.svg)](reports/figures/training-mix.svg)
+
+### How the 98,304 entries were built
+
+SuperBPE B Unicode + regional keeps the original 96,000 IDs and adds 2,304 entries. The first stage includes reserved IDs.
+
+<!-- vocabulary-components -->
+| Component | Training input | New entries | Running total |
+| --- | --- | ---: | ---: |
+| Stage 1 · BPE | Base sample of 515,238 documents | 80,000 | 80,000 |
+| Stage 2 · SuperBPE | Pairs found in at least 100 of those documents | 16,000 | 96,000 |
+| Unicode coverage | Character inventory and counts from the first 8,192 documents | 512 | 96,512 |
+| Extended Unicode coverage | Curated characters and counts from the same subset | 1,280 | 97,792 |
+| Regional vocabulary | Excerpts from 325 articles across 6 Wikipedia editions | 512 | 98,304 |
+<!-- /vocabulary-components -->
+
+**The final 512 merges account for 0.52% of the vocabulary.** Only these merges used a separate training sample. We fitted them on excerpts from [325 Wikipedia articles](docs/training-data.md#regional-pair-training) in Romanian, German, Hungarian, Ukrainian, Bulgarian and Serbian. We sampled about 500,000 UTF-8 bytes per language and required each pair to appear in at least three articles in one language.
+
+The tokenizer still encodes text in **two stages**. After BPE produces the initial tokens, one ranked table applies all 18,304 second-stage rules, including the Unicode and regional additions. IDs 0–96,511 keep their earlier meanings, although a new merge can shorten the sequence.
+
+### Train or rebuild a tokenizer
 
 To train a small tokenizer on your CPU, start with the [20-document example](docs/training.md#train-and-load-a-small-model). The trainer accepts plain text, JSONL and gzip files. The [full training guide](docs/training.md) covers corpus preparation, vocabulary sizes, phrase learning and alignment. The [dataset record](docs/training-data.md) includes exact counts, versions and exclusions.
 
-To [rebuild the coverage profiles](docs/training.md#rebuild-the-byte-coverage-profiles), start from the frozen SuperBPE B tokenizer. SuperBPE B Reuse derives 311 rules from its existing pieces. SuperBPE B Unicode uses a character inventory and counts from the first 8,192 training records to select 512 extra merges. SuperBPE B Unicode + regional then adds [1,280 Unicode rules](docs/unicode-upgrade.md) and [512 merges learned from regional Wikipedia text](docs/regional.md).
+To [rebuild the default](docs/training.md#rebuild-the-default-tokenizer), start with SuperBPE B Unicode, append [1,280 Unicode rules](docs/unicode-upgrade.md), then add the [512 regional pairs](docs/regional.md). The [earlier coverage profiles](docs/training.md#rebuild-the-byte-coverage-profiles) include SuperBPE B Reuse, a separate alternative that keeps the original 96,000 IDs.
 
 The [full-size selection study](docs/selection.md#reproduce) rebuilds the alternative merge tables from archived training counts. Run `python -m benchmarks.selection --check` to verify its tables and plots, or `python -m benchmarks.scratch --check` to check the eight decoder runs.
 

@@ -16,6 +16,7 @@ datasets:
 - HuggingFaceFW/fineweb-edu
 - codeparrot/codeparrot-clean
 - HuggingFaceTB/finemath
+- wikimedia/wikipedia
 ---
 
 # RAI SuperBPE tokenizer
@@ -154,7 +155,9 @@ tok_a = AutoTokenizer.from_pretrained(
 assert tok_a.engine.cutoff == 64_000
 ```
 
-| Romanian share by character | Splitting | Folder under `variants/` |
+The folder names `ro65` and `ro70` describe the [base training mix](#training-data-and-attribution). The regional profile also uses a separate six-language Wikipedia sample.
+
+| Romanian share of base characters | Splitting or profile | Folder under `variants/` |
 | --- | --- | --- |
 | 65% | Digits and hyphens | `ro65-digits-hyphens-a`, `ro65-digits-hyphens-b`, `ro65-digits-hyphens-c` |
 | 65% | SuperBPE B byte coverage | `ro65-digits-hyphens-b-reuse`, `ro65-digits-hyphens-b-unicode` |
@@ -199,9 +202,9 @@ assert raw.decode(raw.encode(source)) == source
 Consider **“Și-a luat o carte de la bibliotecă în 2026.”** The released RAI tokenizer needs **15 tokens** for this sentence. The default SuperBPE tokenizer needs **9**.
 
 1. **First stage · 80,000 entries.** The Romanian splitting rules let SuperBPE B keep `Și-a` together and group the digits of `2026` into `202` and `6`. At this point the sentence takes **12 tokens**.
-2. **Second stage · 16,000 entries.** Each new merge must appear in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
+2. **Second stage · 16,000 base merges.** Each pair in the original SuperBPE B fit appeared in at least 100 training documents. In this example, `o carte` becomes one token, `de la` becomes another, and the token for `în` absorbs the space before the year. Those three merges bring the count down to **9**.
 
-**Another 2,304 entries improve coverage.** SuperBPE B Unicode added 512 merges for sequences such as ` Č`. SuperBPE B Unicode + regional adds [1,280 more Unicode merges](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/unicode-upgrade.md) and [512 regional merges](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/regional.md). For example, `нд` now takes one token. The sentence above still takes nine. Each token is one integer and uses a standard embedding table.
+**The default adds 2,304 rules to the second stage.** Two Unicode extensions help keep characters intact. We learned the final 512 merges separately from six Wikipedia editions. For example, `нд` now takes one token. The sentence above still takes nine. [How the 98,304 entries were built](#training-data-and-attribution)
 
 Each block below represents one token. Dots mark spaces.
 
@@ -210,7 +213,7 @@ Each block below represents one token. Dots mark spaces.
 <details>
 <summary>📊 &nbsp;<strong>Why choose this vocabulary?</strong> &nbsp;<kbd>12 candidates tested</kbd></summary>
 
-The [selection study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/selection/README.md) compares 12 candidates with the previous default, released RAI BPE 96k and Neurograf 80k. The regional extension keeps existing ID meanings while reducing both token count and byte fallback.
+The [selection study](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/selection/README.md) compares 12 candidates with the previous default, released RAI BPE 96k and Neurograf 80k. The combined Unicode and regional extensions preserve existing ID meanings and reduce both token count and byte fallback.
 
 | Tokenizer | Active IDs | Romanian tokens ↓ | G2 fallback ↓ | Overhead without diacritics ↓ |
 |---|---:|---:|---:|---:|
@@ -239,7 +242,7 @@ SuperBPE B Unicode + regional came second, just **1,352 tokens** behind SuperBPE
 
 SuperBPE B Unicode + regional saved **415,897 tokens** across Wikipedia, books and legislation. With this mix, 256 tokens hold about **183 words** with the default and **155** with released RAI BPE. That gives the same window room for roughly **18.6% more text**. [How we estimate capacity](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#matched-romanian-evaluation)
 
-Compared with RAI BPE, the default shortened **3,056 of 3,126 documents**, tied on 36 and lengthened 34. Against a single-stage BPE with the same base training mix and digit and hyphen rules, it saved **11.64%** overall. [Paired results by tokenizer](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#paired-savings-for-the-default-tokenizer)
+Compared with RAI BPE, the default shortened **3,056 of 3,126 documents**, tied on 36 and lengthened 34. Against a single-stage BPE with the same base training mix and digit and hyphen rules, it saved **11.64%** overall. That comparison includes the larger vocabulary and the separate Wikipedia fit. [Paired results by tokenizer](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#paired-savings-for-the-default-tokenizer)
 
 [![Romanian token counts on 3,126 documents. SuperBPE A leads with 2,235,267 tokens and SuperBPE B Unicode + regional uses 2,236,619.](./assets/romanian-leaderboard.png)](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/figures/public.svg)
 
@@ -382,7 +385,7 @@ Removing diacritics from the 108 RAI prompts raised the SuperBPE B Unicode + reg
 
 On **2,009 FLORES-200 translation pairs**, SuperBPE B Unicode + regional used **47,965 Romanian tokens** and **45,994 English tokens**. On **1,999 WMT16 news pairs** it used **43,934 and 44,976** respectively. Romanian took 4.29% more tokens on FLORES and 2.32% fewer on WMT16.
 
-Against a single-stage 96k BPE trained on the same base mix, the default saved **18.73%** on Romanian FLORES text and **18.72%** on WMT16 news.
+Compared with the single-stage 96k BPE trained on the same base mix, the default saved **18.73%** on Romanian FLORES text and **18.72%** on WMT16 news.
 
 [![Characters per token and tokens per word on both sides of FLORES-200 and WMT16](./assets/translation-rates.png)](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/parallel/README.md#flores-200-compression-and-fertility)
 
@@ -555,13 +558,31 @@ The [native Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tr
 
 ## Training data and attribution
 
-SuperBPE B learned from **515,238 documents** containing **1,998,021,121 characters**. By character count, **65%** came from Romanian FineWeb-2 and HPLT, **20%** from English FineWeb-Edu, **10%** from CodeParrot-clean and **5%** from FineMath. SuperBPE B Reuse derives its rules from the frozen vocabulary. SuperBPE B Unicode combines a character inventory with counts from the first 8,192 records in the same training sample. The other SuperBPE training mix uses 70% Romanian. The graphic also includes the 47.5% Romanian mix used by historical comparison tokenizers on GitHub.
+We trained both stages of the original 96,000-entry SuperBPE B tokenizer on **515,238 documents** (1,998,021,121 characters). The **65% Romanian base** label refers to the share of characters from Romanian FineWeb-2 and HPLT. English FineWeb-Edu supplied **20%**, CodeParrot-clean **10%** and FineMath **5%**.
 
-To [rebuild the coverage profiles](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md#rebuild-the-byte-coverage-profiles), start from the frozen SuperBPE B tokenizer. SuperBPE B Reuse derives 311 rules from its existing pieces. SuperBPE B Unicode uses a character inventory and counts from the first 8,192 training records to select 512 extra merges. SuperBPE B Unicode + regional then adds [1,280 Unicode rules](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/unicode-upgrade.md) and [512 merges learned from regional Wikipedia text](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/regional.md).
+![Base training mixes by character count, excluding the separate Wikipedia sample](./assets/training-mix.png)
 
-![Training datasets for the default tokenizer and character shares for the comparison mixes](./assets/training-mix.png)
+### How the 98,304 entries were built
 
-[Dataset versions and filtering](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training-data.md) · [Training recipe](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md) · [Reproduce the results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer#reproduce-the-results)
+SuperBPE B Unicode + regional keeps the original 96,000 IDs and adds 2,304 entries. The first stage includes reserved IDs.
+
+<!-- vocabulary-components -->
+| Component | Training input | New entries | Running total |
+| --- | --- | ---: | ---: |
+| Stage 1 · BPE | Base sample of 515,238 documents | 80,000 | 80,000 |
+| Stage 2 · SuperBPE | Pairs found in at least 100 of those documents | 16,000 | 96,000 |
+| Unicode coverage | Character inventory and counts from the first 8,192 documents | 512 | 96,512 |
+| Extended Unicode coverage | Curated characters and counts from the same subset | 1,280 | 97,792 |
+| Regional vocabulary | Excerpts from 325 articles across 6 Wikipedia editions | 512 | 98,304 |
+<!-- /vocabulary-components -->
+
+**The final 512 merges account for 0.52% of the vocabulary.** Only these merges used a separate training sample. We fitted them on excerpts from [325 Wikipedia articles](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training-data.md#regional-pair-training) in Romanian, German, Hungarian, Ukrainian, Bulgarian and Serbian. We sampled about 500,000 UTF-8 bytes per language and required each pair to appear in at least three articles in one language.
+
+The tokenizer still encodes text in **two stages**. After BPE produces the initial tokens, one ranked table applies all 18,304 second-stage rules, including the Unicode and regional additions. IDs 0–96,511 keep their earlier meanings, although a new merge can shorten the sequence.
+
+The excerpts come from [Wikimedia’s November 2023 snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa). See the [source terms and overlap checks](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/regional.md#data-licensing-and-exclusions).
+
+[Rebuild the default](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md#rebuild-the-default-tokenizer) · [Dataset versions and filtering](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training-data.md) · [Training recipe](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/training.md) · [Reproduce the results](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer#reproduce-the-results)
 
 ## Credits and references
 

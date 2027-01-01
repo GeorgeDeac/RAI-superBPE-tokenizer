@@ -39,6 +39,10 @@ def test_hub_release_preserves_previous_folders_and_adds_regional_default():
     assert by_id["ro70-baseline-C"] == "variants/ro70-standard-c"
     assert len(set(by_id.values())) == 15
     assert [r["id"] for r in rows[-3:]] == [*COVERAGE, REGIONAL]
+    old_rows = [*rows[:-1], dict(rows[-1], name="old display label")]
+    published = {"default": DEFAULT, "variants": old_rows}
+    assert release_rows(published, release=True) == rows
+    assert release_rows(published, release=False) == old_rows
     assert rows[-1] == {"name": display_name(REGIONAL), "id": REGIONAL, "subfolder": "",
                         "vocabulary": 98_304, "stage1": 80_000, "stage2": 18_304}
     card = (ROOT / "deployment/huggingface/model-card.md").read_text(encoding="utf-8")
