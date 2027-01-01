@@ -15,13 +15,13 @@ SuperBPE first learns frequent byte sequences inside words and then learns merge
 
 ## Load X from Hugging Face
 
-The experimental branch root provides **X learned, 117.9M parameters, seed 42**. These short training runs are for research. The example uses Transformers 5.27.1, PyTorch and the Python implementation hosted with the checkpoint. Review the [branch code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) before enabling remote code. Pin a commit for reproducible use.
+The experimental branch root provides **X learned, 117.9M parameters, seed 42**. These short training runs are for research. The example uses Transformers 5.27.1, PyTorch and the Python implementation hosted with the checkpoint. Review the [pinned code](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/62a3d00a20fc2699df5c9becd6ef1292800db21c) before enabling remote code. The example pins the tested release on `experimental/superbpe-plus`.
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 repo = "XooR/RAI-superBPE-tokenizer"
-options = dict(revision="experimental/superbpe-plus", trust_remote_code=True)
+options = dict(revision="62a3d00a20fc2699df5c9becd6ef1292800db21c", trust_remote_code=True)
 tok = AutoTokenizer.from_pretrained(repo, **options)
 model = AutoModelForCausalLM.from_pretrained(repo, **options).eval()
 assert len(tok) == model.config.vocab_size == 96_512

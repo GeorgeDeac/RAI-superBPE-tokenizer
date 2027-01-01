@@ -246,7 +246,9 @@ The tokenizer normalizes text to Unicode NFC and maps Romanian `ş/ţ` to `ș/ț
 
 The [Transformers guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/transformers.md) covers padding, offsets, tensors, Datasets, Trainer and generation. See the [serving guide](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/serving.md) for vLLM and SGLang.
 
-**Experimental SuperBPE+ X** uses the 96k B vocabulary plus separate fields for endings, capitalization and spacing, and punctuation. [X learned](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used 9.02% fewer context positions than B on the Romanian documents. It needs extra embeddings, prediction heads and serving support. The [experimental Hub branch](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) holds the X checkpoints. X parallel shares the adaptive specification. Use the root tokenizer for standard integer IDs.
+**Experimental SuperBPE+ X** uses the same 96,512-entry B Unicode vocabulary plus separate fields for endings, capitalization and spacing, and punctuation. [X learned](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.03% fewer positions** than B Unicode on 3,126 Romanian documents. X needs extra embeddings, prediction heads and serving support. The [experimental branch](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) has 24 Unicode checkpoints. Keep the [96k runtime and weights](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bee8fbe9ea669d5565f4d86867dffacbac5e0d9c) together for older models.
+
+**Experimental Rust integration.** The [native Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/rust-native) supports B Unicode, B Reuse and all 12 original SuperBPE fits through a custom Tokenizers build. The standard Hub tokenizer above works with the stock wheel.
 
 ## Training data and attribution
 
