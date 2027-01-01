@@ -2,9 +2,9 @@
 
 from html import escape
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import DEFAULT, UNICODE
 
-from .compare_common import CONTROL, name
+from .compare_common import CONTROL, name, short
 from .figures import GOLD, INK, MUTED, PINE, Chart
 
 DOMAINS = {"web": "RO web", "en": "English", "code": "Code", "maths": "Math", "all": "Pooled"}
@@ -103,7 +103,9 @@ def figure(summary, group):
         label, _, note = name(key).partition(" · ")
         if key == DEFAULT:
             chart.box(12, y - 17, 5, 35, PINE, 2)
-        chart.label(24, y - 2 if note else y + 5, label, 16, PINE if key == DEFAULT else INK, 650)
+        chart.label(
+            24, y - 2 if note else y + 5, label, 14 if key == DEFAULT else 16, PINE if key == DEFAULT else INK, 650
+        )
         if note:
             chart.label(24, y + 15, note, 13, MUTED)
     if multi:
@@ -176,9 +178,15 @@ def markdown(summary):
             f"{100 * web[DEFAULT]['input_bytes'] / total['input_bytes']:.1f}% of the input bytes."
         ),
         "",
-        "![Input bytes per token and fallback rates for all 28 tokenizers across four held-out files](domains.svg)",
+        f"![Bytes per token and fallback rates for {len(web)} tokenizers on four held-out files](domains.svg)",
         "",
         "## Held-out documents",
+        "",
+        (
+            f"The regional rules reduced the pooled count from {heldout['all'][UNICODE]['tokens']:,} IDs "
+            f"for {short(UNICODE)} to {total['tokens']:,} for {short(DEFAULT)}. "
+            f"Isolated decoding flagged {total['partial']:,} tokens, down from {heldout['all'][UNICODE]['partial']:,}."
+        ),
         "",
         (
             f"Every tokenizer received the same **{total['docs']:,} documents** from Romanian web text "
@@ -206,9 +214,13 @@ def markdown(summary):
             f"**{name(first)}** used the fewest tokens across all 409,836 sentences "
             f"({all_flores[first]['tokens']:,}). Its fallback rate was {percent(all_flores[first]['fallback_pct'])}%. "
             f"**{name(most)}** led the most individual subsets ({shortest[most]} of 204). "
-            f"The default **{name(DEFAULT)}** used the fewest tokens on Romanian and English. "
-            f"It used {all_flores[DEFAULT]['tokens']:,} tokens overall with "
-            f"{percent(all_flores[DEFAULT]['fallback_pct'])}% flagged. Its fallback rate was "
+            f"The default **{name(DEFAULT)}** used the fewest tokens on Romanian and English in this panel."
+        ),
+        "",
+        (
+            f"Across all subsets, {short(DEFAULT)} used {all_flores[DEFAULT]['tokens']:,} tokens with "
+            f"{percent(all_flores[DEFAULT]['fallback_pct'])}% flagged, compared with {all_flores[UNICODE]['tokens']:,} "
+            f"and {percent(all_flores[UNICODE]['fallback_pct'])}% for {short(UNICODE)}. The default’s rate was "
             f"{percent(flores['ron_Latn'][DEFAULT]['fallback_pct'])}% on Romanian and "
             f"{percent(flores['Deva'][DEFAULT]['fallback_pct'])}% across the Devanagari subsets."
         ),
@@ -216,7 +228,7 @@ def markdown(summary):
         "![Bytes per token above the fallback rate for each script group and tokenizer](domains-languages.svg)",
         "",
         (
-            "This comparison includes the four models in the [RAI coverage study](../coverage/domains.md) "
+            "This comparison includes the five models in the [RAI coverage study](../coverage/domains.md) "
             "and all eleven external references. The dev and devtest splits supply the same 997 and 1,012 positions per subset. "
             "Romanian and English appear separately. The other 125 Latin, 22 Arabic, 12 Cyrillic, "
             "10 Devanagari and 33 remaining subsets follow the script tags in FLORES. "
@@ -249,7 +261,7 @@ def markdown(summary):
             "characters in math and two in Marathi. Zero flags alone cannot establish losslessness."
         ),
         (
-            "- **Source data.** We use the four RAI models’ verified byte-boundary counts and reconstruction checks "
+            "- **Source data.** We use the five RAI models’ verified byte-boundary counts and reconstruction checks "
             "from [the original evidence](../coverage/domains.csv) where there is no literal U+FFFD. "
             "We reran math and Marathi for these models using the same isolated-ID test as the references. "
             f"On {name(DEFAULT)}, intact replacement characters added {literals['maths'][DEFAULT]} flags "

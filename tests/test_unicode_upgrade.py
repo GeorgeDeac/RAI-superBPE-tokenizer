@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from rai_superbpe import B96, MODELS, load, load_path, normalize
+from rai_superbpe import B96, UNICODE, MODELS, load, load_path, normalize
 from rai_superbpe.runtime import _complete
 from training.unicode_upgrade import (
     BASE, BUDGETS, PADDED_BUDGETS, SOURCE, extend_checkpoint, extension_rules,
@@ -18,7 +18,7 @@ from training.unicode_upgrade import (
 
 @pytest.fixture(scope="module")
 def base():
-    return load()
+    return load(UNICODE)
 
 
 @pytest.fixture(scope="module")
@@ -86,7 +86,7 @@ def test_mixed_windows_alignment_backends_and_normalization(base, upgraded, fold
     old, new = base.raw_batch(texts), upgraded.raw_batch(texts)
     assert new == load_path(folder, backend="portable").raw_batch(texts)
     aligned = load_path(folder, aligned=True)
-    assert aligned.perm[:BASE] == load(aligned=True).perm
+    assert aligned.perm[:BASE] == load(UNICODE, aligned=True).perm
     assert aligned.perm[BASE:] == list(range(BASE, BASE + max(BUDGETS)))
     assert aligned.raw_batch(texts) == [list(map(aligned.perm.__getitem__, row)) for row in new]
     for text, before, after in zip(texts, old, new, strict=True):

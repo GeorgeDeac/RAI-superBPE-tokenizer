@@ -6,7 +6,7 @@ import struct
 from importlib.metadata import version
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, normalize
+from rai_superbpe import UNICODE, normalize
 
 from .common import ROOT, read, sha
 from .compare_common import DEST, decode, encode, get_tokenizer, unknown_ids
@@ -118,7 +118,7 @@ def validate(data, rows, groups):
             domain["inputs"][k]["sha256_utf8_nul"] != data["inputs"][k]
             or domain["removed_exact_train_matches"][k]
             or any(normalize(t) != t for t in groups[k])
-            or sum(models[DEFAULT][k]["counts"]) != domain["results"]["unicode"][k]["tokens"]
+            or sum(models[UNICODE][k]["counts"]) != domain["results"]["unicode"][k]["tokens"]
         ):
             raise ValueError(f"Different technical holdout for {k}")
 

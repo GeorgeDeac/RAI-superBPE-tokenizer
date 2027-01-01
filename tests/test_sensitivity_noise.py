@@ -7,7 +7,7 @@ import pytest
 
 from benchmarks import sensitivity_noise as noise
 from benchmarks.common import read
-from rai_superbpe import normalize
+from rai_superbpe import DEFAULT, UNICODE, normalize
 
 
 @pytest.mark.parametrize("family", noise.FAMILIES)
@@ -83,6 +83,8 @@ def test_replay_input_hashes_and_review_saved_measurements():
     assert all(len(doc) == noise.WIDTH for doc in docs)
     assert len(data["conditions"]) == 1 + len(noise.DOSES) * len(noise.FAMILIES)
     clean = data["conditions"][0]["models"]
+    assert len(clean) == 6 and clean[DEFAULT]["tokens"] == 47863 and clean[UNICODE]["tokens"] == 47930
+    assert f"{DEFAULT}/manifest.json" in data["files_sha256"]
     for row, (meta, _) in zip(data["conditions"], noise.conditions(docs), strict=True):
         assert row == dict(meta, models=row["models"])
         models = row["models"]
@@ -100,6 +102,11 @@ def test_replay_input_hashes_and_review_saved_measurements():
         if row["family"] == "latin":
             assert models[noise.UNICODE]["partial"] < models[noise.REUSE]["partial"] < models[noise.B]["partial"]
             assert models[noise.UNICODE]["tokens"] < models[noise.REUSE]["tokens"] == models[noise.B]["tokens"]
+        if row["family"] in ("latin", "emoji"):
+            assert models[DEFAULT]["tokens"] < models[UNICODE]["tokens"]
+            assert models[DEFAULT]["partial"] < models[UNICODE]["partial"]
+        if row["family"] == "emoji" and row["dose_pct"] == 10:
+            assert (models[DEFAULT]["partial"], models[UNICODE]["partial"]) == (814, 4654)
     artifacts = noise.render(data)
     labels = [node.text for node in ET.fromstring(artifacts["noise.svg"]).findall("{*}text")]
     assert all(labels.count(name) == 2 for name in noise.LABELS.values())

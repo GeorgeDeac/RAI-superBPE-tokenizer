@@ -87,27 +87,30 @@ def rates(src, totals, table):
 def main_report(data, table, totals):
     corpora = data["corpora"]
     primary, news, raw = (corpora[key] for key in ("flores","wmt","raw"))
+    title_default = label_for(DEFAULT).title
+    count = len(primary["models"])
     sections = [
         "# Romanian and English on the same content",
         "[Project](../../README.md) · [Method and replay](../../docs/parallel.md) · "
         "[Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)",
         "How many input tokens do translations of the same sentence take? The paired tests encode each side "
         "separately, without a template or added control tokens. The table compares **" + label(DEFAULT) +
-        "** (96,512 entries) with its single-stage parent, **" + label(PARENT) + "** (96,000 entries).",
+        "** (98,304 entries) with its single-stage parent, **" + label(PARENT) + "** (96,000 entries).",
         headline(data, table),
         "The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. "
         "Brackets give 95% percentile intervals over 10,000 paired resamples of articles. "
         "A small language gap can also come from expensive English. Check both lengths.",
         "![Pooled character and word rates in Romanian and English on FLORES-200 and WMT16](../figures/translation-rates.svg)",
-        "[All 67 on FLORES-200](#flores-200-compression-and-fertility) · [All 67 on WMT16](#wmt16-news-compression-and-fertility)",
+        f"[All {count} on FLORES-200](#flores-200-compression-and-fertility) · [All {count} on WMT16](#wmt16-news-compression-and-fertility)",
         '<a id="how-the-coverage-variants-compare-with-b"></a>',
         "## How the coverage variants compare with SuperBPE B",
         ("SuperBPE B Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. SuperBPE B Unicode adds 512 IDs. "
+         f"{title_default} extends the v1.3.0 vocabulary with 1,280 Unicode and 512 regional merges. "
          "The table gives the change in total token count from the 96k SuperBPE B fit on each side. Negative values mean fewer tokens. "
          "**Tie** means equal totals in that language. We omit the interval for a tie only when both bounds are zero."),
         table(["Configuration", "FLORES RO", "FLORES EN", "WMT16 RO", "WMT16 EN"], [
             [label(n), *(count_delta(src["models"][n], src["models"][B96], s)
-                         for src in (primary, news) for s in ("ro", "en"))] for n in COVERAGE]),
+                         for src in (primary, news) for s in ("ro", "en"))] for n in (*COVERAGE, DEFAULT)]),
         "![Selected translations and the separate spacing control](../figures/parallel.svg)",
         "## Reading the tables",
         "ID counts are totals and means are tokens per sentence. The language gap is "
@@ -118,10 +121,10 @@ def main_report(data, table, totals):
         "Each **compression and fertility** table divides pooled Unicode characters by tokens (CR) and tokens "
         "by whitespace words (FR), separately per language. Translation changes both denominators. "
         "The [G2 spelling experiment](../efficiency/comparisons.md#spelling) instead keeps the words fixed.",
-        "![SuperBPE B Unicode savings against named references on each corpus](../figures/paired-savings.svg)",
-        "**Fewer IDs** compares the token count for SuperBPE B Unicode with each reference in that language, `100 × (1 − candidate / reference)`. "
+        f"![{title_default} savings against named references on each corpus](../figures/paired-savings.svg)",
+        f"**Fewer IDs** compares the token count for {title_default} with each reference in that language, `100 × (1 − candidate / reference)`. "
         "**More text** is the corresponding increase in nominal capacity, `100 × (reference / candidate − 1)`. "
-        "Negative numbers indicate a disadvantage for SuperBPE B Unicode. These are ratios of pooled totals.",
+        "Negative numbers indicate a disadvantage for the default. These are ratios of pooled totals.",
     ]
     for key, title, src in (("flores", "FLORES-200", primary), ("wmt", "WMT16 news", news)):
         sections += [
@@ -133,7 +136,7 @@ def main_report(data, table, totals):
             f"### {title} compression and fertility",
             f'{totals[key]["ro"]["words"]:,} Romanian words and {totals[key]["en"]["words"]:,} English words.',
             rates(src, totals[key], table),
-            f"### SuperBPE B Unicode savings on {title}",
+            f"### {title_default} savings on {title}",
             savings(src, table)]
     sections += [
         "## Direction and whitespace controls",
@@ -181,7 +184,8 @@ def sweep_report(data, table):
         "retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing "
         "fits. A separately trained model at that size may behave differently. "
         "The sweep uses the trained prefixes of SuperBPE A, SuperBPE B and SuperBPE C. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-superbpe-b) "
-        "measures SuperBPE B Reuse and SuperBPE B Unicode separately. Both apply coverage rules after the learned merges of SuperBPE B.",
+        "measures SuperBPE B Reuse, SuperBPE B Unicode and SuperBPE B Unicode + regional separately. "
+        "All three apply coverage rules after the learned merges of SuperBPE B.",
         "## Common budget of 80,174 entries",
         table(["Configuration", "RO mean", "EN mean", "RO vs EN", "Stage two entries"], [
             [label(n), f'{r["ro"]["mean"][0]:.2f}', f'{r["en"]["mean"][0]:.2f}', interval(r["gap"], True),

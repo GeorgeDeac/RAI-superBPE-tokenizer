@@ -122,18 +122,21 @@ def spans(tok, ids, text):
     return list(zip(cuts[:-1], cuts[1:], ids, strict=True))
 
 
-def learned(tok, final, limit):
-    """Recover every applied binary rule, including children hidden by later merges."""
+def applications(tok, final):
+    """Recover every binary rule, including children hidden by later merges."""
     pending = final.copy()
-    nodes = set()
     while pending:
         start, end, token = pending.pop()
-        if tok.cutoff <= token < limit:
-            nodes.add((start, end, token))
+        if tok.cutoff <= token:
+            yield start, end, token
             left, right = tok.rules[token - tok.cutoff]
             mid = start + len(tok._pieces[left])
             pending.extend(((start, mid, left), (mid, end, right)))
-    return nodes
+
+
+def learned(tok, final, limit):
+    """Only applications from the original fitted prefix count toward survival."""
+    return {node for node in applications(tok, final) if node[2] < limit}
 
 
 def compare(old, new, mapping):
@@ -217,18 +220,19 @@ def measure(pair, tok, limit, first, final):
         out.update((f"{label}_{key}", value) for key, value in metrics.items())
     out["words_newly_changed"] = len(changed[1] - changed[0])
     out["words_restabilized"] = len(changed[0] - changed[1])
-    nodes = [learned(tok, seq, limit) for seq in final]
+    trees = [set(applications(tok, seq)) for seq in final]
+    nodes = [{node for node in tree if node[2] < limit} for tree in trees]
     roots = [set(seq) & tree for seq, tree in zip(final, nodes, strict=True)]
     multi = [multiword(roots[0], pair.old_words), multiword(roots[1], pair.new_words)]
     for label, events in (("rules", nodes), ("roots", roots), ("multi", multi)):
         metrics = occurrences(pair, *events)
         out.update((f"{label}_{key}", value) for key, value in metrics.items())
-    for side, base, result, tree in zip(SIDES, first, final, nodes, strict=True):
-        extra = sum(t >= limit for _, _, t in result)
+    for side, base, result, tree in zip(SIDES, first, final, trees, strict=True):
+        extra = sum(t >= limit for _, _, t in tree)
         repairs = [i for i, (x, y, t) in enumerate(result) if t < tok.cutoff and (x, y, t) not in base]
         if len(repairs) % 2 or (repairs and tok.coverage != "reuse"):
             raise ValueError("Unexpected ordinary token change")
-        if len(base) - len(result) != len(tree) + extra:
+        if len(base) - len(result) != len(tree):
             raise ValueError("Savings disagree with applied rules and coverage")
         out[f"coverage_savings_{side}"] = extra
         out[f"coverage_rewrites_{side}"] = len(repairs) // 2
@@ -270,12 +274,12 @@ def streaming(tok, pairs, texts, first, final, records):
 
 def model_rows(name, pairs):
     tok = load(name, backend="portable", aligned=False)
-    # rules.tsv is the fitted prefix, independent of any appended coverage rules.
+    # The regional bundle materializes appended rules in the same TSV as the fitted prefix.
     path = _data_folder(MODELS / name) / "rules.tsv"
     rules = [tuple(map(int, line.split()[:2])) for line in path.read_bytes().splitlines()]
     if tok.rules[: len(rules)] != rules or tok.perm != list(range(len(tok.perm))):
         raise ValueError("Expected unpermuted learned rule IDs")
-    limit = tok.cutoff + len(rules)
+    limit = tok.manifest.get("unicode_upgrade", {}).get("zero_counts_from_id", tok.cutoff + len(rules))
     texts = [getattr(p, side) for side in SIDES for p in pairs]
     first, final = raw_batch(tok.base, texts), raw_batch(tok, texts)
     if [tok.expand(ids) for ids in final] != first:
@@ -289,7 +293,7 @@ def model_rows(name, pairs):
     return {
         "label": display_name(name),
         "cutoff": tok.cutoff,
-        "learned_rules": len(rules),
+        "learned_rules": limit - tok.cutoff,
         "manifest_sha256": sha(MODELS / name / "manifest.json"),
     }, records
 
@@ -338,7 +342,7 @@ def aggregate(records, family, weights, groups):
 def benchmark():
     rows = [r for r in load_rows() if r["origin"] == "synthetic" and r["relation"] == "equivalent"]
     family, topics = family_matrix(rows, range(len(rows)))
-    if (len(rows), len(family), len(SUPER)) != (450, 90, 14):
+    if (len(rows), len(family), len(SUPER)) != (450, 90, 15):
         raise ValueError("Unexpected experiment size")
     weights = resample(topics)
     groups = {topic: [i for i, r in enumerate(rows) if r["phenomenon"] == topic] for topic in sorted(set(topics))}

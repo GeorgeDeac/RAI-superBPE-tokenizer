@@ -45,15 +45,17 @@ def test_aligned_encodings(fast):
 
 
 def test_byte_boundaries_and_normalization(fast):
-    texts = ["", "Şi S\u0327 😄 💪", "🇷🇴!", "אֶבֶן 𐐷𐐨", "a\u0306 șţ Ţ", "·\x00\t\n  ",
+    texts = ["", "Şi S\u0327 😄 💪", "🇷🇴!", "𐐷!", "אֶבֶן 𐐷𐐨", "a\u0306 șţ Ţ", "·\x00\t\n  ",
              ("Cărților! 1234567. Această carte este a mea. 🇷🇴\n" * 550)]
     actual = fast(texts, return_offsets_mapping=True)
     expected = fast.engine.encode_batch(texts, literal=True)
     assert actual.input_ids == fast.encode_batch_fast(texts) == [e.ids for e in expected]
     assert actual.offset_mapping == [e.offsets for e in expected]
     assert fast.batch_decode(actual.input_ids) == list(map(normalize, texts))
-    assert len(set(actual.word_ids(2)[:6])) == 1
-    assert actual[2].offsets[0] == actual[2].offsets[1] == (0, 1)
+    assert actual[2].ids == [97606, 97588, 128]
+    assert actual[2].offsets == [(0, 1), (1, 2), (2, 3)]
+    assert len(set(actual.word_ids(3)[:4])) == 1
+    assert actual[3].offsets == [(0, 1)] * 4 + [(1, 2)]
     assert pickle.loads(pickle.dumps(fast))(texts).input_ids == actual.input_ids
 
 

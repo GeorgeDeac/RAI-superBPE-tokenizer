@@ -1,0 +1,23 @@
+{
+  "checkpoints": {
+    "quota-both-B-unicode": "eb26bc12b9f12998d32a29d6271b6e321e9fbdbebbf1c9f5b9bf67c19288bcb4",
+    "quota-both-B-unicode-regional": "cd75d5313a4317e274c5338886a415e1da119eeaf2253ba53420e986c68fb67d"
+  },
+  "integration": {
+    "documents": 3127,
+    "transformers": "5.27.1"
+  },
+  "proxy_protocol": {
+    "batch_size": 16,
+    "examples": 64,
+    "min_bytes": 350,
+    "steps": 256,
+    "width": 384
+  },
+  "public_sha256": {
+    "books": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb",
+    "legal": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3",
+    "wiki": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513"
+  },
+  "streaming_samples_sha256": "dc5ca5c55676dadf306c523c24b217ca0b79304756e1ade314dd413f50de3277"
+}

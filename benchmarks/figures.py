@@ -2,7 +2,7 @@
 from html import escape
 
 from rai_superbpe import DEFAULT, display_name, load, raw_batch
-from rai_superbpe.names import BUDGETS, Label, RELEASE, initialization, label_for
+from rai_superbpe.names import Label, RELEASE, initialization, label_for
 
 INK = "#162f43"
 MUTED = "#4b6477"
@@ -33,9 +33,8 @@ class Chart:
         return "\n".join([*self.items, "</svg>"])
 
 
-def budget_key():
-    budgets = "     ·     ".join(f"{letter} = {a}k + {b}k" for letter, (a, b) in BUDGETS.items())
-    return f"SuperBPE    {budgets}     (BPE prefix + learned entries)"
+PROFILE_SIZES = ("SuperBPE B Reuse · 96k      /      SuperBPE B Unicode · 96,512      /      "
+                 "SuperBPE B Unicode + regional · 98,304")
 
 
 def segments():
@@ -51,7 +50,7 @@ def segments():
         if "".join(parts) != sentence:
             raise ValueError("Illustration needs byte-complete tokens")
         x, y = 32, 138 + j*91
-        heading = display_name(name) + ("   (80k + 16k + 512)" if name == DEFAULT else "")
+        heading = display_name(name) + ("   (80k + 16k + 2,304)" if name == DEFAULT else "")
         chart.label(32, y-12, heading, 18, "#fff", 600)
         chart.label(1006, y-12, f"{len(ids)} tokens", 18, "#fff", 600, "end")
         for i, piece in enumerate(parts):
@@ -72,7 +71,7 @@ def bars(title, subtitle, entries, fmt, unit):
     chart.label(30, 73, subtitle, 16, MUTED)
     chart.label(1008, 41, unit, 16, MUTED, 600, "end")
     if models:
-        chart.label(30, 103, budget_key() + "     ·     B Reuse = 96k     ·     B Unicode = 96,512", 15, PINE, 600)
+        chart.label(30, 103, PROFILE_SIZES, 15, PINE, 600)
     maximum = max(v for _, v, _ in entries)
     for i, (name, value, color) in enumerate(entries):
         y = start+i*step
@@ -82,8 +81,9 @@ def bars(title, subtitle, entries, fmt, unit):
                 chart.label(30, y+17, name.detail, 14, MUTED)
         else:
             chart.label(30, y+6, name, 17, INK, 600 if color == PINE else 400)
-        chart.box(316, y-10, 560, 19, "#e0e8ed")
-        chart.box(316, y-10, value*560/maximum, 19, color)
+        start_x = 340 if models else 505
+        chart.box(start_x, y-10, 876-start_x, 19, "#e0e8ed")
+        chart.box(start_x, y-10, value*(876-start_x)/maximum, 19, color)
         chart.label(1006, y+6, format(value, fmt), 18, color, 700, "end")
     return chart.svg()
 
@@ -96,9 +96,9 @@ def quality(proxy):
                   "BPE and SuperBPE on the same passages. Each row has two seeds and their mean.")
     chart.label(26, 40, "Language-model loss across seeds", 26, INK, 700)
     chart.label(1014, 39, "Bits per UTF-8 byte ↓", 16, MUTED, 600, "end")
-    chart.label(26, 70, "27.7–27.9M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better",
+    chart.label(26, 70, "27.7–28.3M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better",
                 16, MUTED)
-    chart.label(26, 99, budget_key() + "     ·     B Reuse = 96k     ·     B Unicode = 96,512", 15, PINE, 600)
+    chart.label(26, 99, PROFILE_SIZES, 15, PINE, 600)
     for x, color, name in [(26, BLUE, "BPE"), (118, PINE, "SuperBPE"), (256, GOLD, "SuperBPE with composed embeddings")]:
         chart.box(x, 122, 13, 13, color)
         chart.label(x+21, 134, name, 15, INK, 600)
@@ -111,8 +111,8 @@ def quality(proxy):
         dot(pos, 129, INK, seed == 73)
         chart.label(pos+13, 134, f"Seed {seed}", 15, INK)
 
-    for x, text in [(26, "Tokenizer"), (196, "Training mix"), (334, "Split rules"), (488, "Embeddings")]:
-        chart.label(x, 180, text, 15, MUTED, 600)
+    for x, text in [(26, "Tokenizer"), (262, "Training mix"), (383, "Split rules"), (514, "Embeddings")]:
+        chart.label(x, 180, text, 13, MUTED, 600)
     chart.label(1014, 180, "Mean BPB", 15, MUTED, 600, "end")
 
     def position(value):
@@ -127,10 +127,10 @@ def quality(proxy):
         model, init = label_for(name), initialization(name)
         color = GOLD if init == "Composed" else (PINE if model.title.startswith("SuperBPE") else BLUE)
         chart.items.append(f'<g><title>{escape(model.text)} · {init.lower()} embeddings</title>')
-        chart.label(26, y+5, model.title, 14, color, 700)
-        chart.label(196, y+5, model.mixture, 15)
-        chart.label(334, y+5, model.split, 15)
-        chart.label(488, y+5, init, 15, color, 600)
+        chart.label(26, y+5, model.title, 13, color, 700)
+        chart.label(262, y+5, model.mixture, 13)
+        chart.label(383, y+5, model.split, 13)
+        chart.label(514, y+5, init, 13, color, 600)
         values = {r["seed"]: position(r["bpb"]) for r in row["runs"]}
         left, right = values[42], values[73]
         # Separate the marks vertically even when the loss values coincide.

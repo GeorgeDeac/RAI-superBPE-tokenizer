@@ -8,7 +8,7 @@ from rai_superbpe.names import RELEASE, label_for
 
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .parallel_figures import dot, line, whisker
-from .romanian_pairs_report import TOPICS
+from .romanian_pairs_report import DEFAULT_TITLE, TOPICS
 
 
 def paired(r):
@@ -20,28 +20,28 @@ def paired(r):
     c.label(32, 38, "RAI    /    ROMANIAN REWRITES    •    450 PAIRS", 15, PINE, 700)
     c.label(32, 83, "How often does rewriting a prompt cost extra tokens?", 30, INK, 700)
     colors = [BLUE, "#dce6ee", GOLD]
-    for x, name, color in zip([302, 492, 758], ["Fewer tokens", "Same count", "More tokens"], colors, strict=True):
+    for x, name, color in zip([334, 534, 758], ["Fewer tokens", "Same count", "More tokens"], colors, strict=True):
         c.box(x, 111, 14, 14, color, 3)
         c.label(x + 21, 124, name, 16, MUTED, 600)
     for i, key in enumerate([DEFAULT, RELEASE]):
         row = r["models"][key]
         y = 144 + 54 * i
-        c.label(32, y + 26, label_for(key).title if i == 0 else "RAI BPE 96k", 19, INK, 650)
-        left = 302
+        c.label(32, y + 26, DEFAULT_TITLE if i == 0 else "RAI BPE 96k", 17, INK, 650)
+        left = 334
         for field, color in zip(["shorter", "same", "longer"], colors, strict=True):
             count = row[field]
-            width = count * 700 / 450
+            width = count * 668 / 450
             c.box(left, y, width - 2, 39, color, 4)
             c.label(left + width / 2, y + 26, count, 18, INK if field == "same" else "white", 700, "middle")
             left += width
     c.box(16, 260, 1008, 205, "white", 12)
-    c.label(32, 294, "SuperBPE B Unicode minus RAI BPE 96k", 21, INK, 700)
+    c.label(32, 294, f"{DEFAULT_TITLE} minus RAI BPE 96k", 21, INK, 700)
     c.label(1001, 293, "Tokens per rewrite  ·  95% interval", 16, MUTED, 600, "end")
 
     def x(v):
-        return 320 + (v + 0.2) * 818
+        return 290 + (v + 0.3) * 730
 
-    for tick in [-0.2, -0.1, 0, 0.1, 0.2, 0.3]:
+    for tick in [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3]:
         line(c, x(tick), 314, x(tick), 419, MUTED if tick == 0 else "#d7e3ed")
         c.label(x(tick), 443, f"{tick:+.1f}" if tick else "0", 15, MUTED, anchor="middle")
     for i, (metric, name, color) in enumerate(
@@ -73,7 +73,7 @@ def topics(r):
     c.label(
         30,
         78,
-        "SuperBPE B Unicode minus RAI BPE 96k   /   tokens per rewrite   /   95% family intervals",
+        f"{DEFAULT_TITLE} minus RAI BPE 96k   /   tokens per rewrite   /   95% family intervals",
         17,
         MUTED,
     )
@@ -100,7 +100,7 @@ def topics(r):
     c.label(
         30,
         741,
-        "Right of zero means a larger change for SuperBPE B Unicode. Topics contain 3 to 11 families each.",
+        "Right of zero means a larger change for the default. Topics contain 3 to 11 families each.",
         17,
         INK,
     )
@@ -114,7 +114,7 @@ def frontier(r):
         "Romanian compression and rewrite stability",
         "Total tokens and mean absolute change per pair. The frontier minimizes both metrics.",
     )
-    c.label(32, 39, "RAI    /    14 SUPERBPE CONFIGURATIONS    •    900 PROMPTS", 15, PINE, 700)
+    c.label(32, 39, "RAI    /    15 SUPERBPE CONFIGURATIONS    •    900 PROMPTS", 15, PINE, 700)
     c.label(32, 83, "Which tokenizers keep counts low and stable?", 30, INK, 700)
     c.label(
         32,
@@ -130,15 +130,15 @@ def frontier(r):
         row = r["models"][key]
         return (
             74 + (row["standard"] + row["variant"] - 11100) * 0.39,
-            486 - (row["estimates"]["absolute"][0] - 0.755) * 1920,
+            486 - (row["estimates"]["absolute"][0] - 0.73) * 1650,
         )
 
     for t in (11200, 11500, 11800, 12100, 12400):
         x = 74 + (t - 11100) * 0.39
         line(c, x, 183, x, 486)
         c.label(x, 510, f"{t:,}", 15, MUTED, anchor="middle")
-    for t in (0.76, 0.80, 0.84, 0.88):
-        y = 486 - (t - 0.755) * 1920
+    for t in (0.74, 0.78, 0.82, 0.86, 0.90):
+        y = 486 - (t - 0.73) * 1650
         line(c, 74, y, 590, y)
         c.label(63, y + 5, f"{t:.2f}", 15, MUTED, anchor="end")
     c.label(332, 540, "Total tokens across both wordings", 16, INK, 650, "middle")
@@ -162,7 +162,8 @@ def frontier(r):
         c.label(x - 12, y + 20 if i > 1 else y - 10, i, 16, PINE, 700, "middle")
         dot(c, 652, cy - 5, PINE, r=13)
         c.label(652, cy, i, 15, "white", 700, "middle")
-        c.label(678, cy, label_for(key).title + " · " + label_for(key).mixture, 17, INK, 650)
+        item = label_for(key)
+        c.label(678, cy, item.title + " · " + item.mixture.split()[0], 16, INK, 650)
         c.label(
             678,
             cy + 25,
@@ -170,11 +171,12 @@ def frontier(r):
             16,
             MUTED,
         )
-    c.label(635, 513, "All four use digit and hyphen splitting.", 16, MUTED)
+    c.label(635, 505, "Percentages give the Romanian training share.", 16, MUTED)
+    c.label(635, 530, "All four use digit and hyphen splitting.", 16, MUTED)
     c.label(
         32,
         578,
-        "SuperBPE B and SuperBPE B Reuse tie the default at point 4 with the same mix and splitting.",
+        "At point 4 the default used 20 fewer tokens than SuperBPE B Unicode, all on emoji-bearing variants.",
         16,
         INK,
     )

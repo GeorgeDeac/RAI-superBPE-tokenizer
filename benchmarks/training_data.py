@@ -89,7 +89,7 @@ def chart(mixes):
     figure = Chart(640, "Tokenizer training data by source",
                    f"65% Romanian mix. {caption}. Bars compare all three samples by character count.")
     label = figure.label
-    label(32, 44, "What trained the default tokenizer?", 27, INK, 700)
+    label(32, 44, "What trained the shared 96k SuperBPE B vocabulary?", 27, INK, 700)
     label(32, 76, f'{total["characters"]:,} Unicode characters   /   {total["documents"]:,} whole documents',
           18, MUTED)
     label(367, 122, "Dataset", 16, MUTED, 600)
@@ -137,6 +137,6 @@ def chart(mixes):
                     label(round(x + w/2, 2), y+21, f"{share:.1%}", 16, "#ffffff", 600, "middle")
                 figure.items.append("</g>")
                 x += w
-    label(32, 619, f'FineMath supplied {maths["quota"]:.2%} of the default mix, {maths["ro70"]:.0%} '
+    label(32, 619, f'FineMath supplied {maths["quota"]:.2%} of the 65% Romanian mix, {maths["ro70"]:.0%} '
           f'of the 70% mix and {maths["ro48"]:.2%} of the 47.5% mix.', 17, MUTED)
     return figure.svg()

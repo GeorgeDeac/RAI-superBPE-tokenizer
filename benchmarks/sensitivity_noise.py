@@ -12,18 +12,18 @@ from pathlib import Path
 import numpy as np
 import tokenizers
 
-from rai_superbpe import MODELS, load, normalize, raw_batch
-from rai_superbpe.names import label_for
+from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE, load, normalize, raw_batch
+from rai_superbpe.names import RELEASE, label_for
 from rai_superbpe.text import CEDILLA_TO_COMMA, RO_DIACRITICS
 
 from .common import ROOT, read
-from .coverage_domains import RELEASE, REUSE, SIZES, UNICODE, B, piece_tables, score
+from .coverage_domains import REUSE, SIZES, B, piece_tables, score
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .parallel import PARENT
 from .public import DOMAINS, corpus
 
 REPORT = ROOT / "reports" / "sensitivity"
-LABELS = {k: label_for(k).title for k in (UNICODE, REUSE, B)} | {
+LABELS = {k: label_for(k).title for k in (REGIONAL, UNICODE, REUSE, B)} | {
     RELEASE: "RAI BPE 96k",
     PARENT: "BPE 96k (matched parent)",
 }
@@ -180,12 +180,12 @@ def figure(index):
     n = index["clean", 0]["models"][B]["docs"]
     title = "Byte fallback and token growth under artificial substitutions"
     desc = (
-        f"Five tokenizers on {n} Romanian passages. Each dose replaces the same letters in both tests. "
+        f"Six tokenizers on {n} Romanian passages. Each dose replaces the same letters in both tests. "
         "Longer bars indicate more partial tokens or greater growth in token count."
     )
-    chart = Chart(764, title, desc)
+    chart = Chart(844, title, desc)
     chart.label(26, 36, "RAI   /   SENSITIVITY", 15, PINE, 700)
-    chart.label(1014, 36, f"{n} Romanian passages    /    5 tokenizers", 16, MUTED, 500, "end")
+    chart.label(1014, 36, f"{n} Romanian passages    /    {len(LABELS)} tokenizers", 16, MUTED, 500, "end")
     chart.label(26, 80, title, 28, INK, 700)
     chart.label(
         26,
@@ -195,12 +195,12 @@ def figure(index):
         MUTED,
     )
     for i, family in enumerate(("latin", "emoji")):
-        top = 160 + i * 276
+        top = 160 + i * 316
         chart.label(26, top, FAMILIES[family], 17, INK, 700)
-        for start, label, color in [(246, "Partial tokens (%)", BLUE), (645, "Extra tokens vs clean (%)", GOLD)]:
-            chart.label(start + 180, top, label, 18, color, 700, "middle")
+        for start, label, color in [(292, "Partial tokens (%)", BLUE), (666, "Extra tokens vs clean (%)", GOLD)]:
+            chart.label(start + 174, top, label, 18, color, 700, "middle")
             for j, dose in enumerate((0, *DOSES)):
-                chart.label(start + 62 * j + 28, top + 29, f"{dose}%", 15, MUTED, 600, "middle")
+                chart.label(start + 58 * j + 28, top + 29, f"{dose}%", 15, MUTED, 600, "middle")
         chart.label(26, top + 29, "Dose", 15, MUTED, 600)
         for m, (model, label) in enumerate(LABELS.items()):
             y = top + 60 + m * 40
@@ -210,33 +210,34 @@ def figure(index):
             for j, dose in enumerate((0, *DOSES)):
                 row = index[family if dose else "clean", dose]["models"][model]
                 for start, value, peak, color in (
-                    (246, row["fallback_pct"], 50, BLUE),
-                    (645, row["token_change_pct"][0], 150, GOLD),
+                    (292, row["fallback_pct"], 50, BLUE),
+                    (666, row["token_change_pct"][0], 150, GOLD),
                 ):
                     if not 0 <= value <= peak:
                         raise ValueError(f"{family} outside figure scale")
-                    x = start + 62 * j
+                    x = start + 58 * j
                     chart.label(
-                        x + 28, y, f"{value:.2f}" if start == 246 else f"{value:.1f}", 15, color, 600, "middle"
+                        x + 28, y, f"{value:.2f}" if color == BLUE else f"{value:.1f}", 15, color, 600, "middle"
                     )
                     chart.box(x + 2, y + 7, 52, 4, "#dce6ec", 2)
                     chart.box(x + 2, y + 7, 52 * value / peak, 4, color, 2)
     chart.label(
         26,
-        716,
+        796,
         "Bars span 0–50% partial tokens and 0–150% extra tokens. Each tokenizer uses its own clean count.",
         16,
         MUTED,
     )
     chart.label(
-        26, 742, "The substitutions probe coverage. Their frequencies are experimental settings.", 16, MUTED
+        26, 822, "The substitutions probe coverage. Their frequencies are experimental settings.", 16, MUTED
     )
     return chart.svg() + "\n"
 
 
 def markdown(index):
     clean = index["clean", 0]["models"]
-    latin, emoji = (index[f, 10]["models"][UNICODE] for f in ("latin", "emoji"))
+    latin, emoji = (index[f, 10]["models"][DEFAULT] for f in ("latin", "emoji"))
+    previous = index["emoji", 10]["models"][UNICODE]
     n = clean[B]["docs"]
 
     def ci(values, digits=2):
@@ -247,12 +248,12 @@ def markdown(index):
         "# How sensitive are token counts to spelling, spacing and Unicode edits?",
         "",
         (
-            f"When we replaced 10% of eligible letters with characters from the Latin Extended-A block, "
-            f"**{latin['fallback_pct']:.3f}%** of SuperBPE B Unicode tokens contained incomplete UTF-8 characters. "
-            f"With emoji at the same {index['emoji', 10]['edits']:,} positions, that share was "
-            f"**{emoji['fallback_pct']:.3f}%**. SuperBPE B Unicode saved {latin['savings_vs_superbpe_b_pct'][0]:.2f}% "
-            f"of tokens against SuperBPE B on the Latin test and {emoji['savings_vs_superbpe_b_pct'][0]:.2f}% "
-            "on the emoji test."
+            f"Replacing 10% of eligible letters with emoji left **{emoji['fallback_pct']:.3f}%** of "
+            f"{LABELS[DEFAULT]} tokens with incomplete UTF-8 characters, down from "
+            f"**{previous['fallback_pct']:.3f}%** for {LABELS[UNICODE]}. The default used "
+            f"{previous['tokens'] - emoji['tokens']:,} fewer tokens on those passages. With Latin Extended-A "
+            f"letters at the same {index['emoji', 10]['edits']:,} positions, the default’s partial-token "
+            f"share was **{latin['fallback_pct']:.3f}%**."
         ),
         "",
         (
@@ -260,7 +261,7 @@ def markdown(index):
             "They tell us neither how often these edits occur nor whether meaning survives or a model understands them."
         ),
         "",
-        "![Two artificial substitution tests at six doses for all five tokenizers](noise.svg)",
+        "![Two artificial substitution tests at six doses for all six tokenizers](noise.svg)",
         "",
         "## Clean Romanian passages",
         "",
@@ -281,9 +282,10 @@ def markdown(index):
     lines += [
         "",
         (
-            "SuperBPE B, SuperBPE B Reuse and SuperBPE B Unicode share the same 80,000-entry prefix and "
+            "The four SuperBPE profiles share the same 80,000-entry prefix and "
             "16,000 learned merges. SuperBPE B Reuse can resegment partial tokens with existing IDs. "
-            "SuperBPE B Unicode has 512 additional entries. The matched BPE 96k parent shares the 65% Romanian "
+            "SuperBPE B Unicode has 512 additional entries. SuperBPE B Unicode + regional extends that vocabulary "
+            "with 1,280 more Unicode rules and 512 regional pairs. The matched BPE 96k parent shares the 65% Romanian "
             "training mix and digit and hyphen splitting rules. The released RAI BPE 96k uses a 70% Romanian mix "
             "and standard splitting."
         ),
@@ -310,11 +312,11 @@ def markdown(index):
         "",
         "### How does fallback change at other doses?",
         "",
-        ("The [28-tokenizer comparison](../leaderboards/noise.md#partial-utf-8-tokens) uses the same sites "
+        ("The [29-tokenizer comparison](../leaderboards/noise.md#partial-utf-8-tokens) uses the same sites "
          "for both substitutions. Read the 10% columns against the table above. The other columns show "
          "whether the pattern holds as we replace more letters."),
         "",
-        "![Partial UTF-8 rates for Latin letters and emoji across 28 tokenizers](../leaderboards/noise-fallback.svg)",
+        "![Partial UTF-8 rates for Latin letters and emoji across 29 tokenizers](../leaderboards/noise-fallback.svg)",
         "",
         "## Spelling and spacing",
         "",
@@ -342,7 +344,7 @@ def markdown(index):
             "lowered the fallback rate."
         ),
         "",
-        "## Changes from clean text for SuperBPE B Unicode",
+        f"## Changes from clean text for {LABELS[DEFAULT]}",
         "",
         (
             "The paired intervals below compare each edited passage with its own clean version. "
@@ -355,7 +357,7 @@ def markdown(index):
     ]
     for family, label in FAMILIES.items():
         for dose in (10, 100):
-            row = index[family, dose]["models"][UNICODE]
+            row = index[family, dose]["models"][DEFAULT]
             lines.append(
                 f"| {label} | {dose}% | {ci(row['token_change_pct'])} | {ci(row['fallback_change_pp'], 5)} |"
             )
@@ -369,7 +371,7 @@ def markdown(index):
         "![Net token change as more sites are edited across five tests](../leaderboards/noise-curves.svg)",
         "",
         ("The next chart counts only increases on individual passages and averages them over the dose range. "
-         "DeepSeek V4.1 Flash had the lowest average increase. SuperBPE B Unicode used the fewest tokens "
+         f"DeepSeek V4.1 Flash had the lowest average increase. {LABELS[DEFAULT]} used the fewest tokens "
          "across the 7,200 edited passages. [Rankings, paired intervals and decoding checks](../leaderboards/noise.md)"),
         "",
         "![Average increase by edit type and total tokens across all edited inputs](../leaderboards/noise.svg)",

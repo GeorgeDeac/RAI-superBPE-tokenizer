@@ -11,14 +11,14 @@ from hashlib import sha256
 from itertools import islice
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, MODELS, load, load_path, normalize
+from rai_superbpe import UNICODE, MODELS, load, load_path, normalize
 from rai_superbpe.runtime import _complete, _data_folder
 
 
 BASE = 96_512
 BUDGETS = (256, 512, 1024, 2048)
 PADDED_BUDGETS = (1280, 1792)
-SOURCE = MODELS / DEFAULT
+SOURCE = MODELS / UNICODE
 EMOJI_TEST_SHA = "24f0c534e86cf142e2496953e8f0e46a3e702392911eddcd29c6cced85139697"
 
 
@@ -240,7 +240,7 @@ def _panels(flores, heldout):
     data = cov.inputs(flores, heldout)
     with (ROOT / "reports/coverage/domains.csv").open(encoding="utf-8") as f:
         expected = {r["domain"]: r["document_counts_sha256"] for r in csv.DictReader(f)
-                    if r["model"] == DEFAULT}
+                    if r["model"] == UNICODE}
     if data.keys() != expected.keys():
         raise ValueError("Coverage panel roster changed")
     docs, _ = noise.sample()
@@ -250,9 +250,9 @@ def _panels(flores, heldout):
             raise ValueError("Noise inputs changed")
         key = f"noise-{meta['family']}-{meta['dose_pct']}"
         data[key] = batch
-        expected[key] = orig["models"][DEFAULT]["document_counts_sha256"]
+        expected[key] = orig["models"][UNICODE]["document_counts_sha256"]
     public_docs, _ = public.corpus()
-    reference = read(ROOT / "reports/public.json")["models"][DEFAULT]["domains"]
+    reference = read(ROOT / "reports/public.json")["models"][UNICODE]["domains"]
     data.update(public_docs)
     return data, expected, reference
 
@@ -269,7 +269,7 @@ def evaluate(output, flores, heldout, emoji_test=None):
         subset = {*cov.HELDOUT, "noise-clean-0", "noise-emoji-10", "noise-emoji-100"}
         data = {k: v for k, v in data.items() if k in subset}
         data.update(_emoji_panels(emoji_test))
-    base = load()
+    base = load(UNICODE)
     records, models, baseline = [], {}, {}
     for extra in (0, *budgets):
         directory = output / str(extra) if extra else SOURCE
@@ -293,7 +293,7 @@ def evaluate(output, flores, heldout, emoji_test=None):
                 if domain in reference and pairs[:, 0].tolist() != reference[domain]["counts"]:
                     raise ValueError(f"Different baseline counts on {domain}")
                 baseline[domain] = pairs
-            delta = cov.compare(DEFAULT, domain, pairs, baseline[domain])
+            delta = cov.compare(UNICODE, domain, pairs, baseline[domain])
             records.append(dict(extra=extra, domain=domain, **row, **delta))
             if domain in ("web", "code", "maths", "emoji", "noise-emoji-10", "noise-emoji-100"):
                 print(extra, domain, row["tokens"], row["fallback_pct"], flush=True)

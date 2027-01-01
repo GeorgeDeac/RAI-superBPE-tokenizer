@@ -6,8 +6,8 @@ from xml.etree import ElementTree
 import pytest
 
 from benchmarks import compare_context as study
-from benchmarks.compare_common import CONTROL, ROSTER, name
-from rai_superbpe import DEFAULT, load
+from benchmarks.compare_common import CONTROL, ROSTER, short
+from rai_superbpe import DEFAULT, UNICODE, load
 
 
 def test_cache_requires_contiguous_ids_and_pools_prefixes():
@@ -73,13 +73,17 @@ def test_prior_evidence_and_offline_rebuild(monkeypatch):
     study.main(["--check"])
     summary = study.read(study.DEST / "context.json")
     models = summary["models"]
-    assert set(models) == set(ROSTER) and len(ROSTER) == 28 and len(CONTROL) == 11
+    assert set(models) == set(ROSTER) and len(ROSTER) == 29 and len(CONTROL) == 11
     assert (summary["words"], summary["gaps"], summary["equal"], summary["empty"]) == (3740, 21864, 45, 97)
     default = models[DEFAULT]
     assert default["edits"]["words_changed"] == 86
     assert default["branches"]["rolled_back_ids"] == 467
-    assert default["rewrites"]["prefill"] == 4364
-    assert default["prompts"]["3968"]["total"] == 242649
+    assert default["rewrites"]["prefill"] == 4344
+    assert default["prompts"]["3968"]["total"] == 242465
+    assert models[UNICODE]["rewrites"]["prefill"] == 4364
+    assert models[UNICODE]["prompts"]["3968"]["total"] == 242649
+    assert default["public"]["changed"] == models[UNICODE]["public"]["changed"] == 546
+    assert models[UNICODE]["public"]["prefill"] - default["public"]["prefill"] == 85
     assert all(ci == [0, 0, 0] for ci in default["paired"].values())
     for row in models.values():
         for width, p in row["prompts"].items():
@@ -90,7 +94,7 @@ def test_prior_evidence_and_offline_rebuild(monkeypatch):
             assert sum(g[field] for g in row["groups"].values()) == row["public"][field]
     for path in ("context.svg", "context-cache.svg"):
         labels = {n.text.removesuffix(" †") for n in ElementTree.parse(study.DEST / path).findall("{*}text")}
-        assert {name(k) for k in ROSTER} <= labels
+        assert {short(k) for k in ROSTER} <= labels
 
 
 def test_detect_corrupt_saved_counts():

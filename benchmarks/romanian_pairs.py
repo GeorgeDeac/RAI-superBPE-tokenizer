@@ -9,7 +9,7 @@ from pathlib import Path
 
 from tokenizers import __version__
 
-from rai_superbpe import B96, DEFAULT, EXTERNAL, load, normalize, raw_batch
+from rai_superbpe import B96, EXTERNAL, REGIONAL, UNICODE, load, normalize, raw_batch
 from rai_superbpe.names import COVERAGE, RELEASE
 
 from .common import PARENTS, ROOT, sha
@@ -37,10 +37,11 @@ from .romanian_pairs_review import (
 )
 
 REPORT = ROOT / "reports/romanian-pairs"
-SUPER = tuple(f"{parent}-{stage}" for parent in PARENTS for stage in "ABC") + COVERAGE
+PROFILES = (B96, *COVERAGE, REGIONAL)
+SUPER = tuple(f"{parent}-{stage}" for parent in PARENTS for stage in "ABC") + (*COVERAGE, REGIONAL)
 LOCAL = (*SUPER, RELEASE, "quota-both", "bpe-128k-ro70")
 CONTROLS = ("rai-300m-bpe-32k", "neurograf-80k", "eurollm-9b", "qwen3-152k", "llama-3-8b", "gemma-2-256k")
-LITERAL = (B96, *COVERAGE, RELEASE)
+LITERAL = (*PROFILES, RELEASE)
 BYTE = "utf8-bytes"
 # SHARED from Romanian-AI-Initiative/tokenizer-bakeoff, bakeoff/words.py (Apache-2.0).
 WORDS = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+(?:[.,]\d+)*")
@@ -120,8 +121,8 @@ def measure(tok, rows):
 
 def benchmark(rows, external=None, download=False):
     data = {"inputs": profile(rows), "columns": list(COLUMNS), "models": {}}
-    # Always run the default first to retain one set of exact IDs for profile comparisons.
-    modern = (DEFAULT, *(key for key in LOCAL if key != DEFAULT), *(CONTROLS if external else ()), BYTE)
+    # Keep the original 96,512-ID reference for exact comparisons across profiles.
+    modern = (UNICODE, *(key for key in LOCAL if key != UNICODE), *(CONTROLS if external else ()), BYTE)
     for name in (*modern, *(key + "-literal" for key in LITERAL)):
         key = name.removesuffix("-literal")
         if key in CONTROLS:
@@ -132,10 +133,10 @@ def benchmark(rows, external=None, download=False):
             else load(key, external_dir=external, normalization="literal" if key != name else "romanian")
         )
         record, sequences = measure(tok, rows)
-        if name == DEFAULT:
-            default_ids = sequences
-        if name in (B96, *COVERAGE):
-            record["same_as_unicode"] = [int(a == b) for a, b in zip(sequences, default_ids, strict=True)]
+        if name == UNICODE:
+            unicode_ids = sequences
+        if name in PROFILES:
+            record["same_as_unicode"] = [int(a == b) for a, b in zip(sequences, unicode_ids, strict=True)]
         if name not in CONTROLS:
             for side in SIDES:
                 if any(

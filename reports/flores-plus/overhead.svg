@@ -159,6 +159,6 @@
 <rect x="638.86" y="660.50" width="9.0" height="9.0" fill="white" stroke="#087462" stroke-width="2.3"/>
 <text x="860" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">+43.74%</text>
 <text x="999" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#087462">+34.00%</text>
-<text x="32" y="762" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">English is the baseline. Negative values mean fewer tokens in Romanian for that measure.</text>
+<text x="32" y="762" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Negative values mean Romanian uses fewer tokens than English for that measure.</text>
 <text x="32" y="794" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Frozen PR roster with a local EuroLLM control. Whiskers show 95% article bootstrap intervals.</text>
 </svg>

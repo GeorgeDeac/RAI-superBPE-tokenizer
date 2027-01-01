@@ -5,8 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from rai_superbpe import B96, MODELS, load, load_path, normalize
-from rai_superbpe.names import COVERAGE
+from benchmarks.common import ROOT, read
+from benchmarks.coverage_stress import PROFILES
+from rai_superbpe import B96, MODELS, REGIONAL, load, load_path, normalize
+from rai_superbpe.names import COVERAGE, label_for
 from rai_superbpe.native_json import compile_json
 from rai_superbpe.runtime import _coverage_rules
 from rai_superbpe.verified import VerifiedEncoder
@@ -25,6 +27,21 @@ def base():
 @pytest.fixture(scope="module", params=COVERAGE)
 def tok(request):
     return load(request.param)
+
+
+def test_stress_replay_uses_the_locked_inputs_for_all_three_profiles():
+    source = read(ROOT / "reports/native-json/stress.json")
+    report = read(ROOT / "reports/coverage/stress.json")
+    assert report["seed"] == source["seed"]
+    assert {report["inputs_sha256"]} == {row["sha256"] for row in source["models"].values()}
+    assert set(report["models"]) == set(PROFILES) == {*COVERAGE, REGIONAL}
+    assert {row["checked"] for row in report["models"].values()} == {source["count"]} == {200_000}
+    assert report["models"][REUSE]["saved"] == 0
+    assert report["models"][UNICODE]["saved"] == 496
+    assert report["models"][REGIONAL] == {"checked": 200_000, "changed": 20_913, "saved": 78_936}
+    page = (ROOT / "reports/coverage/README.md").read_text(encoding="utf-8")
+    for key, row in report["models"].items():
+        assert f"| {label_for(key).title} | {row['changed']:,} | {row['saved']:,} |" in page
 
 
 def test_all_rules_preserve_bytes_and_old_ids(base, tok):

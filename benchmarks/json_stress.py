@@ -9,7 +9,8 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
-from rai_superbpe import B96, MODELS, load, normalize
+from benchmarks.common import NATIVE_FITS
+from rai_superbpe import B96, load, normalize
 from rai_superbpe.native_json import DEFAULT_PROGRAM, check_export, compile_json
 from rai_superbpe.verified import VerifiedEncoder
 
@@ -249,7 +250,7 @@ def main():
     args = parser.parse_args()
     if args.count < 1 or args.workers < 1:
         parser.error("Provide a positive number of workers and examples")
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json")) if args.all else [B96]
+    names = NATIVE_FITS if args.all else [B96]
     report = {"count": args.count, "seed": args.seed, "models": {}}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         jobs = {

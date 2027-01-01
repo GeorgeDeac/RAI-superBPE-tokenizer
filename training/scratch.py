@@ -14,16 +14,13 @@ import torch
 import transformers
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
-from rai_superbpe import DEFAULT, MODELS, load, load_path
-from rai_superbpe.names import RELEASE
+from rai_superbpe import MODELS, load, load_path
 from benchmarks import g4, proxy, proxy_model
 from benchmarks.common import EXPERIMENT, ROOT, domains, read, require_cuda, sha, texts
 from benchmarks.parallel import save
 from benchmarks.rai_context import CHECKSUMS, REVISION
+from benchmarks.scratch import ACTIVE_ROWS, ARMS, CAPACITY, PACKAGED, SEEDS
 
-CAPACITY = 96512
-ARMS = ("rai", "unicode", "balanced")
-SEEDS = (42, 73)
 PEAK = 4e-4
 WARMUP = 16
 DECAY = 64
@@ -90,13 +87,13 @@ def tokenizer(arm, candidate):
         tok = load_path(candidate, normalization="literal")
         folder = candidate
     else:
-        name = RELEASE if arm == "rai" else DEFAULT
+        name = PACKAGED[arm]
         tok = load(name, normalization="literal")
         folder = MODELS / name
     digest = sha(folder / ("tokenizer.json" if arm == "rai" else "manifest.json"))
     if arm == "rai" and digest != CHECKSUMS["tokenizer.json"]:
         raise ValueError("Expected the released RAI BPE")
-    if tok.get_vocab_size() != (96000 if arm == "rai" else CAPACITY):
+    if tok.get_vocab_size() != ACTIVE_ROWS[arm]:
         raise ValueError("Unexpected tokenizer size")
     return tok, digest
 
@@ -132,8 +129,8 @@ def main(argv=None):
     parser.add_argument("--candidate", type=Path, default=ROOT / "out/upgrade/refit/balanced")
     parser.add_argument("--arms", choices=ARMS, nargs="+", default=ARMS)
     args = parser.parse_args(argv)
-    os.environ.setdefault("RAYON_NUM_THREADS", "6")
-    torch.set_num_threads(4)
+    os.environ.setdefault("RAYON_NUM_THREADS", "2")
+    torch.set_num_threads(2)
     require_cuda()
     if sha(args.config) != CHECKSUMS["config.json"]:
         parser.error("Expected pinned Rai-150M configuration")

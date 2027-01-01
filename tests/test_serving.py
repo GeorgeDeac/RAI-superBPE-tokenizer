@@ -75,7 +75,7 @@ def test_bad_request(tok, data):
 
 def test_utf8_split_and_literal_markers(tok):
     reply = Reply(tok, prompt(tok))
-    text = "🍎 la Iași. <tool_call>nume</tool_call>"
+    text = "🍎 𐐷 la Iași. <tool_call>nume</tool_call>"
     ids = tok.encode(text)
     assert any("�" in tok.decode([i]) for i in ids)
     chunks = [delta["content"] for i in ids for delta in reply.feed(Step([i]))]
@@ -104,13 +104,13 @@ def test_malformed_tool_and_stop(tok):
 def test_load_checkpoint_integrity(tmp_path, tok):
     tok.save_pretrained(tmp_path)
     cfg = tmp_path / "config.json"
-    cfg.write_text('{"vocab_size":96512,"max_position_embeddings":2048,"eos_token_id":[1,4]}')
+    cfg.write_text('{"vocab_size":98304,"max_position_embeddings":2048,"eos_token_id":[1,4]}')
     restored, limit = load_checkpoint(tmp_path, 512)
-    cfg.write_text('{"vocab_size":96000}')
+    cfg.write_text('{"vocab_size":96512}')
     with pytest.raises(ValueError, match="vocab"):
         load_checkpoint(tmp_path)
     assert limit == 512 and restored.encode(TEXT) == tok.encode(TEXT)
-    cfg.write_text('{"vocab_size":96512,"pad_token_id":3}')
+    cfg.write_text('{"vocab_size":98304,"pad_token_id":3}')
     with pytest.raises(ValueError, match="pad_token_id"):
         load_checkpoint(tmp_path)
 

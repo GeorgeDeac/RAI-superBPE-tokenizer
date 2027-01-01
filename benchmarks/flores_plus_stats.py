@@ -8,7 +8,16 @@ from math import comb
 import numpy as np
 
 from .efficiency_stats import omnibus, signed_rank
-from .flores_plus import DATA, LANGS, PROFILES, UNICODE, B, reference
+from .flores_plus import (
+    LANGS,
+    PROFILES,
+    REGIONAL,
+    REUSE,
+    UNICODE,
+    B,
+    archive_path,
+    reference,
+)
 from .parallel import read_counts
 from .parallel_stats import DRAWS, SEED, draws, estimate
 
@@ -17,11 +26,12 @@ PAIR_DRAWS, PAIR_SEED = 1_000, 20260101
 ARCHIVES = {
     "frozen": "aa534d089c05a79ffe6276b2a44fb4d4810bcd0e2b1716c641d498b9de84a6d4",
     "additions": "b929cad18049537edbda31e0378a8e8233988671f2f498f2e68fb62ca162b6d8",
+    "regional": "1d22e37775c523955014db5b1e707dce16eda388afdbbd35be80df8305f27302",
 }
 
 
 def archived(part):
-    data = read_counts(DATA / f"{part}-counts.json.gz")
+    data = read_counts(archive_path(part))
     if hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest() != ARCHIVES[part]:
         raise ValueError(f"{part} pair counts or metadata changed")
     return data
@@ -41,10 +51,14 @@ def inputs_for(extended):
     ):
         raise ValueError("Frozen FLORES+ sample or roster mismatch")
     if extended:
-        more = archived("additions")
-        if more["pairs_sha256"] != inputs["pairs_sha256"] or more["models"].keys() != PROFILES.keys():
-            raise ValueError("Extended FLORES+ sample or roster mismatch")
-        models.update(more["models"])
+        for part, expected in (("additions", {REUSE, UNICODE}), ("regional", {REGIONAL})):
+            more = archived(part)
+            if more["pairs_sha256"] != inputs["pairs_sha256"] or more["models"].keys() != expected:
+                raise ValueError("Extended FLORES+ sample or roster mismatch")
+            for name, row in more["models"].items():
+                if row["source"] != "local-profile" or row["files"]["manifest.json"] != PROFILES[name][1]:
+                    raise ValueError(f"{name} profile identity changed")
+            models.update(more["models"])
     return inputs, models, published
 
 
@@ -122,7 +136,7 @@ def study(extended):
     inputs, models, published = inputs_for(extended)
     names = sorted(models)
     groups = inputs["article"]
-    focus = UNICODE if extended else B
+    focus = REGIONAL if extended else B
     idx = names.index(focus)
     matrix = np.column_stack(
         [inputs[s][field] for field in ("words", "chars") for s in LANGS]

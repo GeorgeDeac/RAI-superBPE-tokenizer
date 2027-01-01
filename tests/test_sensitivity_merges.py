@@ -9,8 +9,8 @@ import pytest
 from benchmarks import romanian_pairs as source
 from benchmarks import sensitivity_merges as audit
 from benchmarks.sensitivity_merges_report import figure, markdown
-from rai_superbpe import B96, DEFAULT, display_name
-from rai_superbpe.names import COVERAGE
+from rai_superbpe import B96, DEFAULT, REGIONAL, display_name
+from rai_superbpe.names import COVERAGE, label_for
 
 
 def test_alignment_ties_and_multibyte_insertions():
@@ -43,6 +43,7 @@ def test_nested_tree_excludes_ordinary_and_coverage_ids():
     seq = audit.spans(tok, [4, 5, 0], "a b ba")
     tree = audit.learned(tok, seq, limit=5)
     assert tree == {(0, 2, 3), (0, 3, 4)}
+    assert audit.learned(tok, seq, limit=4) == {(0, 2, 3)}
     assert audit.multiword(tree, [(0, 1), (2, 3)]) == {(0, 3, 4)}
     with pytest.raises(ValueError, match="normalized input"):
         audit.spans(tok, [3], "a")
@@ -67,18 +68,19 @@ def test_change_spills_into_intact_word_and_evicts_unchanged_suffix():
 
 
 @pytest.mark.parametrize(
-    ("name", "text", "metric"),
+    ("name", "text", "metric", "count"),
     [
-        (COVERAGE[0], " ■", "coverage_rewrites"),
-        (COVERAGE[1], " Č", "coverage_savings"),
+        (COVERAGE[0], " ■", "coverage_rewrites", 1),
+        (COVERAGE[1], " Č", "coverage_savings", 1),
+        (REGIONAL, " 🎉", "coverage_savings", 2),
     ],
 )
-def test_real_coverage_repairs_and_append_replay(name, text, metric):
+def test_real_coverage_repairs_and_append_replay(name, text, metric, count):
     pairs = [audit.Pair(text, text), audit.Pair("de la", "de pe")]
     model, rows = audit.model_rows(name, pairs)
     assert model["learned_rules"] == 16000
     same, edited = rows
-    assert same[metric + "_standard"] == same[metric + "_variant"] == 1
+    assert same[metric + "_standard"] == same[metric + "_variant"] == count
     assert same["rules_standard"] == same["roots_standard"] == same["final_invalidated"] == 0
     assert same["final_append_removed"] == 0
     assert edited["final_append_prefix"] >= edited["final_append_removed"]
@@ -90,7 +92,7 @@ def test_pooled_counts_match_the_independent_paired_archive():
     assert data["synthetic_sha256"] == audit.sha(audit.DATA / "pairs.jsonl")
     assert (data["families"], data["draws"], data["seed"]) == (90, 5000, 20270101)
     models = data["models"]
-    assert tuple(models) == source.SUPER and len(models) == 14
+    assert tuple(models) == source.SUPER and len(models) == 15
     archived = source.read_counts(source.REPORT / "counts.json.gz")
     ids = {row["id"] for row in source.load_rows() if row["relation"] == "equivalent"}
     indices = [i for i, uid in enumerate(archived["inputs"]["ids"]) if uid in ids]
@@ -104,8 +106,10 @@ def test_pooled_counts_match_the_independent_paired_archive():
         assert all(sum(row[k] for row in topics.values()) == v for k, v in t.items())
         for side in audit.SIDES:
             count = sum(archived["models"][name][side][i][0] for i in indices)
-            assert count == t["final_" + side] == t["first_" + side] - t["rules_" + side]
-            assert t["coverage_rewrites_" + side] == t["coverage_savings_" + side] == 0
+            extra = t["coverage_savings_" + side]
+            assert count == t["final_" + side] == t["first_" + side] - t["rules_" + side] - extra
+            assert t["coverage_rewrites_" + side] == 0
+            assert extra == (20 if name == REGIONAL and side == "variant" else 0)
         for key in ("rules_", "roots_", "multi_"):
             for side, change in (("standard", "lost_"), ("variant", "gained_")):
                 assert t[key + side] == t[key + "survived"] + t[key + change + "edit"] + t[key + change + "context"]
@@ -120,14 +124,18 @@ def test_pooled_counts_match_the_independent_paired_archive():
             assert low <= point <= high
     assert all(models[name]["totals"] == models[B96]["totals"] for name in COVERAGE)
     assert models[DEFAULT]["totals"]["rules_survived"] == 406
+    assert models[DEFAULT]["learned_rules"] == 16000
+    for topic in ("chat", "punctuation"):
+        assert models[DEFAULT]["by_phenomenon"][topic]["coverage_savings_variant"] == 10
 
 
 def test_rebuild_reports_and_detect_stale_output(monkeypatch, tmp_path):
     data = json.loads((audit.REPORT / "merges.json").read_bytes())
     svg, report = figure(data), markdown(data)
     labels = [node.text for node in ElementTree.fromstring(svg).findall("{*}text")]
-    for model in data["models"].values():
-        assert model["label"] in labels and model["label"] in report
+    for key, model in data["models"].items():
+        item = label_for(key)
+        assert item.title in labels and item.detail in labels and model["label"] in report
     monkeypatch.setattr(audit, "benchmark", lambda: data)
     audit.main(["--check"])
     audit.main(["--out", str(tmp_path)])

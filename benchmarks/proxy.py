@@ -11,7 +11,7 @@ import random
 from statistics import mean
 
 from rai_superbpe import load
-from rai_superbpe.names import COVERAGE
+from rai_superbpe.names import COVERAGE, REGIONAL
 
 from .common import (
     EXPERIMENT, MATRIX, MODELS, domains, output_dir, read, report_name, require_cuda, texts, write,
@@ -75,7 +75,7 @@ def sample_inputs(corpus, training, protocol, *, on_accept=None):
 def variants(names, matrix, compose):
     for name in names:
         yield name, False
-        if (name.endswith(("-A", "-B", "-C")) or name in COVERAGE) and (compose or (matrix and "-both-" in name)):
+        if (name.endswith(("-A", "-B", "-C")) or name in COVERAGE or name == REGIONAL) and (compose or (matrix and "-both-" in name)):
             yield name, True
 
 
@@ -141,7 +141,7 @@ def main(argv=None):
     parser.add_argument("--check-inputs", action="store_true", help="Verify historical window hashes and exit")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--models", nargs="+", choices=MODELS, metavar="ID",
-                       help="Defaults to BPE 96k and SuperBPE B with 65%% Romanian, digits + hyphens")
+                       help="Defaults to the parent BPE and SuperBPE B Unicode + regional")
     group.add_argument("--matrix", action="store_true", help="Run the historical 22 variants for each seed")
     parser.add_argument("--compose", action="store_true", help="Also test composed embeddings for selected SuperBPEs")
     parser.add_argument("--seeds", nargs="+", type=int, help="Defaults to 42 and 73, or 42 for --smoke")
@@ -152,7 +152,7 @@ def main(argv=None):
         parser.error("--smoke uses its own training inputs and cannot run the full matrix or verify historical inputs")
     if args.matrix and args.compose:
         parser.error("--matrix already includes the six composed variants")
-    names = MATRIX if args.matrix else args.models or ["quota-both", "quota-both-B"]
+    names = MATRIX if args.matrix else args.models or ["quota-both", REGIONAL]
     seeds = args.seeds or ([42] if args.smoke else [42, 73])
     if len(set(seeds)) != len(seeds) or len(set(names)) != len(names):
         parser.error("Use distinct seeds and model names")

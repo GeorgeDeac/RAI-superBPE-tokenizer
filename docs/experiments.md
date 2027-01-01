@@ -2,9 +2,11 @@
 
 Use `rai-bench run` to evaluate one checkpoint against saved comparisons. Use `rai-bench replay` to repeat a published study with its original participants. The [benchmark and test index](benchmark-index.md) links each study to its evidence, input requirements and test modules.
 
+Version 1.4.0 uses **SuperBPE B Unicode + regional** (98,304 IDs) for comparisons and validation. Its runner alias is `superBPE-regional`. The previous `superBPE-unicode` alias still loads **SuperBPE B Unicode** (96,512 IDs). Both work with `run` and `compare` without registration.
+
 ## Start with a local fit
 
-From a source checkout with Python 3.11 or newer, train a [small SuperBPE tokenizer](training.md#train-and-load-a-small-model) or use your own directory. The CLI accepts the directory containing `manifest.json`, `stage1.json` and `rules.tsv`, or a BPE `tokenizer.json`. It records a local path without copying weights. Package IDs from the [model index](model-index.md) work without registration. `superBPE-unicode` selects the packaged SuperBPE B Unicode tokenizer.
+From a source checkout with Python 3.11 or newer, train a [small SuperBPE tokenizer](training.md#train-and-load-a-small-model) or use your own directory. The CLI accepts the directory containing `manifest.json`, `stage1.json` and `rules.tsv`, or a BPE `tokenizer.json`. It records a local path without copying weights. Package IDs from the [model index](model-index.md) work without registration.
 
 ~~~sh
 python -m pip install -e ".[analysis,test]"
@@ -12,7 +14,7 @@ rai-bench register newmix --path out/super --description "New training mixture"
 rai-bench run newmix --preset smoke
 rai-bench run newmix --preset quick
 rai-bench run newmix --suite sensitivity context
-rai-bench compare newmix superBPE-unicode --suite compression sensitivity
+rai-bench compare newmix --suite compression sensitivity
 rai-bench status newmix
 ~~~
 
@@ -47,9 +49,13 @@ Leaving off both selectors runs `quick`. A suite list replaces the preset. Every
 | `quality` | Two fresh proxy training seeds, bits per byte, digit probes and paired loss differences on matching windows | `train`, `heldout/web.jsonl` and PyTorch. Requires compatible RAI control IDs |
 | `gpu` | Synthetic training and decode throughput with candidate words-per-second projections | Live CUDA trials or `cuda` timing archive. Vocabulary must fit 98,304 padded rows |
 
-Scores use the checkpoint’s Romanian normalization settings. Each ranking counts only references with that measure. For example, rewrite stability has 67 published entries and perturbations have 28. A new fit adds one entry. Equal scores share a rank. The arrows give the sorting direction. A lower rollback rate alone says little about total prompt cost. Check compression and prefill counts alongside it. Throughput varies with hardware, thread count and concurrent work.
+Scores use the checkpoint’s Romanian normalization settings. Each ranking counts only references with that measure. For example, rewrite stability has 68 published entries and perturbations have 29. A new fit adds one entry. Equal scores share a rank. The arrows give the sorting direction. A lower rollback rate alone says little about total prompt cost. Check compression and prefill counts alongside it. Throughput varies with hardware, thread count and concurrent work.
 
-**Paired tests.** The sensitivity report uses 90 rewrite families as blocks for signed and absolute changes. FLORES+ uses 281 articles for six rates. Friedman tests compare distinct score columns so a remeasured reference has no extra weight. Two-sided Wilcoxon tests compare the candidate with SuperBPE B Unicode. The runner applies Bonferroni correction within each table separately for each test type. These focused comparisons have different correction families from the full published studies.
+**Paired tests.** The sensitivity report uses 90 rewrite families as blocks for signed and absolute changes. FLORES+ uses 281 articles for six rates. Friedman tests compare distinct score columns so a remeasured reference has no extra weight. Two-sided Wilcoxon tests compare the candidate with SuperBPE B Unicode + regional. The runner applies Bonferroni correction within each table separately for each test type. These focused comparisons have different correction families from the full published studies.
+
+**Matched reference data.** The runner checks the [saved inputs](../reports/default/runner-inputs.json) against the [selection results](../reports/selection/counts.json). The 98,304-ID checkpoint is `append` in that study. Its `regional` arm has 97,024 IDs. CPU rates use the [90-document comparison](../reports/leaderboards/throughput.md). Streaming comparisons use 442 public prompts, and Transformers parity requires the same library version and sample.
+
+The quality column uses matching windows and seeds with random embeddings. Its paired loss interval uses the released BPE 96k runs from the [original experiment](../reports/experiment/proxy.json). The [six-run regional replay](../reports/default/proxy.json) repeats the released control and tests both random and composed embeddings for SuperBPE B Unicode + regional. The [Rai-150M training study](scratch.md) uses a separate model and scores.
 
 ## Configure data once
 
@@ -67,11 +73,13 @@ The [input index](benchmark-index.md#local-inputs) covers the original drivers t
 
 ~~~sh
 rai-bench --input g2=../tokenizer-bakeoff/corpus run newmix --suite fallback
-rai-bench --input cuda=reports/experiment/cuda.json run newmix --suite gpu --device cpu
+rai-bench --input cuda=reports/default/cuda.json run newmix --suite gpu --device cpu
 rai-bench run newmix --preset full --dry-run
 ~~~
 
-The second command projects speed from saved trials. It performs no GPU timing. A dry run checks cache keys, file availability and imports required for planning. It cannot certify GPU capacity or all optional integrations. Missing prerequisites produce a nonzero exit and leave other suites free to complete.
+The second command projects speed from the [nine CUDA trials](../reports/default/cuda.json) used in the selection study. It performs no GPU timing. Other trial archives and live measurements produce their own projections. The runner shows reference word rates only when the trial hashes match. To keep the same trials for later comparisons and validation, set `cuda = "../../reports/default/cuda.json"` in the `[inputs]` section above.
+
+A dry run checks cache keys, file availability and imports required for planning. It cannot certify GPU capacity or all optional integrations. Missing prerequisites produce a nonzero exit and leave other suites free to complete.
 
 ## Resume, check regressions and promote
 
@@ -80,20 +88,21 @@ rai-bench status
 rai-bench history newmix
 rai-bench run newmix --preset standard
 rai-bench report --changed
-rai-bench compare newmix superBPE-unicode
+rai-bench compare newmix superBPE-regional
+rai-bench compare newmix superBPE-unicode --suite compression fallback
 rai-bench validate newmix
 ~~~
 
 - **Resume** by repeating the run. Each completed suite is saved independently. An interrupted suite restarts from its beginning. Add `--force` for new timings or another training run. `status --smoke` shows the separate small sample.
 - **Trace a score** through its result JSON. Cache keys cover checkpoint contents including shared SuperBPE files, input and reference hashes, implementation files, normalization, versions and relevant device settings. History records the UTC time, checkpoint digest and result object. Keep each fit in its own directory to compare old and new mixtures.
 - **Refresh outputs** after a reporting change with `report --changed`. It rebuilds from verified local objects and leaves identical files untouched. Stale or failed suites are excluded. Rerun those suites to restore their figures. An unchanged reference field requires no new encoding.
-- **Compare** against the saved SuperBPE B Unicode rows or a second local name. Local pairs need matching protocol hashes. Differences are candidate minus reference in the metric’s own units. Missing comparisons appear separately. Use `--suite` to require specific matches.
-- **Validate** requires all standard suites, plus every other attempted full measurement to be current and successful. `--release` requires all 12. By default neither public token count nor G2 fallback may increase over SuperBPE B Unicode. These are engineering limits. A team can choose explicit nonnegative tolerances with `--max-token-increase` in percent and `--max-fallback-increase` in percentage points. Integrity failures cannot be waived.
+- **Compare** against the saved SuperBPE B Unicode + regional rows by omitting the second argument or using `superBPE-regional`. Use `superBPE-unicode` for the previous release or a second local name for a comparison with matching protocol hashes. Differences are candidate minus reference in the metric’s own units. Missing comparisons appear separately. Use `--suite` to require specific matches.
+- **Validate** requires all standard suites, plus every other attempted full measurement to be current and successful. `--release` requires all 12. The default limits come from SuperBPE B Unicode + regional at [2,236,619 public tokens](../reports/comparison.md) and [0.02197735% mean G2 byte fallback](../reports/g2-bakeoff/summary.csv). Comparing with the previous release leaves these limits unchanged. A team can choose explicit nonnegative tolerances with `--max-token-increase` in percent and `--max-fallback-increase` in percentage points. Integrity failures cannot be waived.
 - **Promote** with `rai-bench promote newmix` after reviewing the data. It repeats validation and writes a candidate scorecard, plots and an index under `reports/candidates/` plus comparison tables in the main README and [Hub card source](../deployment/huggingface/model-card.md). Use `--release` for the stricter check. The experiment name becomes public. Review `git diff` and the new files before committing. The command leaves the release tokenizer, prior study rosters and remote services unchanged.
 
 ## Replay the original studies
 
-The [merge selection study](selection.md) builds a family of SuperBPE checkpoints from checked training counts. Run `python -m benchmarks.selection --work out/selection` to reuse its own registry and refresh five suites per candidate, or `python -m benchmarks.selection --check` to verify the report offline. The `sensitivity` replay includes this study. The `fallback` replay includes [Unicode extensions](unicode-upgrade.md), `multilingual` checks the [regional fits](regional.md), and `gpu` includes [six training runs from scratch](scratch.md). Use a new replay directory for a fresh fit.
+The [merge selection study](selection.md) builds a family of SuperBPE checkpoints from checked training counts. Its original control remains SuperBPE B Unicode. Run `python -m benchmarks.selection --work out/selection` to reuse its own registry and refresh five suites per candidate, or `python -m benchmarks.selection --check` to verify the report offline. The `sensitivity` replay includes this study. The `fallback` replay includes [Unicode extensions](unicode-upgrade.md), `multilingual` checks the [regional fits](regional.md), and `gpu` includes [eight training runs from scratch](scratch.md). Use a new replay directory for a fresh fit.
 
 ~~~sh
 rai-bench inventory --check

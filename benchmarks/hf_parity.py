@@ -8,7 +8,7 @@ import numpy as np
 from transformers import AutoTokenizer
 
 from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizer, display_name
-from rai_superbpe.names import COVERAGE
+
 from .public import ROOT, corpus
 
 
@@ -54,10 +54,8 @@ def replay(name, datasets, expected, engine="transformers", fast_export=False):
 
 
 def main():
-    names = sorted(p.name for p in MODELS.iterdir() if (p / "stage1.json").is_file())
-    names.extend(COVERAGE)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="Check all twelve fits and both coverage profiles")
+    parser.add_argument("--all", action="store_true", help="Check all 15 SuperBPE bundles, including coverage profiles")
     parser.add_argument("--fast-export", action="store_true", help="Bundle fast code in the local test snapshot")
     parser.add_argument("--engine", choices=("transformers", "fast", "vllm", "sglang"), default="transformers")
     args = parser.parse_args()
@@ -65,7 +63,8 @@ def main():
     reference = json.loads((ROOT / "reports/public.json").read_bytes())
     if meta != reference["corpus"]:
         raise ValueError("Public corpus differs")
-    for name in names if args.all else [DEFAULT]:
+    names = sorted(p.parent.name for p in MODELS.glob("*/manifest.json")) if args.all else [DEFAULT]
+    for name in names:
         replay(name, datasets, reference["models"][name], args.engine, args.fast_export)
 
 

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1091" viewBox="0 0 1040 1091" role="img" aria-labelledby="name description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1145" viewBox="0 0 1040 1145" role="img" aria-labelledby="name description">
 <title id="name">Compression across writing systems</title><desc id="description">Input bytes per token and the percentage of tokens flagged by isolated decoding. Rows are sorted by pooled token count, lowest first.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="1091" rx="18" fill="#f4f7f9"/>
+<rect x="0" y="0" width="1040.00" height="1145" rx="18" fill="#f4f7f9"/>
 <text x="24" y="35" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI   /   ROMANIAN TOKENIZERS</text>
-<text x="1016" y="35" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">FLORES-200    /    409,836 sentences    /    15 tokenizers</text>
+<text x="1016" y="35" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">FLORES-200    /    409,836 sentences    /    16 tokenizers</text>
 <text x="24" y="78" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">Compression across writing systems</text>
 <text x="24" y="110" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Rows run from fewest to most tokens overall. Each column has its own color range.</text>
 <text x="24" y="188" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokenizer</text>
@@ -58,33 +58,37 @@
 <rect x="267.0" y="601" width="90.00" height="23" rx="3" fill="#def4ee"/>
 <text x="312" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.787</text>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · RO · 47,976 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · RO · 47,965 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="655" width="90.00" height="23" rx="3" fill="#67cfb1"/>
-<text x="312" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.374</text>
+<text x="312" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.376</text>
+</g>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · RO · 47,976 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
+<rect x="267.0" y="709" width="90.00" height="23" rx="3" fill="#67cfb1"/>
+<text x="312" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.374</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="709" width="90.00" height="23" rx="3" fill="#67cfb1"/>
-<text x="312" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.373</text>
-</g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="763" width="90.00" height="23" rx="3" fill="#67cfb1"/>
 <text x="312" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.373</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
+<rect x="267.0" y="817" width="90.00" height="23" rx="3" fill="#67cfb1"/>
+<text x="312" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.373</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · RO · 65,804 tokens · 16 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="817" width="90.00" height="23" rx="3" fill="#b6e8da"/>
-<text x="312" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.647</text>
+<rect x="267.0" y="871" width="90.00" height="23" rx="3" fill="#b6e8da"/>
+<text x="312" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.647</text>
 </g>
 <g><title>RAI BPE 96k (released) · RO · 60,224 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="871" width="90.00" height="23" rx="3" fill="#a2e2cf"/>
-<text x="312" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.078</text>
+<rect x="267.0" y="925" width="90.00" height="23" rx="3" fill="#a2e2cf"/>
+<text x="312" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.078</text>
 </g>
 <g><title>Neurograf 80k · original · RO · 59,284 tokens · 18 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="925" width="90.00" height="23" rx="3" fill="#9fe1ce"/>
-<text x="312" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.159</text>
+<rect x="267.0" y="979" width="90.00" height="23" rx="3" fill="#9fe1ce"/>
+<text x="312" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.159</text>
 </g>
 <g><title>Salamandra 2B · RO · 71,070 tokens · 50 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="979" width="90.00" height="23" rx="3" fill="#c6ede2"/>
-<text x="312" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.303</text>
+<rect x="267.0" y="1033" width="90.00" height="23" rx="3" fill="#c6ede2"/>
+<text x="312" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.303</text>
 </g>
 <g><title>Gemma 4 31B IT · EN · 52,995 tokens · 0 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="223" width="90.00" height="23" rx="3" fill="#9be0cc"/>
@@ -118,33 +122,37 @@
 <rect x="360.0" y="601" width="90.00" height="23" rx="3" fill="#b0e6d6"/>
 <text x="405" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.568</text>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · EN · 45,998 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · EN · 45,994 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="655" width="90.00" height="23" rx="3" fill="#67cfb1"/>
 <text x="405" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.596</text>
 </g>
-<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · EN · 46,006 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · EN · 45,998 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="709" width="90.00" height="23" rx="3" fill="#67cfb1"/>
-<text x="405" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.595</text>
+<text x="405" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.596</text>
 </g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · EN · 46,006 tokens · 18 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · EN · 46,006 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="763" width="90.00" height="23" rx="3" fill="#67cfb1"/>
 <text x="405" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.595</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · EN · 46,006 tokens · 18 flagged · 1 changed · 0 normalized mismatches</title>
+<rect x="360.0" y="817" width="90.00" height="23" rx="3" fill="#67cfb1"/>
+<text x="405" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">5.595</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · EN · 74,483 tokens · 16 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="817" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="405" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.456</text>
+<rect x="360.0" y="871" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="405" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.456</text>
 </g>
 <g><title>RAI BPE 96k (released) · EN · 55,784 tokens · 20 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="871" width="90.00" height="23" rx="3" fill="#ade5d5"/>
-<text x="405" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.614</text>
+<rect x="360.0" y="925" width="90.00" height="23" rx="3" fill="#ade5d5"/>
+<text x="405" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.614</text>
 </g>
 <g><title>Neurograf 80k · original · EN · 67,941 tokens · 22 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="925" width="90.00" height="23" rx="3" fill="#e7f8f3"/>
-<text x="405" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.788</text>
+<rect x="360.0" y="979" width="90.00" height="23" rx="3" fill="#e7f8f3"/>
+<text x="405" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.788</text>
 </g>
 <g><title>Salamandra 2B · EN · 57,776 tokens · 16 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="979" width="90.00" height="23" rx="3" fill="#b8e9db"/>
-<text x="405" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.455</text>
+<rect x="360.0" y="1033" width="90.00" height="23" rx="3" fill="#b8e9db"/>
+<text x="405" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.455</text>
 </g>
 <g><title>Gemma 4 31B IT · Latin¹ · 11,967,613 tokens · 20,050 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="453.0" y="223" width="90.00" height="23" rx="3" fill="#81d7be"/>
@@ -178,33 +186,37 @@
 <rect x="453.0" y="601" width="90.00" height="23" rx="3" fill="#a0e1ce"/>
 <text x="498" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.856</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Latin¹ · 14,439,437 tokens · 675,368 flagged · 9,296 changed · 0 normalized mismatches</title>
+<rect x="453.0" y="655" width="90.00" height="23" rx="3" fill="#e1f6f0"/>
+<text x="498" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.504</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Latin¹ · 14,508,466 tokens · 694,108 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="655" width="90.00" height="23" rx="3" fill="#e4f6f1"/>
-<text x="498" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.493</text>
+<rect x="453.0" y="709" width="90.00" height="23" rx="3" fill="#e4f6f1"/>
+<text x="498" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.493</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Latin¹ · 14,737,939 tokens · 1,058,284 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="709" width="90.00" height="23" rx="3" fill="#ebf9f5"/>
-<text x="498" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.454</text>
-</g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Latin¹ · 14,737,939 tokens · 1,153,054 flagged · 9,296 changed · 0 normalized mismatches</title>
 <rect x="453.0" y="763" width="90.00" height="23" rx="3" fill="#ebf9f5"/>
 <text x="498" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.454</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Latin¹ · 14,737,939 tokens · 1,153,054 flagged · 9,296 changed · 0 normalized mismatches</title>
+<rect x="453.0" y="817" width="90.00" height="23" rx="3" fill="#ebf9f5"/>
+<text x="498" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.454</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Latin¹ · 15,418,041 tokens · 758,694 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="817" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="498" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.345</text>
+<rect x="453.0" y="871" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="498" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.345</text>
 </g>
 <g><title>RAI BPE 96k (released) · Latin¹ · 14,899,367 tokens · 1,098,945 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="871" width="90.00" height="23" rx="3" fill="#f0faf7"/>
-<text x="498" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.427</text>
+<rect x="453.0" y="925" width="90.00" height="23" rx="3" fill="#f0faf7"/>
+<text x="498" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.427</text>
 </g>
 <g><title>Neurograf 80k · original · Latin¹ · 15,056,459 tokens · 1,250,624 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="925" width="90.00" height="23" rx="3" fill="#f5fcfa"/>
-<text x="498" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.402</text>
+<rect x="453.0" y="979" width="90.00" height="23" rx="3" fill="#f5fcfa"/>
+<text x="498" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.402</text>
 </g>
 <g><title>Salamandra 2B · Latin¹ · 12,548,367 tokens · 1,157,167 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="979" width="90.00" height="23" rx="3" fill="#9bdfcc"/>
-<text x="498" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.882</text>
+<rect x="453.0" y="1033" width="90.00" height="23" rx="3" fill="#9bdfcc"/>
+<text x="498" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.882</text>
 </g>
 <g><title>Gemma 4 31B IT · Arabic · 2,114,103 tokens · 17,615 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="546.0" y="223" width="90.00" height="23" rx="3" fill="#67cfb1"/>
@@ -238,33 +250,37 @@
 <rect x="546.0" y="601" width="90.00" height="23" rx="3" fill="#a5e3d1"/>
 <text x="591" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">3.036</text>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Arabic · 6,078,976 tokens · 3,335,627 flagged · 581 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="655" width="90.00" height="23" rx="3" fill="#eaf8f4"/>
-<text x="591" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.526</text>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Arabic · 4,835,620 tokens · 848,930 flagged · 581 changed · 0 normalized mismatches</title>
+<rect x="546.0" y="655" width="90.00" height="23" rx="3" fill="#d8f3eb"/>
+<text x="591" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.918</text>
 </g>
-<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Arabic · 6,079,053 tokens · 3,050,511 flagged · 581 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Arabic · 6,078,976 tokens · 3,335,627 flagged · 581 changed · 0 normalized mismatches</title>
 <rect x="546.0" y="709" width="90.00" height="23" rx="3" fill="#eaf8f4"/>
 <text x="591" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.526</text>
 </g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Arabic · 6,079,053 tokens · 3,335,781 flagged · 581 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Arabic · 6,079,053 tokens · 3,050,511 flagged · 581 changed · 0 normalized mismatches</title>
 <rect x="546.0" y="763" width="90.00" height="23" rx="3" fill="#eaf8f4"/>
 <text x="591" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.526</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Arabic · 6,079,053 tokens · 3,335,781 flagged · 581 changed · 0 normalized mismatches</title>
+<rect x="546.0" y="817" width="90.00" height="23" rx="3" fill="#eaf8f4"/>
+<text x="591" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.526</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Arabic · 5,431,315 tokens · 2,375,348 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="817" width="90.00" height="23" rx="3" fill="#e2f6f0"/>
-<text x="591" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.708</text>
+<rect x="546.0" y="871" width="90.00" height="23" rx="3" fill="#e2f6f0"/>
+<text x="591" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.708</text>
 </g>
 <g><title>RAI BPE 96k (released) · Arabic · 6,610,393 tokens · 3,940,843 flagged · 581 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="871" width="90.00" height="23" rx="3" fill="#f0faf7"/>
-<text x="591" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.403</text>
+<rect x="546.0" y="925" width="90.00" height="23" rx="3" fill="#f0faf7"/>
+<text x="591" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.403</text>
 </g>
 <g><title>Neurograf 80k · original · Arabic · 5,538,988 tokens · 2,538,097 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="925" width="90.00" height="23" rx="3" fill="#e4f6f1"/>
-<text x="591" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.675</text>
+<rect x="546.0" y="979" width="90.00" height="23" rx="3" fill="#e4f6f1"/>
+<text x="591" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.675</text>
 </g>
 <g><title>Salamandra 2B · Arabic · 8,616,749 tokens · 7,229,318 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="979" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="591" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.076</text>
+<rect x="546.0" y="1033" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="591" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.076</text>
 </g>
 <g><title>Gemma 4 31B IT · Cyrillic · 1,229,032 tokens · 181 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="639.0" y="223" width="90.00" height="23" rx="3" fill="#83d8c0"/>
@@ -298,33 +314,37 @@
 <rect x="639.0" y="601" width="90.00" height="23" rx="3" fill="#a9e4d3"/>
 <text x="684" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.067</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Cyrillic · 2,120,322 tokens · 245,380 flagged · 0 changed · 0 normalized mismatches</title>
+<rect x="639.0" y="655" width="90.00" height="23" rx="3" fill="#e9f8f4"/>
+<text x="684" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.788</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Cyrillic · 2,453,750 tokens · 299,806 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="655" width="90.00" height="23" rx="3" fill="#fcfefd"/>
-<text x="684" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.409</text>
+<rect x="639.0" y="709" width="90.00" height="23" rx="3" fill="#fcfefd"/>
+<text x="684" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.409</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Cyrillic · 2,521,477 tokens · 412,538 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="709" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="684" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.344</text>
-</g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Cyrillic · 2,521,477 tokens · 435,260 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="639.0" y="763" width="90.00" height="23" rx="3" fill="#ffffff"/>
 <text x="684" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.344</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Cyrillic · 2,521,477 tokens · 435,260 flagged · 0 changed · 0 normalized mismatches</title>
+<rect x="639.0" y="817" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="684" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.344</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Cyrillic · 2,225,796 tokens · 276,643 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="817" width="90.00" height="23" rx="3" fill="#effaf7"/>
-<text x="684" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.656</text>
+<rect x="639.0" y="871" width="90.00" height="23" rx="3" fill="#effaf7"/>
+<text x="684" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.656</text>
 </g>
 <g><title>RAI BPE 96k (released) · Cyrillic · 2,465,485 tokens · 390,895 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="871" width="90.00" height="23" rx="3" fill="#fcfefe"/>
-<text x="684" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.398</text>
+<rect x="639.0" y="925" width="90.00" height="23" rx="3" fill="#fcfefe"/>
+<text x="684" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.398</text>
 </g>
 <g><title>Neurograf 80k · original · Cyrillic · 2,143,679 tokens · 318,201 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="925" width="90.00" height="23" rx="3" fill="#eaf8f4"/>
-<text x="684" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.757</text>
+<rect x="639.0" y="979" width="90.00" height="23" rx="3" fill="#eaf8f4"/>
+<text x="684" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.757</text>
 </g>
 <g><title>Salamandra 2B · Cyrillic · 1,431,694 tokens · 257,803 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="979" width="90.00" height="23" rx="3" fill="#a6e3d1"/>
-<text x="684" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.129</text>
+<rect x="639.0" y="1033" width="90.00" height="23" rx="3" fill="#a6e3d1"/>
+<text x="684" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.129</text>
 </g>
 <g><title>Gemma 4 31B IT · Devanagari · 825,855 tokens · 32 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="732.0" y="223" width="90.00" height="23" rx="3" fill="#67cfb1"/>
@@ -358,33 +378,37 @@
 <rect x="732.0" y="601" width="90.00" height="23" rx="3" fill="#90dcc6"/>
 <text x="777" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">6.020</text>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Devanagari · 3,276,417 tokens · 2,805,075 flagged · 2,840 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="655" width="90.00" height="23" rx="3" fill="#e9f8f4"/>
-<text x="777" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.992</text>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Devanagari · 2,847,890 tokens · 1,948,023 flagged · 2,840 changed · 0 normalized mismatches</title>
+<rect x="732.0" y="655" width="90.00" height="23" rx="3" fill="#e3f6f0"/>
+<text x="777" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">2.291</text>
 </g>
-<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Devanagari · 3,276,468 tokens · 2,779,297 flagged · 2,840 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Devanagari · 3,276,417 tokens · 2,805,075 flagged · 2,840 changed · 0 normalized mismatches</title>
 <rect x="732.0" y="709" width="90.00" height="23" rx="3" fill="#e9f8f4"/>
 <text x="777" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.992</text>
 </g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Devanagari · 3,276,468 tokens · 2,805,177 flagged · 2,840 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Devanagari · 3,276,468 tokens · 2,779,297 flagged · 2,840 changed · 0 normalized mismatches</title>
 <rect x="732.0" y="763" width="90.00" height="23" rx="3" fill="#e9f8f4"/>
 <text x="777" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.992</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Devanagari · 3,276,468 tokens · 2,805,177 flagged · 2,840 changed · 0 normalized mismatches</title>
+<rect x="732.0" y="817" width="90.00" height="23" rx="3" fill="#e9f8f4"/>
+<text x="777" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.992</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Devanagari · 4,068,323 tokens · 4,013,051 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="817" width="90.00" height="23" rx="3" fill="#f2fbf8"/>
-<text x="777" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.604</text>
+<rect x="732.0" y="871" width="90.00" height="23" rx="3" fill="#f2fbf8"/>
+<text x="777" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.604</text>
 </g>
 <g><title>RAI BPE 96k (released) · Devanagari · 3,457,954 tokens · 3,228,515 flagged · 2,840 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="871" width="90.00" height="23" rx="3" fill="#ebf9f5"/>
-<text x="777" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.887</text>
+<rect x="732.0" y="925" width="90.00" height="23" rx="3" fill="#ebf9f5"/>
+<text x="777" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.887</text>
 </g>
 <g><title>Neurograf 80k · original · Devanagari · 4,492,067 tokens · 4,433,324 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="925" width="90.00" height="23" rx="3" fill="#f5fcfa"/>
-<text x="777" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.453</text>
+<rect x="732.0" y="979" width="90.00" height="23" rx="3" fill="#f5fcfa"/>
+<text x="777" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.453</text>
 </g>
 <g><title>Salamandra 2B · Devanagari · 6,523,142 tokens · 6,019,452 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="979" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="777" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.000</text>
+<rect x="732.0" y="1033" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="777" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.000</text>
 </g>
 <g><title>Gemma 4 31B IT · Other · 4,366,917 tokens · 82,334 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="825.0" y="223" width="90.00" height="23" rx="3" fill="#67cfb1"/>
@@ -418,33 +442,37 @@
 <rect x="825.0" y="601" width="90.00" height="23" rx="3" fill="#f2fbf9"/>
 <text x="870" y="617" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.335</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Other · 17,826,910 tokens · 16,507,077 flagged · 6,053 changed · 0 normalized mismatches</title>
+<rect x="825.0" y="655" width="90.00" height="23" rx="3" fill="#fafdfc"/>
+<text x="870" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.158</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Other · 18,053,344 tokens · 16,934,415 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="655" width="90.00" height="23" rx="3" fill="#fafefd"/>
-<text x="870" y="671" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.143</text>
+<rect x="825.0" y="709" width="90.00" height="23" rx="3" fill="#fafefd"/>
+<text x="870" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.143</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Other · 18,087,541 tokens · 16,909,157 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="709" width="90.00" height="23" rx="3" fill="#fafefd"/>
-<text x="870" y="725" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.141</text>
-</g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Other · 18,087,541 tokens · 17,002,809 flagged · 6,053 changed · 0 normalized mismatches</title>
 <rect x="825.0" y="763" width="90.00" height="23" rx="3" fill="#fafefd"/>
 <text x="870" y="779" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.141</text>
 </g>
-<g><title>RAI Lab 300M · released BPE 32,768 · Other · 18,054,309 tokens · 16,876,066 flagged · 0 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Other · 18,087,541 tokens · 17,002,809 flagged · 6,053 changed · 0 normalized mismatches</title>
 <rect x="825.0" y="817" width="90.00" height="23" rx="3" fill="#fafefd"/>
-<text x="870" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.143</text>
+<text x="870" y="833" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.141</text>
+</g>
+<g><title>RAI Lab 300M · released BPE 32,768 · Other · 18,054,309 tokens · 16,876,066 flagged · 0 changed · 0 normalized mismatches</title>
+<rect x="825.0" y="871" width="90.00" height="23" rx="3" fill="#fafefd"/>
+<text x="870" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.143</text>
 </g>
 <g><title>RAI BPE 96k (released) · Other · 18,331,349 tokens · 17,317,817 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="871" width="90.00" height="23" rx="3" fill="#fbfefd"/>
-<text x="870" y="887" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.126</text>
+<rect x="825.0" y="925" width="90.00" height="23" rx="3" fill="#fbfefd"/>
+<text x="870" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.126</text>
 </g>
 <g><title>Neurograf 80k · original · Other · 18,685,120 tokens · 18,118,774 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="925" width="90.00" height="23" rx="3" fill="#fcfefd"/>
-<text x="870" y="941" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.105</text>
+<rect x="825.0" y="979" width="90.00" height="23" rx="3" fill="#fcfefd"/>
+<text x="870" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.105</text>
 </g>
 <g><title>Salamandra 2B · Other · 20,044,253 tokens · 18,852,140 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="979" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="870" y="995" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.030</text>
+<rect x="825.0" y="1033" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="870" y="1049" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.030</text>
 </g>
 <g><title>Gemma 4 31B IT · Pooled · 20,639,725 tokens · 120,212 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="918.0" y="223" width="90.00" height="23" rx="3" fill="#67cfb1"/>
@@ -478,33 +506,37 @@
 <rect x="918.0" y="601" width="90.00" height="23" rx="3" fill="#cdefe5"/>
 <text x="963" y="617" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">2.336</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Pooled · 42,164,138 tokens · 20,224,780 flagged · 18,772 changed · 0 normalized mismatches</title>
+<rect x="918.0" y="655" width="90.00" height="23" rx="3" fill="#ecf9f6"/>
+<text x="963" y="671" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.875</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Pooled · 44,464,927 tokens · 24,069,033 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="655" width="90.00" height="23" rx="3" fill="#f3fbf9"/>
-<text x="963" y="671" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.778</text>
+<rect x="918.0" y="709" width="90.00" height="23" rx="3" fill="#f3fbf9"/>
+<text x="963" y="725" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.778</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Pooled · 44,796,468 tokens · 24,209,819 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="709" width="90.00" height="23" rx="3" fill="#f4fcf9"/>
-<text x="963" y="725" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.765</text>
-</g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Pooled · 44,796,468 tokens · 24,732,115 flagged · 18,772 changed · 0 normalized mismatches</title>
 <rect x="918.0" y="763" width="90.00" height="23" rx="3" fill="#f4fcf9"/>
 <text x="963" y="779" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.765</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · Pooled · 44,796,468 tokens · 24,732,115 flagged · 18,772 changed · 0 normalized mismatches</title>
+<rect x="918.0" y="817" width="90.00" height="23" rx="3" fill="#f4fcf9"/>
+<text x="963" y="833" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.765</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Pooled · 45,338,071 tokens · 24,299,834 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="817" width="90.00" height="23" rx="3" fill="#f5fcfa"/>
-<text x="963" y="833" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.744</text>
+<rect x="918.0" y="871" width="90.00" height="23" rx="3" fill="#f5fcfa"/>
+<text x="963" y="887" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.744</text>
 </g>
 <g><title>RAI BPE 96k (released) · Pooled · 45,880,556 tokens · 25,977,051 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="871" width="90.00" height="23" rx="3" fill="#f7fcfb"/>
-<text x="963" y="887" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.724</text>
+<rect x="918.0" y="925" width="90.00" height="23" rx="3" fill="#f7fcfb"/>
+<text x="963" y="941" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.724</text>
 </g>
 <g><title>Neurograf 80k · original · Pooled · 46,043,538 tokens · 26,659,060 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="925" width="90.00" height="23" rx="3" fill="#f7fdfb"/>
-<text x="963" y="941" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.717</text>
+<rect x="918.0" y="979" width="90.00" height="23" rx="3" fill="#f7fdfb"/>
+<text x="963" y="995" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.717</text>
 </g>
 <g><title>Salamandra 2B · Pooled · 49,293,051 tokens · 33,515,946 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="979" width="90.00" height="23" rx="3" fill="#ffffff"/>
-<text x="963" y="995" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.604</text>
+<rect x="918.0" y="1033" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="963" y="1049" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">1.604</text>
 </g>
 <g><title>Gemma 4 31B IT · RO · 83,210 tokens · 0 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -538,33 +570,37 @@
 <rect x="267.0" y="625" width="90.00" height="23" rx="3" fill="#fdf0e3"/>
 <text x="312" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.012%</text>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · RO · 47,976 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · RO · 47,965 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="679" width="90.00" height="23" rx="3" fill="#ffffff"/>
 <text x="312" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0%</text>
 </g>
-<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="733" width="90.00" height="23" rx="3" fill="#fbd7b3"/>
-<text x="312" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.033%</text>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · RO · 47,976 tokens · 0 flagged · 1 changed · 0 normalized mismatches</title>
+<rect x="267.0" y="733" width="90.00" height="23" rx="3" fill="#ffffff"/>
+<text x="312" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0%</text>
 </g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="267.0" y="787" width="90.00" height="23" rx="3" fill="#fbd7b3"/>
 <text x="312" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.033%</text>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · RO · 47,984 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
+<rect x="267.0" y="841" width="90.00" height="23" rx="3" fill="#fbd7b3"/>
+<text x="312" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.033%</text>
+</g>
 <g><title>RAI Lab 300M · released BPE 32,768 · RO · 65,804 tokens · 16 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="841" width="90.00" height="23" rx="3" fill="#fce2c8"/>
-<text x="312" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.024%</text>
+<rect x="267.0" y="895" width="90.00" height="23" rx="3" fill="#fce2c8"/>
+<text x="312" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.024%</text>
 </g>
 <g><title>RAI BPE 96k (released) · RO · 60,224 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="895" width="90.00" height="23" rx="3" fill="#fcdfc3"/>
-<text x="312" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.027%</text>
+<rect x="267.0" y="949" width="90.00" height="23" rx="3" fill="#fcdfc3"/>
+<text x="312" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.027%</text>
 </g>
 <g><title>Neurograf 80k · original · RO · 59,284 tokens · 18 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="949" width="90.00" height="23" rx="3" fill="#fbdaba"/>
-<text x="312" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.030%</text>
+<rect x="267.0" y="1003" width="90.00" height="23" rx="3" fill="#fbdaba"/>
+<text x="312" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.030%</text>
 </g>
 <g><title>Salamandra 2B · RO · 71,070 tokens · 50 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="267.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="312" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.070%</text>
+<rect x="267.0" y="1057" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="312" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.070%</text>
 </g>
 <g><title>Gemma 4 31B IT · EN · 52,995 tokens · 0 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -598,33 +634,37 @@
 <rect x="360.0" y="625" width="90.00" height="23" rx="3" fill="#fce0c5"/>
 <text x="405" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.014%</text>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · EN · 45,998 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · EN · 45,994 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
 <rect x="360.0" y="679" width="90.00" height="23" rx="3" fill="#fef6ed"/>
 <text x="405" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.004%</text>
 </g>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · EN · 45,998 tokens · 2 flagged · 1 changed · 0 normalized mismatches</title>
+<rect x="360.0" y="733" width="90.00" height="23" rx="3" fill="#fef6ed"/>
+<text x="405" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.004%</text>
+</g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · EN · 46,006 tokens · 16 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="733" width="90.00" height="23" rx="3" fill="#f7b371"/>
-<text x="405" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.035%</text>
+<rect x="360.0" y="787" width="90.00" height="23" rx="3" fill="#f7b371"/>
+<text x="405" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.035%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · EN · 46,006 tokens · 18 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="787" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="405" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.039%</text>
+<rect x="360.0" y="841" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="405" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.039%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · EN · 74,483 tokens · 16 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="841" width="90.00" height="23" rx="3" fill="#fad0a7"/>
-<text x="405" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.021%</text>
+<rect x="360.0" y="895" width="90.00" height="23" rx="3" fill="#fad0a7"/>
+<text x="405" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.021%</text>
 </g>
 <g><title>RAI BPE 96k (released) · EN · 55,784 tokens · 20 flagged · 1 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="895" width="90.00" height="23" rx="3" fill="#f7b16c"/>
-<text x="405" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.036%</text>
+<rect x="360.0" y="949" width="90.00" height="23" rx="3" fill="#f7b16c"/>
+<text x="405" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.036%</text>
 </g>
 <g><title>Neurograf 80k · original · EN · 67,941 tokens · 22 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="949" width="90.00" height="23" rx="3" fill="#f8b97b"/>
-<text x="405" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.032%</text>
+<rect x="360.0" y="1003" width="90.00" height="23" rx="3" fill="#f8b97b"/>
+<text x="405" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.032%</text>
 </g>
 <g><title>Salamandra 2B · EN · 57,776 tokens · 16 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="360.0" y="1003" width="90.00" height="23" rx="3" fill="#f9c38e"/>
-<text x="405" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.028%</text>
+<rect x="360.0" y="1057" width="90.00" height="23" rx="3" fill="#f9c38e"/>
+<text x="405" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">0.028%</text>
 </g>
 <g><title>Gemma 4 31B IT · Latin¹ · 11,967,613 tokens · 20,050 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="453.0" y="247" width="90.00" height="23" rx="3" fill="#fffefd"/>
@@ -658,33 +698,37 @@
 <rect x="453.0" y="625" width="90.00" height="23" rx="3" fill="#fdf0e2"/>
 <text x="498" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.71%</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Latin¹ · 14,439,437 tokens · 675,368 flagged · 9,296 changed · 0 normalized mismatches</title>
+<rect x="453.0" y="679" width="90.00" height="23" rx="3" fill="#fad4ae"/>
+<text x="498" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.68%</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Latin¹ · 14,508,466 tokens · 694,108 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="679" width="90.00" height="23" rx="3" fill="#fad3ad"/>
-<text x="498" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.78%</text>
+<rect x="453.0" y="733" width="90.00" height="23" rx="3" fill="#fad3ad"/>
+<text x="498" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.78%</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Latin¹ · 14,737,939 tokens · 1,058,284 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="733" width="90.00" height="23" rx="3" fill="#f8bd83"/>
-<text x="498" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">7.18%</text>
+<rect x="453.0" y="787" width="90.00" height="23" rx="3" fill="#f8bd83"/>
+<text x="498" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">7.18%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · Latin¹ · 14,737,939 tokens · 1,153,054 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="787" width="90.00" height="23" rx="3" fill="#f7b777"/>
-<text x="498" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">7.82%</text>
+<rect x="453.0" y="841" width="90.00" height="23" rx="3" fill="#f7b777"/>
+<text x="498" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">7.82%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Latin¹ · 15,418,041 tokens · 758,694 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="841" width="90.00" height="23" rx="3" fill="#fad2aa"/>
-<text x="498" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.92%</text>
+<rect x="453.0" y="895" width="90.00" height="23" rx="3" fill="#fad2aa"/>
+<text x="498" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.92%</text>
 </g>
 <g><title>RAI BPE 96k (released) · Latin¹ · 14,899,367 tokens · 1,098,945 flagged · 9,296 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="895" width="90.00" height="23" rx="3" fill="#f8bb7f"/>
-<text x="498" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">7.38%</text>
+<rect x="453.0" y="949" width="90.00" height="23" rx="3" fill="#f8bb7f"/>
+<text x="498" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">7.38%</text>
 </g>
 <g><title>Neurograf 80k · original · Latin¹ · 15,056,459 tokens · 1,250,624 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="949" width="90.00" height="23" rx="3" fill="#f7b36f"/>
-<text x="498" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">8.31%</text>
+<rect x="453.0" y="1003" width="90.00" height="23" rx="3" fill="#f7b36f"/>
+<text x="498" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">8.31%</text>
 </g>
 <g><title>Salamandra 2B · Latin¹ · 12,548,367 tokens · 1,157,167 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="453.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="498" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">9.22%</text>
+<rect x="453.0" y="1057" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="498" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">9.22%</text>
 </g>
 <g><title>Gemma 4 31B IT · Arabic · 2,114,103 tokens · 17,615 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="546.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -718,33 +762,37 @@
 <rect x="546.0" y="625" width="90.00" height="23" rx="3" fill="#fdf0e3"/>
 <text x="591" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">15.57%</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Arabic · 4,835,620 tokens · 848,930 flagged · 581 changed · 0 normalized mismatches</title>
+<rect x="546.0" y="679" width="90.00" height="23" rx="3" fill="#fdeedf"/>
+<text x="591" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">17.56%</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Arabic · 6,078,976 tokens · 3,335,627 flagged · 581 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="679" width="90.00" height="23" rx="3" fill="#f9c897"/>
-<text x="591" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">54.87%</text>
+<rect x="546.0" y="733" width="90.00" height="23" rx="3" fill="#f9c897"/>
+<text x="591" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">54.87%</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Arabic · 6,079,053 tokens · 3,050,511 flagged · 581 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="733" width="90.00" height="23" rx="3" fill="#facda0"/>
-<text x="591" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">50.18%</text>
+<rect x="546.0" y="787" width="90.00" height="23" rx="3" fill="#facda0"/>
+<text x="591" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">50.18%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · Arabic · 6,079,053 tokens · 3,335,781 flagged · 581 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="787" width="90.00" height="23" rx="3" fill="#f9c897"/>
-<text x="591" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">54.87%</text>
+<rect x="546.0" y="841" width="90.00" height="23" rx="3" fill="#f9c897"/>
+<text x="591" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">54.87%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Arabic · 5,431,315 tokens · 2,375,348 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="841" width="90.00" height="23" rx="3" fill="#fad3ac"/>
-<text x="591" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">43.73%</text>
+<rect x="546.0" y="895" width="90.00" height="23" rx="3" fill="#fad3ac"/>
+<text x="591" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">43.73%</text>
 </g>
 <g><title>RAI BPE 96k (released) · Arabic · 6,610,393 tokens · 3,940,843 flagged · 581 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="895" width="90.00" height="23" rx="3" fill="#f9c38e"/>
-<text x="591" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">59.62%</text>
+<rect x="546.0" y="949" width="90.00" height="23" rx="3" fill="#f9c38e"/>
+<text x="591" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">59.62%</text>
 </g>
 <g><title>Neurograf 80k · original · Arabic · 5,538,988 tokens · 2,538,097 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="949" width="90.00" height="23" rx="3" fill="#fad1a8"/>
-<text x="591" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">45.82%</text>
+<rect x="546.0" y="1003" width="90.00" height="23" rx="3" fill="#fad1a8"/>
+<text x="591" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">45.82%</text>
 </g>
 <g><title>Salamandra 2B · Arabic · 8,616,749 tokens · 7,229,318 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="546.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="591" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">83.90%</text>
+<rect x="546.0" y="1057" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="591" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">83.90%</text>
 </g>
 <g><title>Gemma 4 31B IT · Cyrillic · 1,229,032 tokens · 181 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="639.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -778,33 +826,37 @@
 <rect x="639.0" y="625" width="90.00" height="23" rx="3" fill="#fdebd9"/>
 <text x="684" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">4.23%</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Cyrillic · 2,120,322 tokens · 245,380 flagged · 0 changed · 0 normalized mismatches</title>
+<rect x="639.0" y="679" width="90.00" height="23" rx="3" fill="#f9c898"/>
+<text x="684" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">11.57%</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Cyrillic · 2,453,750 tokens · 299,806 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="679" width="90.00" height="23" rx="3" fill="#f9c592"/>
-<text x="684" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">12.22%</text>
+<rect x="639.0" y="733" width="90.00" height="23" rx="3" fill="#f9c592"/>
+<text x="684" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">12.22%</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Cyrillic · 2,521,477 tokens · 412,538 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="733" width="90.00" height="23" rx="3" fill="#f7b26e"/>
-<text x="684" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">16.36%</text>
+<rect x="639.0" y="787" width="90.00" height="23" rx="3" fill="#f7b26e"/>
+<text x="684" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">16.36%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · Cyrillic · 2,521,477 tokens · 435,260 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="787" width="90.00" height="23" rx="3" fill="#f6ae66"/>
-<text x="684" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">17.26%</text>
+<rect x="639.0" y="841" width="90.00" height="23" rx="3" fill="#f6ae66"/>
+<text x="684" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">17.26%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Cyrillic · 2,225,796 tokens · 276,643 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="841" width="90.00" height="23" rx="3" fill="#f9c491"/>
-<text x="684" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">12.43%</text>
+<rect x="639.0" y="895" width="90.00" height="23" rx="3" fill="#f9c491"/>
+<text x="684" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">12.43%</text>
 </g>
 <g><title>RAI BPE 96k (released) · Cyrillic · 2,465,485 tokens · 390,895 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="895" width="90.00" height="23" rx="3" fill="#f7b472"/>
-<text x="684" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">15.85%</text>
+<rect x="639.0" y="949" width="90.00" height="23" rx="3" fill="#f7b472"/>
+<text x="684" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">15.85%</text>
 </g>
 <g><title>Neurograf 80k · original · Cyrillic · 2,143,679 tokens · 318,201 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="949" width="90.00" height="23" rx="3" fill="#f8b97b"/>
-<text x="684" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">14.84%</text>
+<rect x="639.0" y="1003" width="90.00" height="23" rx="3" fill="#f8b97b"/>
+<text x="684" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">14.84%</text>
 </g>
 <g><title>Salamandra 2B · Cyrillic · 1,431,694 tokens · 257,803 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="639.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="684" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">18.01%</text>
+<rect x="639.0" y="1057" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="684" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">18.01%</text>
 </g>
 <g><title>Gemma 4 31B IT · Devanagari · 825,855 tokens · 32 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="732.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -838,33 +890,37 @@
 <rect x="732.0" y="625" width="90.00" height="23" rx="3" fill="#fffdfc"/>
 <text x="777" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">1.82%</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Devanagari · 2,847,890 tokens · 1,948,023 flagged · 2,840 changed · 0 normalized mismatches</title>
+<rect x="732.0" y="679" width="90.00" height="23" rx="3" fill="#f9c490"/>
+<text x="777" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">68.40%</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Devanagari · 3,276,417 tokens · 2,805,075 flagged · 2,840 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="679" width="90.00" height="23" rx="3" fill="#f7b574"/>
-<text x="777" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">85.61%</text>
+<rect x="732.0" y="733" width="90.00" height="23" rx="3" fill="#f7b574"/>
+<text x="777" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">85.61%</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Devanagari · 3,276,468 tokens · 2,779,297 flagged · 2,840 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="733" width="90.00" height="23" rx="3" fill="#f7b675"/>
-<text x="777" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">84.83%</text>
+<rect x="732.0" y="787" width="90.00" height="23" rx="3" fill="#f7b675"/>
+<text x="777" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">84.83%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · Devanagari · 3,276,468 tokens · 2,805,177 flagged · 2,840 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="787" width="90.00" height="23" rx="3" fill="#f7b574"/>
-<text x="777" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">85.62%</text>
+<rect x="732.0" y="841" width="90.00" height="23" rx="3" fill="#f7b574"/>
+<text x="777" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">85.62%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Devanagari · 4,068,323 tokens · 4,013,051 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="841" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="777" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">98.64%</text>
+<rect x="732.0" y="895" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="777" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">98.64%</text>
 </g>
 <g><title>RAI BPE 96k (released) · Devanagari · 3,457,954 tokens · 3,228,515 flagged · 2,840 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="895" width="90.00" height="23" rx="3" fill="#f6af68"/>
-<text x="777" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.36%</text>
+<rect x="732.0" y="949" width="90.00" height="23" rx="3" fill="#f6af68"/>
+<text x="777" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.36%</text>
 </g>
 <g><title>Neurograf 80k · original · Devanagari · 4,492,067 tokens · 4,433,324 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="949" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="777" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">98.69%</text>
+<rect x="732.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="777" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">98.69%</text>
 </g>
 <g><title>Salamandra 2B · Devanagari · 6,523,142 tokens · 6,019,452 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="732.0" y="1003" width="90.00" height="23" rx="3" fill="#f7b069"/>
-<text x="777" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">92.28%</text>
+<rect x="732.0" y="1057" width="90.00" height="23" rx="3" fill="#f7b069"/>
+<text x="777" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">92.28%</text>
 </g>
 <g><title>Gemma 4 31B IT · Other · 4,366,917 tokens · 82,334 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="825.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -898,33 +954,37 @@
 <rect x="825.0" y="625" width="90.00" height="23" rx="3" fill="#f8bc81"/>
 <text x="870" y="641" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">76.86%</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Other · 17,826,910 tokens · 16,507,077 flagged · 6,053 changed · 0 normalized mismatches</title>
+<rect x="825.0" y="679" width="90.00" height="23" rx="3" fill="#f6ae66"/>
+<text x="870" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">92.60%</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Other · 18,053,344 tokens · 16,934,415 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="679" width="90.00" height="23" rx="3" fill="#f6ad64"/>
-<text x="870" y="695" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.80%</text>
+<rect x="825.0" y="733" width="90.00" height="23" rx="3" fill="#f6ad64"/>
+<text x="870" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.80%</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Other · 18,087,541 tokens · 16,909,157 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="733" width="90.00" height="23" rx="3" fill="#f6ad65"/>
-<text x="870" y="749" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.49%</text>
+<rect x="825.0" y="787" width="90.00" height="23" rx="3" fill="#f6ad65"/>
+<text x="870" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.49%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · Other · 18,087,541 tokens · 17,002,809 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="787" width="90.00" height="23" rx="3" fill="#f6ad64"/>
-<text x="870" y="803" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">94.00%</text>
+<rect x="825.0" y="841" width="90.00" height="23" rx="3" fill="#f6ad64"/>
+<text x="870" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">94.00%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Other · 18,054,309 tokens · 16,876,066 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="841" width="90.00" height="23" rx="3" fill="#f6ad65"/>
-<text x="870" y="857" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.47%</text>
+<rect x="825.0" y="895" width="90.00" height="23" rx="3" fill="#f6ad65"/>
+<text x="870" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">93.47%</text>
 </g>
 <g><title>RAI BPE 96k (released) · Other · 18,331,349 tokens · 17,317,817 flagged · 6,053 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="895" width="90.00" height="23" rx="3" fill="#f6ac63"/>
-<text x="870" y="911" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">94.47%</text>
+<rect x="825.0" y="949" width="90.00" height="23" rx="3" fill="#f6ac63"/>
+<text x="870" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">94.47%</text>
 </g>
 <g><title>Neurograf 80k · original · Other · 18,685,120 tokens · 18,118,774 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="949" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="870" y="965" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">96.97%</text>
+<rect x="825.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="870" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">96.97%</text>
 </g>
 <g><title>Salamandra 2B · Other · 20,044,253 tokens · 18,852,140 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="825.0" y="1003" width="90.00" height="23" rx="3" fill="#f6ad64"/>
-<text x="870" y="1019" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">94.05%</text>
+<rect x="825.0" y="1057" width="90.00" height="23" rx="3" fill="#f6ad64"/>
+<text x="870" y="1073" text-anchor="middle" font-size="15" font-weight="500" fill="#162f43">94.05%</text>
 </g>
 <g><title>Gemma 4 31B IT · Pooled · 20,639,725 tokens · 120,212 flagged · 0 changed · 0 normalized mismatches</title>
 <rect x="918.0" y="247" width="90.00" height="23" rx="3" fill="#ffffff"/>
@@ -958,33 +1018,37 @@
 <rect x="918.0" y="625" width="90.00" height="23" rx="3" fill="#fad1a8"/>
 <text x="963" y="641" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">37.39%</text>
 </g>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · Pooled · 42,164,138 tokens · 20,224,780 flagged · 18,772 changed · 0 normalized mismatches</title>
+<rect x="918.0" y="679" width="90.00" height="23" rx="3" fill="#f9c38f"/>
+<text x="963" y="695" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">47.97%</text>
+</g>
 <g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · Pooled · 44,464,927 tokens · 24,069,033 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="679" width="90.00" height="23" rx="3" fill="#f8bb80"/>
-<text x="963" y="695" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">54.13%</text>
+<rect x="918.0" y="733" width="90.00" height="23" rx="3" fill="#f8bb80"/>
+<text x="963" y="749" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">54.13%</text>
 </g>
 <g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · Pooled · 44,796,468 tokens · 24,209,819 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="733" width="90.00" height="23" rx="3" fill="#f8bc80"/>
-<text x="963" y="749" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">54.04%</text>
+<rect x="918.0" y="787" width="90.00" height="23" rx="3" fill="#f8bc80"/>
+<text x="963" y="803" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">54.04%</text>
 </g>
 <g><title>SuperBPE B · 65% Romanian · digits + hyphens · Pooled · 44,796,468 tokens · 24,732,115 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="787" width="90.00" height="23" rx="3" fill="#f8ba7d"/>
-<text x="963" y="803" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">55.21%</text>
+<rect x="918.0" y="841" width="90.00" height="23" rx="3" fill="#f8ba7d"/>
+<text x="963" y="857" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">55.21%</text>
 </g>
 <g><title>RAI Lab 300M · released BPE 32,768 · Pooled · 45,338,071 tokens · 24,299,834 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="841" width="90.00" height="23" rx="3" fill="#f8bc81"/>
-<text x="963" y="857" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">53.60%</text>
+<rect x="918.0" y="895" width="90.00" height="23" rx="3" fill="#f8bc81"/>
+<text x="963" y="911" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">53.60%</text>
 </g>
 <g><title>RAI BPE 96k (released) · Pooled · 45,880,556 tokens · 25,977,051 flagged · 18,772 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="895" width="90.00" height="23" rx="3" fill="#f8b87a"/>
-<text x="963" y="911" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">56.62%</text>
+<rect x="918.0" y="949" width="90.00" height="23" rx="3" fill="#f8b87a"/>
+<text x="963" y="965" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">56.62%</text>
 </g>
 <g><title>Neurograf 80k · original · Pooled · 46,043,538 tokens · 26,659,060 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="949" width="90.00" height="23" rx="3" fill="#f7b777"/>
-<text x="963" y="965" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">57.90%</text>
+<rect x="918.0" y="1003" width="90.00" height="23" rx="3" fill="#f7b777"/>
+<text x="963" y="1019" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">57.90%</text>
 </g>
 <g><title>Salamandra 2B · Pooled · 49,293,051 tokens · 33,515,946 flagged · 0 changed · 0 normalized mismatches</title>
-<rect x="918.0" y="1003" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
-<text x="963" y="1019" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">67.99%</text>
+<rect x="918.0" y="1057" width="90.00" height="23" rx="3" fill="#f6aa5f"/>
+<text x="963" y="1073" text-anchor="middle" font-size="15" font-weight="700" fill="#162f43">67.99%</text>
 </g>
 <text x="24" y="252" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Gemma 4 31B IT</text>
 <text x="24" y="299" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">RoGemma 2 9B</text>
@@ -997,17 +1061,19 @@
 <text x="24" y="576" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Llama 3 8B</text>
 <text x="24" y="630" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">EuroLLM 9B</text>
 <rect x="12" y="662" width="5.00" height="35" rx="2" fill="#087462"/>
-<text x="24" y="677" text-anchor="start" font-size="16" font-weight="650" fill="#087462">SuperBPE B Unicode</text>
+<text x="24" y="677" text-anchor="start" font-size="14" font-weight="650" fill="#087462">SuperBPE B Unicode + regional</text>
 <text x="24" y="694" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
-<text x="24" y="731" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Reuse</text>
+<text x="24" y="731" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Unicode</text>
 <text x="24" y="748" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
-<text x="24" y="785" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B</text>
+<text x="24" y="785" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B Reuse</text>
 <text x="24" y="802" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
-<text x="24" y="839" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">RAI Lab 300M</text>
-<text x="24" y="856" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">released BPE 32,768</text>
-<text x="24" y="900" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">RAI BPE 96k (released)</text>
-<text x="24" y="947" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Neurograf 80k</text>
-<text x="24" y="964" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">original</text>
-<text x="24" y="1008" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Salamandra 2B</text>
-<text x="24" y="1063" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">¹ Latin excludes RO and EN. Each subset contains the same 2,009 sentence positions.</text>
+<text x="24" y="839" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">SuperBPE B</text>
+<text x="24" y="856" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<text x="24" y="893" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">RAI Lab 300M</text>
+<text x="24" y="910" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">released BPE 32,768</text>
+<text x="24" y="954" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">RAI BPE 96k (released)</text>
+<text x="24" y="1001" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Neurograf 80k</text>
+<text x="24" y="1018" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">original</text>
+<text x="24" y="1062" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Salamandra 2B</text>
+<text x="24" y="1117" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">¹ Latin excludes RO and EN. Each subset contains the same 2,009 sentence positions.</text>
 </svg>

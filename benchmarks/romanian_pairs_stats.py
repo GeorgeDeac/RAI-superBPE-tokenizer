@@ -87,10 +87,10 @@ def contrast(a, b, ref_a, ref_b):
     """How much the reference saves relative to the row tokenizer."""
     tx, ty, x, y = a[..., 0], b[..., 0], ref_a[..., 0], ref_b[..., 0]
     return {
-        "unicode_saved_standard_pct": 100 * (1 - x / tx),
-        "unicode_saved_variant_pct": 100 * (1 - y / ty),
-        "unicode_saved_both_pct": 100 * (1 - (x + y) / (tx + ty)),
-        "unicode_minus_row_to_pp": ratios(ref_a, ref_b)["to_pct"] - ratios(a, b)["to_pct"],
+        "default_saved_standard_pct": 100 * (1 - x / tx),
+        "default_saved_variant_pct": 100 * (1 - y / ty),
+        "default_saved_both_pct": 100 * (1 - (x + y) / (tx + ty)),
+        "default_minus_row_to_pp": ratios(ref_a, ref_b)["to_pct"] - ratios(a, b)["to_pct"],
     }
 
 

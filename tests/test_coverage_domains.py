@@ -11,6 +11,7 @@ import pytest
 from benchmarks import coverage_domains as bench
 from benchmarks.common import read, sha
 from benchmarks.parallel import DEST, read_counts
+from rai_superbpe import DEFAULT, REGIONAL
 from rai_superbpe.runtime import _byte_map
 
 
@@ -48,7 +49,7 @@ def test_fragments_count_code_points_once_and_preserve_literal_replacement(monke
         bench.score(tok, tables, ["x"], "test")
 
 
-@pytest.mark.parametrize("model", [bench.REUSE, bench.UNICODE])
+@pytest.mark.parametrize("model", [bench.REUSE, bench.UNICODE, bench.REGIONAL])
 def test_growth_cannot_hide_behind_a_better_total(model):
     base = np.array([[8, 4], [4, 2]])
     for candidate, reason in [
@@ -56,6 +57,11 @@ def test_growth_cannot_hide_behind_a_better_total(model):
         ([[4, 0], [4, 3]], "increased partial tokens"),
         ([[4, 0], [3, 2]], "fallback rate"),
     ]:
+        if model == REGIONAL and reason == "fallback rate":
+            # A regional merge in otherwise complete text can shrink the denominator.
+            row = bench.compare(model, "test", np.array(candidate), base)
+            assert row["higher_fallback"] == 1 and not row["more_partial"]
+            continue
         with pytest.raises(ValueError, match=reason):
             bench.compare(model, "test", np.array(candidate), base)
     with pytest.raises(ValueError, match="Mismatched"):
@@ -111,28 +117,40 @@ def test_replay_all_synthetic_inputs_offline():
 
 def test_saved_domains_and_reports_are_consistent():
     rows = list(saved_rows())
-    assert len(rows) == len({(r["model"], r["domain"]) for r in rows}) == 213 * 4
+    assert DEFAULT == bench.REGIONAL and bench.SIZES[DEFAULT] == 98_304
+    assert len(rows) == len({(r["model"], r["domain"]) for r in rows}) == 213 * 5
     archived = read_counts(DEST / "counts.json.gz")["models"]
     summary = read(bench.REPORT / "domains.json")
     for name in bench.SIZES:
         data = {r["domain"]: r for r in rows if r["model"] == name}
-        assert set(data) >= bench.MAIN.keys() | bench.PROBES.keys()
+        assert set(data) >= bench.MAIN.keys() | bench.PROBES.keys() | bench.REGIONAL_LANGUAGES.keys()
         assert sum(d["docs"] for d in data.values()) == 421334
         assert sum(data[d]["docs"] for d in bench.HELDOUT) == 2250
         for domain, row in data.items():
             if domain not in bench.HELDOUT and domain not in bench.PROBES:
                 assert row["docs"] == 2009
-            if name in (bench.REUSE, bench.UNICODE):
+            if name in (bench.REUSE, bench.UNICODE, REGIONAL):
                 assert row["longer"] == row["more_partial"] == 0
+                assert row["higher_fallback"] <= row["shorter"]
+            if name in (bench.REUSE, bench.UNICODE):
+                assert row["higher_fallback"] == 0
             if name == bench.REUSE:
                 assert row["shorter"] == 0
-            if name in (bench.B, bench.RELEASE) and domain in ("ron_Latn", "eng_Latn"):
+            if domain in ("ron_Latn", "eng_Latn"):
                 lang = "ro" if domain == "ron_Latn" else "en"
                 assert row["tokens"] == sum(archived[name]["flores"][lang]["counts"])
             assert row["fallback_pct"] == round(100 * row["partial"] / row["tokens"], 6)
             assert row["bytes_per_token"] == round(row["utf8_bytes"] / row["tokens"], 6)
         assert summary["flores"][name]["docs"] == 204 * 2009
+    current = {r["domain"]: r for r in rows if r["model"] == REGIONAL}
+    old = {r["domain"]: r for r in rows if r["model"] == bench.UNICODE}
+    assert current.keys() == old.keys()
+    assert all(current[d][k] <= old[d][k] for d in current for k in ("tokens", "partial"))
+    assert sum(current[d]["tokens"] for d in bench.REGIONAL_LANGUAGES) == 648_095
+    assert sum(current[d]["partial"] for d in bench.REGIONAL_LANGUAGES) == 38
+    assert sum(row["higher_fallback"] for row in current.values()) == 4_072
     artifacts = bench.render(rows)
-    assert ElementTree.fromstring(artifacts["domains.svg"]).tag.endswith("svg")
+    labels = [node.text for node in ElementTree.fromstring(artifacts["domains.svg"]).findall("{*}text")]
+    assert set(bench.LABELS.values()) <= set(labels)
     for name, body in artifacts.items():
         assert (bench.REPORT / name).read_bytes() == body.encode()

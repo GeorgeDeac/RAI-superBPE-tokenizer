@@ -43,7 +43,12 @@ def parser():
     run.add_argument("--dry-run", action="store_true")
     compare = sub.add_parser("compare", help="Compare matched metrics of two experiments")
     compare.add_argument("name")
-    compare.add_argument("other", nargs="?", default="superBPE-unicode")
+    compare.add_argument(
+        "other",
+        nargs="?",
+        default=store.DEFAULT_ALIAS,
+        help=f"Local experiment or archived alias ({', '.join(store.ALIASES)}). Defaults to %(default)s",
+    )
     compare.add_argument("--suite", nargs="+", choices=engine.MODULES)
     for verb in ("validate", "promote"):
         command = sub.add_parser(verb, help=f"{verb.title()} a measured candidate")
@@ -95,7 +100,7 @@ def execute(args):
     if action in ("status", "history", "report"):
         names = [name] if name else store.names(home)
         if not names:
-            print("No local experiments. Try rai-bench run superBPE-unicode --preset smoke")
+            print(f"No local experiments. Try rai-bench run {store.DEFAULT_ALIAS} --preset smoke")
         ok = True
         for key in names:
             base = store.folder(home, key)

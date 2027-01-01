@@ -8,6 +8,8 @@ from tokenizers import Tokenizer, decoders, models
 
 from benchmarks import compare_noise as noise
 from benchmarks import sensitivity_noise as study
+from benchmarks.compare_common import short
+from rai_superbpe import DEFAULT, UNICODE
 
 
 def test_byte_fallback_counts_occurrences_and_excludes_unknowns():
@@ -68,7 +70,12 @@ def test_trapezoids_include_clean_and_nonuniform_dose_steps():
 def test_all_26_conditions_match_original_counts_and_paired_intervals():
     summary = noise.summarize(noise.read_counts(noise.DEST / noise.COUNTS))
     reference = noise.read(study.REPORT / "noise.json")
-    assert len(summary["models"]) == 28 and len(summary["conditions"]) == 26
+    assert len(summary["models"]) == 29 and len(summary["conditions"]) == 26
+    assert summary["paired_reference"] == DEFAULT
+    assert {DEFAULT, UNICODE} <= study.LABELS.keys()
+    previous, current = (summary["models"][k] for k in (UNICODE, DEFAULT))
+    assert previous["edited"] - current["edited"] == 37588
+    assert previous["degradation_pct_vs_default_pp"] == [3.913199, 3.718074, 4.112776]
     for key, row in summary["models"].items():
         assert row["edited"] == 25 * row["clean"] + row["extra"] - row["saved"]
         assert row["net_pct"][0] == round(100 * (row["edited"] / (25 * row["clean"]) - 1), 6)
@@ -109,6 +116,7 @@ def test_offline_replay_never_loads_models_and_flags_stale_report(tmp_path, monk
     plot = tmp_path / "noise-curves.svg"
     assert plot.read_bytes() == (noise.DEST / plot.name).read_bytes()
     lines = ET.parse(plot).findall("{*}polyline")
+    assert {short(DEFAULT), short(UNICODE)} <= {n.text for n in ET.parse(plot).findall("{*}text")}
     assert len(lines) == len(noise.ROSTER) * len(study.FAMILIES)
     assert all(len(line.get("points").split()) == 1 + len(study.DOSES) for line in lines)
     for filename in ("noise.md", "noise.json", "noise.svg", "noise-fallback.svg"):
@@ -117,7 +125,7 @@ def test_offline_replay_never_loads_models_and_flags_stale_report(tmp_path, monk
         if copy.suffix == ".svg":
             texts = [node.text for node in ET.parse(copy).findall("{*}text")]
             for key in noise.ROSTER:
-                assert sum(t.removesuffix(" †") == noise.name(key) for t in texts) == 1
+                assert sum(t.removesuffix(" †") == short(key) for t in texts) == 1
     monkeypatch.setattr(noise, "DEST", tmp_path)
     noise.main(["--check"])
     stale = tmp_path / "noise-fallback.svg"

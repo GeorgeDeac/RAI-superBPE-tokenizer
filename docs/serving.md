@@ -4,6 +4,8 @@ One local API works with either inference engine. The client sends text or struc
 
 **Checkpoint requirement.** Use a text decoder trained with the same fit and ID layout as its tokenizer. Put the tokenizer in the checkpoint directory with `tok.save_pretrained(checkpoint)` at training time. The gateway checks the file digests, vocabulary size and configured special IDs. Only the training record can establish that every embedding row has the right meaning. Keep the original BPE with an existing BPE checkpoint.
 
+The v1.4.0 default, **SuperBPE B Unicode + regional**, requires 98,304 active input and output rows. A SuperBPE B Unicode checkpoint can have that many physical rows with only 96,512 trained. Keep the [matching tokenizer](transformers.md#sharing-on-the-hugging-face-hub) until the extra 1,792 rows have been trained. Rebuild cached prompts and discard incompatible KV caches when changing tokenizers.
+
 ## Install
 
 Use Python 3.12. Run these commands from the repository root. Create the gateway environment once and choose **one** engine environment. The backend needs Linux and a supported GPU. The gateway also runs on Windows when it can reach the backend over a private connection. The commands below use a Linux shell. On Windows use the gateway environment’s `Scripts\python.exe` and `Scripts\Activate.ps1`.
@@ -119,7 +121,7 @@ The [fixture builder](../benchmarks/serve_fixture.py) writes a one-layer Llama w
 ```sh
 # Gateway environment, once, using a new directory
 .venv-gateway/bin/python -m pip install -e ".[integration]"
-.venv-gateway/bin/python -m benchmarks.serve_fixture out/fixture --fast
+.venv-gateway/bin/python -m benchmarks.serve_fixture out/fixture --fast --model quota-both-B-unicode-regional
 
 # Engine terminal, with the selected environment activated
 python deployment/launch.py vllm out/fixture --smoke
@@ -132,14 +134,16 @@ Use `sglang` in both commands to run the other backend. The check starts a tempo
 
 ### What we verified
 
-The [SuperBPE B Reuse and SuperBPE B Unicode checks](../reports/coverage/README.md#runtime-and-integration) cover both engines’ tokenizer loaders, fast and Python exports, and CPU generation with the gateway. Use `python -m benchmarks.serve_fixture out/unicode-fixture --fast --model quota-both-B-unicode` to build a scripted 96,512-row checkpoint. Replace the ID with `quota-both-B-reuse` for the 96,000-row version. The live GPU cache measurements below apply to 96k SuperBPE B only.
+The example above builds a 98,304-row SuperBPE B Unicode + regional fixture. The GPU measurements below used the original 96,000-row SuperBPE B fixture. To replay that run, use `--model quota-both-B` when creating the fixture in a new directory.
+
+The [SuperBPE B Reuse and SuperBPE B Unicode checks](../reports/coverage/README.md#runtime-and-integration) cover both engines’ tokenizer loaders, fast and Python exports, and CPU generation with the gateway. To reproduce these older fixtures, select `--model quota-both-B-reuse` (96,000 rows) or `--model quota-both-B-unicode` (96,512 rows).
 
 Both launchers ran on an NVIDIA GeForce RTX 3090 with Linux containers under Docker Desktop. The scripted fixture used the 96k SuperBPE B vocabulary. The [live test](../benchmarks/serve_check.py) checked all 269 input IDs and 17 output IDs for a chat request, non-streamed and streamed text, a tool call, reasoning, usage and an append that forced a token rollback. Both engines reported nonzero reuse on the repeated chat and on the extended prompt. These are interoperability checks. They do not measure throughput or the quality of a trained Romanian model. The cache counts below came from a fresh server run. A second run can find the complete extended prompt in cache.
 
 | Check | vLLM 0.36.0 | SGLang 1.0.1 |
 |---|---|---|
 | Direct Hugging Face loader, example and structured chat | 9 and 62 IDs matched | 9 and 62 IDs matched |
-| Ordered IDs across all 12 SuperBPE fits | 27,597,293 matched | 27,597,293 matched |
+| Ordered IDs across the original 12 SuperBPE fits | 27,597,293 matched | 27,597,293 matched |
 | Cached tokens on the repeated 269-token chat | 256 | 268 |
 | Cached tokens after extending the prompt | 128 | 129 |
 
@@ -161,4 +165,4 @@ python benchmarks/serve_loader.py vllm out/fixture
 PYTHONPATH=src python -m benchmarks.hf_parity --all --engine vllm --fast-export
 ```
 
-Replace `vllm` with `sglang` for its environment. Omit `--fast` and `--fast-export` to test the original Python adapter. The [loader probe](../benchmarks/serve_loader.py) expects the default fit in learned ID order. The [full replay](../benchmarks/hf_parity.py) exports all variants locally and verifies the 3,126 included Romanian documents against the saved digests. It needs no GPU generation. The live test requires a running backend.
+Replace `vllm` with `sglang` for its environment. Omit `--fast` and `--fast-export` to test the original Python adapter. The [loader probe](../benchmarks/serve_loader.py) expects the default fit in learned ID order. The [full replay](../benchmarks/hf_parity.py) now checks 34,316,012 IDs across 15 locally exported variants on the 3,126 included Romanian documents. It needs no GPU generation. The live test requires a running backend.

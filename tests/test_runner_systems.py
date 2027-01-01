@@ -8,7 +8,8 @@ import pytest
 from benchmarks import cuda, proxy, runtime
 from benchmarks.common import ROOT, read, write
 from benchmarks.runner import systems
-from rai_superbpe import DEFAULT, MODELS, SuperBPE, load_path
+from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE, SuperBPE, display_name, load_path
+from rai_superbpe.names import RELEASE
 from rai_superbpe.train import main
 
 
@@ -130,10 +131,28 @@ def test_proxy_pairing_replays_archived_interval():
     keys = ("wiki", "books", "legal", "web")
     windows = [systems._windows(read(folder / run["file"])["metrics"], keys) for run in candidate["runs"]]
     refs, paired = systems._proxy_references(ROOT, archive["inputs"], keys, windows)
-    assert paired["reference"] in refs
+    assert paired["reference"] == display_name(RELEASE) and paired["reference"] in refs
+    archive = read(ROOT / "reports/selection/counts.json")["models"]
+    for model, arm in ((REGIONAL, "append"), (UNICODE, "superBPE-unicode")):
+        assert refs[display_name(model)] == archive[arm]["extended"]["proxy_metrics"]
     for key in ("delta_bpb", "paired_windows_ci95"):
         assert paired[key] == pytest.approx(candidate["vs_released"][key])
     assert systems._proxy_references(ROOT, {}, keys, windows) == ({}, None)
+
+
+def test_full_gpu_projections_match_only_the_selected_trials(tmp_path):
+    path = MODELS / REGIONAL
+    ctx = SimpleNamespace(tok=load_path(path), path=path, root=ROOT, work=tmp_path, smoke=False,
+                          device="cpu", inputs={"cuda": ROOT / "reports/default/cuda.json"})
+    result = systems.gpu(ctx)
+    details = _check(ctx, result)
+    assert details["archived"] and details["vocab"] == 98_304
+    refs = result["references"]
+    assert set(refs) == {display_name(REGIONAL), display_name(UNICODE)}
+    assert refs[display_name(REGIONAL)] == result["metrics"]
+    assert refs[display_name(UNICODE)]["GPU public tokens/word"] > result["metrics"]["GPU public tokens/word"]
+    ctx.inputs["cuda"] = ROOT / "reports/coverage/cuda.json"
+    assert not systems.gpu(ctx)["references"]
 
 
 def test_archived_cuda_counts_only_the_candidate(ctx):
@@ -170,6 +189,7 @@ def test_dependencies_are_suite_specific(tmp_path):
     for suite in ("runtime", "integration", "quality", "gpu"):
         paths = set(systems.dependencies(suite, ROOT, inputs))
         assert paths >= {ROOT / "benchmarks/runner/systems.py", ROOT / "data/public/wiki.jsonl"}
+        assert paths >= {ROOT / "reports/default/runner-inputs.json", ROOT / "reports/selection/counts.json"}
         assert {p for p in paths if not p.is_file()} == (
             private if suite == "quality" else {inputs["cuda"]} if suite == "gpu" else set()
         )

@@ -70,9 +70,9 @@ def test_sensitivity_replays_both_paired_panels_and_all_doses(default):
         assert all(fresh[k] == value for k, value in old.items())
     assert noise["family_degradation_pct"] == saved["family_degradation_pct"]
     for label, count, rank in (
-        ("Rewrites · mean absolute change (tokens)", 67, 1),
-        ("Rewrites · relative change (%)", 67, 29),
-        ("Perturbations · edited tokens", 28, 1),
+        ("Rewrites · mean absolute change (tokens)", 68, 1),
+        ("Rewrites · relative change (%)", 68, 23),
+        ("Perturbations · edited tokens", 29, 1),
     ):
         values = [r[label] for r in result["references"].values() if label in r]
         assert len(values) == count
@@ -91,6 +91,7 @@ def test_rank_tests_group_duplicate_treatments():
 
 def test_context_replays_all_windows_appends_and_rewrites(default):
     result = _default(default, "context")
+    assert len(result["references"]) == 29
     archive = read(BOARDS / "context.json")["models"][DEFAULT]
     details = result["details"]
     assert details["documents"] == 72
@@ -153,7 +154,7 @@ def test_full_local_inputs_when_available(default, suite):
     details = result["details"]
     if suite == "parallel":
         assert [details[k]["pairs"] for k in ("FLORES-200", "WMT16", "FLORES+")] == [2009, 1999, 1012]
-        for label, n in (("FLORES-200", 67), ("WMT16", 67), ("FLORES+", 57)):
+        for label, n in (("FLORES-200", 68), ("WMT16", 68), ("FLORES+", 58)):
             assert sum(f"{label} Romanian tokens" in row for row in result["references"].values()) == n
         with (ROOT / "reports/flores-plus/extended.csv").open(encoding="utf-8", newline="") as src:
             row = next(r for r in csv.DictReader(src) if r["tokenizer"] == r["focus"])
@@ -161,6 +162,7 @@ def test_full_local_inputs_when_available(default, suite):
             assert values == [float(row[k + suffix]) for suffix in ("", "_lo", "_hi")]
     else:
         section = "heldout" if suite == "domains" else "flores"
+        assert len(result["references"]) == (29 if suite == "domains" else 16)
         saved = read(BOARDS / "domains.json")[section]
         assert len(details["subsets"]) == (4 if suite == "domains" else 204)
         assert details["groups"] == {k: v[DEFAULT] for k, v in saved.items()}

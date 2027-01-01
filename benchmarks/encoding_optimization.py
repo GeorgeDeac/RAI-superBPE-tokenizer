@@ -16,7 +16,7 @@ from time import perf_counter_ns
 import numpy as np
 import tokenizers
 
-from rai_superbpe import DEFAULT, MODELS, load, raw_batch
+from rai_superbpe import UNICODE, MODELS, load, raw_batch
 from rai_superbpe.runtime import _quick_normalize
 
 from .common import ROOT, read, sha, write
@@ -25,14 +25,14 @@ from .public import corpus, score
 
 def engine(build, export):
     if build != "rust":
-        tok = load(DEFAULT, backend="cython")
+        tok = load(UNICODE, backend="cython")
         if (getattr(tok, "_native_ids", None) is not None) != (build == "after"):
             raise ValueError("Selected runtime and Cython build disagree")
         return tok
     info = read(export / "rust_native.json")
     path = export / "tokenizer.json"
-    if (info["model"] != DEFAULT or info["aligned"] or info["tokenizers"] != tokenizers.__version__
-            or info["manifest_sha256"] != sha(MODELS / DEFAULT / "manifest.json")
+    if (info["model"] != UNICODE or info["aligned"] or info["tokenizers"] != tokenizers.__version__
+            or info["manifest_sha256"] != sha(MODELS / UNICODE / "manifest.json")
             or info["tokenizer_sha256"] != sha(path)):
         raise ValueError("Expected the matching learned-order Rust export and wheel")
     tok = tokenizers.Tokenizer.from_file(str(path))
@@ -78,7 +78,7 @@ def worker(args):
     reference = read(ROOT / "reports/public.json")
     if reference["corpus"] != meta:
         raise ValueError("Unexpected corpus")
-    expected = reference["models"][DEFAULT]
+    expected = reference["models"][UNICODE]
     counts = read(ROOT / "reports/throughput.json")["documents"]
     texts = [t for domain, docs in data.items() for t in docs[:counts[domain]]]
     size = sum(len(t.encode()) for t in texts)
@@ -112,7 +112,7 @@ def worker(args):
     for row in gold:
         digest.update(len(row).to_bytes(4, "little"))
         digest.update(np.asarray(row, dtype="<u4").tobytes())
-    report = dict(model=DEFAULT, build=args.build, tokenizers=tokenizers.__version__,
+    report = dict(model=UNICODE, build=args.build, tokenizers=tokenizers.__version__,
                   python=platform.python_version(), platform=platform.system(), cpu=platform.processor(),
                   rayon=os.environ.get("RAYON_NUM_THREADS"), openmp=os.environ.get("OMP_NUM_THREADS"),
                   documents=counts, source_bytes=size, ids_sha256=digest.hexdigest(),

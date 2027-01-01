@@ -32,7 +32,15 @@ For `eurollm-9b`, the PR’s status is gated. We used a separate authorized [Mod
 
 ### Extended roster
 
-The extension adds `rai-superbpe-ro65-dh-b-reuse` and `rai-superbpe-ro65-dh-b-unicode` through the local [ProfileAdapter](../benchmarks/g2_controls.py). The names identify the same recipes across reports. Both share the SuperBPE B files. The loader checks the manifest, stage 1 and merge hashes. SuperBPE B Reuse retains 96,000 IDs and repairs fragments within the budget. SuperBPE B Unicode adds 512 completion entries. Both use the 65% Romanian mix and digit and hyphen splitting. In the SuperBPE IDs, `ro70` denotes the 70% mixture, `std` standard splitting and `dh` digit and hyphen splitting. SuperBPE A, SuperBPE B and SuperBPE C allocate 64k, 80k and 88k IDs to stage 1 respectively within the original 96k budget.
+The [58-row comparison](../reports/flores-plus/extended.md) adds three local profiles to the frozen 55. Each runs through the [ProfileAdapter](../benchmarks/g2_controls.py), which checks the manifest and loads the corresponding stage 1 and merge files with their hashes. The local measurements share the frozen pair order, normalization and article identifiers.
+
+| Local profile ID | Vocabulary | Change from the original 96,000 IDs |
+|---|---:|---|
+| `rai-superbpe-ro65-dh-b-reuse` | 96,000 | Repairs fragments within the existing budget |
+| `rai-superbpe-ro65-dh-b-unicode` | 96,512 | Adds 512 Unicode completion entries |
+| `rai-superbpe-ro65-dh-b-unicode-regional` | 98,304 | Retains the 512 completions and appends 1,280 Unicode and 512 regional entries |
+
+SuperBPE B Unicode + regional is the v1.4.0 default and the focus of the extended comparisons. The frozen tables retain the original 96,000-entry SuperBPE B as their focus. All three profiles use the 65% Romanian mix and digit and hyphen splitting. In the SuperBPE IDs, `ro70` denotes the 70% mixture, `std` standard splitting and `dh` digit and hyphen splitting. SuperBPE A, SuperBPE B and SuperBPE C allocate 64k, 80k and 88k IDs to stage 1 respectively within the original 96k budget.
 
 ## Estimates and uncertainty
 
@@ -58,11 +66,11 @@ The Romanian side has 23,777 words and 148,571 characters. English has 22,165 wo
 
 The independent sampling unit assumed for inference is an article. Each receives equal weight in the rank tests, even when article lengths differ. The aggregate estimates instead retain every sentence. Article grouping reduces dependence among sentences from the same source. The procedure cannot account for all relationships between sources.
 
-| Bonferroni family | Frozen 55 | Extended 57 |
+| Bonferroni family | Frozen 55 | Extended 58 |
 |---|---:|---:|
 | Friedman omnibus tests, one per outcome | 6 | 6 |
-| Two-sided Wilcoxon tests for every unordered pair × six outcomes | 8,910 | 9,576 |
-| Within-tokenizer paired language tests, two per tokenizer | 110 | 114 |
+| Two-sided Wilcoxon tests for every unordered pair × six outcomes | 8,910 | 9,918 |
+| Within-tokenizer paired language tests, two per tokenizer | 110 | 116 |
 
 The six outcomes are Romanian and English FR, Romanian and English CR, raw gap and TO. We use tie-corrected Friedman χ² with k − 1 degrees of freedom and report Kendall’s W = χ² / (281 × (k − 1)). Post hoc comparisons subtract the second tokenizer’s article value from the first. The language tests subtract English article token count or fertility from its Romanian counterpart. A signed-rank test addresses symmetry of paired differences around zero. Its p-value and a percentile interval for a pooled ratio answer different questions.
 
@@ -72,15 +80,17 @@ Each family uses `min(1, p × family_size)` and a threshold of 0.05. Extremely s
 
 ## Inspect the saved data
 
-- [Frozen counts](../data/flores-plus/frozen-counts.json.gz) hold `inputs.ids`, `inputs.article`, shared word, character and UTF-8 byte vectors per language, plus `models[name].ro` and `.en` lengths in pair order. The [addition counts](../data/flores-plus/additions-counts.json.gz) use the same pair digest and order. The source tag, vocabulary size and file hashes identify each adapter. Neither archive contains sentence text, URLs or token IDs.
+- [Frozen counts](../data/flores-plus/frozen-counts.json.gz) hold `inputs.ids`, `inputs.article`, shared word, character and UTF-8 byte vectors per language, plus `models[name].ro` and `.en` lengths in pair order. The [first two additions](../data/flores-plus/additions-counts.json.gz) and [v1.4.0 regional counts](../reports/flores-plus/regional-counts.json.gz) use the same pair digest and order. The source tag, vocabulary size and file hashes identify each adapter. The archives contain no sentence text, URLs or token IDs.
 - The [frozen](../reports/flores-plus/frozen.csv) and [extended](../reports/flores-plus/extended.csv) CSVs give all totals, means, ranks and rates. A `_lo` or `_hi` field uses article draws except for `pair_ro_en`, which uses the PR sentence draws. The `focus` column identifies the candidate in `_saved_pct`, `_fewer` and `_more`. The latter two count sentences versus that row. The `ro_minus_en_*` columns instead count articles and give the within-tokenizer effects and tests.
-- In the [55-row](../reports/flores-plus/frozen-tests.json.gz) and [57-row](../reports/flores-plus/extended-tests.json.gz) compressed JSON files, `friedman` contains omnibus results, `languages` the RO minus EN tests and `wilcoxon` all tokenizer contrasts by metric. In a contrast, `fewer` and `more` count articles with lower and higher **metric values** for the first tokenizer. For CR, a higher value means fewer tokens.
+- In the [55-row](../reports/flores-plus/frozen-tests.json.gz) and [58-row](../reports/flores-plus/extended-tests.json.gz) compressed JSON files, `friedman` contains omnibus results, `languages` the RO minus EN tests and `wilcoxon` all tokenizer contrasts by metric. In a contrast, `fewer` and `more` count articles with lower and higher **metric values** for the first tokenizer. For CR, a higher value means fewer tokens.
 
 ## Re-encode the corpus
 
 Use the [bake-off harness at 1ad383a](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/tree/1ad383a158c60275e8803e4ae505d7c3bcbbe2446bfd08ab0c4800c31f18b26a) and its Python 3.12 environment with `requirements.lock`. Follow its [adapter instructions](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/blob/1ad383a158c60275e8803e4ae505d7c3bcbbe2446bfd08ab0c4800c31f18b26a/README.md) to cache the 54 ready inputs. The corpus loader verifies the [two parallel archives](parallel.md#re-encode-the-text) in `out/parallel-inputs` because it reads both. Only FLORES devtest contributes counts.
 
-Provide a G2 local registry with the authorized EuroLLM JSON. An existing `artifacts/local.yaml` works. A minimal file saved in `out/flores-plus/local.yaml` can also point to a local copy. Resolve the example path relative to the YAML file.
+To replay only the three local profiles with the harness on `PYTHONPATH`, run `python -m benchmarks.flores_plus --profiles-only --check`. This path needs the two parallel archives and the bundled tokenizers. It skips the registry adapters and EuroLLM.
+
+For the full replay provide a G2 local registry with the authorized EuroLLM JSON. An existing `artifacts/local.yaml` works. A minimal file saved in `out/flores-plus/local.yaml` can also point to a local copy. Resolve the example path relative to the YAML file.
 
 ```yaml
 version: 1
@@ -99,12 +109,13 @@ This PowerShell example uses a sibling bake-off checkout and populated caches.
 ```powershell
 $up = "../upstream/tokenizer-bakeoff"
 $env:PYTHONPATH = "src;$up"
+$env:PYTHONDONTWRITEBYTECODE = "1"
 $env:HF_HUB_OFFLINE = "1"
 $env:CUDA_VISIBLE_DEVICES = "-1"
 $env:OPENBLAS_NUM_THREADS = "2"
 $env:OMP_NUM_THREADS = "2"
-$env:RAYON_NUM_THREADS = "3"
-& "$up/.venv/Scripts/python.exe" -B -m benchmarks.flores_plus --controls "$up/artifacts/local.yaml" --check
+$env:RAYON_NUM_THREADS = "2"
+& "$up/.venv/Scripts/python.exe" -m benchmarks.flores_plus --controls "$up/artifacts/local.yaml" --check
 ```
 
-On POSIX use a colon between the Python paths and the environment's `bin/python`. The encoder writes to `out/flores-plus/`. It verifies all published figures even when `--check` is omitted. Adding `--check` also compares both decompressed archives against the saved data, including each per-pair count. No upstream result or registry needs editing.
+On POSIX use a colon between the Python paths and the environment's `bin/python`. The encoder writes to `out/flores-plus/`. The full replay verifies all published figures even when `--check` is omitted. Adding `--check` also compares all three decompressed archives against the saved data, including each per-pair count. No upstream result or registry needs editing.

@@ -11,7 +11,7 @@ from rai_superbpe.names import MIXES, RELEASE, SPLITS
 
 from . import sensitivity_figures as figures
 from .common import ROOT, read
-from .romanian_pairs_report import TOPICS
+from .romanian_pairs_report import DEFAULT_TITLE, TOPICS
 from .sensitivity_stats import METRICS, MODELS, run
 
 DEST = ROOT / "reports/sensitivity"
@@ -87,12 +87,13 @@ def tables(data):
             "The three counts in the middle compare each variant with its own standard prompt."
         ),
         "",
-        "![Compression and stability frontier for all 14 SuperBPE configurations](frontier.svg)",
+        "![Compression and stability frontier for all 15 SuperBPE configurations](frontier.svg)",
         "",
         (
             "A tokenizer is on the frontier when no other tested tokenizer has both a lower or equal total and "
             "a lower or equal absolute change, with at least one strict improvement. The percentage is the share of "
-            "5,000 resamples in which the tokenizer qualifies among all 23. Ties stay together. This frequency describes "
+            f"5,000 resamples in which the tokenizer qualifies among all {len(models)}. Ties stay together. "
+            "This frequency describes "
             "stability under template resampling. Deployment traffic may have a different mix."
         ),
         "",
@@ -111,20 +112,20 @@ def tables(data):
         "",
         "### Does the frontier change with more tokenizers?",
         "",
-        ("The [67-tokenizer comparison](../leaderboards/rewrites.md) uses the same 450 pairs. "
-         "The same six SuperBPE configurations remain on the frontier. Three share one point. "
+        ("The [68-tokenizer comparison](../leaderboards/rewrites.md) uses the same 450 pairs. "
+         "The same four SuperBPE configurations remain on the frontier. "
          "The open square marks Lab Unigram, which lost text on 60 variants and cannot qualify for the frontier."),
         "",
-        "![Compression and absolute change across all 67 tokenizers](../leaderboards/rewrites-frontier.svg)",
+        "![Compression and absolute change across all 68 tokenizers](../leaderboards/rewrites-frontier.svg)",
         "",
         "## What changed relative to each tokenizer?",
         "",
         (
-            "Each cell subtracts the named row from SuperBPE B Unicode. A negative net difference means a smaller "
+            f"Each cell subtracts the named row from {DEFAULT_TITLE}. A negative net difference means a smaller "
             "increase or a larger decrease. A negative absolute difference means less movement in either direction. "
             "The intervals are paired, pointwise 95% bootstrap intervals. The signed-rank p-values use Holm correction "
-            "over both metrics and all 20 distinct comparisons. The two other profiles identical to the default on "
-            "these prompts share its test column and are omitted here."
+            "over both metrics and all 21 distinct comparisons. SuperBPE B Unicode represents the three profiles "
+            "with identical sequences here, including SuperBPE B and SuperBPE B Reuse with the same recipe."
         ),
         "",
         "| Reference | Net difference [95%] | Holm p | Absolute difference [95%] | Holm p |",
@@ -145,7 +146,7 @@ def tables(data):
     sections += [
         "",
         (
-            "The two one-sided tests (TOST) compare SuperBPE B Unicode with released RAI BPE 96k. "
+            f"The two one-sided tests (TOST) compare {DEFAULT_TITLE} with released RAI BPE 96k. "
             "Equivalence at the 5% level requires the entire 90% interval to lie strictly inside the chosen margin. "
             "The margins are exploratory tolerances in tokens per prompt. They have no status as release requirements."
         ),
@@ -196,8 +197,8 @@ def tables(data):
         "## How much does the sample mix matter?",
         "",
         (
-            "Leave one rewrite topic out at a time. Rank uses total tokens among the 23 measured configurations, "
-            "with ties sharing the best rank. Savings and extra net change compare SuperBPE B Unicode with RAI BPE 96k."
+            f"Leave one rewrite topic out at a time. Rank uses total tokens among the {len(models)} tokenizers. "
+            f"Ties share the best rank. Savings and extra net change compare {DEFAULT_TITLE} with RAI BPE 96k."
         ),
         "",
         "| Topic omitted | Default rank | Savings | Extra net tokens per pair | Fewest tokens |",
@@ -211,7 +212,7 @@ def tables(data):
     sections += [
         "",
         (
-            "Now change the source mix of the separate 3,126-document benchmark, using the same 23 tokenizers. "
+            f"Change the source mix of the 3,126-document benchmark using the same {len(models)} tokenizers. "
             "Equal source weights average tokens per character across the three sources before ranking. "
             "The other rows use pooled counts on the included documents. These ranks are specific to this roster."
         ),

@@ -5,7 +5,7 @@ from itertools import combinations
 import numpy as np
 from scipy import stats
 
-from rai_superbpe import B96, DEFAULT
+from rai_superbpe import B96, DEFAULT, UNICODE
 from rai_superbpe.names import COVERAGE, RELEASE
 
 from .common import PARENTS, ROOT, read, sha
@@ -279,11 +279,11 @@ def composition(a, b, topics):
 
 def analyse(data):
     rows = offline_rows(data)
-    if DEFAULT not in data["models"]:
-        raise ValueError(f"Missing tokenizer {DEFAULT}")
+    missing = set(MODELS) - data["models"].keys()
+    if missing:
+        raise ValueError(f"Missing tokenizer {sorted(missing)[0]}")
+    ref = data["models"][UNICODE]
     for key in MODELS:
-        if key not in data["models"]:
-            raise ValueError(f"Missing tokenizer {key}")
         model = data["models"][key]
         for side in ("standard", "variant"):
             table = np.asarray(model[side])
@@ -293,7 +293,6 @@ def analyse(data):
                 or (table[:, 0] <= 0).any()
             ):
                 raise ValueError(f"Invalid count matrix for {key}")
-            ref = data["models"][DEFAULT]
             if key in (B96, COVERAGE[0]) and (
                 model[side + "_sha256"] != ref[side + "_sha256"] or model[side] != ref[side]
             ):

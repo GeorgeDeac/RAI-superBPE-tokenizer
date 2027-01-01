@@ -1,6 +1,6 @@
 # CPU speed with the optimized native encoder
 
-Five measured runs after warm-up on 90 Romanian documents, 309,695 bytes, six workers. Other CPU jobs ran concurrently. The test checks the token totals and failed round trips against the [previous leaderboard](../leaderboards/throughput.md). See the [method](../../docs/encoding-optimization.md) and [all measured times](../encoding-optimization-58.json).
+Five measured runs after warm-up on 90 Romanian documents, 309,695 bytes, six workers. Other CPU jobs ran concurrently. The test checks the token totals and failed round trips against the [original measurements](../throughput-58.json). For the new default, see the [59-tokenizer leaderboard](../leaderboards/throughput.md). See the [method](../../docs/encoding-optimization.md) and [all measured times](../encoding-optimization-58.json).
 
 ![Selected encoding and decoding speeds](cpu.svg)
 

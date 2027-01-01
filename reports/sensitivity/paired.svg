@@ -4,53 +4,55 @@
 <rect x="0" y="0" width="1040.00" height="540" rx="18" fill="#f4f7f9"/>
 <text x="32" y="38" text-anchor="start" font-size="15" font-weight="700" fill="#087462">RAI    /    ROMANIAN REWRITES    •    450 PAIRS</text>
 <text x="32" y="83" text-anchor="start" font-size="30" font-weight="700" fill="#162f43">How often does rewriting a prompt cost extra tokens?</text>
-<rect x="302" y="111" width="14.00" height="14" rx="3" fill="#3466af"/>
-<text x="323" y="124" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Fewer tokens</text>
-<rect x="492" y="111" width="14.00" height="14" rx="3" fill="#dce6ee"/>
-<text x="513" y="124" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Same count</text>
+<rect x="334" y="111" width="14.00" height="14" rx="3" fill="#3466af"/>
+<text x="355" y="124" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Fewer tokens</text>
+<rect x="534" y="111" width="14.00" height="14" rx="3" fill="#dce6ee"/>
+<text x="555" y="124" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Same count</text>
 <rect x="758" y="111" width="14.00" height="14" rx="3" fill="#a55a0c"/>
 <text x="779" y="124" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">More tokens</text>
-<text x="32" y="170" text-anchor="start" font-size="19" font-weight="650" fill="#162f43">SuperBPE B Unicode</text>
-<rect x="302" y="144" width="102.22" height="39" rx="4" fill="#3466af"/>
-<text x="354.1111111111111" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="white">67</text>
-<rect x="406.22222222222223" y="144" width="380.67" height="39" rx="4" fill="#dce6ee"/>
-<text x="597.5555555555555" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#162f43">246</text>
-<rect x="788.8888888888889" y="144" width="211.11" height="39" rx="4" fill="#a55a0c"/>
-<text x="895.4444444444445" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="white">137</text>
-<text x="32" y="224" text-anchor="start" font-size="19" font-weight="650" fill="#162f43">RAI BPE 96k</text>
-<rect x="302" y="198" width="138.00" height="39" rx="4" fill="#3466af"/>
-<text x="372.0" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="white">90</text>
-<rect x="442.0" y="198" width="371.33" height="39" rx="4" fill="#dce6ee"/>
-<text x="628.6666666666666" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#162f43">240</text>
-<rect x="815.3333333333333" y="198" width="184.67" height="39" rx="4" fill="#a55a0c"/>
-<text x="908.6666666666666" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="white">120</text>
+<text x="32" y="170" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">SuperBPE B Unicode + regional</text>
+<rect x="334" y="144" width="104.88" height="39" rx="4" fill="#3466af"/>
+<text x="387.44" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="white">72</text>
+<rect x="440.88" y="144" width="363.17" height="39" rx="4" fill="#dce6ee"/>
+<text x="623.4666666666667" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#162f43">246</text>
+<rect x="806.0533333333333" y="144" width="193.95" height="39" rx="4" fill="#a55a0c"/>
+<text x="904.0266666666666" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="white">132</text>
+<text x="32" y="224" text-anchor="start" font-size="17" font-weight="650" fill="#162f43">RAI BPE 96k</text>
+<rect x="334" y="198" width="131.60" height="39" rx="4" fill="#3466af"/>
+<text x="400.8" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="white">90</text>
+<rect x="467.6" y="198" width="354.27" height="39" rx="4" fill="#dce6ee"/>
+<text x="645.7333333333333" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#162f43">240</text>
+<rect x="823.8666666666667" y="198" width="176.13" height="39" rx="4" fill="#a55a0c"/>
+<text x="912.9333333333334" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="white">120</text>
 <rect x="16" y="260" width="1008.00" height="205" rx="12" fill="white"/>
-<text x="32" y="294" text-anchor="start" font-size="21" font-weight="700" fill="#162f43">SuperBPE B Unicode minus RAI BPE 96k</text>
+<text x="32" y="294" text-anchor="start" font-size="21" font-weight="700" fill="#162f43">SuperBPE B Unicode + regional minus RAI BPE 96k</text>
 <text x="1001" y="293" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Tokens per rewrite  ·  95% interval</text>
-<path d="M320.00 314.00 L320.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
-<text x="320.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-0.2</text>
-<path d="M401.80 314.00 L401.80 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
-<text x="401.8" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-0.1</text>
-<path d="M483.60 314.00 L483.60 419.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
-<text x="483.6" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">0</text>
-<path d="M565.40 314.00 L565.40 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
-<text x="565.4000000000001" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+0.1</text>
-<path d="M647.20 314.00 L647.20 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
-<text x="647.2" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+0.2</text>
-<path d="M729.00 314.00 L729.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
-<text x="729.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+0.3</text>
+<path d="M290.00 314.00 L290.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="290.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-0.3</text>
+<path d="M363.00 314.00 L363.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="363.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-0.2</text>
+<path d="M436.00 314.00 L436.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="436.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">-0.1</text>
+<path d="M509.00 314.00 L509.00 419.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
+<text x="509.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">0</text>
+<path d="M582.00 314.00 L582.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="582.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+0.1</text>
+<path d="M655.00 314.00 L655.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="655.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+0.2</text>
+<path d="M728.00 314.00 L728.00 419.00" fill="none" stroke="#d7e3ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="728.0" y="443" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6477">+0.3</text>
 <text x="32" y="348" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Mean net change</text>
-<path d="M563.58 342.00 L738.09 342.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M563.58 338.00 L563.58 346.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M738.09 338.00 L738.09 346.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="650.84" cy="342" r="4.5" fill="#a55a0c"/>
-<text x="1000" y="348" text-anchor="end" font-size="18" font-weight="650" fill="#a55a0c">+0.20  [+0.10, +0.31]</text>
+<path d="M541.44 342.00 L710.16 342.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M541.44 338.00 L541.44 346.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M710.16 338.00 L710.16 346.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="625.80" cy="342" r="4.5" fill="#a55a0c"/>
+<text x="1000" y="348" text-anchor="end" font-size="18" font-weight="650" fill="#a55a0c">+0.16  [+0.04, +0.28]</text>
 <text x="32" y="401" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Mean absolute change</text>
-<path d="M345.45 395.00 L530.86 395.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M345.45 391.00 L345.45 399.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M530.86 391.00 L530.86 399.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="439.97" cy="395" r="4.5" fill="#3466af"/>
-<text x="1000" y="401" text-anchor="end" font-size="18" font-weight="650" fill="#3466af">-0.05  [-0.17, +0.06]</text>
+<path d="M359.76 395.00 L539.82 395.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M359.76 391.00 L359.76 399.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M539.82 391.00 L539.82 399.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="453.84" cy="395" r="4.5" fill="#3466af"/>
+<text x="1000" y="401" text-anchor="end" font-size="18" font-weight="650" fill="#3466af">-0.08  [-0.20, +0.04]</text>
 <text x="32" y="496" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Net change lets shorter prompts offset longer ones. Absolute change counts both directions equally.</text>
 <text x="32" y="522" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Each draw keeps both wordings and all five members of a template family together.</text>
 </svg>

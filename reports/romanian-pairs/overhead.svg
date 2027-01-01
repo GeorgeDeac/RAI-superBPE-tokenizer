@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="792" viewBox="0 0 1040 792" role="img" aria-labelledby="name description">
-<title id="name">When shorter wording costs more per word</title><desc id="description">SuperBPE B Unicode    /    450 synthetic pairs    /    90 families    /    Variant versus standard, pooled by topic</desc>
+<title id="name">When shorter wording costs more per word</title><desc id="description">SuperBPE B Unicode + regional    /    450 synthetic pairs    /    90 families    /    Variant versus standard, pooled by topic</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="792" rx="18" fill="#f4f7f9"/>
 <text x="25" y="38" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">When shorter wording costs more per word</text>
 <text x="1015" y="37" text-anchor="end" font-size="20" font-weight="700" fill="#087462">RAI SuperBPE</text>
-<text x="25" y="68" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">SuperBPE B Unicode    /    450 synthetic pairs    /    90 families    /    Variant versus standard, pooled by topic</text>
+<text x="25" y="68" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">SuperBPE B Unicode + regional    /    450 synthetic pairs    /    90 families    /    Variant versus standard, pooled by topic</text>
 <text x="25" y="101" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Change in wording</text>
 <text x="270" y="101" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">Pairs</text>
 <circle cx="330.00" cy="96" r="4" fill="#3466af"/>
@@ -68,62 +68,62 @@
 <text x="819" y="293" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">369 → 391</text>
 <text x="920" y="293" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+6.0%</text>
 <text x="1013" y="293" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+7.8%</text>
-<text x="25" y="331" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Forum, chat and SMS</text>
-<text x="270" y="331" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">35</text>
-<path d="M482.90 326.00 L684.13 326.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="482.90" cy="323" r="4.5" fill="#3466af"/>
-<rect x="680.13" y="325.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="331" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">451 → 466</text>
-<text x="920" y="331" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+3.3%</text>
-<text x="1013" y="331" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+18.6%</text>
-<text x="25" y="369" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Punctuation</text>
-<text x="270" y="369" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">25</text>
-<path d="M467.59 364.00 L433.88 364.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="467.59" cy="361" r="4.5" fill="#3466af"/>
-<rect x="429.88" y="363.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="369" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">277 → 283</text>
-<text x="920" y="369" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+2.2%</text>
-<text x="1013" y="369" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">-0.4%</text>
-<text x="25" y="407" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Chat abbreviations</text>
-<text x="270" y="407" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">55</text>
-<path d="M460.19 402.00 L527.25 402.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="460.19" cy="399" r="4.5" fill="#3466af"/>
-<rect x="523.25" y="401.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="407" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">623 → 633</text>
-<text x="920" y="407" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+1.6%</text>
-<text x="1013" y="407" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+6.7%</text>
-<text x="25" y="445" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Diacritics in context</text>
+<text x="25" y="331" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Chat abbreviations</text>
+<text x="270" y="331" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">55</text>
+<path d="M460.19 326.00 L527.25 326.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="460.19" cy="323" r="4.5" fill="#3466af"/>
+<rect x="523.25" y="325.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="331" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">623 → 633</text>
+<text x="920" y="331" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+1.6%</text>
+<text x="1013" y="331" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+6.7%</text>
+<text x="25" y="369" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Forum, chat and SMS</text>
+<text x="270" y="369" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">35</text>
+<path d="M453.63 364.00 L650.55 364.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="453.63" cy="361" r="4.5" fill="#3466af"/>
+<rect x="646.55" y="363.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="369" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">451 → 456</text>
+<text x="920" y="369" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+1.1%</text>
+<text x="1013" y="369" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+16.0%</text>
+<text x="25" y="407" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Diacritics in context</text>
+<text x="270" y="407" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">45</text>
+<path d="M449.77 402.00 L449.77 402.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="449.77" cy="399" r="4.5" fill="#3466af"/>
+<rect x="445.77" y="401.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="407" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">613 → 618</text>
+<text x="920" y="407" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+0.8%</text>
+<text x="1013" y="407" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+0.8%</text>
+<text x="25" y="445" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Legacy cedillas</text>
 <text x="270" y="445" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">45</text>
-<path d="M449.77 440.00 L449.77 440.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="449.77" cy="437" r="4.5" fill="#3466af"/>
-<rect x="445.77" y="439.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="445" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">613 → 618</text>
-<text x="920" y="445" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+0.8%</text>
-<text x="1013" y="445" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+0.8%</text>
-<text x="25" y="483" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Legacy cedillas</text>
-<text x="270" y="483" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">45</text>
-<path d="M439.00 478.00 L439.00 478.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<path d="M439.00 440.00 L439.00 440.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="439.00" cy="437" r="4.5" fill="#3466af"/>
+<rect x="435.00" y="439.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="445" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">699 → 699</text>
+<text x="920" y="445" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+0.0%</text>
+<text x="1013" y="445" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+0.0%</text>
+<text x="25" y="483" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Romanian + English / code</text>
+<text x="270" y="483" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">30</text>
+<path d="M439.00 478.00 L463.63 478.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
 <circle cx="439.00" cy="475" r="4.5" fill="#3466af"/>
-<rect x="435.00" y="477.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="483" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">699 → 699</text>
+<rect x="459.63" y="477.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="483" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">398 → 398</text>
 <text x="920" y="483" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+0.0%</text>
-<text x="1013" y="483" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+0.0%</text>
-<text x="25" y="521" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Romanian + English / code</text>
-<text x="270" y="521" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">30</text>
-<path d="M439.00 516.00 L463.63 516.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="439.00" cy="513" r="4.5" fill="#3466af"/>
-<rect x="459.63" y="515.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="521" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">398 → 398</text>
-<text x="920" y="521" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+0.0%</text>
-<text x="1013" y="521" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+1.9%</text>
-<text x="25" y="559" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Contractions</text>
-<text x="270" y="559" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">40</text>
-<path d="M424.14 554.00 L567.16 554.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="424.14" cy="551" r="4.5" fill="#3466af"/>
-<rect x="563.16" y="553.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="559" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">444 → 439</text>
-<text x="920" y="559" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">-1.1%</text>
-<text x="1013" y="559" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+9.7%</text>
+<text x="1013" y="483" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+1.9%</text>
+<text x="25" y="521" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Contractions</text>
+<text x="270" y="521" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">40</text>
+<path d="M424.14 516.00 L567.16 516.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="424.14" cy="513" r="4.5" fill="#3466af"/>
+<rect x="563.16" y="515.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="521" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">444 → 439</text>
+<text x="920" y="521" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">-1.1%</text>
+<text x="1013" y="521" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+9.7%</text>
+<text x="25" y="559" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Punctuation</text>
+<text x="270" y="559" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">25</text>
+<path d="M419.94 554.00 L387.42 554.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="419.94" cy="551" r="4.5" fill="#3466af"/>
+<rect x="383.42" y="553.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="559" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">277 → 273</text>
+<text x="920" y="559" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">-1.4%</text>
+<text x="1013" y="559" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">-3.9%</text>
 <text x="25" y="597" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Numbers</text>
 <text x="270" y="597" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">25</text>
 <path d="M399.60 592.00 L455.28 592.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
@@ -143,12 +143,12 @@
 <rect x="12" y="650" width="1016.00" height="36" rx="4" fill="#d5eee7"/>
 <text x="25" y="673" text-anchor="start" font-size="16" font-weight="700" fill="#162f43">All equivalent pairs</text>
 <text x="270" y="673" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">450</text>
-<path d="M474.18 668.00 L523.55 668.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
-<circle cx="474.18" cy="665" r="4.5" fill="#3466af"/>
-<rect x="519.55" y="667.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="819" y="673" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">5740 → 5893</text>
-<text x="920" y="673" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+2.7%</text>
-<text x="1013" y="673" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+6.4%</text>
+<path d="M469.59 668.00 L518.78 668.00" fill="none" stroke="#97a9b5" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="469.59" cy="665" r="4.5" fill="#3466af"/>
+<rect x="514.78" y="667.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="819" y="673" text-anchor="end" font-size="14" font-weight="500" fill="#162f43">5740 → 5873</text>
+<text x="920" y="673" text-anchor="end" font-size="16" font-weight="600" fill="#3466af">+2.3%</text>
+<text x="1013" y="673" text-anchor="end" font-size="16" font-weight="600" fill="#a55a0c">+6.0%</text>
 <text x="25" y="741" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Raw compares total token counts. TO compares tokens per word, recounting words on each side.</text>
 <text x="25" y="768" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Negative values indicate a reduction. The word rule counts a hyphenated expression as one word.</text>
 </svg>

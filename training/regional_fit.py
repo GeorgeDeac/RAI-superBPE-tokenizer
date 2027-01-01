@@ -6,7 +6,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from benchmarks.common import sha
-from rai_superbpe import DEFAULT, load
+from rai_superbpe import UNICODE, load
 from training.regional import BASE, VOCAB, _json, _sha
 from training.regional_prepare import CORPUS, REPORT, samples
 
@@ -56,9 +56,9 @@ def interleave(existing, queues, limit):
 
 
 def fit(data):
-    tok = load(DEFAULT, normalization="literal")
+    tok = load(UNICODE, normalization="literal")
     spec = {
-        "base": DEFAULT, "manifest_sha256": sha(BASE / "manifest.json"),
+        "base": UNICODE, "manifest_sha256": sha(BASE / "manifest.json"),
         "stage1_sha256": tok.manifest["stage1_sha256"], "sources_sha256": sha(REPORT / "sources.json"),
         "columns": ["left", "right", "language", "supporting_articles", "occurrences"], "training": {},
     }

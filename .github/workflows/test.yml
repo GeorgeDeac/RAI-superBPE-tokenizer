@@ -19,8 +19,10 @@ jobs:
       - if: matrix.python == '3.12'
         run: python -m rai_superbpe._native.build
       - run: python -m pytest -q
-      - run: python -m benchmarks.public --check --models quota-both-A quota-both-B quota-both-B-reuse quota-both-B-unicode ro70-baseline
+      - run: python -m benchmarks.public --check --models quota-both-A quota-both-B quota-both-B-reuse quota-both-B-unicode quota-both-B-unicode-regional ro70-baseline
       - run: python -m benchmarks.report --check
+      - run: python -m benchmarks.selection --check
+      - run: python -m benchmarks.scratch --check
       - run: python -m benchmarks.efficiency_stats --check
       - run: python -m benchmarks.coverage_report --check
       - run: python -m benchmarks.flores_plus_report --check

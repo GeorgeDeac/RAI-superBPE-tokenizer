@@ -6,7 +6,7 @@
     "code": "e3ff4f7cf84f93b52e0b6c0ec8043ac3a4a825a7811733ee9a7f7d4568677845",
     "maths": "86c3da70050965285f9c75387b38d6db45b797a3ca71bd4bd3942a99c5799266"
   },
-  "csv_sha256": "4913ac701bac84b53819bb18ecaf48b7fcdbf5a61133d85541fe85f9af12fd28",
+  "csv_sha256": "08fe9634767dc1f9ab9f7142a95d4b1aefdcc8e01746a79224e44e8054b209c1",
   "models_sha256": {
     "bpe-128k-ro70/tokenizer.json": "9546ac72cffb2312ef1155880901b3b1a8e2c0d5da2d4b79e505d3503648c199",
     "quota-baseline-A/alignment.json": "7af990a00c628e14fa2c40f952de9ce587604778dfbed7a02c5c04b899b528c3",
@@ -24,13 +24,17 @@
     "quota-baseline-C/manifest.json": "3fdc7ab366b9be928bdb25a2bbb16c05541013bb47bbcdc88543b4890e2bd5d1",
     "quota-baseline-C/rules.tsv": "327395b9a5130d59677a3bbd8c7e8f9ef0afcbfeeab1a074960cf45e68082fe9",
     "quota-baseline-C/stage1.json": "94f2f20d8e92870e208bdda3bda9ae486686c092e52a151007dfbc9377f32ef3",
-    "quota-both/tokenizer.json": "47b95c69d6d1ac57c3d869570fda5f47f713bd54f56b3294be2f6a0ae32506b1",
     "quota-both-A/alignment.json": "d778edba4a298af7038ef117abf051c1b91793c323d78acd02f9e0d759b5ef14",
     "quota-both-A/fit_to_aligned.json": "baa373713b5a8ac982a7650c2b973d7db96961cf30548ce972995db227a12967",
     "quota-both-A/manifest.json": "1c4777025d5b5f7ef908be2cf5f6adbf0d26a3b20d41ceedc9c5d050a0d4afff",
     "quota-both-A/rules.tsv": "2ad61b8eb9c072ffb16158385e25ddfab3a5aeff8e50146afccd336e0a657c80",
     "quota-both-A/stage1.json": "1d6320306faedda98f3c43da9458115b09124e5cfc0c71e97b510ef8239c0f98",
     "quota-both-B-reuse/manifest.json": "4a3394f3f6f306adc4193bdcd5c2f1ca2eda5915eb6ff97129a69889f5f0dc1a",
+    "quota-both-B-unicode-regional/alignment.json": "87e21ed9fe19f2c12170176887fcb1d6652bdb827dfde3838d3acdcf5280ed5b",
+    "quota-both-B-unicode-regional/fit_to_aligned.json": "56be40ea8d4320f7a1be1b9344b9b9b18a2591cf52e5708ec75625dee5cda40e",
+    "quota-both-B-unicode-regional/manifest.json": "e1d47c11deee5c1463b19206bf8ffa22595da3f46c5e79a717ea08b1dcf8275d",
+    "quota-both-B-unicode-regional/rules.tsv": "d157259560510e7dc1748b21e572963fafa48857a7e595d7ce4ff6bd00bd4e0f",
+    "quota-both-B-unicode-regional/stage1.json": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
     "quota-both-B-unicode/manifest.json": "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c",
     "quota-both-B/alignment.json": "12df4be9b96e044560f4dc9b2b6ef4a9b6faf8534a8e29031dd48a2900815ca9",
     "quota-both-B/fit_to_aligned.json": "73daeae23115c8e940a5cdb872d25c5d1ae0bc6d53867aabd1aabca09af36950",
@@ -42,7 +46,7 @@
     "quota-both-C/manifest.json": "bf569cdead037c778f2d4db850bc542cf99edf89b7c4a4167fa252f981f5c87c",
     "quota-both-C/rules.tsv": "e4a1347d62db0ce788157ce749b0c8f83d070a80d3bd3a8c33931aa7c04efd3c",
     "quota-both-C/stage1.json": "b12bbddd568312f41c0512c163f2999dbdb3d16df468bf00800fecd3bb0e144a",
-    "ro70-baseline/tokenizer.json": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
+    "quota-both/tokenizer.json": "47b95c69d6d1ac57c3d869570fda5f47f713bd54f56b3294be2f6a0ae32506b1",
     "ro70-baseline-A/alignment.json": "12c36f6ccc85a0835171e0764d5eedb95e3ad2d9c3a5a5beb79b776e69bdc17a",
     "ro70-baseline-A/fit_to_aligned.json": "04142096f7ad70845743f3fd2781912c747c276dca5d4a6b17905e7d8be866c7",
     "ro70-baseline-A/manifest.json": "2c2f8821f66959078593581769e720293ef3b2c0c66af2f88637db167ebf3dfd",
@@ -58,6 +62,7 @@
     "ro70-baseline-C/manifest.json": "456513e2493603feb08322338ec11ac6c86609632995d4e657895c15c8251449",
     "ro70-baseline-C/rules.tsv": "88dcd602006c916aea2af5d1bd0251a3ac2b16eaa35be209d21fee3ecc91ab1e",
     "ro70-baseline-C/stage1.json": "66573dbe601ae98576451909f7afe944fc7faaffea49cdd54aeaa5c3f05fa5e6",
+    "ro70-baseline/tokenizer.json": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a",
     "ro70-both-A/alignment.json": "6657fb471b2b6a397ed36dab3c6e60e9436fe46ccb3b534619f674191b414d20",
     "ro70-both-A/fit_to_aligned.json": "07af79ae5aee00179b687c3116af7599911dc64345e6f1bb394bb4746343c4c4",
     "ro70-both-A/manifest.json": "bb3596a3cd76dbc0a8270e1398bb7c475f9e2fc5107e15a168454165f6c8d12c",
@@ -102,6 +107,7 @@
     "quota-baseline-C": "SuperBPE C · 65% Romanian · standard",
     "quota-both-B-reuse": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
     "quota-both-B-unicode": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
+    "quota-both-B-unicode-regional": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
     "ro70-baseline": "RAI BPE 96k (released)",
     "quota-both": "BPE 96k · 65% Romanian · digits + hyphens",
     "bpe-128k-ro70": "BPE 128k · 70% Romanian · standard",
@@ -122,19 +128,22 @@
       "quota-both-B": 2,
       "quota-both-B-reuse": 2,
       "quota-both-B-unicode": 2,
+      "quota-both-B-unicode-regional": 2,
       "ro70-baseline": 2
     },
     "maths": {
       "quota-both-B": 184,
       "quota-both-B-reuse": 184,
       "quota-both-B-unicode": 184,
+      "quota-both-B-unicode-regional": 184,
       "ro70-baseline": 261
     }
   },
   "shortest_subsets": {
     "quota-both-B": 0,
     "quota-both-B-reuse": 0,
-    "quota-both-B-unicode": 2,
+    "quota-both-B-unicode": 0,
+    "quota-both-B-unicode-regional": 2,
     "ro70-baseline": 0,
     "neurograf-80k": 0,
     "rai-300m-bpe-32k": 0,
@@ -538,6 +547,18 @@
         "bytes_per_token": 5.947289,
         "fallback_pct": 0.015816
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 1526,
+        "input_bytes": 5226924,
+        "literal_fffd": 0,
+        "tokens": 878542,
+        "partial": 68,
+        "unk": 0,
+        "changed": 0,
+        "failures": 0,
+        "bytes_per_token": 5.949544,
+        "fallback_pct": 0.00774
+      },
       "ro70-baseline": {
         "docs": 1526,
         "input_bytes": 5226924,
@@ -875,6 +896,18 @@
         "failures": 0,
         "bytes_per_token": 5.490557,
         "fallback_pct": 0.197425
+      },
+      "quota-both-B-unicode-regional": {
+        "docs": 230,
+        "input_bytes": 1006754,
+        "literal_fffd": 0,
+        "tokens": 183306,
+        "partial": 327,
+        "unk": 0,
+        "changed": 0,
+        "failures": 0,
+        "bytes_per_token": 5.492204,
+        "fallback_pct": 0.17839
       },
       "ro70-baseline": {
         "docs": 230,
@@ -1214,6 +1247,18 @@
         "bytes_per_token": 3.783565,
         "fallback_pct": 0.666196
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 299,
+        "input_bytes": 1007518,
+        "literal_fffd": 0,
+        "tokens": 266019,
+        "partial": 1381,
+        "unk": 0,
+        "changed": 0,
+        "failures": 0,
+        "bytes_per_token": 3.787391,
+        "fallback_pct": 0.519136
+      },
       "ro70-baseline": {
         "docs": 299,
         "input_bytes": 1007518,
@@ -1551,6 +1596,18 @@
         "failures": 0,
         "bytes_per_token": 4.254008,
         "fallback_pct": 1.511925
+      },
+      "quota-both-B-unicode-regional": {
+        "docs": 195,
+        "input_bytes": 1042734,
+        "literal_fffd": 261,
+        "tokens": 243816,
+        "partial": 1161,
+        "unk": 0,
+        "changed": 0,
+        "failures": 0,
+        "bytes_per_token": 4.276725,
+        "fallback_pct": 0.476179
       },
       "ro70-baseline": {
         "docs": 195,
@@ -1890,6 +1947,18 @@
         "bytes_per_token": 5.264177,
         "fallback_pct": 0.380074
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 2250,
+        "input_bytes": 8283930,
+        "literal_fffd": 261,
+        "tokens": 1571683,
+        "partial": 2937,
+        "unk": 0,
+        "changed": 0,
+        "failures": 0,
+        "bytes_per_token": 5.270738,
+        "fallback_pct": 0.18687
+      },
       "ro70-baseline": {
         "docs": 2250,
         "input_bytes": 8283930,
@@ -2098,6 +2167,18 @@
         "bytes_per_token": 6.374458,
         "fallback_pct": 0.0
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 2009,
+        "input_bytes": 305821,
+        "literal_fffd": 0,
+        "tokens": 47965,
+        "partial": 0,
+        "unk": 0,
+        "changed": 1,
+        "failures": 0,
+        "bytes_per_token": 6.37592,
+        "fallback_pct": 0.0
+      },
       "ro70-baseline": {
         "docs": 2009,
         "input_bytes": 305821,
@@ -2278,6 +2359,18 @@
         "changed": 1,
         "failures": 0,
         "bytes_per_token": 5.595591,
+        "fallback_pct": 0.004348
+      },
+      "quota-both-B-unicode-regional": {
+        "docs": 2009,
+        "input_bytes": 257386,
+        "literal_fffd": 0,
+        "tokens": 45994,
+        "partial": 2,
+        "unk": 0,
+        "changed": 1,
+        "failures": 0,
+        "bytes_per_token": 5.596078,
         "fallback_pct": 0.004348
       },
       "ro70-baseline": {
@@ -2462,6 +2555,18 @@
         "bytes_per_token": 2.492523,
         "fallback_pct": 4.784158
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 251125,
+        "input_bytes": 36162679,
+        "literal_fffd": 0,
+        "tokens": 14439437,
+        "partial": 675368,
+        "unk": 0,
+        "changed": 9296,
+        "failures": 0,
+        "bytes_per_token": 2.504438,
+        "fallback_pct": 4.677246
+      },
       "ro70-baseline": {
         "docs": 251125,
         "input_bytes": 36162679,
@@ -2643,6 +2748,18 @@
         "failures": 0,
         "bytes_per_token": 1.525798,
         "fallback_pct": 54.871528
+      },
+      "quota-both-B-unicode-regional": {
+        "docs": 44198,
+        "input_bytes": 9275292,
+        "literal_fffd": 0,
+        "tokens": 4835620,
+        "partial": 848930,
+        "unk": 0,
+        "changed": 581,
+        "failures": 0,
+        "bytes_per_token": 1.918118,
+        "fallback_pct": 17.555763
       },
       "ro70-baseline": {
         "docs": 44198,
@@ -2826,6 +2943,18 @@
         "bytes_per_token": 2.409014,
         "fallback_pct": 12.218278
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 24108,
+        "input_bytes": 5911119,
+        "literal_fffd": 0,
+        "tokens": 2120322,
+        "partial": 245380,
+        "unk": 0,
+        "changed": 0,
+        "failures": 0,
+        "bytes_per_token": 2.78784,
+        "fallback_pct": 11.572771
+      },
       "ro70-baseline": {
         "docs": 24108,
         "input_bytes": 5911119,
@@ -3007,6 +3136,18 @@
         "failures": 0,
         "bytes_per_token": 1.991705,
         "fallback_pct": 85.614102
+      },
+      "quota-both-B-unicode-regional": {
+        "docs": 20090,
+        "input_bytes": 6525657,
+        "literal_fffd": 2,
+        "tokens": 2847890,
+        "partial": 1948023,
+        "unk": 0,
+        "changed": 2840,
+        "failures": 0,
+        "bytes_per_token": 2.291401,
+        "fallback_pct": 68.402326
       },
       "ro70-baseline": {
         "docs": 20090,
@@ -3190,6 +3331,18 @@
         "bytes_per_token": 1.143184,
         "fallback_pct": 93.802096
       },
+      "quota-both-B-unicode-regional": {
+        "docs": 66297,
+        "input_bytes": 20638301,
+        "literal_fffd": 0,
+        "tokens": 17826910,
+        "partial": 16507077,
+        "unk": 0,
+        "changed": 6053,
+        "failures": 0,
+        "bytes_per_token": 1.157705,
+        "fallback_pct": 92.596401
+      },
       "ro70-baseline": {
         "docs": 66297,
         "input_bytes": 20638301,
@@ -3371,6 +3524,18 @@
         "failures": 0,
         "bytes_per_token": 1.778396,
         "fallback_pct": 54.130378
+      },
+      "quota-both-B-unicode-regional": {
+        "docs": 409836,
+        "input_bytes": 79076255,
+        "literal_fffd": 2,
+        "tokens": 42164138,
+        "partial": 20224780,
+        "unk": 0,
+        "changed": 18772,
+        "failures": 0,
+        "bytes_per_token": 1.875439,
+        "fallback_pct": 47.966782
       },
       "ro70-baseline": {
         "docs": 409836,

@@ -4,8 +4,8 @@
 <rect x="0" y="0" width="1040.00" height="658" rx="18" fill="#f4f7f9"/>
 <text x="25" y="41" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">What changes at the same vocabulary size?</text>
 <text x="25" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">WMT16 news   /   1,999 pairs   /   remove learned entries, retain the alphabet and exclude special IDs from the budget</text>
-<text x="25" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">A    Tokens per sentence</text>
-<text x="542" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">B    Romanian savings over the parent</text>
+<text x="25" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">Tokens per sentence</text>
+<text x="542" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">Romanian savings over the parent</text>
 <text x="25" y="150" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Romanian ↓</text>
 <text x="542" y="150" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">SuperBPE · 65% Romanian · digits + hyphens</text>
 <rect x="277.00" y="141.00" width="8" height="8" fill="white" stroke="#162f43" stroke-width="2.3"/>
@@ -71,84 +71,84 @@
 <circle cx="103.11" cy="507.21" r="5" fill="#087462"/>
 <text x="109" y="529" text-anchor="start" font-size="15" font-weight="650" fill="#087462">SuperBPE A · 65%</text>
 <text x="280" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">English tokens per sentence →</text>
-<path d="M575.00 535.00 L972.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M575.00 535.00 L892.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="565" y="540.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">0%</text>
-<path d="M575.00 452.50 L972.00 452.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M575.00 452.50 L892.00 452.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="565" y="457.5" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">5%</text>
-<path d="M575.00 370.00 L972.00 370.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M575.00 370.00 L892.00 370.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="565" y="375.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">10%</text>
-<path d="M575.00 287.50 L972.00 287.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M575.00 287.50 L892.00 287.50" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="565" y="292.5" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">15%</text>
-<path d="M575.00 205.00 L972.00 205.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M575.00 205.00 L892.00 205.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="565" y="210.0" text-anchor="end" font-size="14" font-weight="400" fill="#4b6477">20%</text>
-<path d="M596.94 175.00 L596.94 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
-<text x="596.940954180444" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">63,872</text>
-<path d="M690.71 175.00 L690.71 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
-<text x="690.705715635333" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">71,872</text>
-<path d="M784.47 175.00 L784.47 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
-<text x="784.470477090222" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">79,872</text>
-<path d="M878.24 175.00 L878.24 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
-<text x="878.2352385451111" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">87,872</text>
-<path d="M972.00 175.00 L972.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
-<text x="972.0" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">95,872</text>
-<polyline points="596.94,535.00 599.80,438.19 623.32,341.38 646.85,312.35 670.38,291.24 693.91,277.64 717.43,265.68 740.96,256.75 764.49,249.61 784.47,245.29 788.01,245.01 878.24,226.58 903.18,222.78 926.62,219.99 950.06,217.22 972.00,214.33 972.00,196.48 950.06,199.01 926.62,201.75 903.18,204.74 878.24,208.86 788.01,228.93 784.47,229.25 764.49,234.13 740.96,241.45 717.43,251.01 693.91,264.18 670.38,278.71 646.85,300.86 623.32,329.85 599.80,430.87 596.94,535.00" fill="#08746228" stroke-width="0" stroke="none" stroke-linejoin="round"/>
-<polyline points="596.94,535.00 599.80,434.45 623.32,335.65 646.85,306.62 670.38,284.93 693.91,270.78 717.43,258.40 740.96,249.13 764.49,241.86 784.47,237.34 788.01,237.04 878.24,217.75 903.18,213.93 926.62,211.02 950.06,208.26 972.00,205.61" fill="none" stroke-width="2.6" stroke="#087462" stroke-linejoin="round"/>
-<circle cx="596.94" cy="535.0" r="3" fill="#087462"/>
-<circle cx="599.80" cy="434.45" r="3" fill="#087462"/>
-<circle cx="623.32" cy="335.65" r="3" fill="#087462"/>
-<circle cx="646.85" cy="306.62" r="3" fill="#087462"/>
-<circle cx="670.38" cy="284.93" r="3" fill="#087462"/>
-<circle cx="693.91" cy="270.78" r="3" fill="#087462"/>
-<circle cx="717.43" cy="258.4" r="3" fill="#087462"/>
-<circle cx="740.96" cy="249.13" r="3" fill="#087462"/>
-<circle cx="764.49" cy="241.86" r="3" fill="#087462"/>
-<circle cx="784.47" cy="237.34" r="3" fill="#087462"/>
-<circle cx="788.01" cy="237.04" r="3" fill="#087462"/>
-<circle cx="878.24" cy="217.75" r="3" fill="#087462"/>
-<circle cx="903.18" cy="213.93" r="3" fill="#087462"/>
-<circle cx="926.62" cy="211.02" r="3" fill="#087462"/>
-<circle cx="950.06" cy="208.26" r="3" fill="#087462"/>
-<circle cx="972.00" cy="205.61" r="3" fill="#087462"/>
-<text x="984" y="210.61048350000004" text-anchor="start" font-size="17" font-weight="700" fill="#087462">A</text>
-<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,428.66 878.24,271.77 903.18,258.19 926.62,247.89 950.06,239.96 972.00,233.87 972.00,218.38 950.06,224.37 926.62,233.03 903.18,244.17 878.24,258.37 788.01,420.41 784.47,535.00 764.49,535.00 740.96,535.00 717.43,535.00 693.91,535.00 670.38,535.00 646.85,535.00 623.32,535.00 599.80,535.00 596.94,535.00" fill="#3466af28" stroke-width="0" stroke="none" stroke-linejoin="round"/>
-<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,424.47 878.24,264.98 903.18,251.18 926.62,240.48 950.06,232.16 972.00,226.18" fill="none" stroke-width="2.6" stroke="#3466af" stroke-linejoin="round"/>
-<circle cx="596.94" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="599.80" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="623.32" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="646.85" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="670.38" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="693.91" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="717.43" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="740.96" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="764.49" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="784.47" cy="535.0" r="3" fill="#3466af"/>
-<circle cx="788.01" cy="424.47" r="3" fill="#3466af"/>
-<circle cx="878.24" cy="264.98" r="3" fill="#3466af"/>
-<circle cx="903.18" cy="251.18" r="3" fill="#3466af"/>
-<circle cx="926.62" cy="240.48" r="3" fill="#3466af"/>
-<circle cx="950.06" cy="232.16" r="3" fill="#3466af"/>
-<circle cx="972.00" cy="226.18" r="3" fill="#3466af"/>
-<text x="984" y="231.183987" text-anchor="start" font-size="17" font-weight="700" fill="#3466af">B</text>
-<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,535.00 878.24,535.00 903.18,338.96 926.62,307.61 950.06,284.56 972.00,269.27 972.00,256.16 950.06,271.65 926.62,295.64 903.18,327.85 878.24,535.00 788.01,535.00 784.47,535.00 764.49,535.00 740.96,535.00 717.43,535.00 693.91,535.00 670.38,535.00 646.85,535.00 623.32,535.00 599.80,535.00 596.94,535.00" fill="#8051a428" stroke-width="0" stroke="none" stroke-linejoin="round"/>
-<polyline points="596.94,535.00 599.80,535.00 623.32,535.00 646.85,535.00 670.38,535.00 693.91,535.00 717.43,535.00 740.96,535.00 764.49,535.00 784.47,535.00 788.01,535.00 878.24,535.00 903.18,333.40 926.62,301.61 950.06,278.14 972.00,262.75" fill="none" stroke-width="2.6" stroke="#8051a4" stroke-linejoin="round"/>
-<circle cx="596.94" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="599.80" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="623.32" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="646.85" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="670.38" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="693.91" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="717.43" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="740.96" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="764.49" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="784.47" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="788.01" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="878.24" cy="535.0" r="3" fill="#8051a4"/>
-<circle cx="903.18" cy="333.4" r="3" fill="#8051a4"/>
-<circle cx="926.62" cy="301.61" r="3" fill="#8051a4"/>
-<circle cx="950.06" cy="278.14" r="3" fill="#8051a4"/>
-<circle cx="972.00" cy="262.75" r="3" fill="#8051a4"/>
-<text x="984" y="267.7522935" text-anchor="start" font-size="17" font-weight="700" fill="#8051a4">C</text>
-<text x="771" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Content entries retained</text>
-<text x="25" y="618" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">At 0%, the variant ties its parent. A, B and C share the first 63,872, 79,872 and 87,872 entries with it, respectively.</text>
+<path d="M592.52 175.00 L592.52 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="592.5196032120925" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">63,872</text>
+<path d="M667.39 175.00 L667.39 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="667.3897024090694" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">71,872</text>
+<path d="M742.26 175.00 L742.26 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="742.2598016060463" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">79,872</text>
+<path d="M817.13 175.00 L817.13 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="817.1299008030231" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">87,872</text>
+<path d="M892.00 175.00 L892.00 535.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<text x="892.0" y="558" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">95,872</text>
+<polyline points="592.52,535.00 594.80,438.19 613.59,341.38 632.37,312.35 651.16,291.24 669.94,277.64 688.73,265.68 707.52,256.75 726.30,249.61 742.26,245.29 745.09,245.01 817.13,226.58 837.05,222.78 855.76,219.99 874.48,217.22 892.00,214.33 892.00,196.48 874.48,199.01 855.76,201.75 837.05,204.74 817.13,208.86 745.09,228.93 742.26,229.25 726.30,234.13 707.52,241.45 688.73,251.01 669.94,264.18 651.16,278.71 632.37,300.86 613.59,329.85 594.80,430.87 592.52,535.00" fill="#08746228" stroke-width="0" stroke="none" stroke-linejoin="round"/>
+<polyline points="592.52,535.00 594.80,434.45 613.59,335.65 632.37,306.62 651.16,284.93 669.94,270.78 688.73,258.40 707.52,249.13 726.30,241.86 742.26,237.34 745.09,237.04 817.13,217.75 837.05,213.93 855.76,211.02 874.48,208.26 892.00,205.61" fill="none" stroke-width="2.6" stroke="#087462" stroke-linejoin="round"/>
+<circle cx="592.52" cy="535.0" r="3" fill="#087462"/>
+<circle cx="594.80" cy="434.45" r="3" fill="#087462"/>
+<circle cx="613.59" cy="335.65" r="3" fill="#087462"/>
+<circle cx="632.37" cy="306.62" r="3" fill="#087462"/>
+<circle cx="651.16" cy="284.93" r="3" fill="#087462"/>
+<circle cx="669.94" cy="270.78" r="3" fill="#087462"/>
+<circle cx="688.73" cy="258.4" r="3" fill="#087462"/>
+<circle cx="707.52" cy="249.13" r="3" fill="#087462"/>
+<circle cx="726.30" cy="241.86" r="3" fill="#087462"/>
+<circle cx="742.26" cy="237.34" r="3" fill="#087462"/>
+<circle cx="745.09" cy="237.04" r="3" fill="#087462"/>
+<circle cx="817.13" cy="217.75" r="3" fill="#087462"/>
+<circle cx="837.05" cy="213.93" r="3" fill="#087462"/>
+<circle cx="855.76" cy="211.02" r="3" fill="#087462"/>
+<circle cx="874.48" cy="208.26" r="3" fill="#087462"/>
+<circle cx="892.00" cy="205.61" r="3" fill="#087462"/>
+<text x="904" y="210.61048350000004" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE A</text>
+<polyline points="592.52,535.00 594.80,535.00 613.59,535.00 632.37,535.00 651.16,535.00 669.94,535.00 688.73,535.00 707.52,535.00 726.30,535.00 742.26,535.00 745.09,428.66 817.13,271.77 837.05,258.19 855.76,247.89 874.48,239.96 892.00,233.87 892.00,218.38 874.48,224.37 855.76,233.03 837.05,244.17 817.13,258.37 745.09,420.41 742.26,535.00 726.30,535.00 707.52,535.00 688.73,535.00 669.94,535.00 651.16,535.00 632.37,535.00 613.59,535.00 594.80,535.00 592.52,535.00" fill="#3466af28" stroke-width="0" stroke="none" stroke-linejoin="round"/>
+<polyline points="592.52,535.00 594.80,535.00 613.59,535.00 632.37,535.00 651.16,535.00 669.94,535.00 688.73,535.00 707.52,535.00 726.30,535.00 742.26,535.00 745.09,424.47 817.13,264.98 837.05,251.18 855.76,240.48 874.48,232.16 892.00,226.18" fill="none" stroke-width="2.6" stroke="#3466af" stroke-linejoin="round"/>
+<circle cx="592.52" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="594.80" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="613.59" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="632.37" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="651.16" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="669.94" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="688.73" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="707.52" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="726.30" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="742.26" cy="535.0" r="3" fill="#3466af"/>
+<circle cx="745.09" cy="424.47" r="3" fill="#3466af"/>
+<circle cx="817.13" cy="264.98" r="3" fill="#3466af"/>
+<circle cx="837.05" cy="251.18" r="3" fill="#3466af"/>
+<circle cx="855.76" cy="240.48" r="3" fill="#3466af"/>
+<circle cx="874.48" cy="232.16" r="3" fill="#3466af"/>
+<circle cx="892.00" cy="226.18" r="3" fill="#3466af"/>
+<text x="904" y="231.183987" text-anchor="start" font-size="16" font-weight="700" fill="#3466af">SuperBPE B</text>
+<polyline points="592.52,535.00 594.80,535.00 613.59,535.00 632.37,535.00 651.16,535.00 669.94,535.00 688.73,535.00 707.52,535.00 726.30,535.00 742.26,535.00 745.09,535.00 817.13,535.00 837.05,338.96 855.76,307.61 874.48,284.56 892.00,269.27 892.00,256.16 874.48,271.65 855.76,295.64 837.05,327.85 817.13,535.00 745.09,535.00 742.26,535.00 726.30,535.00 707.52,535.00 688.73,535.00 669.94,535.00 651.16,535.00 632.37,535.00 613.59,535.00 594.80,535.00 592.52,535.00" fill="#8051a428" stroke-width="0" stroke="none" stroke-linejoin="round"/>
+<polyline points="592.52,535.00 594.80,535.00 613.59,535.00 632.37,535.00 651.16,535.00 669.94,535.00 688.73,535.00 707.52,535.00 726.30,535.00 742.26,535.00 745.09,535.00 817.13,535.00 837.05,333.40 855.76,301.61 874.48,278.14 892.00,262.75" fill="none" stroke-width="2.6" stroke="#8051a4" stroke-linejoin="round"/>
+<circle cx="592.52" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="594.80" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="613.59" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="632.37" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="651.16" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="669.94" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="688.73" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="707.52" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="726.30" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="742.26" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="745.09" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="817.13" cy="535.0" r="3" fill="#8051a4"/>
+<circle cx="837.05" cy="333.4" r="3" fill="#8051a4"/>
+<circle cx="855.76" cy="301.61" r="3" fill="#8051a4"/>
+<circle cx="874.48" cy="278.14" r="3" fill="#8051a4"/>
+<circle cx="892.00" cy="262.75" r="3" fill="#8051a4"/>
+<text x="904" y="267.7522935" text-anchor="start" font-size="16" font-weight="700" fill="#8051a4">SuperBPE C</text>
+<text x="734" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Content entries retained</text>
+<text x="25" y="618" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">SuperBPE A, SuperBPE B and SuperBPE C match their parent through 63,872, 79,872 and 87,872 entries, respectively.</text>
 <text x="25" y="641" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Points are measured prefixes. Connecting segments guide the eye. Whiskers and shading show 95% article bootstrap intervals.</text>
 </svg>

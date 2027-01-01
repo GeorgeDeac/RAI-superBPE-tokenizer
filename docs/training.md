@@ -10,6 +10,11 @@ allocations and [training data](training-data.md) for the source mixtures.
 The [model index](model-index.md) lists the IDs used in commands.
 After training, [register the output directory](experiments.md) to compare a new fit with the published tokenizers.
 
+To reproduce the v1.4.0 default, [build SuperBPE B Unicode + regional](#rebuild-the-default-tokenizer)
+from the bundled SuperBPE B Unicode tokenizer and the frozen regional pairs.
+This step works offline. A fresh 98,304-entry fit with `rai-train superbpe`
+would learn different rules.
+
 ## Train and load a small model
 
 Run the following from the repository root. Every command writes a **new**
@@ -63,7 +68,7 @@ and exercises the pipeline. Evaluate model quality on separate, held-out data.
 
 | Split rules | `--variant` | `mi-a` before BPE | `1234` before BPE |
 |---|---|---|---|
-| standard | `standard` (default, `baseline` in IDs) | `mi` + `-a` | `1` + `2` + `3` + `4` |
+| standard | `standard` (trainer default) | `mi` + `-a` | `1` + `2` + `3` + `4` |
 | digits | `digits` | `mi` + `-a` | `123` + `4` |
 | hyphens | `hyphen` | `mi-a` | `1` + `2` + `3` + `4` |
 | digits + hyphens | `both` | `mi-a` | `123` + `4` |
@@ -230,7 +235,7 @@ parent IDs with EOS ID 1 after every document. Keep its `train.json` beside
 and encoded SHA-256. For one cutoff, substitute `--input out/quota/sample.jsonl`
 for `--cache out/cache-quota-both` to encode into temporary storage.
 
-To reproduce all 12 SuperBPE fits, use each of these four parents with its
+To reproduce the original 12 SuperBPE fits, use each of these four parents with its
 own sample. Keep the alignment reference fixed at the released BPE
 (`ro70-baseline`), even for tokenizers trained on the 65% Romanian mix.
 
@@ -261,9 +266,51 @@ for file in ("stage1.json", "rules.tsv", "fit_to_aligned.json"):
     assert (Path("out") / name / file).read_bytes() == (MODELS / name / file).read_bytes()
 ~~~
 
+## Rebuild the default tokenizer
+
+**SuperBPE B Unicode + regional** keeps the 80,000 first-stage IDs, 16,000 learned
+merges and 512 Unicode pairs of **SuperBPE B Unicode**. The two builders
+below append 1,792 rules in order. Use the source checkout with the
+benchmark dependencies installed and fresh output directories.
+
+~~~python
+from rai_superbpe import MODELS, REGIONAL, UNICODE, load_path
+from training.unicode_upgrade import extend_checkpoint as add_unicode
+from training.regional import extend_checkpoint as add_regional
+
+expanded = add_unicode(MODELS / UNICODE, "out/unicode-97792", extra=1280)
+folder = add_regional(expanded, "out/unicode-regional", extra=512, arm="mixed")
+assert load_path(folder).get_vocab_size() == 98_304
+for name in ("stage1.json", "rules.tsv", "manifest.json", "alignment.json", "fit_to_aligned.json"):
+    assert (folder / name).read_bytes() == (MODELS / REGIONAL / name).read_bytes()
+~~~
+
+1. The [Unicode builder](unicode-upgrade.md#selection-and-compatibility)
+   appends IDs 96,512–97,791 for emoji, scientific notation, symbols,
+   regional letters and other scripts. Some rules form partial UTF-8 prefixes.
+2. The [regional builder](regional.md#build-or-replay) appends IDs
+   97,792–98,303 using compatible pairs from the [mixed table](../reports/regional/vocab.json).
+   It resolves both operands by their bytes. The table comes from a
+   [separate six-language Wikipedia sample](training-data.md#regional-pair-training).
+
+Use Python 3.12.8 with Unicode data 15.0 and Tokenizers 0.23.3 to match
+the recorded build. The resulting `rules.tsv` contains all 18,304 rules,
+including the original 512 Unicode pairs. Counts from ID 96,000 onward
+are zero placeholders. The manifest preserves the original 100-document
+threshold under `unicode_upgrade` and the regional training table digest
+under `regional`. Both builders extend the alignment by identity.
+
+Train all 98,304 input and output rows. Relative to SuperBPE B Unicode,
+the extra rows cost `1,792 × d` parameters with tied weights of width
+`d`, twice that with untied weights, or no additional allocation if
+the matrices already have 98,304 rows. Previously unused rows still need
+training. Rebuild tokenized data and prompt caches. See the
+[combined comparison](../reports/selection/README.md#translation-held-out-text-and-proxy-training)
+for the measured results.
+
 ## Rebuild the byte coverage profiles
 
-Both profiles start from the same **SuperBPE B** fit with the 65% Romanian
+Both earlier profiles start from the same **SuperBPE B** fit with the 65% Romanian
 mixture, digit grouping and hyphen splitting. They share its 80,000 stage-one
 entries, 16,000 learned merges, 128 reserved IDs, normalization and decoding.
 The [implementation](../training/fit_coverage.py) considers pairs of incomplete
@@ -359,7 +406,7 @@ two mixing recipes. With `rustc` and a linker installed, it also compares
 the compiled learner with the Python learner on the toy example and six
 seeded random corpora.
 
-The full-data replay used for this release also verified the following
+The original full-data replay also verified the following
 artifacts outside the small test suite.
 
 | Replay | Verified against the archived outputs |

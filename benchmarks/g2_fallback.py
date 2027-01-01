@@ -9,7 +9,16 @@ from rai_superbpe import EXTERNAL
 
 from .common import ROOT, read, sha, write
 from .coverage_g2 import paired
-from .g2_audit import DEFAULT_B, MANIFEST, PROFILES, REGISTRY, RELEASE, REUSE, UNICODE
+from .g2_audit import (
+    DEFAULT_B,
+    MANIFEST,
+    PROFILES,
+    REGIONAL,
+    REGISTRY,
+    RELEASE,
+    REUSE,
+    UNICODE,
+)
 from .g2_controls import LOCAL, profile_entries
 from .g2_figures import FOCUS, figure, leaderboard, spelling
 from .parallel import save
@@ -78,12 +87,13 @@ def summarise(name, counts, bs, profile):
 
 
 def paired_results(bs, rows):
-    """Use the same stratified draws as the standalone coverage study for all six pairs."""
+    """Keep the original six contrasts and compare the v1.4 profile with each previous row."""
     samples = {key: {"tokens": data["normalised"], "partial": data["partial_normalised"]}
                for key, data in rows.items()}
     comparisons = []
     for candidate, reference in [(DEFAULT_B, RELEASE), (REUSE, DEFAULT_B), (UNICODE, DEFAULT_B),
-                                 (UNICODE, REUSE), (REUSE, RELEASE), (UNICODE, RELEASE)]:
+                                 (UNICODE, REUSE), (REUSE, RELEASE), (UNICODE, RELEASE),
+                                 (REGIONAL, UNICODE), (REGIONAL, REUSE), (REGIONAL, DEFAULT_B), (REGIONAL, RELEASE)]:
         rates = paired(bs, samples[candidate], samples[reference])
         comparisons.append({"candidate": candidate, "reference": reference, **rates})
     # Preserve the original top-level fields for readers of the two-model report.
@@ -166,7 +176,8 @@ def report_table(summary, extra):
         "[CSV with 95% intervals](summary.csv) · [Domain counts](domains.csv)\n\n"
         f"[All {len(summary)} on one chart](leaderboard.svg) · [Spelling overhead](spelling.svg) · [Spacing experiment](fallback.svg)\n\n"
         f"**Rank** compares all {len(summary)} candidates. **Registry rank** compares only the {registered} ready entries "
-        "in the pinned registry. The two rows marked **local** are SuperBPE B Reuse and SuperBPE B Unicode. "
+        "in the pinned registry. **Local** marks SuperBPE B Reuse, SuperBPE B Unicode and "
+        "SuperBPE B Unicode + regional (the v1.4.0 default). Only the first two joined the [PR #6 replay](README.md#registered-replay). "
         "All candidates use the same test documents. Lower values rank first, with ties sharing a rank. "
         "Rates give each of the five domains equal weight. Counts pool all 3,806 documents.\n\n"
         "## Byte fallback\n\n"
@@ -212,12 +223,15 @@ def build(results, checks, output, local=None):
     candidates = entries | profiles
     if (candidates.keys() != combined["tokenizers"].keys() or combined["documents"] != bs.n
             or combined["bootstrap"]["seed"] != SEED or combined["bootstrap"]["replicates"] != REPLICATES):
-        raise ValueError("Use the full 56-candidate output of benchmarks.g2_controls --combine")
+        raise ValueError("Use the full 57-candidate output of benchmarks.g2_controls --combine")
     if local and load_gz(local / "corpus.json.gz") != profile:
         raise ValueError("Local controls must use the same documents")
     summary, domains, extra, matched = [], [], [], {}
-    evidence = dict(corpus=MANIFEST, registry=REGISTRY, domains=profile["domains"], words=profile["words"]["shared"],
-                    chars=profile["chars"]["normalised"], models={})
+    evidence = {
+        "corpus": MANIFEST, "registry": REGISTRY, "domains": profile["domains"],
+        "words": profile["words"]["shared"], "chars": profile["chars"]["normalised"], "models": {},
+        "local_manifests": {key: entry["options"]["manifest_sha256"] for key, entry in profiles.items()},
+    }
     for name in [*candidates, *(["local-" + k for k in LOCAL] if local else [])]:
         ranked = name in candidates
         c = load_gz((results if ranked else local) / name / "counts.json.gz")
@@ -231,7 +245,9 @@ def build(results, checks, output, local=None):
         row, detail, data = summarise(name, c, bs, profile)
         if ranked:
             ref = combined["tokenizers"][name]
-            evidence["models"][name] = {k: data[k] for k in ("normalised", "stripped", "cedilla")}
+            evidence["models"][name] = {
+                k: data[k] for k in ("normalised", "original", "stripped", "cedilla", "partial_normalised", "partial_original")
+            }
             if any(profile["chars"][v] != evidence["chars"] for v in ("stripped", "cedilla")):
                 raise ValueError("The spelling comparisons require equal code point counts")
             for avg, source in (("macro", "macro"), ("pooled", "micro")):

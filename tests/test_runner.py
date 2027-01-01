@@ -8,6 +8,7 @@ import pytest
 from benchmarks.common import ROOT, read
 from benchmarks.runner import engine, replay, reports, review, store
 from benchmarks.runner.__main__ import main
+from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE, display_name
 
 
 @pytest.fixture
@@ -22,7 +23,7 @@ def lab(tmp_path, monkeypatch):
     from benchmarks.runner import panels, romanian, systems
 
     calls = []
-    for suite in engine.STANDARD:
+    for suite in engine.MODULES:
         (tmp_path / suite).write_text("v1")
         module = {"romanian": romanian, "systems": systems, "panels": panels}[engine.MODULES[suite]]
         monkeypatch.setattr(module, "dependencies", lambda s, r, i: [tmp_path / s])
@@ -36,7 +37,7 @@ def lab(tmp_path, monkeypatch):
                 "lower": [label],
                 "details": {},
                 "notes": [],
-                "references": {review.REFERENCE: {label: 1}, "Ref": {label: 2}, "Missing": {}},
+                "references": {display_name(REGIONAL): {label: 1}, display_name(UNICODE): {label: 2}, "Missing": {}},
             }
 
         monkeypatch.setattr(module, suite, score)
@@ -52,6 +53,7 @@ def test_registration_and_history(lab, tmp_path, capsys):
     cli, home, calls = lab
     assert cli("register", "FIT", "--path", tmp_path / "fit") == 1
     assert cli("register", "superBPE-unicode", "--path", tmp_path / "fit") == 1
+    assert cli("register", "superBPE-regional", "--path", tmp_path / "fit") == 1
     assert cli("run", "fit", "--preset", "quick", "--dry-run") == 0
     assert not calls and not (home / "objects").exists()
     assert cli("run", "fit", "--preset", "quick") == 0
@@ -63,6 +65,57 @@ def test_registration_and_history(lab, tmp_path, capsys):
     assert cli("compare", "fit", "--suite", "compression") == 0
     assert cli("compare", "fit", "--suite", "fallback") == 1
     assert cli("validate", "fit") == 1
+
+
+@pytest.mark.parametrize(("alias", "model", "vocab"), [
+    ("superBPE-unicode", UNICODE, 96_512),
+    ("superBPE-regional", REGIONAL, 98_304),
+])
+def test_archived_aliases_load_distinct_checkpoints(tmp_path, alias, model, vocab):
+    path = store.resolve(tmp_path, alias, remember=True)
+    assert path == MODELS / model
+    assert store.tokenizer(alias, path).get_vocab_size() == vocab
+    assert read(store.folder(tmp_path, alias) / "fit.json") == {"name": alias, "bundled": model}
+
+
+def test_release_compares_with_regional_and_preserves_unicode(lab, capsys):
+    cli, home, _ = lab
+    assert DEFAULT == REGIONAL and store.DEFAULT_ALIAS == "superBPE-regional"
+    assert cli("run", "fit", "--preset", "release", "--device", "cpu") == 0
+    assert cli("validate", "fit", "--release") == 0
+    summary = (home / "experiments/fit/report/README.md").read_text(encoding="utf-8")
+    assert "Archived SuperBPE B Unicode + regional" in summary
+    chart = home / "experiments/fit/report/fallback.svg"
+    assert display_name(REGIONAL) in [e.text for e in ET.parse(chart).iterfind(".//{*}text")]
+    assert review.fmt(0.02197735) == "0.02197735"
+    capsys.readouterr()
+    for args, model, expected in (
+        ([], REGIONAL, "| 1 | 1 | 0 |"),
+        (["superBPE-regional"], REGIONAL, "| 1 | 1 | 0 |"),
+        (["superBPE-unicode"], UNICODE, "| 1 | 2 | -1 |"),
+    ):
+        assert cli("compare", "fit", *args, "--suite", "compression", "fallback") == 0
+        out = capsys.readouterr().out
+        assert display_name(model) in out and out.count(expected) == 2
+
+
+def test_missing_regional_reference_cannot_fall_back_to_unicode(lab, monkeypatch, capsys):
+    from benchmarks.runner import romanian
+
+    cli, _, _ = lab
+    measure = romanian.compression
+
+    def historical(ctx):
+        result = measure(ctx)
+        del result["references"][display_name(REGIONAL)]
+        return result
+
+    monkeypatch.setattr(romanian, "compression", historical)
+    assert cli("run", "fit", "--preset", "standard") == 0
+    assert cli("compare", "fit", "superBPE-unicode", "--suite", "compression") == 0
+    assert cli("compare", "fit", "--suite", "compression") == 1
+    assert cli("validate", "fit") == 1
+    assert "missing SuperBPE B Unicode + regional reference" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("name", ["../test", "test\\fit", "bad*", "con.txt", "a.", "NUL", "."])
@@ -168,6 +221,7 @@ def test_promotion_gates_and_preserves_manual_edits(lab, tmp_path, monkeypatch):
     reports.promote(root, snapshot)
     assert "reports/candidates/fit/README.md" in (root / "README.md").read_text(encoding="utf-8")
     assert reports.LINK in target.read_text(encoding="utf-8")
+    assert "| SuperBPE B Unicode + regional | 1 | 1% |" in target.read_text(encoding="utf-8")
     card = root / "reports/candidates/fit/fallback.md"
     assert card.is_file()
     assert read(root / "reports/candidates/index.json")["candidates"]["fit"]["fallback"] == 1.1

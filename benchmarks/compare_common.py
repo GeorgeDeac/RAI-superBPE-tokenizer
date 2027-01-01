@@ -4,7 +4,7 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
-from rai_superbpe import DEFAULT, SuperBPE, display_name
+from rai_superbpe import DEFAULT, UNICODE, SuperBPE, display_name
 from rai_superbpe.names import RELEASE, label_for
 
 from .common import ROOT
@@ -28,7 +28,7 @@ CONTROL = (
     "o200k",
 )
 ROSTER = (*LOCAL, *CONTROL)
-SHOW = (DEFAULT, "ro70-both-A", RELEASE, PARENT, RAI128, *CONTROL)
+SHOW = (DEFAULT, UNICODE, "ro70-both-A", RELEASE, PARENT, RAI128, *CONTROL)
 __all__ = [
     "CONTROL",
     "DEST",

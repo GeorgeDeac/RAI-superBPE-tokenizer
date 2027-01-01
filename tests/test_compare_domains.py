@@ -7,6 +7,7 @@ from tokenizers import Tokenizer, decoders, models, normalizers
 
 from benchmarks import compare_domains as bench
 from benchmarks.common import read, sha
+from rai_superbpe import DEFAULT, UNICODE
 
 
 def test_isolated_decode_counts_occurrences_and_preserves_literal_caveat():
@@ -71,6 +72,10 @@ def test_saved_counts_and_charts_replay_offline(monkeypatch):
     assert len(languages) == len(set(languages)) == 204
     assert not set(summary["subsets"]["Latn"]) & bench.SIDES.keys()
     assert sum(summary["shortest_subsets"].values()) >= 204
+    assert {DEFAULT, UNICODE} <= set(bench.MULTILINGUAL) <= set(bench.ROSTER)
+    heldout, flores = (summary[k]["all"] for k in ("heldout", "flores"))
+    assert (heldout[DEFAULT]["tokens"], heldout[DEFAULT]["partial"]) == (1571683, 2937)
+    assert (flores[DEFAULT]["tokens"], flores[UNICODE]["tokens"]) == (42164138, 44464927)
     for group, chart, roster, n in [
         ("heldout", "domains.svg", bench.ROSTER, 2250),
         ("flores", "domains-languages.svg", bench.MULTILINGUAL, 409836),
@@ -85,7 +90,7 @@ def test_saved_counts_and_charts_replay_offline(monkeypatch):
 
 def test_rejects_missing_or_mismatched_comparisons():
     rows = bench.read_evidence(bench.DEST / bench.EVIDENCE)
-    assert len(rows) == 204 * 15 + 4 * 28
+    assert len(rows) == 204 * 16 + 4 * 29
     key = "ron_Latn", bench.CONTROL[0]
     with pytest.raises(ValueError, match="Incomplete"):
         bench.validate({k: row for k, row in rows.items() if k != key})

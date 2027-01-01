@@ -11,6 +11,8 @@ from .parallel_figures import dot, line, whisker
 from .romanian_pairs import BYTE, LITERAL
 from .romanian_pairs_stats import analyse
 
+DEFAULT_TITLE = label_for(DEFAULT).title
+
 TOPICS = {
     "ocr": "Simulated OCR",
     "names": "Proper names",
@@ -52,7 +54,7 @@ def overhead(rows):
     c = header(
         bottom,
         "When shorter wording costs more per word",
-        f"SuperBPE B Unicode    /    {overall['pairs']} synthetic pairs    /    "
+        f"{DEFAULT_TITLE}    /    {overall['pairs']} synthetic pairs    /    "
         f"{overall['families']} families    /    Variant versus standard, pooled by topic",
     )
     c.label(25, 101, "Change in wording", 15, MUTED, 600)
@@ -103,7 +105,7 @@ def triplet(row, key):
 
 
 def savings(rows, bands):
-    metric = "unicode_saved_both_pct"
+    metric = "default_saved_both_pct"
     ordered = sorted(
         (
             r
@@ -115,17 +117,17 @@ def savings(rows, bands):
     bottom = 117 + 42 * len(ordered)
     c = header(
         bottom,
-        "How many tokens does SuperBPE B Unicode save?",
+        f"Token savings with {DEFAULT_TITLE}",
         f"Both sides of {ordered[0]['pairs']} synthetic pairs    /    "
-        "Positive values mean SuperBPE B Unicode uses fewer tokens than the row.",
+        "Positive savings mean the default uses fewer tokens than the row.",
     )
-    for pos, title in [(25, "Tokenizer"), (282, "SuperBPE B Unicode savings and 95% interval")]:
+    for pos, title in [(25, "Tokenizer"), (298, "Savings for the default and 95% interval")]:
         c.label(pos, 101, title, 15, MUTED, 600)
     for pos, title in [(790, "Savings"), (900, "Standard"), (1013, "Variant")]:
         c.label(pos, 101, title, 15, MUTED, 600, "end")
 
     def x(v):
-        return 284 + (v + 5) * 8.35
+        return 298 + (v + 5) * 8.05
 
     axis(c, x, [-5, 0, 10, 20, 30, 40, 45], bottom)
     for i, row in enumerate(ordered):
@@ -215,7 +217,8 @@ def report(data, rows, out):
         (
             "S and V stand for standard and variant. Raw Δ compares pooled token counts. TO compares "
             "pooled tokens per word (FR). CR counts characters per token. Partial counts IDs decoding "
-            "to a replacement character in isolation. Same IDs counts pairs encoded identically."
+            "to a replacement character in isolation. Same IDs counts pairs encoded identically. "
+            f"The bold row marks the default, {DEFAULT_TITLE}."
         ),
         "",
     ]

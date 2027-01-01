@@ -6,7 +6,9 @@ How many tokens does the same text need? How well does a model predict the next 
 
 ## Matched documents
 
-In the shared G2 bake-off, SuperBPE B Unicode used fewer tokens than the released RAI BPE 96k on **3,729 of 3,806 documents**. Removing diacritics increased its length on 2,115 documents and reduced it on 725. Its mean domain overhead was **+0.99%**. Legacy cedillas had zero cost because SuperBPE B Unicode maps them to comma-below forms before encoding.
+On the public Romanian set, SuperBPE B Unicode + regional shortened **807 of 3,126 documents** compared with SuperBPE B Unicode (v1.3.0). The other 2,319 documents kept the same length.
+
+In the shared G2 bake-off, SuperBPE B Unicode + regional used fewer tokens than the released RAI BPE 96k on **3,736 of 3,806 documents**. Removing diacritics increased its length on 2,219 documents and reduced it on 676. Its mean domain overhead was **+1.01%**. Legacy cedillas had zero cost because the tokenizer maps them to comma-below forms before encoding.
 
 ![Shorter, tied and longer sequences in the G2 bake-off](../figures/g2-paired.svg)
 
@@ -19,9 +21,10 @@ The table below uses G2 domain means and 95% intervals from 1,000 paired documen
 | G2 candidate | CR ↑ [95%] | FR ↓ [95%] | TO stripped [95%] | TO cedillas [95%] |
 | --- | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% · digits + hyphens | 5.1819 [5.0388, 5.3053] | 1.2597 [1.2239, 1.3187] | 1.0888% [0.8633, 1.2888] | 0.0000% [0.0000, 0.0000] |
-| SuperBPE B (96k) | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] | 0.9856% [0.8014, 1.1410] | 0.0000% [0.0000, 0.0000] |
+| SuperBPE B · 96k | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] | 0.9856% [0.8014, 1.1410] | 0.0000% [0.0000, 0.0000] |
 | SuperBPE B Reuse | 5.1462 [5.0095, 5.2630] | 1.2675 [1.2328, 1.3249] | 0.9856% [0.8014, 1.1410] | 0.0000% [0.0000, 0.0000] |
 | SuperBPE B Unicode | 5.1480 [5.0115, 5.2643] | 1.2669 [1.2322, 1.3242] | 0.9860% [0.8018, 1.1415] | 0.0000% [0.0000, 0.0000] |
+| SuperBPE B Unicode + regional | 5.1516 [5.0153, 5.2678] | 1.2659 [1.2311, 1.3230] | 1.0063% [0.8253, 1.1608] | 0.0000% [0.0000, 0.0000] |
 | SuperBPE C · 65% · digits + hyphens | 5.0609 [4.9342, 5.1677] | 1.2877 [1.2540, 1.3436] | 0.9049% [0.7441, 1.0268] | 0.0000% [0.0000, 0.0000] |
 | RAI BPE 96k | 4.2787 [4.1800, 4.3677] | 1.5199 [1.4867, 1.5709] | 0.2984% [0.1933, 0.3724] | 0.0000% [0.0000, 0.0000] |
 | Neurograf 80k | 3.9053 [3.7652, 4.0378] | 1.7339 [1.6211, 1.9378] | 0.7301% [0.6179, 0.8201] | 13.6114% [12.7312, 14.4765] |
@@ -31,17 +34,17 @@ The table below uses G2 domain means and 95% intervals from 1,000 paired documen
 
 | Study | Documents | Conditions | Friedman χ² | df | Kendall W | Adjusted p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Romanian documents | 3,126 | 67 | 158,382.32 | 66 | 0.768 | ≤ 10⁻³⁰⁰ |
-| G2 normalized | 3,806 | 56 | 176,975.75 | 55 | 0.845 | ≤ 10⁻³⁰⁰ |
-| G2 spellings · SuperBPE B Unicode | 3,806 | 3 | 1,360.63 | 2 | 0.179 | 3.9e-294 |
+| Romanian documents | 3,126 | 68 | 161,710.89 | 67 | 0.772 | ≤ 10⁻³⁰⁰ |
+| G2 normalized | 3,806 | 57 | 180,451.64 | 56 | 0.847 | ≤ 10⁻³⁰⁰ |
+| G2 spellings · SuperBPE B Unicode + regional | 3,806 | 3 | 1,644.80 | 2 | 0.216 | ≤ 10⁻³⁰⁰ |
 
-Friedman tests compare all conditions on each document, using average ranks for ties. Kendall W measures agreement in those rankings. CR reverses the FR ranks because a document’s characters and words are fixed. Both metrics give the same omnibus result. The spelling test compares three versions within each tokenizer. We adjust over both metrics per corpus and over all 112 spelling tests separately.
+Friedman tests compare all conditions on each document, using average ranks for ties. Kendall W measures agreement in those rankings. CR reverses the FR ranks because a document’s characters and words are fixed. Both metrics give the same omnibus result. The spelling test compares three versions within each tokenizer. We adjust over both metrics per corpus and over all 114 spelling tests separately.
 
 For each pair we compute **two-sided Wilcoxon signed-rank tests** on document-level rate differences. We round to 12 decimals, drop zeros and average tied absolute ranks. Up to 50 nonzero differences we enumerate the conditional sign distribution by dynamic programming. Larger samples use the tie-adjusted normal approximation without continuity correction. All ties get p = 1 and no effect estimate. Rank-biserial r is the positive minus negative rank sum divided by their sum.
 
-Bonferroni correction includes both metrics and every pair in each family. There are 4,422 public, 3,080 G2 and 336 spelling comparisons. The spelling family includes all three contrasts for every tokenizer. Tests give each document one vote, regardless of length or domain. They assess rank differences under the paired assumptions, including independent documents and symmetry for signed ranks. Related documents or duplicate sources can make uncertainty look too small.
+Bonferroni correction includes both metrics and every pair in each family. There are 4,556 public, 3,192 G2 and 342 spelling comparisons. The spelling family includes all three contrasts for every tokenizer. Tests give each document one vote, regardless of length or domain. They assess rank differences under the paired assumptions, including independent documents and symmetry for signed ranks. Related documents or duplicate sources can make uncertainty look too small.
 
-For example, SuperBPE B Unicode shortened 204 documents and lengthened none relative to the 96k SuperBPE B tokenizer. Its FR effect is −1 among changed documents (adjusted p = 9.77e-32). Yet 3,602 documents tied, the median change was zero and pooled tokens fell just **0.0673%**. The **64.82%** reduction refers to the relative change in mean byte fallback.
+On G2, SuperBPE B Unicode + regional shortened 815 documents relative to SuperBPE B Unicode. Its FR effect is -1 among changed documents (adjusted p = 1.58e-131). On 2,991 documents the lengths tied. The median change was zero and pooled tokens fell **0.1394%**. Mean byte fallback fell **46.50%** relative to SuperBPE B Unicode.
 
 [See all candidates and both spelling changes](comparisons.md) · [Translation CR and FR](../parallel/README.md#flores-200-compression-and-fertility)
 
@@ -61,7 +64,7 @@ We re-encoded the exact 256 clean evaluation windows from Wikipedia, books, law 
 
 Within each combination of training mix and splitting rule, we enumerate all permutations of the mean scores and report the fraction with an absolute correlation at least as large as observed. The main test has four blocks of four. The SuperBPE subset has four blocks of three. The five coverage configurations form one small block and share fits with the main run. These exploratory p-values assume exchangeability within blocks. The subset and coverage checks are dependent sensitivity analyses.
 
-Each run lasted only 256 updates on 4,096 windows. More compression also means fewer prediction targets. The results cannot establish a causal effect or predict a fully trained model’s ranking. For the [coverage runs](../coverage/README.md#what-did-the-models-learn), SuperBPE B and SuperBPE B Reuse tie on length and the ordering of their losses switches between seeds.
+Each run lasted only 256 updates on 4,096 windows. More compression also means fewer prediction targets. The results cannot establish a causal effect or predict a fully trained model’s ranking. For the [coverage runs](../coverage/README.md#what-did-the-models-learn), SuperBPE B and SuperBPE B Reuse tie on length and the ordering of their losses switches between seeds. Those runs include SuperBPE B Unicode (the v1.3.0 default). They predate the regional extension.
 
 | Tokenizer | Eval tokens | CR ↑ | FR ↓ | Mean BPB ↓ |
 | --- | ---: | ---: | ---: | ---: |
@@ -123,13 +126,14 @@ Documents must fit the largest prompt plus its target. Within each domain, sort 
 
 ![Prompt savings for each of the 72 documents at four lengths](../figures/prompt-savings.svg)
 
-Re-encoding the longest prompt texts with SuperBPE B Unicode took **15.07% fewer tokens** than re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width.
+Re-encoding the longest prompt texts with SuperBPE B Unicode + regional took **15.13% fewer tokens** than re-encoding them with the released BPE. These are counts only. We decoded each prompt and checked that every tokenizer recovered the text. A prompt cut out of a longer token stream can segment differently when encoded alone, so even the released BPE totals can differ slightly from 72 times the nominal width.
 
 | Tokenizer | 256 prompt | 1,024 prompt | 2,048 prompt | 3,968 prompt | Saved at 3,968 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 70% Romanian · digits + hyphens | 15,631 | 62,428 | 125,153 | 241,264 | +15.55% |
 | SuperBPE A · 65% Romanian · digits + hyphens | 15,608 | 62,451 | 125,260 | 241,489 | +15.47% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 15,657 | 62,597 | 125,526 | 242,114 | +15.25% |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 15,652 | 62,685 | 125,676 | 242,465 | +15.13% |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 15,671 | 62,751 | 125,805 | 242,649 | +15.07% |
 | SuperBPE B · 65% Romanian · digits + hyphens | 15,682 | 62,790 | 125,897 | 242,749 | +15.03% |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 15,682 | 62,790 | 125,897 | 242,749 | +15.03% |
@@ -144,9 +148,9 @@ Re-encoding the longest prompt texts with SuperBPE B Unicode took **15.07% fewer
 | BPE 96k · 65% Romanian · digits + hyphens | 17,731 | 71,134 | 142,521 | 276,307 | +3.29% |
 | BPE 96k (released) · 70% Romanian · standard | 18,429 | 73,725 | 147,453 | 285,693 | +0.00% |
 
-### The same prompts across 28 tokenizers
+### The same prompts across 29 tokenizers
 
-The table above compares each row with released RAI BPE 96k. The chart below instead shows how much SuperBPE B Unicode saves against each row at the longest setting. Salamandra 2B dropped a leading space on some prompts. The [full results](../leaderboards/context.md#four-views-of-each-document) also report averages on prompts that every tokenizer decoded exactly.
+The table above compares each row with released RAI BPE 96k. The chart below instead shows how much SuperBPE B Unicode + regional saves against each row at the longest setting. Salamandra 2B dropped a leading space on some prompts. The [full results](../leaderboards/context.md#four-views-of-each-document) also report averages on prompts that every tokenizer decoded exactly.
 
 ![Mean prompt lengths and paired intervals for savings at 3,968 tokens](../leaderboards/context.svg)
 

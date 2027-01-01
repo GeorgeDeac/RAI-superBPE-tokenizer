@@ -18,7 +18,7 @@ CATALOG = {
         Study(
             "Romanian documents",
             "reports/comparison.md",
-            "58 tokenizers on 3,126 Wikipedia, book and legal documents. Fertility, bytes per ID, "
+            "59 tokenizers on 3,126 Wikipedia, book and legal documents. Fertility, bytes per ID, "
             "spacing, vocabulary use, ordered IDs and round trips.",
             "`external`",
         ),
@@ -31,7 +31,7 @@ CATALOG = {
         Study(
             "Short probes",
             "reports/leaderboards/README.md",
-            "67 tokenizers on [rewrites](../reports/leaderboards/rewrites.md), "
+            "68 tokenizers on [rewrites](../reports/leaderboards/rewrites.md), "
             "[RAI108](../reports/leaderboards/rai108.md), [000–999](../reports/leaderboards/numbers.md) "
             "and [40 technical sentences](../reports/leaderboards/technical.md).",
             "`parallel`, `external`",
@@ -61,34 +61,35 @@ CATALOG = {
         Study(
             "Coverage profiles",
             "reports/coverage/README.md",
-            "Refit SuperBPE B Reuse and SuperBPE B Unicode. Check byte recovery, old IDs and portable "
-            "versus native encoding on 200,000 stress cases per profile.",
+            "Refit SuperBPE B Reuse and SuperBPE B Unicode. Include SuperBPE B Unicode + regional in "
+            "byte recovery, old ID and portable versus native checks on 200,000 stress cases per profile.",
             "`sample`, native build",
         ),
         Study(
             "Shared G2 bake-off",
             "reports/g2-bakeoff/README.md",
-            "54 registered tokenizers plus two profiles on 3,806 documents. Audit spelling, whitespace, "
-            "unknown IDs and partial UTF-8 tokens. Three local controls stay outside the ranking.",
+            "Rank 57 tokenizers on 3,806 documents, including 54 registered entries and three local profiles. "
+            "Audit spelling, whitespace, unknown IDs and partial UTF-8. Three other controls stay outside the ranking.",
             "`g2_harness`, `external`",
         ),
         Study(
             "G2 coverage audit",
             "reports/coverage/g2.md",
-            "Four encoders, five domains and four spelling variants. Count split characters and verify "
+            "Five encoders, five domains and four spelling variants. Count split characters and verify "
             "document order against the shared run.",
             "`g2_harness`",
         ),
         Study(
             "G2 registry migration",
             "reports/g2-bakeoff/README.md#registered-replay",
-            "Compare all 56 registered entries with the earlier results across six spelling and case forms.",
+            "Compare the 56 entries registered in PR #6 across six spelling and case forms. "
+            "SuperBPE B Unicode + regional remains a local addition.",
             "Manual [PR #6](https://github.com/Romanian-AI-Initiative/tokenizer-bakeoff/pull/6) checkout",
         ),
         Study(
             "Coverage beyond Romanian",
             "reports/coverage/domains.md",
-            "Four tokenizers across 204 FLORES language and script subsets, four holdouts, numeric, literal, "
+            "Five tokenizers across 204 FLORES language and script subsets, four holdouts, numeric, literal, "
             "emoji and mixed stress inputs.",
             "`parallel`, `heldout`",
         ),
@@ -97,7 +98,7 @@ CATALOG = {
         Study(
             "Romanian G2 probes",
             "reports/linguistic/g2.md",
-            "58 tokenizers on clitics, inflections, spelling and minimal pairs in the small linguistic set.",
+            "59 tokenizers on clitics, inflections, spelling and minimal pairs in the small linguistic set.",
             "`external`",
         ),
         Study(
@@ -139,7 +140,7 @@ CATALOG = {
         Study(
             "Romanian pairs",
             "reports/romanian-pairs/README.md",
-            "631 synthetic pairs and a separate 26-pair pilot. Compare 23 tokenizers, four literal runs "
+            "631 synthetic pairs and a separate 26-pair pilot. Compare 24 tokenizers, five literal runs "
             "and UTF-8 bytes. Includes [review and export tests](../data/romanian_pairs/README.md).",
             "Joined pairs, `external`",
         ),
@@ -154,14 +155,14 @@ CATALOG = {
             "Merge survival",
             "reports/sensitivity/merges.md",
             "Track individual merges, changed words, aligned boundaries and prefix invalidation for "
-            "14 SuperBPE configurations.",
+            "15 SuperBPE configurations.",
             "Bundled",
         ),
         Study(
             "Controlled noise",
             "reports/sensitivity/noise.md",
-            "Five edit types at five doses on 288 passages. Compare the five-model study with the "
-            "[28-tokenizer ranking](../reports/leaderboards/noise.md).",
+            "Five edit types at five doses on 288 passages. Compare the six-model study with the "
+            "[29-tokenizer ranking](../reports/leaderboards/noise.md).",
             "`parallel`, `external`",
         ),
         Study(
@@ -181,7 +182,7 @@ CATALOG = {
         Study(
             "Romanian–English pairs",
             "reports/parallel/README.md",
-            "67 configurations on 2,009 FLORES-200 and 1,999 WMT16 translation pairs. Resample whole articles.",
+            "68 configurations on 2,009 FLORES-200 and 1,999 WMT16 translation pairs. Resample whole articles.",
             "`parallel`, `external`",
         ),
         Study(
@@ -193,7 +194,7 @@ CATALOG = {
         Study(
             "Document spacing",
             "reports/parallel/README.md#repeated-spaces-in-romanian-documents",
-            "Score original and collapsed Romanian layout across all 67 configurations.",
+            "Score original and collapsed Romanian layout across all 68 configurations.",
             "`parallel`, `external`",
         ),
     ),
@@ -208,7 +209,7 @@ CATALOG = {
         Study(
             "FLORES+ bake-off",
             "reports/flores-plus/README.md",
-            "Frozen 55 and extended 57 tokenizers on 1,012 Romanian–English devtest pairs in 281 articles. "
+            "Replay 55 original rows and compare 58 tokenizers on 1,012 Romanian–English devtest pairs in 281 articles. "
             "Compare fertility, compression and translation overhead.",
             "`parallel`, `flores_harness`, `flores_plus`",
         ),
@@ -217,7 +218,7 @@ CATALOG = {
         Study(
             "Mixed domains and FLORES-200",
             "reports/leaderboards/domains.md",
-            "28 tokenizers on 2,250 held-out documents and 15 on 409,836 sentences across 204 "
+            "29 tokenizers on 2,250 held-out documents and 16 on 409,836 sentences across 204 "
             "language and script subsets. Compare token counts and partial UTF-8.",
             "`parallel`, `external`, `heldout`",
         ),
@@ -233,7 +234,7 @@ CATALOG = {
         Study(
             "Prompt lengths and cache reuse",
             "reports/leaderboards/context.md",
-            "28 tokenizers on 72 documents at four lengths, 2,500 appends, 900 branches and 450 rewrites. "
+            "29 tokenizers on 72 documents at four lengths, 2,500 appends, 900 branches and 450 rewrites. "
             "Measure rollback and IDs to process after reuse.",
             "`parallel`, `external`",
         ),
@@ -249,20 +250,20 @@ CATALOG = {
         Study(
             "Native CPU optimization",
             "docs/encoding-optimization.md",
-            "Interleaved Cython and Rust encoding trials, all-ID parity and a fresh 58-tokenizer comparison.",
+            "Interleaved Cython and Rust encoding trials, all-ID parity and the original 58-tokenizer comparison.",
             "Manual native builds, `external` for the leaderboard",
         ),
         Study(
             "CPU throughput",
             "reports/leaderboards/throughput.md",
-            "Encode and decode the same 90 documents with 58 tokenizers. Check token totals before "
+            "Encode and decode the same 90 documents with 59 tokenizers. Check token totals before "
             "reporting median speed.",
             "`external`",
         ),
         Study(
             "Exact appends and batch timing",
             "docs/benchmarks.md#cpu-and-streaming",
-            "Time the original 16 configurations and three coverage profiles. Compare portable, native, "
+            "Time the original 16 configurations and four SuperBPE B profiles. Compare portable, native, "
             "normalized and offset paths, full re-encoding and stream reuse.",
             "`heldout`, native build",
         ),
@@ -270,7 +271,7 @@ CATALOG = {
             "Fast adapter speed",
             "reports/native-fast/README.md",
             "Compare ID-only, aligned and decoding paths for the original 12 fits and "
-            "[two coverage profiles](../reports/coverage/fast-speed.json).",
+            "[two coverage profiles](../reports/coverage/fast-speed.json). The replay also times SuperBPE B Unicode + regional.",
             "Transformers",
         ),
     ),
@@ -278,7 +279,7 @@ CATALOG = {
         Study(
             "Transformers and ecosystem",
             "docs/transformers.md",
-            "All 14 fits through Python, registered fast and standalone fast exports. Tests include chat, "
+            "All 15 fits through Python, registered fast and standalone fast exports. Tests include chat, "
             "alignment, Datasets, Trainer, generation, cache, ONNX and optional tensor libraries.",
             "Transformers",
         ),
@@ -321,8 +322,8 @@ CATALOG = {
         Study(
             "Matched training from scratch",
             "docs/scratch.md",
-            "Check six runs from identical initial weights within seed, including per-window bits per byte "
-            "and short-answer results. Fresh training runs in the GPU suite.",
+            "Compare four tokenizers at 98,304 rows across two seeds. The eight runs start from identical weights "
+            "within each seed. Check per-window bits per byte and short answers. The GPU suite repeats training.",
             "Saved counts for checks. Training needs `train`, `heldout`, `rai150m`, joined pairs and CUDA.",
         ),
         Study(
@@ -365,7 +366,7 @@ CATALOG = {
             "Archive",
         ),
         Study(
-            "SuperBPE+ X",
+            "SuperBPE+ experimental variants",
             "docs/benchmarks.md#experimental-branch",
             "Compare structured token fields, occupied context positions and decoder timings for "
             "four experimental variants.",
@@ -383,8 +384,16 @@ CATALOG = {
             "CUDA and word-rate projections",
             "docs/benchmarks.md#cuda-and-projections",
             "Train and decode at 150M, 500M and 1B with three seeds. Convert token rates using measured "
-            "fertility for the original matrix and coverage profiles.",
+            "fertility for the original matrix and four SuperBPE B profiles. The "
+            "[selection trials](../reports/default/cuda.json) support offline checkpoint comparisons.",
             "BF16 CUDA",
+        ),
+        Study(
+            "Regional decoder proxy",
+            "reports/default/proxy.json",
+            "Six runs with seeds 42 and 73. Compare SuperBPE B Unicode + regional with random and composed "
+            "embeddings against the released BPE 96k. The original matrix and coverage replays keep their own rosters.",
+            "`train`, `heldout`",
         ),
         Study(
             "Proxy training and repeatability",
@@ -424,7 +433,7 @@ CATALOG = {
         Study(
             "Hub release staging",
             "docs/native-fast.md#build-and-verify-the-python-distributions",
-            "Stage the catalog, 14 bundles, model card and PNG assets locally. No upload.",
+            "Stage the catalog, 15 bundles, model card and PNG assets locally. No upload.",
             "Optional `hub_catalog`",
         ),
     ),
@@ -470,6 +479,8 @@ INPUTS = {
     "heldout": "Directory with [locked](../reports/experiment/input_hashes.json) `web.jsonl`, `en.jsonl`, "
     "`code.jsonl` and `maths.jsonl`.",
     "train": "Independent Romanian proxy training file, `ro.jsonl`.",
+    "cuda": "Optional [nine-trial timing archive](../reports/default/cuda.json) for `rai-bench run` projections. "
+    "The GPU study replay takes fresh timings.",
     "sample": "The 65% Romanian tokenizer mixture, `sample.jsonl` in training order.",
     "lab_wiki": "The full RAI Lab cleaned Wikipedia file, `clean.jsonl`.",
     "parts": "Optional [training partitions](training-data.md#verify-the-counts) for the source trace.",
@@ -506,7 +517,7 @@ def markdown() -> str:
         "",
         (
             "- **Check** verifies saved evidence offline and runs focused tests. Public and linguistic checks "
-            "re-encode five packaged configurations. Some sensitivity checks also re-encode bundled inputs."
+            "re-encode six packaged configurations. Some sensitivity checks also re-encode bundled inputs."
         ),
         (
             "- **Measure** runs the original comparison drivers. It checks matching counts where supported and "
@@ -540,7 +551,7 @@ def markdown() -> str:
             (
                 "Modes apply to the suite as a whole. A render job covers only the reports with a saved-data driver. "
                 "For example, the sensitivity render rebuilds paired statistics and the wider noise ranking. "
-                "Its merge and five-model noise drivers always re-encode text."
+                "Its merge and six-model noise drivers always re-encode text."
             ),
             "",
             "| Suite | Modes | Test modules |",

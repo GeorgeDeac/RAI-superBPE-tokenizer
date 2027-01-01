@@ -4,9 +4,9 @@ from xml.etree import ElementTree
 
 import pytest
 
-from benchmarks.common import ROOT, read
+from benchmarks.common import ROOT, read, sha
 from benchmarks.training_data import CONTEXT, DATASETS, chart, section, table_rows, totals, validate
-from rai_superbpe import B96, MODELS
+from rai_superbpe import B96, MODELS, REGIONAL, UNICODE
 from rai_superbpe.names import COVERAGE
 from training.trace_sources import key, summarize
 
@@ -25,16 +25,15 @@ def test_training_trace_matches_artifacts_and_reports():
             assert "| " + " | ".join(row) + " |" in block
         assert record["framed_sha256"] in (ROOT / "docs/training.md").read_text(encoding="utf-8")
     for recipe in ("quota", "ro70"):
-        manifests = list(MODELS.glob(f"{recipe}-*/manifest.json"))
-        fits = [p for p in manifests if "coverage" not in read(p)]
-        assert len(fits) == 6
-        assert {p.parent.name for p in manifests if p not in fits} == {
-            name for name in COVERAGE if name.startswith(recipe + "-")
+        manifests = {p.parent.name: read(p) for p in MODELS.glob(f"{recipe}-*/manifest.json")}
+        extensions = {name for name, m in manifests.items() if "coverage" in m or "regional" in m}
+        assert len(manifests) - len(extensions) == 6
+        assert extensions == {
+            name for name in (*COVERAGE, REGIONAL) if name.startswith(recipe + "-")
         }
-        for path in manifests:
-            manifest = read(path)
+        for manifest in manifests.values():
             if "coverage" in manifest:
-                parent = read(MODELS / B96 / "manifest.json")
+                parent = manifests[B96]
                 for field in ("train_sha256", "stage1_sha256", "rules_sha256"):
                     assert manifest[field] == parent[field]
             assert manifest["documents"] == expected[recipe][0]
@@ -43,6 +42,29 @@ def test_training_trace_matches_artifacts_and_reports():
     assert data["proxy"]["distinct_parents"] == 4096
     assert {k: m["shared_proxy_parents"] for k, m in data["mixes"].items()} == {
         "quota": 2300, "ro70": 4096, "ro48": 4096}
+
+
+def test_regional_training_trace():
+    source = MODELS / UNICODE / "manifest.json"
+    parent = read(source)
+    manifest = read(MODELS / REGIONAL / "manifest.json")
+    for field in ("train_sha256", "stage1_sha256", "sample_sha256", "documents"):
+        assert manifest[field] == parent[field]
+    upgrade, regional = manifest["unicode_upgrade"], manifest["regional"]
+    assert upgrade["source_manifest_sha256"] == sha(source)
+    assert upgrade["source_rules_sha256"] == parent["rules_sha256"]
+    assert upgrade["source_coverage"] == parent["coverage"]
+    assert parent["vocab"] + upgrade["extra"] == regional["source_vocab"] == 97_792
+    assert regional["source_vocab"] + regional["extra"] == manifest["vocab"] == 98_304
+
+    vocab = ROOT / "reports/regional/vocab.json"
+    assert regional["vocab_sha256"] == sha(vocab)
+    assert regional["arm"] == "mixed"
+    rows = read(vocab)["training"][regional["arm"]]
+    assert set(rows) == {"ro", "de", "hu", "uk", "bg", "sr"}
+    assert tuple(sum(row[key] for row in rows.values()) for key in ("articles", "characters", "bytes")) == (
+        325, 2_281_407, 2_999_999
+    )
 
 
 def test_chart_displays_observed_shares():

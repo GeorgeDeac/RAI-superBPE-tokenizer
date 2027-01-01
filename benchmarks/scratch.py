@@ -1,4 +1,4 @@
-"""Rebuild paired scratch-training scores from the six runs or a redacted archive."""
+"""Rebuild paired scratch-training scores from eight runs or a redacted archive."""
 from __future__ import annotations
 
 import argparse
@@ -11,8 +11,8 @@ from pathlib import Path
 import re
 from statistics import mean
 
-from rai_superbpe import DEFAULT, MODELS, load, load_path, normalize
-from rai_superbpe.names import RELEASE
+from rai_superbpe import MODELS, load, load_path, normalize
+from rai_superbpe.names import REGIONAL, RELEASE, UNICODE
 from . import g4, proxy
 from .common import EXPERIMENT, PUBLIC, ROOT, domains, read, sha, texts, write
 from .g4_report import GROUPS, qa_stats
@@ -20,12 +20,23 @@ from .parallel import read_counts, save
 from .rai_context import CHECKSUMS, REVISION
 
 REPORT = ROOT / "reports/scratch"
-ARMS = ("rai", "unicode", "balanced")
+CAPACITY = 98304
+DECODER_PARAMETERS = 141_586_432  # Excludes the tied input/output table.
+ACTIVE_ROWS = {"rai": 96000, "unicode": 96512, "balanced": 96512, "regional": CAPACITY}
+PACKAGED = {"rai": RELEASE, "unicode": UNICODE, "regional": REGIONAL}
+ARMS = tuple(ACTIVE_ROWS)
+V13_ARMS = ("rai", "unicode", "balanced")
 SEEDS = (42, 73)
 DOMAINS = (*PUBLIC, "web")
-RUNS = tuple(f"{arm}-{seed}" for arm in ARMS for seed in SEEDS)
 PROMPT_HASH = "2b5c71bd8b616057f05be1fc09004cc66b372f302c040cb3b70b5438c6ca7ca2"
 BALANCED_MANIFEST = "ae2c1a4bde23afc94df0c66d690ee8958ea4ef34b7c525c604ac92a121b4cc7c"
+
+
+def run_keys(arms):
+    return tuple(f"{arm}-{seed}" for arm in arms for seed in SEEDS)
+
+
+RUNS = run_keys(ARMS)
 
 
 def archive(source):
@@ -62,11 +73,19 @@ def verify_inputs(data, train, extra, candidate):
         if arm == "rai":
             tok = load(RELEASE, normalization="literal")
         else:
-            folder = candidate if arm == "balanced" else MODELS / DEFAULT
+            folder = candidate if arm == "balanced" else MODELS / PACKAGED[arm]
             tok = load_path(folder, normalization="literal", backend="portable")
             if sha(folder / "manifest.json") != data[f"{arm}-{SEEDS[0]}"]["tokenizer_sha256"]:
                 raise ValueError(f"{arm} manifest changed")
-        lengths = {k: list(map(len, g4.encode(tok, rows))) for k, rows in samples.items()}
+        encoded = {k: g4.encode(tok, rows) for k, rows in samples.items()}
+        if arm == "regional":
+            # One appended ID can replace more than two tokens.
+            rows = encoded["train"]
+            cutoff = ACTIVE_ROWS["unicode"]
+            uses = Counter(t for row in rows for t in row if t >= cutoff)
+            print("SuperBPE B Unicode + regional training", len(uses), "distinct appended IDs,",
+                  uses.total(), "uses in", sum(max(row) >= cutoff for row in rows), "windows")
+        lengths = {k: list(map(len, rows)) for k, rows in encoded.items()}
         prompt_sizes = [len(row) + 1 for row in g4.encode(tok, prompts)]
         for seed in SEEDS:
             run = data[f"{arm}-{seed}"]
@@ -124,28 +143,31 @@ def scores(metrics, inputs, plain):
     return pooled
 
 
-def summarize(data):
-    if set(data) != set(RUNS):
-        raise ValueError("Expected three arms at two matched seeds")
-    protocol = data[RUNS[0]]["protocol"]
+def summarize(data, *, historical=False):
+    arms = V13_ARMS if historical else ARMS
+    capacity = 96512 if historical else CAPACITY
+    keys = run_keys(arms)
+    if set(data) != set(keys):
+        raise ValueError(f"Expected {len(arms)} arms at two matched seeds")
+    protocol = data[keys[0]]["protocol"]
     inputs = read(EXPERIMENT / "proxy.json")["inputs"]
     training = dict(optimizer="AdamW fused", peak_lr=4e-4, warmup=16, decay=64, betas=[.9, .95],
                     weight_decay=.1, clip=1., precision="FP32 master, BF16 autocast, BF16 G4")
     if (protocol["inputs"] != inputs or protocol["windows"] != asdict(proxy.Protocol())
             or any(protocol[k] != v for k, v in training.items())
             or protocol["config_sha256"] != CHECKSUMS["config.json"] or protocol["revision"] != REVISION
-            or protocol["capacity"] != 96512 or protocol["g4_sha256"] != g4.QUESTION_HASH
+            or protocol["capacity"] != capacity or protocol["g4_sha256"] != g4.QUESTION_HASH
             or protocol["g4_limit"] != g4.LIMIT or protocol["prompts_sha256"] != PROMPT_HASH):
         raise ValueError("Unexpected protocol or source inputs")
     initial, trained, tokenizers = {}, set(), {}
     runs, windows, plain, token_counts = {}, {}, {}, {}
     order, answers = None, None
-    for key in RUNS:
+    for key in keys:
         run = data[key]
         arm, seed = run["arm"], run["seed"]
         if (key != f"{arm}-{seed}" or run["protocol"] != protocol
-                or run["active_rows"] != (96000 if arm == "rai" else 96512)
-                or run["parameters"] != 240414720 or not all(
+                or run["active_rows"] != ACTIVE_ROWS[arm]
+                or run["parameters"] != DECODER_PARAMETERS + capacity * 1024 or not all(
                     re.fullmatch("[0-9a-f]{64}", run[k]) for k in ("initial_sha256", "trained_sha256", "tokenizer_sha256")
                 )):
             raise ValueError("Run identity, architecture or protocol changed")
@@ -180,28 +202,29 @@ def summarize(data):
                          seconds=run["train_seconds"], peak_train_bytes=run["peak_train_bytes"],
                          qa=dict(**qa_stats(run["answers"]),
                                  distinct_outputs=len({r["output_sha256"] for r in run["answers"]})))
-    if (len(set(initial.values())) != len(SEEDS) or len(trained) != len(RUNS)
-            or trained.intersection(initial.values()) or len(set(tokenizers.values())) != len(ARMS)
+    if (len(set(initial.values())) != len(SEEDS) or len(trained) != len(keys)
+            or trained.intersection(initial.values()) or len(set(tokenizers.values())) != len(arms)
             or tokenizers["rai"] != CHECKSUMS["tokenizer.json"]
-            or tokenizers["unicode"] != sha(MODELS / DEFAULT / "manifest.json")
+            or tokenizers["unicode"] != sha(MODELS / UNICODE / "manifest.json")
+            or (not historical and tokenizers["regional"] != sha(MODELS / REGIONAL / "manifest.json"))
             or tokenizers["balanced"] != BALANCED_MANIFEST):
         raise ValueError("Unverified tokenizer or parameter fingerprints")
     models = {}
-    for arm in ARMS:
+    for arm in arms:
         trials = [runs[f"{arm}-{seed}"] for seed in SEEDS]
         models[arm] = dict(mean_bpb=mean(r["bpb"] for r in trials), mean_plain=mean(r["plain"] for r in trials),
                            mean_domains={d: mean(r["domains"][d] for r in trials) for d in DOMAINS},
                            tokenizer_sha256=tokenizers[arm])
-        for reference in ARMS[:ARMS.index(arm)]:
+        for reference in arms[:arms.index(arm)]:
             models[arm]["vs_" + reference] = dict(
                 original=proxy.paired_delta(windows[arm], windows[reference]),
                 plain=proxy.paired_delta(plain[arm], plain[reference]))
-    return dict(protocol=protocol, parameters=data[RUNS[0]]["parameters"], runs=runs, models=models)
+    return dict(protocol=protocol, parameters=data[keys[0]]["parameters"], runs=runs, models=models)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, help="Regrade and redact six raw runs")
+    parser.add_argument("--source", type=Path, help="Regrade and redact eight raw runs")
     parser.add_argument("--out", type=Path, default=REPORT)
     parser.add_argument("--train", type=Path, help="Also retokenize the original training and evaluation inputs")
     parser.add_argument("--extra-domains", type=Path, help="Historical web.jsonl directory, used with --train")
@@ -219,6 +242,11 @@ def main(argv=None):
     if args.check:
         if stats != read(summary) or (args.source and data != read_counts(path)):
             raise ValueError("Scratch results differ from the archive")
+        if args.out.resolve() == REPORT:
+            previous = REPORT / "v1.3"
+            prior = summarize(read_counts(previous / "scores.json.gz"), historical=True)
+            if prior != read(previous / "summary.json"):
+                raise ValueError("Historical scratch results differ from the v1.3 archive")
     else:
         if args.source:
             save(path, data)

@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+from rai_superbpe.names import B96, COVERAGE, REGIONAL, RELEASE
+
 Job = tuple[str, list[str]]
 
 # pytest selectors are relative to tests/test_*.py. Split cross-suite modules
@@ -13,7 +15,7 @@ TESTS = {
         "compare_features",
         "train",
         "train_mix",
-        "runner_romanian::test_compression_replays_67_matched_rows_and_the_58_integrity_checks",
+        "runner_romanian::test_compression_replays_matched_rows_and_integrity_checks",
         "runner_romanian::test_small_checkpoint_does_not_depend_on_registered_ids",
         "runner_romanian::test_smoke_flags_unexpected_content_loss",
     ),
@@ -93,13 +95,16 @@ TESTS = {
     "gpu": (
         "benchmarks::test_projection_protocol",
         "runner_systems::test_archived_cuda_counts_only_the_candidate",
+        "runner_systems::test_full_gpu_projections_match_only_the_selected_trials",
         "runner_systems::test_cuda_requires_hardware_or_suitable_trials",
     ),
     "reports": ("names", "training_data", "hub_release", "runner", "runner_catalog"),
     "tests": (),
 }
 SUITES = tuple(TESTS)
-PROFILES = ("quota-both-B", "quota-both-B-reuse", "quota-both-B-unicode")
+# The original proxy replay and coverage reports have a fixed roster.
+PROFILES = (B96, *COVERAGE)
+CURRENT_PROFILES = (*PROFILES, REGIONAL)
 
 
 def _job(name: str, driver: str, *args: str | Path) -> Job:
@@ -110,7 +115,7 @@ def _job(name: str, driver: str, *args: str | Path) -> Job:
 
 def checks(out: Path) -> dict[str, list[Job]]:
     # These three drivers still write the selected results with --check.
-    sample = ("--models", "quota-both-A", *PROFILES, "ro70-baseline")
+    sample = ("--models", "quota-both-A", *CURRENT_PROFILES, RELEASE)
     groups = {
         "compression": [
             _job("public", "public", "--check", *sample, "--output", out / "public.json"),
@@ -189,7 +194,7 @@ def renders(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, list[Jo
 
 def _g2(out: Path, external: Path) -> list[Job]:
     # The pinned bakeoff checkout supplies both its registry and its corpus.
-    # Its original 54 entries and two additional profiles use separate runs.
+    # Its original 54 entries and three additional profiles use separate runs.
     folder = out / "g2"
     return [
         # Windows spawn must serialize a large corpus to each subprocess.
@@ -428,6 +433,8 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
                 "--out",
                 out / "coverage",
             ),
+            _job("default-cpu", "runtime", "cpu", "streaming", "--models", *CURRENT_PROFILES,
+                 *extra, "--out", out / "default"),
             _job("fast-adapter", "fast_adapter", "--repeats", "5", "--output", out / "fast-speed.json"),
         ],
         "integration": _integration(out / "native-json", (*history, "--parallel-dir", parallel)),
@@ -448,6 +455,8 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
                 "--out",
                 gpu / "coverage",
             ),
+            _job("default-projection", "runtime", "project", "--models", *CURRENT_PROFILES,
+                 "--cuda-json", gpu / "cuda.json", "--out", gpu / "default"),
             _job("proxy-matrix", "proxy", *training, "--matrix", "--out", matrix),
             _job(
                 "proxy-coverage",
@@ -455,7 +464,7 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
                 *training,
                 "--models",
                 *PROFILES,
-                "ro70-baseline",
+                RELEASE,
                 "quota-both",
                 "--compose",
                 "--out",
@@ -480,6 +489,8 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
                 "--output",
                 gpu / "coverage",
             ),
+            _job("proxy-regional", "proxy", *training, "--models", RELEASE, REGIONAL, "--compose",
+                 "--out", gpu / "regional-proxy"),
             _job("rai-context", "rai_context", "--checkpoint", model, "--output", gpu / "rai-context.json"),
             prepare("transfer-inputs", gpu / "proxy"),
             _job(

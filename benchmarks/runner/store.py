@@ -12,10 +12,13 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from benchmarks.common import ROOT, read, sha
-from rai_superbpe import DEFAULT, MODELS, available, load, load_path
+from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE, available, load, load_path
 from rai_superbpe.runtime import _data_folder
 
-BUNDLED = {**{name: name for name in available()}, "superBPE-unicode": DEFAULT}
+# Aliases are persistent experiment names. The selection study uses the 96,512-ID control.
+ALIASES = {"superBPE-unicode": UNICODE, "superBPE-regional": REGIONAL}
+DEFAULT_ALIAS = next(alias for alias, model in ALIASES.items() if model == DEFAULT)
+BUNDLED = {**{name: name for name in available()}, **ALIASES}
 
 
 def locations(root=ROOT):
@@ -158,13 +161,15 @@ def resolve(home, name, remember=False):
     return Path(read(record)["path"])
 
 
-def checkpoint(path):
+def checkpoint_files(path):
     data = _data_folder(path)
     if (data / "stage1.json").exists():
-        files = [path / "manifest.json", data / "stage1.json", data / "rules.tsv"]
-    else:
-        files = [path / "tokenizer.json"]
-    return digest({p.name: sha(p) for p in files})
+        return [path / "manifest.json", data / "stage1.json", data / "rules.tsv"]
+    return [path / "tokenizer.json"]
+
+
+def checkpoint(path):
+    return digest({p.name: sha(p) for p in checkpoint_files(path)})
 
 
 def tokenizer(name, path):

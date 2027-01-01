@@ -1,6 +1,6 @@
 """Render the clean-anchored growth and UTF-8 fragmentation leaderboards."""
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import DEFAULT, UNICODE
 from rai_superbpe.names import RELEASE
 
 from . import sensitivity_noise as study
@@ -24,7 +24,7 @@ def curves(models):
     chart = Chart(608, title, subtitle)
     chart.label(26, 42, title, 28, INK, 700)
     chart.label(26, 74, subtitle, 17, MUTED)
-    colors = {"deepseek": PURPLE, "neurograf-80k": BLUE, RELEASE: GOLD, DEFAULT: PINE}
+    colors = {"deepseek": PURPLE, "neurograf-80k": BLUE, RELEASE: GOLD, UNICODE: INK, DEFAULT: PINE}
     ticks = {
         "legacy": (-5, 0, 5, 10, 15),
         "strip": (-10, -5, 0, 5),
@@ -56,7 +56,7 @@ def curves(models):
             if key in colors:
                 for x, y in series[1:]:
                     dot(chart, x, y, colors[key], r=3.2)
-    chart.label(723, 370, "28 tokenizers", 18, INK, 650)
+    chart.label(723, 370, f"{len(models)} tokenizers", 18, INK, 650)
     for i, (key, color) in enumerate([*reversed(colors.items()), (None, "#b2c2ce")]):
         y = 405 + 32 * i
         line(chart, 724, y, 754, y, color, 3)
@@ -116,7 +116,9 @@ def figure(models, fallback=False):
         row = models[key]
         if i % 2 == 0:
             chart.box(12, y - 21, 1016, 32, "#ffffff")
-        chart.label(24, y, display(key, row), 14, PINE if key == DEFAULT else INK, 650 if key == DEFAULT else 500)
+        chart.label(
+            24, y, display(key, row, compact=True), 14, PINE if key == DEFAULT else INK, 650 if key == DEFAULT else 500
+        )
         if fallback:
             chart.label(459, y, f"{row['cases'][0]['fallback_pct']:.2f}", 14, MUTED, 600, "middle")
             for g, family in enumerate(("latin", "emoji")):
@@ -167,9 +169,9 @@ def rank(values, key):
     return 1 + sum(value < values[key] for value in values.values())
 
 
-def display(key, row):
+def display(key, row, *, compact=False):
     flag = any(c["failures"] or c["unk"] for c in row["cases"])
-    return name(key) + (" †" if flag else "")
+    return (short(key) if compact else name(key)) + (" †" if flag else "")
 
 
 def markdown(summary):
@@ -179,6 +181,7 @@ def markdown(summary):
     area = {k: r["degradation_pct"][0] for k, r in models.items()}
     low, cheap = min(net, key=net.get), min(cost, key=cost.get)
     default = models[DEFAULT]
+    previous = models[UNICODE]
     n = study.PER_DOMAIN * study.N_DOMAINS
     k = len(summary["conditions"]) - 1
     all_cases = [case for row in models.values() for case in row["cases"]]
@@ -229,7 +232,7 @@ def markdown(summary):
         "",
         "![Positive token growth by edit family and total edited token counts](noise.svg)",
         "",
-        "![Net token change over five doses for all 28 tokenizers](noise-curves.svg)",
+        f"![Net token change over five doses for all {len(models)} tokenizers](noise-curves.svg)",
         "",
         "The curves include both increases and decreases. The heatmap above keeps only increases when measuring degradation.",
         "",
@@ -285,11 +288,13 @@ def markdown(summary):
         ),
         "",
         (
-            f"{name(study.RELEASE)} differs from the default by "
-            f"{ci(models[study.RELEASE]['degradation_pct_vs_default_pp'])} percentage points. "
-            "The interval includes zero. The Latin test targets characters covered by the default’s extra rules. "
-            f"Here the two increase areas are {models[study.RELEASE]['family_degradation_pct']['latin'][0]:.2f}% "
-            f"and {default['family_degradation_pct']['latin'][0]:.2f}%, respectively."
+            f"The regional rules reduced the mean increase area by "
+            f"{ci(previous['degradation_pct_vs_default_pp'])} percentage points relative to {short(UNICODE)}. "
+            f"The largest difference was on emoji, where the increase area fell from "
+            f"{previous['family_degradation_pct']['emoji'][0]:.2f}% to "
+            f"{default['family_degradation_pct']['emoji'][0]:.2f}%. "
+            f"For Latin Extended-A letters, the two areas were {previous['family_degradation_pct']['latin'][0]:.2f}% "
+            f"and {default['family_degradation_pct']['latin'][0]:.2f}% respectively."
         ),
         "",
         "| AUC rank | Tokenizer | Increase AUC (%) | Reduction AUC (%) | Increase vs default (pp) |",
@@ -381,7 +386,7 @@ def markdown(summary):
         (
             "With the repository’s `[analysis]` dependencies, check the reports offline from "
             "[paired counts](noise-counts.json.gz). This compares condition hashes and ordered token and partial "
-            "counts with the [five-tokenizer archive](../sensitivity/noise.json) for all 26 conditions. "
+            "counts with the [sensitivity archive](../sensitivity/noise.json) for all 26 conditions. "
             "The [summary](noise.json) includes raw totals, decode checks, paired intervals and each dose’s "
             "change from clean. Cases follow the conditions array in order. Neither file includes passages."
         ),

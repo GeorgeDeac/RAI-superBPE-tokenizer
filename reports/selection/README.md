@@ -1,6 +1,6 @@
 # SuperBPE merge selection at production vocabulary sizes
 
-**SuperBPE B Unicode remains the default.** The balanced refit reduced the public token total at the same vocabulary size. The Unicode-only extension gave the lowest G2 fallback. The balanced refit with both extensions saved the most tokens overall, but lengthened some documents and changed existing IDs.
+**SuperBPE B Unicode + regional became the default in v1.4.0.** It preserved all 96,512 existing ID meanings and shortened 807 documents without lengthening any. The balanced refit reduced the public token total at the same vocabulary size. The Unicode-only extension gave the lowest G2 fallback. The balanced refit with both extensions saved the most tokens overall, but lengthened some documents and changed existing IDs.
 
 [How we trained and tested](../../docs/selection.md) · [Paired counts](counts.json) · [From-scratch model quality](../../docs/scratch.md) · [Test index](../../docs/benchmark-index.md)
 
@@ -80,13 +80,13 @@ Each Romanian-RRT lemma and part of speech contributes its distinct lowercase fo
 
 ![How delaying one or two tokens affects unfinished prompts](prefill.svg)
 
-Each row uses SuperBPE B Unicode. The total includes initial prefill and the final update. Delaying work leaves the tokenizer output unchanged. It can reduce the work discarded and increase the work left when the final chunk arrives. These are token counts.
+Each row uses SuperBPE B Unicode + regional. The total includes initial prefill and the final update. Delaying work leaves the tokenizer output unchanged. It can reduce the work discarded and increase the work left when the final chunk arrives. These are token counts.
 
 | Deferred IDs | Rollbacks ↓ | Discarded IDs ↓ | Final prefill IDs ↓ | Total processed IDs ↓ |
 |---:|---:|---:|---:|---:|
-| 0 | 546 | 681 | 23,515 | 69,063 |
-| 1 | 127 | 135 | 25,469 | 68,517 |
-| 2 | 6 | 8 | 27,818 | 68,390 |
+| 0 | 546 | 682 | 23,430 | 68,887 |
+| 1 | 128 | 136 | 25,384 | 68,341 |
+| 2 | 6 | 8 | 27,732 | 68,213 |
 
 ## Translation, held-out text and proxy training
 
@@ -108,16 +108,16 @@ The same checkpoints ran through [all 12 suites](../../docs/experiments.md). Rom
 | SuperBPE B balanced + extensions | 48,072 | 43,959 | +15.887% | 1,572,188 | 2.80640 | 2.79677 |
 | SuperBPE B hybrid + extensions | 48,098 | 43,987 | +15.887% | 1,573,055 | 2.77887 | 2.78339 |
 
-**7 of 12 candidates** met both [default limits](../../docs/experiments.md#resume-check-regressions-and-promote). Neither public token count nor G2 fallback could increase relative to SuperBPE B Unicode. These limits do not test model quality or ID compatibility.
+**7 of 12 candidates** met both [v1.3.0 limits](../../docs/experiments.md#resume-check-regressions-and-promote). Neither public token count nor G2 fallback could increase relative to SuperBPE B Unicode. These limits do not test model quality or ID compatibility.
 
-Each [small decoder](../../docs/benchmarks.md#equal-byte-language-model-proxy) started with random embeddings. Equal input bytes leave different token counts, and changing vocabulary size changes parameter count. The Rai-150M study is separate. The [machine-readable results](counts.json) also include integration, CPU timing, FLORES+, all-subset totals and GPU projections from one shared set of nine CUDA trials. Individual CPU runs used two OpenMP workers under concurrent load. Use the matched [six-worker comparison](cpu.md) for rankings.
+Each [small decoder](../../docs/benchmarks.md#equal-byte-language-model-proxy) started with random embeddings. Equal input bytes leave different token counts, and changing vocabulary size changes parameter count. The Rai-150M study is separate. The [machine-readable results](counts.json) also include integration, CPU timing, FLORES+, all-subset totals and GPU projections from one shared set of nine CUDA trials. Individual CPU runs used two OpenMP workers under concurrent load. Use the matched [six-worker comparison](../leaderboards/throughput.md) for rankings.
 
 ## CPU encoding
 
 [![Selected results from the 58-tokenizer replay](cpu.svg)](cpu.md)
 
-The [timing study](../../docs/encoding-optimization.md) used the released tokenizer and a new optional encoder. It includes a [58-tokenizer table](cpu.md) and a separate comparison against the experimental Rust implementation.
+The [current 59-tokenizer ranking](../leaderboards/throughput.md) includes the regional default. The [earlier timing study](../../docs/encoding-optimization.md) used SuperBPE B Unicode and a new optional encoder. It includes a [58-tokenizer table](cpu.md) and a separate comparison against the experimental Rust implementation.
 
 ## Interpretation
 
-These exploratory intervals describe the sampled items. They do not adjust for choosing among multiple recipes. Some candidate changes improve one set and regress on another. The [Rai-150M screen](../../docs/scratch.md) covers the balanced refit and both RAI controls. Other refits and extensions have no equivalent downstream result.
+These exploratory intervals describe the sampled items. They do not adjust for choosing among multiple recipes. Some candidate changes improve one set and regress on another. The [Rai-150M screen](../../docs/scratch.md) covers both Unicode tokenizers, the balanced refit and released RAI BPE 96k. Other refits and extensions have no equivalent downstream result.

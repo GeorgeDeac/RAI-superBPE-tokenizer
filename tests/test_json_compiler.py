@@ -48,6 +48,8 @@ def test_refuse_implicit_approximation_or_overwriting(tmp_path, monkeypatch):
         export_native_json(folder, name=B96, allow_approximate=True)
     with pytest.raises(TypeError, match="two-stage"):
         compile_json(load("quota-both"))
+    with pytest.raises(ValueError, match="two-stage"):
+        compile_json(load())
     for args in (
         ["export-native-json", str(folder)],
         ["--path", "custom", "export-native-json", str(folder), "--allow-approximate"],

@@ -2,7 +2,7 @@
 
 [Saved G4 scores](../g4/scores.json.gz) · [Scoring protocol](../../docs/g4.md) · [Estimates and intervals](downstream.json) · [Analysis code](../../benchmarks/sensitivity_downstream.py)
 
-All seven checkpoints answered fewer questions correctly after a rewrite. **The difference in the accuracy drop between SuperBPE B Unicode and continued RAI BPE 96k is uncertain.** Both matched comparisons allow a larger or a smaller drop. SuperBPE B Unicode started with lower accuracy on the standard questions and also scored lower on the variants.
+All seven checkpoints answered fewer questions correctly after a rewrite. **The difference in the accuracy drop between SuperBPE B Unicode and continued RAI BPE 96k is uncertain.** Both matched comparisons allow a larger or a smaller drop. SuperBPE B Unicode started with lower accuracy on the standard questions and also scored lower on the variants. Both SuperBPE B Unicode runs used 96,512 IDs. The separate domain runs used seven additional IDs. These scores do not evaluate the 98,304-ID regional default.
 
 ![Accuracy changes and paired differences by seed with family bootstrap intervals](downstream.svg)
 

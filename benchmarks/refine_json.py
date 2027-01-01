@@ -11,7 +11,8 @@ from array import array
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from rai_superbpe import MODELS, load
+from benchmarks.common import NATIVE_FITS
+from rai_superbpe import load
 from rai_superbpe.boundary_fst import apply_boundaries, closure
 from rai_superbpe.native_json import compile_json
 
@@ -225,7 +226,7 @@ def main():
         samples = list(texts(args.calibration_jsonl))
         if not samples:
             parser.error("Provide a nonempty calibration corpus")
-    names = sorted(p.parent.name for p in MODELS.glob("*/stage1.json"))
+    names = NATIVE_FITS
     report = {"calibration_rows": len(samples), "models": {}}
     programs = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:

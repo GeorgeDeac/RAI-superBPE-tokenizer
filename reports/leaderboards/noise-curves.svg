@@ -61,6 +61,12 @@
 <circle cx="131.25" cy="258.75" r="3.2" fill="#a55a0c"/>
 <circle cx="192.50" cy="258.75" r="3.2" fill="#a55a0c"/>
 <circle cx="315.00" cy="258.75" r="3.2" fill="#a55a0c"/>
+<polyline points="70.00,258.75 82.25,258.75 94.50,258.75 131.25,258.75 192.50,258.75 315.00,258.75" fill="none" stroke-width="2.8" stroke="#162f43" stroke-linejoin="round"/>
+<circle cx="82.25" cy="258.75" r="3.2" fill="#162f43"/>
+<circle cx="94.50" cy="258.75" r="3.2" fill="#162f43"/>
+<circle cx="131.25" cy="258.75" r="3.2" fill="#162f43"/>
+<circle cx="192.50" cy="258.75" r="3.2" fill="#162f43"/>
+<circle cx="315.00" cy="258.75" r="3.2" fill="#162f43"/>
 <polyline points="70.00,258.75 82.25,258.75 94.50,258.75 131.25,258.75 192.50,258.75 315.00,258.75" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
 <circle cx="82.25" cy="258.75" r="3.2" fill="#087462"/>
 <circle cx="94.50" cy="258.75" r="3.2" fill="#087462"/>
@@ -122,12 +128,18 @@
 <circle cx="467.25" cy="185.11771173333335" r="3.2" fill="#a55a0c"/>
 <circle cx="528.50" cy="182.1232298" r="3.2" fill="#a55a0c"/>
 <circle cx="651.00" cy="190.83793346666667" r="3.2" fill="#a55a0c"/>
-<polyline points="406.00,193.33 418.25,190.36 430.50,187.68 467.25,181.17 528.50,175.71 651.00,184.58" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
-<circle cx="418.25" cy="190.36344806666668" r="3.2" fill="#087462"/>
-<circle cx="430.50" cy="187.6774502" r="3.2" fill="#087462"/>
-<circle cx="467.25" cy="181.16990486666668" r="3.2" fill="#087462"/>
-<circle cx="528.50" cy="175.71055433333333" r="3.2" fill="#087462"/>
-<circle cx="651.00" cy="184.57653273333335" r="3.2" fill="#087462"/>
+<polyline points="406.00,193.33 418.25,190.36 430.50,187.68 467.25,181.17 528.50,175.71 651.00,184.58" fill="none" stroke-width="2.8" stroke="#162f43" stroke-linejoin="round"/>
+<circle cx="418.25" cy="190.36344806666668" r="3.2" fill="#162f43"/>
+<circle cx="430.50" cy="187.6774502" r="3.2" fill="#162f43"/>
+<circle cx="467.25" cy="181.16990486666668" r="3.2" fill="#162f43"/>
+<circle cx="528.50" cy="175.71055433333333" r="3.2" fill="#162f43"/>
+<circle cx="651.00" cy="184.57653273333335" r="3.2" fill="#162f43"/>
+<polyline points="406.00,193.33 418.25,190.36 430.50,187.65 467.25,181.07 528.50,175.45 651.00,184.13" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
+<circle cx="418.25" cy="190.3592928" r="3.2" fill="#087462"/>
+<circle cx="430.50" cy="187.64766206666667" r="3.2" fill="#087462"/>
+<circle cx="467.25" cy="181.06540566666666" r="3.2" fill="#087462"/>
+<circle cx="528.50" cy="175.44532900000002" r="3.2" fill="#087462"/>
+<circle cx="651.00" cy="184.12691613333334" r="3.2" fill="#087462"/>
 <text x="742" y="123" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Double spaces</text>
 <path d="M742.00 298.00 L987.00 298.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
 <text x="733" y="303.0" text-anchor="end" font-size="13" font-weight="500" fill="#4b6477">0%</text>
@@ -183,12 +195,18 @@
 <circle cx="803.25" cy="268.90459776666665" r="3.2" fill="#a55a0c"/>
 <circle cx="864.50" cy="239.80439656666664" r="3.2" fill="#a55a0c"/>
 <circle cx="987.00" cy="181.60879313333334" r="3.2" fill="#a55a0c"/>
-<polyline points="742.00,298.00 754.25,292.21 766.50,286.41 803.25,269.03 864.50,240.13 987.00,184.66" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
-<circle cx="754.25" cy="292.20762891666664" r="3.2" fill="#087462"/>
-<circle cx="766.50" cy="286.40979946666664" r="3.2" fill="#087462"/>
-<circle cx="803.25" cy="269.02722785000003" r="3.2" fill="#087462"/>
-<circle cx="864.50" cy="240.13088591666667" r="3.2" fill="#087462"/>
-<circle cx="987.00" cy="184.6638849166667" r="3.2" fill="#087462"/>
+<polyline points="742.00,298.00 754.25,292.21 766.50,286.41 803.25,269.03 864.50,240.13 987.00,184.66" fill="none" stroke-width="2.8" stroke="#162f43" stroke-linejoin="round"/>
+<circle cx="754.25" cy="292.20762891666664" r="3.2" fill="#162f43"/>
+<circle cx="766.50" cy="286.40979946666664" r="3.2" fill="#162f43"/>
+<circle cx="803.25" cy="269.02722785000003" r="3.2" fill="#162f43"/>
+<circle cx="864.50" cy="240.13088591666667" r="3.2" fill="#162f43"/>
+<circle cx="987.00" cy="184.6638849166667" r="3.2" fill="#162f43"/>
+<polyline points="742.00,298.00 754.25,292.20 766.50,286.39 803.25,268.99 864.50,240.05 987.00,184.51" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
+<circle cx="754.25" cy="292.1995198666667" r="3.2" fill="#087462"/>
+<circle cx="766.50" cy="286.39357351666666" r="3.2" fill="#087462"/>
+<circle cx="803.25" cy="268.98666951666667" r="3.2" fill="#087462"/>
+<circle cx="864.50" cy="240.04987914999998" r="3.2" fill="#087462"/>
+<circle cx="987.00" cy="184.51070001666665" r="3.2" fill="#087462"/>
 <text x="70" y="370" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Artificial Latin letters</text>
 <path d="M70.00 545.00 L315.00 545.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
 <text x="61" y="550.0" text-anchor="end" font-size="13" font-weight="500" fill="#4b6477">0%</text>
@@ -246,12 +264,18 @@
 <circle cx="131.25" cy="516.02388375" r="3.2" fill="#a55a0c"/>
 <circle cx="192.50" cy="487.0313139" r="3.2" fill="#a55a0c"/>
 <circle cx="315.00" cy="428.94745484285716" r="3.2" fill="#a55a0c"/>
-<polyline points="70.00,545.00 82.25,540.59 94.50,535.97 131.25,522.42 192.50,500.31 315.00,458.36" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
-<circle cx="82.25" cy="540.5872851071429" r="3.2" fill="#087462"/>
-<circle cx="94.50" cy="535.9733545285715" r="3.2" fill="#087462"/>
-<circle cx="131.25" cy="522.4193471571429" r="3.2" fill="#087462"/>
-<circle cx="192.50" cy="500.3066373" r="3.2" fill="#087462"/>
-<circle cx="315.00" cy="458.3577691714286" r="3.2" fill="#087462"/>
+<polyline points="70.00,545.00 82.25,540.59 94.50,535.97 131.25,522.42 192.50,500.31 315.00,458.36" fill="none" stroke-width="2.8" stroke="#162f43" stroke-linejoin="round"/>
+<circle cx="82.25" cy="540.5872851071429" r="3.2" fill="#162f43"/>
+<circle cx="94.50" cy="535.9733545285715" r="3.2" fill="#162f43"/>
+<circle cx="131.25" cy="522.4193471571429" r="3.2" fill="#162f43"/>
+<circle cx="192.50" cy="500.3066373" r="3.2" fill="#162f43"/>
+<circle cx="315.00" cy="458.3577691714286" r="3.2" fill="#162f43"/>
+<polyline points="70.00,545.00 82.25,540.58 94.50,535.96 131.25,522.39 192.50,500.23 315.00,458.22" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
+<circle cx="82.25" cy="540.5787644928571" r="3.2" fill="#087462"/>
+<circle cx="94.50" cy="535.9583756071429" r="3.2" fill="#087462"/>
+<circle cx="131.25" cy="522.3853947857143" r="3.2" fill="#087462"/>
+<circle cx="192.50" cy="500.2323594785714" r="3.2" fill="#087462"/>
+<circle cx="315.00" cy="458.2200835357143" r="3.2" fill="#087462"/>
 <text x="406" y="370" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">Artificial emoji</text>
 <path d="M406.00 545.00 L651.00 545.00" fill="none" stroke="#4b6477" stroke-width="1" stroke-dasharray="none"/>
 <text x="397" y="550.0" text-anchor="end" font-size="13" font-weight="500" fill="#4b6477">0%</text>
@@ -309,22 +333,30 @@
 <circle cx="467.25" cy="524.876519505" r="3.2" fill="#a55a0c"/>
 <circle cx="528.50" cy="504.72712616" r="3.2" fill="#a55a0c"/>
 <circle cx="651.00" cy="464.36931218" r="3.2" fill="#a55a0c"/>
-<polyline points="406.00,545.00 418.25,540.07 430.50,534.99 467.25,519.91 528.50,495.20 651.00,447.27" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
-<circle cx="418.25" cy="540.07020628" r="3.2" fill="#087462"/>
-<circle cx="430.50" cy="534.986459145" r="3.2" fill="#087462"/>
-<circle cx="467.25" cy="519.9088252" r="3.2" fill="#087462"/>
-<circle cx="528.50" cy="495.202535115" r="3.2" fill="#087462"/>
-<circle cx="651.00" cy="447.265616785" r="3.2" fill="#087462"/>
-<text x="723" y="370" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">28 tokenizers</text>
+<polyline points="406.00,545.00 418.25,540.07 430.50,534.99 467.25,519.91 528.50,495.20 651.00,447.27" fill="none" stroke-width="2.8" stroke="#162f43" stroke-linejoin="round"/>
+<circle cx="418.25" cy="540.07020628" r="3.2" fill="#162f43"/>
+<circle cx="430.50" cy="534.986459145" r="3.2" fill="#162f43"/>
+<circle cx="467.25" cy="519.9088252" r="3.2" fill="#162f43"/>
+<circle cx="528.50" cy="495.202535115" r="3.2" fill="#162f43"/>
+<circle cx="651.00" cy="447.265616785" r="3.2" fill="#162f43"/>
+<polyline points="406.00,545.00 418.25,541.63 430.50,538.10 467.25,527.66 528.50,510.66 651.00,478.11" fill="none" stroke-width="2.8" stroke="#087462" stroke-linejoin="round"/>
+<circle cx="418.25" cy="541.626318845" r="3.2" fill="#087462"/>
+<circle cx="430.50" cy="538.100108265" r="3.2" fill="#087462"/>
+<circle cx="467.25" cy="527.660886245" r="3.2" fill="#087462"/>
+<circle cx="528.50" cy="510.65963256500004" r="3.2" fill="#087462"/>
+<circle cx="651.00" cy="478.10697232" r="3.2" fill="#087462"/>
+<text x="723" y="370" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">29 tokenizers</text>
 <path d="M724.00 405.00 L754.00 405.00" fill="none" stroke="#087462" stroke-width="3" stroke-dasharray="none"/>
-<text x="766" y="410" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B Unicode</text>
-<path d="M724.00 437.00 L754.00 437.00" fill="none" stroke="#a55a0c" stroke-width="3" stroke-dasharray="none"/>
-<text x="766" y="442" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">RAI BPE 96k</text>
-<path d="M724.00 469.00 L754.00 469.00" fill="none" stroke="#3466af" stroke-width="3" stroke-dasharray="none"/>
-<text x="766" y="474" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Neurograf 80k</text>
-<path d="M724.00 501.00 L754.00 501.00" fill="none" stroke="#8051a4" stroke-width="3" stroke-dasharray="none"/>
-<text x="766" y="506" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">DeepSeek V4.1 Flash</text>
-<path d="M724.00 533.00 L754.00 533.00" fill="none" stroke="#b2c2ce" stroke-width="3" stroke-dasharray="none"/>
-<text x="766" y="538" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Other tokenizers</text>
+<text x="766" y="410" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B Unicode + regional</text>
+<path d="M724.00 437.00 L754.00 437.00" fill="none" stroke="#162f43" stroke-width="3" stroke-dasharray="none"/>
+<text x="766" y="442" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B Unicode</text>
+<path d="M724.00 469.00 L754.00 469.00" fill="none" stroke="#a55a0c" stroke-width="3" stroke-dasharray="none"/>
+<text x="766" y="474" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">RAI BPE 96k</text>
+<path d="M724.00 501.00 L754.00 501.00" fill="none" stroke="#3466af" stroke-width="3" stroke-dasharray="none"/>
+<text x="766" y="506" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Neurograf 80k</text>
+<path d="M724.00 533.00 L754.00 533.00" fill="none" stroke="#8051a4" stroke-width="3" stroke-dasharray="none"/>
+<text x="766" y="538" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">DeepSeek V4.1 Flash</text>
+<path d="M724.00 565.00 L754.00 565.00" fill="none" stroke="#b2c2ce" stroke-width="3" stroke-dasharray="none"/>
+<text x="766" y="570" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">Other tokenizers</text>
 <text x="26" y="595" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Each panel has its own vertical scale. Negative values mean fewer tokens after editing.</text>
 </svg>

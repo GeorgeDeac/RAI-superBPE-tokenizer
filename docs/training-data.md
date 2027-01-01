@@ -2,21 +2,23 @@
 
 [README](../README.md#training) · [Exact counts](#the-three-training-samples) · [Dataset versions](#source-datasets) · [Filtering](#from-raw-documents-to-the-training-pool) · [Holdouts](#what-was-held-out) · [Loss experiment](#what-trained-the-small-language-models) · [Verification](#verify-the-counts)
 
-**SuperBPE B · 65% Romanian · digits + hyphens** learned from **515,238 documents**. Their 1,998,021,121 characters include 711,780,738 from FineWeb-2 and 586,933,114 from HPLT 2.0. Those two Romanian sources supplied **65.00% of characters** and **76.08% of documents**. Python files tend to be longer, so 19,701 files account for about 10% of characters.
+**SuperBPE B Unicode + regional** uses the original SuperBPE B fit on **515,238 documents** and a [separate sample of 325 Wikipedia articles](#regional-pair-training) for its final 512 regional pairs. The chart and three tables below describe the original training mixtures. Their totals exclude those Wikipedia excerpts.
 
-[![Default tokenizer training mix by dataset and comparison of the three character budgets](../reports/figures/training-mix.svg)](../reports/figures/training-mix.svg)
+The original 65% sample contains 1,998,021,121 characters, including 711,780,738 from FineWeb-2 and 586,933,114 from HPLT 2.0. Those two Romanian sources supplied **65.00% of characters** and **76.08% of documents**. Python files tend to be longer, so 19,701 files account for about 10% of characters.
 
-The two [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this exact SuperBPE B fit. SuperBPE B Reuse needs only the fitted vocabulary. SuperBPE B Unicode ranks candidate merges using a Unicode inventory and the first 8,192 records already in this sample. Those records count once in the totals below.
+[![Original SuperBPE B training mix by dataset and comparison of the three character budgets](../reports/figures/training-mix.svg)](../reports/figures/training-mix.svg)
+
+The [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this SuperBPE B fit. SuperBPE B Reuse needs only the fitted vocabulary. SuperBPE B Unicode uses a Unicode inventory and the first 8,192 records of this sample to select 512 pairs. The [v1.4.0 default](training.md#rebuild-the-default-tokenizer) retains those pairs and adds 1,280 [Unicode rules](unicode-upgrade.md#selection-and-compatibility) before the regional pairs. The Unicode priorities also use character frequencies from that same prefix. Those records count once in the totals below.
 
 **Counting rule.** Count Python `len(text)` on the selected document strings before tokenization. A Unicode code point counts once, including spaces, punctuation and newlines inside documents. UTF-8 bytes measure the same text encoded without JSON, delimiters, length prefixes or special tokens. “Romanian” describes the source partition. A page may contain several languages. Percentages use each sample's actual total, with rounding only for display.
 
 ## The three training samples
 
-Every recipe had a **2,000,000,000-character ceiling**. The sampler accepts whole documents, skips an item if it would exceed the remaining allowance, and stops filling each bucket within 0.1% of its target. The tables count the sample once, even when several tokenizers use it. Both stages of a SuperBPE fit use the same documents. The second stage counts pairs inside document boundaries, with at least 100 supporting documents per learned entry. [Training algorithm](training.md#how-the-second-stage-works) · [25 fitted tokenizers and two coverage options](model-index.md)
+Every recipe had a **2,000,000,000-character ceiling**. The sampler accepts whole documents, skips an item if it would exceed the remaining allowance, and stops filling each bucket within 0.1% of its target. The tables count the sample once, even when several tokenizers use it. Both stages of each original SuperBPE fit use the same documents. The second stage counts pairs inside document boundaries, with at least 100 supporting documents per learned entry. [Training algorithm](training.md#how-the-second-stage-works) · [28 bundled tokenizers](model-index.md)
 
 ### 65% Romanian
 
-Four BPE 96k split variants and six SuperBPE variants used this sample, including the 96k SuperBPE B fit that underlies the SuperBPE B Unicode default. The 512 added merges use a character inventory and counts from the first 8,192 records in this sample. The Romanian target applied to both web sources together. FineWeb-2 supplied 54.81% of those Romanian characters. The two individual shares emerged from the sampled documents.
+Four BPE 96k split variants and six original SuperBPE fits used this sample, including the 96,000-ID SuperBPE B tokenizer underlying the three extensions. The Romanian target applied to both web sources together. FineWeb-2 supplied 54.81% of those Romanian characters. The two individual shares emerged from the sampled documents.
 
 <!-- mix-65 -->
 | Dataset | Documents | Characters | UTF-8 bytes | Character share |
@@ -73,6 +75,12 @@ The historical standard BPE 64k, 96k and 128k controls use the same ordered proc
 <!-- /mix-47.5 -->
 
 **How to compare the results.** Moving from 70% to 65% changed the source composition, exposure to later probes, deduplication and document order. Compare a SuperBPE tokenizer with the BPE parent on the same text and split rules to isolate the effect of replacing later BPE merges with cross-word merges.
+
+## Regional pair training
+
+The final 512 pairs in **SuperBPE B Unicode + regional** come from a [frozen vocabulary](../reports/regional/vocab.json) fitted on excerpts from **325 articles**, totaling **2,281,407 characters** and **2,999,999 UTF-8 bytes**. The mixed sample allocates about 500,000 bytes each to Romanian, German, Hungarian, Ukrainian, Bulgarian and Serbian. A pair needs support from at least three articles in the language that nominates it. The builder rotates through the six languages, skipping duplicate or incompatible pairs.
+
+The excerpts come from [Wikimedia’s November 2023 Wikipedia snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa). The [regional data guide](regional.md#data-licensing-and-exclusions) gives per-language counts, licensing, exclusions and overlap checks. It also describes the Romanian-only comparison, which supplied no pairs to the default. The [source ranges](../reports/regional/sources.json) and vocabulary hashes let you check this stage separately from the training mixes.
 
 ## Source datasets
 
@@ -150,7 +158,7 @@ The [later code reader](https://github.com/pax-k/rai/blob/16431bd151066d091f3fdf
 
 ## What trained the small language models?
 
-The [loss chart](../reports/experiments.md#language-model-screen) covers 22 configurations and two model seeds, 42 and 73. All 44 decoders trained on the same **4,096 windows from 4,096 distinct FineWeb-2 documents**. Together the windows contain **1,571,728 UTF-8 bytes**. This experiment used a short Romanian prefix of the eligible pool. It is separate from the [Rai-150M-Base experiment](../reports/context/README.md#rai-experiment-2).
+The [historical loss chart](../reports/experiments.md#language-model-screen) covers 22 original configurations plus four from the [coverage study](../reports/coverage/README.md), each with seeds 42 and 73. All 52 runs used the same **4,096 windows from 4,096 distinct FineWeb-2 documents**. Together the windows contain **1,571,728 UTF-8 bytes**. The [selection experiment](../reports/selection/README.md#translation-held-out-text-and-proxy-training) reports SuperBPE B Unicode + regional separately. The [Rai-150M-Base experiment](../reports/context/README.md#rai-experiment-2) used an existing checkpoint.
 
 | Training or evaluation input | Windows | UTF-8 bytes |
 |---|---:|---:|
@@ -177,17 +185,19 @@ The [19 historical controls](../data/controls/README.md) have their own inputs. 
 | [Lab full Wikipedia BPE refit](https://github.com/ursuciprian/rai-lab/blob/e4485c861e30e808355e2a3860c5dc68e41a0b99/overnight/prepare_rowiki.py) | 1 | Same dump, 378,411 cleaned articles shuffled with seed 42. A 4,000-article validation cap left 374,411 training articles. The trainer added 18,721 stripped copies, one every 20 articles starting at index zero. |
 | [Lab BPE and Unigram](../reports/context/lab-tokenizers.json) | 4 | 60,000 articles decoded from the Wikipedia training shard. Three augmented fits add 3,000 stripped copies each. One 32,768-entry BPE uses the base articles alone. |
 
-The remaining 12 leaderboard rows load [external tokenizer references](../THIRD_PARTY.md#external-references), including two normalization settings of the same Neurograf file. Consult their respective cards for training provenance. The three primary recipes describe only the 25 package entries.
+The [59-tokenizer public benchmark](evaluation.md#evidence-and-definitions) combines 28 bundled tokenizers, 19 historical controls and 12 configurations of 11 [external tokenizer files](../THIRD_PARTY.md#external-references). Two configurations use the same Neurograf file with different normalization settings. Consult the respective model cards for training provenance.
 
 ## Verify the counts
 
-**Offline.** The [aggregate trace](../reports/context/training-sources.json) contains document, character and byte counts, ordered text digests, the four replay Parquet digests and decoder training overlap. The [input record](../data/training.json) contains dataset identifiers and acquisition details. After [installation](../README.md#quick-start), use the repository root.
+**Offline.** The [aggregate trace](../reports/context/training-sources.json) contains document, character and byte counts, ordered text digests, the four replay Parquet digests and decoder training overlap. The [input record](../data/training.json) contains dataset identifiers and acquisition details. Run from the repository root.
 
 ~~~sh
+python -m pip install -e ".[test,analysis]"
+python -m pytest -q tests/test_training_data.py
 python -m benchmarks.report --check
 ~~~
 
-This checks the aggregates against the original sample records and window totals, then checks the rendered tables and SVG. Omit `--check` to rebuild the reports. This path needs no training dumps.
+The test checks the original sample records, window totals and the default tokenizer’s links to the Unicode and regional training data. The report command verifies the rendered tables and SVG. Omit `--check` to rebuild the reports. This path needs no training dumps.
 
 **Full source trace.** To repeat the document attribution, obtain the matching external files under their applicable terms. Start with the [partition and sample instructions](training.md#rebuild-the-original-document-mixtures). Keep the four reconstructed `*.parquet` files with `text` and `metadata.source`, both original partition JSONLs with `s` and `t` fields, the 65% sample with `source` and `text`, and `heldout/web.jsonl`. Preserve row order and line endings. The three public evaluation files are already bundled.
 

@@ -1,48 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="868" viewBox="0 0 1040 868" role="img" aria-labelledby="name description">
-<title id="name">How many tokens cover both translations?</title><desc id="description">Selected tokenizers ranked by the combined total. The dots show mean tokens per sentence.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="913" viewBox="0 0 1040 913" role="img" aria-labelledby="name description">
+<title id="name">Romanian and English token counts</title><desc id="description">Selected tokenizers ranked by the combined total. The dots show mean tokens per sentence.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="868" rx="18" fill="#f4f7f9"/>
+<rect x="0" y="0" width="1040.00" height="913" rx="18" fill="#f4f7f9"/>
 <text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI    /    FLORES+ DEVTEST</text>
-<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">1,012 translation pairs    /    281 articles    /    57 tokenizers</text>
-<text x="32" y="83" text-anchor="start" font-size="31" font-weight="700" fill="#162f43">How many tokens cover both translations?</text>
+<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">1,012 translation pairs    /    281 articles    /    58 tokenizers</text>
+<text x="32" y="83" text-anchor="start" font-size="31" font-weight="700" fill="#162f43">Romanian and English token counts</text>
 <text x="32" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Selected tokenizers ranked by the combined total. The dots show mean tokens per sentence.</text>
-<rect x="18" y="139" width="1004.00" height="632" rx="10" fill="#ffffff"/>
+<rect x="18" y="139" width="1004.00" height="677" rx="10" fill="#ffffff"/>
 <text x="34" y="171" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Rank</text>
 <text x="91" y="171" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokenizer</text>
-<circle cx="321.00" cy="165" r="4" fill="#3466af"/>
-<text x="335" y="171" text-anchor="start" font-size="16" font-weight="650" fill="#3466af">Romanian</text>
-<rect x="461.00" y="161.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="479" y="171" text-anchor="start" font-size="16" font-weight="650" fill="#a55a0c">English</text>
+<circle cx="376.00" cy="165" r="4" fill="#3466af"/>
+<text x="390" y="171" text-anchor="start" font-size="16" font-weight="650" fill="#3466af">Romanian</text>
+<rect x="512.00" y="161.00" width="8" height="8" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="530" y="171" text-anchor="start" font-size="16" font-weight="650" fill="#a55a0c">English</text>
 <text x="765" y="171" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">RO tokens</text>
 <text x="876" y="171" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">EN tokens</text>
 <text x="999" y="171" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">Combined</text>
 <rect x="20" y="368" width="1000.00" height="45" rx="4" fill="#e1f4ef"/>
-<path d="M321.00 188.00 L321.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="321" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">20</text>
-<path d="M371.00 188.00 L371.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="371" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">25</text>
-<path d="M421.00 188.00 L421.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="421" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">30</text>
-<path d="M471.00 188.00 L471.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="471" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">35</text>
-<path d="M521.00 188.00 L521.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="521" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">40</text>
-<path d="M571.00 188.00 L571.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="571" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">45</text>
-<path d="M621.00 188.00 L621.00 728.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
-<text x="621" y="751" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">50</text>
+<path d="M376.00 188.00 L376.00 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="376.0" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">20</text>
+<path d="M418.50 188.00 L418.50 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="418.5" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">25</text>
+<path d="M461.00 188.00 L461.00 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="461.0" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">30</text>
+<path d="M503.50 188.00 L503.50 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="503.5" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">35</text>
+<path d="M546.00 188.00 L546.00 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="546.0" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">40</text>
+<path d="M588.50 188.00 L588.50 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="588.5" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">45</text>
+<path d="M631.00 188.00 L631.00 773.00" fill="none" stroke="#d7e2ea" stroke-width="1" stroke-dasharray="none"/>
+<text x="631.0" y="796" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">50</text>
 <g><title>roen-ent-sb-128k · RO 23.899 · EN 22.264 tokens per sentence</title>
 <text x="68" y="217" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">1</text>
 <text x="91" y="217" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">ROEN Ent SB 128k</text>
-<path d="M359.99 206.00 L343.64 216.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M353.54 206.00 L366.74 206.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M353.54 202.00 L353.54 210.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M366.74 202.00 L366.74 210.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="359.99" cy="206" r="4.5" fill="#3466af"/>
-<path d="M337.76 216.00 L349.76 216.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M337.76 212.00 L337.76 220.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M349.76 212.00 L349.76 220.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="339.14" y="211.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<path d="M409.14 206.00 L395.24 216.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M403.66 206.00 L414.88 206.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M403.66 202.00 L403.66 210.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M414.88 202.00 L414.88 210.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="409.14" cy="206" r="4.5" fill="#3466af"/>
+<path d="M390.25 216.00 L400.45 216.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M390.25 212.00 L390.25 220.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M400.45 212.00 L400.45 220.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="390.74" y="211.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
 <text x="765" y="217" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,186</text>
 <text x="876" y="217" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">22,531</text>
 <text x="999" y="217" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">46,717</text>
@@ -50,15 +50,15 @@
 <g><title>roen-sb80m-128k · RO 23.903 · EN 22.264 tokens per sentence</title>
 <text x="68" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">2</text>
 <text x="91" y="262" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">ROEN SB80M 128k</text>
-<path d="M360.03 251.00 L343.64 261.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M353.55 251.00 L366.80 251.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M353.55 247.00 L353.55 255.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M366.80 247.00 L366.80 255.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="360.03" cy="251" r="4.5" fill="#3466af"/>
-<path d="M337.77 261.00 L349.78 261.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M337.77 257.00 L337.77 265.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M349.78 257.00 L349.78 265.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="339.14" y="256.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<path d="M409.18 251.00 L395.24 261.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M403.67 251.00 L414.93 251.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M403.67 247.00 L403.67 255.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M414.93 247.00 L414.93 255.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="409.18" cy="251" r="4.5" fill="#3466af"/>
+<path d="M390.25 261.00 L400.46 261.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M390.25 257.00 L390.25 265.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M400.46 257.00 L400.46 265.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="390.74" y="256.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
 <text x="765" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,190</text>
 <text x="876" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">22,531</text>
 <text x="999" y="262" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">46,721</text>
@@ -66,15 +66,15 @@
 <g><title>roen-sb-128k · RO 24.100 · EN 22.590 tokens per sentence</title>
 <text x="68" y="307" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">3</text>
 <text x="91" y="307" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">ROEN SB 128k</text>
-<path d="M362.00 296.00 L346.90 306.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M355.55 296.00 L368.75 296.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M355.55 292.00 L355.55 300.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M368.75 292.00 L368.75 300.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="362.00" cy="296" r="4.5" fill="#3466af"/>
-<path d="M341.02 306.00 L352.98 306.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M341.02 302.00 L341.02 310.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M352.98 302.00 L352.98 310.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="342.40" y="301.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<path d="M410.85 296.00 L398.01 306.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M405.36 296.00 L416.59 296.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M405.36 292.00 L405.36 300.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M416.59 292.00 L416.59 300.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="410.85" cy="296" r="4.5" fill="#3466af"/>
+<path d="M393.02 306.00 L403.18 306.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M393.02 302.00 L393.02 310.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M403.18 302.00 L403.18 310.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="393.51" y="301.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
 <text x="765" y="307" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,389</text>
 <text x="876" y="307" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">22,861</text>
 <text x="999" y="307" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">47,250</text>
@@ -82,147 +82,163 @@
 <g><title>rai-superbpe-ro65-dh-a · RO 23.925 · EN 23.093 tokens per sentence</title>
 <text x="68" y="352" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">4</text>
 <text x="91" y="352" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE A · 65% RO</text>
-<path d="M360.25 341.00 L351.93 351.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M354.06 341.00 L366.68 341.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M354.06 337.00 L354.06 345.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M366.68 337.00 L366.68 345.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="360.25" cy="341" r="4.5" fill="#3466af"/>
-<path d="M346.32 351.00 L357.72 351.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M346.32 347.00 L346.32 355.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M357.72 347.00 L357.72 355.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="347.43" y="346.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<path d="M409.36 341.00 L402.29 351.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M404.10 341.00 L414.83 341.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M404.10 337.00 L404.10 345.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M414.83 337.00 L414.83 345.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="409.36" cy="341" r="4.5" fill="#3466af"/>
+<path d="M397.52 351.00 L407.21 351.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M397.52 347.00 L397.52 355.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M407.21 347.00 L407.21 355.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="397.79" y="346.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
 <text x="765" y="352" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,212</text>
 <text x="876" y="352" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,370</text>
 <text x="999" y="352" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">47,582</text>
 </g>
-<g><title>rai-superbpe-ro65-dh-b-unicode · RO 24.284 · EN 23.288 tokens per sentence</title>
+<g><title>rai-superbpe-ro65-dh-b-unicode-regional · RO 24.277 · EN 23.286 tokens per sentence</title>
 <text x="68" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#087462">5</text>
-<text x="91" y="397" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode</text>
-<path d="M363.84 386.00 L353.88 396.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M357.62 386.00 L370.29 386.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M357.62 382.00 L357.62 390.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M370.29 382.00 L370.29 390.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="363.84" cy="386" r="4.5" fill="#3466af"/>
-<path d="M348.33 396.00 L359.57 396.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M348.33 392.00 L348.33 400.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M359.57 392.00 L359.57 400.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="349.38" y="391.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,575</text>
-<text x="876" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,567</text>
-<text x="999" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#087462">48,142</text>
+<text x="91" y="397" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode + regional</text>
+<path d="M412.35 386.00 L403.93 396.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M407.08 386.00 L417.81 386.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M407.08 382.00 L407.08 390.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M417.81 382.00 L417.81 390.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="412.35" cy="386" r="4.5" fill="#3466af"/>
+<path d="M399.22 396.00 L408.77 396.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M399.22 392.00 L399.22 400.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M408.77 392.00 L408.77 400.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="399.43" y="391.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,568</text>
+<text x="876" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,565</text>
+<text x="999" y="397" text-anchor="end" font-size="17" font-weight="650" fill="#087462">48,133</text>
+</g>
+<g><title>rai-superbpe-ro65-dh-b-unicode · RO 24.284 · EN 23.288 tokens per sentence</title>
+<text x="68" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">6</text>
+<text x="91" y="442" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B Unicode</text>
+<path d="M412.41 431.00 L403.94 441.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M407.13 431.00 L417.90 431.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M407.13 427.00 L407.13 435.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M417.90 427.00 L417.90 435.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="412.41" cy="431" r="4.5" fill="#3466af"/>
+<path d="M399.23 441.00 L408.78 441.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M399.23 437.00 L399.23 445.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M408.78 437.00 L408.78 445.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="399.44" y="436.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,575</text>
+<text x="876" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,567</text>
+<text x="999" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48,142</text>
 </g>
 <g><title>rai-superbpe-ro65-dh-b · RO 24.290 · EN 23.293 tokens per sentence</title>
-<text x="68" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">6</text>
-<text x="91" y="442" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B · 96k</text>
-<path d="M363.90 431.00 L353.93 441.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M357.66 431.00 L370.34 431.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M357.66 427.00 L357.66 435.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M370.34 427.00 L370.34 435.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="363.90" cy="431" r="4.5" fill="#3466af"/>
-<path d="M348.40 441.00 L359.67 441.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M348.40 437.00 L348.40 445.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M359.67 437.00 L359.67 445.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="349.43" y="436.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,581</text>
-<text x="876" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,573</text>
-<text x="999" y="442" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48,154</text>
-</g>
-<g><title>rai-superbpe-ro65-dh-b-reuse · RO 24.290 · EN 23.293 tokens per sentence</title>
-<text x="68" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">6</text>
-<text x="91" y="487" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B Reuse</text>
-<path d="M363.90 476.00 L353.93 486.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M357.66 476.00 L370.34 476.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M357.66 472.00 L357.66 480.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M370.34 472.00 L370.34 480.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="363.90" cy="476" r="4.5" fill="#3466af"/>
-<path d="M348.40 486.00 L359.67 486.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M348.40 482.00 L348.40 490.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M359.67 482.00 L359.67 490.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="349.43" y="481.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="68" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">7</text>
+<text x="91" y="487" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B · 96k</text>
+<path d="M412.46 476.00 L403.99 486.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M407.16 476.00 L417.94 476.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M407.16 472.00 L407.16 480.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M417.94 472.00 L417.94 480.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="412.46" cy="476" r="4.5" fill="#3466af"/>
+<path d="M399.29 486.00 L408.87 486.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M399.29 482.00 L399.29 490.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M408.87 482.00 L408.87 490.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="399.49" y="481.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
 <text x="765" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,581</text>
 <text x="876" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,573</text>
 <text x="999" y="487" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48,154</text>
 </g>
+<g><title>rai-superbpe-ro65-dh-b-reuse · RO 24.290 · EN 23.293 tokens per sentence</title>
+<text x="68" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">7</text>
+<text x="91" y="532" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE B Reuse</text>
+<path d="M412.46 521.00 L403.99 531.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M407.16 521.00 L417.94 521.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M407.16 517.00 L407.16 525.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M417.94 517.00 L417.94 525.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="412.46" cy="521" r="4.5" fill="#3466af"/>
+<path d="M399.29 531.00 L408.87 531.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M399.29 527.00 L399.29 535.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M408.87 527.00 L408.87 535.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="399.49" y="526.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,581</text>
+<text x="876" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">23,573</text>
+<text x="999" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48,154</text>
+</g>
 <g><title>rai-superbpe-ro70-dh-a · RO 23.735 · EN 24.110 tokens per sentence</title>
-<text x="68" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">9</text>
-<text x="91" y="532" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE A · 70% RO</text>
-<path d="M358.35 521.00 L362.10 531.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M352.24 521.00 L364.75 521.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M352.24 517.00 L352.24 525.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M364.75 517.00 L364.75 525.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="358.35" cy="521" r="4.5" fill="#3466af"/>
-<path d="M356.24 531.00 L368.07 531.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M356.24 527.00 L356.24 535.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M368.07 527.00 L368.07 535.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="357.60" y="526.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,020</text>
-<text x="876" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">24,399</text>
-<text x="999" y="532" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48,419</text>
+<text x="68" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">10</text>
+<text x="91" y="577" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">SuperBPE A · 70% RO</text>
+<path d="M407.75 566.00 L410.93 576.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M402.55 566.00 L413.18 566.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M402.55 562.00 L402.55 570.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M413.18 562.00 L413.18 570.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="407.75" cy="566" r="4.5" fill="#3466af"/>
+<path d="M405.96 576.00 L416.01 576.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M405.96 572.00 L405.96 580.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M416.01 572.00 L416.01 580.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="406.43" y="571.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">24,020</text>
+<text x="876" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">24,399</text>
+<text x="999" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48,419</text>
 </g>
 <g><title>llmic · RO 28.388 · EN 25.746 tokens per sentence</title>
-<text x="68" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">18</text>
-<text x="91" y="577" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">llmic</text>
-<path d="M404.88 566.00 L378.46 576.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M397.99 566.00 L412.05 566.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M397.99 562.00 L397.99 570.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M412.05 562.00 L412.05 570.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="404.88" cy="566" r="4.5" fill="#3466af"/>
-<path d="M372.64 576.00 L384.53 576.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M372.64 572.00 L372.64 580.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M384.53 572.00 L384.53 580.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="373.96" y="571.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">28,729</text>
-<text x="876" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">26,055</text>
-<text x="999" y="577" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">54,784</text>
+<text x="68" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">19</text>
+<text x="91" y="622" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">llmic</text>
+<path d="M447.30 611.00 L424.84 621.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M441.44 611.00 L453.39 611.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M441.44 607.00 L441.44 615.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M453.39 607.00 L453.39 615.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="447.30" cy="611" r="4.5" fill="#3466af"/>
+<path d="M419.89 621.00 L430.00 621.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M419.89 617.00 L419.89 625.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M430.00 617.00 L430.00 625.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="420.34" y="616.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">28,729</text>
+<text x="876" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">26,055</text>
+<text x="999" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">54,784</text>
 </g>
 <g><title>rai-bpe-96k · RO 30.424 · EN 28.249 tokens per sentence</title>
-<text x="68" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">27</text>
-<text x="91" y="622" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">RAI BPE 96k</text>
-<path d="M425.24 611.00 L403.49 621.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M417.46 611.00 L433.30 611.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M417.46 607.00 L417.46 615.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M433.30 607.00 L433.30 615.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="425.24" cy="611" r="4.5" fill="#3466af"/>
-<path d="M396.61 621.00 L410.66 621.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M396.61 617.00 L396.61 625.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M410.66 617.00 L410.66 625.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="398.99" y="616.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">30,789</text>
-<text x="876" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">28,588</text>
-<text x="999" y="622" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">59,377</text>
+<text x="68" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">28</text>
+<text x="91" y="667" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">RAI BPE 96k</text>
+<path d="M464.60 656.00 L446.12 666.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M457.99 656.00 L471.46 656.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M457.99 652.00 L457.99 660.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M471.46 652.00 L471.46 660.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="464.60" cy="656" r="4.5" fill="#3466af"/>
+<path d="M440.27 666.00 L452.21 666.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M440.27 662.00 L440.27 670.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M452.21 662.00 L452.21 670.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="441.62" y="661.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">30,789</text>
+<text x="876" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">28,588</text>
+<text x="999" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">59,377</text>
 </g>
 <g><title>eurollm-9b · RO 41.013 · EN 28.533 tokens per sentence</title>
-<text x="68" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">48</text>
-<text x="91" y="667" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">EuroLLM 9B · local</text>
-<path d="M531.13 656.00 L406.33 666.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M521.31 656.00 L541.33 656.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M521.31 652.00 L521.31 660.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M541.33 652.00 L541.33 660.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="531.13" cy="656" r="4.5" fill="#3466af"/>
-<path d="M399.45 666.00 L413.47 666.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M399.45 662.00 L399.45 670.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M413.47 662.00 L413.47 670.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="401.83" y="661.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">41,505</text>
-<text x="876" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">28,875</text>
-<text x="999" y="667" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">70,380</text>
+<text x="68" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">49</text>
+<text x="91" y="712" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">EuroLLM 9B · local</text>
+<path d="M554.61 701.00 L448.53 711.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M546.26 701.00 L563.28 701.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M546.26 697.00 L546.26 705.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M563.28 697.00 L563.28 705.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="554.61" cy="701" r="4.5" fill="#3466af"/>
+<path d="M442.68 711.00 L454.60 711.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M442.68 707.00 L442.68 715.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M454.60 707.00 L454.60 715.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="444.03" y="706.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">41,505</text>
+<text x="876" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">28,875</text>
+<text x="999" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">70,380</text>
 </g>
 <g><title>roen-en-sb-200k · RO 50.392 · EN 19.620 tokens per sentence</title>
-<text x="68" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">49</text>
-<text x="91" y="712" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">ROEN EN SB 200k</text>
-<path d="M624.92 701.00 L317.20 711.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M612.89 701.00 L637.40 701.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M612.89 697.00 L612.89 705.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M637.40 697.00 L637.40 705.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="624.92" cy="701" r="4.5" fill="#3466af"/>
-<path d="M312.59 711.00 L322.04 711.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M312.59 707.00 L312.59 715.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M322.04 707.00 L322.04 715.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<rect x="312.70" y="706.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
-<text x="765" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">50,997</text>
-<text x="876" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">19,855</text>
-<text x="999" y="712" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">70,852</text>
+<text x="68" y="757" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">50</text>
+<text x="91" y="757" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">ROEN EN SB 200k</text>
+<path d="M634.33 746.00 L372.77 756.00" fill="none" stroke="#a9bac5" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M624.11 746.00 L644.94 746.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M624.11 742.00 L624.11 750.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M644.94 742.00 L644.94 750.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="634.33" cy="746" r="4.5" fill="#3466af"/>
+<path d="M368.85 756.00 L376.88 756.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M368.85 752.00 L368.85 760.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M376.88 752.00 L376.88 760.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="368.27" y="751.50" width="9.0" height="9.0" fill="white" stroke="#a55a0c" stroke-width="2.3"/>
+<text x="765" y="757" text-anchor="end" font-size="17" font-weight="650" fill="#3466af">50,997</text>
+<text x="876" y="757" text-anchor="end" font-size="17" font-weight="650" fill="#a55a0c">19,855</text>
+<text x="999" y="757" text-anchor="end" font-size="17" font-weight="650" fill="#162f43">70,852</text>
 </g>
-<text x="32" y="807" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Whiskers show 95% article bootstrap intervals. Tied totals share a rank.</text>
-<text x="32" y="839" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Our replay uses a local EuroLLM control. B Unicode and B Reuse extend the 55 PR rows to 57.</text>
+<text x="32" y="852" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Whiskers show 95% article bootstrap intervals. Tied totals share a rank.</text>
+<text x="32" y="884" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Three local SuperBPE profiles extend the 55 PR rows. The highlighted row is the v1.4.0 default.</text>
 </svg>

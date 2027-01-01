@@ -4,7 +4,7 @@
 
 ## Which checkpoint should I use?
 
-Keep the tokenizer each model was trained with. **SuperBPE B Unicode** remains the default. For a new pretraining run, choose the experiment that matches the constraint.
+Keep the tokenizer each model was trained with. **SuperBPE B Unicode + regional** is the v1.4.0 default. The comparisons below use the previous SuperBPE B Unicode as their reference. For a new pretraining run, choose the experiment that matches the constraint.
 
 | Constraint | Candidate | Evidence and cost |
 |---|---|---|
@@ -13,7 +13,7 @@ Keep the tokenizer each model was trained with. **SuperBPE B Unicode** remains t
 | Keep the existing IDs and prioritize regional text | SuperBPE B Unicode + regional | The 1,280 Unicode and 512 regional additions save 3,570 public tokens with 0.02198% G2 fallback. Emoji stress is worse than allocating all 1,792 rows to Unicode. |
 | Reduce total Romanian tokens in a new vocabulary | SuperBPE B balanced + extensions | Saves 5,188 tokens, with 372 longer documents. It changes existing IDs and needs 98,304 active rows. |
 
-These are research candidates. Equal size does not imply interchangeable IDs. A refit changes second-stage token meanings, including in the aligned layout. Append-only extensions keep the input and output meanings of existing IDs but may emit new IDs. Train the additional rows, mask any remaining padding and rebuild tokenized datasets and caches before switching.
+The other candidates remain experimental. Equal size does not imply interchangeable IDs. A refit changes second-stage token meanings, including in the aligned layout. Append-only extensions keep the input and output meanings of existing IDs but may emit new IDs. Train the additional rows, mask any remaining padding and rebuild tokenized datasets and caches before switching.
 
 ## Where the rules came from
 
@@ -33,7 +33,7 @@ Selection takes the highest-scoring available pair whose parents have already be
 
 - **SuperBPE B edit survival**, **SuperBPE B suffix families** and **SuperBPE B word boundaries** each enable only the named term alongside log frequency. The balanced refit enables all three and replaces 780 rules.
 - **SuperBPE B word forms** reserves 512 slots for two-piece spellings of frequent training words from the suffix families. **SuperBPE B hybrid** uses the balanced score and reserves 256 slots. **SuperBPE B compact** also reserves 256 slots for complete scalar repairs built from two incomplete first-stage pieces. These are exploratory follow-ups to the initial selection runs.
-- **SuperBPE B regional +512** and **SuperBPE B Unicode +1,792** append only the [regional](regional.md) or [Unicode](unicode-upgrade.md) pairs. The other three 98,304-entry candidates spend 1,280 entries on Unicode and 512 on regional pairs after starting from the default, balanced or hybrid checkpoint.
+- **SuperBPE B regional +512** and **SuperBPE B Unicode +1,792** append only the [regional](regional.md) or [Unicode](unicode-upgrade.md) pairs. The other three 98,304-entry candidates spend 1,280 entries on Unicode and 512 on regional pairs after starting from SuperBPE B Unicode, the balanced refit or the hybrid checkpoint.
 - Only the archived training counts and preselected spelling heuristics determine the fits. We inspected evaluation results during development, so intervals are descriptive. A new held-out sample is needed before claiming a general improvement.
 
 The [report](../reports/selection/README.md) pairs fresh SuperBPE runs with published RAI BPE 96k and Neurograf 80k comparisons on the same inputs. We separately encoded the Romanian-RRT test forms and cache probes for all 15 tokenizers. The RRT evaluation groups distinct lowercase noun, verb and adjective forms by lemma and part of speech, requiring at least two forms. Bootstrap draws sample 869 families with replacement and weight each distinct form once per selected family. The 414-sentence edit panel uses news, legal, medical and fiction sentences from the test split. Its final merge counts exclude Unicode and regional repairs. The [450-pair analysis](../reports/sensitivity/merges.md) includes hidden child merges and uses aligned byte spans.
@@ -60,7 +60,7 @@ With a model, crop the previous cache to `keep` and prefill `inputs` when nonemp
 
 ![Cache rollbacks and deferred work](../reports/selection/prefill.svg)
 
-Delaying one ID avoided all 72 rollbacks at word boundaries on this sample. Inside words, 127 of 500 updates still required a crop. Delaying two left six. Always honor the returned crop length. These results measure token work and give no guarantee of lower latency.
+Delaying one ID avoided all 72 rollbacks at word boundaries on this sample. Inside words, 128 of 500 updates still required a crop. Delaying two left six. Always honor the returned crop length. These results measure token work and give no guarantee of lower latency.
 
 ## Reproduce
 
@@ -83,4 +83,4 @@ cuda = "../../replay/gpu/cuda.json"
 
 Then run `python -m benchmarks.selection --work out/new-selection --full`. This requires the model dependencies and CUDA for the proxy runs. It adds held-out, translation, runtime, integration, multilingual, proxy and GPU results for every SuperBPE configuration. The recorded run used `RAYON_NUM_THREADS=3`, `OMP_NUM_THREADS=2` and `OPENBLAS_NUM_THREADS=1`. Use the same settings when inspecting that registry. Measurements with different thread limits have different cache keys.
 
-To build independent folders without running evaluations, use `python -m training.selection --out out/refits --extensions`. Add `--sample path/to/sample.jsonl` to recompute the training evidence and require an exact match. For just one fixed-size arm use `--recipes balanced` without `--extensions`. Load each folder with `rai_superbpe.load_path`. The [decoder screen](scratch.md) used the balanced checkpoint before adding any new rows.
+To build independent folders without running evaluations, use `python -m training.selection --out out/refits --extensions`. Add `--sample path/to/sample.jsonl` to recompute the training evidence and require an exact match. For just one fixed-size arm use `--recipes balanced` without `--extensions`. Load each folder with `rai_superbpe.load_path`. The [decoder comparison](scratch.md) includes the released regional checkpoint and the balanced refit.

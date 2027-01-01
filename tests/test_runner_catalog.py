@@ -7,6 +7,8 @@ import pytest
 
 from benchmarks.common import ROOT
 from benchmarks.runner import catalog
+from rai_superbpe import B96, REGIONAL, UNICODE
+from rai_superbpe.names import COVERAGE, RELEASE
 
 
 def test_domain_figures(monkeypatch, tmp_path):
@@ -51,6 +53,25 @@ def test_all_tests_have_focused_suites(tmp_path):
             if node:
                 assert f"def {node.partition('[')[0]}(" in path.read_text(encoding="utf-8")
     assert modules == set((ROOT / "tests").glob("test_*.py"))
+
+
+def test_replay_preserves_pinned_profiles_alongside_regional(tmp_path):
+    check = catalog.jobs(ROOT, {}, tmp_path, "check")
+    for suite, job in (("compression", "check-public"), ("linguistic", "check-linguistic")):
+        argv = dict(check[suite])[job]
+        assert argv[argv.index("--models") + 1:argv.index("--output")] == [
+            "quota-both-A", B96, *COVERAGE, REGIONAL, RELEASE
+        ]
+    measure = catalog.jobs(ROOT, {}, tmp_path, "measure")
+    jobs = {name: argv for group in measure.values() for name, argv in group}
+    for name in ("coverage-cpu", "coverage-projection", "proxy-coverage"):
+        argv = jobs["measure-" + name]
+        assert UNICODE in argv and REGIONAL not in argv
+    for name in ("default-cpu", "default-projection"):
+        argv = jobs["measure-" + name]
+        assert UNICODE in argv and REGIONAL in argv
+    proxy = jobs["measure-proxy-regional"]
+    assert proxy[proxy.index("--models") + 1:proxy.index("--out")] == [RELEASE, REGIONAL, "--compose"]
 
 
 def test_replay_plans_are_stable_and_do_not_execute(tmp_path):

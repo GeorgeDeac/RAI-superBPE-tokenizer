@@ -229,6 +229,142 @@
         58.81185268,
         91.49608916
       ]
+    },
+    {
+      "candidate": "local-rai-superbpe-ro65-dh-b-unicode-regional",
+      "reference": "local-rai-superbpe-ro65-dh-b-unicode",
+      "macro_savings_pct": [
+        0.07543941,
+        0.06403635,
+        0.0917891
+      ],
+      "pooled_savings_pct": [
+        0.13935481,
+        0.11614002,
+        0.16738853
+      ],
+      "macro_fallback_delta_pp": [
+        -0.01910476,
+        -0.03827949,
+        -0.00864541
+      ],
+      "macro_fallback_reduction_pct": [
+        46.50385186,
+        28.58476527,
+        61.79323635
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.02662194,
+        -0.04443205,
+        -0.01383899
+      ],
+      "pooled_fallback_reduction_pct": [
+        46.71536278,
+        32.27485977,
+        59.90156232
+      ]
+    },
+    {
+      "candidate": "local-rai-superbpe-ro65-dh-b-unicode-regional",
+      "reference": "local-rai-superbpe-ro65-dh-b-reuse",
+      "macro_savings_pct": [
+        0.11323182,
+        0.08750537,
+        0.14789588
+      ],
+      "pooled_savings_pct": [
+        0.20651874,
+        0.15598035,
+        0.27594343
+      ],
+      "macro_fallback_delta_pp": [
+        -0.08214078,
+        -0.13595609,
+        -0.04595933
+      ],
+      "macro_fallback_reduction_pct": [
+        78.891911,
+        66.1284352,
+        87.80903949
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.14553903,
+        -0.25269727,
+        -0.07770405
+      ],
+      "pooled_fallback_reduction_pct": [
+        82.73745886,
+        70.99850884,
+        90.25928754
+      ]
+    },
+    {
+      "candidate": "local-rai-superbpe-ro65-dh-b-unicode-regional",
+      "reference": "rai-superbpe-ro65-dh-b",
+      "macro_savings_pct": [
+        0.11323182,
+        0.08750537,
+        0.14789588
+      ],
+      "pooled_savings_pct": [
+        0.20651874,
+        0.15598035,
+        0.27594343
+      ],
+      "macro_fallback_delta_pp": [
+        -0.09481241,
+        -0.1505688,
+        -0.05521974
+      ],
+      "macro_fallback_reduction_pct": [
+        81.18212881,
+        70.17952809,
+        88.73891908
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.16109893,
+        -0.26943386,
+        -0.09081005
+      ],
+      "pooled_fallback_reduction_pct": [
+        84.14034721,
+        74.29663296,
+        90.81545223
+      ]
+    },
+    {
+      "candidate": "local-rai-superbpe-ro65-dh-b-unicode-regional",
+      "reference": "rai-bpe-96k",
+      "macro_savings_pct": [
+        16.85172084,
+        15.85845309,
+        17.57945689
+      ],
+      "pooled_savings_pct": [
+        16.15483922,
+        15.26313059,
+        17.10968784
+      ],
+      "macro_fallback_delta_pp": [
+        -0.18321895,
+        -0.31991288,
+        -0.0727004
+      ],
+      "macro_fallback_reduction_pct": [
+        89.28959896,
+        75.24767031,
+        94.41834074
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.27741067,
+        -0.52631185,
+        -0.11109018
+      ],
+      "pooled_fallback_reduction_pct": [
+        90.13386882,
+        76.94803811,
+        95.41263972
+      ]
     }
   ]
 }

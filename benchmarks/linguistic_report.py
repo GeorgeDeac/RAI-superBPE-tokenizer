@@ -1,7 +1,7 @@
 """Render linked comparisons from the four machine-readable result files."""
 import os
 
-from rai_superbpe import DEFAULT, display_name
+from rai_superbpe import DEFAULT, REGIONAL, UNICODE, display_name
 from rai_superbpe.names import COVERAGE
 from .common import ROOT
 from .gate import BASELINES, ORDER
@@ -189,6 +189,14 @@ def diagnostics(data):
                 "SuperBPE B Unicode includes 512 additional merge rules. SuperBPE B Reuse moves the boundary between two "
                 "tokens while keeping both positions, so it adds no tail entries or token savings."
             )
+        if REGIONAL in models and UNICODE in models:
+            previous = models[UNICODE]["stage2"]
+            current = models[REGIONAL]["stage2"]
+            yield (
+                "SuperBPE B Unicode + regional adds 1,280 Unicode rules and 512 regional merges to SuperBPE B Unicode. "
+                f"On the same {current['verified_documents']:,} documents these save "
+                f"{previous['final_tokens'] - current['final_tokens']:,} more tokens."
+            )
         yield (
             f"All {sum(r['verified_documents'] for _, r in tails):,} model-document pairs matched "
             "both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. "
@@ -220,7 +228,7 @@ def diagnostics(data):
         prefix_row(n, r) for n, r in sorted(models.items())
     ))
     yield (
-        "The left side of the [28-tokenizer comparison](../leaderboards/context.md#prefix-reuse-on-public-text) "
+        "The left side of the [29-tokenizer comparison](../leaderboards/context.md#prefix-reuse-on-public-text) "
         "uses the same 2,500 appends. The right side covers a separate test of 450 Romanian rewrites. "
         "Prefill counts the new IDs after the matching prefix."
     )
@@ -234,7 +242,7 @@ def diagnostics(data):
     )
     yield (
         "The [three-digit comparison](../leaderboards/numbers.md) tests each string from `000` through `999` "
-        "in isolation. It counts how many fit in one token across 67 tokenizers."
+        "in isolation. It counts how many fit in one token across 68 tokenizers."
     )
     yield "![Isolated numbers that fit in a single token and total tokens used](../leaderboards/numbers.svg)"
 
@@ -314,6 +322,8 @@ def pages(directory, results):
                "SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. ")
         if any(n in results["g2"]["models"] for n in COVERAGE):
             key += "SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. "
+        if REGIONAL in results["g2"]["models"]:
+            key += "SuperBPE B Unicode + regional keeps all 96,512 Unicode IDs and adds 1,792 entries for a total of 98,304. "
         key += f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present."
         documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
     return documents

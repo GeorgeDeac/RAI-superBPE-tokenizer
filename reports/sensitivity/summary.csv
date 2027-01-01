@@ -1,27 +1,28 @@
 origin,topic,id,tokenizer,standard_tokens,variant_tokens,shorter,same,longer,p95_absolute,net,absolute,raw_pct,overhead_pct,default_minus_net,default_minus_net_lo95,default_minus_net_hi95,default_minus_absolute,default_minus_absolute_lo95,default_minus_absolute_hi95
-synthetic,all,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,5530,5711,60,225,165,3,0.4022222,0.8244444,3.2730561,7.0350593,-0.0622222,-0.1333333,0.0066667,-0.0533333,-0.1177778,0.0088889
-synthetic,all,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,5660,5807,65,249,136,3,0.3266667,0.7933333,2.5971731,6.3345555,0.0133333,-0.0422222,0.0733333,-0.0222222,-0.0733333,0.0311111
-synthetic,all,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,5771,5899,76,238,136,3,0.2844444,0.8,2.2179865,5.9415559,0.0555556,-0.02,0.1333333,-0.0288889,-0.1022222,0.0422222
-synthetic,all,ro70-baseline-A,SuperBPE A · 70% Romanian · standard,5823,6020,62,213,175,3,0.4377778,0.8955556,3.3831358,7.149149,-0.0977778,-0.18,-0.0177222,-0.1244444,-0.2,-0.0511111
-synthetic,all,ro70-baseline-B,SuperBPE B · 70% Romanian · standard,6012,6184,61,236,153,3,0.3822222,0.8755556,2.8609448,6.6079357,-0.0422222,-0.1155556,0.0355556,-0.1044444,-0.1822222,-0.0288333
-synthetic,all,ro70-baseline-C,SuperBPE C · 70% Romanian · standard,6073,6220,66,238,146,3,0.3266667,0.8422222,2.42055,6.1514983,0.0133333,-0.0688889,0.1,-0.0711111,-0.16,0.02
-synthetic,all,quota-both-A,SuperBPE A · 65% Romanian · digits + hyphens,5554,5731,68,223,159,3,0.3933333,0.8111111,3.1868923,6.9457568,-0.0533333,-0.1222222,0.0155556,-0.04,-0.1088889,0.0266667
-synthetic,all,quota-both-B,SuperBPE B · 65% Romanian · digits + hyphens,5740,5893,67,246,137,3,0.34,0.7711111,2.6655052,6.4053767,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,all,quota-both-C,SuperBPE C · 65% Romanian · digits + hyphens,5782,5884,78,248,124,3,0.2266667,0.7733333,1.7640955,5.4711307,0.1133333,0.0422222,0.1866667,-0.0022222,-0.08,0.0711111
-synthetic,all,quota-baseline-A,SuperBPE A · 65% Romanian · standard,5853,6044,68,218,164,3,0.4244444,0.8644444,3.2632838,7.024931,-0.0844444,-0.1644444,-0.0088889,-0.0933333,-0.1733333,-0.0155556
-synthetic,all,quota-baseline-B,SuperBPE B · 65% Romanian · standard,6028,6210,62,236,152,3,0.4044444,0.8355556,3.0192435,6.7720009,-0.0644444,-0.1133333,-0.0110556,-0.0644444,-0.1244444,-0.0044444
-synthetic,all,quota-baseline-C,SuperBPE C · 65% Romanian · standard,6071,6211,68,238,144,3,0.3111111,0.8355556,2.3060451,6.0328223,0.0288889,-0.0533333,0.1155556,-0.0644444,-0.1555556,0.0266667
-synthetic,all,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,5740,5893,67,246,137,3,0.34,0.7711111,2.6655052,6.4053767,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,all,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,5740,5893,67,246,137,3,0.34,0.7711111,2.6655052,6.4053767,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,all,ro70-baseline,RAI BPE 96k (released),6547,6608,90,240,120,3,0.1355556,0.8244444,0.9317245,4.6084383,0.2044444,0.0977778,0.3111111,-0.0533333,-0.1688889,0.0577778
-synthetic,all,quota-both,BPE 96k · 65% Romanian · digits + hyphens,6263,6269,132,205,113,3,0.0133333,0.8666667,0.0958007,3.7420637,0.3266667,0.2266667,0.4288889,-0.0955556,-0.2133333,0.0177778
-synthetic,all,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,6443,6479,92,254,104,3,0.08,0.7777778,0.5587459,4.221873,0.26,0.1421667,0.3822222,-0.0066667,-0.1267222,0.1111111
-synthetic,all,rai-300m-bpe-32k,"RAI Lab 300M · released BPE 32,768",6928,7411,80,139,231,8,1.0733333,1.7933333,6.971709,10.8684458,-0.7333333,-1.02,-0.4444444,-1.0222222,-1.3088889,-0.7244444
-synthetic,all,neurograf-80k,Neurograf 80k · original,6223,6678,90,189,171,8,1.0111111,1.7,7.3115861,11.2207038,-0.6711111,-0.9,-0.4422222,-0.9288889,-1.1666667,-0.7
-synthetic,all,eurollm-9b,EuroLLM 9B,8587,8538,160,120,170,4,-0.1088889,1.2822222,-0.57063,3.0513564,0.4488889,0.1977222,0.7022778,-0.5111111,-0.7911111,-0.2466667
-synthetic,all,qwen3-152k,Qwen 3 8B,10176,9773,254,112,84,3,-0.8955556,1.42,-3.9602987,-0.4617902,1.2355556,0.9977778,1.4866667,-0.6488889,-0.9622222,-0.3866667
-synthetic,all,llama-3-8b,Llama 3 8B,9915,9464,268,107,75,3,-1.0022222,1.4688889,-4.5486636,-1.0715879,1.3422222,1.0977778,1.5977778,-0.6977778,-1.0155556,-0.4288889
-synthetic,all,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,8608,8394,216,103,131,4,-0.4755556,1.2755556,-2.4860595,1.0661522,0.8155556,0.6110556,1.0222222,-0.5044444,-0.7644444,-0.2688889
+synthetic,all,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,5530,5711,60,225,165,3,0.4022222,0.8244444,3.2730561,7.0350593,-0.1066667,-0.1977778,-0.0222222,-0.0755556,-0.1622222,0.0067222
+synthetic,all,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,5660,5807,65,249,136,3,0.3266667,0.7933333,2.5971731,6.3345555,-0.0311111,-0.1177778,0.0511111,-0.0444444,-0.12,0.0266667
+synthetic,all,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,5771,5899,76,238,136,3,0.2844444,0.8,2.2179865,5.9415559,0.0111111,-0.0844444,0.1044444,-0.0511111,-0.1377778,0.0288889
+synthetic,all,ro70-baseline-A,SuperBPE A · 70% Romanian · standard,5823,6020,62,213,175,3,0.4377778,0.8955556,3.3831358,7.149149,-0.1422222,-0.2422222,-0.0466667,-0.1466667,-0.2378333,-0.0599444
+synthetic,all,ro70-baseline-B,SuperBPE B · 70% Romanian · standard,6012,6184,61,236,153,3,0.3822222,0.8755556,2.8609448,6.6079357,-0.0866667,-0.1844444,0.0111667,-0.1266667,-0.2222222,-0.0377222
+synthetic,all,ro70-baseline-C,SuperBPE C · 70% Romanian · standard,6073,6220,66,238,146,3,0.3266667,0.8422222,2.42055,6.1514983,-0.0311111,-0.1311111,0.0666667,-0.0933333,-0.1955556,0.0066667
+synthetic,all,quota-both-A,SuperBPE A · 65% Romanian · digits + hyphens,5554,5731,68,223,159,3,0.3933333,0.8111111,3.1868923,6.9457568,-0.0977778,-0.1844444,-0.0177222,-0.0622222,-0.1511667,0.0244444
+synthetic,all,quota-both-B,SuperBPE B · 65% Romanian · digits + hyphens,5740,5893,67,246,137,3,0.34,0.7711111,2.6655052,6.4053767,-0.0444444,-0.1,0.0,-0.0222222,-0.0777778,0.0222222
+synthetic,all,quota-both-C,SuperBPE C · 65% Romanian · digits + hyphens,5782,5884,78,248,124,3,0.2266667,0.7733333,1.7640955,5.4711307,0.0688889,-0.0244444,0.1577778,-0.0244444,-0.1155556,0.0577778
+synthetic,all,quota-baseline-A,SuperBPE A · 65% Romanian · standard,5853,6044,68,218,164,3,0.4244444,0.8644444,3.2632838,7.024931,-0.1288889,-0.2266667,-0.04,-0.1155556,-0.2133333,-0.02
+synthetic,all,quota-baseline-B,SuperBPE B · 65% Romanian · standard,6028,6210,62,236,152,3,0.4044444,0.8355556,3.0192435,6.7720009,-0.1088889,-0.18,-0.0377778,-0.0866667,-0.1644444,-0.0088889
+synthetic,all,quota-baseline-C,SuperBPE C · 65% Romanian · standard,6071,6211,68,238,144,3,0.3111111,0.8355556,2.3060451,6.0328223,-0.0155556,-0.1155556,0.0844444,-0.0866667,-0.1888889,0.0111667
+synthetic,all,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,5740,5893,67,246,137,3,0.34,0.7711111,2.6655052,6.4053767,-0.0444444,-0.1,0.0,-0.0222222,-0.0777778,0.0222222
+synthetic,all,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,5740,5893,67,246,137,3,0.34,0.7711111,2.6655052,6.4053767,-0.0444444,-0.1,0.0,-0.0222222,-0.0777778,0.0222222
+synthetic,all,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,5740,5873,72,246,132,3,0.2955556,0.7488889,2.3170732,6.0442521,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,all,ro70-baseline,RAI BPE 96k (released),6547,6608,90,240,120,3,0.1355556,0.8244444,0.9317245,4.6084383,0.16,0.0444444,0.2755556,-0.0755556,-0.2044444,0.0422222
+synthetic,all,quota-both,BPE 96k · 65% Romanian · digits + hyphens,6263,6269,132,205,113,3,0.0133333,0.8666667,0.0958007,3.7420637,0.2822222,0.1688889,0.3933889,-0.1177778,-0.2444444,0.0022222
+synthetic,all,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,6443,6479,92,254,104,3,0.08,0.7777778,0.5587459,4.221873,0.2155556,0.0888889,0.3466667,-0.0288889,-0.1644444,0.0956111
+synthetic,all,rai-300m-bpe-32k,"RAI Lab 300M · released BPE 32,768",6928,7411,80,139,231,8,1.0733333,1.7933333,6.971709,10.8684458,-0.7777778,-1.0888889,-0.4755556,-1.0444444,-1.3466667,-0.7377778
+synthetic,all,neurograf-80k,Neurograf 80k · original,6223,6678,90,189,171,8,1.0111111,1.7,7.3115861,11.2207038,-0.7155556,-0.9466667,-0.48,-0.9511111,-1.1933333,-0.7177778
+synthetic,all,eurollm-9b,EuroLLM 9B,8587,8538,160,120,170,4,-0.1088889,1.2822222,-0.57063,3.0513564,0.4044444,0.1444444,0.6644444,-0.5333333,-0.8133333,-0.2666667
+synthetic,all,qwen3-152k,Qwen 3 8B,10176,9773,254,112,84,3,-0.8955556,1.42,-3.9602987,-0.4617902,1.1911111,0.9488889,1.4466667,-0.6711111,-0.9866667,-0.4044444
+synthetic,all,llama-3-8b,Llama 3 8B,9915,9464,268,107,75,3,-1.0022222,1.4688889,-4.5486636,-1.0715879,1.2977778,1.0532778,1.5555556,-0.72,-1.0444444,-0.4444444
+synthetic,all,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,8608,8394,216,103,131,4,-0.4755556,1.2755556,-2.4860595,1.0661522,0.7711111,0.5688889,0.9733889,-0.5266667,-0.78,-0.3066111
 pr4,all,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,303,316,7,7,12,3,0.5,1.2692308,4.290429,10.6755574,0.0,-0.2692308,0.2307692,-0.0769231,-0.3076923,0.1923077
 pr4,all,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,304,316,5,9,12,3,0.4615385,1.1538462,3.9473684,10.311493,0.0384615,0.0,0.1153846,0.0384615,0.0,0.1153846
 pr4,all,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,312,323,5,9,12,3,0.4230769,1.1153846,3.525641,9.8639456,0.0769231,-0.0384615,0.2307692,0.0769231,-0.0769231,0.2307692
@@ -36,6 +37,7 @@ pr4,all,quota-baseline-B,SuperBPE B · 65% Romanian · standard,318,332,5,9,12,3
 pr4,all,quota-baseline-C,SuperBPE C · 65% Romanian · standard,321,336,4,10,12,3,0.5769231,1.1153846,4.6728972,11.0814419,-0.0769231,-0.2307692,0.0769231,0.0769231,-0.1153846,0.2692308
 pr4,all,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,309,322,5,9,12,3,0.5,1.1923077,4.2071197,10.5871475,0.0,0.0,0.0,0.0,0.0,0.0
 pr4,all,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,309,322,5,9,12,3,0.5,1.1923077,4.2071197,10.5871475,0.0,0.0,0.0,0.0,0.0,0.0
+pr4,all,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,309,322,5,9,12,3,0.5,1.1923077,4.2071197,10.5871475,0.0,0.0,0.0,0.0,0.0,0.0
 pr4,all,ro70-baseline,RAI BPE 96k (released),355,362,5,9,12,3,0.2692308,1.1923077,1.971831,8.2150043,0.2307692,-0.1153846,0.5769231,0.0,-0.3076923,0.3076923
 pr4,all,quota-both,BPE 96k · 65% Romanian · digits + hyphens,344,346,7,8,11,3,0.0769231,1.3076923,0.5813953,6.73944,0.4230769,0.0769231,0.7692308,-0.1153846,-0.4230769,0.1923077
 pr4,all,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,349,356,5,9,12,3,0.2692308,1.1923077,2.0057307,8.2509795,0.2307692,-0.1153846,0.5769231,0.0,-0.3076923,0.3076923
@@ -59,6 +61,7 @@ synthetic,diacritics,quota-baseline-B,SuperBPE B · 65% Romanian · standard,627
 synthetic,diacritics,quota-baseline-C,SuperBPE C · 65% Romanian · standard,616,616,0,45,0,0,0.0,0.0,0.0,0.0,0.1111111,0.0,0.3333333,0.1111111,0.0,0.3333333
 synthetic,diacritics,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,613,618,0,40,5,1,0.1111111,0.1111111,0.8156607,0.8156607,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,diacritics,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,613,618,0,40,5,1,0.1111111,0.1111111,0.8156607,0.8156607,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,diacritics,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,613,618,0,40,5,1,0.1111111,0.1111111,0.8156607,0.8156607,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,diacritics,ro70-baseline,RAI BPE 96k (released),689,684,5,40,0,1,-0.1111111,0.1111111,-0.7256894,-0.7256894,0.2222222,0.0,0.5555556,0.0,-0.3333333,0.3333333
 synthetic,diacritics,quota-both,BPE 96k · 65% Romanian · digits + hyphens,675,670,5,40,0,1,-0.1111111,0.1111111,-0.7407407,-0.7407407,0.2222222,0.0,0.5555556,0.0,-0.3333333,0.3333333
 synthetic,diacritics,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,669,659,10,35,0,1,-0.2222222,0.2222222,-1.4947683,-1.4947683,0.3333333,0.0,0.7777778,-0.1111111,-0.3333333,0.0
@@ -82,6 +85,7 @@ synthetic,cedilla,quota-baseline-B,SuperBPE B · 65% Romanian · standard,705,70
 synthetic,cedilla,quota-baseline-C,SuperBPE C · 65% Romanian · standard,694,694,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,cedilla,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,699,699,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,cedilla,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,699,699,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,cedilla,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,699,699,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,cedilla,ro70-baseline,RAI BPE 96k (released),695,695,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,cedilla,quota-both,BPE 96k · 65% Romanian · digits + hyphens,683,683,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,cedilla,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,659,659,0,45,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -105,6 +109,7 @@ synthetic,abbreviations,quota-baseline-B,SuperBPE B · 65% Romanian · standard,
 synthetic,abbreviations,quota-baseline-C,SuperBPE C · 65% Romanian · standard,648,648,0,55,0,0,0.0,0.0,0.0,5.0,0.1818182,0.0,0.4545455,0.1818182,0.0,0.4545455
 synthetic,abbreviations,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,623,633,0,45,10,1,0.1818182,0.1818182,1.6051364,6.6853933,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,abbreviations,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,623,633,0,45,10,1,0.1818182,0.1818182,1.6051364,6.6853933,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,abbreviations,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,623,633,0,45,10,1,0.1818182,0.1818182,1.6051364,6.6853933,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,abbreviations,ro70-baseline,RAI BPE 96k (released),700,685,15,40,0,1,-0.2727273,0.2727273,-2.1428571,2.75,0.4545455,0.1818182,0.7272727,-0.0909091,-0.4545455,0.2727273
 synthetic,abbreviations,quota-both,BPE 96k · 65% Romanian · digits + hyphens,695,680,15,40,0,1,-0.2727273,0.2727273,-2.1582734,2.7338129,0.4545455,0.1818182,0.7272727,-0.0909091,-0.4545455,0.2727273
 synthetic,abbreviations,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,700,685,15,40,0,1,-0.2727273,0.2727273,-2.1428571,2.75,0.4545455,0.1818182,0.7272727,-0.0909091,-0.4545455,0.2727273
@@ -128,6 +133,7 @@ synthetic,contractions,quota-baseline-B,SuperBPE B · 65% Romanian · standard,4
 synthetic,contractions,quota-baseline-C,SuperBPE C · 65% Romanian · standard,459,474,0,25,15,1,0.375,0.375,3.2679739,14.5850121,-0.5,-0.875,-0.125,-0.25,-0.75,0.25
 synthetic,contractions,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,444,439,5,35,0,1,-0.125,0.125,-1.1261261,9.7093669,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,contractions,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,444,439,5,35,0,1,-0.125,0.125,-1.1261261,9.7093669,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,contractions,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,444,439,5,35,0,1,-0.125,0.125,-1.1261261,9.7093669,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,contractions,ro70-baseline,RAI BPE 96k (released),515,515,0,40,0,0,0.0,0.0,0.0,10.9589041,-0.125,-0.375,0.0,0.125,0.0,0.375
 synthetic,contractions,quota-both,BPE 96k · 65% Romanian · digits + hyphens,515,480,35,5,0,1,-0.875,0.875,-6.7961165,3.4180077,0.75,0.375,1.0,-0.75,-1.0,-0.375
 synthetic,contractions,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,515,515,0,40,0,0,0.0,0.0,0.0,10.9589041,-0.125,-0.375,0.0,0.125,0.0,0.375
@@ -151,6 +157,7 @@ synthetic,regional,quota-baseline-B,SuperBPE B · 65% Romanian · standard,381,4
 synthetic,regional,quota-baseline-C,SuperBPE C · 65% Romanian · standard,387,411,0,15,20,2,0.6857143,0.6857143,6.2015504,8.0015767,-0.0571429,-0.4857143,0.3714286,-0.0571429,-0.4857143,0.3714286
 synthetic,regional,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,369,391,0,17,18,2,0.6285714,0.6285714,5.9620596,7.7580267,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,regional,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,369,391,0,17,18,2,0.6285714,0.6285714,5.9620596,7.7580267,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,regional,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,369,391,0,17,18,2,0.6285714,0.6285714,5.9620596,7.7580267,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,regional,ro70-baseline,RAI BPE 96k (released),424,434,5,15,15,1,0.2857143,0.5714286,2.3584906,4.0933802,0.3428571,-0.2,0.8,0.0571429,-0.4857143,0.6
 synthetic,regional,quota-both,BPE 96k · 65% Romanian · digits + hyphens,413,423,5,15,15,1,0.2857143,0.5714286,2.4213075,4.1572619,0.3428571,-0.2,0.8,0.0571429,-0.4857143,0.6
 synthetic,regional,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,412,412,5,25,5,1,0.0,0.2857143,0.0,1.6949153,0.6285714,-0.0285714,1.2,0.3428571,-0.4285714,1.0571429
@@ -174,6 +181,7 @@ synthetic,numbers,quota-baseline-B,SuperBPE B · 65% Romanian · standard,371,36
 synthetic,numbers,quota-baseline-C,SuperBPE C · 65% Romanian · standard,376,366,15,5,5,1,-0.4,0.8,-2.6595745,1.5726179,0.0,-0.6,0.6,-0.4,-0.8,0.0
 synthetic,numbers,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,335,325,10,15,0,1,-0.4,0.4,-2.9850746,1.2329656,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,numbers,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,335,325,10,15,0,1,-0.4,0.4,-2.9850746,1.2329656,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,numbers,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,335,325,10,15,0,1,-0.4,0.4,-2.9850746,1.2329656,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,numbers,ro70-baseline,RAI BPE 96k (released),406,391,15,5,5,2,-0.6,1.0,-3.6945813,0.4926108,0.2,-0.4,0.8,-0.6,-1.0,-0.2
 synthetic,numbers,quota-both,BPE 96k · 65% Romanian · digits + hyphens,370,350,15,10,0,2,-0.8,0.8,-5.4054054,-1.2925969,0.4,0.0,0.8,-0.4,-0.8,0.0
 synthetic,numbers,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,406,391,15,5,5,2,-0.6,1.0,-3.6945813,0.4926108,0.2,-0.4,0.8,-0.6,-1.0,-0.2
@@ -197,6 +205,7 @@ synthetic,dates,quota-baseline-B,SuperBPE B · 65% Romanian · standard,251,295,
 synthetic,dates,quota-baseline-C,SuperBPE C · 65% Romanian · standard,251,295,0,0,15,4,2.9333333,2.9333333,17.5298805,17.5298805,-0.9333333,-1.4,0.0,-0.9333333,-1.4,0.0
 synthetic,dates,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,215,245,0,0,15,2,2.0,2.0,13.9534884,13.9534884,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,dates,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,215,245,0,0,15,2,2.0,2.0,13.9534884,13.9534884,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,dates,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,215,245,0,0,15,2,2.0,2.0,13.9534884,13.9534884,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,dates,ro70-baseline,RAI BPE 96k (released),296,330,0,0,15,3,2.2666667,2.2666667,11.4864865,11.4864865,-0.2666667,-0.4,0.0,-0.2666667,-0.4,0.0
 synthetic,dates,quota-both,BPE 96k · 65% Romanian · digits + hyphens,255,275,0,0,15,2,1.3333333,1.3333333,7.8431373,7.8431373,0.6666667,0.0,1.0,0.6666667,0.0,1.0
 synthetic,dates,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,281,315,0,0,15,3,2.2666667,2.2666667,12.0996441,12.0996441,-0.2666667,-0.4,0.0,-0.2666667,-0.4,0.0
@@ -220,6 +229,7 @@ synthetic,currency,quota-baseline-B,SuperBPE B · 65% Romanian · standard,481,4
 synthetic,currency,quota-baseline-C,SuperBPE C · 65% Romanian · standard,481,441,20,10,0,4,-1.3333333,1.3333333,-8.3160083,1.6858817,0.3333333,0.0,0.6666667,-0.3333333,-0.6666667,0.0
 synthetic,currency,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,421,391,20,10,0,3,-1.0,1.0,-7.1258907,3.0058303,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,currency,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,421,391,20,10,0,3,-1.0,1.0,-7.1258907,3.0058303,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,currency,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,421,391,20,10,0,3,-1.0,1.0,-7.1258907,3.0058303,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,currency,ro70-baseline,RAI BPE 96k (released),531,486,20,10,0,4,-1.5,1.5,-8.4745763,1.5100154,0.5,0.1666667,0.8333333,-0.5,-0.8333333,-0.1666667
 synthetic,currency,quota-both,BPE 96k · 65% Romanian · digits + hyphens,471,431,20,10,0,3,-1.3333333,1.3333333,-8.492569,1.4900598,0.3333333,0.0,0.6666667,-0.3333333,-0.6666667,0.0
 synthetic,currency,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,531,486,20,10,0,4,-1.5,1.5,-8.4745763,1.5100154,0.5,0.1666667,0.8333333,-0.5,-0.8333333,-0.1666667
@@ -243,6 +253,7 @@ synthetic,legal,quota-baseline-B,SuperBPE B · 65% Romanian · standard,353,383,
 synthetic,legal,quota-baseline-C,SuperBPE C · 65% Romanian · standard,368,383,5,0,15,3,0.75,2.25,4.076087,13.7575834,0.75,0.25,1.0,0.25,-0.5,1.0
 synthetic,legal,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,315,345,5,0,15,4,1.5,2.5,9.5238095,19.7120709,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,legal,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,315,345,5,0,15,4,1.5,2.5,9.5238095,19.7120709,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,legal,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,315,345,5,0,15,4,1.5,2.5,9.5238095,19.7120709,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,legal,ro70-baseline,RAI BPE 96k (released),383,393,5,0,15,4,0.5,2.5,2.6109661,12.1561722,1.0,0.25,1.75,0.0,-1.25,1.0
 synthetic,legal,quota-both,BPE 96k · 65% Romanian · digits + hyphens,345,355,5,0,15,4,0.5,2.5,2.8985507,12.4705089,1.0,0.25,1.75,0.0,-1.25,1.0
 synthetic,legal,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,383,393,5,0,15,4,0.5,2.5,2.6109661,12.1561722,1.0,0.25,1.75,0.0,-1.25,1.0
@@ -266,6 +277,7 @@ synthetic,mixed,quota-baseline-B,SuperBPE B · 65% Romanian · standard,421,421,
 synthetic,mixed,quota-baseline-C,SuperBPE C · 65% Romanian · standard,421,411,5,15,10,4,-0.3333333,1.0,-2.3752969,-0.5539405,0.3333333,0.0,0.6666667,0.0,-0.5,0.5
 synthetic,mixed,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,398,398,5,10,15,3,0.0,1.0,0.0,1.8656716,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,mixed,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,398,398,5,10,15,3,0.0,1.0,0.0,1.8656716,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,mixed,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,398,398,5,10,15,3,0.0,1.0,0.0,1.8656716,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,mixed,ro70-baseline,RAI BPE 96k (released),435,430,5,10,15,4,-0.1666667,1.1666667,-1.1494253,0.6948019,0.1666667,-0.3333333,0.6666667,-0.1666667,-0.6666667,0.3333333
 synthetic,mixed,quota-both,BPE 96k · 65% Romanian · digits + hyphens,412,412,5,10,15,4,0.0,1.3333333,0.0,1.8656716,0.0,-0.6666667,0.6666667,-0.3333333,-0.8333333,0.3333333
 synthetic,mixed,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,424,419,5,10,15,4,-0.1666667,1.1666667,-1.1792453,0.6644255,0.1666667,-0.3333333,0.6666667,-0.1666667,-0.6666667,0.3333333
@@ -289,6 +301,7 @@ synthetic,names,quota-baseline-B,SuperBPE B · 65% Romanian · standard,267,292,
 synthetic,names,quota-baseline-C,SuperBPE C · 65% Romanian · standard,275,296,2,6,12,3,1.05,1.25,7.6363636,7.6363636,0.2,0.0,0.45,0.1,-0.15,0.45
 synthetic,names,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,255,280,1,7,12,3,1.25,1.35,9.8039216,9.8039216,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,names,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,255,280,1,7,12,3,1.25,1.35,9.8039216,9.8039216,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,names,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,255,280,1,7,12,3,1.25,1.35,9.8039216,9.8039216,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,names,ro70-baseline,RAI BPE 96k (released),291,306,2,6,12,2,0.75,0.95,5.1546392,5.1546392,0.5,0.1,0.9,0.4,-0.1,0.9
 synthetic,names,quota-both,BPE 96k · 65% Romanian · digits + hyphens,278,293,1,8,11,2,0.75,0.85,5.3956835,5.3956835,0.5,0.1,0.9,0.5,0.1,0.9
 synthetic,names,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,288,305,0,8,12,2,0.85,0.85,5.9027778,5.9027778,0.4,-0.1,0.9,0.5,0.1,0.9
@@ -298,52 +311,54 @@ synthetic,names,eurollm-9b,EuroLLM 9B,373,382,7,3,10,2,0.45,1.15,2.4128686,2.412
 synthetic,names,qwen3-152k,Qwen 3 8B,485,460,20,0,0,2,-1.25,1.25,-5.1546392,-5.1546392,2.5,1.5,3.5,0.1,-1.1,1.3
 synthetic,names,llama-3-8b,Llama 3 8B,472,445,20,0,0,2,-1.35,1.35,-5.720339,-5.720339,2.6,1.7,3.5,0.0,-1.3,1.3
 synthetic,names,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,398,388,13,1,6,2,-0.5,1.1,-2.5125628,-2.5125628,1.75,0.95,2.6,0.25,-0.8,1.35
-synthetic,chat,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,435,461,5,12,18,3,0.7428571,1.3142857,5.9770115,21.612964,-0.3142857,-0.7714286,0.2285714,-0.4857143,-0.8571429,-0.1714286
-synthetic,chat,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,451,476,5,12,18,3,0.7142857,1.2857143,5.5432373,21.1151903,-0.2857143,-0.7142857,0.2857143,-0.4571429,-0.8571429,-0.1428571
-synthetic,chat,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,452,477,5,12,18,3,0.7142857,1.0,5.5309735,21.1011171,-0.2857143,-0.5714286,0.0,-0.1714286,-0.4571429,0.0
-synthetic,chat,ro70-baseline-A,SuperBPE A · 70% Romanian · standard,444,475,5,7,23,3,0.8857143,1.4571429,6.981982,22.7662088,-0.4571429,-0.8857143,0.1142857,-0.6285714,-0.8857143,-0.2857143
-synthetic,chat,ro70-baseline-B,SuperBPE B · 70% Romanian · standard,470,495,5,12,18,3,0.7142857,1.2857143,5.3191489,20.8580398,-0.2857143,-0.7142857,0.2857143,-0.4571429,-0.8571429,-0.1428571
-synthetic,chat,ro70-baseline-C,SuperBPE C · 70% Romanian · standard,466,491,5,12,18,3,0.7142857,1.0,5.3648069,20.9104341,-0.2857143,-0.5714286,0.0,-0.1714286,-0.4571429,0.0
-synthetic,chat,quota-both-A,SuperBPE A · 65% Romanian · digits + hyphens,436,466,7,11,17,4,0.8571429,1.2571429,6.8807339,22.6500226,-0.4285714,-0.8571429,-0.1428571,-0.4285714,-0.8571429,-0.1428571
-synthetic,chat,quota-both-B,SuperBPE B · 65% Romanian · digits + hyphens,451,466,7,16,12,3,0.4285714,0.8285714,3.3259424,18.5707535,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,chat,quota-both-C,SuperBPE C · 65% Romanian · digits + hyphens,452,472,7,11,17,3,0.5714286,0.9714286,4.4247788,19.8317133,-0.1428571,-0.4285714,0.0,-0.1428571,-0.4285714,0.0
-synthetic,chat,quota-baseline-A,SuperBPE A · 65% Romanian · standard,450,480,7,11,17,4,0.8571429,1.2571429,6.6666667,22.4043716,-0.4285714,-0.8571429,-0.1428571,-0.4285714,-0.8571429,-0.1428571
-synthetic,chat,quota-baseline-B,SuperBPE B · 65% Romanian · standard,465,480,7,16,12,3,0.4285714,0.8285714,3.2258065,18.4558435,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,chat,quota-baseline-C,SuperBPE C · 65% Romanian · standard,466,486,7,11,17,3,0.5714286,0.9714286,4.2918455,19.679167,-0.1428571,-0.4285714,0.0,-0.1428571,-0.4285714,0.0
-synthetic,chat,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,451,466,7,16,12,3,0.4285714,0.8285714,3.3259424,18.5707535,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,chat,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,451,466,7,16,12,3,0.4285714,0.8285714,3.3259424,18.5707535,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,chat,ro70-baseline,RAI BPE 96k (released),499,509,5,22,8,2,0.2857143,0.5714286,2.004008,17.0537797,0.1428571,-0.4285714,0.7142857,0.2571429,-0.2857143,0.7142857
-synthetic,chat,quota-both,BPE 96k · 65% Romanian · digits + hyphens,490,490,12,16,7,2,0.0,0.6857143,0.0,14.7540984,0.4285714,0.1428571,0.8571429,0.1428571,-0.2857143,0.5714286
-synthetic,chat,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,499,506,5,23,7,2,0.2,0.4857143,1.4028056,16.3638753,0.2285714,-0.3428571,0.7142857,0.3428571,-0.1714286,0.8285714
-synthetic,chat,rai-300m-bpe-32k,"RAI Lab 300M · released BPE 32,768",579,591,10,5,20,4,0.3428571,1.7714286,2.0725389,17.1324216,0.0857143,-1.6285714,1.9428571,-0.9428571,-2.4571429,0.7142857
-synthetic,chat,neurograf-80k,Neurograf 80k · original,485,512,5,5,25,2,0.7714286,1.0571429,5.5670103,21.1424708,-0.3428571,-1.115,0.4285714,-0.2285714,-0.6857143,0.2857143
-synthetic,chat,eurollm-9b,EuroLLM 9B,698,656,25,5,5,3,-1.2,1.7714286,-6.017192,7.849124,1.6285714,0.2857143,2.8571429,-0.9428571,-2.0857143,0.4
-synthetic,chat,qwen3-152k,Qwen 3 8B,811,747,35,0,0,3,-1.8285714,1.8285714,-7.891492,5.6982879,2.2571429,1.4285714,3.1142857,-1.0,-2.0,0.1428571
-synthetic,chat,llama-3-8b,Llama 3 8B,798,734,35,0,0,3,-1.8285714,1.8285714,-8.0200501,5.5507622,2.2571429,1.4285714,3.1142857,-1.0,-2.0,0.1428571
-synthetic,chat,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,689,614,35,0,0,5,-2.1428571,2.1428571,-10.8853411,2.2627234,2.5714286,1.2857143,3.8571429,-1.3142857,-2.8571429,0.0
-synthetic,punctuation,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,266,271,9,6,10,3,0.2,1.4,1.8796992,-0.6672932,0.04,0.0,0.12,-0.04,-0.12,0.0
-synthetic,punctuation,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,276,282,9,6,10,3,0.24,1.36,2.173913,-0.3804348,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,ro70-baseline-A,SuperBPE A · 70% Romanian · standard,276,281,9,6,10,3,0.2,1.4,1.8115942,-0.7336957,0.04,0.0,0.12,-0.04,-0.12,0.0
-synthetic,punctuation,ro70-baseline-B,SuperBPE B · 70% Romanian · standard,286,292,9,6,10,3,0.24,1.36,2.0979021,-0.4545455,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,ro70-baseline-C,SuperBPE C · 70% Romanian · standard,286,292,9,6,10,3,0.24,1.36,2.0979021,-0.4545455,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,quota-both-A,SuperBPE A · 65% Romanian · digits + hyphens,266,271,9,6,10,3,0.2,1.4,1.8796992,-0.6672932,0.04,0.0,0.12,-0.04,-0.12,0.0
-synthetic,punctuation,quota-both-B,SuperBPE B · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,quota-both-C,SuperBPE C · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,quota-baseline-A,SuperBPE A · 65% Romanian · standard,276,281,9,6,10,3,0.2,1.4,1.8115942,-0.7336957,0.04,0.0,0.12,-0.04,-0.12,0.0
-synthetic,punctuation,quota-baseline-B,SuperBPE B · 65% Romanian · standard,287,293,9,6,10,3,0.24,1.36,2.0905923,-0.4616725,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,quota-baseline-C,SuperBPE C · 65% Romanian · standard,287,293,9,6,10,3,0.24,1.36,2.0905923,-0.4616725,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,ro70-baseline,RAI BPE 96k (released),311,318,8,7,10,3,0.28,1.32,2.2508039,-0.3054662,-0.04,-0.12,0.0,0.04,0.0,0.12
-synthetic,punctuation,quota-both,BPE 96k · 65% Romanian · digits + hyphens,301,307,9,6,10,3,0.24,1.36,1.9933555,-0.5564784,0.0,0.0,0.0,0.0,0.0,0.0
-synthetic,punctuation,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,304,307,7,13,5,3,0.12,1.08,0.9868421,-1.5378289,0.12,-0.24,0.6,0.28,0.0,0.68
-synthetic,punctuation,rai-300m-bpe-32k,"RAI Lab 300M · released BPE 32,768",312,350,5,10,10,7,1.52,2.08,12.1794872,9.375,-1.28,-2.8,0.04,-0.72,-2.6,0.88
-synthetic,punctuation,neurograf-80k,Neurograf 80k · original,302,302,5,15,5,3,0.0,1.2,0.0,-2.5,0.24,-0.32,0.8,0.16,-0.44,0.76
-synthetic,punctuation,eurollm-9b,EuroLLM 9B,404,410,8,7,10,3,0.24,1.76,1.4851485,-1.0519802,0.0,-1.0,0.8,-0.4,-1.2,0.4
-synthetic,punctuation,qwen3-152k,Qwen 3 8B,484,497,5,7,13,3,0.52,1.32,2.6859504,0.1188017,-0.28,-0.84,0.0,0.04,0.0,0.12
-synthetic,punctuation,llama-3-8b,Llama 3 8B,475,488,5,7,13,3,0.52,1.32,2.7368421,0.1684211,-0.28,-0.84,0.0,0.04,0.0,0.12
-synthetic,punctuation,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,400,387,8,12,5,3,-0.52,0.92,-3.25,-5.66875,0.76,0.12,1.4,0.44,-0.4,1.4
+synthetic,chat,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,435,461,5,12,18,3,0.7428571,1.3142857,5.9770115,21.612964,-0.6,-1.2857143,0.0857143,-0.4857143,-1.1714286,0.2
+synthetic,chat,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,451,476,5,12,18,3,0.7142857,1.2857143,5.5432373,21.1151903,-0.5714286,-1.2857143,0.1428571,-0.4571429,-1.0285714,-0.0285714
+synthetic,chat,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,452,477,5,12,18,3,0.7142857,1.0,5.5309735,21.1011171,-0.5714286,-1.1428571,-0.1428571,-0.1714286,-0.4571429,0.0
+synthetic,chat,ro70-baseline-A,SuperBPE A · 70% Romanian · standard,444,475,5,7,23,3,0.8857143,1.4571429,6.981982,22.7662088,-0.7428571,-1.4571429,0.0,-0.6285714,-1.1714286,-0.1714286
+synthetic,chat,ro70-baseline-B,SuperBPE B · 70% Romanian · standard,470,495,5,12,18,3,0.7142857,1.2857143,5.3191489,20.8580398,-0.5714286,-1.2857143,0.1428571,-0.4571429,-1.0285714,-0.0285714
+synthetic,chat,ro70-baseline-C,SuperBPE C · 70% Romanian · standard,466,491,5,12,18,3,0.7142857,1.0,5.3648069,20.9104341,-0.5714286,-1.1428571,-0.1428571,-0.1714286,-0.4571429,0.0
+synthetic,chat,quota-both-A,SuperBPE A · 65% Romanian · digits + hyphens,436,466,7,11,17,4,0.8571429,1.2571429,6.8807339,22.6500226,-0.7142857,-1.2857143,-0.2857143,-0.4285714,-1.1428571,0.2857143
+synthetic,chat,quota-both-B,SuperBPE B · 65% Romanian · digits + hyphens,451,466,7,16,12,3,0.4285714,0.8285714,3.3259424,18.5707535,-0.2857143,-0.5714286,0.0,0.0,-0.4285714,0.4285714
+synthetic,chat,quota-both-C,SuperBPE C · 65% Romanian · digits + hyphens,452,472,7,11,17,3,0.5714286,0.9714286,4.4247788,19.8317133,-0.4285714,-1.0,0.0,-0.1428571,-0.4285714,0.0
+synthetic,chat,quota-baseline-A,SuperBPE A · 65% Romanian · standard,450,480,7,11,17,4,0.8571429,1.2571429,6.6666667,22.4043716,-0.7142857,-1.2857143,-0.2857143,-0.4285714,-1.1428571,0.2857143
+synthetic,chat,quota-baseline-B,SuperBPE B · 65% Romanian · standard,465,480,7,16,12,3,0.4285714,0.8285714,3.2258065,18.4558435,-0.2857143,-0.5714286,0.0,0.0,-0.4285714,0.4285714
+synthetic,chat,quota-baseline-C,SuperBPE C · 65% Romanian · standard,466,486,7,11,17,3,0.5714286,0.9714286,4.2918455,19.679167,-0.4285714,-1.0,0.0,-0.1428571,-0.4285714,0.0
+synthetic,chat,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,451,466,7,16,12,3,0.4285714,0.8285714,3.3259424,18.5707535,-0.2857143,-0.5714286,0.0,0.0,-0.4285714,0.4285714
+synthetic,chat,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,451,466,7,16,12,3,0.4285714,0.8285714,3.3259424,18.5707535,-0.2857143,-0.5714286,0.0,0.0,-0.4285714,0.4285714
+synthetic,chat,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,451,456,12,16,7,3,0.1428571,0.8285714,1.1086475,16.0263167,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,chat,ro70-baseline,RAI BPE 96k (released),499,509,5,22,8,2,0.2857143,0.5714286,2.004008,17.0537797,-0.1428571,-0.7142857,0.4285714,0.2571429,-0.2857143,0.7142857
+synthetic,chat,quota-both,BPE 96k · 65% Romanian · digits + hyphens,490,490,12,16,7,2,0.0,0.6857143,0.0,14.7540984,0.1428571,-0.2857143,0.5714286,0.1428571,-0.2857143,0.5714286
+synthetic,chat,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,499,506,5,23,7,2,0.2,0.4857143,1.4028056,16.3638753,-0.0571429,-0.6285714,0.5142857,0.3428571,-0.1714286,0.7714286
+synthetic,chat,rai-300m-bpe-32k,"RAI Lab 300M · released BPE 32,768",579,591,10,5,20,4,0.3428571,1.7714286,2.0725389,17.1324216,-0.2,-2.1142857,1.8,-0.9428571,-2.2857143,0.7142857
+synthetic,chat,neurograf-80k,Neurograf 80k · original,485,512,5,5,25,2,0.7714286,1.0571429,5.5670103,21.1424708,-0.6285714,-1.4857143,0.2857143,-0.2285714,-0.6857143,0.2857143
+synthetic,chat,eurollm-9b,EuroLLM 9B,698,656,25,5,5,3,-1.2,1.7714286,-6.017192,7.849124,1.3428571,-0.1435714,2.7428571,-0.9428571,-2.0857143,0.4
+synthetic,chat,qwen3-152k,Qwen 3 8B,811,747,35,0,0,3,-1.8285714,1.8285714,-7.891492,5.6982879,1.9714286,1.0,2.9428571,-1.0,-2.0,0.2857143
+synthetic,chat,llama-3-8b,Llama 3 8B,798,734,35,0,0,3,-1.8285714,1.8285714,-8.0200501,5.5507622,1.9714286,1.0,2.9428571,-1.0,-2.0,0.2857143
+synthetic,chat,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,689,614,35,0,0,5,-2.1428571,2.1428571,-10.8853411,2.2627234,2.2857143,1.1428571,3.5714286,-1.3142857,-2.5714286,-0.1428571
+synthetic,punctuation,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,266,271,9,6,10,3,0.2,1.4,1.8796992,-0.6672932,-0.36,-1.2,0.12,-0.44,-1.24,0.0
+synthetic,punctuation,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,276,282,9,6,10,3,0.24,1.36,2.173913,-0.3804348,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,ro70-baseline-A,SuperBPE A · 70% Romanian · standard,276,281,9,6,10,3,0.2,1.4,1.8115942,-0.7336957,-0.36,-1.2,0.12,-0.44,-1.24,0.0
+synthetic,punctuation,ro70-baseline-B,SuperBPE B · 70% Romanian · standard,286,292,9,6,10,3,0.24,1.36,2.0979021,-0.4545455,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,ro70-baseline-C,SuperBPE C · 70% Romanian · standard,286,292,9,6,10,3,0.24,1.36,2.0979021,-0.4545455,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-both-A,SuperBPE A · 65% Romanian · digits + hyphens,266,271,9,6,10,3,0.2,1.4,1.8796992,-0.6672932,-0.36,-1.2,0.12,-0.44,-1.24,0.0
+synthetic,punctuation,quota-both-B,SuperBPE B · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-both-C,SuperBPE C · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-baseline-A,SuperBPE A · 65% Romanian · standard,276,281,9,6,10,3,0.2,1.4,1.8115942,-0.7336957,-0.36,-1.2,0.12,-0.44,-1.24,0.0
+synthetic,punctuation,quota-baseline-B,SuperBPE B · 65% Romanian · standard,287,293,9,6,10,3,0.24,1.36,2.0905923,-0.4616725,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-baseline-C,SuperBPE C · 65% Romanian · standard,287,293,9,6,10,3,0.24,1.36,2.0905923,-0.4616725,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,277,283,9,6,10,3,0.24,1.36,2.166065,-0.3880866,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,277,273,9,6,10,2,-0.16,0.96,-1.4440433,-3.9079422,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,punctuation,ro70-baseline,RAI BPE 96k (released),311,318,8,7,10,3,0.28,1.32,2.2508039,-0.3054662,-0.44,-1.24,0.0,-0.36,-1.2,0.12
+synthetic,punctuation,quota-both,BPE 96k · 65% Romanian · digits + hyphens,301,307,9,6,10,3,0.24,1.36,1.9933555,-0.5564784,-0.4,-1.2,0.0,-0.4,-1.2,0.0
+synthetic,punctuation,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,304,307,7,13,5,3,0.12,1.08,0.9868421,-1.5378289,-0.28,-1.2,0.52,-0.12,-1.12,0.6
+synthetic,punctuation,rai-300m-bpe-32k,"RAI Lab 300M · released BPE 32,768",312,350,5,10,10,7,1.52,2.08,12.1794872,9.375,-1.68,-4.0,0.04,-1.12,-3.8,0.88
+synthetic,punctuation,neurograf-80k,Neurograf 80k · original,302,302,5,15,5,3,0.0,1.2,0.0,-2.5,-0.16,-1.16,0.8,-0.24,-1.24,0.72
+synthetic,punctuation,eurollm-9b,EuroLLM 9B,404,410,8,7,10,3,0.24,1.76,1.4851485,-1.0519802,-0.4,-1.4,0.4,-0.8,-1.4,-0.2
+synthetic,punctuation,qwen3-152k,Qwen 3 8B,484,497,5,7,13,3,0.52,1.32,2.6859504,0.1188017,-0.68,-1.48,0.0,-0.36,-1.2,0.12
+synthetic,punctuation,llama-3-8b,Llama 3 8B,475,488,5,7,13,3,0.52,1.32,2.7368421,0.1684211,-0.68,-1.48,0.0,-0.36,-1.2,0.12
+synthetic,punctuation,gemma-2-256k,RoGemma 2 9B · OpenLLM-Ro,400,387,8,12,5,3,-0.52,0.92,-3.25,-5.66875,0.36,-0.08,0.8,0.04,-0.56,0.6
 synthetic,ocr,ro70-both-A,SuperBPE A · 70% Romanian · digits + hyphens,320,365,5,0,25,3,1.5,1.8333333,14.0625,6.5829918,0.3333333,0.0,0.6666667,0.3333333,0.0,0.6666667
 synthetic,ocr,ro70-both-B,SuperBPE B · 70% Romanian · digits + hyphens,315,365,5,0,25,3,1.6666667,2.0,15.8730159,8.2747853,0.1666667,0.0,0.5,0.1666667,0.0,0.5
 synthetic,ocr,ro70-both-C,SuperBPE C · 70% Romanian · digits + hyphens,330,385,5,0,25,3,1.8333333,2.1666667,16.6666667,9.0163934,0.0,0.0,0.0,0.0,0.0,0.0
@@ -358,6 +373,7 @@ synthetic,ocr,quota-baseline-B,SuperBPE B · 65% Romanian · standard,337,392,5,
 synthetic,ocr,quota-baseline-C,SuperBPE C · 65% Romanian · standard,342,397,5,0,25,3,1.8333333,2.1666667,16.0818713,8.4699454,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,ocr,quota-both-B-reuse,SuperBPE B Reuse · 65% Romanian · digits + hyphens,325,380,5,0,25,3,1.8333333,2.1666667,16.9230769,9.2559899,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,ocr,quota-both-B-unicode,SuperBPE B Unicode · 65% Romanian · digits + hyphens,325,380,5,0,25,3,1.8333333,2.1666667,16.9230769,9.2559899,0.0,0.0,0.0,0.0,0.0,0.0
+synthetic,ocr,quota-both-B-unicode-regional,SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens,325,380,5,0,25,3,1.8333333,2.1666667,16.9230769,9.2559899,0.0,0.0,0.0,0.0,0.0,0.0
 synthetic,ocr,ro70-baseline,RAI BPE 96k (released),372,432,5,0,25,3,2.0,2.3333333,16.1290323,8.5140137,-0.1666667,-0.5,0.0,-0.1666667,-0.5,0.0
 synthetic,ocr,quota-both,BPE 96k · 65% Romanian · digits + hyphens,360,420,5,0,25,3,2.0,2.3333333,16.6666667,9.0163934,-0.1666667,-0.5,0.0,-0.1666667,-0.5,0.0
 synthetic,ocr,bpe-128k-ro70,BPE 128k · 70% Romanian · standard,372,427,5,0,25,3,1.8333333,2.1666667,14.7849462,7.2580645,0.0,-0.5,0.5,0.0,-0.5,0.5

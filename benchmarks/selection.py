@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rai_superbpe import DEFAULT, SuperBPE, display_name, normalize, raw_batch
+from rai_superbpe import MODELS, REGIONAL, UNICODE, SuperBPE, display_name, normalize, raw_batch
 from rai_superbpe.names import RELEASE
 from rai_superbpe.prefill import plan_prefill
 from training import robust_pilot as pilot
@@ -149,7 +149,7 @@ def probes(tokenizers):
             row.update(survival(tok, clean, pairs))
             row["rules_sha256"] = tok.manifest["rules_sha256"]
             row["changed_rules"] = tok.manifest.get("selection", {}).get("replacements", 0)
-        if key == DEFAULT_RUN:
+        if key in (DEFAULT_RUN, "append"):
             validate_prefill(tok, appends)
         row["cache"] = deferred(tok, appends)
         result["models"][key] = row
@@ -189,7 +189,7 @@ def collect(work, inputs, full=False, device="cuda"):
             yield key, store.tokenizer(key, store.resolve(home, key))
 
     data = probes(models())
-    original = display_name(DEFAULT)
+    original = display_name(UNICODE)
     control = snapshots[DEFAULT_RUN]
     archived = read(ROOT / "reports/linguistic/g2.json")["models"]
     for key, row in data["models"].items():
@@ -289,6 +289,8 @@ def validate(data):
                 raise ValueError("Append-only control lengthened a public input")
     if base["public"] != 2240189 or base["rules_sha256"] != read(fit.PROFILE / "manifest.json")["rules_sha256"]:
         raise ValueError("Unexpected reference tokenizer")
+    if data["models"]["append"]["rules_sha256"] != read(MODELS / REGIONAL / "manifest.json")["rules_sha256"]:
+        raise ValueError("Regional rules differ from the released checkpoint")
     extended_keys = {k for k, r in data["models"].items() if "extended" in r}
     if extended_keys:
         if extended_keys != set(ARMS):
@@ -317,7 +319,7 @@ def render(data, output, check=False):
 
     archive = read(ROOT / "reports/encoding-optimization-58.json")
     timing = archive["models"]
-    original = read(ROOT / "reports/throughput.json")
+    original = read(ROOT / "reports/throughput-58.json")
     if (timing.keys() != original["models"].keys() or archive["documents"] != original["documents"]
             or archive["source_bytes"] != original["source_bytes"]):
         raise ValueError("CPU inputs differ from the original roster")

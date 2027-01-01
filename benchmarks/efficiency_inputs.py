@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from rai_superbpe import MODELS, load, raw_batch
+from rai_superbpe import MODELS, REGIONAL, load, raw_batch
 from rai_superbpe.names import COVERAGE, RELEASE
 
 from .common import EXPERIMENT, ROOT, domains, read, write
@@ -41,8 +41,9 @@ def prompt_lengths():
             if native.decode(truth, False) in text:
                 repeated[str(width)].append(i)
     result = {}
-    fits = sorted(p.parent.name for p in MODELS.glob("*/stage1.json"))
-    for key in [RELEASE, PARENT, *fits, *COVERAGE]:
+    # Keep the trained fits first, followed by coverage profiles in release order.
+    fits = sorted(p.parent.name for p in MODELS.glob("*-[ABC]/stage1.json"))
+    for key in [RELEASE, PARENT, *fits, *COVERAGE, REGIONAL]:
         tok = load(key)
         ids = raw_batch(tok, texts)
         if any(tok.decode(row, False) != text for row, text in zip(ids, texts, strict=True)):

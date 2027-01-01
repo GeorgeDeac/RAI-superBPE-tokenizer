@@ -2,10 +2,11 @@
 
 import json
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import DEFAULT, UNICODE
+from rai_superbpe.names import RELEASE
 
 from .common import ROOT, read
-from .compare_common import name
+from .compare_common import name, short
 from .compare_features import GROUPS
 from .compare_features_figures import bars, scatter
 from .compare_features_stats import rank, rewrites, short_probes, throughput
@@ -87,7 +88,7 @@ def panel(models, heading):
         "<summary><strong>Paired intervals, frontier frequency and decoding checks</strong></summary>",
         "",
         (
-            "The difference is the row’s mean absolute change minus that of SuperBPE B Unicode. "
+            f"The difference is the row’s mean absolute change minus that of {short(DEFAULT)}. "
             "Positive values favor the default. Intervals are pointwise. The final three columns count texts "
             "with any raw change, differences after Romanian normalization, and at least one unknown ID. "
             "These counts can overlap."
@@ -114,15 +115,17 @@ def panel(models, heading):
 
 
 def rewrite_report(full, subset):
+    current, previous = full[DEFAULT], full[UNICODE]
     return "\n".join(
         [
             "# How much do Romanian rewrites change token counts?",
             "",
             (
-                "The same tokenizer can be stable in tokens and less stable in percentage terms. "
-                "SuperBPE B Unicode tied for the smallest absolute change but ranked 29th relative to starting length. "
-                "It used 11,633 tokens across both versions. Released RAI BPE 96k used 13,155. "
-                "The paired interval for the difference in mean absolute change includes zero."
+                f"**{short(DEFAULT)}** had the smallest mean absolute change ({current['absolute']:.3f} tokens "
+                f"per pair). Relative to starting length, its change was {current['relative']:.2f}% "
+                f"(rank {rank(full, 'relative')[DEFAULT]} of {len(full)}). Across both versions it used {current['both']:,} "
+                f"tokens, compared with {previous['both']:,} for {short(UNICODE)} and {full[RELEASE]['both']:,} "
+                f"for {name(RELEASE)}. Both paired intervals for the difference in mean absolute change include zero."
             ),
             "",
             "![Selected tokenizers ranked by mean absolute change with and without cedilla spelling](rewrites.svg)",
@@ -142,14 +145,15 @@ def rewrite_report(full, subset):
                 "does at least as well on size and absolute change and strictly better on one."
             ),
             "",
-            "![All 67 tokenizers on size and mean absolute change](rewrites-frontier.svg)",
+            f"![All {len(full)} tokenizers on size and mean absolute change](rewrites-frontier.svg)",
             "",
             "## Why include a second ranking?",
             "",
             (
                 "The default maps ş/ţ to ș/ț, so all 45 legacy-spelling controls contribute zero. "
                 "Neurograf 80k preserves those spellings. They account for 397 of its 765 absolute token changes. "
-                "Omitting those pairs shifts its mean from 1.700 to 0.909 and the default’s from 0.771 to 0.857. "
+                f"Omitting those pairs shifts its mean from 1.700 to 0.909 and the default’s from "
+                f"{current['absolute']:.3f} to {subset[DEFAULT]['absolute']:.3f}. "
                 "The separate Neurograf row with Romanian normalization is a local control."
             ),
             "",
@@ -199,8 +203,10 @@ def technical_report(technical):
             "![Technical tokens across the three holdouts](technical.svg)",
             "",
             (
-                "The best unmodified tokenizer used 465 tokens. SuperBPE B Unicode used 474. "
-                "All 67 reproduced the inputs exactly. Romanian normalization leaves these sentences unchanged. "
+                f"The shortest encoding used {min(r['total'] for r in technical.values())} tokens. "
+                f"{short(DEFAULT)} and {short(UNICODE)} each used {technical[DEFAULT]['total']} tokens. "
+                f"All {len(technical)} reproduced the inputs exactly. "
+                "Romanian normalization leaves these sentences unchanged. "
                 "The tiny, targeted set cannot establish a general advantage on technical text."
             ),
             "",
@@ -208,7 +214,7 @@ def technical_report(technical):
             "",
             (
                 "These [pilot variants](../../docs/domain.md) have access to domain vocabulary and stay separate "
-                "from the open comparison. The input hashes and default counts match the "
+                "from the open comparison. The input hashes and SuperBPE B Unicode counts match the "
                 "[original experiment](../domain/compression.json). The token counts measure length alone. "
                 "The seven-term model actually raised prediction loss on the target sentences."
             ),
@@ -240,14 +246,15 @@ def prompt_report(prompts):
             (
                 "For each [passage and question](../../data/rai108/test.jsonl), we joined the two with a newline, "
                 "applied Romanian normalization and compared this version with the same text stripped of diacritics. "
-                "All 67 tokenizers reproduced both inputs exactly. Removing diacritics can change meaning."
+                f"All {len(prompts)} tokenizers reproduced both inputs exactly. Removing diacritics can change meaning."
             ),
             "",
             "![Selected tokenizers ranked by length after removing diacritics](rai108.svg)",
             "",
             (
-                "SuperBPE B Unicode tied for fourth by stripped length and ranked 27th by mean absolute change. "
-                "Its prompts grew by 58 tokens in total. Counting both increases and decreases gives 84 tokens of movement. "
+                f"{short(DEFAULT)} and {short(UNICODE)} tied for fourth by stripped length and 27th by mean "
+                "absolute change. For each tokenizer, removing diacritics added 58 tokens across the 108 prompts. "
+                "Counting both increases and decreases gives 84 tokens of movement. "
                 "Ranks reflect length on the stripped text, with a second rank for stability. "
                 "The signed change is relative to the original token total. Absolute change and its nearest-rank "
                 "95th percentile are in tokens per prompt. See the [G2 spelling study](../g2-bakeoff/README.md) for longer texts."
@@ -284,8 +291,10 @@ def number_report(numbers):
             "",
             (
                 "Each string from `000` through `999` was encoded alone, including leading zeros and no leading space. "
-                "All 67 tokenizers decoded all strings exactly. Fifteen kept every triple in one token, including "
-                "SuperBPE B Unicode. Thirty-seven kept none. The complete distribution matters when a tokenizer "
+                f"All {len(numbers)} tokenizers decoded all strings exactly. "
+                f"Of these, {sum(r['single'] == 1000 for r in numbers.values())} kept every triple in one token, "
+                f"including {short(DEFAULT)} and {short(UNICODE)}. Thirty-seven kept none. "
+                "The distribution matters when a tokenizer "
                 "adds a separate word boundary or splits digits individually."
             ),
             "",
@@ -313,14 +322,21 @@ def number_report(numbers):
 
 def speed_report(timing):
     rows = timing["models"]
+    encode = rank(rows, "encode_MBps", True)
     decode = rank(rows, "decode_MBps", True)
+    current, previous = rows[DEFAULT], rows[UNICODE]
     return "\n".join(
         [
             "# CPU speed on the same Romanian documents",
             "",
-            "This historical comparison predates the new two-stage Cython encoder. "
-            "See the [updated 58-tokenizer replay](../selection/cpu.md) and "
-            "[interleaved Rust comparison](../../docs/encoding-optimization.md).",
+            (
+                f"All {len(rows)} tokenizers ran in one session with other CPU work running concurrently. "
+                f"**{short(DEFAULT)}** reached {current['encode_MBps']:.2f} MB/s for batch encoding "
+                f"(rank {encode[DEFAULT]}) and {current['decode_MBps']:.2f} MB/s for per-document decoding "
+                f"(rank {decode[DEFAULT]}). {short(UNICODE)} reached "
+                f"{previous['encode_MBps']:.2f} and {previous['decode_MBps']:.2f} MB/s respectively. "
+                "System load, backend and token counts affect these rates. Small rank gaps can reflect timing noise."
+            ),
             "",
             (
                 "The [timing archive](../throughput.json) covers 90 normalized documents, with 69 from Wikipedia, "
@@ -332,16 +348,16 @@ def speed_report(timing):
             "![Selected tokenizers ordered by CPU encoding speed with paired decoding speeds](throughput.svg)",
             "",
             (
-                "Salamandra 2B encoded fastest. SuperBPE B Unicode ranked 56th for batch encoding and fifth for "
-                "per-document decoding. The backend, number of IDs and hardware all affect throughput. "
+                f"**{name(next(iter(encode)))}** encoded fastest. The SuperBPE rows use the two-stage Cython encoder. "
                 "Lab Unigram 32,768 failed exact decoding on nine documents. Its speeds include those documents."
             ),
             "",
             (
                 f"Recorded on {timing['platform']} with {timing['cpu']}, Python {timing['python']}, tokenizers "
-                f"{timing['tokenizers']} and {timing['workers']} Rayon threads. Small rank gaps can reflect timing noise. "
-                "The [eight-domain runtime study](../coverage/README.md#runtime-and-integration) uses a separate workload. "
-                "The table keeps the original measurements together so changes in system load do not alter the ranking."
+                f"{timing['tokenizers']} and {timing['workers']} Rayon threads. "
+                "The [native encoder study](../selection/cpu.md), [interleaved Rust comparison]"
+                "(../../docs/encoding-optimization.md) and [eight-domain runtime study]"
+                "(../coverage/README.md#runtime-and-integration) use separate measurements."
             ),
             "",
             table(
@@ -366,7 +382,7 @@ def speed_report(timing):
                         decode[k],
                         r["roundtrip_failures"],
                     ]
-                    for k, i in rank(rows, "encode_MBps", True).items()
+                    for k, i in encode.items()
                     for r in [rows[k]]
                 ),
             ),

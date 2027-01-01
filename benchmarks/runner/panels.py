@@ -77,7 +77,7 @@ def dependencies(suite, root, inputs) -> list[Path]:
     elif suite == "parallel":
         modules.update(("parallel_stats", "flores_plus", "flores_plus_stats"))
         files += [_folder(inputs, "parallel") / f"{k}.tgz" for k in parallel_inputs.LOCK["archives"]]
-        files += [root / "reports/parallel/counts.json.gz"]
+        files += [root / "reports/parallel/counts.json.gz", root / "reports/flores-plus/regional-counts.json.gz"]
         files += [
             root / "data/flores-plus" / f
             for f in ("flores.json", "flores-parity.csv", "frozen-counts.json.gz", "additions-counts.json.gz")

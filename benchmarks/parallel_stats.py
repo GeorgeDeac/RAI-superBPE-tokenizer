@@ -18,7 +18,7 @@ DRAWS, SEED = 10_000, 42
 LANGS = ("ro", "en")
 NEURO = "neurograf-80k"
 ARMS = (PARENT+"-A", B96, PARENT+"-C")
-FOCUS = (*ARMS, *COVERAGE, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
+FOCUS = (*ARMS, *COVERAGE, DEFAULT, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
          "qwen4", "o200k", "mistral5", "inkling", "glm54", "deepseek", "llama-3-8b", "kimi")
 
 
@@ -139,6 +139,8 @@ def matched(data, sweep):
 
 def layout(layout_data):
     public = read(ROOT / "reports" / "public.json")
+    if set(public["models"]) != set(ALL) - REFS.keys():
+        raise ValueError("Unexpected public comparison roster")
     if layout_data["inputs"] != public["corpus"] or set(layout_data["models"]) != set(ALL):
         raise ValueError("Unexpected layout control")
     n = sum(r["docs"] for r in public["corpus"].values())

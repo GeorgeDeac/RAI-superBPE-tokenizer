@@ -2,15 +2,16 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 
 from rai_superbpe import B96, DEFAULT, MODELS, RAISuperBPETokenizerFast, display_name
-from rai_superbpe.names import COVERAGE
+from rai_superbpe.names import COVERAGE, REGIONAL, UNICODE
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE_PATHS = {name: "variants/ro65-digits-hyphens-b-" + name.rsplit("-", 1)[1] for name in COVERAGE}
+PROFILE_PATHS = {name: "variants/ro65-digits-hyphens-b" + name.removeprefix(B96)
+                 for name in (*COVERAGE, REGIONAL)}
 
 
 def variant_path(name, root):
@@ -25,24 +26,29 @@ def variant_path(name, root):
 
 
 def release_rows(fits, release):
-    expected = {p.parent.name for p in MODELS.glob("*/stage1.json")}
+    # The regional bundle has its own stage1.json, unlike the two coverage profiles.
+    expected = {p.parent.name for p in MODELS.glob("*/manifest.json")}
+    previous = expected - {REGIONAL}
     rows = [dict(v) for v in fits["variants"]]
     ids = {v["id"] for v in rows}
     root = fits["default"]
-    if (root not in (B96, DEFAULT) or root not in ids or ids not in (expected, expected.union(COVERAGE))
-            or len(ids) != len(rows)):
+    catalogs = ((B96, previous.difference(COVERAGE)), (B96, previous),
+                (UNICODE, previous), (REGIONAL, expected))
+    if (root, ids) not in catalogs or root not in ids or len(ids) != len(rows):
         raise ValueError("Catalog does not match the installed release")
     for row in rows:
         if row["subfolder"] != variant_path(row["id"], root):
             raise ValueError(f"Unexpected catalog path for {row['id']}")
     if release:
-        for name in COVERAGE:
+        for name in (*COVERAGE, REGIONAL):
             if name in ids:
                 continue
             meta = json.loads((MODELS / name / "manifest.json").read_bytes())
-            rows.append(dict(name=display_name(name), id=name,
-                             vocabulary=meta["vocab"], stage1=meta["cutoff"], stage2=meta["rules"],
-                             coverage=meta["coverage"]["mode"]))
+            row = {"name": display_name(name), "id": name, "vocabulary": meta["vocab"],
+                   "stage1": meta["cutoff"], "stage2": meta["rules"]}
+            if name in COVERAGE:
+                row["coverage"] = meta["coverage"]["mode"]
+            rows.append(row)
         for row in rows:
             row["subfolder"] = variant_path(row["id"], DEFAULT)
     return rows
@@ -83,12 +89,12 @@ def prepare(catalog, output, release=False):
                         # tokenizer_config.json advertises both AutoTokenizer paths.
                         data = b'{"tokenizer_class": "RAISuperBPETokenizer"}\n'
                     (target / src.name).write_bytes(data)
-                    if name == DEFAULT and not relative:
-                        # Keep the v1.2 Unicode subfolder usable on main.
+                    if not relative and name in PROFILE_PATHS:
+                        # Keep a named copy of the root, including on v1.3 runtime updates.
                         alias = output / PROFILE_PATHS[name]
                         alias.mkdir(parents=True, exist_ok=True)
                         (alias / src.name).write_bytes(data)
-        print("Verified", name, flush=True)
+        print("Verified", display_name(name), flush=True)
     if release:
         fits["variants"] = variants
         (output / "catalog.json").write_bytes((json.dumps(fits, ensure_ascii=False, indent=2) + "\n").encode())
@@ -99,11 +105,8 @@ def prepare(catalog, output, release=False):
         render_assets(output / "assets")
 
 
-def render_assets(dest):
-    from resvg_py import svg_to_bytes
-
-    dest.mkdir()
-    for name, source in {
+def asset_sources():
+    return {
         "romanian-leaderboard": "figures/public",
         "flores-ro-en": "figures/parallel",
         "training-mix": "figures/training-mix",
@@ -125,7 +128,18 @@ def render_assets(dest):
         )},
         "domain-bpb": "domain/bpb",
         "g4-answers": "g4/answers",
-    }.items():
+        **{"selection-" + key: "selection/" + key for key in ("coverage", "prefill", "scratch")},
+        **{key: "figures/" + key for key in ("quality", "runtime")},
+        **{"default-" + p.stem: "default/" + p.stem
+           for p in sorted((ROOT / "reports/default").glob("*.svg")) if p.is_file()},
+    }
+
+
+def render_assets(dest):
+    from resvg_py import svg_to_bytes
+
+    dest.mkdir()
+    for name, source in asset_sources().items():
         svg = (ROOT / "reports" / (source + ".svg")).read_text(encoding="utf-8")
         (dest / (name + ".png")).write_bytes(svg_to_bytes(svg_string=svg, width=2080))
 
@@ -134,6 +148,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalog", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--release", action="store_true", help="Stage all 14 bundles, the catalog, model card and figures")
+    parser.add_argument("--release", action="store_true", help="Stage all 15 bundles, the catalog, model card and figures")
     args = parser.parse_args()
     prepare(args.catalog, args.output, args.release)

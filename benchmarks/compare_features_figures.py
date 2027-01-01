@@ -2,7 +2,7 @@
 
 from html import escape
 
-from rai_superbpe import DEFAULT, EXTERNAL
+from rai_superbpe import DEFAULT, EXTERNAL, UNICODE
 from rai_superbpe.names import RELEASE
 
 from .compare_common import SHOW, name, short
@@ -61,7 +61,7 @@ def bars(title, subtitle, table, metric, columns, *, highest=False, extra=()):
 
 def scatter(table):
     title = "Compression and sensitivity to Romanian rewrites"
-    subtitle = "450 pairs  ·  Lower left is better  ·  Identical points overlap"
+    subtitle = f"{len(table)} tokenizers  ·  450 pairs  ·  Lower left is better"
     c = Chart(525, title, subtitle)
     c.label(28, 37, title, 26, INK, 700)
     c.label(28, 66, subtitle, 16, MUTED)
@@ -90,7 +90,8 @@ def scatter(table):
         dot(c, x(r["both"]), y(r["absolute"]), color, bool(r["loss"]), 6 if r.get("front") else 4)
         c.items.append("</g>")
     for key, lx, ly in (
-        (DEFAULT, 283, 423),
+        (DEFAULT, 369, 429),
+        (UNICODE, 159, 310),
         (RELEASE, 326, 333),
         ("neurograf-80k", 304, 171),
         ("o200k", 739, 361),
@@ -109,6 +110,7 @@ def scatter(table):
         dot(c, pos, 60, color)
         c.label(pos + 12, 65, key, 15, color, 550)
     c.label(
-        28, 510, "Open square = unresolved text loss. This tokenizer is excluded from the frontier.", 14, MUTED
+        28, 510, "Identical points overlap. The open square marks text loss and is excluded from the frontier.",
+        14, MUTED,
     )
     return c.svg()

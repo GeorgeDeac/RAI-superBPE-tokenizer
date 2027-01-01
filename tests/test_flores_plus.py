@@ -8,9 +8,22 @@ from xml.etree import ElementTree
 import numpy as np
 import pytest
 
-from benchmarks.flores_plus import DATA, EURO, LANGS, REPORT, REUSE, UNICODE, B, reference
+from benchmarks.common import sha
+from benchmarks.flores_plus import (
+    DATA,
+    EURO,
+    LANGS,
+    PROFILES,
+    REGIONAL,
+    REPORT,
+    REUSE,
+    UNICODE,
+    B,
+    archive_path,
+    reference,
+)
 from benchmarks.parallel import read_counts
-from rai_superbpe import EXTERNAL
+from rai_superbpe import DEFAULT, EXTERNAL, MODELS
 
 
 def rows_for(tag):
@@ -22,6 +35,7 @@ def test_frozen_roster_and_aligned_additions():
     manifest, published = reference()
     data = read_counts(DATA / "frozen-counts.json.gz")
     more = read_counts(DATA / "additions-counts.json.gz")
+    regional = read_counts(archive_path("regional"))
     inputs, models = data["inputs"], data["models"]
     assert inputs["pairs_sha256"] == more["pairs_sha256"] == manifest["pairs_sha256"]
     assert inputs["ids"] == [str(i) for i in range(1012)]
@@ -32,6 +46,14 @@ def test_frozen_roster_and_aligned_additions():
     assert published[EURO]["status"] == "gated" and models[EURO]["source"] == "local-control"
     assert models[EURO]["files"]["tokenizer.json"] == EXTERNAL[EURO]["sha256"]
     assert set(more["models"]) == {REUSE, UNICODE}
+    assert regional["pairs_sha256"] == manifest["pairs_sha256"]
+    assert set(regional["models"]) == {REGIONAL}
+    new = regional["models"][REGIONAL]
+    assert PROFILES[REGIONAL][0] == DEFAULT and new["vocab_size"] == 98304
+    for name, row in (more["models"] | regional["models"]).items():
+        key, expected = PROFILES[name]
+        assert row["source"] == "local-profile"
+        assert row["files"]["manifest.json"] == expected == sha(MODELS / key / "manifest.json")
     for lang in LANGS:
         assert set(inputs[lang]) == {"words", "chars", "utf8_bytes"}
         assert models["utf8-bytes"][lang] == inputs[lang]["utf8_bytes"]
@@ -39,6 +61,29 @@ def test_frozen_roster_and_aligned_additions():
         assert len(base) == 1012 and np.array_equal(base, more["models"][REUSE][lang])
         delta = base - np.array(more["models"][UNICODE][lang])
         assert delta.min() == 0 and delta.sum() == 6 and np.count_nonzero(delta) == 4
+        savings = np.array(more["models"][UNICODE][lang]) - new[lang]
+        assert savings.min() == 0 and len(savings) == 1012
+        assert (savings.sum(), np.count_nonzero(savings)) == {"ro": (7, 6), "en": (2, 2)}[lang]
+
+
+def test_extended_counts_reproduce_the_focused_savings_and_keep_frozen_rows():
+    pytest.importorskip("scipy.stats")
+    from benchmarks.flores_plus_stats import inputs_for
+
+    _, models, published = inputs_for(True)
+    frozen, extended = rows_for("frozen"), rows_for("extended")
+    assert frozen.keys() == published.keys()
+    assert extended.keys() == models.keys() == published.keys() | PROFILES.keys()
+    for name, model in models.items():
+        row = extended[name]
+        for side in LANGS:
+            ref, focus = np.array(model[side]), np.array(models[REGIONAL][side])
+            assert int(row[side + "_tokens"]) == ref.sum()
+            assert int(row[side + "_fewer"]) == (focus < ref).sum()
+            assert int(row[side + "_more"]) == (focus > ref).sum()
+            assert float(row[side + "_saved_pct"]) == pytest.approx(100 * (1 - focus.sum() / ref.sum()), abs=5.1e-7)
+            if name in frozen:
+                assert frozen[name][side + "_tokens"] == row[side + "_tokens"]
 
 
 def test_pr_bootstrap_and_both_totals_for_every_row():
@@ -84,13 +129,13 @@ def test_pooled_rates_and_ties_in_article_blocks():
     assert [r["ro_rank"] for r in rows.values()] == [1, 1, 3]
 
 
-@pytest.mark.parametrize(("tag", "size"), [("frozen", 55), ("extended", 57)])
+@pytest.mark.parametrize(("tag", "size"), [("frozen", 55), ("extended", 58)])
 def test_family_sizes_effects_and_roster_separation(tag, size):
     rows = rows_for(tag)
     stats = read_counts(REPORT / f"{tag}-tests.json.gz")
     assert len(rows) == size
-    assert set(rows).intersection({REUSE, UNICODE}) == (set() if size == 55 else {REUSE, UNICODE})
-    assert all(r["focus"] == (B if size == 55 else UNICODE) for r in rows.values())
+    assert set(rows).intersection(PROFILES) == (set() if size == 55 else {REUSE, UNICODE, REGIONAL})
+    assert all(r["focus"] == (B if size == 55 else REGIONAL) for r in rows.values())
     omnibus, pairs = stats["friedman"], stats["wilcoxon"]
     assert len(omnibus) == 6 and omnibus.keys() == pairs.keys()
     assert omnibus["gap_pct"] == omnibus["to_pct"]
@@ -109,13 +154,18 @@ def test_family_sizes_effects_and_roster_separation(tag, size):
             assert contrasts[B, REUSE]["rank_biserial"] is None
             delta = contrasts[B, UNICODE]
             assert delta["equal"] == 277 and delta["p"] == 0.125 and delta["p_adj"] == 1
-        assert tuple(int(rows[UNICODE][s + "_rank"]) for s in ("ro", "en", "both")) == (8, 7, 5)
+            regional = contrasts[UNICODE, REGIONAL]
+            assert (regional["more"], regional["p"]) == {"ro_fr": (6, 0.03125), "en_fr": (2, 0.5)}[key]
+            assert regional["fewer"] == 0 and regional["p_adj"] == 1
+        assert tuple(int(rows[REGIONAL][s + "_rank"]) for s in ("ro", "en", "both")) == (8, 7, 5)
+        assert tuple(int(rows[UNICODE][s + "_rank"]) for s in ("ro", "en", "both")) == (9, 8, 6)
 
 
 def test_distinct_figure_rosters_and_stale_report():
-    for name, count in (("overhead", 55), ("translation", 57)):
+    for name, count in (("overhead", 55), ("translation", 58)):
         root = ElementTree.parse(REPORT / f"{name}.svg").getroot()
         assert root.attrib["role"] == "img" and f"{count} tokenizers" in " ".join(root.itertext())
+        assert ("SuperBPE B Unicode + regional" in " ".join(root.itertext())) == (name == "translation")
     pytest.importorskip("scipy.stats")
     from benchmarks.flores_plus_report import render
 

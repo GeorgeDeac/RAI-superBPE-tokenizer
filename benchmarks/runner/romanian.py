@@ -80,7 +80,7 @@ def _public_comparisons(root, meta, size, scored):
         before, after = counts["before"], counts["after"]
         if len(before) != size["docs"] or len(after) != size["docs"]:
             raise ValueError("Incomplete public document counts")
-        # The spacing archive keeps the original per-document lengths for all 67.
+        # The spacing archive keeps per-document lengths for the full comparison panel.
         domains = {}
         start = 0
         for domain in public.DOMAINS:

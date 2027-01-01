@@ -6,6 +6,7 @@ from heapq import heappop, heappush
 from itertools import chain
 
 from rai_superbpe import load, raw_batch
+from rai_superbpe.runtime import _complete
 from rai_superbpe.train_bpe import prefix
 from rai_superbpe.train_stage2 import allowed
 
@@ -54,6 +55,50 @@ def parent_ids(name, data):
     return parent, rows
 
 
+def phrase_rules(tok):
+    """Audit the Unicode ranks separately from the learned and regional text pairs."""
+    upgrade = tok.manifest.get("unicode_upgrade")
+    if upgrade:
+        coverage = upgrade["source_coverage"]
+        end = upgrade["source_vocab"]
+        regional = tok.manifest["regional"]
+        stop = regional["source_vocab"]
+        if (end + upgrade["extra"] != stop or stop + regional["extra"] != tok.get_vocab_size()
+                or upgrade["zero_counts_from_id"] + len(coverage["pairs"]) != end):
+            raise ValueError("Inconsistent Unicode and regional rule ranges")
+    elif tok.coverage == "unicode":
+        coverage = tok.manifest["coverage"]
+        stop = end = tok.get_vocab_size()
+    else:
+        return tok.rules
+
+    start = end - len(coverage["pairs"])
+    if tok.rules[start - tok.cutoff:end - tok.cutoff] != list(map(tuple, coverage["pairs"])):
+        raise ValueError("Unicode ranks differ from the original profile")
+    pending = set()
+    for rank in range(start, stop):
+        a, b = tok.rules[rank - tok.cutoff]
+        if any(_complete(tok._pieces[i]) for i in (a, b)):
+            raise ValueError(f"Non-fragment operand in Unicode merge {rank}")
+        pending.discard(a)
+        try:
+            text = (tok._pieces[a] + tok._pieces[b]).decode()
+        except UnicodeDecodeError as error:
+            # The extension shares UTF-8 prefixes across several scalar completions.
+            if rank < end or error.reason != "unexpected end of data":
+                raise ValueError(f"Invalid Unicode merge {rank}") from error
+            pending.add(rank)
+        else:
+            if "\ufffd" in text or (rank >= end and len(text.removeprefix(" ")) != 1):
+                raise ValueError(f"Invalid Unicode completion {rank}")
+    if pending:
+        raise ValueError("Unused Unicode prefix")
+    for rank in range(stop, tok.get_vocab_size()):
+        if not allowed(rank, tok.decode([rank], False)):
+            raise ValueError(f"Forbidden regional text at rank {rank}")
+    return tok.rules[:start - tok.cutoff] + tok.rules[stop - tok.cutoff:]
+
+
 class Audit:
     """Consumes the same batches used by the gate. Use unaligned fitted IDs."""
 
@@ -63,19 +108,11 @@ class Audit:
         self.ranks = {pair: rank for rank, pair in enumerate(tok.rules, tok.cutoff)}
         self.hist = Counter()
         self.replays = self.documents = self.stage1_tokens = 0
-        # The learned 16k phrase rules exclude partial bytes. Optional coverage
-        # rules are a separate final set and must only complete UTF-8 fragments.
-        coverage = tok.manifest.get("coverage", {})
         self.repairs = {}
-        learned = tok.rules
-        if tok.coverage == "unicode":
-            learned = tok.rules[:-len(coverage["pairs"])]
-            for a, b in coverage["pairs"]:
-                if any("\ufffd" not in tok.decode([i]) for i in (a, b)) or "\ufffd" in tok.decode([a, b]):
-                    raise ValueError("Invalid Unicode merge")
-        elif tok.coverage == "reuse":
+        if tok.coverage == "reuse":
+            coverage = tok.manifest["coverage"]
             self.repairs = {(a, b): [x, y] for a, b, x, y in coverage["pairs"]}
-        for i in set(chain.from_iterable(learned)):
+        for i in set(chain.from_iterable(phrase_rules(tok))):
             if i < tok.cutoff and not allowed(i, tok.base.decode([i], False)):
                 raise ValueError(f"Forbidden stage-one symbol {i} in stage-two rules")
 
@@ -89,10 +126,10 @@ class Audit:
             if offset + j < 32:
                 oracle = replay(a, self.ranks)
                 if self.repairs:
-                    for j in range(len(oracle) - 1):
-                        pair = tuple(oracle[j:j + 2])
+                    for i in range(len(oracle) - 1):
+                        pair = tuple(oracle[i:i + 2])
                         if pair in self.repairs:
-                            oracle[j:j + 2] = self.repairs[pair]
+                            oracle[i:i + 2] = self.repairs[pair]
                 if oracle != b:
                     raise ValueError(f"Rank replay failed on {domain} document {offset + j}")
                 self.replays += 1

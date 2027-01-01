@@ -15,6 +15,7 @@
     }
   },
   "labels": {
+    "quota-both-B-unicode-regional": "SuperBPE B Unicode + regional",
     "quota-both-B-unicode": "SuperBPE B Unicode",
     "quota-both-B-reuse": "SuperBPE B Reuse",
     "quota-both-B": "SuperBPE B",
@@ -22,14 +23,19 @@
     "quota-both": "BPE 96k (matched parent)"
   },
   "files_sha256": {
-    "quota-both/tokenizer.json": "47b95c69d6d1ac57c3d869570fda5f47f713bd54f56b3294be2f6a0ae32506b1",
     "quota-both-B-reuse/manifest.json": "4a3394f3f6f306adc4193bdcd5c2f1ca2eda5915eb6ff97129a69889f5f0dc1a",
+    "quota-both-B-unicode-regional/alignment.json": "87e21ed9fe19f2c12170176887fcb1d6652bdb827dfde3838d3acdcf5280ed5b",
+    "quota-both-B-unicode-regional/fit_to_aligned.json": "56be40ea8d4320f7a1be1b9344b9b9b18a2591cf52e5708ec75625dee5cda40e",
+    "quota-both-B-unicode-regional/manifest.json": "e1d47c11deee5c1463b19206bf8ffa22595da3f46c5e79a717ea08b1dcf8275d",
+    "quota-both-B-unicode-regional/rules.tsv": "d157259560510e7dc1748b21e572963fafa48857a7e595d7ce4ff6bd00bd4e0f",
+    "quota-both-B-unicode-regional/stage1.json": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
     "quota-both-B-unicode/manifest.json": "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c",
     "quota-both-B/alignment.json": "12df4be9b96e044560f4dc9b2b6ef4a9b6faf8534a8e29031dd48a2900815ca9",
     "quota-both-B/fit_to_aligned.json": "73daeae23115c8e940a5cdb872d25c5d1ae0bc6d53867aabd1aabca09af36950",
     "quota-both-B/manifest.json": "2363277257a38463e11dbef903825c12442f1d7604c9e2a3719252c54c69d3fc",
     "quota-both-B/rules.tsv": "0385523b257b63c58b7f306253cfdd7a213f0f02a84de7952d63cd2df41f5cd1",
     "quota-both-B/stage1.json": "e635bd63d37061f0805ed1f0cbd3ecb96aad2c026b08c79334f145bc2c4becea",
+    "quota-both/tokenizer.json": "47b95c69d6d1ac57c3d869570fda5f47f713bd54f56b3294be2f6a0ae32506b1",
     "ro70-baseline/tokenizer.json": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a"
   },
   "per_domain": 96,
@@ -51,6 +57,44 @@
       "edits": 0,
       "input_sha256": "c4f9bd55747e85fa102a7577368855e506edf3e6948524eedcf911deade11bf9",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 232768,
+          "tokens": 47863,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.863214,
+          "fallback_pct": 0.045965,
+          "document_counts_sha256": "668ed7380ac129ba89c7c5514d0a4ab9b8143a41f3642d2d9eefa0fa45cf247a",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_change_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "savings_vs_released_pct": [
+            12.221468,
+            11.453051,
+            13.025099
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.287494,
+            0.158498,
+            0.435714
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.345694,
+            -0.617724,
+            -0.126435
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -250,6 +294,45 @@
       "edits": 181,
       "input_sha256": "ea98c996ea0f1078d15245f43128fee5bba569edb9b48f6c2b57b41308a07330",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 128,
+          "utf8_bytes": 232768,
+          "tokens": 47863,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.863214,
+          "fallback_pct": 0.045965,
+          "document_counts_sha256": "668ed7380ac129ba89c7c5514d0a4ab9b8143a41f3642d2d9eefa0fa45cf247a",
+          "roundtrip_failures": 0,
+          "changed_id_sequences": 0,
+          "token_change_pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_change_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "savings_vs_released_pct": [
+            12.221468,
+            11.453051,
+            13.025099
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.287494,
+            0.158498,
+            0.435714
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.345694,
+            -0.617724,
+            -0.126435
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 128,
@@ -454,6 +537,45 @@
       "edits": 362,
       "input_sha256": "1f9c8a199d0a0c6bb68ed20e6b95f25396299c42702868503c59c6100a3f2726",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 183,
+          "utf8_bytes": 232768,
+          "tokens": 47863,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.863214,
+          "fallback_pct": 0.045965,
+          "document_counts_sha256": "668ed7380ac129ba89c7c5514d0a4ab9b8143a41f3642d2d9eefa0fa45cf247a",
+          "roundtrip_failures": 0,
+          "changed_id_sequences": 0,
+          "token_change_pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_change_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "savings_vs_released_pct": [
+            12.221468,
+            11.453051,
+            13.025099
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.287494,
+            0.158498,
+            0.435714
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.345694,
+            -0.617724,
+            -0.126435
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 183,
@@ -658,6 +780,45 @@
       "edits": 905,
       "input_sha256": "1bd0b0c141e7c422fdfe11c9feb3121b49be1750d2442086168acdbc9aa8c798",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 233,
+          "utf8_bytes": 232768,
+          "tokens": 47863,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.863214,
+          "fallback_pct": 0.045965,
+          "document_counts_sha256": "668ed7380ac129ba89c7c5514d0a4ab9b8143a41f3642d2d9eefa0fa45cf247a",
+          "roundtrip_failures": 0,
+          "changed_id_sequences": 0,
+          "token_change_pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_change_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "savings_vs_released_pct": [
+            12.221468,
+            11.453051,
+            13.025099
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.287494,
+            0.158498,
+            0.435714
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.345694,
+            -0.617724,
+            -0.126435
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 233,
@@ -862,6 +1023,45 @@
       "edits": 1810,
       "input_sha256": "97abb4c51662ef7a434e8ecff5c3cf8947c5ded7d8c86e72669a72cd420489ce",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 247,
+          "utf8_bytes": 232768,
+          "tokens": 47863,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.863214,
+          "fallback_pct": 0.045965,
+          "document_counts_sha256": "668ed7380ac129ba89c7c5514d0a4ab9b8143a41f3642d2d9eefa0fa45cf247a",
+          "roundtrip_failures": 0,
+          "changed_id_sequences": 0,
+          "token_change_pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_change_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "savings_vs_released_pct": [
+            12.221468,
+            11.453051,
+            13.025099
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.287494,
+            0.158498,
+            0.435714
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.345694,
+            -0.617724,
+            -0.126435
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 247,
@@ -1066,6 +1266,45 @@
       "edits": 3620,
       "input_sha256": "def2f8aa471d346383dfae74b6e0c0c0793c525fef49ec65c0c8dfe1b44b8b8e",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 250,
+          "utf8_bytes": 232768,
+          "tokens": 47863,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.863214,
+          "fallback_pct": 0.045965,
+          "document_counts_sha256": "668ed7380ac129ba89c7c5514d0a4ab9b8143a41f3642d2d9eefa0fa45cf247a",
+          "roundtrip_failures": 0,
+          "changed_id_sequences": 0,
+          "token_change_pct": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fallback_change_pp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "savings_vs_released_pct": [
+            12.221468,
+            11.453051,
+            13.025099
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.287494,
+            0.158498,
+            0.435714
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.345694,
+            -0.617724,
+            -0.126435
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 250,
@@ -1270,6 +1509,44 @@
       "edits": 525,
       "input_sha256": "9ccf99f4a12ef07491606cb3c41dede446c8fb7f8dd0e0c5d6ee184c59fc30aa",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 232243,
+          "tokens": 47999,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.838497,
+          "fallback_pct": 0.045834,
+          "document_counts_sha256": "92e510b436aa2d581eb869f828c221fc7180ecd8e4e4314d2561d983d368ab9e",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            0.284144,
+            0.209752,
+            0.363857
+          ],
+          "fallback_change_pp": [
+            -0.00013,
+            -0.000323,
+            -1.4e-05
+          ],
+          "savings_vs_released_pct": [
+            12.152492,
+            11.384326,
+            12.955
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.286682,
+            0.158101,
+            0.434468
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.344718,
+            -0.616128,
+            -0.12603
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -1469,6 +1746,44 @@
       "edits": 1051,
       "input_sha256": "05f0313462581eef106e7d9afe4b15d84c11e0250142360775cf590876c3e380",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 231717,
+          "tokens": 48123,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.815099,
+          "fallback_pct": 0.045716,
+          "document_counts_sha256": "4cecb80318d0cc62a9e6ca5e4bd240d1ea8ee9a180be2361698ae4f2de2c4c21",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            0.543217,
+            0.425,
+            0.662286
+          ],
+          "fallback_change_pp": [
+            -0.000248,
+            -0.000605,
+            -2.7e-05
+          ],
+          "savings_vs_released_pct": [
+            12.06717,
+            11.311727,
+            12.866111
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.283879,
+            0.155612,
+            0.431336
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.34384,
+            -0.614557,
+            -0.125754
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -1668,6 +1983,44 @@
       "edits": 2628,
       "input_sha256": "764afa58380a11367c75bdcfa0796b1f80447da0cf99df236b66b466cfbef418",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 230140,
+          "tokens": 48424,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.752602,
+          "fallback_pct": 0.045432,
+          "document_counts_sha256": "57fec35452cf81fb7b78267c844880d242f6c271ec13a7a76a589605fc9bf650",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            1.172095,
+            0.991388,
+            1.356863
+          ],
+          "fallback_change_pp": [
+            -0.000533,
+            -0.001276,
+            -5.5e-05
+          ],
+          "savings_vs_released_pct": [
+            11.884269,
+            11.124713,
+            12.664915
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.275959,
+            0.150334,
+            0.424209
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.341734,
+            -0.611223,
+            -0.124964
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -1867,6 +2220,44 @@
       "edits": 5256,
       "input_sha256": "3a1d98faac03aa9514257b07384c69d35bd60f2c33e993fde3a8dfedd9a6ce87",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 227512,
+          "tokens": 48681,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.673528,
+          "fallback_pct": 0.045192,
+          "document_counts_sha256": "15230483f7e2df165cc7c1f86028ba8622d2d5ad73c284da25d5668ac8440747",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            1.709045,
+            1.464432,
+            1.966983
+          ],
+          "fallback_change_pp": [
+            -0.000772,
+            -0.001871,
+            -7.9e-05
+          ],
+          "savings_vs_released_pct": [
+            11.667362,
+            10.91541,
+            12.434844
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.260203,
+            0.136042,
+            0.404731
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.339991,
+            -0.607929,
+            -0.124249
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -2066,6 +2457,44 @@
       "edits": 10513,
       "input_sha256": "bee66b8f53ae8483d8ffe09817d868e9ab5e4f48603e194f171ffd8ce31e7433",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 222255,
+          "tokens": 48284,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.603078,
+          "fallback_pct": 0.045564,
+          "document_counts_sha256": "1c89605931623267b98b0f4ef4e8ea93ea9955cf7ba6839178d2ac875075c0b7",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            0.879594,
+            0.620859,
+            1.141331
+          ],
+          "fallback_change_pp": [
+            -0.000401,
+            -0.000985,
+            -4.5e-05
+          ],
+          "savings_vs_released_pct": [
+            11.659989,
+            10.899304,
+            12.463732
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.243792,
+            0.119263,
+            0.391725
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.34285,
+            -0.612588,
+            -0.125354
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -2265,6 +2694,44 @@
       "edits": 1212,
       "input_sha256": "6e10e9f682f29a4ac3533faf2d10ddeabcadf250e4da3e87b697a439cad3e50f",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 233980,
+          "tokens": 48924,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.78252,
+          "fallback_pct": 0.044968,
+          "document_counts_sha256": "c91277108f09ea59305fdaebb1c85bd21d249dcda60298c82a3d1a4142310933",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            2.216744,
+            2.049601,
+            2.391614
+          ],
+          "fallback_change_pp": [
+            -0.000997,
+            -0.002402,
+            -0.000101
+          ],
+          "savings_vs_released_pct": [
+            12.226628,
+            11.457909,
+            13.02333
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.281277,
+            0.155063,
+            0.426384
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.338221,
+            -0.604848,
+            -0.123773
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -2464,6 +2931,44 @@
       "edits": 2425,
       "input_sha256": "a88d6734367c96158df37248a7c450df1946770bafcfc4de2cb59f094f769f0b",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 235193,
+          "tokens": 49986,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.705177,
+          "fallback_pct": 0.044012,
+          "document_counts_sha256": "bd23bd0303e352ca5cb489b1963567a53ff29f7fa366f99ebcf02dd386848350",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            4.435577,
+            4.163612,
+            4.724416
+          ],
+          "fallback_change_pp": [
+            -0.001952,
+            -0.004782,
+            -0.000194
+          ],
+          "savings_vs_released_pct": [
+            12.231353,
+            11.507178,
+            13.011097
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.275317,
+            0.151935,
+            0.417742
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.331058,
+            -0.591851,
+            -0.121059
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -2663,6 +3168,44 @@
       "edits": 6063,
       "input_sha256": "8e2053b650142e2fb849cf56b0a6d00fda5aec52e55cade28c80997e78284631",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 238831,
+          "tokens": 53170,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.491838,
+          "fallback_pct": 0.041377,
+          "document_counts_sha256": "cea25d1a4bd34ffda2772ad7068bc04314a51ad04f009426611bc14350d0c6ae",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            11.087897,
+            10.50714,
+            11.704018
+          ],
+          "fallback_change_pp": [
+            -0.004588,
+            -0.011248,
+            -0.000452
+          ],
+          "savings_vs_released_pct": [
+            12.246245,
+            11.561851,
+            12.982338
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.258873,
+            0.142726,
+            0.393153
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.311291,
+            -0.557478,
+            -0.113775
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -2862,6 +3405,44 @@
       "edits": 12127,
       "input_sha256": "0963a4944c3f58d8c4ac3b5a6787ddbf502d6807a6a65ef7e3ae6d1f1a7ce241",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 244895,
+          "tokens": 58463,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 4.188889,
+          "fallback_pct": 0.037631,
+          "document_counts_sha256": "1828f2d8e96b5b30620ee013c21c32e8b319cc3dddd3b77748e2133ac38ba258",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            22.146543,
+            20.98736,
+            23.374648
+          ],
+          "fallback_change_pp": [
+            -0.008334,
+            -0.020225,
+            -0.000808
+          ],
+          "savings_vs_released_pct": [
+            12.288835,
+            11.658047,
+            12.955536
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.235491,
+            0.129811,
+            0.357628
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.283183,
+            -0.507738,
+            -0.103376
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -3061,6 +3642,44 @@
       "edits": 24254,
       "input_sha256": "c9e8a4aca6bd3874e2b23f4d387320bfa8c7c2dc3162111e5eec156415f662dd",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 257022,
+          "tokens": 68622,
+          "partial": 22,
+          "splits": 11,
+          "affected": 5,
+          "bytes_per_token": 3.745475,
+          "fallback_pct": 0.03206,
+          "document_counts_sha256": "cc6ca3dc64e8eb6451fa2ff241d5ff9775aaec2fba023dddc41d4b8364dccb63",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            43.371707,
+            41.14766,
+            45.670806
+          ],
+          "fallback_change_pp": [
+            -0.013905,
+            -0.033665,
+            -0.001339
+          ],
+          "savings_vs_released_pct": [
+            12.895241,
+            12.340429,
+            13.479617
+          ],
+          "savings_vs_superbpe_b_pct": [
+            0.202149,
+            0.112039,
+            0.307666
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -0.241351,
+            -0.432189,
+            -0.087783
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -3260,6 +3879,44 @@
       "edits": 1212,
       "input_sha256": "f3e49328b3d110258cc290d285986277f58837adc3d8258d56d4d7c783aca77b",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 233980,
+          "tokens": 49750,
+          "partial": 24,
+          "splits": 12,
+          "affected": 6,
+          "bytes_per_token": 4.703116,
+          "fallback_pct": 0.048241,
+          "document_counts_sha256": "97448060fd56e910cc8a630f6f8c56b3028ca4b723b967c06177da8176697444",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            3.942503,
+            3.624692,
+            4.285444
+          ],
+          "fallback_change_pp": [
+            0.002277,
+            -0.003449,
+            0.011521
+          ],
+          "savings_vs_released_pct": [
+            13.191415,
+            12.453273,
+            13.947966
+          ],
+          "savings_vs_superbpe_b_pct": [
+            2.52552,
+            2.337559,
+            2.726896
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -4.838218,
+            -5.216755,
+            -4.494287
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -3459,6 +4116,44 @@
       "edits": 2425,
       "input_sha256": "e6b9f71744cd90d7df3bec61cc563f3a076fd248d9ea09da7123beee067f3adc",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 235193,
+          "tokens": 51722,
+          "partial": 26,
+          "splits": 13,
+          "affected": 7,
+          "bytes_per_token": 4.547253,
+          "fallback_pct": 0.050269,
+          "document_counts_sha256": "4806c38a88839ad9e6d05eccb92223bd4aa7b60647d8eb5918e06dfeef709b0c",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            8.062595,
+            7.505493,
+            8.656698
+          ],
+          "fallback_change_pp": [
+            0.004304,
+            -0.005254,
+            0.017653
+          ],
+          "savings_vs_released_pct": [
+            13.981606,
+            13.291137,
+            14.708577
+          ],
+          "savings_vs_superbpe_b_pct": [
+            4.49266,
+            4.260959,
+            4.755226
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -8.783634,
+            -9.289197,
+            -8.340808
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -3658,6 +4353,44 @@
       "edits": 6063,
       "input_sha256": "41aa272df3c3b57b9215858b39b1dbcd47f34cb763b93c07628d2410af0d8939",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 238831,
+          "tokens": 57515,
+          "partial": 34,
+          "splits": 17,
+          "affected": 11,
+          "bytes_per_token": 4.152499,
+          "fallback_pct": 0.059115,
+          "document_counts_sha256": "229e0a6e2d99790ab3cbbcbedcd0d46d0f492132395ae56ca1f9d4b6f0ab1485",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            20.16589,
+            18.900007,
+            21.523411
+          ],
+          "fallback_change_pp": [
+            0.01315,
+            -0.005042,
+            0.033479
+          ],
+          "savings_vs_released_pct": [
+            16.178442,
+            15.555056,
+            16.818424
+          ],
+          "savings_vs_superbpe_b_pct": [
+            9.296641,
+            8.95023,
+            9.649171
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -18.417466,
+            -19.13555,
+            -17.741501
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -3857,6 +4590,44 @@
       "edits": 12127,
       "input_sha256": "dfcd287f39a203f0d6d62641de8bce5c23caa0354e4d8e177b5a33b5df03131b",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 244895,
+          "tokens": 66970,
+          "partial": 42,
+          "splits": 21,
+          "affected": 15,
+          "bytes_per_token": 3.656787,
+          "fallback_pct": 0.062715,
+          "document_counts_sha256": "b1b870135b35eb3da8d3c4f318d79e55cc2caca9bd1774bf85b1047319c8e1f6",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            39.920189,
+            37.474909,
+            42.488726
+          ],
+          "fallback_change_pp": [
+            0.01675,
+            -0.008412,
+            0.039184
+          ],
+          "savings_vs_released_pct": [
+            19.033284,
+            18.509871,
+            19.583539
+          ],
+          "savings_vs_superbpe_b_pct": [
+            14.805109,
+            14.373057,
+            15.232473
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -29.473719,
+            -30.326432,
+            -28.61555
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -4056,6 +4827,44 @@
       "edits": 24254,
       "input_sha256": "d6958fb357c34ee9129a073ee6fa72ad030c30c7ba3699b1975acc9d4a16a44b",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 257022,
+          "tokens": 84901,
+          "partial": 56,
+          "splits": 28,
+          "affected": 21,
+          "bytes_per_token": 3.027314,
+          "fallback_pct": 0.065959,
+          "document_counts_sha256": "df696ead778b31f54b2d29c7bfabf53d4e8ab693a4e459cd78772c2f3d0d1765",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            77.383365,
+            72.699774,
+            82.175947
+          ],
+          "fallback_change_pp": [
+            0.019995,
+            -0.014022,
+            0.048863
+          ],
+          "savings_vs_released_pct": [
+            23.481592,
+            23.070572,
+            23.900649
+          ],
+          "savings_vs_superbpe_b_pct": [
+            21.435247,
+            21.01335,
+            21.835194
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -42.767521,
+            -43.574258,
+            -41.934381
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -4255,6 +5064,44 @@
       "edits": 1212,
       "input_sha256": "fe5a475200fc098e08416320ce22c926f14541f2ecab45de30220d762357ad05",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 236404,
+          "tokens": 49920,
+          "partial": 404,
+          "splits": 202,
+          "affected": 130,
+          "bytes_per_token": 4.735657,
+          "fallback_pct": 0.809295,
+          "document_counts_sha256": "ee34a1e556945fe5695689292adccdeb5ea2ce20f8a231868d558837d5ba178a",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            4.297683,
+            3.943812,
+            4.667248
+          ],
+          "fallback_change_pp": [
+            0.76333,
+            0.643423,
+            0.892493
+          ],
+          "savings_vs_released_pct": [
+            12.843076,
+            12.112154,
+            13.603437
+          ],
+          "savings_vs_superbpe_b_pct": [
+            2.175191,
+            1.999292,
+            2.361489
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -4.121138,
+            -4.47293,
+            -3.78965
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -4454,6 +5301,44 @@
       "edits": 2425,
       "input_sha256": "532af1ddfdfef2ed7c4f8529a98308159758e41f8f70c1e6fd3013695f20decf",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 240043,
+          "tokens": 52070,
+          "partial": 814,
+          "splits": 407,
+          "affected": 206,
+          "bytes_per_token": 4.610006,
+          "fallback_pct": 1.56328,
+          "document_counts_sha256": "e38394644a84efd72045927ad898a8c230dbf7f6d432825db1c28b98ca291487",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            8.789671,
+            8.184433,
+            9.42817
+          ],
+          "fallback_change_pp": [
+            1.517316,
+            1.350764,
+            1.690552
+          ],
+          "savings_vs_released_pct": [
+            13.323568,
+            12.646157,
+            14.044856
+          ],
+          "savings_vs_superbpe_b_pct": [
+            3.839406,
+            3.618219,
+            4.090515
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -7.419342,
+            -7.893414,
+            -6.986644
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -4653,6 +5538,44 @@
       "edits": 6063,
       "input_sha256": "8effb47d01be2c8ad2c9035e02329de2366a59bf6f1b1f227a54f0395f9cde8f",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 250957,
+          "tokens": 58435,
+          "partial": 2060,
+          "splits": 1030,
+          "affected": 263,
+          "bytes_per_token": 4.294635,
+          "fallback_pct": 3.525285,
+          "document_counts_sha256": "10bfe1904c481e72bd8d888f0410efa04d6eac44c16a1f4cff28789dac755d32",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            22.088043,
+            20.717945,
+            23.556429
+          ],
+          "fallback_change_pp": [
+            3.47932,
+            3.235881,
+            3.749358
+          ],
+          "savings_vs_released_pct": [
+            14.699657,
+            14.116133,
+            15.313154
+          ],
+          "savings_vs_superbpe_b_pct": [
+            7.841406,
+            7.546869,
+            8.153515
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -15.236051,
+            -15.854353,
+            -14.675114
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -4852,6 +5775,44 @@
       "edits": 12127,
       "input_sha256": "e01e0d7d5e67e3a731456aff45bf488d0e8294a0d3cdc1f94732b8287b4246bf",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 269149,
+          "tokens": 68801,
+          "partial": 4086,
+          "splits": 2043,
+          "affected": 279,
+          "bytes_per_token": 3.911993,
+          "fallback_pct": 5.938867,
+          "document_counts_sha256": "89c0c5c2b362d54df09d53bd0c30a62c8ceac8363138be07820c124eb708a017",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            43.745691,
+            41.060847,
+            46.510695
+          ],
+          "fallback_change_pp": [
+            5.892903,
+            5.585786,
+            6.203348
+          ],
+          "savings_vs_released_pct": [
+            16.605859,
+            16.118674,
+            17.111418
+          ],
+          "savings_vs_superbpe_b_pct": [
+            12.452441,
+            12.091765,
+            12.824371
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -24.038101,
+            -24.745605,
+            -23.362643
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,
@@ -5051,6 +6012,44 @@
       "edits": 24254,
       "input_sha256": "72defcbdbec58e372463e3a0be57f1106432fa2a1596e64867c20f8a8c2c1546",
       "models": {
+        "quota-both-B-unicode-regional": {
+          "docs": 288,
+          "normalized_docs": 0,
+          "utf8_bytes": 305530,
+          "tokens": 88649,
+          "partial": 8350,
+          "splits": 4175,
+          "affected": 287,
+          "bytes_per_token": 3.446514,
+          "fallback_pct": 9.41917,
+          "document_counts_sha256": "48aa8dce3684992a7ee45839d26b63cc76b4c609d872e4615ee7a15f8cf17b04",
+          "roundtrip_failures": 0,
+          "token_change_pct": [
+            85.214048,
+            80.119923,
+            90.392068
+          ],
+          "fallback_change_pp": [
+            9.373205,
+            9.045277,
+            9.717147
+          ],
+          "savings_vs_released_pct": [
+            19.799338,
+            19.429136,
+            20.18936
+          ],
+          "savings_vs_superbpe_b_pct": [
+            17.928991,
+            17.566189,
+            18.264536
+          ],
+          "fallback_vs_superbpe_b_pp": [
+            -34.080344,
+            -34.69355,
+            -33.423985
+          ]
+        },
         "quota-both-B-unicode": {
           "docs": 288,
           "normalized_docs": 0,

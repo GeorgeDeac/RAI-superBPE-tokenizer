@@ -10,7 +10,7 @@ from rai_superbpe import DEFAULT, MODELS, display_name
 from rai_superbpe.names import RELEASE
 
 from .engine import MODULES, inspect, state_path
-from .review import FALLBACK, REFERENCE, TOKENS, fmt
+from .review import FALLBACK, REFERENCE, REFERENCE_TITLE, TOKENS, entry, fmt
 from .store import BUNDLED, checkpoint, digest, encoded, save, valid
 
 PRIMARY = {
@@ -66,9 +66,10 @@ def chart(name, metric, rows, lower):
     selected = [r for i, r in enumerate(rows) if i < 6 or r[1] in (name, REFERENCE, "RAI BPE 96k (released)")]
     height = 114 + 40 * len(selected) + (28 if metric == FALLBACK else 0)
     title = html.escape(metric)
+    candidate = display_name(BUNDLED[name]) if name in BUNDLED else name
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="{height}" viewBox="0 0 1060 {height}" role="img">',
-        f"<title>{title} for {html.escape(name)} and selected comparisons</title>",
+        f"<title>{title} for {html.escape(candidate)} and selected comparisons</title>",
         '<rect width="100%" height="100%" fill="#f7fafc" rx="14"/>',
         '<g font-family="DejaVu Sans, sans-serif" fill="#162e47">',
         f'<text x="26" y="35" font-size="22" font-weight="bold">{title}</text>',
@@ -81,14 +82,14 @@ def chart(name, metric, rows, lower):
     for i, (rank, key, value) in enumerate(selected):
         y = 93 + 40 * i
         color = "#097762" if key == name else "#6d88ae"
-        label = display_name(BUNDLED[key]) if key == name and key in BUNDLED else key
-        if len(label) > 55:
-            label = label[:52] + "…"
+        label = candidate if key == name else key
+        font_size = 13 if len(label) > 55 else 14
+        text = label if len(label) <= 64 else label[:61] + "…"
         svg.extend(
             [
-                f'<g transform="translate(0 {y})" font-size="14"><title>{html.escape(key)}</title>',
+                f'<g transform="translate(0 {y})" font-size="14"><title>{html.escape(label)}</title>',
                 f'<text x="26" y="5" fill="#526982">{rank}</text>',
-                f'<text x="64" y="5">{html.escape(label)}</text>',
+                f'<text x="64" y="5" font-size="{font_size}">{html.escape(text)}</text>',
                 f'<rect x="548" y="-10" width="{350 * value / maximum:.3f}" height="20" rx="4" fill="{color}"/>',
                 f'<text x="1032" y="5" text-anchor="end" font-weight="bold">{fmt(value)}</text></g>',
             ]
@@ -137,12 +138,12 @@ def scorecard(name, suite, data):
     metric = PRIMARY.get(suite, next(iter(metrics)))
     rows = leaderboard(name, result, metric)
     ref = result["references"].get(REFERENCE, {})
-    lines = [f"# `{name}` · {suite}", "", *[note + "\n" for note in result.get("notes", [])]]
+    lines = [f"# {entry(name)} · {suite}", "", *[note + "\n" for note in result.get("notes", [])]]
     files = {f"{suite}.json": encoded(data)}
     if len(rows) > 1 and min(x[-1] for x in rows) >= 0:
         files[f"{suite}.svg"] = chart(name, metric, rows, metric in result["lower"]).encode()
         lines.extend([f"![{metric}]({suite}.svg)", ""])
-    lines += ["| Metric | Candidate | Archived SuperBPE B Unicode | Rank |", "|---|---:|---:|---:|"]
+    lines += [f"| Metric | Candidate | Archived {REFERENCE_TITLE} | Rank |", "|---|---:|---:|---:|"]
     for key, value in metrics.items():
         field = leaderboard(name, result, key)
         rank = next(i for i, k, v in field if k == name)
@@ -164,7 +165,7 @@ def scorecard(name, suite, data):
             "",
             (
                 "Friedman compares distinct score columns across the field. Wilcoxon compares the candidate "
-                "with SuperBPE B Unicode. Each test family uses a separate Bonferroni correction across this table."
+                f"with {REFERENCE_TITLE}. Each test family uses a separate Bonferroni correction across this table."
             ),
             "",
             "| Measure | Blocks | Distinct columns | Friedman adjusted p | Wilcoxon adjusted p |",
@@ -179,7 +180,7 @@ def scorecard(name, suite, data):
     if len(rows) > 1:
         lines += ["", f"## {metric}", "", f"| Rank | Entry | {metric} |", "|---:|---|---:|"]
         for rank, key, value in rows:
-            text = f"**`{name}`**" if key == name else key
+            text = f"**{entry(name)}**" if key == name else key
             lines.append(f"| {rank} | {text} | {fmt(value)} |")
     lines += [
         "",
@@ -192,7 +193,7 @@ def scorecard(name, suite, data):
 
 def pages(name, fingerprint, results, smoke=False, missing=()):
     lines = [
-        f"# `{name}` · {'smoke sample' if smoke else 'checkpoint evaluation'}",
+        f"# {entry(name)} · {'smoke sample' if smoke else 'checkpoint evaluation'}",
         "",
         f"Checkpoint SHA-256 `{fingerprint}`",
         "",
@@ -201,7 +202,7 @@ def pages(name, fingerprint, results, smoke=False, missing=()):
             "A dash indicates missing comparison data."
         ),
         "",
-        "| Suite | Main measure | Candidate | Archived SuperBPE B Unicode |",
+        f"| Suite | Main measure | Candidate | Archived {REFERENCE_TITLE} |",
         "|---|---|---:|---:|",
     ]
     files = {}
@@ -240,7 +241,7 @@ def report(home, name, inputs, smoke=False, changed=False):
 def comparison(snapshots, prefix):
     lines = ["| Evaluated checkpoint | Romanian tokens ↓ | G2 byte fallback ↓ |", "|---|---:|---:|"]
     default = next(iter(snapshots.values()))["reference"]
-    lines.append(f"| SuperBPE B Unicode | {fmt(default['tokens'])} | {fmt(default['fallback'])}% |")
+    lines.append(f"| {REFERENCE_TITLE} | {fmt(default['tokens'])} | {fmt(default['fallback'])}% |")
     for name, row in sorted(snapshots.items(), key=lambda item: item[1]["tokens"]):
         lines.append(
             f"| [`{name}`]({prefix}{name}/README.md) | {fmt(row['tokens'])} | {fmt(row['fallback'])}% |"
@@ -283,7 +284,7 @@ def promote(root, snapshot):
     files = {dest / name / file: body for file, body in pages(name, snapshot["checkpoint"], results).items()}
     intro = (
         "### Additional evaluated checkpoints\n\n"
-        "These experiments use the same public Romanian documents and G2 corpus as SuperBPE B Unicode. "
+        f"These experiments use the same public Romanian documents and G2 corpus as {REFERENCE_TITLE}. "
         "The default tokenizer is unchanged.\n\n"
     )
     files[dest / "README.md"] = (intro + comparison(snapshots, "") + "\n").encode()

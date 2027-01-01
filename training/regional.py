@@ -5,11 +5,11 @@ import shutil
 from hashlib import sha256
 from pathlib import Path
 
-from rai_superbpe import DEFAULT, MODELS, load, load_path
+from rai_superbpe import UNICODE, MODELS, load, load_path
 from rai_superbpe.runtime import _data_folder
 
 VOCAB = Path(__file__).resolve().parents[1] / "reports/regional/vocab.json"
-BASE = MODELS / DEFAULT
+BASE = MODELS / UNICODE
 BUDGETS = (512, 1024)
 
 
@@ -26,13 +26,13 @@ def _pairs(tokenizer, extra, arm, spec):
         raise ValueError(f"Expected a budget in {BUDGETS}")
     if arm not in ("mixed", "mono"):
         raise ValueError("Expected mixed or mono")
-    if (spec["base"] != DEFAULT or spec["manifest_sha256"] != _sha((BASE / "manifest.json").read_bytes())
+    if (spec["base"] != UNICODE or spec["manifest_sha256"] != _sha((BASE / "manifest.json").read_bytes())
             or tokenizer.manifest["stage1_sha256"] != spec["stage1_sha256"]
             or tokenizer.coverage == "reuse" or tokenizer.perm != list(range(tokenizer.get_vocab_size()))):
         raise ValueError("Expected an unaligned B checkpoint without reuse repairs")
     # A robustness refit can change stage-two IDs. Resolve both sides by exact
     # bytes and backfill any missing pieces or duplicate outputs from the reserve.
-    frozen = load(DEFAULT, normalization="literal")
+    frozen = load(UNICODE, normalization="literal")
     ids = {v: k for k, v in tokenizer._pieces.items() if k >= 128}
     pairs = []
     for left, right, *_ in spec[arm]:

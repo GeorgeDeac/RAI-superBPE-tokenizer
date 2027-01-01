@@ -1,4 +1,4 @@
-"""Compare the B coverage profiles on locked translations, heldout data and synthetic probes."""
+"""Compare SuperBPE B profiles on locked translations, heldout data and synthetic probes."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,8 @@ from pathlib import Path
 import numpy as np
 import tokenizers
 
-from rai_superbpe import MODELS, load, normalize, raw_batch
+from rai_superbpe import B96, MODELS, REGIONAL, UNICODE, load, normalize, raw_batch
+from rai_superbpe.names import COVERAGE, RELEASE, label_for
 from rai_superbpe.runtime import _byte_map
 from rai_superbpe.train_bpe import N_SPECIAL, SPECIAL_TOKENS
 
@@ -24,11 +25,14 @@ from .parallel_inputs import LOCK, member, verified
 from .robustness import numeric
 from .supplement import verify
 
-B, REUSE, UNICODE, RELEASE = "quota-both-B", "quota-both-B-reuse", "quota-both-B-unicode", "ro70-baseline"
-SIZES = {B: 96000, REUSE: 96000, UNICODE: 96512, RELEASE: 96000}
-LABELS = {B: "SuperBPE B", REUSE: "SuperBPE B Reuse", UNICODE: "SuperBPE B Unicode", RELEASE: "RAI BPE"}
+B, REUSE = B96, COVERAGE[0]
+SIZES = {B: 96000, REUSE: 96000, UNICODE: 96512, REGIONAL: 98304, RELEASE: 96000}
+LABELS = {key: label_for(key).title for key in SIZES} | {RELEASE: "RAI BPE"}
+COLORS = {B: INK, REUSE: BLUE, UNICODE: "#78538d", REGIONAL: PINE, RELEASE: GOLD}
 HELDOUT = {"web": "Web", "en": "English", "code": "Code", "maths": "Mathematics"}
 MAIN = {"ron_Latn": "FLORES RO", "eng_Latn": "FLORES EN", **HELDOUT}
+REGIONAL_LANGUAGES = {"deu_Latn": "German", "hun_Latn": "Hungarian", "ukr_Cyrl": "Ukrainian",
+                      "bul_Cyrl": "Bulgarian", "srp_Cyrl": "Serbian Cyrillic"}
 PROBES = {"numbers": "Numbers", "literal": "Literal controls", "stress": "Mixed stress",
           "unicode": "Unicode", "emoji": "Emoji"}
 SPLITS = {"dev": 997, "devtest": 1012}
@@ -137,20 +141,23 @@ def compare(name, domain, pairs, base):
     if pairs.shape != base.shape:
         raise ValueError("Mismatched document counts")
     delta = pairs - base
-    if name in (REUSE, UNICODE) and np.any(delta > 0):
+    if name in (*COVERAGE, REGIONAL) and np.any(delta > 0):
         i, column = np.argwhere(delta > 0)[0]
         raise ValueError(f"{name} increased {('tokens', 'partial tokens')[column]} on {domain} row {i}")
-    if name in (REUSE, UNICODE) and np.any(pairs[:, 1] * base[:, 0] > base[:, 1] * pairs[:, 0]):
+    # Regional merges can shorten text without removing a partial token, raising its share.
+    higher = pairs[:, 1] * base[:, 0] > base[:, 1] * pairs[:, 0]
+    if name in COVERAGE and np.any(higher):
         raise ValueError(f"{name} increased the fallback rate on {domain}")
     return {"shorter": int((delta[:, 0] < 0).sum()), "longer": int((delta[:, 0] > 0).sum()),
                 "fewer_partial": int((delta[:, 1] < 0).sum()), "more_partial": int((delta[:, 1] > 0).sum()),
+                "higher_fallback": int(higher.sum()),
                 "savings_pct": round(-100 * int(delta[:, 0].sum()) / int(base[:, 0].sum()), 6)}
 
 
 def measure(data):
     archived = read_counts(DEST / "counts.json.gz")["models"]
     summaries = read(EXPERIMENT / "summary.json")
-    base, rows = {}, []
+    base, previous, rows = {}, {}, []
     for name, size in SIZES.items():
         tok = load(name)
         if tok.get_vocab_size() != size:
@@ -161,14 +168,17 @@ def measure(data):
             scorecard, pairs = score(tok, tables, docs, domain)
             if name == B:
                 base[domain] = pairs
-            if name in (B, RELEASE):
-                if domain in ("ron_Latn", "eng_Latn"):
-                    lang = "ro" if domain == "ron_Latn" else "en"
-                    expected = archived[name]["flores"][lang]
-                    if pairs[:, 0].tolist() != expected["counts"] or scorecard["normalized_docs"] != expected["changed"]:
-                        raise ValueError(f"FLORES replay mismatch for {name} {domain}")
-                elif domain in HELDOUT:
-                    heldout[domain] = {"counts": pairs[:, 0].tolist()}
+            if name == UNICODE:
+                previous[domain] = pairs
+            if name == REGIONAL:
+                compare(name, domain, pairs, previous[domain])
+            if domain in ("ron_Latn", "eng_Latn"):
+                lang = "ro" if domain == "ron_Latn" else "en"
+                expected = archived[name]["flores"][lang]
+                if pairs[:, 0].tolist() != expected["counts"] or scorecard["normalized_docs"] != expected["changed"]:
+                    raise ValueError(f"FLORES replay mismatch for {name} {domain}")
+            elif name in (B, RELEASE) and domain in HELDOUT:
+                heldout[domain] = {"counts": pairs[:, 0].tolist()}
             rows.append(dict(domain=domain, model=name, **scorecard, **compare(name, domain, pairs, base[domain])))
         if heldout:
             verify(name, heldout, summaries)
@@ -191,7 +201,7 @@ def summary(rows):
         "flores_splits": SPLITS,
     }
     keys = ("docs", "normalized_docs", "utf8_bytes", "tokens", "partial", "splits", "affected",
-            "shorter", "longer", "fewer_partial", "more_partial")
+            "shorter", "longer", "fewer_partial", "more_partial", "higher_fallback")
     languages = {r["domain"] for r in rows}.difference(HELDOUT, PROBES)
     for group, domains in (("flores", languages), ("heldout", HELDOUT), ("probes", PROBES)):
         models = metadata[group] = {}
@@ -207,45 +217,44 @@ def summary(rows):
 def figure(index):
     title = "Byte fallback on translations and heldout text"
     desc = "Partial tokens as a percentage of all tokens. The two groups use different scales. Lower is better."
-    chart = Chart(638, title, desc)
-    colors = {B: INK, REUSE: BLUE, UNICODE: PINE, RELEASE: GOLD}
+    chart = Chart(554, title, desc)
     chart.label(32, 42, "RAI   /   COVERAGE", 16, PINE, 700)
     chart.label(1008, 42, "2,009 translation pairs    /    2,250 heldout documents", 16, MUTED, 500, "end")
     chart.label(32, 88, title, 32, INK, 700)
     chart.label(32, 122, "Share of tokens that start or end inside a UTF-8 character. Lower is better.", 18, MUTED)
-    for j, (model, color) in enumerate(colors.items()):
-        label = {B: "B 96k", REUSE: "B Reuse", UNICODE: "B Unicode", RELEASE: "RAI BPE"}[model]
-        chart.label(206 + 206 * j, 168, label, 18, color, 700)
-    for i, (domain, label) in enumerate(MAIN.items()):
-        y = 229 + 56 * i + (41 if i >= 3 else 0)
-        peak = 0.05 if i < 3 else 2.5
-        if i in (0, 3):
-            chart.label(32, y - 28, f"Scale   0 – {peak}%", 16, MUTED, 600)
-            chart.box(206, y - 34, 791, 1, "#c8d4dc", 0)
+    for i, (model, color) in enumerate(COLORS.items()):
+        y = 238 + 59 * i
         if i % 2 == 0:
-            chart.box(18, y - 16, 1004, 54, "#ffffff", 6)
-        chart.label(32, y + 14, label, 18, INK, 600)
-        for j, (model, color) in enumerate(colors.items()):
-            x = 206 + 206 * j
+            chart.box(18, y - 22, 1004, 56, "#ffffff", 6)
+        chart.label(32, y + 9, LABELS[model], 17, color, 650)
+    for j, (domain, label) in enumerate(MAIN.items()):
+        x = 324 + 114 * j + (18 if j >= 3 else 0)
+        peak = 0.05 if j < 3 else 2.5
+        if j in (0, 3):
+            chart.label(x + 161, 160, f"Scale   0 – {peak}%", 16, MUTED, 600, "middle")
+            chart.box(x, 172, 322, 1, "#b3c4d2", 0)
+        chart.label(x + 47, 198, label, 15, INK, 600, "middle")
+        for i, (model, color) in enumerate(COLORS.items()):
+            y = 238 + 59 * i
             pct = index[domain, model]["fallback_pct"]
             if pct > peak:
                 raise ValueError(f"{domain} exceeds the chart scale")
-            chart.label(x, y + 6, f"{pct:.4f}%", 18, color, 650)
-            chart.box(x, y + 15, 173, 8, "#dce6ec")
-            chart.box(x, y + 15, 173 * pct / peak, 8, color)
-    chart.label(32, 613, "The scale changes after Web. All four tokenizers reconstruct every normalized input exactly.",
+            chart.label(x + 47, y, f"{pct:.4f}%", 17, color, 650, "middle")
+            chart.box(x, y + 10, 94, 8, "#dce6ec")
+            chart.box(x, y + 10, 94 * pct / peak, 8, color)
+    chart.label(32, 533, "The scale changes after Web. All five tokenizers reconstruct every normalized input exactly.",
                 16, MUTED)
     return chart.svg()
 
 
 def markdown(index, info):
-    def table(labels):
+    def table(labels, models=SIZES):
         lines = [
-            "| Dataset | Inputs | " + " | ".join(LABELS[m] for m in SIZES) + " |",
-            "|---|---:|---:|---:|---:|---:|",
+            "| Dataset | Inputs | " + " | ".join(LABELS[m] for m in models) + " |",
+            "|---|---:|" + "---:|" * len(models),
         ]
         for domain, title in labels.items():
-            cells = [f"{index[domain, m]['tokens']:,} / {index[domain, m]['partial']:,}" for m in SIZES]
+            cells = [f"{index[domain, m]['tokens']:,} / {index[domain, m]['partial']:,}" for m in models]
             lines.append(f"| {title} | {index[domain, B]['docs']:,} | " + " | ".join(cells) + " |")
         return "\n".join(lines)
 
@@ -257,20 +266,21 @@ def markdown(index, info):
                    if name == model and domain not in HELDOUT and domain not in PROBES)
 
     heldout = info["heldout"]
-    before, after = heldout[B], heldout[UNICODE]
+    before, after = heldout[UNICODE], heldout[REGIONAL]
+    regional = {name: {metric: sum(index[d, name][metric] for d in REGIONAL_LANGUAGES)
+                       for metric in ("tokens", "partial")} for name in (UNICODE, REGIONAL)}
+    old, new = regional[UNICODE], regional[REGIONAL]
     lines = [
         "# Byte coverage across languages and domains",
         "",
-        (f"SuperBPE B Unicode reduced partial tokens on FLORES-200 from {index['ron_Latn', B]['partial']} "
-        f"to {index['ron_Latn', UNICODE]['partial']} for Romanian and from {index['eng_Latn', B]['partial']} "
-        f"to {index['eng_Latn', UNICODE]['partial']} for English. "
-        f"Across {before['docs']:,} heldout documents, partial tokens fell from {before['partial']:,} "
-        f"to {after['partial']:,}, while the total fell by {before['tokens'] - after['tokens']:,} tokens "
-        f"({100 * (1 - after['tokens']/before['tokens']):.3f}%). "
-        f"SuperBPE B Reuse kept the same length as SuperBPE B on every input and reduced heldout partial tokens "
-        f"to {heldout[REUSE]['partial']:,}."),
+        (f"On {before['docs']:,} heldout documents, **SuperBPE B Unicode + regional** (the v1.4.0 default) "
+        f"reduced partial tokens from **{before['partial']:,} to {after['partial']:,}** compared with SuperBPE B Unicode. "
+        f"It used {before['tokens'] - after['tokens']:,} fewer tokens overall "
+        f"({100 * (1 - after['tokens']/before['tokens']):.3f}%). On the paired FLORES-200 translations, "
+        f"the new default produced {index['ron_Latn', REGIONAL]['partial']} partial tokens for Romanian and "
+        f"{index['eng_Latn', REGIONAL]['partial']} for English."),
         "",
-        "![Partial-token rates for four models across six datasets](domains.svg)",
+        "![Partial-token rates for five tokenizers across six datasets](domains.svg)",
         "",
         "## Matched sentences and heldout documents",
         "",
@@ -294,11 +304,11 @@ def markdown(index, info):
         "Higher bytes per token means better compression on the same normalized text. "
         "Heldout ratios pool all four files, so longer documents contribute more."),
         "",
-        "### How do the same four domains compare across 28 tokenizers?",
+        "### How do other tokenizers compare on the same four domains?",
         "",
         ("The [wider comparison](../leaderboards/domains.md#held-out-documents) flags tokens that produce "
          "a replacement character when decoded alone. This also flags 184 intact replacement characters "
-         "in the math text for SuperBPE B Unicode. That explains the 0.380% pooled rate below compared "
+         "in the math text for SuperBPE B Unicode. That explains its 0.380% pooled rate below compared "
          "with 0.3684% using exact byte boundaries above."),
         "",
         "![Bytes per token and fallback estimates on 2,250 documents](../leaderboards/domains.svg)",
@@ -317,19 +327,28 @@ def markdown(index, info):
                      f"{row['splits']:,} | {row['shorter']:,} | {row['longer']:,} |")
     lines += [
         "",
-        (f"SuperBPE B Reuse reduced partial tokens in {improved(REUSE)} variants and SuperBPE B Unicode in {improved(UNICODE)}. "
-        "SuperBPE B Unicode produced fewer partial tokens overall. Its pooled rate is slightly higher "
-        "because it also produced fewer tokens in total. Coverage varies widely across scripts. "
-        f"With SuperBPE B Unicode, {index['jpn_Jpan', UNICODE]['fallback_pct']:.2f}% of tokens on Japanese text "
-        f"were partial, compared with {index['rus_Cyrl', UNICODE]['fallback_pct']:.2f}% on Russian."),
+        (f"Compared with SuperBPE B, SuperBPE B Reuse reduced partial tokens in {improved(REUSE)} variants, "
+        f"SuperBPE B Unicode in {improved(UNICODE)} and SuperBPE B Unicode + regional in {improved(REGIONAL)}. "
+        f"With the new default, {index['jpn_Jpan', REGIONAL]['fallback_pct']:.2f}% of tokens on Japanese text "
+        f"were partial, compared with {index['rus_Cyrl', REGIONAL]['fallback_pct']:.2f}% on Russian."),
+        "",
+        "### Five languages in the regional training mix",
+        "",
+        (f"Across the five non-Romanian languages in the [regional fit](../../docs/regional.md), "
+        f"the total fell from {old['tokens']:,} to {new['tokens']:,} tokens "
+        f"(**{100 * (1 - new['tokens']/old['tokens']):.2f}% fewer**) and from {old['partial']:,} to "
+        f"{new['partial']:,} partial tokens. The comparison includes both the 1,280 extra Unicode rules "
+        "and the 512 regional merges. Each cell shows **total tokens / partial tokens**."),
+        "",
+        table(REGIONAL_LANGUAGES, regional),
         "",
         "### Which writing systems account for the difference?",
         "",
-        ("The [15-tokenizer comparison](../leaderboards/domains.md#flores-200-across-204-language-and-script-subsets) "
+        ("The [wider comparison](../leaderboards/domains.md#flores-200-across-204-language-and-script-subsets) "
          "groups the same 204 subsets by script and separates Romanian and English from the other Latin-script texts. "
          "Compare tokenizers within each column because UTF-8 character width varies by script."),
         "",
-        "![Compression and estimated fallback for 15 tokenizers by script](../leaderboards/domains-languages.svg)",
+        "![Compression and estimated fallback by script](../leaderboards/domains-languages.svg)",
         "",
         "## Robustness probes",
         "",
@@ -339,22 +358,27 @@ def markdown(index, info):
         "The numeric set uses the existing seed-30 templates. Each of the 128 controls is encoded as literal "
         "text. Dedicated Unicode and emoji cases run alone, after a space and in a sentence fragment. They "
         "cover stacked marks, bidirectional text, nonbreaking spaces, a literal U+FFFD, rare code points, "
-        "skin tones, joiners, flags and variation selectors. Both profiles leave all emoji probe counts "
-        "unchanged from SuperBPE B. These deliberately difficult probes measure behavior on specific strings."),
+        "skin tones, joiners, flags and variation selectors. On the emoji probes, partial tokens fell from "
+        f"{index['emoji', UNICODE]['partial']} with SuperBPE B Unicode to {index['emoji', REGIONAL]['partial']} "
+        "with SuperBPE B Unicode + regional. These probes measure behavior on specific strings."),
         "",
         "## Per-input checks",
         "",
-        (f"All four tokenizers reconstructed the normalized text and its UTF-8 bytes exactly on all "
-        f"**{total(B, 'docs'):,} inputs**. No literal input emitted a reserved ID. Neither profile increased "
-        "the token count, partial-token count or fallback rate of any individual input compared with SuperBPE B."),
+        (f"All five tokenizers reconstructed the normalized text and its UTF-8 bytes exactly on all "
+        f"**{total(B, 'docs'):,} inputs**. No literal input emitted a reserved ID. Relative to SuperBPE B, "
+        "none of the three SuperBPE variants increased any individual token count or partial-token count. "
+        "The same checks passed for SuperBPE B Unicode + regional against SuperBPE B Unicode. "
+        "A shorter encoding with the same number of partial tokens has a higher fallback rate. "
+        "The table uses SuperBPE B as the reference."),
         "",
-        "| Model | Shorter | Same length | Longer | Fewer partial tokens | More partial tokens |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Model | Shorter | Same length | Longer | Fewer partial tokens | More partial tokens | Higher fallback rate |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
-    for name in (REUSE, UNICODE, RELEASE):
+    for name in (REUSE, UNICODE, REGIONAL, RELEASE):
         shorter, longer = total(name, "shorter"), total(name, "longer")
         lines.append(f"| {LABELS[name]} | {shorter:,} | {total(name, 'docs')-shorter-longer:,} | {longer:,} | "
-                     f"{total(name, 'fewer_partial'):,} | {total(name, 'more_partial'):,} |")
+                     f"{total(name, 'fewer_partial'):,} | {total(name, 'more_partial'):,} | "
+                     f"{total(name, 'higher_fallback'):,} |")
     lines += [
         "",
         ("FLORES follows the [parallel study](../../docs/parallel.md) and trims sentence edges. The tokenizer "
@@ -380,8 +404,9 @@ def markdown(index, info):
         "",
         ("Run from the repository root with the local package installed. Replace `--check` with "
         "`--output out/coverage` for fresh files. The benchmark uses `load()` with the IDs below and "
-        "`raw_batch()` without added controls. It verifies SuperBPE B and RAI BPE lengths against the archived "
-        "per-input counts for both main languages and all four heldout files. Each CSV digest covers "
+        "`raw_batch()` without added controls. It checks all five tokenizers against the archived Romanian "
+        "and English FLORES lengths. For SuperBPE B and RAI BPE it also checks the archived lengths "
+        "on all four heldout files. Each CSV digest covers "
         "ordered pairs of token and partial-token counts as little-endian unsigned 32-bit integers. "
         "Positive savings mean fewer tokens than SuperBPE B."),
         "",

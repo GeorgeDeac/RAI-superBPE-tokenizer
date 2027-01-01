@@ -47,7 +47,7 @@ def identify(pairs):
 def encode(tok, batch):
     if isinstance(tok, (SuperBPE, Tokenizer)):
         return raw_batch(tok, batch)
-    return tok.encode_ordinary_batch(batch, num_threads=4)
+    return tok.encode_ordinary_batch(batch, num_threads=3)
 
 
 def score_side(tok, texts):
@@ -89,6 +89,9 @@ def check(data, expected):
 
 def spacing(names, folder, external_dir=None, download=False):
     """Reuse unchanged public counts and measure layout changes per document."""
+    def sizes(tok, rows):
+        return [len(ids) for j in range(0, len(rows), 64) for ids in encode(tok, rows[j:j+64])]
+
     sets, meta = corpus()
     public = read(ROOT / "reports/public.json")
     if meta != public["corpus"]:
@@ -101,13 +104,10 @@ def spacing(names, folder, external_dir=None, download=False):
     for i, name in enumerate(names, 1):
         tok = reference(name, folder, download) if name in REFS else candidate(name, external_dir)
 
-        def sizes(rows):
-            return [len(ids) for j in range(0, len(rows), 64) for ids in encode(tok, rows[j:j+64])]
-
         saved = public["models"].get(name)
-        before = ([v for k in sets for v in saved["domains"][k]["counts"]] if saved else sizes(original))
+        before = ([v for k in sets for v in saved["domains"][k]["counts"]] if saved else sizes(tok, original))
         after = before.copy()
-        for idx, n in zip(changed, sizes([flat[j] for j in changed]), strict=True):
+        for idx, n in zip(changed, sizes(tok, [flat[j] for j in changed]), strict=True):
             after[idx] = n
         if saved and (sum(after) != saved["collapsed"] or sum(before) != saved["tokens"]):
             raise ValueError(f"Whitespace counts differ for {name}")

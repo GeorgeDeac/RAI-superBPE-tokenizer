@@ -320,7 +320,7 @@ def compile_json(engine, *, refine=True, program=DEFAULT_PROGRAM):
     """Build an approximate single-stage candidate and its compilation statistics."""
     if not isinstance(engine, SuperBPE):
         raise TypeError("Expected a trained two-stage SuperBPE tokenizer")
-    if engine.coverage:
+    if engine.coverage or "unicode_upgrade" in engine.manifest:
         raise ValueError("Coverage profiles require the two-stage export. Use export-hf --fast.")
     surfaces = {i: engine.decode([idx], skip_special_tokens=False) for i, idx in enumerate(engine.perm)}
     pattern = _boundaries(engine, surfaces)
@@ -345,7 +345,7 @@ def check_export(folder, engine, *, program=DEFAULT_PROGRAM):
     """Prevent accidentally evaluating an older compiler or boundary program."""
     from .runtime import _sha
 
-    if engine.coverage:
+    if engine.coverage or "unicode_upgrade" in engine.manifest:
         raise ValueError("Coverage profiles require the two-stage export. Use export-hf --fast.")
     folder = Path(folder)
     stats = json.loads((folder / "compiler.json").read_bytes())

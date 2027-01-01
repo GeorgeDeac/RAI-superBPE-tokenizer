@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="525" viewBox="0 0 1040 525" role="img" aria-labelledby="name description">
-<title id="name">Compression and sensitivity to Romanian rewrites</title><desc id="description">450 pairs  ·  Lower left is better  ·  Identical points overlap</desc>
+<title id="name">Compression and sensitivity to Romanian rewrites</title><desc id="description">68 tokenizers  ·  450 pairs  ·  Lower left is better</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="525" rx="18" fill="#f4f7f9"/>
 <text x="28" y="37" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Compression and sensitivity to Romanian rewrites</text>
-<text x="28" y="66" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">450 pairs  ·  Lower left is better  ·  Identical points overlap</text>
+<text x="28" y="66" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">68 tokenizers  ·  450 pairs  ·  Lower left is better</text>
 <text x="28" y="110" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Mean absolute change in tokens per pair</text>
 <path d="M81.00 401.00 L981.00 401.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="68" y="406.0" text-anchor="end" font-size="15" font-weight="500" fill="#4b6477">0.8</text>
@@ -38,7 +38,7 @@
 <path d="M981.00 135.00 L981.00 426.00" fill="none" stroke="#e4eaf0" stroke-width="1" stroke-dasharray="none"/>
 <text x="981.0" y="450" text-anchor="middle" font-size="15" font-weight="500" fill="#4b6477">20,000</text>
 <text x="530" y="481" text-anchor="middle" font-size="17" font-weight="600" fill="#162f43">Total tokens across both versions</text>
-<polyline points="105.10,394.89 109.50,398.22 127.70,402.67 144.30,408.22" fill="none" stroke-width="3" stroke="#087462" stroke-linejoin="round"/>
+<polyline points="105.10,394.89 109.50,398.22 127.70,402.67 142.30,413.78" fill="none" stroke-width="3" stroke="#087462" stroke-linejoin="round"/>
 <g><title>BPE 128k · 47.5% Romanian · standard · 13,030 tokens · 0.827 absolute change</title>
 <circle cx="284.00" cy="394.33" r="4" fill="#4b6477"/>
 </g>
@@ -174,6 +174,15 @@
 <g><title>BPE 96k · 65% Romanian · digits + hyphens · 12,532 tokens · 0.867 absolute change</title>
 <circle cx="234.20" cy="384.33" r="4" fill="#4b6477"/>
 </g>
+<g><title>SuperBPE B · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
+<circle cx="144.30" cy="408.22" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
+<circle cx="144.30" cy="408.22" r="4" fill="#4b6477"/>
+</g>
+<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
+<circle cx="144.30" cy="408.22" r="4" fill="#4b6477"/>
+</g>
 <g><title>SuperBPE C · 65% Romanian · digits + hyphens · 11,666 tokens · 0.773 absolute change</title>
 <circle cx="147.60" cy="407.67" r="4" fill="#4b6477"/>
 </g>
@@ -225,23 +234,19 @@
 <g><title>SuperBPE A · 65% Romanian · digits + hyphens · 11,285 tokens · 0.811 absolute change</title>
 <circle cx="109.50" cy="398.22" r="6" fill="#087462"/>
 </g>
-<g><title>SuperBPE B · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
-<circle cx="144.30" cy="408.22" r="6" fill="#087462"/>
-</g>
-<g><title>SuperBPE B Reuse · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
-<circle cx="144.30" cy="408.22" r="6" fill="#087462"/>
-</g>
 <g><title>SuperBPE A · 70% Romanian · digits + hyphens · 11,241 tokens · 0.824 absolute change</title>
 <circle cx="105.10" cy="394.89" r="6" fill="#087462"/>
 </g>
 <g><title>SuperBPE B · 70% Romanian · digits + hyphens · 11,467 tokens · 0.793 absolute change</title>
 <circle cx="127.70" cy="402.67" r="6" fill="#087462"/>
 </g>
-<g><title>SuperBPE B Unicode · 65% Romanian · digits + hyphens · 11,633 tokens · 0.771 absolute change</title>
-<circle cx="144.30" cy="408.22" r="6" fill="#087462"/>
+<g><title>SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · 11,613 tokens · 0.749 absolute change</title>
+<circle cx="142.30" cy="413.78" r="6" fill="#087462"/>
 </g>
-<path d="M144.30 408.22 L277.00 418.00" fill="none" stroke="#087462" stroke-width="1.3" stroke-dasharray="none"/>
-<text x="283" y="423" text-anchor="start" font-size="15" font-weight="650" fill="#087462">SuperBPE B Unicode</text>
+<path d="M142.30 413.78 L363.00 424.00" fill="none" stroke="#087462" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="369" y="429" text-anchor="start" font-size="15" font-weight="650" fill="#087462">SuperBPE B Unicode + regional</text>
+<path d="M144.30 408.22 L153.00 305.00" fill="none" stroke="#4b6477" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="159" y="310" text-anchor="start" font-size="15" font-weight="650" fill="#4b6477">SuperBPE B Unicode</text>
 <path d="M296.50 394.89 L320.00 328.00" fill="none" stroke="#a55a0c" stroke-width="1.3" stroke-dasharray="none"/>
 <text x="326" y="333" text-anchor="start" font-size="15" font-weight="650" fill="#a55a0c">RAI BPE 96k</text>
 <path d="M271.10 176.00 L298.00 166.00" fill="none" stroke="#3466af" stroke-width="1.3" stroke-dasharray="none"/>
@@ -258,5 +263,5 @@
 <text x="833" y="65" text-anchor="start" font-size="15" font-weight="550" fill="#3466af">External</text>
 <circle cx="931.00" cy="60" r="4" fill="#4b6477"/>
 <text x="943" y="65" text-anchor="start" font-size="15" font-weight="550" fill="#4b6477">Other</text>
-<text x="28" y="510" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Open square = unresolved text loss. This tokenizer is excluded from the frontier.</text>
+<text x="28" y="510" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Identical points overlap. The open square marks text loss and is excluded from the frontier.</text>
 </svg>

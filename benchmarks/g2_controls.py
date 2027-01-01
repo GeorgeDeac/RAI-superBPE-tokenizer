@@ -5,8 +5,7 @@ from pathlib import Path
 
 from rai_superbpe import B96, EXTERNAL, MODELS, load, raw_batch
 
-from .common import ROOT, sha, write
-from .coverage_g2 import SIZES
+from .common import ROOT, read, sha, write
 from .g2_audit import DEFAULT_B, MANIFEST, PROFILES, REGISTRY, RELEASE, local_name
 
 LOCAL = ("llama-3-8b", "gemma-3-4b-pt", "eurollm-9b")
@@ -38,13 +37,14 @@ class ProfileAdapter:
 
 def profile_entries():
     return [{"name": name, "kind": "custom", "entrypoint": "benchmarks.g2_controls:ProfileAdapter",
-             "status": "ready", "group": "ro-native", "licence": "apache-2.0", "vocab_size": SIZES[key],
+             "status": "ready", "group": "ro-native", "licence": "apache-2.0",
+             "vocab_size": read(MODELS / key / "manifest.json")["vocab"],
              "options": {"key": key, "manifest_sha256": sha(MODELS / key / "manifest.json")}}
             for name, key in PROFILES.items()]
 
 
 def combined_report(results, directory):
-    """Rebuild the upstream tables in a separate directory, with two extra rows."""
+    """Rebuild the upstream tables in a separate directory, including local profiles."""
     import shutil
 
     import yaml
@@ -148,7 +148,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "out/g2")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--external-dir", type=Path, help="Run the three separate local JSON controls")
-    group.add_argument("--profiles", action="store_true", help="Run Reuse and Unicode through the pinned G2 harness")
+    group.add_argument("--profiles", action="store_true", help="Run the three local profiles through the pinned G2 harness")
     group.add_argument("--combine", type=Path, help="Build the full G2 report from a registered run and --profiles")
     args = parser.parse_args()
     if args.combine:

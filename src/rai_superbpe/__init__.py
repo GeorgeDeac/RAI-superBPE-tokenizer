@@ -7,15 +7,15 @@ from pathlib import Path
 
 from tokenizers import Tokenizer
 
-from .names import B96, COVERAGE, display_name
+from .names import B96, COVERAGE, REGIONAL, UNICODE, display_name
 from .runtime import SuperBPE, _data_folder, _sha, _validate_normalization
 from .stream import TokenStream, TokenDelta
 from .text import normalize
 
 __all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
-           "display_name", "DEFAULT", "B96", "MODELS", "EXTERNAL", "load_path", "raw_batch",
+           "display_name", "DEFAULT", "B96", "UNICODE", "REGIONAL", "MODELS", "EXTERNAL", "load_path", "raw_batch",
            "register_transformers"]
-DEFAULT = COVERAGE[1]
+DEFAULT = REGIONAL
 _ROOT = Path(__file__).resolve().parent
 MODELS = _ROOT / "models"
 EXTERNAL = json.loads((_ROOT / "external.json").read_bytes())

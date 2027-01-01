@@ -12,6 +12,8 @@ MIXES = {"quota": "65% Romanian", "ro70": "70% Romanian", "ro48": "47.5% Romania
 RELEASE = "ro70-baseline"
 B96 = "quota-both-B"
 COVERAGE = (B96 + "-reuse", B96 + "-unicode")
+UNICODE = COVERAGE[1]
+REGIONAL = UNICODE + "-regional"
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,7 @@ def _catalog():
     labels["bpe-96k-ro70"] = labels[RELEASE]
     for key in COVERAGE:
         labels[key] = Label(f"SuperBPE B {key.rsplit('-', 1)[-1].title()}", MIXES["quota"], SPLITS["both"])
+    labels[REGIONAL] = Label("SuperBPE B Unicode + regional", MIXES["quota"], SPLITS["both"])
     return labels
 
 

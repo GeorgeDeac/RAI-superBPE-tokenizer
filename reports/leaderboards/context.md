@@ -2,9 +2,11 @@
 
 [Per-input counts](context-counts.json.gz) · [Totals and intervals](context.json) · [Original prompt study](../efficiency/README.md) · [Merge audit](../sensitivity/merges.md) · [Append probes](../linguistic/diagnostics.md)
 
-**SuperBPE A · 70% Romanian · digits + hyphens** used the fewest IDs on the longest prompts (241,264). The default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, used 242,649 IDs, saving 15.07% against RAI BPE 96k (released) and 30.06% against Neurograf 80k · original, the shortest external tokenizer with exact reconstruction on all four widths.
+**SuperBPE A · 70% Romanian · digits + hyphens** used the fewest IDs on the longest prompts (241,264). The default, **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**, used 242,465 IDs, saving 15.13% against RAI BPE 96k (released) and 30.12% against Neurograf 80k · original, the shortest external tokenizer with exact reconstruction on all four widths.
 
-The default rolled back previous IDs on **546 of 2,500 appends** versus 479 for RAI BPE 96k (released). It still required fewer new IDs after reuse (23,515 versus 27,159). Most of its rollbacks came from appending inside words (474 of 546).
+Compared with SuperBPE B Unicode, the regional rules saved 184 IDs across the 72 longest prompts and 85 prefill IDs across the 2,500 public appends. Both tokenizers rolled back on 546 appends.
+
+The default rolled back previous IDs on **546 of 2,500 appends** versus 479 for RAI BPE 96k (released). It still required fewer new IDs after reuse (23,430 versus 27,159). Most of its rollbacks came from appending inside words (474 of 546).
 
 All tokenizers received identical visible strings with Romanian normalization (NFC and cedilla repair). Each retained its own tokenizer processing. We encoded content without added controls and decoded with special IDs visible. These comparisons measure IDs only. They do not measure model quality, latency, native streaming support or the cost of a particular cache implementation.
 
@@ -20,34 +22,35 @@ Rows follow the 3,968-ID window totals. **Fit** counts prompts that need at most
 
 | Tokenizer | 256 | 1,024 | 2,048 | 3,968 | Fit / 72 | Default saving (%) | Exact mean |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SuperBPE A · 70% Romanian · digits + hyphens | 217.10 | 867.06 | 1,738.24 | 3,350.89 | 72 | -0.57 [-1.06, -0.03] | 3,342.96 |
-| SuperBPE A · 65% Romanian · digits + hyphens | 216.78 | 867.38 | 1,739.72 | 3,354.01 | 72 | -0.48 [-0.77, -0.20] | 3,343.16 |
-| SuperBPE B · 70% Romanian · digits + hyphens | 217.46 | 869.40 | 1,743.42 | 3,362.69 | 72 | -0.22 [-0.53, +0.13] | 3,357.96 |
-| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 217.65 | 871.54 | 1,747.29 | 3,370.12 | 72 | Reference | 3,359.68 |
-| SuperBPE B · 65% Romanian · digits + hyphens | 217.81 | 872.08 | 1,748.57 | 3,371.51 | 72 | +0.04 [+0.01, +0.10] | 3,360.32 |
-| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 217.81 | 872.08 | 1,748.57 | 3,371.51 | 72 | +0.04 [+0.01, +0.10] | 3,360.32 |
-| SuperBPE C · 70% Romanian · digits + hyphens | 219.94 | 880.43 | 1,763.96 | 3,405.71 | 72 | +1.04 [+0.57, +1.49] | 3,400.56 |
-| SuperBPE C · 65% Romanian · digits + hyphens | 220.31 | 882.61 | 1,768.90 | 3,415.22 | 72 | +1.32 [+1.01, +1.61] | 3,404.92 |
-| SuperBPE A · 70% Romanian · standard | 224.04 | 894.44 | 1,790.99 | 3,448.40 | 72 | +2.27 [+1.36, +3.32] | 3,507.72 |
-| SuperBPE A · 65% Romanian · standard | 223.94 | 895.17 | 1,793.21 | 3,452.08 | 71 | +2.37 [+1.56, +3.30] | 3,508.72 |
-| SuperBPE B · 70% Romanian · standard | 224.78 | 898.24 | 1,798.76 | 3,464.04 | 72 | +2.71 [+1.88, +3.67] | 3,526.76 |
-| SuperBPE B · 65% Romanian · standard | 225.12 | 900.90 | 1,804.12 | 3,473.88 | 72 | +2.99 [+2.25, +3.84] | 3,528.76 |
-| SuperBPE C · 70% Romanian · standard | 227.44 | 910.24 | 1,821.22 | 3,511.39 | 72 | +4.02 [+3.20, +4.91] | 3,572.44 |
-| SuperBPE C · 65% Romanian · standard | 227.90 | 912.56 | 1,826.29 | 3,521.08 | 72 | +4.29 [+3.57, +5.08] | 3,577.20 |
-| BPE 96k · 65% Romanian · digits + hyphens | 246.26 | 987.97 | 1,979.46 | 3,837.60 | 72 | +12.18 [+10.94, +13.40] | 3,774.36 |
-| BPE 128k · 70% Romanian · standard | 250.39 | 1,001.99 | 2,003.85 | 3,883.60 | 72 | +13.22 [+11.90, +14.55] | 3,878.64 |
-| RAI BPE 96k (released) | 255.96 | 1,023.96 | 2,047.96 | 3,967.96 | 72 | +15.07 [+13.80, +16.31] | 3,968.00 |
-| Salamandra 2B † | 295.46 | 1,185.29 | 2,379.17 | 4,629.47 | 7 | +27.20 [+25.49, +28.81] | 4,591.60 |
-| Neurograf 80k · original | 314.10 | 1,264.00 | 2,506.11 | 4,818.76 | 53 | +30.06 [+20.93, +38.19] | 4,251.56 |
-| RoGemma 2 9B · OpenLLM-Ro | 331.47 | 1,329.03 | 2,667.00 | 5,208.06 | 6 | +35.29 [+32.85, +37.50] | 5,108.72 |
-| OpenAI o200k_base | 329.88 | 1,326.26 | 2,667.18 | 5,225.94 | 6 | +35.51 [+32.99, +37.82] | 5,026.68 |
-| RAI Lab 300M · released BPE 32,768 | 338.43 | 1,366.94 | 2,714.68 | 5,232.78 | 9 | +35.60 [+28.42, +42.20] | 4,629.52 |
-| Gemma 4 31B IT | 336.64 | 1,351.24 | 2,710.67 | 5,298.10 | 5 | +36.39 [+33.99, +38.59] | 5,179.04 |
-| EuroLLM 9B | 339.42 | 1,358.67 | 2,722.75 | 5,308.39 | 1 | +36.51 [+34.43, +38.46] | 5,236.52 |
-| Mistral Nemo · Tekken | 342.72 | 1,376.75 | 2,762.79 | 5,405.67 | 3 | +37.66 [+35.36, +39.77] | 5,278.24 |
-| DeepSeek V4.1 Flash | 370.31 | 1,488.42 | 2,988.03 | 5,864.54 | 6 | +42.53 [+39.77, +45.02] | 5,618.84 |
-| Llama 3 8B | 376.17 | 1,510.36 | 3,032.17 | 5,953.03 | 3 | +43.39 [+40.80, +45.73] | 5,706.76 |
-| Qwen 3 8B | 384.51 | 1,542.89 | 3,094.88 | 6,066.32 | 2 | +44.45 [+42.01, +46.64] | 5,879.80 |
+| SuperBPE A · 70% Romanian · digits + hyphens | 217.10 | 867.06 | 1,738.24 | 3,350.89 | 72 | -0.50 [-1.00, +0.06] | 3,342.96 |
+| SuperBPE A · 65% Romanian · digits + hyphens | 216.78 | 867.38 | 1,739.72 | 3,354.01 | 72 | -0.40 [-0.72, -0.10] | 3,343.16 |
+| SuperBPE B · 70% Romanian · digits + hyphens | 217.46 | 869.40 | 1,743.42 | 3,362.69 | 72 | -0.14 [-0.47, +0.22] | 3,357.96 |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 217.39 | 870.62 | 1,745.50 | 3,367.57 | 72 | Reference | 3,355.68 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 217.65 | 871.54 | 1,747.29 | 3,370.12 | 72 | +0.08 [+0.03, +0.13] | 3,359.68 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 217.81 | 872.08 | 1,748.57 | 3,371.51 | 72 | +0.12 [+0.04, +0.22] | 3,360.32 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 217.81 | 872.08 | 1,748.57 | 3,371.51 | 72 | +0.12 [+0.04, +0.22] | 3,360.32 |
+| SuperBPE C · 70% Romanian · digits + hyphens | 219.94 | 880.43 | 1,763.96 | 3,405.71 | 72 | +1.12 [+0.64, +1.57] | 3,400.56 |
+| SuperBPE C · 65% Romanian · digits + hyphens | 220.31 | 882.61 | 1,768.90 | 3,415.22 | 72 | +1.40 [+1.09, +1.68] | 3,404.92 |
+| SuperBPE A · 70% Romanian · standard | 224.04 | 894.44 | 1,790.99 | 3,448.40 | 72 | +2.34 [+1.42, +3.41] | 3,507.72 |
+| SuperBPE A · 65% Romanian · standard | 223.94 | 895.17 | 1,793.21 | 3,452.08 | 71 | +2.45 [+1.62, +3.39] | 3,508.72 |
+| SuperBPE B · 70% Romanian · standard | 224.78 | 898.24 | 1,798.76 | 3,464.04 | 72 | +2.78 [+1.94, +3.75] | 3,526.76 |
+| SuperBPE B · 65% Romanian · standard | 225.12 | 900.90 | 1,804.12 | 3,473.88 | 72 | +3.06 [+2.31, +3.93] | 3,528.76 |
+| SuperBPE C · 70% Romanian · standard | 227.44 | 910.24 | 1,821.22 | 3,511.39 | 72 | +4.10 [+3.26, +5.00] | 3,572.44 |
+| SuperBPE C · 65% Romanian · standard | 227.90 | 912.56 | 1,826.29 | 3,521.08 | 72 | +4.36 [+3.63, +5.16] | 3,577.20 |
+| BPE 96k · 65% Romanian · digits + hyphens | 246.26 | 987.97 | 1,979.46 | 3,837.60 | 72 | +12.25 [+11.01, +13.45] | 3,774.36 |
+| BPE 128k · 70% Romanian · standard | 250.39 | 1,001.99 | 2,003.85 | 3,883.60 | 72 | +13.29 [+11.97, +14.60] | 3,878.64 |
+| RAI BPE 96k (released) | 255.96 | 1,023.96 | 2,047.96 | 3,967.96 | 72 | +15.13 [+13.86, +16.37] | 3,968.00 |
+| Salamandra 2B † | 295.46 | 1,185.29 | 2,379.17 | 4,629.47 | 7 | +27.26 [+25.56, +28.85] | 4,591.60 |
+| Neurograf 80k · original | 314.10 | 1,264.00 | 2,506.11 | 4,818.76 | 53 | +30.12 [+20.99, +38.23] | 4,251.56 |
+| RoGemma 2 9B · OpenLLM-Ro | 331.47 | 1,329.03 | 2,667.00 | 5,208.06 | 6 | +35.34 [+32.91, +37.54] | 5,108.72 |
+| OpenAI o200k_base | 329.88 | 1,326.26 | 2,667.18 | 5,225.94 | 6 | +35.56 [+33.05, +37.85] | 5,026.68 |
+| RAI Lab 300M · released BPE 32,768 | 338.43 | 1,366.94 | 2,714.68 | 5,232.78 | 9 | +35.64 [+28.48, +42.25] | 4,629.52 |
+| Gemma 4 31B IT | 336.64 | 1,351.24 | 2,710.67 | 5,298.10 | 5 | +36.44 [+34.04, +38.63] | 5,179.04 |
+| EuroLLM 9B | 339.42 | 1,358.67 | 2,722.75 | 5,308.39 | 1 | +36.56 [+34.48, +38.50] | 5,236.52 |
+| Mistral Nemo · Tekken | 342.72 | 1,376.75 | 2,762.79 | 5,405.67 | 3 | +37.70 [+35.41, +39.80] | 5,278.24 |
+| DeepSeek V4.1 Flash | 370.31 | 1,488.42 | 2,988.03 | 5,864.54 | 6 | +42.58 [+39.83, +45.05] | 5,618.84 |
+| Llama 3 8B | 376.17 | 1,510.36 | 3,032.17 | 5,953.03 | 3 | +43.43 [+40.85, +45.76] | 5,706.76 |
+| Qwen 3 8B | 384.51 | 1,542.89 | 3,094.88 | 6,066.32 | 2 | +44.49 [+42.05, +46.67] | 5,879.80 |
 
 ## Prefix reuse on public text
 
@@ -59,6 +62,7 @@ Each public prefix contains up to 120 characters. We appended 40 characters at f
 
 | Tokenizer | Rollback | Removed | p95 / max | Reused / old IDs | Prefix reuse | Prefill | Exact prefill |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 21.84% | 0.273 | 2 / 4 | 44,775 / 45,457 | 98.50% | 9.372 | 9.385 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 21.84% | 0.272 | 2 / 4 | 44,867 / 45,548 | 98.50% | 9.406 | 9.417 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 22.24% | 0.282 | 2 / 4 | 44,998 / 45,703 | 98.46% | 9.410 | 9.417 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 22.04% | 0.275 | 2 / 4 | 44,893 / 45,580 | 98.49% | 9.412 | 9.422 |
@@ -94,6 +98,7 @@ Word cuts precede a space and a letter. Inside cuts fall between letters. Senten
 
 | Tokenizer | Word | Inside | Sentence | Colon | Newline |
 |---|---:|---:|---:|---:|---:|
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% |
 | SuperBPE A · 70% Romanian · digits + hyphens | 16.0% | 95.2% | 0.0% | 0.0% | 0.0% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 14.4% | 95.8% | 0.0% | 0.0% | 0.0% |
@@ -125,7 +130,7 @@ Word cuts precede a space and a letter. Inside cuts fall between letters. Senten
 
 ## Replacing completed prompts
 
-Rewriting changed how the default encoded **86 intact words** compared with 20 for RAI BPE 96k (released). The default required 4,364 new IDs across all replacements, 531 fewer than the released tokenizer.
+Rewriting changed how the default encoded **86 intact words** compared with 20 for RAI BPE 96k (released). The default required 4,344 new IDs across all replacements, 551 fewer than the released tokenizer.
 
 The [450 synthetic equivalent pairs](../../data/romanian_pairs/README.md) include 45 identical pairs after normalization. We replace the standard prompt with the variant. Each row gives the total number of changed boundaries, affected intact words and shared prefix bytes outside the reusable ID prefix, followed by cache metrics. Removed IDs and prefill are means across all 450 replacements.
 
@@ -136,6 +141,7 @@ We aligned characters by minimum edit distance using the original merge audit’
 | SuperBPE A · 70% Romanian · digits + hyphens | 135 | 111 | 645 | 9.022 | 26.58% | 9.424 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 134 | 116 | 640 | 9.036 | 26.79% | 9.429 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 102 | 89 | 626 | 9.236 | 26.57% | 9.562 |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.653 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.698 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.698 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 102 | 86 | 620 | 9.358 | 26.64% | 9.698 |
@@ -171,6 +177,7 @@ For each pair we encode its longest common character prefix in isolation, then c
 | SuperBPE A · 70% Romanian · digits + hyphens | 46.11% | 0.509 | 1 / 2 | 3,026 / 3,484 | 86.85% | 9.128 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 46.11% | 0.507 | 1 / 2 | 3,048 / 3,504 | 86.99% | 9.152 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47.78% | 0.521 | 1 / 2 | 3,071 / 3,540 | 86.75% | 9.329 |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.440 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.462 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.462 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | 47.78% | 0.519 | 1 / 2 | 3,117 / 3,584 | 86.97% | 9.462 |
@@ -199,38 +206,39 @@ For each pair we encode its longest common character prefix in isolation, then c
 
 ## Paired differences on synthetic inputs
 
-Each estimate subtracts **SuperBPE B Unicode · 65% Romanian · digits + hyphens** from the row. Positive values mean more affected words (percentage points), more prefill IDs per completed replacement, or more removed IDs per branch. We resample the 90 template families within phenomena, retaining each pair and both branches together for all tokenizers. Brackets give pointwise 95% percentile intervals from 5,000 draws (seed 20270101). These intervals describe the sampled templates. They do not estimate traffic frequencies or adjust for multiple comparisons.
+Each estimate subtracts **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** from the row. Positive values mean more affected words (percentage points), more prefill IDs per completed replacement, or more removed IDs per branch. We resample the 90 template families within phenomena, retaining each pair and both branches together for all tokenizers. Brackets give pointwise 95% percentile intervals from 5,000 draws (seed 20270101). These intervals describe the sampled templates. They do not estimate traffic frequencies or adjust for multiple comparisons.
 
 | Tokenizer | Words (pp) | Rewrite prefill | Removed per branch |
 |---|---:|---:|---:|
-| SuperBPE A · 70% Romanian · digits + hyphens | +0.668 [-0.129, +1.477] | -0.273 [-0.402, -0.142] | -0.010 [-0.032, +0.012] |
-| SuperBPE A · 65% Romanian · digits + hyphens | +0.802 [+0.241, +1.449] | -0.269 [-0.400, -0.136] | -0.012 [-0.032, +0.007] |
-| SuperBPE B · 70% Romanian · digits + hyphens | +0.080 [-0.559, +0.658] | -0.136 [-0.207, -0.067] | +0.002 [-0.007, +0.014] |
-| SuperBPE B · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
-| SuperBPE B Reuse · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
-| SuperBPE B Unicode · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
-| SuperBPE C · 65% Romanian · digits + hyphens | -0.535 [-0.956, -0.163] | +0.020 [-0.051, +0.096] | -0.002 [-0.007, +0.000] |
-| SuperBPE C · 70% Romanian · digits + hyphens | -0.535 [-1.083, -0.082] | +0.051 [-0.027, +0.133] | -0.002 [-0.007, +0.000] |
-| SuperBPE A · 70% Romanian · standard | +0.802 [-0.026, +1.668] | +0.211 [+0.040, +0.385] | -0.032 [-0.060, -0.003] |
-| SuperBPE A · 65% Romanian · standard | +0.802 [+0.241, +1.449] | +0.224 [+0.056, +0.396] | -0.034 [-0.059, -0.010] |
-| SuperBPE B · 70% Romanian · standard | +0.000 [-0.624, +0.559] | +0.480 [+0.331, +0.636] | -0.048 [-0.070, -0.026] |
-| SuperBPE B · 65% Romanian · standard | +0.134 [+0.000, +0.411] | +0.513 [+0.369, +0.664] | -0.044 [-0.067, -0.022] |
-| SuperBPE C · 65% Romanian · standard | -0.428 [-0.818, -0.084] | +0.556 [+0.402, +0.711] | -0.052 [-0.074, -0.030] |
-| SuperBPE C · 70% Romanian · standard | -0.535 [-1.145, -0.082] | +0.562 [+0.407, +0.718] | -0.052 [-0.074, -0.030] |
-| BPE 96k · 65% Romanian · digits + hyphens | -1.765 [-2.646, -0.954] | +0.642 [+0.489, +0.800] | -0.028 [-0.061, -0.001] |
-| Neurograf 80k · original | -1.765 [-2.646, -0.954] | +0.773 [+0.600, +0.949] | -0.098 [-0.139, -0.058] |
-| BPE 128k · 70% Romanian · standard | -1.765 [-2.646, -0.954] | +1.067 [+0.824, +1.307] | -0.094 [-0.134, -0.058] |
-| RAI BPE 96k (released) | -1.765 [-2.646, -0.954] | +1.180 [+0.962, +1.398] | -0.090 [-0.128, -0.056] |
-| RAI Lab 300M · released BPE 32,768 | -1.096 [-2.106, -0.111] | +1.822 [+1.560, +2.098] | -0.110 [-0.152, -0.068] |
-| Salamandra 2B | -1.791 [-2.663, -0.984] | +2.642 [+2.336, +2.951] | -0.150 [-0.192, -0.109] |
-| RoGemma 2 9B · OpenLLM-Ro | -1.765 [-2.646, -0.954] | +3.896 [+3.516, +4.280] | -0.148 [-0.189, -0.108] |
-| OpenAI o200k_base | -1.765 [-2.646, -0.954] | +3.989 [+3.607, +4.398] | -0.134 [-0.179, -0.094] |
-| Gemma 4 31B IT | -1.765 [-2.646, -0.954] | +4.142 [+3.762, +4.531] | -0.142 [-0.182, -0.103] |
-| EuroLLM 9B | -1.765 [-2.646, -0.954] | +4.151 [+3.802, +4.513] | -0.173 [-0.218, -0.131] |
-| Mistral Nemo · Tekken | -1.765 [-2.646, -0.954] | +4.833 [+4.471, +5.209] | -0.187 [-0.234, -0.141] |
-| Llama 3 8B | -1.791 [-2.663, -0.984] | +5.511 [+5.027, +6.024] | -0.183 [-0.223, -0.148] |
-| DeepSeek V4.1 Flash | -1.791 [-2.663, -0.984] | +5.513 [+5.024, +6.029] | -0.157 [-0.201, -0.116] |
-| Qwen 3 8B | -1.791 [-2.663, -0.984] | +6.047 [+5.562, +6.558] | -0.206 [-0.248, -0.166] |
+| SuperBPE A · 70% Romanian · digits + hyphens | +0.668 [-0.129, +1.477] | -0.229 [-0.371, -0.087] | -0.010 [-0.032, +0.012] |
+| SuperBPE A · 65% Romanian · digits + hyphens | +0.802 [+0.241, +1.449] | -0.224 [-0.367, -0.082] | -0.012 [-0.032, +0.007] |
+| SuperBPE B · 70% Romanian · digits + hyphens | +0.080 [-0.559, +0.658] | -0.091 [-0.178, +0.000] | +0.002 [-0.007, +0.014] |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| SuperBPE B · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.044 [+0.000, +0.100] | +0.000 [+0.000, +0.000] |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.044 [+0.000, +0.100] | +0.000 [+0.000, +0.000] |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | +0.000 [+0.000, +0.000] | +0.044 [+0.000, +0.100] | +0.000 [+0.000, +0.000] |
+| SuperBPE C · 65% Romanian · digits + hyphens | -0.535 [-0.956, -0.163] | +0.064 [-0.022, +0.160] | -0.002 [-0.007, +0.000] |
+| SuperBPE C · 70% Romanian · digits + hyphens | -0.535 [-1.083, -0.082] | +0.096 [+0.007, +0.198] | -0.002 [-0.007, +0.000] |
+| SuperBPE A · 70% Romanian · standard | +0.802 [-0.026, +1.668] | +0.256 [+0.076, +0.438] | -0.032 [-0.060, -0.003] |
+| SuperBPE A · 65% Romanian · standard | +0.802 [+0.241, +1.449] | +0.269 [+0.089, +0.451] | -0.034 [-0.059, -0.010] |
+| SuperBPE B · 70% Romanian · standard | +0.000 [-0.624, +0.559] | +0.524 [+0.364, +0.691] | -0.048 [-0.070, -0.026] |
+| SuperBPE B · 65% Romanian · standard | +0.134 [+0.000, +0.411] | +0.558 [+0.404, +0.716] | -0.044 [-0.067, -0.022] |
+| SuperBPE C · 65% Romanian · standard | -0.428 [-0.818, -0.084] | +0.600 [+0.440, +0.764] | -0.052 [-0.074, -0.030] |
+| SuperBPE C · 70% Romanian · standard | -0.535 [-1.145, -0.082] | +0.607 [+0.447, +0.771] | -0.052 [-0.074, -0.030] |
+| BPE 96k · 65% Romanian · digits + hyphens | -1.765 [-2.646, -0.954] | +0.687 [+0.529, +0.851] | -0.028 [-0.061, -0.001] |
+| Neurograf 80k · original | -1.765 [-2.646, -0.954] | +0.818 [+0.636, +1.007] | -0.098 [-0.139, -0.058] |
+| BPE 128k · 70% Romanian · standard | -1.765 [-2.646, -0.954] | +1.111 [+0.867, +1.362] | -0.094 [-0.134, -0.058] |
+| RAI BPE 96k (released) | -1.765 [-2.646, -0.954] | +1.224 [+1.002, +1.451] | -0.090 [-0.128, -0.056] |
+| RAI Lab 300M · released BPE 32,768 | -1.096 [-2.106, -0.111] | +1.867 [+1.589, +2.167] | -0.110 [-0.152, -0.068] |
+| Salamandra 2B | -1.791 [-2.663, -0.984] | +2.687 [+2.371, +3.013] | -0.150 [-0.192, -0.109] |
+| RoGemma 2 9B · OpenLLM-Ro | -1.765 [-2.646, -0.954] | +3.940 [+3.567, +4.322] | -0.148 [-0.189, -0.108] |
+| OpenAI o200k_base | -1.765 [-2.646, -0.954] | +4.033 [+3.653, +4.433] | -0.134 [-0.179, -0.094] |
+| Gemma 4 31B IT | -1.765 [-2.646, -0.954] | +4.187 [+3.811, +4.569] | -0.142 [-0.182, -0.103] |
+| EuroLLM 9B | -1.765 [-2.646, -0.954] | +4.196 [+3.844, +4.558] | -0.173 [-0.218, -0.131] |
+| Mistral Nemo · Tekken | -1.765 [-2.646, -0.954] | +4.878 [+4.524, +5.247] | -0.187 [-0.234, -0.141] |
+| Llama 3 8B | -1.791 [-2.663, -0.984] | +5.556 [+5.069, +6.064] | -0.183 [-0.223, -0.148] |
+| DeepSeek V4.1 Flash | -1.791 [-2.663, -0.984] | +5.558 [+5.071, +6.073] | -0.157 [-0.201, -0.116] |
+| Qwen 3 8B | -1.791 [-2.663, -0.984] | +6.091 [+5.611, +6.598] | -0.206 [-0.248, -0.166] |
 
 ## Reproduction
 

@@ -1,8 +1,9 @@
-"""Pair the two coverage experiments with B on the same seeds and UTF-8 windows."""
+"""Pair the original two coverage experiments with SuperBPE B on matched seeds and UTF-8 windows."""
 import argparse
 from pathlib import Path
 
 from rai_superbpe import B96, load
+from rai_superbpe.names import label_for
 
 from .common import COVERAGE, EXPERIMENT, ROOT, domains, read, texts, write
 from .figures import BLUE, INK, MUTED, PINE, Chart
@@ -10,7 +11,6 @@ from .proxy import Protocol, paired_delta, sample_inputs
 
 REPORT = ROOT / "reports" / "coverage"
 BASES = (B96, *COVERAGE)
-TITLES = ("B", "B Reuse", "B Unicode")
 DOMAINS = ("wiki", "books", "legal", "web")
 SEEDS = [42, 73]
 
@@ -57,13 +57,13 @@ def collect(folder, training, extra):
 
 
 def figure(report):
-    title = "Language-model loss with fewer UTF-8 splits"
+    title = "Language-model loss at 96,000 and 96,512 vocabulary entries"
     desc = "Each dot shows one seed. Lower bits per byte indicate better prediction on the same Romanian text."
     chart = Chart(418, title, desc)
     chart.label(30, 43, title, 26, INK, 700)
     chart.label(30, 74, "256 held-out windows   ·   4,096 training windows   ·   lower bits per byte is better", 17, MUTED)
     for j, (suffix, heading) in enumerate((("", "Random embeddings"), ("-composed", "Composed embeddings"))):
-        x = 200 + j * 408
+        x = 235 + j * 390
         chart.label(x, 120, heading, 19, INK, 600)
         chart.label(x + 352, 120, "Mean", 15, MUTED, 500, "end")
         for tick in range(276, 283, 2):
@@ -73,7 +73,7 @@ def figure(report):
         for k, key in enumerate(BASES):
             y = 167 + 52 * k
             if j == 0:
-                chart.label(30, y + 6, TITLES[k], 18, INK, 600)
+                chart.label(30, y + 6, label_for(key).title, 17, INK, 600)
             row = report["models"][key + suffix]
             points = [x + (r["bpb"] - 2.76) * 4400 for r in row["runs"]]
             if min(points) < x or max(points) > x + 264:

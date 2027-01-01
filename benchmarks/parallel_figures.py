@@ -43,8 +43,8 @@ def name_at(c, name, y):
         title, note = item.title, item.detail
     if name == PARENT:
         title += " (parent)"
-    color = PINE if name in (*ARMS, *COVERAGE) or name.startswith("ro70-both-") else INK
-    c.label(25, y-2 if note else y+5, title, 16, color, 700 if name == DEFAULT else 600)
+    color = PINE if name in (*ARMS, *COVERAGE, DEFAULT) or name.startswith("ro70-both-") else INK
+    c.label(25, y-2 if note else y+5, title, 14 if name == DEFAULT else 16, color, 700 if name == DEFAULT else 600)
     if note:
         c.label(25, y+15, note, 13, MUTED)
 
@@ -102,7 +102,7 @@ def parallel(data):
     c.label(25, bottom+71, "Whiskers show paired 95% bootstrap intervals by article (translations) or document (spacing).", 15, MUTED)
     vs = models[RAI128]["default_vs_row"]
     c.box(18, bottom+88, 1004, 97, INK, 10)
-    c.label(38, bottom+118, "SuperBPE B Unicode · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
+    c.label(38, bottom+118, f"{label_for(DEFAULT).title} · 65% Romanian vs RAI BPE 128k   /   FLORES-200", 17, "#dce9ef", 600)
     for pos, value, note in [
             (38, vs["ro"]["saved"][0], "fewer RO tokens"),
             (342, vs["en"]["saved"][0], "fewer EN tokens"),
@@ -122,13 +122,13 @@ def percent_number(value, places):
 
 
 def savings(data):
-    names = [B96, COVERAGE[0], PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
+    names = [B96, *COVERAGE, PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
              "inkling", "glm54", "deepseek", "llama-3-8b", "kimi"]
     bottom = 149 + 45*len(names)
-    c = Chart(bottom+79, "Token savings for SuperBPE B Unicode on two parallel corpora",
+    c = Chart(bottom+79, f"Token savings for {label_for(DEFAULT).title} on two parallel corpora",
               "Savings against each named reference, separately for Romanian and English.")
     c.label(24, 40, "Does the advantage hold on news?", 26, INK, 700)
-    c.label(24, 71, "SuperBPE B Unicode · 65% Romanian · digits + hyphens   /   token savings relative to each reference", 17, MUTED)
+    c.label(24, 71, f"{label_for(DEFAULT).text}   /   token savings relative to each reference", 17, MUTED)
     c.label(24, 114, "Compared with", 16, INK, 600)
     for offset, lang, title in [(248, "ro", "Romanian"), (647, "en", "English")]:
         c.label(offset, 113, title, 19, INK, 700)
@@ -153,7 +153,7 @@ def savings(data):
                 c.label(offset+350, y+5, text, 14, color, 600, "end")
     c.label(24, bottom+43, "Both tokenizers see the same sentence pairs. The 95% intervals resample whole articles.", 14, MUTED)
     news = data["corpora"]["wmt"]
-    c.label(24, bottom+64, f'Tie means equal totals in that language. WMT16 covers {news["n"]:,} pairs from {news["articles"]} articles.', 15, INK, 600)
+    c.label(24, bottom+64, f'The first three rows save under 0.05% on both corpora. WMT16 covers {news["n"]:,} pairs from {news["articles"]} articles.', 15, INK, 600)
     return c.svg()
 
 
@@ -169,8 +169,8 @@ def vocabulary(data):
               "Left, English and Romanian tokens per sentence. Right, Romanian savings against the same BPE parent.")
     c.label(25, 41, "What changes at the same vocabulary size?", 26, INK, 700)
     c.label(25, 73, "WMT16 news   /   1,999 pairs   /   remove learned entries, retain the alphabet and exclude special IDs from the budget", 16, MUTED)
-    c.label(25, 119, "A    Tokens per sentence", 20, INK, 700)
-    c.label(542, 119, "B    Romanian savings over the parent", 20, INK, 700)
+    c.label(25, 119, "Tokens per sentence", 20, INK, 700)
+    c.label(542, 119, "Romanian savings over the parent", 20, INK, 700)
     c.label(25, 150, "Romanian ↓", 15, MUTED, 600)
     c.label(542, 150, "SuperBPE · 65% Romanian · digits + hyphens", 15, MUTED, 600)
     for i, size in enumerate((32000,80174)):
@@ -204,11 +204,11 @@ def vocabulary(data):
     c.label(280, 586, "English tokens per sentence →", 16, INK, 600, "middle")
 
     def u(n):
-        return 575 + (n-62000)*397/33872
+        return 575 + (n-62000)*317/33872
     def v(p):
         return 535 - p*16.5
     for percent in (0, 5, 10, 15, 20):
-        line(c, 575, v(percent), 972, v(percent))
+        line(c, 575, v(percent), 892, v(percent))
         c.label(565, v(percent)+5, f"{percent}%", 14, MUTED, 400, "end")
     for count in (63872,71872,79872,87872,95872):
         line(c, u(count), 175, u(count), 535)
@@ -221,16 +221,16 @@ def vocabulary(data):
         path(c, points[0], color, 2.6)
         for px, py in points[0]:
             dot(c, px, round(py,2), color, r=3)
-        c.label(984, v(saved[-1][0])+5, name[-1], 17, color, 700)
-    c.label(771, 586, "Content entries retained", 16, INK, 600, "middle")
-    c.label(25, 618, "At 0%, the variant ties its parent. A, B and C share the first 63,872, 79,872 and 87,872 entries with it, respectively.", 15, INK)
+        c.label(904, v(saved[-1][0])+5, label_for(name).title, 16, color, 700)
+    c.label(734, 586, "Content entries retained", 16, INK, 600, "middle")
+    c.label(25, 618, "SuperBPE A, SuperBPE B and SuperBPE C match their parent through 63,872, 79,872 and 87,872 entries, respectively.", 15, INK)
     c.label(25, 641, "Points are measured prefixes. Connecting segments guide the eye. Whiskers and shading show 95% article bootstrap intervals.", 14, MUTED)
     return c.svg()
 
 
 def capacity(data):
     rows = data["corpora"]["flores"]["models"]
-    names = [ARMS[0], B96, *COVERAGE, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
+    names = [ARMS[0], B96, *COVERAGE, DEFAULT, PARENT, RAI128, RELEASE, "ergo", "o200k", "llama-3-8b"]
     bottom = 170 + 46 * len(names)
     c = Chart(bottom + 17, "Illustrative input cost and nominal context capacity",
               "FLORES Romanian sentences at one dollar per million tokens and a window of 8,192 tokens.")

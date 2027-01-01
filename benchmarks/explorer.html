@@ -62,7 +62,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <h2>Compare two tokenizers</h2>
 <div class="key">
 <p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
-<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. <strong>B Reuse</strong> keeps B’s 96,000 IDs and can change token boundaries without changing the count. <strong>B Unicode</strong> appends 512 IDs for a total of 96,512. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
+<p>SuperBPE uses a BPE prefix plus learned entries. SuperBPE A uses 64k + 32k, SuperBPE B uses 80k + 16k and SuperBPE C uses 88k + 8k. <strong>SuperBPE B Reuse</strong> keeps SuperBPE B’s 96,000 IDs and can change token boundaries without changing the count. <strong>SuperBPE B Unicode</strong> adds 512 IDs. The default <strong>SuperBPE B Unicode + regional</strong> adds another 1,792 for 98,304 IDs. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
 </div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>

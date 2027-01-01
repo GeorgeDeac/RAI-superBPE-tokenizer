@@ -62,8 +62,8 @@ def test_report_tables_use_the_catalog():
 
 def test_catalog_covers_the_comparison_and_legacy_ids():
     metrics = read(ROOT / "reports/metrics.json")
-    assert len(set(map(display_name, metrics))) == len(metrics) == 58
-    assert display_name(DEFAULT) == "SuperBPE B Unicode · 65% Romanian · digits + hyphens"
+    assert len(set(map(display_name, metrics))) == len(metrics) == 59
+    assert display_name(DEFAULT) == "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens"
     assert display_name(B96) == "SuperBPE B · 65% Romanian · digits + hyphens"
     assert display_name("quota-baseline-C") == "SuperBPE C · 65% Romanian · standard"
     assert display_name("bpe-96k-ro70") == display_name(RELEASE) == display_name("ro70-baseline-BPE")
@@ -83,6 +83,11 @@ def test_superbpe_names_match_parent_recipes_and_vocabulary_budgets():
     for path in MODELS.glob("*/stage1.json"):
         key = path.parent.name
         manifest = read(path.parent / "manifest.json")
+        if key == DEFAULT:
+            assert manifest["vocab"] == 98304 and manifest["cutoff"] == 80000
+            assert manifest["unicode_upgrade"]["extra"] == 1280
+            assert manifest["regional"]["extra"] == 512
+            continue
         letter = key.rsplit("-", 1)[1]
         prefix, learned = BUDGETS[letter]
         assert manifest["cutoff"] == prefix * 1000
@@ -120,9 +125,16 @@ def test_loss_plot_and_table_match_archived_runs():
     trials = read(EXPERIMENT / "proxy.json")["models"]
     coverage = read(ROOT / "reports/coverage/proxy.json")["models"]
     trials.update({k: coverage[k] for base in COVERAGE for k in (base, base + "-composed")})
+    regional = read(ROOT / "reports/default/proxy.json")["models"]
+    trials.update({k: regional[k] for k in (DEFAULT, DEFAULT + "-composed")})
+    for trial in regional.values():
+        for run in trial["runs"]:
+            summary = read(ROOT / "reports/default" / run["file"])
+            assert summary["sha256"] == run["sha256"]
+            assert summary["params"]["seed"] == run["seed"]
     figure = ET.parse(ROOT / "reports/figures/quality.svg")
     plotted = figure.findall("{*}g")
-    assert len(plotted) == len(trials) == 26
+    assert len(plotted) == len(trials) == 28
     assert set(COVERAGE) <= set(trials)
     report = (ROOT / "reports/experiments.md").read_text(encoding="utf-8")
     counts = Counter()
@@ -138,7 +150,7 @@ def test_loss_plot_and_table_match_archived_runs():
         assert fields[3:] == [init, mean]
         assert f"| {name} | {init} | {scores[42]:.4f} | {scores[73]:.4f} | {mean} |" in report
         counts[name.split()[0], init] += 1
-    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 14, ("SuperBPE", "Composed"): 8}
+    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 15, ("SuperBPE", "Composed"): 9}
 
 
 def test_cli_lists_descriptions_and_preserves_id_only_output(monkeypatch, capsys):

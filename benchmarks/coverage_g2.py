@@ -1,4 +1,4 @@
-"""Replay four local load() IDs on Raul Nastasie's pinned G2 corpus, without registry writes."""
+"""Replay five local load() IDs on Raul Nastasie's pinned G2 corpus, without registry writes."""
 import argparse
 import csv
 import hashlib
@@ -9,20 +9,19 @@ from types import SimpleNamespace
 import numpy as np
 
 from rai_superbpe import DEFAULT, MODELS, load, raw_batch
-from rai_superbpe.names import label_for
 from rai_superbpe.runtime import _byte_map
 
 from .common import ROOT, sha, write
-from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
+from .coverage_domains import B, COLORS, REGIONAL, RELEASE, REUSE, SIZES, UNICODE
+from .coverage_domains import LABELS as DOMAIN_LABELS
+from .figures import INK, MUTED, PINE, Chart
 
 REVISION = "cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7"
 MANIFEST = "cf655fd4830dabd4e4cd78247cc2417f6e5eb64cfd85058765be5bb12f6d7997"
 REGISTRY = "4871dd6466e003404d6f004f538e808ccf1a050314f2169579ee9e4211e5bfb4"
 SOURCE = "20b0f3ff435d0902c30eccface2d8a3c2a84c34f6ab147f23e48c9ff32fbe0cb"
-B, REUSE, UNICODE, RELEASE = "quota-both-B", "quota-both-B-reuse", "quota-both-B-unicode", "ro70-baseline"
 REGISTERED = {B: "rai-superbpe-ro65-dh-b", RELEASE: "rai-bpe-96k"}
-SIZES = {B: 96000, REUSE: 96000, UNICODE: 96512, RELEASE: 96000}
-LABELS = {key: label_for(key).title for key in (B, REUSE, UNICODE)} | {RELEASE: "RAI BPE 96k"}
+LABELS = DOMAIN_LABELS | {RELEASE: "RAI BPE 96k"}
 VARIANTS = ("normalised", "original", "cedilla", "stripped")
 METRICS = ("tokens", "partial", "splits", "ro_splits", "unknown", "inexact", "lossy")
 REPORT = ROOT / "reports" / "coverage"
@@ -45,7 +44,7 @@ def corpus():
             or sha(registry.DEFAULT_PATH) != REGISTRY):
         raise ValueError(f"Use tokenizer-bakeoff at {REVISION} with LF manifest and registry")
     reg = registry.load_registry()
-    if DEFAULT != UNICODE or len(reg.select()) != 54:
+    if DEFAULT != REGIONAL or len(reg.select()) != 54:
         raise ValueError("Unexpected default or G2 registry")
     for key, name in REGISTERED.items():
         spec = reg.get(name)
@@ -128,6 +127,18 @@ def document_comparison(a, b):
     out = {k: tally(a[k], b[k]) for k in METRICS}
     out["fallback"] = tally(a["partial"] * b["tokens"], b["partial"] * a["tokens"])
     return out
+
+
+def check_documents(data, key, reference):
+    """Keep count regressions distinct from rate increases caused by shorter encodings."""
+    comparisons = {}
+    for variant in VARIANTS:
+        metrics = document_comparison(data[key][variant], data[reference][variant])
+        for name, (_, _, worse) in metrics.items():
+            if worse and (key, name) != (REGIONAL, "fallback"):
+                raise ValueError(f"{key} regressed on {name} in {worse} {variant} documents vs {reference}")
+        comparisons[variant] = metrics
+    return comparisons
 
 
 def verify_control(data, official):
@@ -222,10 +233,11 @@ def evaluate(official=None):
             verify_control(data[key], replay)
         results["models"][key], rows = summarise(key, data[key], bs, np.asarray(labels), words)
         domains.extend(rows)
-        if key in (REUSE, UNICODE):
-            results["documents_vs_B"][key] = {
-                v: document_comparison(data[key][v], data[B][v]) for v in VARIANTS}
-    for key, ref in ((REUSE, B), (UNICODE, B), (UNICODE, REUSE), (B, RELEASE), (REUSE, RELEASE), (UNICODE, RELEASE)):
+        if key not in REGISTERED:
+            results["documents_vs_B"][key] = check_documents(data, key, B)
+    results["documents_vs_unicode"] = {REGIONAL: check_documents(data, REGIONAL, UNICODE)}
+    for key, ref in ((REUSE, B), (UNICODE, B), (UNICODE, REUSE), (B, RELEASE), (REUSE, RELEASE), (UNICODE, RELEASE),
+                     (REGIONAL, UNICODE), (REGIONAL, REUSE), (REGIONAL, B), (REGIONAL, RELEASE)):
         results["paired"].append({"model": key, "reference": ref,
                                   **paired(bs, data[key]["normalised"], data[ref]["normalised"])})
     return results, domains
@@ -243,55 +255,55 @@ def save_data(output, results, domains):
 def figure(results, domains):
     """Intervals and domain rates on normalised text. Counts pool all five domains."""
     models = results["models"]
-    colors = {B: INK, REUSE: BLUE, UNICODE: PINE, RELEASE: GOLD}
     domain_names = {"wiki": "Wikipedia", "books": "Books", "legal": "Legal", "news": "News", "forums": "Forums"}
     rates = {(r["model"], r["domain"]): float(r["fallback_pct"]) for r in domains if r["variant"] == "normalised"}
     title = "Byte fallback with SuperBPE B on Romanian text"
     desc = "Share of partial tokens on normalised text, averaged across five domains. " + ", ".join(
         f"{label} {models[key]['normalised']['macro_fallback_pct'][0]:.4f}%" for key, label in LABELS.items())
-    chart = Chart(714, title, desc)
+    chart = Chart(797, title, desc)
     chart.label(32, 38, "RAI   /   G2   •   CORPUS v0", 16, PINE, 700)
     chart.label(1008, 38, f"Local replay    /    {results['documents']:,} documents    /    Normalised text",
                 16, MUTED, 500, "end")
     chart.label(32, 85, title, 34, INK, 700)
     chart.label(32, 119, "Dots show the mean share of partial tokens across five domains. Lines show 95% bootstrap intervals.",
                 18, MUTED)
-    chart.box(18, 142, 1004, 246, "#ffffff", 12)
+    chart.box(18, 142, 1004, 293, "#ffffff", 12)
     chart.label(34, 174, "Tokenizer", 16, MUTED, 600)
-    for x, label in [(320, "Vocabulary"), (840, "Mean"), (1004, "Partial tokens")]:
+    for x, label in [(410, "Vocabulary"), (850, "Mean"), (1004, "Partial tokens")]:
         chart.label(x, 174, label, 16, MUTED, 600, "end")
 
     def pos(pct):
-        return round(370 + 990 * pct, 2)
+        return round(456 + 756 * pct, 2)
 
     for tick in (0, 0.1, 0.2, 0.3):
-        chart.box(pos(tick), 188, 1, 180, "#dce5eb", 0)
+        chart.box(pos(tick), 188, 1, 227, "#dce5eb", 0)
         chart.label(pos(tick), 174, f"{tick:.1f}%", 16, MUTED, 500, "middle")
-    for i, (key, color) in enumerate(colors.items()):
+    for i, (key, color) in enumerate(COLORS.items()):
         row = models[key]["normalised"]
         mean, low, high = row["macro_fallback_pct"]
         y = 207 + i * 47
         label = LABELS[key] + ("*" if key not in REGISTERED else "")
-        chart.label(34, y + 6, label, 18, color, 650)
-        chart.label(320, y + 6, f"{models[key]['vocab']:,}", 18, INK, 500, "end")
+        chart.label(34, y + 6, label, 17, color, 650)
+        chart.label(410, y + 6, f"{models[key]['vocab']:,}", 18, INK, 500, "end")
         chart.box(pos(low), y - 2, pos(high) - pos(low), 4, color, 2)
         chart.items.append(f'<circle cx="{pos(mean)}" cy="{y}" r="8" fill="{color}" stroke="white" stroke-width="2"/>')
-        chart.label(840, y + 6, f"{mean:.4f}%", 19, color, 700, "end")
+        chart.label(850, y + 6, f"{mean:.4f}%", 19, color, 700, "end")
         chart.label(1004, y + 6, f"{row['partial']:,}", 18, INK, 500, "end")
 
-    chart.label(32, 432, "Fallback by domain", 23, INK, 700)
-    chart.label(1008, 432, "Partial tokens as a share of each domain’s token count", 16, MUTED, 500, "end")
+    chart.label(32, 479, "Fallback by domain", 23, INK, 700)
+    chart.label(1008, 479, "Partial tokens as a share of each domain’s token count", 16, MUTED, 500, "end")
     for i, label in enumerate(domain_names.values()):
-        chart.label(369 + i * 159, 472, label, 17, MUTED, 600, "end")
-    for i, (key, color) in enumerate(colors.items()):
-        y = 507 + 36 * i
+        chart.label(432 + i * 143, 519, label, 17, MUTED, 600, "end")
+    for i, (key, color) in enumerate(COLORS.items()):
+        y = 554 + 36 * i
         if i % 2 == 0:
             chart.box(18, y - 24, 1004, 35, "#e5edf2", 5)
-        chart.label(34, y, LABELS[key], 18, color, 650)
+        chart.label(34, y, LABELS[key], 17, color, 650)
         for j, domain in enumerate(domain_names):
-            chart.label(369 + j * 159, y, f"{rates[key, domain]:.4f}%", 18, INK, 500, "end")
-    chart.label(32, 661, "* SuperBPE B Reuse and SuperBPE B Unicode are local additions to the 54 ready G2 entries.", 16, INK, 600)
-    chart.label(32, 690, "G2 counts a token as partial if decoding it alone produces U+FFFD. Unknown IDs are counted separately.",
+            chart.label(432 + j * 143, y, f"{rates[key, domain]:.4f}%", 18, INK, 500, "end")
+    chart.label(32, 744, "* Local additions to the 54 ready G2 entries. SuperBPE B Unicode + regional is the v1.4.0 default.",
+                16, INK, 600)
+    chart.label(32, 773, "G2 counts a token as partial if decoding it alone produces U+FFFD. Unknown IDs are counted separately.",
                 16, MUTED)
     return chart.svg() + "\n"
 
@@ -302,11 +314,6 @@ def main():
     parser.add_argument("--official", type=Path, help="Optional G2 results directory for per-document checks")
     args = parser.parse_args()
     results, domains = evaluate(args.official)
-    for key, comparisons in results["documents_vs_B"].items():
-        for variant, metrics in comparisons.items():
-            for name, (_, _, worse) in metrics.items():
-                if worse:
-                    raise ValueError(f"{key} regressed on {name} in {worse} {variant} documents vs B")
     save_data(args.output, results, domains)
     (args.output / "g2.svg").write_text(figure(results, domains), encoding="utf-8", newline="\n")
 

@@ -1,6 +1,6 @@
 # SuperBPE experiment record
 
-The package loads **SuperBPE B Unicode · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
+The package loads **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** by default. The released RAI reference is **BPE 96k (released) · 70% Romanian · standard**. [Architecture](../README.md#how-superbpe-works) · [Tokenizer files](../docs/model-index.md)
 
 The archived experiment extends beyond the three public corpora. Each column gives pooled token counts, lower is shorter. A dash means that the original run did not include that probe. Web and English use recovered split hashes. Code and maths match published sizes, with weaker overlap protection for the 70% Romanian mix. RAI108 pairs the passage and question, then repeats with accents stripped. Its token length is independent of task accuracy. The four single-rule controls did not undergo the full experiment.
 
@@ -48,11 +48,11 @@ Savings compare each configuration against its own 96k BPE. Longer counts docume
 | SuperBPE B · 65% Romanian · standard | 11.45% | 10.53–12.35 | 102 | 0 | 72 | 9,863 | 68.4% |
 | SuperBPE C · 65% Romanian · standard | 10.37% | 9.60–11.13 | 53 | 0 | 57 | 5,302 | 65.8% |
 
-[Three-digit grouping across 67 tokenizers](leaderboards/numbers.md) · [Rollback by append position across 28 tokenizers](leaderboards/context.md#rollback-rate-by-cut)
+[Three-digit grouping across 68 tokenizers](leaderboards/numbers.md) · [Rollback by append position across 29 tokenizers](leaderboards/context.md#rollback-rate-by-cut)
 
 ## CPU and cache behavior
 
-The latest [eight-domain timings](coverage/runtime.json) compare all three SuperBPE B profiles on the same input.
+The [eight-domain timings](default/runtime.json) compare all four SuperBPE B profiles on the same input.
 
 ![CPU encoding by profile and implementation](figures/runtime.svg)
 
@@ -75,7 +75,7 @@ Same-run encoding and direct decoding in MB/s. The original implementation retai
 | SuperBPE B · 65% Romanian · standard | 2.87 | 3.52 | 3.76 | 4.64 | 27.50 | 7.43× | 99.637% |
 | SuperBPE C · 65% Romanian · standard | 3.26 | 3.86 | 4.68 | 5.48 | 37.69 | 7.18× | 99.709% |
 
-### CPU speed across 58 tokenizers
+### CPU speed across 59 tokenizers
 
 The [broader CPU comparison](leaderboards/throughput.md) uses a separate batch of 90 Romanian documents. Compare speeds within that batch. The [prefix study](leaderboards/context.md) measures how many IDs can be reused after a change.
 
@@ -83,11 +83,11 @@ The [broader CPU comparison](leaderboards/throughput.md) uses a separate batch o
 
 ## Language-model screen
 
-The chart and table rank 26 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fourteen green rows use SuperBPE with random embeddings. The eight orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).
+The chart and table rank 28 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fifteen green rows use SuperBPE with random embeddings. The nine orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. The [regional study](default/proxy.json) adds four SuperBPE runs and repeats the released RAI BPE control. The delta compares against the control from each study. Its mean varies slightly between runs. The chart shows the original control once. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).
 
 ![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)
 
-| Tokenizer | Embeddings | Seed 42 | Seed 73 | Mean BPB ↓ | Stripped | Δ vs released | Training IDs |
+| Tokenizer | Embeddings | Seed 42 | Seed 73 | Mean BPB ↓ | Stripped | Δ vs same-run RAI BPE | Training IDs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE C · 65% Romanian · standard | Random | 2.7557 | 2.7479 | 2.7518 | 2.8686 | -0.0064 | 281,174 |
 | SuperBPE C · 70% Romanian · standard | Random | 2.7475 | 2.7568 | 2.7521 | 2.8724 | -0.0061 | 279,694 |
@@ -97,6 +97,7 @@ The chart and table rank 26 training configurations by mean bits per UTF-8 byte 
 | SuperBPE C · 70% Romanian · digits + hyphens | Composed | 2.7654 | 2.7664 | 2.7659 | 2.8878 | +0.0077 | 273,830 |
 | SuperBPE B · 70% Romanian · standard | Random | 2.7655 | 2.7671 | 2.7663 | 2.8876 | +0.0081 | 273,146 |
 | SuperBPE B · 65% Romanian · standard | Random | 2.7804 | 2.7646 | 2.7725 | 2.8904 | +0.0143 | 274,830 |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | Composed | 2.7747 | 2.7716 | 2.7731 | 2.8931 | +0.0170 | 269,095 |
 | SuperBPE B · 70% Romanian · digits + hyphens | Composed | 2.7742 | 2.7760 | 2.7751 | 2.8961 | +0.0169 | 267,520 |
 | BPE 96k · 70% Romanian · digits + hyphens | Random | 2.7890 | 2.7692 | 2.7791 | 2.8974 | +0.0209 | 321,647 |
 | SuperBPE C · 65% Romanian · digits + hyphens | Composed | 2.7847 | 2.7758 | 2.7802 | 2.8983 | +0.0220 | 275,355 |
@@ -105,6 +106,7 @@ The chart and table rank 26 training configurations by mean bits per UTF-8 byte 
 | SuperBPE B · 65% Romanian · digits + hyphens | Composed | 2.8028 | 2.7670 | 2.7849 | 2.9036 | +0.0267 | 269,180 |
 | SuperBPE C · 70% Romanian · digits + hyphens | Random | 2.7914 | 2.7804 | 2.7859 | 2.9071 | +0.0277 | 273,830 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | Composed | 2.7753 | 2.8020 | 2.7887 | 2.9084 | +0.0308 | 269,142 |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | Random | 2.7914 | 2.7918 | 2.7916 | 2.9118 | +0.0354 | 269,095 |
 | SuperBPE C · 65% Romanian · digits + hyphens | Random | 2.7874 | 2.7987 | 2.7931 | 2.9106 | +0.0349 | 275,355 |
 | SuperBPE B · 70% Romanian · digits + hyphens | Random | 2.7921 | 2.8002 | 2.7961 | 2.9195 | +0.0379 | 267,520 |
 | SuperBPE A · 65% Romanian · standard | Random | 2.8041 | 2.7965 | 2.8003 | 2.9238 | +0.0421 | 271,498 |

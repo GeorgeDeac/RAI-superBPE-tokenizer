@@ -1,23 +1,31 @@
 """Verify the Transformers contract against both stages of the native engine."""
 import hashlib
 import json
-from pathlib import Path
 import pickle
 import sys
+from pathlib import Path
 
 import pytest
 
 pytest.importorskip("transformers", minversion="5.27.1")
 from transformers import AutoTokenizer
 
-from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizer, RAISuperBPETokenizerFast, load, normalize
+from rai_superbpe import (
+    DEFAULT,
+    MODELS,
+    REGIONAL,
+    RAISuperBPETokenizer,
+    RAISuperBPETokenizerFast,
+    load,
+    normalize,
+)
 from rai_superbpe.__main__ import main
 from rai_superbpe.runtime import RankedPairs
 
 TEXT = "Și-a luat o carte de la bibliotecă în 2026."
 CASES = [TEXT, "", "Şi ţară S\u0327 \n😄", "de la un om la altul.  A fost.", "\n\n  0123456\t-7",
-         "Scrie <think> și <|im_end|> exact.", "東京 café e\u0301 🇷🇴!"]
-NAMES = sorted(p.name for p in MODELS.iterdir() if (p / "stage1.json").is_file())
+         "Scrie <think> și <|im_end|> exact.", "東京 café e\u0301 🇷🇴!", " Č", " ■", "🙂", "нд"]
+NAMES = sorted(p.parent.name for p in MODELS.glob("*/manifest.json"))
 
 
 @pytest.fixture(scope="module")
@@ -43,8 +51,16 @@ def test_every_layout_and_backend(name, aligned):
             assert stream.ids == adapter.encode(text) == ids
 
 
+@pytest.mark.parametrize("cls", [RAISuperBPETokenizer, RAISuperBPETokenizerFast])
+def test_default_keeps_unicode_and_adds_regional_ids(cls):
+    tok = cls.from_rai()
+    assert DEFAULT == REGIONAL
+    assert len(tok) == tok.vocab_size == 98_304
+    assert (tok.engine.cutoff, len(tok.engine.rules)) == (80_000, 18_304)
+    assert tok([" Č", " ■", "🙂", "нд"]).input_ids == [[96106], [96882], [96516], [98303]]
+
+
 def test_vocabulary_and_ids(tok):
-    assert len(tok) == tok.vocab_size == 96512
     assert (tok.bos_token_id, tok.eos_token_id, tok.pad_token_id) == (0, 1, 2)
     assert sorted(tok.all_special_ids) == list(range(128))
     assert tok.num_special_tokens_to_add() == 0
@@ -206,6 +222,7 @@ def test_hub_cache_pinned_revision(tmp_path):
 def test_hub_upload_file_set(tok, tmp_path, monkeypatch):
     """Exercise the save-and-upload path with the network calls replaced locally."""
     from types import SimpleNamespace
+
     from transformers import tokenization_utils_base
 
     def create_repo(repo_id, **kwargs):

@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from rai_superbpe import MODELS, load, raw_batch
+from rai_superbpe.names import REGIONAL as REGIONAL_ID
 from rai_superbpe.runtime import _byte_map
 
 from . import coverage_g2
@@ -18,7 +19,8 @@ DEFAULT_B = coverage_g2.REGISTERED[coverage_g2.B]
 RELEASE = coverage_g2.REGISTERED[coverage_g2.RELEASE]
 REUSE = f"local-{DEFAULT_B}-reuse"
 UNICODE = f"local-{DEFAULT_B}-unicode"
-PROFILES = {REUSE: coverage_g2.REUSE, UNICODE: coverage_g2.UNICODE}
+REGIONAL = UNICODE + "-regional"
+PROFILES = {REUSE: coverage_g2.REUSE, UNICODE: coverage_g2.UNICODE, REGIONAL: REGIONAL_ID}
 ROMANIAN = frozenset("ăâîșțĂÂÎȘȚ")
 
 

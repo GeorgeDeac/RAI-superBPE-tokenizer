@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](diagnostics.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. SuperBPE B Unicode + regional keeps all 96,512 Unicode IDs and adds 1,792 entries for a total of 98,304. In the tables, bold marks the package default, **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**, when present.
 
 ## Second-stage savings
 
@@ -11,8 +11,9 @@ Each merge replaces two IDs with one. **Gross savings** compare final IDs to the
 | Tokenizer | Stage one | Final | Gross savings | Across words | Tail types used | Max width |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,633,135 | 2,235,267 | 397,868 | 69.4% | 17,940 / 32,000 | 17 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 2,575,158 | 2,236,619 | 338,539 | 69.1% | 10,423 / 18,304 | 17 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,641,444 | 2,239,366 | 402,078 | 70.0% | 18,736 / 32,000 | 17 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,575,158 | 2,240,189 | 334,969 | 69.8% | 9,973 / 16,512 | 17 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,575,158 | 2,240,189 | 334,969 | 69.8% | 9,973 / 16,512 | 17 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,580,545 | 2,242,420 | 338,125 | 70.9% | 10,383 / 16,000 | 17 |
@@ -27,7 +28,9 @@ Each merge replaces two IDs with one. **Gross savings** compare final IDs to the
 
 SuperBPE B Unicode includes 512 additional merge rules. SuperBPE B Reuse moves the boundary between two tokens while keeping both positions, so it adds no tail entries or token savings.
 
-All 43,764 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,344 complete encodings. Width counts stage-one pieces.
+SuperBPE B Unicode + regional adds 1,280 Unicode rules and 512 regional merges to SuperBPE B Unicode. On the same 3,126 documents these save 3,570 more tokens.
+
+All 46,890 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,440 complete encodings. Width counts stage-one pieces.
 
 ### Frequent merges
 
@@ -36,8 +39,9 @@ The five most frequent final stage-two tokens per model. The visible ␠ marks a
 | Tokenizer | First | Second | Third | Fourth | Fifth |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | `,␠` 3,799 | `,␠în` 2,853 | `␠din␠` 2,500 | `␠la␠` 2,323 | `␠a␠fost` 2,244 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
 | SuperBPE A · 70% Romanian · digits + hyphens | `,␠` 3,796 | `,␠în` 2,833 | `␠din␠` 2,502 | `␠la␠` 2,302 | `␠a␠fost` 2,149 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
 | SuperBPE B · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
 | SuperBPE B · 70% Romanian · digits + hyphens | `,␠` 3,934 | `,␠în` 3,036 | `␠din␠` 2,507 | `␠a␠fost` 2,450 | `␠de␠la` 2,383 |
@@ -71,7 +75,8 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | SuperBPE A · 65% Romanian · digits + hyphens | 16.0% | 94.2% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 11.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.62% | 4 |
 | BPE 96k · 65% Romanian · digits | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.95% | 4 |
 | BPE 96k · 65% Romanian · hyphens | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.99% | 4 |
@@ -86,7 +91,7 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | BPE 96k · 70% Romanian · digits | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.93% | 4 |
 | BPE 96k · 70% Romanian · hyphens | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.98% | 4 |
 
-The left side of the [28-tokenizer comparison](../leaderboards/context.md#prefix-reuse-on-public-text) uses the same 2,500 appends. The right side covers a separate test of 450 Romanian rewrites. Prefill counts the new IDs after the matching prefix.
+The left side of the [29-tokenizer comparison](../leaderboards/context.md#prefix-reuse-on-public-text) uses the same 2,500 appends. The right side covers a separate test of 450 Romanian rewrites. Prefill counts the new IDs after the matching prefix.
 
 ![Rollback and prefill on appends and rewrites](../leaderboards/context-cache.svg)
 
@@ -94,6 +99,6 @@ The left side of the [28-tokenizer comparison](../leaderboards/context.md#prefix
 
 Every model encoded all 128 control strings as content and decoded 1,000 numeric templates exactly. SuperBPE also preserved the digit groups produced by each stage-one model. These checks test tokenization only. The tokenizer never has to predict or calculate a result.
 
-The [three-digit comparison](../leaderboards/numbers.md) tests each string from `000` through `999` in isolation. It counts how many fit in one token across 67 tokenizers.
+The [three-digit comparison](../leaderboards/numbers.md) tests each string from `000` through `999` in isolation. It counts how many fit in one token across 68 tokenizers.
 
 ![Isolated numbers that fit in a single token and total tokens used](../leaderboards/numbers.svg)

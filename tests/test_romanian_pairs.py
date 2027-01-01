@@ -22,8 +22,8 @@ from benchmarks.romanian_pairs_review import (
     validate,
 )
 from benchmarks.romanian_pairs_stats import family_matrix, ratios, resample, sign_test
-from rai_superbpe import B96, DEFAULT, load
-from rai_superbpe.names import COVERAGE, RELEASE
+from rai_superbpe import B96, DEFAULT, REGIONAL, UNICODE, load
+from rai_superbpe.names import COVERAGE, RELEASE, label_for
 
 
 def archive():
@@ -195,7 +195,9 @@ def test_archived_roster_pilot_and_profiles():
     data = archive()
     rows = pairs.offline_rows(data)
     models = data["models"]
-    assert len(pairs.SUPER) == 14
+    assert len(pairs.SUPER) == 15
+    assert DEFAULT == REGIONAL and models[REGIONAL]["vocab"] == 98304
+    assert models[UNICODE]["vocab"] == 96512
     assert set(models) == {*pairs.LOCAL, *pairs.CONTROLS, pairs.BYTE, *(k + "-literal" for k in pairs.LITERAL)}
     assert len(rows) == 657 and not any("standard" in r or "variant" in r for r in rows[:26])
     assert [r["origin"] for r in rows[:26]] == ["pr4"] * 26
@@ -204,7 +206,15 @@ def test_archived_roster_pilot_and_profiles():
     for key in (B96, *COVERAGE):
         assert models[key]["same_as_unicode"] == [1] * 1314
         for side in source.SIDES:
-            assert models[key][side + "_sha256"] == models[DEFAULT][side + "_sha256"]
+            assert models[key][side + "_sha256"] == models[UNICODE][side + "_sha256"]
+    same = models[REGIONAL]["same_as_unicode"]
+    assert same[: len(rows)] == [1] * len(rows)
+    variants = [i for i, equal in enumerate(same[len(rows) :]) if not equal]
+    assert Counter(rows[i]["phenomenon"] for i in variants) == {"chat": 10, "punctuation": 5}
+    assert all(rows[i]["relation"] == "equivalent" for i in variants)
+    assert sum(models[UNICODE]["variant"][i][0] - models[DEFAULT]["variant"][i][0] for i in variants) == 20
+    assert sum(models[UNICODE]["variant"][i][1] for i in variants) == 35
+    assert all(row[1] == 0 for row in models[DEFAULT]["variant"])
     for row in models.values():
         assert all(not (unknown or loss) for side in source.SIDES for _, _, unknown, _, loss in row[side])
     data["inputs"]["ids"].reverse()
@@ -218,7 +228,9 @@ def test_local_replay_and_literal_cedillas():
     index = [i for i, r in enumerate(rows) if r["phenomenon"] == "cedilla"]
     for literal in (False, True):
         tok = load(DEFAULT, normalization="literal" if literal else "romanian")
-        measured, _ = pairs.measure(tok, rows)
+        measured, sequences = pairs.measure(tok, rows)
+        # All new savings on this panel come from the Unicode extension.
+        assert max(map(max, sequences)) < tok.manifest["regional"]["source_vocab"]
         saved = data["models"][DEFAULT + ("-literal" if literal else "")]
         for key in (*source.SIDES, "same_ids"):
             assert measured[key] == saved[key][26:]
@@ -236,9 +248,19 @@ def test_report_rebuilt_offline(monkeypatch, tmp_path):
         assert (tmp_path / file).read_bytes() == (pairs.REPORT / file).read_bytes()
     for file in tmp_path.glob("*.svg"):
         assert ElementTree.parse(file).getroot().attrib["role"] == "img"
+        assert label_for(DEFAULT).title in file.read_text(encoding="utf-8")
+    with (tmp_path / "intervals.csv").open(encoding="utf-8") as stream:
+        bands = {
+            r["tokenizer"]: r for r in csv.DictReader(stream)
+            if r["origin"] == "synthetic" and r["phenomenon"] == "all"
+        }
+    assert float(bands[DEFAULT]["default_saved_both_pct"]) == 0
+    assert float(bands[UNICODE]["default_saved_both_pct"]) == pytest.approx(100 * 20 / 11633)
     with (tmp_path / "tests.csv").open(encoding="utf-8") as stream:
         tests = list(csv.DictReader(stream))
-    assert len(tests) == 22
+    assert len(tests) == 23 and {r["candidate"] for r in tests} == {DEFAULT}
+    previous = next(r for r in tests if r["reference"] == UNICODE)
+    assert [int(previous[k]) for k in ("shorter", "same", "longer")] == [3, 87, 0]
     release = next(r for r in tests if r["reference"] == RELEASE)
     assert [int(release[k]) for k in ("shorter", "same", "longer")] == [75, 10, 5]
     assert 0 < float(release["p_adj"]) < 1e-14

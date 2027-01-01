@@ -1,6 +1,8 @@
 # SuperBPE with the Transformers fast API
 
-The v1.3.0 adapter keeps both trained stages. The public SuperBPE B Unicode checkpoint still encodes `Și-a luat o carte de la bibliotecă în 2026.` in nine IDs. Four of the words combine into two phrases, ` o carte` and ` de la`. Each phrase has a single character span. The default requires 96,512 rows. For a model trained with the v1.2.0 default, load the 96k SuperBPE B fit with `subfolder="variants/ro65-digits-hyphens-b"`.
+The v1.4.0 adapter keeps both trained stages. The default **SuperBPE B Unicode + regional** encodes `Și-a luat o carte de la bibliotecă în 2026.` in nine IDs. Four of the words combine into two phrases, ` o carte` and ` de la`. Each phrase has a single character span. The default requires 98,304 trained input and output rows.
+
+On v1.4.0, the root and `variants/ro65-digits-hyphens-b-unicode-regional` hold the same tokenizer. For checkpoints trained with SuperBPE B Unicode (v1.3.0, 96,512 IDs), pass `subfolder="variants/ro65-digits-hyphens-b-unicode"`. For SuperBPE B (v1.2.0, 96,000 IDs), use `subfolder="variants/ro65-digits-hyphens-b"`.
 
 [Compatibility results](../reports/native-fast/README.md) · [Adapter source](../src/rai_superbpe/tokenization_rai_fast.py) · [Trainer and chat](transformers.md)
 
@@ -16,16 +18,18 @@ Every loading method below retains both trained stages.
 | Stock Transformers, public Hub main, no RAI package | The published fast adapter with `trust_remote_code=True` | Yes |
 | Local build with the [proposed integration](#test-the-transformers-source-patch) | `AutoTokenizer.from_pretrained(repo)` | No |
 
-Install the [v1.3.0 package](../README.md#use-the-installed-fast-adapter) with Python 3.11 or newer. The test target is Transformers 5.27.1 and Tokenizers 0.23.3. All 12 existing bundles keep their original trained files. [SuperBPE B Reuse and SuperBPE B Unicode](../reports/coverage/README.md) are two additional complete exports.
+Install the [v1.4.0 package](../README.md#use-the-installed-fast-adapter) with Python 3.11 or newer. The test target is Transformers 5.27.1 and Tokenizers 0.23.3. The Hub has 15 SuperBPE variants. The [original compatibility study](../reports/native-fast/README.md) covers the first 12. The [coverage study](../reports/coverage/README.md) tested SuperBPE B Reuse and SuperBPE B Unicode separately.
 
 ```python
 import rai_superbpe
 from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
 repo = "XooR/RAI-superBPE-tokenizer"
-revision = "v1.3.0"
+revision = "v1.4.0"
 tok = AutoTokenizer.from_pretrained(repo, revision=revision, trust_remote_code=False)
 assert isinstance(tok, PreTrainedTokenizerFast) and tok.is_fast
+assert tok.vocab_size == 98_304
+assert tok(["🙂", "нд"]).input_ids == [[96516], [98303]]
 text = "Și-a luat o carte de la bibliotecă în 2026."
 row = tok(text, return_offsets_mapping=True)
 assert row.input_ids == [75751, 2782, 82522, 80002, 34338, 80089, 1841, 149, 141]
@@ -73,7 +77,7 @@ In a clean environment without RAI installed, run the following from the checkou
 ```sh
 python -m pip install "transformers==5.27.1" "tokenizers==0.23.3" numpy jinja2
 python -I tools/prepare_upstream.py out/upstream
-python -I tools/check_upstream.py out/upstream --all --revision v1.3.0
+python -I tools/check_upstream.py out/upstream --all --revision v1.4.0
 ```
 
 The [check](../tools/check_upstream.py) imports the disposable copy and uses the public repo ID without importing RAI or trusting Hub code. It verifies the loaded class, exact IDs, offsets, control isolation, saving and offline reloading. The proposed integration still uses Python between the two native passes. For standalone JSON research, see the [single-stage experiment](../reports/native-json/README.md) and the [two-stage Rust branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/rust-native).
@@ -86,16 +90,16 @@ python -m build
 python -m twine check --strict dist/*
 ```
 
-Install the generated wheel with the `[hf]` extra in a new environment. The [Hub check](../tools/check_hub.py) downloads the pinned catalog and verifies every fit against the bundled files, including all 128 control spellings.
+Install the generated wheel with the `[hf]` extra in a new environment. The [Hub check](../tools/check_hub.py) downloads the pinned catalog and verifies each of the 15 variants against the bundled files, including all 128 control spellings. It also checks the named copy of the root tokenizer.
 
 ```sh
-python -I tools/check_hub.py
-python -I tools/check_hub.py --offline
+python -I tools/check_hub.py --revision v1.4.0
+python -I tools/check_hub.py --revision v1.4.0 --offline
 ```
 
 To prepare a runtime-only update, use `python tools/prepare_hub.py path/to/catalog.json out/hub-update`. It validates each trained file against the existing catalog and writes only the adapter modules and tokenizer configuration.
 
-To stage a full release from the v1.1.0, v1.2.0 or v1.3.0 catalog, install `resvg-py==0.6.0` for the PNG figures. Then verify both loading paths in separate processes.
+To stage a full release from a v1.1.0, v1.2.0, v1.3.0 or v1.4.0 catalog, install `resvg-py==0.6.0` for the PNG figures. Then verify both loading paths in separate processes.
 
 ```sh
 python tools/prepare_hub.py path/to/catalog.json out/hub-release --release

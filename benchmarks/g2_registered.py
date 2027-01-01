@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 
 from .common import ROOT, sha
+from .g2_audit import REGIONAL
+from .g2_fallback import vectors
 from .parallel import read_counts
 
 REPORT = ROOT / "reports/g2-bakeoff"
@@ -28,17 +30,19 @@ def verify(results, registry, previous=None):
     paired = read_counts(REPORT / "paired-counts.json.gz")
     with (REPORT / "summary.csv").open(encoding="utf8") as file:
         summary = {r["tokenizer"]: r for r in csv.DictReader(file)}
-    if len(summary) != 56 or set(summary) != set(paired["models"]):
+    if len(summary) != 57 or REGIONAL not in summary or set(summary) != set(paired["models"]):
         raise ValueError("G2 roster changed")
     hashes = {}
-    for old in sorted(summary):
+    # PR #6 predates the local v1.4 addition. Keep checking all 56 original adapters.
+    for old in sorted(summary.keys() - {REGIONAL}):
         name = old.removeprefix("local-")
         row = read_counts(results / name / "counts.json.gz")
         if (row["tokenizer"] != name or row["docs"] != 3806 or row["corpus"] != paired["corpus"]
                 or (name != old and row["provenance"]["revision"] != HUB)):
             raise ValueError(f"{name} has a different identity or corpus")
+        measured = vectors(row)
         for form, counts in paired["models"][old].items():
-            if row["tokens"][form] != counts:
+            if measured[form] != counts:
                 raise ValueError(f"{name} changed {form} counts")
         for form in ("normalised", "original"):
             partial = sum(row["partial_tokens"][form].values())
@@ -47,8 +51,10 @@ def verify(results, registry, previous=None):
         hashes[name] = digest(row)
         if previous is not None and hashes[name] != digest(read_counts(previous / old / "counts.json.gz")):
             raise ValueError(f"{name} differs from the earlier G2 run")
-    return dict(commit=COMMIT, registry=REGISTRY, corpus=paired["corpus"], documents=3806,
-                coverage_revision=HUB, measurement_hashes=hashes)
+    return {
+        "commit": COMMIT, "registry": REGISTRY, "corpus": paired["corpus"], "documents": 3806,
+        "coverage_revision": HUB, "measurement_hashes": hashes,
+    }
 
 
 def main():

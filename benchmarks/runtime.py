@@ -14,8 +14,8 @@ from statistics import median
 from time import perf_counter
 
 import tokenizers
-from rai_superbpe import display_name, SuperBPE, TokenStream, load, raw_batch
-from rai_superbpe.names import COVERAGE
+from rai_superbpe import DEFAULT, display_name, SuperBPE, TokenStream, load, raw_batch
+from rai_superbpe.names import COVERAGE, REGIONAL
 
 from . import cuda
 from .common import MATRIX, MODELS, PUBLIC, domains, output_dir, read, report_name, require_cuda, sha, write
@@ -165,7 +165,7 @@ def streaming(corpus, models, out, smoke):
     digest = hashlib.sha256("\0".join(texts).encode()).hexdigest()
     results = {}
     for name in models:
-        if name.endswith(("-A", "-B", "-C")) or name in COVERAGE:
+        if name.endswith(("-A", "-B", "-C")) or name in (*COVERAGE, REGIONAL):
             row = results[name] = time_stream(load(name), texts, 1 if smoke else 5)
             row.update(smoke=smoke, samples_sha256=digest)
             print(display_name(name), row["prompts"], "prompts, speedup", round(row["speedup"], 2), flush=True)
@@ -242,7 +242,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("actions", nargs="+", choices=("cpu", "streaming", "cuda", "project"))
     parser.add_argument("--models", nargs="+", choices=MODELS, metavar="ID",
-                        help="Defaults to four BPE parents and their 12 SuperBPE tokenizers")
+                        help="Defaults to the historical 16-model matrix, or the default and its BPE parent in smoke mode")
     parser.add_argument("--extra-domains", type=Path, help="Directory with web/en/code/maths JSONL files")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--cuda-json", type=Path, help="GPU timing input for project (default OUT/cuda.json)")
@@ -251,7 +251,7 @@ def main(argv=None):
     if args.smoke and "project" in args.actions:
         parser.error("project requires full CUDA timings and always uses the complete public data")
     os.environ.setdefault("RAYON_NUM_THREADS", "6")
-    models = args.models or (("quota-both", "quota-both-B") if args.smoke else MATRIX)
+    models = args.models or (("quota-both", DEFAULT) if args.smoke else MATRIX)
     try:
         out = output_dir(args.out, args.smoke)
         corpus = domains(args.extra_domains) if set(args.actions) - {"cuda"} else {}

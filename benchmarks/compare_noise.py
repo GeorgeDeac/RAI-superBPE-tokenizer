@@ -91,7 +91,7 @@ def measure(external_dir, inputs):
 
 
 def validate(data):
-    """Require the same inputs and the same paired counts as the five-model study."""
+    """Require the same inputs and the same paired counts as the sensitivity study."""
     reference = read(study.REPORT / "noise.json")
     inputs = [{k: v for k, v in row.items() if k != "models"} for row in reference["conditions"]]
     if (
@@ -261,7 +261,7 @@ def main(argv=None):
         for file, body in render(data).items():
             if (DEST / file).read_bytes() != body.encode():
                 raise ValueError(f"{file} differs from the saved counts")
-        print("Matched the five-model study and all noise leaderboards.")
+        print("Matched the sensitivity study and all noise leaderboards.")
         return
     data = read_counts(args.from_counts) if args.from_counts else measure(args.external_dir, args.inputs)
     artifacts = render(data)

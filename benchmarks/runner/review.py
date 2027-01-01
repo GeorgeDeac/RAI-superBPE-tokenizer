@@ -1,16 +1,23 @@
-"""Gate new fits against the published SuperBPE B Unicode reference."""
+"""Gate new fits against the current published tokenizer."""
 
 from __future__ import annotations
 
 import math
 
 from rai_superbpe import DEFAULT, display_name
+from rai_superbpe.names import label_for
 
 from .engine import STANDARD, inspect
+from .store import ALIASES, BUNDLED
 
 REFERENCE = display_name(DEFAULT)
+REFERENCE_TITLE = label_for(DEFAULT).title
 TOKENS = "Public tokens"
 FALLBACK = "G2 byte fallback (%)"
+
+
+def entry(name):
+    return display_name(BUNDLED[name]) if name in BUNDLED else f"`{name}`"
 
 
 def fmt(value):
@@ -18,14 +25,16 @@ def fmt(value):
         return "—"
     if isinstance(value, int):
         return f"{value:,}"
-    return f"{value:,.6f}".rstrip("0").rstrip(".")
+    # Keep the published precision of small G2 fallback rates and their differences.
+    precision = 8 if abs(value) < 1 else 6
+    return f"{value:,.{precision}f}".rstrip("0").rstrip(".")
 
 
 def compare(home, name, other, inputs, suites):
     _, results, states = inspect(home, name, inputs)
-    use_archive = other == "superBPE-unicode"
-    against = {} if use_archive else inspect(home, other, inputs)[1]
-    print(f"| Suite | Metric | `{name}` | `{other}` | Difference |")
+    reference = display_name(ALIASES[other]) if other in ALIASES else None
+    against = {} if reference else inspect(home, other, inputs)[1]
+    print(f"| Suite | Metric | {entry(name)} | {entry(other)} | Difference |")
     print("|---|---|---:|---:|---:|")
     count, missing = 0, []
     for suite in suites or states:
@@ -34,8 +43,8 @@ def compare(home, name, other, inputs, suites):
             continue
         data = results[suite]
         result = data["result"]
-        if use_archive:
-            ref = result["references"].get(REFERENCE, {})
+        if reference:
+            ref = result["references"].get(reference, {})
         elif suite in against and against[suite]["protocol"] == data["protocol"]:
             ref = against[suite]["result"]["metrics"]
         else:
@@ -67,10 +76,13 @@ def validate(home, name, inputs, tokens=0, fallback=0, required=STANDARD):
             continue
         row = results[suite]["result"]
         value = row["metrics"][metric]
-        ref = row["references"][REFERENCE][metric]
+        ref = row["references"].get(REFERENCE, {}).get(metric)
+        if ref is None:
+            issues.append(f"{suite}: missing {REFERENCE_TITLE} reference for {metric}")
+            continue
         delta = (value - ref) * 100 / ref if metric == TOKENS else value - ref
         unit = "%" if metric == TOKENS else " pp"
-        print(f"{metric}: {fmt(value)} vs {fmt(ref)} ({delta:+.6f}{unit})")
+        print(f"{metric}: {fmt(value)} vs {REFERENCE_TITLE} {fmt(ref)} ({delta:+.6f}{unit})")
         if delta > limit + 1e-10:
             issues.append(f"Increase in {metric.lower()} exceeds {fmt(limit)}{unit}")
     if issues:

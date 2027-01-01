@@ -9,8 +9,8 @@ from tokenizers import processors
 
 from benchmarks import diagnostics, g2, gate, linguistic, linguistic_report, robustness, syntax
 from benchmarks.common import ROOT, read, sha
-from benchmarks.public import EXTRA, PATCH
-from rai_superbpe import B96, EXTERNAL, available, load
+from benchmarks.public import EXTRA, PATCH, extend
+from rai_superbpe import B96, DEFAULT, EXTERNAL, REGIONAL, UNICODE, available, load
 from rai_superbpe.names import COVERAGE
 
 
@@ -81,6 +81,38 @@ def test_rank_oracle_and_rollbacks():
     assert robustness.rollback([3, 4, 5], [3, 4]) == 1
 
 
+def test_default_unicode_prefixes_and_regional_ranks():
+    tok = load()
+    assert DEFAULT == REGIONAL
+    assert diagnostics.phrase_rules(tok) == tok.rules[:16000] + tok.rules[-512:]
+    first = 96512 - tok.cutoff
+    original = tok.rules[first]
+    tok.rules[first] = tok.rules[-1]
+    with pytest.raises(ValueError, match="Non-fragment"):
+        diagnostics.phrase_rules(tok)
+    tok.rules[first] = original
+    tok.manifest["regional"]["source_vocab"] += 1
+    with pytest.raises(ValueError, match="rule ranges"):
+        diagnostics.phrase_rules(tok)
+
+
+@pytest.mark.parametrize("topic", ["public", "rai108", "g2", "syntax", "gate", "diagnostics"])
+def test_pinned_extension_requires_matching_protocol_and_disjoint_rosters(topic):
+    complete = published(topic) if topic in linguistic_report.PAGES else read(ROOT / f"reports/{topic}.json")
+    old = {**complete, "models": dict(complete["models"])}
+    new = {**complete, "models": {REGIONAL: old["models"].pop(REGIONAL)}}
+    packaged = topic in {"gate", "diagnostics"}
+    assert extend(new, old, packaged=packaged) == complete
+    assert REGIONAL not in old["models"]
+    with pytest.raises(ValueError, match="metadata"):
+        extend({**new, "tokenizers": "changed"}, old, packaged=packaged)
+    with pytest.raises(ValueError, match="overwrite"):
+        extend(new, complete, packaged=packaged)
+    old["models"].pop(UNICODE)
+    with pytest.raises(ValueError, match="roster"):
+        extend(new, old, packaged=packaged)
+
+
 def test_gate_threshold_layout_and_integrity():
     def counts(n):
         return {key: {d: [n] for d in gate.ORDER} for key in ("original", "collapsed")}
@@ -103,9 +135,14 @@ def test_snapshot_inputs_and_model_coverage():
     g, s = published("g2"), published("syntax")
     gate_data, audit = published("gate"), published("diagnostics")
     packaged = set(available())
-    assert len(g["models"]) == 58 and len(packaged) == 27
+    assert len(g["models"]) == 59 and len(packaged) == 28
     assert set(g["models"]) == set(s["models"]) == packaged | set(EXTRA) | set(EXTERNAL) | {PATCH}
     assert set(gate_data["models"]) == set(audit["models"]) == packaged
+    assert g["models"][REGIONAL]["vocab_size"] == s["models"][REGIONAL]["vocab_size"] == 98304
+    assert g["models"][REGIONAL]["overall"]["tokens"] == 789
+    assert s["models"][REGIONAL]["tokens"] == 212885
+    assert gate_data["models"][REGIONAL]["pass"]
+    assert sum(row["pass"] for row in gate_data["models"].values()) == 27
     assert g["sha256"] == sha(g2.PROBES)
     assert gate_data["baseline_counts_sha256"] == sha(gate.FIXTURE)
     assert s["file_sha256"] == syntax.SHA256
@@ -124,10 +161,13 @@ def test_snapshot_inputs_and_model_coverage():
             assert tail["verified_documents"] == 3126 and tail["rank_replays"] == 96
             assert tail["final_tokens"] == gate_data["models"][name]["tokens"]
     base = audit["models"][B96]["stage2"]
-    for name in COVERAGE:
+    for name in (*COVERAGE, REGIONAL):
         tail = audit["models"][name]["stage2"]
         assert tail["parent"] == base["parent"]
         assert tail["stage1_tokens"] == base["stage1_tokens"]
+    old, new = (audit["models"][k]["stage2"] for k in (UNICODE, REGIONAL))
+    assert new["rules"] - old["rules"] == 1792
+    assert old["final_tokens"] - new["final_tokens"] == 3570
 
 
 def test_curated_gate_matches_independent_public_counts():

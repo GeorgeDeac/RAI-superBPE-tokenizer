@@ -4,10 +4,10 @@ from pathlib import Path
 
 from tokenizers import __version__
 
-from rai_superbpe import display_name, EXTERNAL, SuperBPE, available, load
+from rai_superbpe import display_name, SuperBPE, available, load
 from . import diagnostics, g2, gate, linguistic_report, robustness, syntax
 from .common import ROOT, domains, read, sha, write
-from .public import EXTRA, PATCH, candidate
+from .public import candidate, extend, roster
 
 REPORTS = ROOT / "reports/linguistic"
 
@@ -95,20 +95,28 @@ def main():
     parser.add_argument("--models", nargs="+", choices=available(), metavar="ID",
                         help="Limit to packaged tokenizer IDs from 'rai-superbpe list'")
     parser.add_argument("--external-dir", type=Path, help="Include pinned external G2 and UD references")
+    parser.add_argument("--extend", type=Path, help="Complete a previous linguistic directory with new --models rows")
     parser.add_argument("--output", type=Path, default=ROOT / "out/linguistic")
     parser.add_argument("--check", action="store_true", help="Compare selected results to published JSON")
     parser.add_argument("--render-only", action="store_true", help="Read JSON in --output and regenerate Markdown")
     args = parser.parse_args()
     if args.render_only:
-        if args.check or args.models or args.external_dir:
+        if args.check or args.models or args.external_dir or args.extend:
             parser.error("--render-only only accepts --output")
         results = {k: read(args.output / f"{k}.json") for k in linguistic_report.PAGES}
     else:
         if args.models and args.external_dir:
             parser.error("Use --external-dir for the full comparison or --models for a bundled subset")
-        names = args.models or [*available(), *EXTRA, *([*EXTERNAL, PATCH] if args.external_dir else [])]
+        if args.extend and not args.models:
+            parser.error("--extend requires --models")
+        names = args.models or roster(args.external_dir)
         results = linguistic(names, args.external_dir)
         results.update(public_checks(args.models or available()))
+        if args.extend:
+            results = {
+                topic: extend(data, read(args.extend / f"{topic}.json"), packaged=topic in {"gate", "diagnostics"})
+                for topic, data in results.items()
+            }
         if args.check:
             verify(results)
             print("Selected rows and metadata match the published reports.")

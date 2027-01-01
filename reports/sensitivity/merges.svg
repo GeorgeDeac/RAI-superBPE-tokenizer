@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="765" viewBox="0 0 1040 765" role="img" aria-labelledby="name description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="862" viewBox="0 0 1040 862" role="img" aria-labelledby="name description">
 <title id="name">Which learned merges survive an edit?</title><desc id="description">Survival of all learned applications and those in unchanged spans, with 95% paired family intervals. Last column counts intact words with changed tokens.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="765" rx="18" fill="#f4f7f9"/>
+<rect x="0" y="0" width="1040.00" height="862" rx="18" fill="#f4f7f9"/>
 <text x="24" y="40" text-anchor="start" font-size="26" font-weight="700" fill="#162f43">Which learned merges survive an edit?</text>
 <text x="1016" y="39" text-anchor="end" font-size="20" font-weight="700" fill="#087462">RAI SuperBPE</text>
 <text x="24" y="70" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">450 synthetic Romanian pairs   /   90 template families   /   Standard → variant</text>
@@ -9,199 +9,226 @@
 <text x="463" y="111" text-anchor="middle" font-size="15" font-weight="650" fill="#3466af">All merges</text>
 <text x="724" y="111" text-anchor="middle" font-size="15" font-weight="650" fill="#087462">On unchanged text</text>
 <text x="1015" y="111" text-anchor="end" font-size="15" font-weight="650" fill="#a55a0c">Words affected</text>
-<rect x="10" y="636" width="1020.00" height="37" rx="4" fill="#d5eee7"/>
-<path d="M420.00 143.00 L420.00 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<rect x="10" y="730" width="1020.00" height="41" rx="4" fill="#d5eee7"/>
+<path d="M420.00 143.00 L420.00 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="420.0" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">60</text>
-<path d="M450.60 143.00 L450.60 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M450.60 143.00 L450.60 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="450.6" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">65</text>
-<path d="M481.20 143.00 L481.20 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M481.20 143.00 L481.20 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="481.2" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">70</text>
-<path d="M511.80 143.00 L511.80 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M511.80 143.00 L511.80 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="511.8" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">75</text>
-<path d="M542.40 143.00 L542.40 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M542.40 143.00 L542.40 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="542.4" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">80</text>
-<path d="M573.00 143.00 L573.00 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M573.00 143.00 L573.00 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="573.0" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">85</text>
-<path d="M670.00 143.00 L670.00 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M670.00 143.00 L670.00 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="670.0" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">90</text>
-<path d="M700.60 143.00 L700.60 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M700.60 143.00 L700.60 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="700.6" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">92</text>
-<path d="M731.20 143.00 L731.20 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M731.20 143.00 L731.20 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="731.2" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">94</text>
-<path d="M761.80 143.00 L761.80 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M761.80 143.00 L761.80 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="761.8" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">96</text>
-<path d="M792.40 143.00 L792.40 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M792.40 143.00 L792.40 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="792.4" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">98</text>
-<path d="M823.00 143.00 L823.00 674.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
+<path d="M823.00 143.00 L823.00 772.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="823.0" y="135" text-anchor="middle" font-size="13" font-weight="400" fill="#4b6477">100</text>
-<text x="24" y="165" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE A · 70% Romanian · digits + hyphens</text>
-<path d="M468.72 160.00 L533.86 160.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M468.72 156.00 L468.72 164.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M533.86 156.00 L533.86 164.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="502.36" cy="160" r="4.5" fill="#3466af"/>
-<text x="633" y="165" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.5%</text>
-<path d="M730.69 160.00 L811.86 160.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M730.69 156.00 L730.69 164.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M811.86 156.00 L811.86 164.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="776.00" cy="160" r="4.5" fill="#087462"/>
-<text x="883" y="165" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
-<text x="1015" y="165" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 111</text>
-<text x="24" y="203" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE B · 70% Romanian · digits + hyphens</text>
-<path d="M455.73 198.00 L523.50 198.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M455.73 194.00 L455.73 202.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M523.50 194.00 L523.50 202.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="492.18" cy="198" r="4.5" fill="#3466af"/>
-<text x="633" y="203" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">71.8%</text>
-<path d="M720.77 198.00 L823.00 198.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M720.77 194.00 L720.77 202.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 194.00 L823.00 202.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="776.26" cy="198" r="4.5" fill="#087462"/>
-<text x="883" y="203" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
-<text x="1015" y="203" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 89</text>
-<text x="24" y="241" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE C · 70% Romanian · digits + hyphens</text>
-<path d="M451.67 236.00 L530.76 236.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M451.67 232.00 L451.67 240.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M530.76 232.00 L530.76 240.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="492.97" cy="236" r="4.5" fill="#3466af"/>
-<text x="633" y="241" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">71.9%</text>
-<path d="M725.17 236.00 L823.00 236.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M725.17 232.00 L725.17 240.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 232.00 L823.00 240.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="783.16" cy="236" r="4.5" fill="#087462"/>
-<text x="883" y="241" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
-<text x="1015" y="241" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 66</text>
-<text x="24" y="279" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE A · 70% Romanian · standard</text>
-<path d="M466.65 274.00 L532.43 274.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M466.65 270.00 L466.65 278.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M532.43 270.00 L532.43 278.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="500.71" cy="274" r="4.5" fill="#3466af"/>
-<text x="633" y="279" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.2%</text>
-<path d="M731.65 274.00 L811.98 274.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M731.65 270.00 L731.65 278.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M811.98 270.00 L811.98 278.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="776.35" cy="274" r="4.5" fill="#087462"/>
-<text x="883" y="279" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.0%</text>
-<text x="1015" y="279" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 116</text>
-<text x="24" y="317" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE B · 70% Romanian · standard</text>
-<path d="M444.81 312.00 L516.17 312.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M444.81 308.00 L444.81 316.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M516.17 308.00 L516.17 316.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="482.22" cy="312" r="4.5" fill="#3466af"/>
-<text x="633" y="317" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">70.2%</text>
-<path d="M735.27 312.00 L823.00 312.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M735.27 308.00 L735.27 316.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 308.00 L823.00 316.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="787.50" cy="312" r="4.5" fill="#087462"/>
-<text x="883" y="317" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.7%</text>
-<text x="1015" y="317" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
-<text x="24" y="355" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE C · 70% Romanian · standard</text>
-<path d="M461.23 350.00 L541.25 350.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M461.23 346.00 L461.23 354.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M541.25 346.00 L541.25 354.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="503.18" cy="350" r="4.5" fill="#3466af"/>
-<text x="633" y="355" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.6%</text>
-<path d="M726.40 350.00 L823.00 350.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M726.40 346.00 L726.40 354.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 346.00 L823.00 354.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="783.67" cy="350" r="4.5" fill="#087462"/>
-<text x="883" y="355" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
-<text x="1015" y="355" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 66</text>
-<text x="24" y="393" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE A · 65% Romanian · digits + hyphens</text>
-<path d="M470.00 388.00 L532.12 388.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M470.00 384.00 L470.00 392.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M532.12 384.00 L532.12 392.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="502.33" cy="388" r="4.5" fill="#3466af"/>
-<text x="633" y="393" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.5%</text>
-<path d="M729.42 388.00 L811.37 388.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M729.42 384.00 L729.42 392.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M811.37 384.00 L811.37 392.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="774.96" cy="388" r="4.5" fill="#087462"/>
-<text x="883" y="393" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
-<text x="1015" y="393" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 116</text>
-<text x="24" y="431" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE B · 65% Romanian · digits + hyphens</text>
-<path d="M437.39 426.00 L507.93 426.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M437.39 422.00 L437.39 430.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M507.93 422.00 L507.93 430.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="473.94" cy="426" r="4.5" fill="#3466af"/>
-<text x="633" y="431" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
-<path d="M706.79 426.00 L823.00 426.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M706.79 422.00 L706.79 430.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 422.00 L823.00 430.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="768.49" cy="426" r="4.5" fill="#087462"/>
-<text x="883" y="431" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
-<text x="1015" y="431" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
-<text x="24" y="469" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE C · 65% Romanian · digits + hyphens</text>
-<path d="M460.00 464.00 L539.97 464.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M460.00 460.00 L460.00 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M539.97 460.00 L539.97 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="501.60" cy="464" r="4.5" fill="#3466af"/>
-<text x="633" y="469" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.3%</text>
-<path d="M725.17 464.00 L823.00 464.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M725.17 460.00 L725.17 468.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 460.00 L823.00 468.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="783.16" cy="464" r="4.5" fill="#087462"/>
-<text x="883" y="469" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
-<text x="1015" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 66</text>
-<text x="24" y="507" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE A · 65% Romanian · standard</text>
-<path d="M470.60 502.00 L532.69 502.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M470.60 498.00 L470.60 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M532.69 498.00 L532.69 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="503.10" cy="502" r="4.5" fill="#3466af"/>
-<text x="633" y="507" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.6%</text>
-<path d="M729.87 502.00 L811.44 502.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M729.87 498.00 L729.87 506.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M811.44 498.00 L811.44 506.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="775.26" cy="502" r="4.5" fill="#087462"/>
-<text x="883" y="507" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
-<text x="1015" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 116</text>
-<text x="24" y="545" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE B · 65% Romanian · standard</text>
-<path d="M438.89 540.00 L509.46 540.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M438.89 536.00 L438.89 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M509.46 536.00 L509.46 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="475.54" cy="540" r="4.5" fill="#3466af"/>
-<text x="633" y="545" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">69.1%</text>
-<path d="M708.08 540.00 L823.00 540.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M708.08 536.00 L708.08 544.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 536.00 L823.00 544.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="769.13" cy="540" r="4.5" fill="#087462"/>
-<text x="883" y="545" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.5%</text>
-<text x="1015" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 91</text>
-<text x="24" y="583" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE C · 65% Romanian · standard</text>
-<path d="M462.54 578.00 L542.40 578.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M462.54 574.00 L462.54 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M542.40 574.00 L542.40 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="504.06" cy="578" r="4.5" fill="#3466af"/>
-<text x="633" y="583" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.7%</text>
-<path d="M726.40 578.00 L823.00 578.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M726.40 574.00 L726.40 582.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 574.00 L823.00 582.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="783.67" cy="578" r="4.5" fill="#087462"/>
-<text x="883" y="583" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
-<text x="1015" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 70</text>
-<text x="24" y="621" text-anchor="start" font-size="14" font-weight="450" fill="#162f43">SuperBPE B Reuse · 65% Romanian · digits + hyphens</text>
-<path d="M437.39 616.00 L507.93 616.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M437.39 612.00 L437.39 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M507.93 612.00 L507.93 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="473.94" cy="616" r="4.5" fill="#3466af"/>
-<text x="633" y="621" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
-<path d="M706.79 616.00 L823.00 616.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M706.79 612.00 L706.79 620.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 612.00 L823.00 620.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="768.49" cy="616" r="4.5" fill="#087462"/>
-<text x="883" y="621" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
-<text x="1015" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
-<text x="24" y="659" text-anchor="start" font-size="14" font-weight="650" fill="#162f43">SuperBPE B Unicode · 65% Romanian · digits + hyphens</text>
-<path d="M437.39 654.00 L507.93 654.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M437.39 650.00 L437.39 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M507.93 650.00 L507.93 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="473.94" cy="654" r="4.5" fill="#3466af"/>
-<text x="633" y="659" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
-<path d="M706.79 654.00 L823.00 654.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
-<path d="M706.79 650.00 L706.79 658.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M823.00 650.00 L823.00 658.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="768.49" cy="654" r="4.5" fill="#087462"/>
-<text x="883" y="659" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
-<text x="1015" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
-<text x="24" y="705" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Whiskers show 95% family bootstrap intervals. Scales differ. Each binary merge saves one ID.</text>
-<text x="24" y="733" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Last column shows how many of 3,740 intact words change tokenization at the first stage and in the final output.</text>
+<text x="24" y="161" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE A</text>
+<text x="24" y="177" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · digits + hyphens</text>
+<path d="M468.72 163.00 L533.86 163.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M468.72 159.00 L468.72 167.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M533.86 159.00 L533.86 167.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="502.36" cy="163" r="4.5" fill="#3466af"/>
+<text x="633" y="168" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.5%</text>
+<path d="M730.69 163.00 L811.86 163.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M730.69 159.00 L730.69 167.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M811.86 159.00 L811.86 167.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="776.00" cy="163" r="4.5" fill="#087462"/>
+<text x="883" y="168" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
+<text x="1015" y="168" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 111</text>
+<text x="24" y="203" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE B</text>
+<text x="24" y="219" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · digits + hyphens</text>
+<path d="M455.73 205.00 L523.50 205.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M455.73 201.00 L455.73 209.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M523.50 201.00 L523.50 209.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="492.18" cy="205" r="4.5" fill="#3466af"/>
+<text x="633" y="210" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">71.8%</text>
+<path d="M720.77 205.00 L823.00 205.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M720.77 201.00 L720.77 209.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 201.00 L823.00 209.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="776.26" cy="205" r="4.5" fill="#087462"/>
+<text x="883" y="210" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
+<text x="1015" y="210" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 89</text>
+<text x="24" y="245" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE C</text>
+<text x="24" y="261" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · digits + hyphens</text>
+<path d="M451.67 247.00 L530.76 247.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M451.67 243.00 L451.67 251.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M530.76 243.00 L530.76 251.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="492.97" cy="247" r="4.5" fill="#3466af"/>
+<text x="633" y="252" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">71.9%</text>
+<path d="M725.17 247.00 L823.00 247.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M725.17 243.00 L725.17 251.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 243.00 L823.00 251.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="783.16" cy="247" r="4.5" fill="#087462"/>
+<text x="883" y="252" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
+<text x="1015" y="252" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 66</text>
+<text x="24" y="287" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE A</text>
+<text x="24" y="303" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
+<path d="M466.65 289.00 L532.43 289.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M466.65 285.00 L466.65 293.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M532.43 285.00 L532.43 293.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="500.71" cy="289" r="4.5" fill="#3466af"/>
+<text x="633" y="294" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.2%</text>
+<path d="M731.65 289.00 L811.98 289.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M731.65 285.00 L731.65 293.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M811.98 285.00 L811.98 293.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="776.35" cy="289" r="4.5" fill="#087462"/>
+<text x="883" y="294" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.0%</text>
+<text x="1015" y="294" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 116</text>
+<text x="24" y="329" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE B</text>
+<text x="24" y="345" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
+<path d="M444.81 331.00 L516.17 331.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M444.81 327.00 L444.81 335.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M516.17 327.00 L516.17 335.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="482.22" cy="331" r="4.5" fill="#3466af"/>
+<text x="633" y="336" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">70.2%</text>
+<path d="M735.27 331.00 L823.00 331.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M735.27 327.00 L735.27 335.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 327.00 L823.00 335.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="787.50" cy="331" r="4.5" fill="#087462"/>
+<text x="883" y="336" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.7%</text>
+<text x="1015" y="336" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
+<text x="24" y="371" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE C</text>
+<text x="24" y="387" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">70% Romanian · standard</text>
+<path d="M461.23 373.00 L541.25 373.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M461.23 369.00 L461.23 377.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M541.25 369.00 L541.25 377.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="503.18" cy="373" r="4.5" fill="#3466af"/>
+<text x="633" y="378" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.6%</text>
+<path d="M726.40 373.00 L823.00 373.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M726.40 369.00 L726.40 377.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 369.00 L823.00 377.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="783.67" cy="373" r="4.5" fill="#087462"/>
+<text x="883" y="378" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
+<text x="1015" y="378" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 66</text>
+<text x="24" y="413" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE A</text>
+<text x="24" y="429" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<path d="M470.00 415.00 L532.12 415.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M470.00 411.00 L470.00 419.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M532.12 411.00 L532.12 419.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="502.33" cy="415" r="4.5" fill="#3466af"/>
+<text x="633" y="420" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.5%</text>
+<path d="M729.42 415.00 L811.37 415.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M729.42 411.00 L729.42 419.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M811.37 411.00 L811.37 419.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="774.96" cy="415" r="4.5" fill="#087462"/>
+<text x="883" y="420" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
+<text x="1015" y="420" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 116</text>
+<text x="24" y="455" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE B</text>
+<text x="24" y="471" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<path d="M437.39 457.00 L507.93 457.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M437.39 453.00 L437.39 461.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M507.93 453.00 L507.93 461.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="473.94" cy="457" r="4.5" fill="#3466af"/>
+<text x="633" y="462" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
+<path d="M706.79 457.00 L823.00 457.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M706.79 453.00 L706.79 461.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 453.00 L823.00 461.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="768.49" cy="457" r="4.5" fill="#087462"/>
+<text x="883" y="462" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
+<text x="1015" y="462" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
+<text x="24" y="497" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE C</text>
+<text x="24" y="513" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<path d="M460.00 499.00 L539.97 499.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M460.00 495.00 L460.00 503.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M539.97 495.00 L539.97 503.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="501.60" cy="499" r="4.5" fill="#3466af"/>
+<text x="633" y="504" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.3%</text>
+<path d="M725.17 499.00 L823.00 499.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M725.17 495.00 L725.17 503.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 495.00 L823.00 503.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="783.16" cy="499" r="4.5" fill="#087462"/>
+<text x="883" y="504" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
+<text x="1015" y="504" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 66</text>
+<text x="24" y="539" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE A</text>
+<text x="24" y="555" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · standard</text>
+<path d="M470.60 541.00 L532.69 541.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M470.60 537.00 L470.60 545.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M532.69 537.00 L532.69 545.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="503.10" cy="541" r="4.5" fill="#3466af"/>
+<text x="633" y="546" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.6%</text>
+<path d="M729.87 541.00 L811.44 541.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M729.87 537.00 L729.87 545.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M811.44 537.00 L811.44 545.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="775.26" cy="541" r="4.5" fill="#087462"/>
+<text x="883" y="546" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.9%</text>
+<text x="1015" y="546" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 116</text>
+<text x="24" y="581" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE B</text>
+<text x="24" y="597" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · standard</text>
+<path d="M438.89 583.00 L509.46 583.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M438.89 579.00 L438.89 587.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M509.46 579.00 L509.46 587.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="475.54" cy="583" r="4.5" fill="#3466af"/>
+<text x="633" y="588" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">69.1%</text>
+<path d="M708.08 583.00 L823.00 583.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M708.08 579.00 L708.08 587.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 579.00 L823.00 587.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="769.13" cy="583" r="4.5" fill="#087462"/>
+<text x="883" y="588" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.5%</text>
+<text x="1015" y="588" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 91</text>
+<text x="24" y="623" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE C</text>
+<text x="24" y="639" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · standard</text>
+<path d="M462.54 625.00 L542.40 625.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M462.54 621.00 L462.54 629.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M542.40 621.00 L542.40 629.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="504.06" cy="625" r="4.5" fill="#3466af"/>
+<text x="633" y="630" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">73.7%</text>
+<path d="M726.40 625.00 L823.00 625.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M726.40 621.00 L726.40 629.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 621.00 L823.00 629.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="783.67" cy="625" r="4.5" fill="#087462"/>
+<text x="883" y="630" text-anchor="end" font-size="15" font-weight="650" fill="#087462">97.4%</text>
+<text x="1015" y="630" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 70</text>
+<text x="24" y="665" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE B Reuse</text>
+<text x="24" y="681" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<path d="M437.39 667.00 L507.93 667.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M437.39 663.00 L437.39 671.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M507.93 663.00 L507.93 671.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="473.94" cy="667" r="4.5" fill="#3466af"/>
+<text x="633" y="672" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
+<path d="M706.79 667.00 L823.00 667.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M706.79 663.00 L706.79 671.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 663.00 L823.00 671.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="768.49" cy="667" r="4.5" fill="#087462"/>
+<text x="883" y="672" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
+<text x="1015" y="672" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
+<text x="24" y="707" text-anchor="start" font-size="15" font-weight="600" fill="#162f43">SuperBPE B Unicode</text>
+<text x="24" y="723" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<path d="M437.39 709.00 L507.93 709.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M437.39 705.00 L437.39 713.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M507.93 705.00 L507.93 713.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="473.94" cy="709" r="4.5" fill="#3466af"/>
+<text x="633" y="714" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
+<path d="M706.79 709.00 L823.00 709.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M706.79 705.00 L706.79 713.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 705.00 L823.00 713.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="768.49" cy="709" r="4.5" fill="#087462"/>
+<text x="883" y="714" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
+<text x="1015" y="714" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
+<text x="24" y="749" text-anchor="start" font-size="15" font-weight="700" fill="#162f43">SuperBPE B Unicode + regional</text>
+<text x="24" y="765" text-anchor="start" font-size="13" font-weight="400" fill="#4b6477">65% Romanian · digits + hyphens</text>
+<path d="M437.39 751.00 L507.93 751.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M437.39 747.00 L437.39 755.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M507.93 747.00 L507.93 755.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="473.94" cy="751" r="4.5" fill="#3466af"/>
+<text x="633" y="756" text-anchor="end" font-size="15" font-weight="650" fill="#3466af">68.8%</text>
+<path d="M706.79 751.00 L823.00 751.00" fill="none" stroke="#087462" stroke-width="2" stroke-dasharray="none"/>
+<path d="M706.79 747.00 L706.79 755.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M823.00 747.00 L823.00 755.00" fill="none" stroke="#087462" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="768.49" cy="751" r="4.5" fill="#087462"/>
+<text x="883" y="756" text-anchor="end" font-size="15" font-weight="650" fill="#087462">96.4%</text>
+<text x="1015" y="756" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">20 → 86</text>
+<text x="24" y="803" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Whiskers show 95% family bootstrap intervals. Scales differ. Each binary merge saves one ID.</text>
+<text x="24" y="831" text-anchor="start" font-size="15" font-weight="400" fill="#4b6477">Last column shows how many of 3,740 intact words change tokenization at the first stage and in the final output.</text>
 </svg>

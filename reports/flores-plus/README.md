@@ -1,8 +1,10 @@
 # Romanian and English on FLORES+ devtest
 
-[All 55 PR rows](frozen.md) · [57 with coverage profiles](extended.md) · [PR verification](pr-check.csv) · [Methods and replay](../../docs/flores-plus.md)
+[All 55 PR rows](frozen.md) · [58 with local profiles](extended.md) · [PR verification](pr-check.csv) · [Methods and replay](../../docs/flores-plus.md)
 
-**Romanian took more tokens overall but fewer tokens per word for 10 of the 55 tokenizers.** The 1,012 pairs contain 23,777 Romanian words and 22,165 English words under the G2 rule. SuperBPE B uses 24,581 Romanian tokens and 23,573 English tokens, a **+4.28% raw gap**. Dividing by words gives 1.0338 versus 1.0635 tokens per word, or **−2.79% overhead**.
+**SuperBPE B Unicode + regional, the v1.4.0 default, used 48,133 tokens across the 1,012 translation pairs.** Its combined total ranked 5th among 58 tokenizers. It saved 9 tokens compared with the previous default, SuperBPE B Unicode. The [extended comparison](extended.md) keeps these local measurements separate from the published results.
+
+Romanian took more tokens overall but fewer tokens per word for 10 of the 55 original tokenizers. Under the G2 word rule, the pairs contain 23,777 Romanian words and 22,165 English words. In the frozen comparison SuperBPE B uses 24,581 Romanian tokens and 23,573 English tokens, a **+4.28% raw gap**. Dividing by words gives 1.0338 versus 1.0635 tokens per word, or **−2.79% overhead**.
 
 We adapt [Alostad and Almutairi’s method](https://doi.org/10.3390/bdcc10100356) to these translations. Fertility (FR) counts tokens per word and compression rate (CR) counts characters per token. Token overhead (TO) measures the percentage change in FR from English to Romanian.
 
@@ -45,45 +47,48 @@ Within each article, multiplying every tokenizer’s RO/EN ratio by the same wor
 
 **Which differences hold up?** At 65% Romanian, SuperBPE B uses more tokens in both languages than SuperBPE A. Their overhead difference is inconclusive after correction (SuperBPE B minus SuperBPE A, r / p = +0.192 / 1). SuperBPE B has lower signed overhead than RAI BPE 96k (r / p = −0.493 / 7.63e-09), although RAI BPE is closer to zero. See [all SuperBPE B overhead contrasts](frozen.md#romanian-relative-to-english).
 
-## Extended comparison · 57 tokenizers
+## Extended comparison · 58 tokenizers
 
-**SuperBPE B Unicode ranks 8th in Romanian, 7th in English and 5th on the combined total.** It uses 24,575 Romanian and 23,567 English tokens. Its raw gap is +4.28% [+3.42, +5.16] and its per-word overhead is −2.79% [−3.80, −1.81]. Both intervals resample complete articles.
+**SuperBPE B Unicode + regional ranks 8th in Romanian and 7th in English.** It uses 24,568 Romanian and 23,565 English tokens. Its raw gap is +4.26% [+3.40, +5.14] and its per-word overhead is −2.81% [−3.82, −1.82]. Both intervals resample complete articles.
 
 ![Selected tokenizers ranked on combined tokens, with translation means and 95% article intervals](translation.svg)
 
-SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 vocabulary entries and saves six tokens in each language, affecting four articles per side. The two-sided exact fertility tests against SuperBPE B give p = 0.125 before correction and 1 after correction. The large signed effects reflect only four nonzero differences among 281 articles. The small rank change gives little evidence of a general length advantage.
+The three local profiles use the same SuperBPE B training mix. SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 entries and saves six tokens in each language. SuperBPE B Unicode + regional adds another 1,792 entries. Relative to SuperBPE B Unicode, it saves 7 tokens in 6 Romanian sentences and 2 tokens in 2 English sentences. No sentence gets longer.
+
+Only 6 Romanian and 2 English articles change length between the two defaults. The exact fertility tests give p = 0.03125 and 0.5 before correction. Both adjusted p-values are 1. The large signed effects reflect very few nonzero differences, so this sample gives little evidence of a general length advantage.
 
 <a id="how-much-does-b-unicode-save"></a>
 
-### How much does SuperBPE B Unicode save?
+### How much does SuperBPE B Unicode + regional save?
 
 | Reference | RO saved % [95%] | FR r / p | EN saved % [95%] | FR r / p |
 |---|---:|---:|---:|---:|
-| SuperBPE B · 96k | +0.02% [+0.004, +0.056] | −1.000 / 1 | +0.03% [+0.004, +0.059] | −1.000 / 1 |
-| SuperBPE B Reuse | +0.02% [+0.004, +0.056] | −1.000 / 1 | +0.03% [+0.004, +0.059] | −1.000 / 1 |
-| SuperBPE A · 70% RO | −2.31% [−2.66, −1.97] | +0.760 / 1.96e-21 | +3.41% [+3.08, +3.74] | −0.930 / 7.8e-34 |
-| SuperBPE A · 65% RO | −1.50% [−1.82, −1.18] | +0.586 / 3.03e-11 | −0.84% [−1.14, −0.55] | +0.395 / 0.00205 |
-| ROEN Ent SB 128k | −1.61% [−2.32, −0.87] | +0.441 / 9.61e-06 | −4.60% [−5.34, −3.85] | +0.774 / 2.19e-24 |
-| RAI BPE 96k | +20.18% [+19.57, +20.81] | −1.000 / 7.47e-44 | +17.56% [+16.99, +18.14] | −1.000 / 7.47e-44 |
-| EuroLLM 9B · local | +40.79% [+40.17, +41.42] | −1.000 / 7.47e-44 | +18.38% [+17.74, +19.02] | −1.000 / 7.8e-44 |
+| SuperBPE B Unicode | +0.03% [+0.01, +0.05] | −1.000 / 1 | +0.01% [+0.000, +0.022] | −1.000 / 1 |
+| SuperBPE B Reuse | +0.05% [+0.02, +0.09] | −1.000 / 1 | +0.03% [+0.01, +0.07] | −1.000 / 1 |
+| SuperBPE B · 96k | +0.05% [+0.02, +0.09] | −1.000 / 1 | +0.03% [+0.01, +0.07] | −1.000 / 1 |
+| SuperBPE A · 70% RO | −2.28% [−2.63, −1.94] | +0.752 / 6.4e-21 | +3.42% [+3.09, +3.75] | −0.930 / 8.08e-34 |
+| SuperBPE A · 65% RO | −1.47% [−1.79, −1.15] | +0.576 / 8.64e-11 | −0.83% [−1.14, −0.54] | +0.388 / 0.00354 |
+| ROEN Ent SB 128k | −1.58% [−2.30, −0.84] | +0.436 / 1.86e-05 | −4.59% [−5.33, −3.84] | +0.773 / 2.55e-24 |
+| RAI BPE 96k | +20.21% [+19.59, +20.83] | −1.000 / 7.74e-44 | +17.57% [+16.99, +18.15] | −1.000 / 7.74e-44 |
+| EuroLLM 9B · local | +40.81% [+40.19, +41.44] | −1.000 / 7.74e-44 | +18.39% [+17.74, +19.03] | −1.000 / 8.08e-44 |
 
-On this sample, SuperBPE B Unicode uses fewer tokens than RAI BPE 96k in both languages. Compared with SuperBPE B Unicode, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
+On this sample, SuperBPE B Unicode + regional uses fewer tokens than RAI BPE 96k in both languages. Compared with the v1.4.0 default, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
 
 ### Differences across the extended roster
 
-The extension uses the same article blocks with 56 degrees of freedom. It has its own Bonferroni families of six, 9,576 and 114 tests. The 55 shared rows overlap the primary analysis.
+The extension uses the same article blocks with 57 degrees of freedom. It has its own Bonferroni families of six omnibus tests, 9,918 between-tokenizer tests and 116 language tests. The 55 shared rows overlap the primary analysis.
 
 | Metric | Friedman χ² | Kendall’s W | Adjusted p | Significant pairs |
 |---|---:|---:|---:|---:|
-| RO fertility | 15,145.36 | 0.962 | <1e-300 | 1,524 / 1,596 |
-| EN fertility | 14,765.42 | 0.938 | <1e-300 | 1,541 / 1,596 |
-| RO compression | 15,145.36 | 0.962 | <1e-300 | 1,533 / 1,596 |
-| EN compression | 14,765.42 | 0.938 | <1e-300 | 1,542 / 1,596 |
-| Raw gap | 13,079.07 | 0.831 | <1e-300 | 1,433 / 1,596 |
-| Overhead (TO) | 13,079.07 | 0.831 | <1e-300 | 1,434 / 1,596 |
+| RO fertility | 15,397.35 | 0.961 | <1e-300 | 1,574 / 1,653 |
+| EN fertility | 15,039.12 | 0.939 | <1e-300 | 1,594 / 1,653 |
+| RO compression | 15,397.35 | 0.961 | <1e-300 | 1,584 / 1,653 |
+| EN compression | 15,039.12 | 0.939 | <1e-300 | 1,595 / 1,653 |
+| Raw gap | 13,240.60 | 0.827 | <1e-300 | 1,482 / 1,653 |
+| Overhead (TO) | 13,240.60 | 0.827 | <1e-300 | 1,482 / 1,653 |
 
 ### Scope and data
 
 The tokenizers vary in vocabulary, training mix and normalization. These measurements cover sequence length on translated text. They cannot establish decoding fidelity, runtime or downstream model quality. [G2 diagnostics](../g2-bakeoff/README.md) cover other properties. The [wider translation study](../parallel/README.md) includes the same devtest pairs, so the two studies overlap.
 
-[55-row CSV](frozen.csv) · [55-row tests](frozen-tests.json.gz) · [57-row CSV](extended.csv) · [57-row tests](extended-tests.json.gz) · [Text-free inputs](../../data/flores-plus/) · [Definitions, sources and commands](../../docs/flores-plus.md)
+[55-row CSV](frozen.csv) · [55-row tests](frozen-tests.json.gz) · [58-row CSV](extended.csv) · [58-row tests](extended-tests.json.gz) · [Original counts](../../data/flores-plus/) · [Regional counts](regional-counts.json.gz) · [Definitions, sources and commands](../../docs/flores-plus.md)

@@ -6,7 +6,7 @@ from collections import Counter
 import pytest
 
 from benchmarks.common import read, sha
-from rai_superbpe import B96, MODELS, load, load_path
+from rai_superbpe import B96, UNICODE, MODELS, load, load_path
 from training.domain_prepare import digest
 from training.regional import BASE, VOCAB, extend_checkpoint, regional_pairs
 from training.regional_eval import TARGETS
@@ -70,7 +70,7 @@ def test_frozen_fit_and_overlap_evidence():
 
 
 def test_checkpoint_and_exact_decode(tmp_path):
-    source = load(normalization="literal")
+    source = load(UNICODE, normalization="literal")
     with pytest.raises(ValueError, match="budget"):
         regional_pairs(source, extra=513)
     folder = extend_checkpoint(BASE, tmp_path / "trial", 512)

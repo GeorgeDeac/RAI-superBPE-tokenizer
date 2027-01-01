@@ -2,7 +2,7 @@
 <title id="name">Tokenizer training data by source</title><desc id="description">65% Romanian mix. FineWeb-2 35.62% · HPLT 2.0 29.38% · FineWeb-Edu 20.00% · CodeParrot-clean 10.00% · FineMath 5.00%. Bars compare all three samples by character count.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="640" rx="18" fill="#f4f7f9"/>
-<text x="32" y="44" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">What trained the default tokenizer?</text>
+<text x="32" y="44" text-anchor="start" font-size="27" font-weight="700" fill="#162f43">What trained the shared 96k SuperBPE B vocabulary?</text>
 <text x="32" y="76" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">1,998,021,121 Unicode characters   /   515,238 whole documents</text>
 <text x="367" y="122" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Dataset</text>
 <text x="782" y="122" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">Characters</text>
@@ -106,5 +106,5 @@
 <g><title>47.5% Romanian · FineMath · 3.2589%</title>
 <rect x="982.09" y="554" width="25.91" height="31" rx="0" fill="#794a9e"/>
 </g>
-<text x="32" y="619" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">FineMath supplied 5.00% of the default mix, 0% of the 70% mix and 3.26% of the 47.5% mix.</text>
+<text x="32" y="619" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">FineMath supplied 5.00% of the 65% Romanian mix, 0% of the 70% mix and 3.26% of the 47.5% mix.</text>
 </svg>

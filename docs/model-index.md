@@ -1,14 +1,15 @@
 # Tokenizer names and stable IDs
 
-Use the ID column for commands, artifact paths and saved JSON keys. The 27 package entries load with `load(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.
+Use the ID column for commands, artifact paths and saved JSON keys. The 28 package entries load with `load(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.
 
-The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B Unicode · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
+The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
 
-Two coverage profiles share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. **SuperBPE B Unicode** appends 512 IDs for a total of 96,512. See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-superbpe-b).
+Three extensions share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. **SuperBPE B Unicode** appends 512 IDs for a total of 96,512. **SuperBPE B Unicode + regional** adds a further 1,792 for a total of 98,304. See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-superbpe-b).
 
 | Tokenizer | Stable ID | Source |
 | --- | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | `quota-both-A` | Package |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | `quota-both-B-unicode-regional` | Package |
 | SuperBPE A · 70% Romanian · digits + hyphens | `ro70-both-A` | Package |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | `quota-both-B-unicode` | Package |
 | SuperBPE B · 65% Romanian · digits + hyphens | `quota-both-B` | Package |
@@ -69,7 +70,7 @@ Two coverage profiles share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps a
 
 ## Additional paired references
 
-These 9 references expand the 58-row document study to [67 bilingual configurations](../reports/parallel/README.md). Use these IDs with `python -m benchmarks.parallel --models`. See the [source lock](../data/parallel.json) for exact revisions.
+These 9 references expand the 59-row document study to [68 bilingual configurations](../reports/parallel/README.md). Use these IDs with `python -m benchmarks.parallel --models`. See the [source lock](../data/parallel.json) for exact revisions.
 
 | Tokenizer | Stable ID |
 | --- | ---: |
@@ -115,3 +116,5 @@ These 9 references expand the 58-row document study to [67 bilingual configurati
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | Composed | `quota-both-B-reuse-composed` |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | Random | `quota-both-B-unicode` |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens | Composed | `quota-both-B-unicode-composed` |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | Random | `quota-both-B-unicode-regional` |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | Composed | `quota-both-B-unicode-regional-composed` |

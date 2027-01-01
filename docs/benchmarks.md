@@ -9,13 +9,13 @@ do not download data or weights.
 ```sh
 python -m pip install -e ".[bench]"
 python -m benchmarks.runtime cpu streaming --smoke
-python -m benchmarks.runtime project --models ro70-baseline quota-both-B --cuda-json reports/experiment/cuda.json
+python -m benchmarks.runtime project --models ro70-baseline quota-both-B-unicode-regional --cuda-json reports/default/cuda.json
 ```
 
 The first benchmark checks encoding, decoding and incremental appends. The
 second compares **BPE 96k (released) · 70% Romanian · standard** with
-**SuperBPE B · 65% Romanian · digits + hyphens**. It recounts tokens on all
-3,126 public documents and combines them with **archived** GPU timings.
+**SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**. It recounts tokens on all
+3,126 public documents and combines them with [saved GPU timings](../reports/default/cuda.json).
 Both run without PyTorch. The optional Cython backend can be built
 with a C++ compiler, `python -m pip install -e ".[native]"` and
 `python -m rai_superbpe._native.build`. The timing report records the selected
@@ -38,7 +38,7 @@ throughput interpretation. To run the regression tests, install `.[test]` and
 run `python -m pytest -q tests/test_benchmarks.py`. The proxy integration test
 skips when the optional model dependencies are missing.
 
-For the two SuperBPE B coverage profiles, the [byte coverage report](../reports/coverage/README.md)
+For the earlier SuperBPE B Reuse and SuperBPE B Unicode profiles, the [byte coverage report](../reports/coverage/README.md)
 compares both seeds, CPU throughput, streaming, Transformers and CUDA estimates.
 It includes separate commands for replaying this experiment alongside the original matrix.
 
@@ -61,22 +61,23 @@ Changing the corpus changes the sampled windows and aggregate rates.
 
 ## CPU and streaming
 
-See the [new CPU comparison](encoding-optimization.md) for interleaved Cython and Rust results and updated throughput on 90 documents. Earlier tables retain the original timing environment. The [deferred prefill experiment](selection.md#deferred-prefill) separately measures discarded IDs across 2,500 appends.
+The [eight-domain run](../reports/default/runtime.json) measured **14.92 MB/s encoding** and **28.09 MB/s decoding** for SuperBPE B Unicode + regional with Cython and six Rayon workers. On [512 prompts](../reports/default/streaming.json), full encoding took **4.20×** as long as appending to a prepared prefix. That comparison excludes prefix preparation and model inference. The [Cython and Rust study](encoding-optimization.md) and [deferred prefill experiment](selection.md#deferred-prefill) used earlier fits.
 
 ```sh
-python -m benchmarks.runtime cpu streaming --models quota-both quota-both-B ro70-baseline-A
-python -m benchmarks.runtime cpu streaming --extra-domains data/local/eval --out out/extended
+python -m benchmarks.runtime cpu streaming --models quota-both quota-both-B-unicode quota-both-B-unicode-regional
+python -m benchmarks.runtime cpu streaming --models quota-both-B quota-both-B-reuse quota-both-B-unicode quota-both-B-unicode-regional --extra-domains data/local/eval --out out/extended
 ```
 
-The first command selects three tokenizers. Each ID is a command argument.
+The first command compares the parent and the last two defaults on the bundled text. The second reproduces the four-way comparison above with the [supplemental inputs](../reports/experiment/input_hashes.json).
 
 | Tokenizer | Stable ID | Measurements |
 |---|---|---|
 | BPE 96k · 65% Romanian · digits + hyphens | `quota-both` | CPU |
-| SuperBPE B · 65% Romanian · digits + hyphens | `quota-both-B` | CPU and streaming |
-| SuperBPE A · 70% Romanian · standard | `ro70-baseline-A` | CPU and streaming |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | `quota-both-B-unicode` | CPU and streaming |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens | `quota-both-B-unicode-regional` | CPU and streaming |
 
-Omit `--models` to use four BPE parents and their 12 SuperBPE variants.
+Without `--models`, full runs use the historical four BPE parents and their 12 SuperBPE variants.
+Smoke runs select the current default and its BPE parent.
 Report keys retain the historical `-BPE` suffix for those four parents.
 SuperBPE A, SuperBPE B and SuperBPE C retain 64k, 80k and 88k stage-one IDs
 respectively. See the [split rules](training.md#documents-and-vocabulary),
@@ -87,7 +88,7 @@ respectively. See the [split rules](training.md#documents-and-vocabulary),
   collapsed. It shuffles model order with seed 42 and method order with
   seed 277, discards one warm-up and keeps five measurements per method.
   Every timed result must equal the reference IDs or decoded input.
-  `cpu.json` holds per-domain traces. `runtime.json` divides total decimal MB
+  `cpu.json` holds per-domain summaries. `runtime.json` keeps the timing traces and divides total decimal MB
   by the sum of domain median seconds. Set `RAYON_NUM_THREADS` before launch
   to override the default of six workers.
 * **Methods** compare the active backend with the portable offset-tracking
@@ -107,16 +108,16 @@ respectively. See the [split rules](training.md#documents-and-vocabulary),
 
 ### Comparing tokenizers on shared inputs
 
-The [58-tokenizer CPU ranking](../reports/leaderboards/throughput.md) uses 90 Romanian documents. It reports batch encoding and per-document decoding in MB/s. The eight-domain measurements above use different inputs.
+The [59-tokenizer CPU ranking](../reports/leaderboards/throughput.md) uses 90 Romanian documents. SuperBPE B Unicode + regional measured [13.12 MB/s batch encoding and 33.72 MB/s per-document decoding](../reports/throughput.json). The eight-domain measurements above use different inputs.
 
 ![Encoding and decoding throughput across tokenizer families](../reports/leaderboards/throughput.svg)
 
-For a separate measure of cache behavior, the [28-tokenizer prefix study](../reports/leaderboards/context.md#prefix-reuse-on-public-text) counts replaced IDs and the number of new IDs to process after reuse on 2,500 short appends. The [long-prompt comparison](../reports/leaderboards/context.md#four-views-of-each-document) measures the input budget for the same 72 documents at four lengths.
+For a separate measure of cache behavior, the [29-tokenizer prefix study](../reports/leaderboards/context.md#prefix-reuse-on-public-text) counts replaced IDs and the number of new IDs to process after reuse on 2,500 short appends. The [long-prompt comparison](../reports/leaderboards/context.md#four-views-of-each-document) measures the input budget for the same 72 documents at four lengths.
 
 ## CUDA and projections
 
 ```sh
-python -m benchmarks.runtime cuda project --out out/local-gpu
+python -m benchmarks.runtime cuda project --models ro70-baseline quota-both-B-unicode quota-both-B-unicode-regional --out out/local-gpu
 ```
 
 `cuda.json` records three seeds for each fixed shape (150M, 500M and 1B)
@@ -134,11 +135,14 @@ tokens/s by each tokenizer's tokens per whitespace-delimited word. The
 `public` ratio uses full-precision pooled counts. `projection-inputs.json`
 records the GPU, timing file hash and ratios. `projection.json` contains
 **estimated words/s**, excluding tokenizer time. Use `--cuda-json` to choose
-an existing timing file explicitly.
+an existing timing file explicitly. For projections from the original 96k
+study, supply `--cuda-json reports/experiment/cuda.json`.
 
 ## Equal-byte language-model proxy
 
-The [joint loss chart](../reports/experiments.md#language-model-screen) includes the original 44 runs and eight additional SuperBPE B Unicode and SuperBPE B Reuse runs from the [coverage study](../reports/coverage/README.md). SuperBPE B Unicode uses 96,512 rows, so at width 256 it adds 131,072 tied parameters. All rows use the same training and evaluation windows.
+The [selection experiment](../reports/selection/README.md#translation-held-out-text-and-proxy-training) reports SuperBPE B Unicode + regional separately, with random embeddings and seeds 42 and 73. Its 98,304 rows add 458,752 tied parameters at width 256 compared with SuperBPE B Unicode.
+
+The [historical loss chart](../reports/experiments.md#language-model-screen) includes the original 44 runs and eight additional SuperBPE B Unicode and SuperBPE B Reuse runs from the [coverage study](../reports/coverage/README.md). SuperBPE B Unicode uses 96,512 rows, so at width 256 it adds 131,072 tied parameters to the 96,000-row model. All rows use the same training and evaluation windows.
 
 The archived runs used the first 4,096 eligible windows from the Romanian
 partition. All came from FineWeb-2. Of those source documents, 2,300 also
@@ -153,15 +157,16 @@ but cannot detect all document overlap. A full run defaults to CUDA.
 `--device cpu` uses FP32 and can be slow.
 
 ```sh
-python -m benchmarks.proxy --train data/local/train.jsonl --compose --out out/pair
+python -m benchmarks.proxy --train data/local/train.jsonl --models quota-both quota-both-B-unicode-regional --compose --out out/pair
 python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/local/eval --check-inputs
 python -m benchmarks.proxy --train data/local/train.jsonl --extra-domains data/local/eval --matrix --out out/matrix
 ```
 
 The first command compares **BPE 96k · 65% Romanian · digits + hyphens**
-with **SuperBPE B · 65% Romanian · digits + hyphens** on the public domains.
-It repeats SuperBPE B with composed embeddings. See the
-[run index](model-index.md#language-model-run-keys) for the corresponding
+with **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** on the public domains.
+It repeats SuperBPE B Unicode + regional with composed embeddings. This is a new
+comparison. Use `--models quota-both quota-both-B` for the original 96k pair.
+See the [run index](model-index.md#language-model-run-keys) for the historical
 archive keys. Use `--models` and `--seeds` to select another subset.
 The second command checks the sampled counts, byte totals
 and SHA-256 digests against [the original inputs](../reports/experiment/proxy.json)
@@ -224,7 +229,7 @@ python -m benchmarks.proxy_replay --matrix out/matrix --coverage out/coverage-ma
 
 ## Experimental branch
 
-On `experimental/superbpe-plus`, **SuperBPE+ X learned** represents
+The historical `experimental/superbpe-plus` comparison used SuperBPE B Unicode (96,512 IDs) as its reference. **SuperBPE+ X learned** represents
 `Cărților!` in one context position by combining a base ID with an ending,
 a spelling pattern for capitalization and spacing, and punctuation. SuperBPE B Unicode
 uses four IDs for the same text.

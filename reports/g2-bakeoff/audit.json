@@ -305,6 +305,26 @@
         "HEBREW LETTER QOF": 9,
         "GREEK CAPITAL LETTER GAMMA": 8
       }
+    },
+    "local-rai-superbpe-ro65-dh-b-unicode-regional": {
+      "tokens": 2565402,
+      "partial": 779,
+      "affected_docs": 94,
+      "document_counts_sha256": "d7fd0bff3fe52db67509feeac94f1d539eb1ac8e8b7e00365e8537080872c030",
+      "split_characters": 344,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LEFT-TO-RIGHT MARK": 17,
+        "SOFT HYPHEN": 14,
+        "U+F02A": 11,
+        "LATIN SMALL LETTER A WITH BREVE AND ACUTE": 8,
+        "MODIFIER LETTER TURNED COMMA": 7,
+        "LEFTWARDS DOUBLE ARROW": 7,
+        "ZERO WIDTH SPACE": 6,
+        "LATIN SMALL LETTER A WITH CARON": 6,
+        "GREEK SMALL LETTER EPSILON WITH TONOS": 6,
+        "HANGUL SYLLABLE GIM": 5
+      }
     }
   }
 }

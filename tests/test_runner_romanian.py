@@ -40,14 +40,14 @@ def default(tmp_path_factory):
     return _context(MODELS / DEFAULT, tmp_path_factory.mktemp("romanian"))
 
 
-def test_compression_replays_67_matched_rows_and_the_58_integrity_checks(default):
+def test_compression_replays_matched_rows_and_integrity_checks(default):
     result = _run(default, "compression")
     refs, details = result["references"], result["details"]
     assert details["documents"] == 3126
     assert details["score"] == read(ROOT / "reports/public.json")["models"][DEFAULT]
     assert refs[display_name(DEFAULT)] == result["metrics"]
-    assert len(refs) == len(details["paired"]) == 67
-    assert sum("Public round-trip failures" in row for row in refs.values()) == 58
+    assert len(refs) == len(details["paired"]) == 68
+    assert sum("Public round-trip failures" in row for row in refs.values()) == 59
     expected = read(ROOT / "reports/metrics.json")[RELEASE]["default_vs_row"]
     assert details["paired"][name(RELEASE)] == expected
     assert details["paired"][name(DEFAULT)]["ci95"] == [0, 0]
@@ -58,7 +58,7 @@ def test_linguistic_replays_counts_offsets_and_short_probes(default):
     result = _run(default, "linguistic")
     refs, details = result["references"], result["details"]
     assert result["metrics"] == refs[display_name(DEFAULT)]
-    assert len(refs) == 67 and sum("UD tokens" in row for row in refs.values()) == 58
+    assert len(refs) == 68 and sum("UD tokens" in row for row in refs.values()) == 59
     assert details["paragraphs"] == 24 and details["ud_sentences"] == 9524
     for key in ("g2", "syntax"):
         assert details[key] == read(ROOT / f"reports/linguistic/{key}.json")["models"][DEFAULT]
@@ -155,14 +155,14 @@ def test_pinned_g2_replays_domain_rates_intervals_and_document_digest_when_avail
     result = _run(ctx, "fallback")
     refs, details = result["references"], result["details"]
     assert refs[display_name(DEFAULT)].items() <= result["metrics"].items()
-    assert len(refs) == 56 and details["documents"] == 3806
+    assert len(refs) == 57 and details["documents"] == 3806
     directory = ROOT / "reports/g2-bakeoff"
-    audit = read(directory / "audit.json")["local_profiles"][g2_audit.UNICODE]
+    audit = read(directory / "audit.json")["local_profiles"][g2_audit.REGIONAL]
     assert details["document_counts_sha256"] == audit["document_counts_sha256"]
     forms = details["forms"]
     assert set(forms) == set(romanian_fallback.FORMS)
     with (directory / "summary.csv").open(encoding="utf-8", newline="") as stream:
-        ref = next(r for r in csv.DictReader(stream) if r["tokenizer"] == g2_audit.UNICODE)
+        ref = next(r for r in csv.DictReader(stream) if r["tokenizer"] == g2_audit.REGIONAL)
     for metric, column in (("G2 tokens/word", "fr_rank"), ("G2 byte fallback (%)", "fallback_rank")):
         assert 1 + sum(r[metric] < result["metrics"][metric] for r in refs.values()) == int(ref[column])
     for form, metric, field in (

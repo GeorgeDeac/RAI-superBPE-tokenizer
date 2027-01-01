@@ -26,7 +26,7 @@ def test_single_file_report_uses_same_fits_and_corpus():
     previous = read(ROOT / "reports/native-fast/compilation.json")
     assert results["boundary_pattern"] == BOUNDARIES
     assert results["corpus"] == previous["corpus"] == read(ROOT / "reports/public.json")["corpus"]
-    assert results["models"].keys() == {p.parent.name for p in MODELS.glob("*/stage1.json")}
+    assert results["models"].keys() == {p.parent.name for p in MODELS.glob("*/stage1.json") if p.parent.name.endswith(("-A", "-B", "-C"))}
     assert results["models"][B96]["different_documents"] == 87
     assert results["models"][B96]["blocked_surfaces"] == 449
     for name, row in results["models"].items():

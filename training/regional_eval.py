@@ -10,7 +10,7 @@ from pathlib import Path
 from benchmarks.common import EXPERIMENT, ROOT, read, sha, write
 from benchmarks.coverage_domains import SPLITS, flores
 from benchmarks.parallel_inputs import LOCK
-from rai_superbpe import DEFAULT, load, load_path, normalize
+from rai_superbpe import UNICODE, load, load_path, normalize
 from rai_superbpe.runtime import _complete
 from training.domain_prepare import paragraph_hashes
 from training.regional import BASE, BUDGETS, VOCAB, _json, _sha, extend_checkpoint
@@ -107,7 +107,7 @@ def evaluate(data, folder):
             dest = extend_checkpoint(BASE, folder / f"{arm}-{extra}", extra, arm=arm)
             tok = load_path(dest, normalization="literal")
         else:
-            tok = load(DEFAULT, normalization="literal")
+            tok = load(UNICODE, normalization="literal")
             original = tok._pieces
         if any(tok._pieces[i] != piece for i, piece in original.items()):
             raise ValueError("A base ID changed")

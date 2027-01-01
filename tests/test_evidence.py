@@ -20,8 +20,8 @@ def test_public_inputs_and_scores():
     _, actual = corpus()
     assert actual == snapshot["corpus"]
     assert sum(r["docs"] for r in actual.values()) == 3126
-    assert len(available()) == 27
-    assert len(snapshot["models"]) == 58
+    assert len(available()) == 28
+    assert len(snapshot["models"]) == 59
     assert set(snapshot["models"]) == set(available()) | set(EXTRA) | set(EXTERNAL) | {PATCH}
     for name, row in snapshot["models"].items():
         assert sum(d["tokens"] for d in row["domains"].values()) == row["tokens"]
@@ -33,10 +33,10 @@ def test_public_inputs_and_scores():
             assert evidence["active"] <= row["active"] <= row["vocab"]
         if row["kind"] == "SuperBPE":
             assert row["failures"] == 0
-            expected = 96512 if name == "quota-both-B-unicode" else 96000
+            expected = {DEFAULT: 98304, "quota-both-B-unicode": 96512}.get(name, 96000)
             assert row["vocab"] == expected == read(MODELS/name/"manifest.json")["vocab"]
     assert snapshot["models"][DEFAULT]["triples"] == 1000
-    assert snapshot["models"][DEFAULT]["tokens"] == 2240189
+    assert snapshot["models"][DEFAULT]["tokens"] == 2236619
     assert snapshot["models"]["ro70-baseline"]["tokens"] == 2652516
 
 
@@ -86,7 +86,7 @@ def test_loader_refuses_wrong_external_bytes(tmp_path):
         candidate(path.name, tmp_path)
 
 
-@pytest.mark.parametrize("name", [B96, *COVERAGE])
+@pytest.mark.parametrize("name", [B96, *COVERAGE, DEFAULT])
 def test_rai108(name):
     tok = load(name)
     actual = {key: count(tok, docs) for key, docs in prompts().items()}
@@ -121,7 +121,7 @@ def test_offline_explorer_and_rendered_figures():
     html = (REPORTS/"index.html").read_text(encoding="utf-8")
     payload = html.split('<script type="application/json" id="evidence">')[1].split("</script>")[0]
     assert json.loads(payload) == read(REPORTS/"metrics.json")
-    assert "Explore 58 configurations" in html
+    assert "Explore 59 configurations" in html
     assert f'byId("candidate").value="{DEFAULT}"' in html
     for path in (REPORTS/"figures").glob("*.svg"):
         root = ElementTree.parse(path).getroot()
@@ -129,10 +129,11 @@ def test_offline_explorer_and_rendered_figures():
         if path.stem in {"public", "layout", "g2", "ud", "parallel", "paired-savings", "capacity"}:
             labels = {node.text for node in root.iterfind(".//{*}text")}
             if path.stem == "paired-savings":
-                # Unicode is the candidate. A self-comparison would always be zero.
-                assert any(t.startswith("SuperBPE B Unicode ·") for t in labels if t)
+                # The regional default is the candidate. A self-comparison would always be zero.
+                assert any(t.startswith("SuperBPE B Unicode + regional ·") for t in labels if t)
                 assert {"SuperBPE B", "SuperBPE B Reuse"} <= labels
-                assert "SuperBPE B Unicode" not in labels
+                assert "SuperBPE B Unicode + regional" not in labels
+                assert "SuperBPE B Unicode" in labels
             else:
                 assert {"SuperBPE B Reuse", "SuperBPE B Unicode"} <= labels
     for path in [ROOT/"README.md", ROOT/"THIRD_PARTY.md",

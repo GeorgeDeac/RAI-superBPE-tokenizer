@@ -11,7 +11,7 @@ import random
 import re
 from urllib.request import urlopen
 
-from rai_superbpe import DEFAULT, load, normalize, raw_batch
+from rai_superbpe import UNICODE, load, normalize, raw_batch
 from rai_superbpe.names import RELEASE
 from .common import ROOT, read, sha, write
 from .g2 import PLAIN
@@ -278,7 +278,7 @@ def evaluate(name, checkpoint, pairs, prompts, device):
     if name == "released" and any(sha(checkpoint / p) != d for p, d in CHECKSUMS.items()):
         raise ValueError(f"Expected untouched Rai-150M revision {REVISION}")
     tok = (load_domain() if arm == "domain"
-           else load(DEFAULT if arm == "unicode" else RELEASE, normalization="literal"))
+           else load(UNICODE if arm == "unicode" else RELEASE, normalization="literal"))
     dtype = torch.bfloat16 if device == "cuda" else torch.float32
     model = Qwen3ForCausalLM.from_pretrained(
         checkpoint, local_files_only=True, use_safetensors=True, use_kernels=False,

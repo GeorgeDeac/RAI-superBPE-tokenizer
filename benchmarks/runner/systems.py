@@ -13,17 +13,39 @@ from statistics import mean
 from tempfile import TemporaryDirectory
 
 from rai_superbpe import SuperBPE, display_name, raw_batch
-from rai_superbpe.names import RELEASE
+from rai_superbpe.names import REGIONAL, RELEASE, UNICODE
 
 from .. import common, cuda
 from .. import runtime as timing
+from .store import checkpoint, checkpoint_files, digest
 
 _SEEDS = (42, 73)
-_REFERENCE = common.report_name(RELEASE)
+_PAIRED_LM = common.report_name(RELEASE)
+# The selection study's "regional" arm has 97,024 IDs. The packaged fit is "append".
+_SELECTION = {REGIONAL: "append", UNICODE: "superBPE-unicode"}
 
 
-def _baseline(root, seed):
-    return root / f"reports/experiment/proxy/{_REFERENCE}-{seed}/summary.json"
+def _released_run(root, seed):
+    return root / f"reports/experiment/proxy/{_PAIRED_LM}-{seed}/summary.json"
+
+
+def _selection(root):
+    """Match the two published checkpoints to the full runs in the selection study."""
+    inputs = common.read(root / "reports/default/runner-inputs.json")
+    if {key: common.sha(root / f"data/public/{key}.jsonl") for key in common.PUBLIC} != inputs["public_sha256"]:
+        return inputs, {}
+    models = common.read(root / "reports/selection/counts.json")["models"]
+    references = {}
+    for model, arm in _SELECTION.items():
+        path = root / "src/rai_superbpe/models" / model
+        manifest = common.read(path / "manifest.json")
+        row = models[arm]
+        if checkpoint(path) != inputs["checkpoints"][model] or any(
+            row[k] != manifest[k] for k in ("vocab", "rules_sha256")
+        ):
+            raise ValueError(f"Selection checkpoint mismatch for {model}")
+        references[display_name(model)] = row["extended"]
+    return inputs, references
 
 
 def _web(path):
@@ -51,6 +73,9 @@ def dependencies(suite, root, inputs) -> list[Path]:
     if native and native.origin:
         files.append(Path(native.origin))
     files.extend(root / f"data/public/{key}.jsonl" for key in common.PUBLIC)
+    files.extend((root / "reports/default/runner-inputs.json", root / "reports/selection/counts.json"))
+    for model in _SELECTION:
+        files.extend(checkpoint_files(src / "models" / model))
     if suite in ("runtime", "gpu", "integration"):
         files.append(bench / "runtime.py")
     files.append(bench / "cuda.py")
@@ -86,7 +111,7 @@ def dependencies(suite, root, inputs) -> list[Path]:
                 root / "reports/coverage/proxy.json",
             )
         )
-        files.extend(_baseline(root, seed) for seed in _SEEDS)
+        files.extend(_released_run(root, seed) for seed in _SEEDS)
         if "train" in inputs:
             files.append(inputs["train"])
         if "heldout" in inputs:
@@ -160,6 +185,14 @@ def runtime(ctx):
         details["streaming"] = stream
         metrics["Streaming speedup (×)"] = stream["speedup"]
         metrics["Streaming prefix reuse (%)"] = 100 * stream["reused"] / stream["previous"]
+        if not ctx.smoke:
+            inputs, rows = _selection(ctx.root)
+            if stream["samples_sha256"] == inputs["streaming_samples_sha256"]:
+                for label, saved in rows.items():
+                    # The 90-document CPU leaderboard and the streaming trials have different samples.
+                    references.setdefault(label, {}).update(
+                        {k: v for k, v in saved["runtime"].items() if k.startswith("Streaming ")}
+                    )
         notes.append("Prefix and appended IDs matched full encoding for every timed prompt.")
     else:
         notes.append("The incremental streaming API applies only to SuperBPE.")
@@ -265,10 +298,17 @@ def integration(ctx):
                 metrics[f"{engine} {label} parity (%)"] = 100 * (len(docs) - count) / len(docs)
                 if count:
                     errors.append(f"{engine} {label} mismatch on {count} documents")
+    references = {}
+    if not ctx.smoke:
+        inputs, rows = _selection(ctx.root)
+        if inputs["integration"] == {"documents": len(docs), "transformers": __version__}:
+            references = {label: row["integration"] for label, row in rows.items()}
+        else:
+            notes.append("Transformers version or sample differs from the archive. Reference parity omitted.")
     return {
         "metrics": metrics,
         "lower": [],
-        "references": {},
+        "references": references,
         "notes": notes,
         "errors": errors,
         "details": {"transformers": __version__, "vocab": ctx.tok.get_vocab_size(), "engines": results},
@@ -301,7 +341,7 @@ def _windows(scores, domains):
 
 def _proxy_references(root, meta, domains, windows):
     """Compare only identical windows. Prefer the original runs for overlapping archive keys."""
-    from ..proxy import paired_delta
+    from ..proxy import Protocol, paired_delta
 
     references, paired = {}, None
     for folder in ("experiment", "coverage"):
@@ -314,11 +354,17 @@ def _proxy_references(root, meta, domains, windows):
         if folder == "experiment":
             baseline = []
             for seed in _SEEDS:
-                saved = common.read(_baseline(root, seed))
+                saved = common.read(_released_run(root, seed))
                 if saved["params"]["inputs"] != meta or saved["params"]["seed"] != seed:
                     raise ValueError("Archived proxy seed or window hashes differ")
                 baseline.append(_windows(saved["metrics"], domains))
-            paired = dict(reference=display_name(_REFERENCE), **paired_delta(windows, baseline))
+            paired = dict(reference=display_name(_PAIRED_LM), **paired_delta(windows, baseline))
+    # The selection archive has aggregate losses only. Paired windows still come from released BPE.
+    inputs, rows = _selection(root)
+    if asdict(Protocol()) == inputs["proxy_protocol"]:
+        for label, row in rows.items():
+            if row["proxy_inputs"] == digest(meta) and tuple(run["seed"] for run in row["proxy"]) == _SEEDS:
+                references.setdefault(label, row["proxy_metrics"])
     return references, paired
 
 
@@ -478,4 +524,13 @@ def gpu(ctx):
         notes.append(
             "Projected words/s divide median tokens/s by candidate tokens per word, excluding tokenizer time."
         )
-    return {"metrics": metrics, "lower": lower, "references": {}, "details": details, "notes": notes}
+    references = {}
+    if not ctx.smoke:
+        _, rows = _selection(ctx.root)
+        references = {
+            label: row["gpu"] for label, row in rows.items()
+            if row["cuda"]["cuda_sha256"] == details["cuda_sha256"]
+        }
+        if not references:
+            notes.append("The trials differ from the selection archive. Reference projections omitted.")
+    return {"metrics": metrics, "lower": lower, "references": references, "details": details, "notes": notes}

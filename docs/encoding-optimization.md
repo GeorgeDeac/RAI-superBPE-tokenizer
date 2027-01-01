@@ -1,6 +1,6 @@
 # CPU batch encoding for SuperBPE B Unicode
 
-The optional Cython extension encoded the 90-document batch in **12.05 ms** with the existing 96,512-row checkpoint. The previous Cython build took 103.52 ms and the experimental Rust model took 91.22 ms. All three produced the same 58,514 ordered IDs. These are local CPU results under concurrent load. The [historical leaderboard](../reports/leaderboards/throughput.md) records a different run.
+The optional Cython extension encoded the 90-document batch in **12.05 ms** with the existing 96,512-row checkpoint. The previous Cython build took 103.52 ms and the experimental Rust model took 91.22 ms. All three produced the same 58,514 ordered IDs. These are local CPU results under concurrent load. The [current leaderboard](../reports/leaderboards/throughput.md) includes the new SuperBPE B Unicode + regional default in a separate run.
 
 ## Same checkpoint, three implementations
 
@@ -32,7 +32,7 @@ The [full 58-tokenizer table](../reports/selection/cpu.md) and [raw replay](../r
 | Neurograf 80k · original | 19 | 3.56 | 36 | 8.30 |
 | BPE 96k (released) · 70% Romanian · standard | 32 | 3.20 | 22 | 9.34 |
 
-SuperBPE B Unicode encoded at 7.74× the rate of released RAI BPE in this run. All 58 rows retained their [historical](../reports/throughput.json) token totals and failed round-trip counts. The Lab Unigram control had nine failures. Every other row had zero.
+SuperBPE B Unicode encoded at 7.74× the rate of released RAI BPE in this run. All 58 rows retained their [historical](../reports/throughput-58.json) token totals and failed round-trip counts. The Lab Unigram control had nine failures. Every other row had zero.
 
 ## What changed
 

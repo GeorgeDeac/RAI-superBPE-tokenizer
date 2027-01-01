@@ -1,6 +1,8 @@
 # Using SuperBPE
 
-The [package](../src/rai_superbpe/) reads local files. `load()` verifies the integrity of the bundled model against the catalog and selects **SuperBPE B Unicode** (`quota-both-B-unicode`, 96,512 IDs). Use `load("quota-both-B")` for the earlier 96,000-ID fit. See the [model index](model-index.md) for other available tokenizers. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
+The [package](../src/rai_superbpe/) reads local files. `load()` verifies the bundled files against the catalog and selects **SuperBPE B Unicode + regional** (`quota-both-B-unicode-regional`, 98,304 IDs). It adds 1,280 Unicode rules and 512 regional pairs to SuperBPE B Unicode. Existing IDs keep their byte meanings, but the same text can now encode to fewer IDs. Rebuild tokenized datasets and prompt caches when switching.
+
+For a checkpoint trained with the v1.3.0 default, use `load("quota-both-B-unicode")` for SuperBPE B Unicode (96,512 IDs). For v1.2.0, use `load("quota-both-B")` for SuperBPE B (96,000 IDs). The [model index](model-index.md) lists all 28 bundled tokenizers. `load_path(directory)` opens a trained model. For portable use copy the entire output directory, including its manifest and any alignment files. A stage-one JSON alone omits all cross-word rules.
 
 For `AutoTokenizer`, tensor batches, chat templates and generation, see the [Transformers integration](transformers.md). Both APIs share the same two-stage encoder.
 
@@ -10,6 +12,8 @@ For `AutoTokenizer`, tensor batches, chat templates and generation, see the [Tra
 from rai_superbpe import load, normalize, raw_batch
 
 tok = load(backend="portable")
+assert tok.get_vocab_size() == 98_304
+assert tok.raw_batch(["🙂", "нд"]) == [[96516], [98303]]
 texts = ["Şcoala din Iaşi", "Scrie <think> ca text.", "🍏"]
 ids = raw_batch(tok, texts)
 for original, row in zip(texts, ids):
@@ -110,4 +114,6 @@ The extension uses an integer priority queue for ranked merges. The portable imp
 
 ## Initializing a new model
 
-`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[tok.get_vocab_size(), hidden_size]` in place. SuperBPE B Unicode uses 96,512 rows. The earlier SuperBPE B fit uses 96,000. Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [loss chart](../reports/experiments.md#language-model-screen) explains the random and composed initializations.
+`tok.initialize_embeddings(weights)` modifies a PyTorch embedding tensor of shape `[tok.get_vocab_size(), hidden_size]` in place. SuperBPE B Unicode + regional needs 98,304 active input and output rows. If the previous model already padded its matrices to this size, enable and train the 1,792 newly assigned rows.
+
+Initialize every row first. Each second-stage row receives 0.8 times the sum of its first-stage vectors divided by the square root of the number of components, plus 0.6 times its fresh vector. The method respects the selected permutation. It does not import an existing checkpoint, update a separate output head or migrate optimizer state. The [historical loss chart](../reports/experiments.md#language-model-screen) compares the two initializations on earlier fits. The [selection experiment](../reports/selection/README.md#translation-held-out-text-and-proxy-training) includes SuperBPE B Unicode + regional.

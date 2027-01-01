@@ -6,7 +6,7 @@ from hashlib import sha256
 import pytest
 
 from benchmarks import selection as study
-from rai_superbpe import load, load_path
+from rai_superbpe import UNICODE, load, load_path
 from rai_superbpe.prefill import plan_prefill
 from training import selection as fit
 
@@ -45,7 +45,7 @@ def test_refit_parity_and_coverage(tmp_path):
     tok = load_path(destination, backend="portable")
     assert tok.get_vocab_size() == 96512
     assert tok.manifest["rules_sha256"] == "a4e403d27185e4faf748c936c46c9f9ceaca706e20455e6dac3e0f63c96ee79c"
-    assert tok.rules[-512:] == load().rules[-512:]
+    assert tok.rules[-512:] == load(UNICODE).rules[-512:]
     samples = ["În România, ştiu şi eu!", "ro HU BG 🎈", "δ {\n}", "<think>literal"]
     aligned = load_path(destination, aligned=True)
     for ids, other in zip(tok.raw_batch(samples), aligned.raw_batch(samples), strict=True):
@@ -79,6 +79,7 @@ def test_held_out_families_and_study_counts():
     study.render(data, study.REPORT, check=True)
     assert data["models"][study.DEFAULT_RUN]["cache"]["word"]["0"]["rollbacks"] == 72
     assert data["models"][study.DEFAULT_RUN]["cache"]["word"]["1"]["rollbacks"] == 0
+    assert data["models"]["append"]["cache"]["inside"]["1"]["rollbacks"] == 128
     result = data["models"]["balanced"].pop("extended")
     with pytest.raises(ValueError, match="Incomplete full-suite"):
         study.validate(data)

@@ -18,7 +18,7 @@ REPORTS = ROOT / "reports"
 FROZEN = RELEASE
 A = "quota-both-A"
 C = "quota-both-C"
-SHORT = [A, B96, *COVERAGE, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
+SHORT = [A, B96, *COVERAGE, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
          "bpe-64k-ro70", "neurograf-80k", "rai-300m-bpe-32k",
          "eurollm-9b", "gemma-3-4b-pt", "llama-3-8b", "qwen3-152k",
          "mistral-tekken-131k", "salamandra-2b-256k"]
@@ -91,22 +91,22 @@ def leaderboard(rows, names):
 
 
 def extended(rows, models):
-    changes = {k: paired(models[k], models[B96]) for k in COVERAGE}
+    changes = {k: paired(models[k], models[B96]) for k in (*COVERAGE, DEFAULT)}
     speed = read(REPORTS / "throughput.json")
     contents = ["# Matched Romanian evaluation", COMPARISON, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.""",
                 "Characters, words and UTF-8 bytes use pooled totals. "
-                "[Paired tests for the full 67](efficiency/comparisons.md#romanian-documents) · "
+                "[Paired tests for the full 68](efficiency/comparisons.md#romanian-documents) · "
                 "[Separate 3,806-document G2 bake-off](g2-bakeoff/README.md)",
                 leaderboard(rows, rows),
                 "## Coverage variants of SuperBPE B",
                 ("SuperBPE B Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. "
-                 "SuperBPE B Unicode adds 512 IDs for complete UTF-8 sequences. The table compares both with the 96k SuperBPE B tokenizer. "
+                 "SuperBPE B Unicode adds 512 IDs for complete UTF-8 sequences. SuperBPE B Unicode + regional extends it with 1,280 Unicode and 512 regional merges. All three are compared with the 96k SuperBPE B tokenizer. "
                  "Negative values mean fewer tokens. The last two columns count documents whose original text took "
                  "fewer or more tokens than SuperBPE B."),
                 table(["Tokenizer", "Vocab", "Wiki", "Books", "Legal", "Total", "Collapsed", "Shorter", "Longer"], [
                     [display_name(k), f'{rows[k]["vocab"]:,}',
                      *(f'{rows[k][field] - rows[B96][field]:,}' for field in (*DOMAINS, "tokens", "collapsed")),
-                     changes[k]["shorter"], changes[k]["longer"]] for k in COVERAGE]),
+                     changes[k]["shorter"], changes[k]["longer"]] for k in (*COVERAGE, DEFAULT)]),
                 ("SuperBPE B Reuse matched SuperBPE B’s token count on every document. Their [ordered ID digests](public.json) "
                  "differ in all three domains. Equal lengths do not imply identical token sequences."),
                 "## Layout sensitivity and coverage",
@@ -115,8 +115,8 @@ def extended(rows, models):
                       [[display_name(k), *[f"{v[t]:,}" for t in (*DOMAINS, "collapsed", "active", "triples", "syntax")]]
                        for k, v in rows.items()]),
                 "### Which tokenizers keep three digits together?",
-                ("The [67-tokenizer ranking](leaderboards/numbers.md) extends the Triples column above. "
-                 "Fifteen tokenizers kept every number in one token. All 67 decoded all 1,000 strings exactly."),
+                ("The [68-tokenizer ranking](leaderboards/numbers.md) extends the Triples column above. "
+                 "Sixteen tokenizers kept every number in one token. All 68 decoded all 1,000 strings exactly."),
                 "![Single-token triples and total IDs for isolated three-digit strings](leaderboards/numbers.svg)",
                 "## RAI108 and Romanian spelling",
                 """The first two columns compare 108 passage and question pairs before and after removing diacritics. G2 stripped shows the percent change on a different 24-paragraph sample. Cedilla gives exact ID agreement for the G2 legacy spellings. [RAI108 counts](rai108.json) · [G2 details](linguistic/g2.md#spelling)""",
@@ -124,11 +124,11 @@ def extended(rows, models):
                       [[display_name(k), v["rai108"], v["plain108"], f"{v['stripped']:+.2f}%", f"{v['cedilla']:.1f}%",
                         f"{v['clitics']:.2f}", f"{v['inflections']:.2f}"] for k, v in rows.items()]),
                 "### Which tokenizers change least when diacritics disappear?",
-                ("The [67-tokenizer RAI108 ranking](leaderboards/rai108.md) orders rows by stripped length. "
+                ("The [68-tokenizer RAI108 ranking](leaderboards/rai108.md) orders rows by stripped length. "
                  "The last column counts both increases and decreases, so changes on different prompts "
                  "cannot cancel. It covers the 108 questions and passages only."),
                 "![Original and stripped lengths with mean absolute change per prompt](leaderboards/rai108.svg)",
-                "## Paired savings for the default SuperBPE B Unicode",
+                "## Paired savings for the default tokenizer",
                 f"""The candidate is **{display_name(DEFAULT)}**. Savings equal `100 × (1 − candidate tokens / reference tokens)`. Positive values mean the default used fewer tokens. Intervals resample 3,126 paired documents with replacement 1,000 times using NumPy seed 42. Each row partitions the documents by the default tokenizer’s length relative to that tokenizer. These intervals describe document variation only.""",
                 table(["Reference tokenizer", "Saved", "95% interval", "Shorter", "Tie", "Longer"],
                       [[display_name(k), f"{p['savings_pct']:+.2f}%", " to ".join(f"{n:+.2f}%" for n in p["ci95"]),
@@ -138,15 +138,15 @@ def extended(rows, models):
                 (f"Decimal MB/s of original UTF-8 input. The mixed batch contains {sum(speed['documents'].values())} "
                  f"documents ({speed['source_bytes']:,} bytes). Each configuration used a fresh tokenizer, a warm-up "
                  f"and {speed['repeats']} repetitions in each direction with {speed['workers']} Rayon workers. "
-                 "Timing excludes loading and includes materializing all outputs. Serialization, model inference and "
-                 "concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. "
+                 "Timing excludes loading and includes materializing all outputs. Other CPU jobs ran concurrently. "
+                 "The measurements exclude serialization and model inference. Rows with round-trip failures may spend less time decoding. "
                  "See [measurements](throughput.json) and [protocol](../docs/evaluation.md)."),
                 table(["Tokenizer", "Backend", "Encode MB/s ↑", "Decode MB/s ↑", "Lossy sample docs"],
                       [[display_name(k), v["backend"], f"{v['encode_MBps']:.2f}", f"{v['decode_MBps']:.2f}",
                         v["roundtrip_failures"]] for k, v in sorted(
                             speed["models"].items(), key=lambda p:-p[1]["encode_MBps"])]),
                 ("The chart shows selected rows from the same run in encoding order. "
-                 "See [both speed rankings](leaderboards/throughput.md) for all 58 tokenizers."),
+                 "See [both speed rankings](leaderboards/throughput.md) for all 59 tokenizers."),
                 "![Batch encoding and per-document decoding on 90 Romanian documents](leaderboards/throughput.svg)",
                 "[G2 and UD breakdown](linguistic/README.md) · [Raw public evidence](public.json) · [All joined metrics](metrics.json)"]
     return "\n\n".join(contents)
@@ -184,7 +184,7 @@ def romanian_summary(rows, parallel, *, parallel_url="reports/parallel/README.md
         results.append(result(f'[{corpus["n"]:,} {title} sentences]({parallel_url}#{anchor})',
                               reference["ro"]["tokens"], candidate["ro"]["tokens"],
                               reference["default_vs_row"]["ro"]["saved"]))
-    return table(["Romanian input", "RAI BPE 96k tokens", "SuperBPE B Unicode tokens", "Tokens saved", "95% interval"],
+    return table(["Romanian input", "RAI BPE 96k tokens", "SuperBPE B Unicode + regional tokens", "Tokens saved", "95% interval"],
                  results)
 
 
@@ -200,7 +200,7 @@ def readme_tables(rows, parallel, corpus):
         raise ValueError("Inconsistent inputs for the README leaderboards")
     words = sum(d["words"] for d in corpus.values())
     chars = sum(d["chars"] for d in corpus.values())
-    highlights = {A, B96, *COVERAGE, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
+    highlights = {A, B96, *COVERAGE, DEFAULT, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
                   PARENT, RAI128, RELEASE, "bpe-64k-ro70", "neurograf-80k",
                   "rai-300m-bpe-32k", "o200k", "gemma4", "eurollm-9b", "mistral-tekken-131k",
                   "deepseek", "llama-3-8b", "qwen3-152k"}
@@ -232,12 +232,17 @@ def matched_proxy():
     if original["inputs"] != coverage["inputs"] or coverage["pool"] != "public_web":
         raise ValueError("Coverage models used different evaluation windows")
     additions = {k: coverage["models"][k] for base in COVERAGE for k in (base, base + "-composed")}
+    regional = read(REPORTS / "default/proxy.json")
+    if (original["inputs"] != regional["inputs"] or regional["pool"] != "public_web"
+            or regional["smoke"] or not regional["matches_historical_inputs"]):
+        raise ValueError("Regional models used different evaluation windows")
+    additions.update({k: regional["models"][k] for k in (DEFAULT, DEFAULT + "-composed")})
     return {**original["models"], **additions}
 
 
 def loss_table(proxy):
     header = ["Tokenizer", "Embeddings", "Seed 42", "Seed 73", "Mean BPB ↓",
-              "Stripped", "Δ vs released", "Training IDs"]
+              "Stripped", "Δ vs same-run RAI BPE", "Training IDs"]
     keys = sorted(proxy, key=lambda k: proxy[k]["mean_bpb"])
     rows = []
     for key in keys:
@@ -278,21 +283,21 @@ def experiments():
              "## What stage two changes",
              """Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.""",
              table(["Tokenizer", "Saved", "95% interval (%)", "Longer", "Triples", "Changed / 500", "Tail used", "Phrase share"], effects),
-             ("[Three-digit grouping across 67 tokenizers](leaderboards/numbers.md) · "
-              "[Rollback by append position across 28 tokenizers](leaderboards/context.md#rollback-rate-by-cut)"),
+             ("[Three-digit grouping across 68 tokenizers](leaderboards/numbers.md) · "
+              "[Rollback by append position across 29 tokenizers](leaderboards/context.md#rollback-rate-by-cut)"),
              "## CPU and cache behavior",
-             "The latest [eight-domain timings](coverage/runtime.json) compare all three SuperBPE B profiles on the same input.",
+             "The [eight-domain timings](default/runtime.json) compare all four SuperBPE B profiles on the same input.",
              "![CPU encoding by profile and implementation](figures/runtime.svg)",
              "### Original 96k timing study",
              """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Prefix reuse comes from a separate 14,633-word-continuation test. These are CPU operations.""",
              table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Prefix reuse"], timing),
-             "### CPU speed across 58 tokenizers",
+             "### CPU speed across 59 tokenizers",
              ("The [broader CPU comparison](leaderboards/throughput.md) uses a separate batch of 90 Romanian "
               "documents. Compare speeds within that batch. The [prefix study](leaderboards/context.md) "
               "measures how many IDs can be reused after a change."),
              "![Encoding and decoding speed on the same 90 documents](leaderboards/throughput.svg)",
              "## Language-model screen",
-             """The chart and table rank 26 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fourteen green rows use SuperBPE with random embeddings. The eight orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
+             """The chart and table rank 28 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fifteen green rows use SuperBPE with random embeddings. The nine orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. The [regional study](default/proxy.json) adds four SuperBPE runs and repeats the released RAI BPE control. The delta compares against the control from each study. Its mean varies slightly between runs. The chart shows the original control once. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
              "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",
              loss_table(proxy),
              "## Does better compression predict lower loss?",
@@ -306,7 +311,7 @@ def experiments():
 
 def figures(rows):
     focused = sorted(SHORT, key=lambda n: rows[n]["tokens"])
-    rates = read(REPORTS / "coverage/runtime.json")["runs"]
+    rates = read(REPORTS / "default/runtime.json")["runs"]
     def bar_group(names, key):
         return [(label_for(n), rows[n][key], PINE if rows[n]["group"] == "SuperBPE" else
                  BLUE if rows[n]["group"] == "RAI BPE" else MUTED) for n in names]
@@ -325,12 +330,12 @@ def figures(rows):
         "ud": bars("Romanian RRT · syntactic distance",
                    "99th percentile of dependency distances · a proxy for local coverage",
                    bar_group(sorted([*focused, "ro70-both-A"], key=lambda n: rows[n]["p99"]), "p99"), ".0f", "Tokens ↓"),
-        "runtime": bars("CPU encoding of the three SuperBPE B profiles",
+        "runtime": bars("CPU encoding of four SuperBPE B profiles",
                         "1.94 MB batch · 6 workers · 5 repetitions per method · normalized skips input normalization",
-                        [(f"{label_for(key).title.removeprefix('SuperBPE ')} · {name}", rates[key]["encode_MBps"][method], color)
+                        [(f"{label_for(key).title} · {name}", rates[key]["encode_MBps"][method], color)
                          for method, name in (("original", "with offsets"), ("portable", "portable"),
                                               ("current", "Cython"), ("normalized", "Cython normalized"))
-                         for key, color in ((B96, MUTED), (COVERAGE[0], BLUE), (DEFAULT, PINE))],
+                         for key, color in ((B96, MUTED), (COVERAGE[0], BLUE), (COVERAGE[1], BLUE), (DEFAULT, PINE))],
                         ".2f", "MB/s ↑"),
         "quality": quality(matched_proxy()),
     }
@@ -348,8 +353,8 @@ def model_index(rows):
         f"**{display_name(RELEASE)}** is the reference for savings. "
         f"**{display_name(DEFAULT)}** loads by default. "
         f"Use **{display_name('quota-both')}** to compare the default with its own single-stage parent.",
-        ("Two coverage profiles share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
-         "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. "
+        ("Three extensions share the 96k SuperBPE B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
+         "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. **SuperBPE B Unicode + regional** adds a further 1,792 for a total of 98,304. "
          "See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) "
          "and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-superbpe-b)."),
         table(["Tokenizer", "Stable ID", "Source"], [

@@ -2,7 +2,7 @@
 
 [Interpretation and methods](README.md) · [All slices](summary.csv) · [Family intervals](intervals.csv) · [Sign tests](tests.csv)
 
-S and V stand for standard and variant. Raw Δ compares pooled token counts. TO compares pooled tokens per word (FR). CR counts characters per token. Partial counts IDs decoding to a replacement character in isolation. Same IDs counts pairs encoded identically.
+S and V stand for standard and variant. Raw Δ compares pooled token counts. TO compares pooled tokens per word (FR). CR counts characters per token. Partial counts IDs decoding to a replacement character in isolation. Same IDs counts pairs encoded identically. The bold row marks the default, SuperBPE B Unicode + regional.
 
 ## Synthetic equivalent pairs (450)
 
@@ -11,9 +11,10 @@ S and V stand for standard and variant. Raw Δ compares pooled token counts. TO 
 | SuperBPE A · 70% Romanian · digits + hyphens | 5,530 | 5,711 | +3.27% | +7.04% | 4.341 → 3.996 | 1.254 → 1.342 | 0 → 50 | 45 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 5,554 | 5,731 | +3.19% | +6.95% | 4.322 → 3.983 | 1.259 → 1.347 | 0 → 50 | 45 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 5,660 | 5,807 | +2.60% | +6.33% | 4.241 → 3.930 | 1.283 → 1.365 | 0 → 50 | 45 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 5,740 | 5,873 | +2.32% | +6.04% | 4.182 → 3.886 | 1.302 → 1.380 | 0 → 0 | 45 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 5,740 | 5,893 | +2.67% | +6.41% | 4.182 → 3.873 | 1.302 → 1.385 | 0 → 35 | 45 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 5,740 | 5,893 | +2.67% | +6.41% | 4.182 → 3.873 | 1.302 → 1.385 | 0 → 35 | 45 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 5,740 | 5,893 | +2.67% | +6.41% | 4.182 → 3.873 | 1.302 → 1.385 | 0 → 35 | 45 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 5,740 | 5,893 | +2.67% | +6.41% | 4.182 → 3.873 | 1.302 → 1.385 | 0 → 35 | 45 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 5,782 | 5,884 | +1.76% | +5.47% | 4.152 → 3.879 | 1.311 → 1.383 | 0 → 35 | 45 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 5,771 | 5,899 | +2.22% | +5.94% | 4.159 → 3.869 | 1.309 → 1.386 | 0 → 45 | 45 |
 | SuperBPE A · 70% Romanian · standard | 5,823 | 6,020 | +3.38% | +7.15% | 4.122 → 3.791 | 1.320 → 1.415 | 0 → 50 | 45 |
@@ -42,7 +43,8 @@ S and V stand for standard and variant. Raw Δ compares pooled token counts. TO 
 | SuperBPE B · 70% Romanian · digits + hyphens | 304 | 316 | +3.95% | +10.31% | 4.592 → 3.984 | 1.169 → 1.290 | 0 → 0 | 0 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 309 | 322 | +4.21% | +10.59% | 4.518 → 3.910 | 1.188 → 1.314 | 0 → 0 | 0 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 309 | 322 | +4.21% | +10.59% | 4.518 → 3.910 | 1.188 → 1.314 | 0 → 0 | 0 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 309 | 322 | +4.21% | +10.59% | 4.518 → 3.910 | 1.188 → 1.314 | 0 → 0 | 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 309 | 322 | +4.21% | +10.59% | 4.518 → 3.910 | 1.188 → 1.314 | 0 → 0 | 0 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 309 | 322 | +4.21% | +10.59% | 4.518 → 3.910 | 1.188 → 1.314 | 0 → 0 | 0 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 312 | 323 | +3.53% | +9.86% | 4.474 → 3.898 | 1.200 → 1.318 | 0 → 0 | 0 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 312 | 324 | +3.85% | +10.20% | 4.474 → 3.886 | 1.200 → 1.322 | 0 → 0 | 0 |
 | SuperBPE A · 70% Romanian · standard | 312 | 325 | +4.17% | +10.54% | 4.474 → 3.874 | 1.200 → 1.327 | 0 → 0 | 0 |
@@ -69,8 +71,10 @@ S and V stand for standard and variant. Raw Δ compares pooled token counts. TO 
 | BPE 96k (released) · 70% Romanian · standard | 695 | 695 | +0.00% | +0.00% | 3.436 → 3.436 | 1.675 → 1.675 | 0 → 0 | 45 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 699 | 699 | +0.00% | +0.00% | 3.416 → 3.416 | 1.684 → 1.684 | 0 → 0 | 45 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 699 | 699 | +0.00% | +0.00% | 3.416 → 3.416 | 1.684 → 1.684 | 0 → 0 | 45 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 699 | 699 | +0.00% | +0.00% | 3.416 → 3.416 | 1.684 → 1.684 | 0 → 0 | 45 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 699 | 699 | +0.00% | +0.00% | 3.416 → 3.416 | 1.684 → 1.684 | 0 → 0 | 45 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 699 | 699 | +0.00% | +0.00% | 3.416 → 3.416 | 1.684 → 1.684 | 0 → 0 | 45 |
 | SuperBPE B · 65% Romanian · digits + hyphens · literal | 699 | 1,048 | +49.93% | +49.93% | 3.416 → 2.279 | 1.684 → 2.525 | 0 → 314 | 0 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens · literal | 699 | 1,048 | +49.93% | +49.93% | 3.416 → 2.279 | 1.684 → 2.525 | 0 → 314 | 0 |
 | SuperBPE B Unicode · 65% Romanian · digits + hyphens · literal | 699 | 1,048 | +49.93% | +49.93% | 3.416 → 2.279 | 1.684 → 2.525 | 0 → 314 | 0 |
+| SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens · literal | 699 | 1,048 | +49.93% | +49.93% | 3.416 → 2.279 | 1.684 → 2.525 | 0 → 314 | 0 |
 | BPE 96k (released) · 70% Romanian · standard · literal | 695 | 1,069 | +53.81% | +53.81% | 3.436 → 2.234 | 1.675 → 2.576 | 0 → 314 | 0 |

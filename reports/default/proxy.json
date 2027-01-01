@@ -1,0 +1,278 @@
+{
+  "inputs": {
+    "wiki": {
+      "n": 64,
+      "nbytes": 20699,
+      "sha256": "715a118b30bf665c6fe34cc1529f842e3ad8cc7f7cc1f043de8d06a05c07853b"
+    },
+    "wiki_plain": {
+      "n": 64,
+      "nbytes": 19908,
+      "sha256": "a11f8fd3c4671284c6ee9803c71072ee2e60e79e5c52577ea27fccf32014196a"
+    },
+    "books": {
+      "n": 64,
+      "nbytes": 23341,
+      "sha256": "9460ff7b280281c0c74002ea1562a86197e7e83c460f1a80eb73e49bb2229d9e"
+    },
+    "books_plain": {
+      "n": 64,
+      "nbytes": 21770,
+      "sha256": "f65a7c6f818816ebaa937449dd6049a9901cd592ed1efb817be695ce7951cfd3"
+    },
+    "legal": {
+      "n": 64,
+      "nbytes": 24573,
+      "sha256": "4be0033a346e6da8298a96b112555707eaee652cfcba022e842c2326ed213992"
+    },
+    "legal_plain": {
+      "n": 64,
+      "nbytes": 23897,
+      "sha256": "b3aaa844ae95e2f294f2a4402bbc059bcf2dcc3ccfe73189ff6c283534147124"
+    },
+    "web": {
+      "n": 64,
+      "nbytes": 24563,
+      "sha256": "cbe1d9071b14940fc4b68270e2e66b3b96390e41c9773ed7cb3678d17da0a95b"
+    },
+    "web_plain": {
+      "n": 64,
+      "nbytes": 23908,
+      "sha256": "ef48def0e1e00d6133cb0a0a6ee1b90943375b2bd756e726c9dc12d1906c8971"
+    },
+    "train": {
+      "n": 4096,
+      "nbytes": 1571728,
+      "sha256": "73b0220ecf93c02be5a2f3e7d2235ff0389df95cb71b86ad0633cac8f30915a6"
+    }
+  },
+  "pool": "public_web",
+  "models": {
+    "ro70-baseline-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7550608269688808,
+          "plain": 2.872411043065762,
+          "domains": {
+            "wiki": 3.088797257967807,
+            "books": 3.1492885481420703,
+            "legal": 2.5114867183503256,
+            "web": 2.342882629921842
+          },
+          "tokens": 329772,
+          "padded_positions": 443008,
+          "seconds": 13.814452699851245,
+          "sha256": "f45cbd579ca942f9a8d9172ff5d7d2eb06d0fd4b589d2857ec1bdb7dd935fd73",
+          "file": "proxy/ro70-baseline-BPE-42/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.757267232516733,
+          "plain": 2.8737407763973257,
+          "domains": {
+            "wiki": 3.10439235992437,
+            "books": 3.143815029076747,
+            "legal": 2.4967104583475286,
+            "web": 2.358093942606784
+          },
+          "tokens": 329772,
+          "padded_positions": 443008,
+          "seconds": 13.393571000080556,
+          "sha256": "12575306e32fcbba70e2bb288e142173c12ceacdc3dabb25ed4435d4774c5c7f",
+          "file": "proxy/ro70-baseline-BPE-73/summary.json",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.756164029742807,
+      "mean_plain": 2.873075909731544,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.0,
+        "paired_windows_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "quota-both-B-unicode-regional": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7913783348656582,
+          "plain": 2.91122824766189,
+          "domains": {
+            "wiki": 3.1541006583674833,
+            "books": 3.1918028459408556,
+            "legal": 2.525705227859148,
+            "web": 2.370993502854117
+          },
+          "tokens": 269095,
+          "padded_positions": 382208,
+          "seconds": 11.767348000314087,
+          "sha256": "fdd4783a9051230d932aa2bd74ba5a2240c5d65969a3ad0b39327c03b96d5505",
+          "file": "proxy/quota-both-B-unicode-regional-42/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.791816470879601,
+          "plain": 2.9122991383301624,
+          "domains": {
+            "wiki": 3.1484594133859893,
+            "books": 3.1949715474941556,
+            "legal": 2.526609737706285,
+            "web": 2.373493389174104
+          },
+          "tokens": 269095,
+          "padded_positions": 382208,
+          "seconds": 10.839687000028789,
+          "sha256": "d3d7606a49a9362c1368a899cda8263a3f2b17defadf7ebfb8f92a87b688312c",
+          "file": "proxy/quota-both-B-unicode-regional-73/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.79159740287263,
+      "mean_plain": 2.9117636929960264,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.035433373129822594,
+        "paired_windows_ci95": [
+          0.0215957919512946,
+          0.04974560497662956
+        ]
+      }
+    },
+    "quota-both-B-unicode-regional-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.774671828823231,
+          "plain": 2.894354980910324,
+          "domains": {
+            "wiki": 3.127935300852931,
+            "books": 3.17892136428346,
+            "legal": 2.509825851131014,
+            "web": 2.3577956815737457
+          },
+          "tokens": 269095,
+          "padded_positions": 382208,
+          "seconds": 12.064903100021183,
+          "sha256": "b2967575431be3d8bf23f098c9be9973782ac265aef93274d4b000c8c2129a05",
+          "file": "proxy/quota-both-B-unicode-regional-42-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "bpb": 2.771621086064633,
+          "plain": 2.891926016472901,
+          "domains": {
+            "wiki": 3.1162727347319223,
+            "books": 3.1856093430267096,
+            "legal": 2.502047616857308,
+            "web": 2.3574772305630867
+          },
+          "tokens": 269095,
+          "padded_positions": 382208,
+          "seconds": 12.045305199921131,
+          "sha256": "8f3cc1c281bd13b12be89dad21bcbdd206ee0bdf076267d00c3f117836559d13",
+          "file": "proxy/quota-both-B-unicode-regional-73-composed/summary.json",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          }
+        }
+      ],
+      "mean_bpb": 2.773146457443932,
+      "mean_plain": 2.8931404986916123,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.016982427701124972,
+        "paired_windows_ci95": [
+          0.0036904118123330366,
+          0.030820796518343838
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-B-unicode-regional",
+        "delta_bpb": -0.018450945428697626,
+        "paired_windows_ci95": [
+          -0.021181248386148415,
+          -0.01569699628139193
+        ]
+      }
+    }
+  },
+  "smoke": false,
+  "matches_historical_inputs": true
+}

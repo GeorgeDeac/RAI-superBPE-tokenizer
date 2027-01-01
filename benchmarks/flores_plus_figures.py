@@ -3,7 +3,7 @@
 from html import escape
 
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
-from .flores_plus import EURO, REUSE, UNICODE, B
+from .flores_plus import EURO, REGIONAL, REUSE, UNICODE, B
 from .parallel_figures import dot, line, whisker
 
 A65 = "rai-superbpe-ro65-dh-a"
@@ -19,6 +19,7 @@ LABELS = {
     B: "SuperBPE B · 96k",
     REUSE: "SuperBPE B Reuse",
     UNICODE: "SuperBPE B Unicode",
+    REGIONAL: "SuperBPE B Unicode + regional",
     ENT: "ROEN Ent SB 128k",
     EN: "ROEN EN SB 200k",
     "roen-sb80m-128k": "ROEN SB80M 128k",
@@ -55,36 +56,37 @@ def axis(chart, x, ticks, end, suffix=""):
 
 def translation(data):
     rows = data["models"]
-    names = [ENT, "roen-sb80m-128k", "roen-sb-128k", A65, UNICODE, B, REUSE, A70, "llmic", RAI, EURO, EN]
+    focus = data["focus"]
+    names = [ENT, "roen-sb80m-128k", "roen-sb-128k", A65, REGIONAL, UNICODE, B, REUSE, A70, "llmic", RAI, EURO, EN]
     bottom = 188 + 45 * len(names)
     chart = panel(
         bottom + 140,
         len(rows),
-        "How many tokens cover both translations?",
+        "Romanian and English token counts",
         "Selected tokenizers ranked by the combined total. The dots show mean tokens per sentence.",
     )
     chart.label(34, 171, "Rank", 15, MUTED, 600)
     chart.label(91, 171, "Tokenizer", 15, MUTED, 600)
-    for start, label, color in [(321, "Romanian", BLUE), (465, "English", GOLD)]:
+    for start, label, color in [(376, "Romanian", BLUE), (516, "English", GOLD)]:
         dot(chart, start, 165, color, color == GOLD)
         chart.label(start + 14, 171, label, 16, color, 650)
     for x0, label in [(765, "RO tokens"), (876, "EN tokens"), (999, "Combined")]:
         chart.label(x0, 171, label, 15, MUTED, 600, "end")
 
     def x(v):
-        return 301 + (v - 18) * 10
+        return 376 + (v - 20) * 8.5
 
     names.sort(key=lambda name: rows[name]["both_tokens"])
-    chart.box(20, 188 + 45 * names.index(UNICODE), 1000, 45, "#e1f4ef")
+    chart.box(20, 188 + 45 * names.index(focus), 1000, 45, "#e1f4ef")
     axis(chart, x, range(20, 51, 5), bottom)
     for i, name in enumerate(names):
         y = 211 + 45 * i
         row = rows[name]
         r, e = row["ro_mean"], row["en_mean"]
-        color = PINE if name == UNICODE else INK
+        color = PINE if name == focus else INK
         chart.items.append(f"<g><title>{escape(name)} · RO {r[0]:.3f} · EN {e[0]:.3f} tokens per sentence</title>")
         chart.label(68, y + 6, row["both_rank"], 17, color, 650, "end")
-        chart.label(91, y + 6, LABELS[name], 16, color, 700 if name == UNICODE else 500)
+        chart.label(91, y + 6, LABELS[name], 16, color, 700 if name == focus else 500)
         line(chart, x(r[0]), y - 5, x(e[0]), y + 5, "#a9bac5", 1.5)
         whisker(chart, x, y - 5, r, BLUE)
         whisker(chart, x, y + 5, e, GOLD, True)
@@ -97,7 +99,7 @@ def translation(data):
     chart.label(
         32,
         bottom + 111,
-        "Our replay uses a local EuroLLM control. B Unicode and B Reuse extend the 55 PR rows to 57.",
+        "Three local SuperBPE profiles extend the 55 PR rows. The highlighted row is the v1.4.0 default.",
         16,
         MUTED,
     )
@@ -141,7 +143,7 @@ def overhead(data):
     chart.label(
         32,
         bottom + 79,
-        "English is the baseline. Negative values mean fewer tokens in Romanian for that measure.",
+        "Negative values mean Romanian uses fewer tokens than English for that measure.",
         17,
         INK,
         600,

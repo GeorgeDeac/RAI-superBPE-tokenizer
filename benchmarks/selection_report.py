@@ -62,11 +62,11 @@ def figures(data, stats, timing, scratch):
     )
     cache = figure(
         "Delaying one or two tokens reduces discarded work",
-        "SuperBPE B Unicode on 500 appends per cut type. Final prefill counts include any deferred tokens.",
+        "SuperBPE B Unicode + regional on 500 appends per cut type. Final prefill counts include any deferred tokens.",
         [("Cache rollbacks ↓", 500, "{:.0f}"), ("IDs discarded ↓", 650, "{:.0f}"), ("Final prefill IDs ↓", 6000, "{:,.0f}")],
         {f"{label} · defer {delay}": [row["rollbacks"], row["discarded"], row["prefill"]]
          for key, label in (("word", "Between words"), ("inside", "Inside a word"))
-         for delay, row in sorted(models[ext[0]]["cache"][key].items())},
+         for delay, row in sorted(models["append"]["cache"][key].items())},
         {"Between words · defer 1", "Inside a word · defer 1"},
     )
     timing_keys = {"quota-both-B": "SuperBPE B", "quota-both-B-unicode": "SuperBPE B Unicode",
@@ -93,7 +93,7 @@ def figures(data, stats, timing, scratch):
         "Rai-150M architecture after 256 updates. Mean held-out bits per byte over two seeds. Lower is better.",
         [("Original text ↓", 3, "{:.5f}"), ("Without diacritics ↓", 3, "{:.5f}")],
         {LABELS[key]: [scratch[k]["mean_bpb"], scratch[k]["mean_plain"]]
-         for k, key in (("rai", RELEASE), ("unicode", "superBPE-unicode"), ("balanced", "balanced"))},
+         for k, key in (("rai", RELEASE), ("unicode", "superBPE-unicode"), ("regional", "append"), ("balanced", "balanced"))},
         {LABELS[RELEASE]},
     )
     return {"coverage.svg": coverage, "prefill.svg": cache, "cpu.svg": cpu,
@@ -106,7 +106,7 @@ def markdown(data, stats, arms, controls):
     lines = [
         "# SuperBPE merge selection at production vocabulary sizes",
         "",
-        "**SuperBPE B Unicode remains the default.** The balanced refit reduced the public token total at the same "
+        "**SuperBPE B Unicode + regional became the default in v1.4.0.** It preserved all 96,512 existing ID meanings and shortened 807 documents without lengthening any. The balanced refit reduced the public token total at the same "
         "vocabulary size. The Unicode-only extension gave the lowest G2 fallback. The balanced refit with both "
         "extensions saved the most tokens overall, but lengthened some documents and changed existing IDs.",
         "",
@@ -175,7 +175,7 @@ def markdown(data, stats, arms, controls):
         "", "![Isolated and space-prefixed forms](forms.svg)",
         "", "## Deferred prefill", "",
         "![How delaying one or two tokens affects unfinished prompts](prefill.svg)", "",
-        "Each row uses SuperBPE B Unicode. The total includes initial prefill and the final update. "
+        "Each row uses SuperBPE B Unicode + regional. The total includes initial prefill and the final update. "
         "Delaying work leaves the tokenizer output unchanged. It can reduce the work discarded and increase "
         "the work left when the final chunk arrives. These are token counts.",
         "",
@@ -183,19 +183,20 @@ def markdown(data, stats, arms, controls):
         "|---:|---:|---:|---:|---:|",
     ])
     for delay in ("0", "1", "2"):
-        counts = rows[arms[0]]["cache"].values()
+        counts = rows["append"]["cache"].values()
         nums = [sum(v[delay][m] for v in counts) for m in ("rollbacks", "discarded", "prefill", "total")]
         lines.append(f'| {delay} | ' + " | ".join(f"{n:,}" for n in nums) + " |")
     if "extended" in rows[arms[0]]:
         lines.extend(additional(rows, arms))
     lines.extend(["", "## CPU encoding", "", "[![Selected results from the 58-tokenizer replay](cpu.svg)](cpu.md)", "",
-                  "The [timing study](../../docs/encoding-optimization.md) used the released tokenizer and a new "
+                  "The [current 59-tokenizer ranking](../leaderboards/throughput.md) includes the regional default. "
+                  "The [earlier timing study](../../docs/encoding-optimization.md) used SuperBPE B Unicode and a new "
                   "optional encoder. It includes a [58-tokenizer table](cpu.md) and a separate comparison against "
                   "the experimental Rust implementation.",
                   "", "## Interpretation", "",
                   "These exploratory intervals describe the sampled items. They do not adjust for choosing "
                   "among multiple recipes. Some candidate changes improve one set and regress on another. "
-                  "The [Rai-150M screen](../../docs/scratch.md) covers the balanced refit and both RAI controls. "
+                  "The [Rai-150M screen](../../docs/scratch.md) covers both Unicode tokenizers, the balanced refit and released RAI BPE 96k. "
                   "Other refits and extensions have no equivalent downstream result.", ""])
     return "\n".join(lines)
 
@@ -209,7 +210,7 @@ def speed(timing):
         "# CPU speed with the optimized native encoder", "",
         "Five measured runs after warm-up on 90 Romanian documents, 309,695 bytes, six workers. "
         "Other CPU jobs ran concurrently. The test checks the token totals and failed round trips against "
-        "the [previous leaderboard](../leaderboards/throughput.md). See the [method](../../docs/encoding-optimization.md) "
+        "the [original measurements](../throughput-58.json). For the new default, see the [59-tokenizer leaderboard](../leaderboards/throughput.md). See the [method](../../docs/encoding-optimization.md) "
         "and [all measured times](../encoding-optimization-58.json).",
         "", "![Selected encoding and decoding speeds](cpu.svg)", "",
         "| Encode rank | Tokenizer | Backend | Tokens | Encode MB/s ↑ | Decode MB/s ↑ | Decode rank | Failures |",
@@ -246,7 +247,7 @@ def additional(models, arms):
     passed = sum(models[k]["public"] <= base["public"] and models[k]["fallback"] <= base["fallback"]
                  for k in arms[1:])
     lines.extend(["", f"**{passed} of {len(arms) - 1} candidates** met both "
-                  "[default limits](../../docs/experiments.md#resume-check-regressions-and-promote). "
+                  "[v1.3.0 limits](../../docs/experiments.md#resume-check-regressions-and-promote). "
                   "Neither public token count nor G2 fallback could increase relative to SuperBPE B Unicode. "
                   "These limits do not test model quality or ID compatibility.",
                   "", "Each [small decoder](../../docs/benchmarks.md#equal-byte-language-model-proxy) "
@@ -255,5 +256,5 @@ def additional(models, arms):
                   "The [machine-readable results](counts.json) also include integration, CPU timing, "
                   "FLORES+, all-subset totals and GPU projections from one shared set of nine CUDA trials. "
                   "Individual CPU runs used two OpenMP workers under concurrent load. Use the matched "
-                  "[six-worker comparison](cpu.md) for rankings."])
+                  "[six-worker comparison](../leaderboards/throughput.md) for rankings."])
     return lines

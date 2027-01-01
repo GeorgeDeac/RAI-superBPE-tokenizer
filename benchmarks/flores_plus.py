@@ -4,9 +4,11 @@ import argparse
 import csv
 import hashlib
 import json
+from itertools import chain
 from pathlib import Path
 
 from rai_superbpe import EXTERNAL
+from rai_superbpe.names import REGIONAL as REGIONAL_ID
 
 from .common import ROOT, read, sha
 from .parallel import read_counts, save
@@ -20,11 +22,18 @@ REGISTRY = "bfd484d685b7c9c672a7e67483fbf55d3b72263dfa93d944da88a9504fc3ba1e"
 EURO = "eurollm-9b"
 B = "rai-superbpe-ro65-dh-b"
 REUSE, UNICODE = B + "-reuse", B + "-unicode"
+REGIONAL = UNICODE + "-regional"
 PROFILES = {
     REUSE: ("quota-both-B-reuse", "4a3394f3f6f306adc4193bdcd5c2f1ca2eda5915eb6ff97129a69889f5f0dc1a"),
     UNICODE: ("quota-both-B-unicode", "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c"),
+    REGIONAL: (REGIONAL_ID, "e1d47c11deee5c1463b19206bf8ffa22595da3f46c5e79a717ea08b1dcf8275d"),
 }
 LANGS = ("ro", "en")
+
+
+def archive_path(part):
+    # Keep both original evidence files intact. The v1.4 replay is a separate local addition.
+    return (REPORT if part == "regional" else DATA) / f"{part}-counts.json.gz"
 
 
 def reference():
@@ -70,8 +79,6 @@ def adapters(rows, control_path):
     from bakeoff.adapters import load_adapter
     from bakeoff.registry import load_registry
 
-    from .g2_controls import ProfileAdapter
-
     registry = load_registry()
     specs = [{k: v for k, v in registry.get(n).items() if k not in ("notes", "homepage")} for n in rows]
     if hashlib.sha256(json.dumps(specs, sort_keys=True).encode()).hexdigest() != REGISTRY:
@@ -84,8 +91,13 @@ def adapters(rows, control_path):
         if spec["status"] != "ready":
             raise ValueError(f"Missing ready adapter for {name}")
         yield name, load_adapter(spec), "local-control" if name == EURO else "registry"
+
+
+def local_profiles():
+    from .g2_controls import ProfileAdapter
+
     for name, (key, digest) in PROFILES.items():
-        # ProfileAdapter checks the manifest, then load() checks the shared B files.
+        # ProfileAdapter checks the manifest, then load() checks its stage and merge files.
         yield name, ProfileAdapter(key, digest), "local-profile"
 
 
@@ -96,8 +108,9 @@ def measure(folder, control_path):
     manifest, rows = reference()
     pairs, inputs = aligned(folder, manifest)
     bs = Bootstrap(["flores"] * len(pairs))
-    frozen, extra = {}, {}
-    for name, tok, source in adapters(rows, control_path):
+    frozen, extra, regional = {}, {}, {}
+    original = adapters(rows, control_path) if control_path else ()
+    for name, tok, source in chain(original, local_profiles()):
         counts = measure_flores(tok, pairs)
         if counts["ids"] != inputs["ids"]:
             raise ValueError(f"Pair order changed for {name}")
@@ -109,7 +122,7 @@ def measure(folder, control_path):
                 float(expected[k]) for k in ("ro_en", "ci95_low", "ci95_high")
             ]:
                 raise ValueError(f"{name} differs from PR #5: {totals}, {ratio}")
-        target = frozen if name in rows else extra
+        target = frozen if name in rows else regional if name == REGIONAL else extra
         target[name] = {
             "source": source,
             "vocab_size": tok.vocab_size,
@@ -119,22 +132,27 @@ def measure(folder, control_path):
         }
         print(f"{name}  {source}  RO {totals[0]:,}  EN {totals[1]:,}  RO/EN {ratio}", flush=True)
         del tok
-    return {
-        "frozen": {"inputs": inputs, "models": frozen},
+    results = {
         "additions": {"pairs_sha256": inputs["pairs_sha256"], "models": extra},
+        "regional": {"pairs_sha256": inputs["pairs_sha256"], "models": regional},
     }
+    if control_path:
+        results["frozen"] = {"inputs": inputs, "models": frozen}
+    return results
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, default=ROOT / "out/parallel-inputs")
-    parser.add_argument("--controls", type=Path, required=True, help="Local G2 registry with local-eurollm-9b")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--controls", type=Path, help="Local G2 registry with local-eurollm-9b")
+    group.add_argument("--profiles-only", action="store_true", help="Re-encode only the three local SuperBPE profiles")
     parser.add_argument("--check", action="store_true", help="Compare every count with the archived replay")
     args = parser.parse_args()
     for part, data in measure(args.inputs, args.controls).items():
         file = part + "-counts.json.gz"
         save(OUT / file, data)
-        if args.check and data != read_counts(DATA / file):
+        if args.check and data != read_counts(archive_path(part)):
             raise ValueError(f"Replay differs from {file}")
 
 

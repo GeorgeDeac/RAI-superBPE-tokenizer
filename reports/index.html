@@ -54,7 +54,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <header><div>
 <div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
 <h1>How much Romanian fits?</h1>
-<p>Explore 58 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
+<p>Explore 59 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
 <nav><a href="parallel/index.html">RO / EN calculator</a><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="figures/training-mix.svg">Training mix</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
 </div></header>
 <main>
@@ -62,7 +62,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <h2>Compare two tokenizers</h2>
 <div class="key">
 <p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
-<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. <strong>B Reuse</strong> keeps B’s 96,000 IDs and can change token boundaries without changing the count. <strong>B Unicode</strong> appends 512 IDs for a total of 96,512. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
+<p>SuperBPE uses a BPE prefix plus learned entries. SuperBPE A uses 64k + 32k, SuperBPE B uses 80k + 16k and SuperBPE C uses 88k + 8k. <strong>SuperBPE B Reuse</strong> keeps SuperBPE B’s 96,000 IDs and can change token boundaries without changing the count. <strong>SuperBPE B Unicode</strong> adds 512 IDs. The default <strong>SuperBPE B Unicode + regional</strong> adds another 1,792 for 98,304 IDs. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
 </div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>
@@ -120,18 +120,58 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.4,
     "syntax": 211468,
     "p99": 24,
-    "encode": 5.333031404605733,
-    "decode": 38.31720776007126,
+    "encode": 14.253398871491822,
+    "decode": 36.376930757032945,
     "vs_release": 15.730310392095658,
     "default_vs_row": {
-      "savings_pct": -0.22019740818435274,
+      "savings_pct": -0.06048494430419549,
       "ci95": [
-        -0.43353611120235,
-        0.0010905201558738895
+        -0.2902220883397444,
+        0.18414835808169047
       ],
-      "shorter": 1188,
-      "same": 536,
-      "longer": 1402
+      "shorter": 1353,
+      "same": 515,
+      "longer": 1258
+    }
+  },
+  "quota-both-B-unicode-regional": {
+    "label": "SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens",
+    "kind": "SuperBPE",
+    "group": "SuperBPE",
+    "vocab": 98304,
+    "active": 62586,
+    "tokens": 2236619,
+    "failures": 0,
+    "wiki": 1085688,
+    "books": 426662,
+    "legal": 724269,
+    "collapsed": 2196903,
+    "fertility": 1.396881993016274,
+    "cr": 4.966020140220574,
+    "bpt": 5.217882437733024,
+    "window": 183.26530177915862,
+    "triples": 1000,
+    "g2": 1.1207,
+    "stripped": 1.52,
+    "rai108": 3340,
+    "plain108": 3398,
+    "cedilla": 100.0,
+    "clitics": 1.5,
+    "inflections": 1.35,
+    "syntax": 212885,
+    "p99": 24,
+    "encode": 13.121112749334825,
+    "decode": 33.716005835347396,
+    "vs_release": 15.679339917270996,
+    "default_vs_row": {
+      "savings_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "shorter": 0,
+      "same": 3126,
+      "longer": 0
     }
   },
   "ro70-both-A": {
@@ -160,18 +200,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.38,
     "syntax": 209878,
     "p99": 23,
-    "encode": 4.874461313749131,
-    "decode": 35.88627909941019,
+    "encode": 15.61167290068255,
+    "decode": 40.11281506618656,
     "vs_release": 15.575777865241902,
     "default_vs_row": {
-      "savings_pct": -0.03675147340809204,
+      "savings_pct": 0.1226686481798911,
       "ci95": [
-        -0.633214060999624,
-        0.7147339722471311
+        -0.47580670943328573,
+        0.8593698709933171
       ],
-      "shorter": 1116,
-      "same": 398,
-      "longer": 1612
+      "shorter": 1238,
+      "same": 401,
+      "longer": 1487
     }
   },
   "quota-both-B-unicode": {
@@ -200,17 +240,17 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 212913,
     "p99": 24,
-    "encode": 4.725325529376223,
-    "decode": 38.32289758946691,
+    "encode": 11.552593686817819,
+    "decode": 27.73354945015582,
     "vs_release": 15.544750719694056,
     "default_vs_row": {
-      "savings_pct": 0.0,
+      "savings_pct": 0.1593615538688975,
       "ci95": [
-        0.0,
-        0.0
+        0.13195232270947405,
+        0.19276567430746433
       ],
-      "shorter": 0,
-      "same": 3126,
+      "shorter": 807,
+      "same": 2319,
       "longer": 0
     }
   },
@@ -240,17 +280,17 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 212926,
     "p99": 24,
-    "encode": 5.39976705827379,
-    "decode": 34.906617373564316,
+    "encode": 14.93528101158383,
+    "decode": 38.626895829175815,
     "vs_release": 15.479831224392237,
     "default_vs_row": {
-      "savings_pct": 0.07680947191927023,
+      "savings_pct": 0.23604862102019064,
       "ci95": [
-        0.04009414943242584,
-        0.13973110619418833
+        0.17608909483516927,
+        0.31967156996816654
       ],
-      "shorter": 199,
-      "same": 2927,
+      "shorter": 871,
+      "same": 2255,
       "longer": 0
     }
   },
@@ -280,17 +320,17 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 212926,
     "p99": 24,
-    "encode": 4.932532945137626,
-    "decode": 39.172147735896786,
+    "encode": 12.583038424189727,
+    "decode": 35.78592805722143,
     "vs_release": 15.479831224392237,
     "default_vs_row": {
-      "savings_pct": 0.07680947191927023,
+      "savings_pct": 0.23604862102019064,
       "ci95": [
-        0.04009414943242584,
-        0.13973110619418833
+        0.17608909483516927,
+        0.31967156996816654
       ],
-      "shorter": 199,
-      "same": 2927,
+      "shorter": 871,
+      "same": 2255,
       "longer": 0
     }
   },
@@ -320,18 +360,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 211537,
     "p99": 24,
-    "encode": 5.09166626934478,
-    "decode": 37.52241446156829,
+    "encode": 13.250911362508344,
+    "decode": 34.17738980731454,
     "vs_release": 15.460641896222304,
     "default_vs_row": {
-      "savings_pct": 0.09949072876623832,
+      "savings_pct": 0.25869373266381723,
       "ci95": [
-        -0.27175655156990663,
-        0.675240841907569
+        -0.11796142285208533,
+        0.8158551202970753
       ],
-      "shorter": 879,
-      "same": 610,
-      "longer": 1637
+      "shorter": 1087,
+      "same": 565,
+      "longer": 1474
     }
   },
   "quota-both-C": {
@@ -360,18 +400,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 216972,
     "p99": 24,
-    "encode": 5.354719127738999,
-    "decode": 41.17737003058104,
+    "encode": 12.580635988430664,
+    "decode": 33.16147339115537,
     "vs_release": 14.450016512624241,
     "default_vs_row": {
-      "savings_pct": 1.27964280347449,
+      "savings_pct": 1.4369650986877924,
       "ci95": [
-        1.0772075553221103,
-        1.4899519559042065
+        1.2406429558488064,
+        1.643257240311621
       ],
-      "shorter": 1965,
-      "same": 576,
-      "longer": 585
+      "shorter": 2099,
+      "same": 511,
+      "longer": 516
     }
   },
   "ro70-both-C": {
@@ -400,18 +440,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 215661,
     "p99": 24,
-    "encode": 5.577868992707408,
-    "decode": 37.856322120086055,
+    "encode": 12.15267013816675,
+    "decode": 30.9116951301067,
     "vs_release": 14.372052798173506,
     "default_vs_row": {
-      "savings_pct": 1.3695270759632727,
+      "savings_pct": 1.5267061302032592,
       "ci95": [
-        0.9304839706024509,
-        1.9581349439219282
+        1.091955810249777,
+        2.102660242064864
       ],
-      "shorter": 1705,
-      "same": 572,
-      "longer": 849
+      "shorter": 1848,
+      "same": 513,
+      "longer": 765
     }
   },
   "quota-baseline-A": {
@@ -440,18 +480,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.4,
     "syntax": 215435,
     "p99": 24,
-    "encode": 4.642024716894874,
-    "decode": 38.18586471357057,
+    "encode": 12.658437391428746,
+    "decode": 31.41719502916561,
     "vs_release": 12.049352388449307,
     "default_vs_row": {
-      "savings_pct": 3.974272420008529,
+      "savings_pct": 4.127300511593912,
       "ci95": [
-        3.370027400561226,
-        4.64950402776271
+        3.5104461524408452,
+        4.802036277640197
       ],
-      "shorter": 2441,
-      "same": 308,
-      "longer": 377
+      "shorter": 2485,
+      "same": 299,
+      "longer": 342
     }
   },
   "ro70-baseline-A": {
@@ -480,18 +520,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.38,
     "syntax": 213858,
     "p99": 24,
-    "encode": 4.765044289316866,
-    "decode": 35.20221424024734,
+    "encode": 3.498698558020362,
+    "decode": 21.400782243352314,
     "vs_release": 11.923094903103316,
     "default_vs_row": {
-      "savings_pct": 4.111924473965589,
+      "savings_pct": 4.264733201098858,
       "ci95": [
-        3.1505001667501933,
-        5.305635018856513
+        3.3192277139397945,
+        5.4388155534286415
       ],
-      "shorter": 2364,
-      "same": 270,
-      "longer": 492
+      "shorter": 2393,
+      "same": 267,
+      "longer": 466
     }
   },
   "ro70-baseline-B": {
@@ -520,18 +560,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 215735,
     "p99": 24,
-    "encode": 4.850322002681268,
-    "decode": 38.784596117720724,
+    "encode": 4.220036845863289,
+    "decode": 26.221339790700036,
     "vs_release": 11.71080589146305,
     "default_vs_row": {
-      "savings_pct": 4.342484793232804,
+      "savings_pct": 4.494926095858675,
       "ci95": [
-        3.536220540224633,
-        5.36355951942811
+        3.6900901171453695,
+        5.521494857499931
       ],
-      "shorter": 2373,
-      "same": 344,
-      "longer": 409
+      "shorter": 2426,
+      "same": 313,
+      "longer": 387
     }
   },
   "quota-baseline-B": {
@@ -560,18 +600,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 216973,
     "p99": 24,
-    "encode": 4.705237985268736,
-    "decode": 35.88586326767091,
+    "encode": 10.820022080608195,
+    "decode": 17.893997873717296,
     "vs_release": 11.68682865626447,
     "default_vs_row": {
-      "savings_pct": 4.3684560351860195,
+      "savings_pct": 4.520855949637159,
       "ci95": [
-        3.8447611455354753,
-        4.966999408851619
+        3.992353498093961,
+        5.113233185633572
       ],
-      "shorter": 2526,
-      "same": 496,
-      "longer": 104
+      "shorter": 2599,
+      "same": 432,
+      "longer": 95
     }
   },
   "quota-baseline-C": {
@@ -600,18 +640,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 221179,
     "p99": 25,
-    "encode": 5.364987908227256,
-    "decode": 40.96007089103149,
+    "encode": 15.448060855468263,
+    "decode": 39.53822387907262,
     "vs_release": 10.60966267498481,
     "default_vs_row": {
-      "savings_pct": 5.520829423392504,
+      "savings_pct": 5.671392897705829,
       "ci95": [
-        5.017755332849265,
-        6.019454893163623
+        5.1704768744305625,
+        6.162536323667567
       ],
-      "shorter": 2704,
-      "same": 276,
-      "longer": 146
+      "shorter": 2750,
+      "same": 246,
+      "longer": 130
     }
   },
   "ro70-baseline-C": {
@@ -640,18 +680,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 220013,
     "p99": 25,
-    "encode": 5.005155538891187,
-    "decode": 38.23206261419189,
+    "encode": 4.849896642445502,
+    "decode": 34.84377988546483,
     "vs_release": 10.532151361198194,
     "default_vs_row": {
-      "savings_pct": 5.602682343165133,
+      "savings_pct": 5.753115375393625,
       "ci95": [
-        4.805943213428168,
-        6.606243194480548
+        4.950492491559444,
+        6.741034119205809
       ],
-      "shorter": 2685,
-      "same": 222,
-      "longer": 219
+      "shorter": 2725,
+      "same": 193,
+      "longer": 208
     }
   },
   "quota-both": {
@@ -680,18 +720,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 250429,
     "p99": 28,
-    "encode": 5.588175323937156,
-    "decode": 17.66657159155733,
+    "encode": 5.905825637074767,
+    "decode": 17.245901456764823,
     "vs_release": 4.568379606381267,
     "default_vs_row": {
-      "savings_pct": 11.501817812628023,
+      "savings_pct": 11.642849890907536,
       "ci95": [
-        10.61041790036746,
-        12.393154037065818
+        10.774420513249508,
+        12.522745008889046
       ],
-      "shorter": 2982,
-      "same": 52,
-      "longer": 92
+      "shorter": 2997,
+      "same": 44,
+      "longer": 85
     }
   },
   "ro70-both": {
@@ -720,18 +760,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 249911,
     "p99": 28,
-    "encode": 6.164654877262268,
-    "decode": 16.91897118757034,
+    "encode": 5.302243003134828,
+    "decode": 16.034824659959924,
     "vs_release": 4.286910993185334,
     "default_vs_row": {
-      "savings_pct": 11.762069162460287,
+      "savings_pct": 11.902686500144755,
       "ci95": [
-        10.656714327135193,
-        12.803249017161464
+        10.821161775570827,
+        12.923135780365058
       ],
-      "shorter": 2970,
-      "same": 53,
-      "longer": 103
+      "shorter": 2983,
+      "same": 50,
+      "longer": 93
     }
   },
   "quota-digits": {
@@ -760,18 +800,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 252927,
     "p99": 28,
-    "encode": 5.9833344925385825,
-    "decode": 17.31551992127657,
+    "encode": 4.747112905549782,
+    "decode": 15.940160382117085,
     "vs_release": 3.9691749267487975,
     "default_vs_row": {
-      "savings_pct": 12.054020970990875,
+      "savings_pct": 12.194173049736712,
       "ci95": [
-        11.137019049057614,
-        12.946095705708505
+        11.298039625551592,
+        13.07466593808517
       ],
-      "shorter": 2991,
-      "same": 45,
-      "longer": 90
+      "shorter": 3008,
+      "same": 39,
+      "longer": 79
     }
   },
   "ro70-digits": {
@@ -800,18 +840,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 252474,
     "p99": 28,
-    "encode": 5.5564127636288605,
-    "decode": 17.168365791326426,
+    "encode": 5.4591526454490165,
+    "decode": 16.60206926128444,
     "vs_release": 3.6850673096788134,
     "default_vs_row": {
-      "savings_pct": 12.313442037225286,
+      "savings_pct": 12.453180698528909,
       "ci95": [
-        11.205253050669388,
-        13.310725979837754
+        11.368338725504376,
+        13.43107253828026
       ],
-      "shorter": 2980,
-      "same": 50,
-      "longer": 96
+      "shorter": 2997,
+      "same": 44,
+      "longer": 85
     }
   },
   "bpe-128k-ro70": {
@@ -840,18 +880,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 250869,
     "p99": 28,
-    "encode": 5.5757098927689235,
-    "decode": 17.264937729264457,
+    "encode": 4.869073729060051,
+    "decode": 15.657689176959519,
     "vs_release": 2.163568476118527,
     "default_vs_row": {
-      "savings_pct": 13.677095571815945,
+      "savings_pct": 13.814661093657454,
       "ci95": [
-        12.495541709895074,
-        14.843346578475598
+        12.636777962394746,
+        14.976601143687308
       ],
-      "shorter": 2897,
-      "same": 73,
-      "longer": 156
+      "shorter": 2918,
+      "same": 65,
+      "longer": 143
     }
   },
   "bpe-128k-ro48": {
@@ -880,18 +920,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 253798,
     "p99": 29,
-    "encode": 5.5725997128184455,
-    "decode": 16.600823354095866,
+    "encode": 5.383266236971833,
+    "decode": 14.463010615096508,
     "vs_release": 1.664608243644905,
     "default_vs_row": {
-      "savings_pct": 14.115103655090822,
+      "savings_pct": 14.251971160444754,
       "ci95": [
-        13.132805126176923,
-        14.974170874088827
+        13.273913950260587,
+        15.094302951606863
       ],
-      "shorter": 2918,
-      "same": 65,
-      "longer": 143
+      "shorter": 2938,
+      "same": 61,
+      "longer": 127
     }
   },
   "early-bpe-128k-ro70": {
@@ -920,18 +960,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.25,
     "syntax": 252139,
     "p99": 28,
-    "encode": 5.178473788674059,
-    "decode": 15.96184968714888,
+    "encode": 5.595020225141323,
+    "decode": 16.10645933014354,
     "vs_release": 1.2003320620874725,
     "default_vs_row": {
-      "savings_pct": 14.518691162627062,
+      "savings_pct": 14.654915504657762,
       "ci95": [
-        13.071283777470532,
-        16.16530447864772
+        13.228426391569663,
+        16.295718307571004
       ],
-      "shorter": 2922,
-      "same": 65,
-      "longer": 139
+      "shorter": 2942,
+      "same": 60,
+      "longer": 124
     }
   },
   "quota-hyphen": {
@@ -960,18 +1000,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 254418,
     "p99": 29,
-    "encode": 5.461010541313556,
-    "decode": 16.100848986467167,
+    "encode": 5.209326813579792,
+    "decode": 16.462280198167168,
     "vs_release": 0.852473651431318,
     "default_vs_row": {
-      "savings_pct": 14.818601743637794,
+      "savings_pct": 14.95434814350638,
       "ci95": [
-        13.857366669012022,
-        15.681403450480056
+        14.006753235591436,
+        15.800342656752862
       ],
-      "shorter": 3067,
-      "same": 31,
-      "longer": 28
+      "shorter": 3078,
+      "same": 23,
+      "longer": 25
     }
   },
   "ro70-hyphen": {
@@ -1000,18 +1040,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 253960,
     "p99": 29,
-    "encode": 6.1814628966519365,
-    "decode": 17.46659748346089,
+    "encode": 5.591212068691595,
+    "decode": 16.377919859540015,
     "vs_release": 0.5883847637488282,
     "default_vs_row": {
-      "savings_pct": 15.044887783385775,
+      "savings_pct": 15.180273570305236,
       "ci95": [
-        13.935751309439787,
-        16.185168240507707
+        14.075916880838427,
+        16.306684574151507
       ],
-      "shorter": 3040,
-      "same": 46,
-      "longer": 40
+      "shorter": 3048,
+      "same": 43,
+      "longer": 35
     }
   },
   "early-bpe-128k-ro48": {
@@ -1040,18 +1080,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 255635,
     "p99": 29,
-    "encode": 5.52027222137059,
-    "decode": 16.010122158635628,
+    "encode": 5.229973959476758,
+    "decode": 16.208712127159583,
     "vs_release": 0.3045033470109093,
     "default_vs_row": {
-      "savings_pct": 15.286796178698015,
+      "savings_pct": 15.421796456639768,
       "ci95": [
-        13.799762568787765,
-        16.976489661805406
+        13.959387964605796,
+        17.092774542256556
       ],
-      "shorter": 2962,
-      "same": 52,
-      "longer": 112
+      "shorter": 2988,
+      "same": 43,
+      "longer": 95
     }
   },
   "quota-baseline": {
@@ -1080,18 +1120,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 256905,
     "p99": 29,
-    "encode": 5.654939067367352,
-    "decode": 18.065812653856476,
+    "encode": 5.250456052786839,
+    "decode": 16.457468686729126,
     "vs_release": 0.2620153846385809,
     "default_vs_row": {
-      "savings_pct": 15.322883647582408,
+      "savings_pct": 15.457826415972987,
       "ci95": [
-        14.390234005705704,
-        16.1432814359265
+        14.538847011968317,
+        16.25651649942189
       ],
-      "shorter": 3066,
-      "same": 31,
-      "longer": 29
+      "shorter": 3078,
+      "same": 22,
+      "longer": 26
     }
   },
   "ro70-baseline": {
@@ -1120,18 +1160,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 256491,
     "p99": 29,
-    "encode": 6.112759233928829,
-    "decode": 16.846540066255788,
+    "encode": 5.340351603252201,
+    "decode": 16.03997368925351,
     "vs_release": 0.0,
     "default_vs_row": {
-      "savings_pct": 15.544750719694056,
+      "savings_pct": 15.679339917270996,
       "ci95": [
-        14.465488672469387,
-        16.622914536043993
+        14.613034991064104,
+        16.748998837399714
       ],
-      "shorter": 3049,
-      "same": 37,
-      "longer": 40
+      "shorter": 3056,
+      "same": 36,
+      "longer": 34
     }
   },
   "bpe-96k-ro48": {
@@ -1160,18 +1200,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 260343,
     "p99": 29,
-    "encode": 5.397912959209107,
-    "decode": 17.01050746727745,
+    "encode": 5.767067779503395,
+    "decode": 16.56176133993604,
     "vs_release": -0.6904011135088428,
     "default_vs_row": {
-      "savings_pct": 16.123832712614693,
+      "savings_pct": 16.257499076129545,
       "ci95": [
-        15.18619919658354,
-        16.930173140180656
+        15.337472629598436,
+        17.045492111030924
       ],
-      "shorter": 3049,
-      "same": 45,
-      "longer": 32
+      "shorter": 3064,
+      "same": 35,
+      "longer": 27
     }
   },
   "early-bpe-96k-ro70": {
@@ -1200,18 +1240,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 257510,
     "p99": 29,
-    "encode": 5.4205785777796445,
-    "decode": 17.05378333581132,
+    "encode": 4.772460746377448,
+    "decode": 14.924916386348084,
     "vs_release": -0.8603152629428124,
     "default_vs_row": {
-      "savings_pct": 16.265134547585802,
+      "savings_pct": 16.39857573030079,
       "ci95": [
-        14.961612851347356,
-        17.77122851685158
+        15.107430392824634,
+        17.881421883569953
       ],
-      "shorter": 3057,
-      "same": 32,
-      "longer": 37
+      "shorter": 3071,
+      "same": 25,
+      "longer": 30
     }
   },
   "early-bpe-96k-ro48": {
@@ -1240,18 +1280,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 261712,
     "p99": 30,
-    "encode": 5.23848428260193,
-    "decode": 17.33985431375733,
+    "encode": 5.316725379919381,
+    "decode": 16.069686591946866,
     "vs_release": -1.9887533194898666,
     "default_vs_row": {
-      "savings_pct": 17.191605415803537,
+      "savings_pct": 17.323570160146794,
       "ci95": [
-        15.853425653031511,
-        18.726885854429852
+        16.01767481950356,
+        18.84663002729753
       ],
-      "shorter": 3068,
-      "same": 25,
-      "longer": 33
+      "shorter": 3075,
+      "same": 22,
+      "longer": 29
     }
   },
   "bpe-64k-ro70": {
@@ -1280,17 +1320,17 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.4,
     "syntax": 266183,
     "p99": 30,
-    "encode": 5.1677932982801,
-    "decode": 16.67294761153612,
+    "encode": 5.442526554053579,
+    "decode": 17.04477283359476,
     "vs_release": -3.750062205091309,
     "default_vs_row": {
-      "savings_pct": 18.59739889759654,
+      "savings_pct": 18.727123347603026,
       "ci95": [
-        17.566494344767925,
-        19.6666966225553
+        17.71867988937878,
+        19.776864120874592
       ],
-      "shorter": 3120,
-      "same": 6,
+      "shorter": 3125,
+      "same": 1,
       "longer": 0
     }
   },
@@ -1320,17 +1360,17 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.38,
     "syntax": 266995,
     "p99": 30,
-    "encode": 5.6072473529454365,
-    "decode": 15.679965571363475,
+    "encode": 4.908205409414651,
+    "decode": 16.63801393597189,
     "vs_release": -4.461763849869338,
     "default_vs_row": {
-      "savings_pct": 19.151997661380115,
+      "savings_pct": 19.280838294178892,
       "ci95": [
-        17.999136131076714,
-        20.465317402441748
+        18.138904174348454,
+        20.577971689464295
       ],
-      "shorter": 3116,
-      "same": 7,
+      "shorter": 3117,
+      "same": 6,
       "longer": 3
     }
   },
@@ -1360,14 +1400,14 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 271527,
     "p99": 31,
-    "encode": 5.596688557415326,
-    "decode": 16.63631577816455,
+    "encode": 5.0851701761530075,
+    "decode": 15.179788057916458,
     "vs_release": -4.728529441481211,
     "default_vs_row": {
-      "savings_pct": 19.35793452776715,
+      "savings_pct": 19.48644697637567,
       "ci95": [
-        18.492946951793815,
-        20.110322556048754
+        18.64026070636013,
+        20.22019301420181
       ],
       "shorter": 3123,
       "same": 2,
@@ -1400,18 +1440,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.56,
     "syntax": 272776,
     "p99": 31,
-    "encode": 5.594797855985374,
-    "decode": 16.6952382492628,
+    "encode": 5.114580340008654,
+    "decode": 14.987973614545878,
     "vs_release": -5.898550659072366,
     "default_vs_row": {
-      "savings_pct": 20.248909211043454,
+      "savings_pct": 20.376001788552124,
       "ci95": [
-        19.028005162484327,
-        21.667956573864707
+        19.18426291674392,
+        21.77146866474546
       ],
       "shorter": 3121,
-      "same": 2,
-      "longer": 3
+      "same": 3,
+      "longer": 2
     }
   },
   "salamandra-2b-256k": {
@@ -1440,18 +1480,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.83,
     "syntax": 306141,
     "p99": 35,
-    "encode": 11.472862186362002,
-    "decode": 5.680694681118402,
+    "encode": 10.25507298206575,
+    "decode": 5.255668560005024,
     "vs_release": -14.307623403591151,
     "default_vs_row": {
-      "savings_pct": 26.11582083015065,
+      "savings_pct": 26.233563806138992,
       "ci95": [
-        24.902429252393073,
-        27.091559299463285
+        25.04292942028425,
+        27.187865174006802
       ],
-      "shorter": 3028,
-      "same": 22,
-      "longer": 76
+      "shorter": 3037,
+      "same": 19,
+      "longer": 70
     }
   },
   "pilot-96k-both": {
@@ -1480,18 +1520,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 252724,
     "p99": 28,
-    "encode": 5.669131201227203,
-    "decode": 14.836612579466026,
+    "encode": 5.413841267177467,
+    "decode": 14.248480582278598,
     "vs_release": -16.146594403200588,
     "default_vs_row": {
-      "savings_pct": 27.28564301496329,
+      "savings_pct": 27.40152174414041,
       "ci95": [
-        23.559983688087044,
-        31.23298009455948
+        23.673392780356007,
+        31.352093383121325
       ],
-      "shorter": 2436,
+      "shorter": 2468,
       "same": 120,
-      "longer": 570
+      "longer": 538
     }
   },
   "pilot-96k-digits": {
@@ -1520,18 +1560,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 255041,
     "p99": 29,
-    "encode": 5.6716644781782986,
-    "decode": 14.63586956521739,
+    "encode": 5.4202844776438095,
+    "decode": 13.643131847557457,
     "vs_release": -16.73501686700476,
     "default_vs_row": {
-      "savings_pct": 27.65217194723576,
+      "savings_pct": 27.76746657021103,
       "ci95": [
-        23.989775512770873,
-        31.555936586810326
+        24.102546894247183,
+        31.674490473605026
       ],
-      "shorter": 2467,
-      "same": 118,
-      "longer": 541
+      "shorter": 2498,
+      "same": 119,
+      "longer": 509
     }
   },
   "lab-bpe-64k-aug5": {
@@ -1560,18 +1600,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 265385,
     "p99": 30,
-    "encode": 6.626362951678335,
-    "decode": 15.018791978855992,
+    "encode": 5.4011608235987625,
+    "decode": 12.825933902095585,
     "vs_release": -19.623444307216253,
     "default_vs_row": {
-      "savings_pct": 29.3990824545994,
+      "savings_pct": 29.51159317384545,
       "ci95": [
-        26.0673209728411,
-        32.87242118999534
+        26.17940692115947,
+        32.96726534648488
       ],
-      "shorter": 2550,
-      "same": 74,
-      "longer": 502
+      "shorter": 2573,
+      "same": 68,
+      "longer": 485
     }
   },
   "pilot-96k-hyphen": {
@@ -1600,18 +1640,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 256740,
     "p99": 29,
-    "encode": 4.98290467647603,
-    "decode": 14.6695624165143,
+    "encode": 5.214484276316565,
+    "decode": 13.072594806335056,
     "vs_release": -19.884404090305207,
     "default_vs_row": {
-      "savings_pct": 29.552763830157236,
+      "savings_pct": 29.665029640375185,
       "ci95": [
-        26.175628917167064,
-        33.440525640285635
+        26.284852146120823,
+        33.555476877785885
       ],
-      "shorter": 2710,
-      "same": 71,
-      "longer": 345
+      "shorter": 2728,
+      "same": 72,
+      "longer": 326
     }
   },
   "neurograf-80k": {
@@ -1640,18 +1680,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.23,
     "syntax": 249882,
     "p99": 28,
-    "encode": 7.434476169442537,
-    "decode": 14.59118578266933,
+    "encode": 6.605783833592137,
+    "decode": 13.340986826801299,
     "vs_release": -20.250207727304947,
     "default_vs_row": {
-      "savings_pct": 29.767065790166715,
+      "savings_pct": 29.878990085451218,
       "ci95": [
-        26.441492900199297,
-        33.51378353972444
+        26.544144648866393,
+        33.65074009297135
       ],
-      "shorter": 3097,
-      "same": 10,
-      "longer": 19
+      "shorter": 3103,
+      "same": 9,
+      "longer": 14
     }
   },
   "neurograf-80k-mapped": {
@@ -1680,18 +1720,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.23,
     "syntax": 249880,
     "p99": 28,
-    "encode": 6.540562915655577,
-    "decode": 14.037548896513899,
+    "encode": 6.267936870312127,
+    "decode": 13.27180862917188,
     "vs_release": -20.250207727304947,
     "default_vs_row": {
-      "savings_pct": 29.767065790166715,
+      "savings_pct": 29.878990085451218,
       "ci95": [
-        26.441492900199297,
-        33.51378353972444
+        26.544144648866393,
+        33.65074009297135
       ],
-      "shorter": 3097,
-      "same": 10,
-      "longer": 19
+      "shorter": 3103,
+      "same": 9,
+      "longer": 14
     }
   },
   "pilot-96k-baseline": {
@@ -1720,18 +1760,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 259066,
     "p99": 29,
-    "encode": 5.983265134215092,
-    "decode": 14.48655399684724,
+    "encode": 5.222706407320339,
+    "decode": 13.184850587729418,
     "vs_release": -20.4697351495712,
     "default_vs_row": {
-      "savings_pct": 29.895048598347852,
+      "savings_pct": 30.00676893824056,
       "ci95": [
-        26.57788198806046,
-        33.702543492660155
+        26.686510075820117,
+        33.81734944909131
       ],
-      "shorter": 2719,
-      "same": 70,
-      "longer": 337
+      "shorter": 2738,
+      "same": 71,
+      "longer": 317
     }
   },
   "lab-unigram-32k-aug5": {
@@ -1760,18 +1800,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.71,
     "syntax": 296826,
     "p99": 34,
-    "encode": 6.867079836358194,
-    "decode": 15.577749162500126,
+    "encode": 6.951502554387351,
+    "decode": 14.272711351989086,
     "vs_release": -26.611300365388946,
     "default_vs_row": {
-      "savings_pct": 33.29564656821656,
+      "savings_pct": 33.40194766234366,
       "ci95": [
-        30.446042079989237,
-        36.33744050582604
+        30.54414597644762,
+        36.467409781337665
       ],
-      "shorter": 2543,
-      "same": 54,
-      "longer": 529
+      "shorter": 2564,
+      "same": 50,
+      "longer": 512
     }
   },
   "lab-rowiki-bpe32k": {
@@ -1800,18 +1840,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.6,
     "syntax": 287195,
     "p99": 32,
-    "encode": 7.321792910725642,
-    "decode": 14.663241874008664,
+    "encode": 5.720272848675376,
+    "decode": 13.825669642857143,
     "vs_release": -26.667775048293763,
     "default_vs_row": {
-      "savings_pct": 33.325386628046274,
+      "savings_pct": 33.4316403279519,
       "ci95": [
-        30.38237483546802,
-        36.39424737588806
+        30.48981339025417,
+        36.48348360959855
       ],
-      "shorter": 2902,
-      "same": 50,
-      "longer": 174
+      "shorter": 2919,
+      "same": 51,
+      "longer": 156
     }
   },
   "rai-300m-bpe-32k": {
@@ -1840,18 +1880,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.6,
     "syntax": 287195,
     "p99": 32,
-    "encode": 6.344921829382973,
-    "decode": 14.329571586550252,
+    "encode": 6.055673203457871,
+    "decode": 14.73433054532652,
     "vs_release": -26.667775048293763,
     "default_vs_row": {
-      "savings_pct": 33.325386628046274,
+      "savings_pct": 33.4316403279519,
       "ci95": [
-        30.38237483546802,
-        36.39424737588806
+        30.48981339025417,
+        36.48348360959855
       ],
-      "shorter": 2902,
-      "same": 50,
-      "longer": 174
+      "shorter": 2919,
+      "same": 51,
+      "longer": 156
     }
   },
   "lab-bpe-32k-noaug": {
@@ -1880,18 +1920,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.62,
     "syntax": 287411,
     "p99": 32,
-    "encode": 6.702121903978705,
-    "decode": 13.489809519246267,
+    "encode": 5.866524468556664,
+    "decode": 13.419839323320652,
     "vs_release": -26.704419502087838,
     "default_vs_row": {
-      "savings_pct": 33.34466973433844,
+      "savings_pct": 33.450892704386234,
       "ci95": [
-        30.42445139568068,
-        36.416767270963724
+        30.53160728985366,
+        36.506074920566185
       ],
-      "shorter": 2900,
-      "same": 45,
-      "longer": 181
+      "shorter": 2914,
+      "same": 42,
+      "longer": 170
     }
   },
   "lab-bpe-32k-aug5": {
@@ -1920,18 +1960,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.62,
     "syntax": 287899,
     "p99": 32,
-    "encode": 6.755630692043409,
-    "decode": 15.204007992419966,
+    "encode": 6.015352312655752,
+    "decode": 13.34104429711765,
     "vs_release": -26.797576338842056,
     "default_vs_row": {
-      "savings_pct": 33.39364069971214,
+      "savings_pct": 33.49978562886856,
       "ci95": [
-        30.470983892568494,
-        36.44272192094912
+        30.578047852822465,
+        36.53959530393214
       ],
-      "shorter": 2903,
-      "same": 44,
-      "longer": 179
+      "shorter": 2918,
+      "same": 41,
+      "longer": 167
     }
   },
   "pilot-32k-both": {
@@ -1960,18 +2000,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 286695,
     "p99": 32,
-    "encode": 5.530919715537903,
-    "decode": 13.650468319559229,
+    "encode": 4.895922422801424,
+    "decode": 13.746992658090749,
     "vs_release": -27.35712056025299,
     "default_vs_row": {
-      "savings_pct": 33.68627611178603,
+      "savings_pct": 33.79195469260262,
       "ci95": [
-        30.677921931218403,
-        36.952143860312646
+        30.7874350683382,
+        37.0613710728272
       ],
-      "shorter": 3064,
-      "same": 20,
-      "longer": 42
+      "shorter": 3071,
+      "same": 18,
+      "longer": 37
     }
   },
   "gemma-2-256k": {
@@ -2000,18 +2040,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.71,
     "syntax": 353740,
     "p99": 40,
-    "encode": 9.74708165083042,
-    "decode": 5.261588593874237,
+    "encode": 10.796108178959624,
+    "decode": 5.609339510891025,
     "vs_release": -27.38339749882752,
     "default_vs_row": {
-      "savings_pct": 33.699955458415765,
+      "savings_pct": 33.805612239613005,
       "ci95": [
-        31.667300351682613,
-        35.479846508417964
+        31.781487366782212,
+        35.55384723969314
       ],
-      "shorter": 3011,
+      "shorter": 3016,
       "same": 11,
-      "longer": 104
+      "longer": 99
     }
   },
   "pilot-32k-digits": {
@@ -2040,18 +2080,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 288789,
     "p99": 32,
-    "encode": 5.174554215901193,
-    "decode": 13.850836117409758,
+    "encode": 5.073523870684486,
+    "decode": 12.60921786572208,
     "vs_release": -27.819813339485975,
     "default_vs_row": {
-      "savings_pct": 33.92632403867225,
+      "savings_pct": 34.03162007538253,
       "ci95": [
-        30.95664578429831,
-        37.142713607544074
+        31.052855340454535,
+        37.24109133459373
       ],
-      "shorter": 3066,
-      "same": 20,
-      "longer": 40
+      "shorter": 3074,
+      "same": 16,
+      "longer": 36
     }
   },
   "gemma-3-4b-pt": {
@@ -2080,18 +2120,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.81,
     "syntax": 359501,
     "p99": 41,
-    "encode": 9.370641008184693,
-    "decode": 5.368466122819729,
+    "encode": 9.407645924148301,
+    "decode": 5.106753819821186,
     "vs_release": -30.80980472879333,
     "default_vs_row": {
-      "savings_pct": 35.43660625791303,
+      "savings_pct": 35.53949548541091,
       "ci95": [
-        32.98850880964115,
-        37.699181298650096
+        33.1149645954042,
+        37.7882585412297
       ],
-      "shorter": 3031,
-      "same": 6,
-      "longer": 89
+      "shorter": 3035,
+      "same": 4,
+      "longer": 87
     }
   },
   "eurollm-9b": {
@@ -2120,18 +2160,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.65,
     "syntax": 350021,
     "p99": 40,
-    "encode": 8.678722354866553,
-    "decode": 5.219247317445578,
+    "encode": 8.711974164655313,
+    "decode": 5.017554433324746,
     "vs_release": -30.817420139972775,
     "default_vs_row": {
-      "savings_pct": 35.44036475422001,
+      "savings_pct": 35.543247992119774,
       "ci95": [
-        33.1423088312317,
-        37.55066533246216
+        33.26961760346551,
+        37.644820564768494
       ],
-      "shorter": 3077,
-      "same": 5,
-      "longer": 44
+      "shorter": 3081,
+      "same": 3,
+      "longer": 42
     }
   },
   "pilot-32k-hyphen": {
@@ -2160,18 +2200,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 290076,
     "p99": 33,
-    "encode": 5.391325692161996,
-    "decode": 14.08524050356571,
+    "encode": 5.18229523997577,
+    "decode": 13.752853196912774,
     "vs_release": -30.828240055856405,
     "default_vs_row": {
-      "savings_pct": 35.44570404352436,
+      "savings_pct": 35.54857877264973,
       "ci95": [
-        32.61303420707923,
-        38.634557743025226
+        32.7069610290347,
+        38.740186110966704
       ],
-      "shorter": 3079,
-      "same": 12,
-      "longer": 35
+      "shorter": 3085,
+      "same": 10,
+      "longer": 31
     }
   },
   "pilot-32k-baseline": {
@@ -2200,18 +2240,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 292184,
     "p99": 33,
-    "encode": 5.130288573037803,
-    "decode": 13.548885272294553,
+    "encode": 4.930357771130275,
+    "decode": 13.601308768308483,
     "vs_release": -31.292516237413825,
     "default_vs_row": {
-      "savings_pct": 35.673980741151254,
+      "savings_pct": 35.77649168498416,
       "ci95": [
-        32.857725616671324,
-        38.818639783954545
+        32.95131133867939,
+        38.92328433302418
       ],
-      "shorter": 3079,
-      "same": 13,
-      "longer": 34
+      "shorter": 3085,
+      "same": 12,
+      "longer": 29
     }
   },
   "mistral-tekken-131k": {
@@ -2240,17 +2280,17 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.83,
     "syntax": 373629,
     "p99": 43,
-    "encode": 7.114028438196311,
-    "decode": 15.330600808866844,
+    "encode": 5.7886591290142295,
+    "decode": 13.805269891365883,
     "vs_release": -32.57149061494822,
     "default_vs_row": {
-      "savings_pct": 36.2945616070616,
+      "savings_pct": 36.39608358358358,
       "ci95": [
-        34.263262508492424,
-        38.06378832081726
+        34.38729888237024,
+        38.15190755145427
       ],
-      "shorter": 3066,
-      "same": 8,
+      "shorter": 3067,
+      "same": 7,
       "longer": 52
     }
   },
@@ -2280,18 +2320,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 422682,
     "p99": 49,
-    "encode": 6.104517652531632,
-    "decode": 13.876032206176884,
+    "encode": 6.733919978778133,
+    "decode": 13.455698017457497,
     "vs_release": -43.92229867793447,
     "default_vs_row": {
-      "savings_pct": 41.31885742785579,
+      "savings_pct": 41.41237260848678,
       "ci95": [
-        39.26257562766513,
-        43.18326830025877
+        39.37322550620079,
+        43.26207444939918
       ],
-      "shorter": 3100,
-      "same": 5,
-      "longer": 21
+      "shorter": 3105,
+      "same": 4,
+      "longer": 17
     }
   },
   "llama-3.1-128k": {
@@ -2320,18 +2360,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 422682,
     "p99": 49,
-    "encode": 6.4787173731588075,
-    "decode": 14.610115439230468,
+    "encode": 4.810273057686931,
+    "decode": 8.941238628391273,
     "vs_release": -43.92229867793447,
     "default_vs_row": {
-      "savings_pct": 41.31885742785579,
+      "savings_pct": 41.41237260848678,
       "ci95": [
-        39.26257562766513,
-        43.18326830025877
+        39.37322550620079,
+        43.26207444939918
       ],
-      "shorter": 3100,
-      "same": 5,
-      "longer": 21
+      "shorter": 3105,
+      "same": 4,
+      "longer": 17
     }
   },
   "qwen2.5-7b": {
@@ -2360,18 +2400,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 428115,
     "p99": 49,
-    "encode": 6.475520381386499,
-    "decode": 14.401471326798237,
+    "encode": 5.3030147363518365,
+    "decode": 12.628756677404885,
     "vs_release": -48.21610878124769,
     "default_vs_row": {
-      "savings_pct": 43.01884594409806,
+      "savings_pct": 43.10965199661398,
       "ci95": [
-        41.09054791522663,
-        44.727156794122955
+        41.2049469735972,
+        44.81048597566311
       ],
-      "shorter": 3109,
-      "same": 4,
-      "longer": 13
+      "shorter": 3112,
+      "same": 3,
+      "longer": 11
     }
   },
   "qwen3-152k": {
@@ -2400,18 +2440,18 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 428115,
     "p99": 49,
-    "encode": 6.235804606958763,
-    "decode": 13.90568943608533,
+    "encode": 6.016018368869274,
+    "decode": 14.023183680862143,
     "vs_release": -48.21610878124769,
     "default_vs_row": {
-      "savings_pct": 43.01884594409806,
+      "savings_pct": 43.10965199661398,
       "ci95": [
-        41.09054791522663,
-        44.727156794122955
+        41.2049469735972,
+        44.81048597566311
       ],
-      "shorter": 3109,
-      "same": 4,
-      "longer": 13
+      "shorter": 3112,
+      "same": 3,
+      "longer": 11
     }
   }
 }</script>
@@ -2434,7 +2474,7 @@ for(const [k,v] of Object.entries(data)){
  for(const id of ["candidate","reference"]) option(id,k,v.label);
 }
 for(const [k,[label,,up]] of Object.entries(fields)) option("metric",k,label+(up?" ↑":" ↓"));
-byId("candidate").value="quota-both-B-unicode";byId("reference").value="ro70-baseline";
+byId("candidate").value="quota-both-B-unicode-regional";byId("reference").value="ro70-baseline";
 function show(){
  const a=data[byId("candidate").value],b=data[byId("reference").value];
  byId("ids").textContent="Candidate ID "+byId("candidate").value+"  ·  Reference ID "+byId("reference").value;
@@ -2447,7 +2487,7 @@ function show(){
  }));
  let note="The reference uses "+fmt(b.tokens)+" tokens. The candidate uses "+fmt(a.fertility,3)+" tokens per word. ";
  note+="Vocabulary sizes are "+fmt(a.vocab)+" for the candidate and "+fmt(b.vocab)+" for the reference. ";
- if(byId("candidate").value==="quota-both-B-unicode"){
+ if(byId("candidate").value==="quota-both-B-unicode-regional"){
  const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }
  if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the lossy documents column.";

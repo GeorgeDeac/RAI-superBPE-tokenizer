@@ -13,7 +13,7 @@ from tokenizers import __version__
 from rai_superbpe import display_name, raw_batch
 
 from .common import read, write
-from .public import ROOT, candidate, corpus, EXTERNAL, PATCH
+from .public import ROOT, candidate, corpus, roster
 
 
 def measure(tok, texts, nbytes, repeats):
@@ -62,7 +62,12 @@ def main():
     report = dict(python=platform.python_version(), tokenizers=__version__, cpu=platform.processor(),
                   platform=platform.system(), workers=os.environ["RAYON_NUM_THREADS"], repeats=args.repeats,
                   documents=counts, source_bytes=nbytes, models={})
-    names = args.models or [k for k in records["models"] if args.external_dir or (k not in EXTERNAL and k != PATCH)]
+    selected = set(roster(args.external_dir))
+    names = args.models or [k for k in records["models"] if k in selected]
+    if not args.models and set(names) != selected:
+        raise ValueError("Public counts are missing for the selected timing roster")
+    if len(set(names)) != len(names):
+        parser.error("Supply each tokenizer ID only once")
     random.Random(42).shuffle(names)
     for name in names:
         row = measure(candidate(name, args.external_dir), texts, nbytes, args.repeats)

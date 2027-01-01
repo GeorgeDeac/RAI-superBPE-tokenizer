@@ -19,6 +19,23 @@ COLLAPSE = re.compile(r"[ \t\u00a0]{2,}")
 TRIPLES = [f"{i:03d}" for i in range(1000)]
 
 
+def roster(include_external):
+    return [*available(), *EXTRA, *([*EXTERNAL, PATCH] if include_external else [])]
+
+
+def extend(snapshot, previous, *, packaged=False):
+    """Append measured rows only if the two deterministic runs form one complete panel."""
+    if {**snapshot, "models": {}} != {**previous, "models": {}}:
+        raise ValueError("Cannot extend a report with different inputs or protocol metadata")
+    old, new = previous["models"], snapshot["models"]
+    expected = set(available() if packaged else roster(True))
+    if old.keys() & new.keys():
+        raise ValueError("Cannot overwrite a previously measured row")
+    if old.keys() | new.keys() != expected:
+        raise ValueError("Extended report does not match the published roster")
+    return {**snapshot, "models": old | new}
+
+
 def corpus():
     datasets, metadata = {}, {}
     for domain in DOMAINS:
@@ -102,6 +119,8 @@ def paired(row, reference, seed=42, draws=1000):
 def check(snapshot, reference):
     if snapshot["corpus"] != reference["corpus"]:
         raise ValueError("Public corpus differs")
+    if snapshot.get("tokenizers") != reference.get("tokenizers"):
+        raise ValueError("Public tokenizer library version differs")
     for name, row in snapshot["models"].items():
         if row != reference["models"].get(name):
             raise ValueError(f"Counts, round trips, probes or ordered ID digest changed for {name}")
@@ -111,16 +130,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--external-dir", type=Path, help="Local verified <name>/tokenizer.json directories")
     parser.add_argument("--models", nargs="+", metavar="ID", help="Tokenizer IDs from docs/model-index.md")
-    parser.add_argument("--path", type=Path, help="Score this new fit alongside the released BPE and default SuperBPE B Unicode")
+    parser.add_argument("--extend", type=Path, help="Complete a previous public JSON with new --models rows")
+    parser.add_argument("--path", type=Path, help="Score this new fit alongside the released BPE and package default")
     parser.add_argument("--output", type=Path, default=ROOT / "out/public.json")
     parser.add_argument("--check", action="store_true", help="Compare every selected model to the saved run")
     args = parser.parse_args()
     if args.path and args.check:
         parser.error("--check applies to published models only")
+    if args.extend and (args.path or not args.models):
+        parser.error("--extend requires --models and cannot be used with --path")
     datasets, metadata = corpus()
     if args.path and not args.models:
         args.models = ["ro70-baseline", DEFAULT]
-    names = args.models or [*available(), *EXTRA, *([*EXTERNAL, PATCH] if args.external_dir else [])]
+    names = args.models or roster(args.external_dir)
     snapshot = dict(tokenizers=__version__, corpus=metadata, models={})
     for name in names:
         row = score(candidate(name, args.external_dir), datasets)
@@ -135,11 +157,13 @@ def main():
             delta = result["savings_pct"]
             direction = "more" if delta < 0 else "fewer"
             print(f"  vs {display_name(name)}: {abs(delta):.2f}% {direction} tokens" if delta else f"  vs {display_name(name)}: same count")
+    if args.extend:
+        snapshot = extend(snapshot, json.loads(args.extend.read_bytes()))
     if args.check:
         check(snapshot, json.loads((ROOT / "reports/public.json").read_bytes()))
     args.output.parent.mkdir(exist_ok=True, parents=True)
     args.output.write_bytes((json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"))+"\n").encode())
-    print(f"Scored {len(snapshot['models'])} entries")
+    print(f"Wrote {len(snapshot['models'])} entries")
 
 
 if __name__ == "__main__":

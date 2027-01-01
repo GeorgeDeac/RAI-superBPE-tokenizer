@@ -1,9 +1,9 @@
 """Long-prompt and prefix-cache figures and tables from the saved evidence."""
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import DEFAULT, UNICODE
 from rai_superbpe.names import RELEASE
 
-from .compare_common import CONTROL, name
+from .compare_common import CONTROL, name, short
 from .figures import BLUE, GOLD, INK, MUTED, PINE, Chart
 from .parallel_figures import line, whisker
 from .rai_context import WIDTHS
@@ -12,9 +12,9 @@ LAST = WIDTHS[-1]
 TOP, STEP = 200, 34
 
 
-def label(key, row, task):
+def label(key, row, task, *, compact=False):
     a = row["audit"][task]
-    return name(key) + (" †" if a["changed"] or a["unknown"] else "")
+    return (short(key) if compact else name(key)) + (" †" if a["changed"] or a["unknown"] else "")
 
 
 def layout(models, title, description, task, order, notes):
@@ -32,7 +32,7 @@ def layout(models, title, description, task, order, notes):
         c.label(
             24,
             y,
-            label(key, models[key], task),
+            label(key, models[key], task, compact=True),
             14,
             PINE if key == DEFAULT else INK,
             650 if key == DEFAULT else 500,
@@ -53,7 +53,7 @@ def long_chart(summary):
         order,
         [
             "Widths refer to the released RAI BPE before decoding. Whiskers show paired 95% document intervals.",
-            "Positive savings favor SuperBPE B Unicode.   † Some prompts changed on decoding. All counts are included.",
+            f"Positive savings favor {short(DEFAULT)}.   † Some prompts changed on decoding.",
         ],
     )
     c.label(565, 142, "Mean IDs per prompt", 15, INK, 650, "middle")
@@ -98,7 +98,7 @@ def cache_chart(summary):
     c = layout(
         models,
         "When does an append change earlier tokens?",
-        "A rollback removes at least one old ID. Prefill counts all new IDs after the first mismatch, including replacements.",
+        "Rollback removes an old ID. Prefill counts all IDs after the first mismatch, including replacements.",
         "public",
         order,
         [
@@ -170,6 +170,7 @@ def markdown(summary):
     branches = sorted(models, key=lambda k: models[k]["branches"]["prefill"])
     ref = models[DEFAULT]
     base = models[RELEASE]
+    previous = models[UNICODE]
     winner = long[0]
     best_external = next(k for k in long if k in CONTROL and not models[k]["audit"]["prompts"]["changed"])
     exact_n = ref["prompts"][LAST]["exact_n"]
@@ -207,6 +208,12 @@ def markdown(summary):
             f"{ref['prompts'][LAST]['total']:,} IDs, saving {base['prompts'][LAST]['saving'][0]:.2f}% against "
             f"{name(RELEASE)} and {models[best_external]['prompts'][LAST]['saving'][0]:.2f}% against "
             f"{name(best_external)}, the shortest external tokenizer with exact reconstruction on all four widths."
+        ),
+        (
+            f"Compared with {short(UNICODE)}, the regional rules saved "
+            f"{previous['prompts'][LAST]['total'] - ref['prompts'][LAST]['total']:,} IDs across the 72 longest "
+            f"prompts and {previous['public']['prefill'] - ref['public']['prefill']:,} prefill IDs across "
+            f"the 2,500 public appends. Both tokenizers rolled back on {p['changed']:,} appends."
         ),
         (
             f"The default rolled back previous IDs on **{p['changed']:,} of 2,500 appends** versus "

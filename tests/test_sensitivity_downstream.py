@@ -10,6 +10,7 @@ import pytest
 
 from benchmarks import sensitivity_downstream as ds
 from benchmarks.parallel import read_counts
+from rai_superbpe.names import UNICODE, label_for
 
 
 @pytest.fixture(scope="module")
@@ -28,6 +29,10 @@ def results():
 
 def test_seven_matched_runs_and_separate_contrasts(archive, results):
     assert set(results["runs"]) == set(ds.RUNS)
+    for seed in ds.SEEDS:
+        key = f"unicode-{seed}"
+        assert archive[key]["rows"] == 96512
+        assert results["runs"][key]["model"] == f"{label_for(UNICODE).title} · {seed}"
     for k, run in results["runs"].items():
         e, c = run["equivalent"], run["contrast"]
         rows = [r for r in archive[k]["answers"] if r["group"] == "equivalent"]

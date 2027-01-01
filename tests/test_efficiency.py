@@ -11,12 +11,12 @@ import pytest
 
 from benchmarks.common import ROOT, read
 from benchmarks.efficiency_report import REPORT, paired_index
-from benchmarks.g2_audit import DEFAULT_B, REUSE, UNICODE
+from benchmarks.g2_audit import DEFAULT_B, REGIONAL, REUSE, UNICODE
 from benchmarks.g2_audit import RELEASE as G2_BPE
 from benchmarks.parallel import read_counts
 from benchmarks.rai_context import TARGET, WIDTHS, completion_metrics, windows
 from rai_superbpe import B96, DEFAULT, load
-from rai_superbpe.names import COVERAGE, RELEASE
+from rai_superbpe.names import COVERAGE, RELEASE, label_for
 
 
 def test_effect_direction_exact_sign_flips_and_bonferroni():
@@ -43,7 +43,7 @@ def test_effect_direction_exact_sign_flips_and_bonferroni():
 def test_paired_families_orientation_and_ties():
     stats = read(REPORT / "statistics.json")
     pairs = read_counts(REPORT / "pairs.json.gz")
-    for group, k, blocks, n in (("g2", 56, 1, 3806), ("public", 67, 1, 3126), ("spelling", 3, 56, 3806)):
+    for group, k, blocks, n in (("g2", 57, 1, 3806), ("public", 68, 1, 3126), ("spelling", 3, 57, 3806)):
         family = blocks * 2 * comb(k, 2)
         assert len(pairs[group]) == family
         assert all(
@@ -51,8 +51,21 @@ def test_paired_families_orientation_and_ties():
         )
         tests = stats[group].values() if group == "spelling" else [stats[group]]
         for test in tests:
+            assert test["fr"]["k"] == test["cr"]["k"] == k
+            assert test["fr"]["family"] == test["cr"]["family"] == 2 * blocks
             assert test["fr"]["kendall_w"] == pytest.approx(test["cr"]["kendall_w"])
     get = paired_index(pairs)
+    for study, candidate, previous, fewer, equal in (
+        ("public", DEFAULT, COVERAGE[1], 807, 2319),
+        ("g2", REGIONAL, UNICODE, 815, 2991),
+    ):
+        row = get(study, candidate, previous)
+        assert (row["fewer"], row["equal"], row["more"]) == (fewer, equal, 0)
+        assert row["rank_biserial"] == -1
+        assert get(study, candidate, previous, metric="cr")["rank_biserial"] == 1
+    assert get("g2", REGIONAL, G2_BPE)["fewer"] == 3736
+    assert get("spelling", "cedilla", "normalised", REGIONAL)["equal"] == 3806
+    assert get("spelling", "stripped", "normalised", REGIONAL)["more"] == 2219
     assert get("g2", DEFAULT_B, G2_BPE)["fewer"] == 3725
     assert get("g2", DEFAULT_B, REUSE)["equal"] == 3806
     assert get("g2", DEFAULT_B, UNICODE)["more"] == 204
@@ -65,6 +78,7 @@ def test_paired_families_orientation_and_ties():
 
 def test_decoder_cohorts_and_permutation_units():
     stats = read(REPORT / "statistics.json")["correlations"]
+    assert COVERAGE[1] in stats["coverage"]["models"] and DEFAULT not in stats["coverage"]["models"]
     for key, n, permutations in (("historical", 16, 24**4), ("superbpe", 12, 6**4), ("coverage", 5, 120)):
         s = stats[key]
         assert len(s["models"]) == n
@@ -99,8 +113,9 @@ def test_stop_clipping_and_repeated_fourgrams():
 def test_native_targets_and_standalone_prompt_counts():
     docs = read(REPORT / "rai-context.json")["documents"]
     prompts = read(REPORT / "denominators.json")["prompts"]
-    assert {B96, *COVERAGE, RELEASE} <= set(prompts["models"])
-    assert len(prompts["models"]) == 16 and len(docs) == 72
+    assert {B96, *COVERAGE, DEFAULT, RELEASE} <= set(prompts["models"])
+    assert len(prompts["models"]) == 17 and len(docs) == 72
+    assert [sum(prompts["models"][DEFAULT][str(w)]) for w in WIDTHS] == [15652, 62685, 125676, 242465]
     samples = windows()
     native = load(RELEASE)
     stats = read(REPORT / "statistics.json")
@@ -130,6 +145,8 @@ def test_efficiency_figures_and_generation_table_are_visible_in_readme():
         assert re.search(r"!\[[^\]]+\]\(" + re.escape(path) + r"\)", visible)
         svg = ET.parse(ROOT / path)
         assert svg.findtext("{*}title") and svg.findtext("{*}desc")
+        for node in svg.iterfind(".//{*}text"):
+            assert not re.search(r"(?<!SuperBPE )\b[BX]\b|\bbaseline\b", node.text)
     context = read(REPORT / "statistics.json")["context"]
     for w, row in context.items():
         metrics = " | ".join(f"{row[k]:.2f}%" for k in ("accuracy", "overlap", "repeated"))
@@ -144,12 +161,14 @@ def test_chart_values_follow_the_archived_counts():
 
     with (ROOT / "reports/g2-bakeoff/summary.csv").open(encoding="utf-8") as file:
         rows = {r["tokenizer"]: r for r in csv.DictReader(file)}
-    for k in (DEFAULT_B, REUSE, UNICODE, G2_BPE):
+    for k in (DEFAULT_B, REUSE, UNICODE, REGIONAL, G2_BPE):
         for field in ("macro_cr", "macro_fr"):
             assert f"{float(rows[k][field]):.4f}" in labels("g2-rates")
     denominators = read(REPORT / "denominators.json")
     corpora = read(ROOT / "reports/parallel/summary.json")["corpora"]
     bilingual = labels("translation-rates")
+    for chart in ("translation-rates", "g2-rates", "g2-paired", "prompt-savings"):
+        assert any(label_for(DEFAULT).title in text for text in labels(chart))
     for dataset in ("flores", "wmt"):
         for side in ("ro", "en"):
             totals = denominators["translations"][dataset][side]

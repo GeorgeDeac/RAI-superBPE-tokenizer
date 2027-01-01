@@ -4,8 +4,30 @@ import argparse
 import csv
 from io import StringIO
 
-from .flores_plus import EURO, LANGS, OUT, PR, REPORT, REUSE, UNICODE, B, reference
-from .flores_plus_figures import A65, A70, C70, EN, ENT, LABELS, RAI, overhead, signed, translation
+from .flores_plus import (
+    EURO,
+    LANGS,
+    OUT,
+    PR,
+    REGIONAL,
+    REPORT,
+    REUSE,
+    UNICODE,
+    B,
+    reference,
+)
+from .flores_plus_figures import (
+    A65,
+    A70,
+    C70,
+    EN,
+    ENT,
+    LABELS,
+    RAI,
+    overhead,
+    signed,
+    translation,
+)
 from .flores_plus_stats import study
 from .parallel import read_counts, save
 
@@ -97,7 +119,8 @@ def table(tag, data, tests):
     note = (
         "All 55 names come from [PR #5](pr-check.csv)."
         if tag == "frozen"
-        else "The two additions use the local SuperBPE B Reuse and SuperBPE B Unicode profiles."
+        else "We added three local profiles to the 55 PR rows. SuperBPE B Unicode + regional is the v1.4.0 default. "
+        "SuperBPE B Reuse and SuperBPE B Unicode are the earlier additions."
     )
     lines = [
         f"# {title} · {k} tokenizers",
@@ -180,15 +203,22 @@ def inference(data, tests):
 
 def overview(frozen, ft, extended, et):
     base, rows = frozen["models"], extended["models"]
-    b, u = base[B], rows[UNICODE]
+    b, u, regional = base[B], rows[UNICODE], rows[REGIONAL]
+    k = len(rows)
+    article_tests = {
+        lang: next(t for t in et[lang + "_fr"] if (t["first"], t["second"]) == (UNICODE, REGIONAL))
+        for lang in LANGS
+    }
     reversals = sum(r["gap_pct"][0] * r["to_pct"][0] < 0 for r in base.values())
     words = frozen["totals"]
     langs = frozen["languages"]
     return f"""# Romanian and English on FLORES+ devtest
 
-[All 55 PR rows](frozen.md) · [57 with coverage profiles](extended.md) · [PR verification](pr-check.csv) · [Methods and replay](../../docs/flores-plus.md)
+[All 55 PR rows](frozen.md) · [{k} with local profiles](extended.md) · [PR verification](pr-check.csv) · [Methods and replay](../../docs/flores-plus.md)
 
-**Romanian took more tokens overall but fewer tokens per word for {reversals} of the 55 tokenizers.** The 1,012 pairs contain {words["ro"]["words"]:,} Romanian words and {words["en"]["words"]:,} English words under the G2 rule. SuperBPE B uses {b["ro_tokens"]:,} Romanian tokens and {b["en_tokens"]:,} English tokens, a **{signed(b["gap_pct"][0])} raw gap**. Dividing by words gives {b["ro_fr"][0]:.4f} versus {b["en_fr"][0]:.4f} tokens per word, or **{signed(b["to_pct"][0])} overhead**.
+**SuperBPE B Unicode + regional, the v1.4.0 default, used {regional["both_tokens"]:,} tokens across the 1,012 translation pairs.** Its combined total ranked {regional["both_rank"]}th among {k} tokenizers. It saved {u["both_tokens"] - regional["both_tokens"]} tokens compared with the previous default, SuperBPE B Unicode. The [extended comparison](extended.md) keeps these local measurements separate from the published results.
+
+Romanian took more tokens overall but fewer tokens per word for {reversals} of the 55 original tokenizers. Under the G2 word rule, the pairs contain {words["ro"]["words"]:,} Romanian words and {words["en"]["words"]:,} English words. In the frozen comparison SuperBPE B uses {b["ro_tokens"]:,} Romanian tokens and {b["en_tokens"]:,} English tokens, a **{signed(b["gap_pct"][0])} raw gap**. Dividing by words gives {b["ro_fr"][0]:.4f} versus {b["en_fr"][0]:.4f} tokens per word, or **{signed(b["to_pct"][0])} overhead**.
 
 We adapt [Alostad and Almutairi’s method](https://doi.org/10.3390/bdcc10100356) to these translations. Fertility (FR) counts tokens per word and compression rate (CR) counts characters per token. Token overhead (TO) measures the percentage change in FR from English to Romanian.
 
@@ -218,25 +248,27 @@ Within each article, multiplying every tokenizer’s RO/EN ratio by the same wor
 
 **Which differences hold up?** At 65% Romanian, SuperBPE B uses more tokens in both languages than SuperBPE A. Their overhead difference is inconclusive after correction (SuperBPE B minus SuperBPE A, r / p = {focus_effect(ft["to_pct"], B, A65)}). SuperBPE B has lower signed overhead than RAI BPE 96k (r / p = {focus_effect(ft["to_pct"], B, RAI)}), although RAI BPE is closer to zero. See [all SuperBPE B overhead contrasts](frozen.md#romanian-relative-to-english).
 
-## Extended comparison · 57 tokenizers
+## Extended comparison · {k} tokenizers
 
-**SuperBPE B Unicode ranks {u["ro_rank"]}th in Romanian, {u["en_rank"]}th in English and {u["both_rank"]}th on the combined total.** It uses {u["ro_tokens"]:,} Romanian and {u["en_tokens"]:,} English tokens. Its raw gap is {interval(u["gap_pct"])} and its per-word overhead is {interval(u["to_pct"])}. Both intervals resample complete articles.
+**SuperBPE B Unicode + regional ranks {regional["ro_rank"]}th in Romanian and {regional["en_rank"]}th in English.** It uses {regional["ro_tokens"]:,} Romanian and {regional["en_tokens"]:,} English tokens. Its raw gap is {interval(regional["gap_pct"])} and its per-word overhead is {interval(regional["to_pct"])}. Both intervals resample complete articles.
 
 ![Selected tokenizers ranked on combined tokens, with translation means and 95% article intervals](translation.svg)
 
-SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 vocabulary entries and saves six tokens in each language, affecting four articles per side. The two-sided exact fertility tests against SuperBPE B give p = 0.125 before correction and 1 after correction. The large signed effects reflect only four nonzero differences among 281 articles. The small rank change gives little evidence of a general length advantage.
+The three local profiles use the same SuperBPE B training mix. SuperBPE B Reuse matches SuperBPE B on all 2,024 sequence lengths. SuperBPE B Unicode adds 512 entries and saves six tokens in each language. SuperBPE B Unicode + regional adds another {regional["vocab_size"] - u["vocab_size"]:,} entries. Relative to SuperBPE B Unicode, it saves {u["ro_tokens"] - regional["ro_tokens"]} tokens in {u["ro_fewer"]} Romanian sentences and {u["en_tokens"] - regional["en_tokens"]} tokens in {u["en_fewer"]} English sentences. No sentence gets longer.
+
+Only {article_tests["ro"]["more"]} Romanian and {article_tests["en"]["more"]} English articles change length between the two defaults. The exact fertility tests give p = {article_tests["ro"]["p"]} and {article_tests["en"]["p"]} before correction. Both adjusted p-values are 1. The large signed effects reflect very few nonzero differences, so this sample gives little evidence of a general length advantage.
 
 <a id="how-much-does-b-unicode-save"></a>
 
-### How much does SuperBPE B Unicode save?
+### How much does SuperBPE B Unicode + regional save?
 
-{comparisons(extended, et, [B, REUSE, A70, A65, ENT, RAI, EURO])}
+{comparisons(extended, et, [UNICODE, REUSE, B, A70, A65, ENT, RAI, EURO])}
 
-On this sample, SuperBPE B Unicode uses fewer tokens than RAI BPE 96k in both languages. Compared with SuperBPE B Unicode, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
+On this sample, SuperBPE B Unicode + regional uses fewer tokens than RAI BPE 96k in both languages. Compared with the v1.4.0 default, SuperBPE A at 70% Romanian uses fewer Romanian tokens and more English ones. ROEN Ent SB 128k uses fewer tokens on both sides. The combined total counts each translation once, so an application’s language mix can change its preferred choice.
 
 ### Differences across the extended roster
 
-The extension uses the same article blocks with 56 degrees of freedom. It has its own Bonferroni families of six, 9,576 and 114 tests. The 55 shared rows overlap the primary analysis.
+The extension uses the same article blocks with {k - 1} degrees of freedom. It has its own Bonferroni families of six omnibus tests, {sum(map(len, et.values())):,} between-tokenizer tests and {2*k} language tests. The 55 shared rows overlap the primary analysis.
 
 {inference(extended, et)}
 
@@ -244,7 +276,7 @@ The extension uses the same article blocks with 56 degrees of freedom. It has it
 
 The tokenizers vary in vocabulary, training mix and normalization. These measurements cover sequence length on translated text. They cannot establish decoding fidelity, runtime or downstream model quality. [G2 diagnostics](../g2-bakeoff/README.md) cover other properties. The [wider translation study](../parallel/README.md) includes the same devtest pairs, so the two studies overlap.
 
-[55-row CSV](frozen.csv) · [55-row tests](frozen-tests.json.gz) · [57-row CSV](extended.csv) · [57-row tests](extended-tests.json.gz) · [Text-free inputs](../../data/flores-plus/) · [Definitions, sources and commands](../../docs/flores-plus.md)
+[55-row CSV](frozen.csv) · [55-row tests](frozen-tests.json.gz) · [{k}-row CSV](extended.csv) · [{k}-row tests](extended-tests.json.gz) · [Original counts](../../data/flores-plus/) · [Regional counts](regional-counts.json.gz) · [Definitions, sources and commands](../../docs/flores-plus.md)
 """
 
 

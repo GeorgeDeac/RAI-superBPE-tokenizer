@@ -1,10 +1,13 @@
 """Verify matched training, masked vocabulary and CPU-only score replay."""
 from __future__ import annotations
 
+from itertools import combinations
+
 import pytest
 
+from rai_superbpe import DEFAULT, MODELS, REGIONAL, UNICODE
 from benchmarks import scratch
-from benchmarks.common import read
+from benchmarks.common import read, sha
 from benchmarks.parallel import read_counts
 
 
@@ -40,15 +43,34 @@ def test_equal_byte_replay():
     data = read_counts(scratch.REPORT / "scores.json.gz")
     summary = scratch.summarize(data)
     assert summary == read(scratch.REPORT / "summary.json")
+    assert summary["protocol"]["capacity"] == 98304
+    assert summary["parameters"] == 242249728
     assert summary["protocol"]["inputs"]["train"]["nbytes"] == 1571728
+    active = {"rai": 96000, "unicode": 96512, "balanced": 96512, "regional": 98304}
+    assert {key: run["active_rows"] for key, run in data.items()} == {
+        f"{arm}-{seed}": size for arm, size in active.items() for seed in (42, 73)
+    }
+    assert DEFAULT == REGIONAL != UNICODE
+    for arm, name in (("unicode", UNICODE), ("regional", REGIONAL)):
+        assert summary["models"][arm]["tokenizer_sha256"] == sha(MODELS / name / "manifest.json")
     assert all(r["qa"]["n"] == 1152 for r in summary["runs"].values())
-    for arm, ref in [("unicode", "rai"), ("balanced", "rai"), ("balanced", "unicode")]:
-        model = summary["models"][arm]
-        delta = model["vs_" + ref]["original"]["delta_bpb"]
-        assert delta == pytest.approx(model["mean_bpb"] - summary["models"][ref]["mean_bpb"])
+    for ref, arm in combinations(active, 2):
+        model, reference = summary["models"][arm], summary["models"][ref]
+        for condition, mean in (("original", "mean_bpb"), ("plain", "mean_plain")):
+            delta = model["vs_" + ref][condition]["delta_bpb"]
+            assert delta == pytest.approx(model[mean] - reference[mean])
 
 
-@pytest.mark.parametrize("damage", ["seed", "weights", "order", "score", "answer", "missing", "tokenizer"])
+def test_v13_replay_is_separate():
+    old = scratch.REPORT / "v1.3"
+    data = read_counts(old / "scores.json.gz")
+    assert scratch.summarize(data, historical=True) == read(old / "summary.json")
+    with pytest.raises(ValueError, match="Expected 4 arms"):
+        scratch.summarize(data)
+
+
+@pytest.mark.parametrize("damage", ["seed", "weights", "order", "score", "answer", "missing", "tokenizer",
+                                   "rows", "capacity", "parameters", "swapped"])
 def test_reject_unmatched_runs(damage):
     data = read_counts(scratch.REPORT / "scores.json.gz")
     run = data["balanced-73"]
@@ -65,6 +87,17 @@ def test_reject_unmatched_runs(damage):
         run["answers"][0]["raw"] = "private"
     elif damage == "missing":
         del data["unicode-42"]
+    elif damage == "rows":
+        data["regional-42"]["active_rows"] = 96512
+    elif damage == "capacity":
+        for trial in data.values():
+            trial["protocol"]["capacity"] = 96512
+    elif damage == "parameters":
+        run["parameters"] = 240414720
+    elif damage == "swapped":
+        for seed in (42, 73):
+            old, new = data[f"unicode-{seed}"], data[f"regional-{seed}"]
+            old["tokenizer_sha256"], new["tokenizer_sha256"] = new["tokenizer_sha256"], old["tokenizer_sha256"]
     else:
         run["tokenizer_sha256"] = data["unicode-73"]["tokenizer_sha256"]
     with pytest.raises(ValueError):

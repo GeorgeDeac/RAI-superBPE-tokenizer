@@ -1,17 +1,24 @@
 """Time the same 90 whole documents through both Transformers interfaces."""
 import argparse
 import os
-from pathlib import Path
 import platform
 import random
+from pathlib import Path
 from statistics import median
 from time import perf_counter_ns
+from unittest.mock import patch
 
 import tokenizers
 import transformers
-from unittest.mock import patch
-from rai_superbpe import MODELS, RAISuperBPETokenizer, RAISuperBPETokenizerFast
+
+from rai_superbpe import (
+    MODELS,
+    RAISuperBPETokenizer,
+    RAISuperBPETokenizerFast,
+    display_name,
+)
 from rai_superbpe import tokenization_rai_fast as adapter
+
 from .common import read, write
 from .public import ROOT, corpus
 
@@ -67,8 +74,8 @@ def benchmark(name, samples, expected, size, repeats):
                 raise ValueError(f"{name} mismatched {key}")
             if rep:
                 timings[key].append(duration)
-    return dict(tokens=expected, nanoseconds=timings,
-                MB_s={k: size * 1000 / median(t) for k, t in timings.items()})
+    return {"tokens": expected, "nanoseconds": timings,
+            "MB_s": {k: size * 1000 / median(t) for k, t in timings.items()}}
 
 
 def run(repeats, destination):
@@ -88,17 +95,18 @@ def run(repeats, destination):
                 break
         counts[domain] = n
     size = sum(len(t.encode()) for t in samples)
-    report = dict(documents=counts, source_bytes=size, backend="portable", repeats=repeats,
-                  cpu=platform.processor(), platform=platform.system(), python=platform.python_version(),
-                  rayon_threads=os.environ.get("RAYON_NUM_THREADS"), tokenizers=tokenizers.__version__,
-                  transformers=transformers.__version__, models={})
-    from rai_superbpe.names import COVERAGE
-    for name in sorted([p.parent.name for p in MODELS.glob("*/stage1.json")] + list(COVERAGE)):
+    report = {
+        "documents": counts, "source_bytes": size, "backend": "portable", "repeats": repeats,
+        "cpu": platform.processor(), "platform": platform.system(), "python": platform.python_version(),
+        "rayon_threads": os.environ.get("RAYON_NUM_THREADS"), "tokenizers": tokenizers.__version__,
+        "transformers": transformers.__version__, "models": {},
+    }
+    for name in sorted(p.parent.name for p in MODELS.glob("*/manifest.json")):
         row = reference["models"][name]
         expected = sum(sum(row["domains"][d]["counts"][:n]) for d, n in counts.items())
         measurement = benchmark(name, samples, expected, size, repeats)
         report["models"][name] = measurement
-        print(name, {k: round(v, 2) for k, v in measurement["MB_s"].items()}, flush=True)
+        print(display_name(name), {k: round(v, 2) for k, v in measurement["MB_s"].items()}, flush=True)
         write(destination, report)
 
 

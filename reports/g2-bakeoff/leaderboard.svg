@@ -1,29 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1986" viewBox="0 0 1040 1986" role="img" aria-labelledby="name description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="2016" viewBox="0 0 1040 2016" role="img" aria-labelledby="name description">
 <title id="name">Romanian byte fallback and fertility</title><desc id="description">Lower rates mean fewer partial tokens. Lower fertility means fewer tokens per word.</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="1986" rx="18" fill="#f4f7f9"/>
+<rect x="0" y="0" width="1040.00" height="2016" rx="18" fill="#f4f7f9"/>
 <text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI    /    G2     •     CORPUS v0</text>
-<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">56 candidates    /    3,806 documents    /    5 equally weighted domains</text>
+<text x="1008" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">57 candidates    /    3,806 documents    /    5 equally weighted domains</text>
 <text x="32" y="84" text-anchor="start" font-size="34" font-weight="700" fill="#162f43">Romanian byte fallback and fertility</text>
 <text x="32" y="118" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">Dots show the partial-token rate on a logarithmic scale. Zero has a separate column. Lower is better.</text>
-<rect x="18" y="138" width="1004.00" height="1732" rx="10" fill="#ffffff"/>
+<rect x="18" y="138" width="1004.00" height="1762" rx="10" fill="#ffffff"/>
 <rect x="19" y="213" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="273" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="333" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
+<rect x="19" y="363" width="1002.00" height="30" rx="3" fill="#def2ef"/>
 <rect x="19" y="393" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
-<rect x="19" y="453" width="1002.00" height="30" rx="3" fill="#def2ef"/>
+<rect x="19" y="453" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
+<rect x="19" y="483" width="1002.00" height="30" rx="3" fill="#def2ef"/>
 <rect x="19" y="513" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="573" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="633" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
-<rect x="19" y="693" width="1002.00" height="30" rx="3" fill="#def2ef"/>
+<rect x="19" y="693" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
+<rect x="19" y="723" width="1002.00" height="30" rx="3" fill="#def2ef"/>
 <rect x="19" y="753" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
-<rect x="19" y="783" width="1002.00" height="30" rx="3" fill="#def2ef"/>
-<rect x="19" y="813" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
+<rect x="19" y="813" width="1002.00" height="30" rx="3" fill="#def2ef"/>
 <rect x="19" y="873" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="933" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="993" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="1053" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
-<rect x="19" y="1113" width="1002.00" height="30" rx="3" fill="#def2ef"/>
+<rect x="19" y="1113" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
+<rect x="19" y="1143" width="1002.00" height="30" rx="3" fill="#def2ef"/>
 <rect x="19" y="1173" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="1233" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
 <rect x="19" y="1293" width="1002.00" height="30" rx="3" fill="#f2f6f8"/>
@@ -42,354 +45,360 @@
 <text x="1005" y="168" text-anchor="end" font-size="15" font-weight="600" fill="#4b6477">FR rank</text>
 <text x="77" y="168" text-anchor="start" font-size="15" font-weight="600" fill="#4b6477">Tokenizer</text>
 <text x="397" y="168" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">0</text>
-<rect x="397" y="179" width="1.00" height="1684" rx="0" fill="#d3dfe7"/>
+<rect x="397" y="179" width="1.00" height="1714" rx="0" fill="#d3dfe7"/>
 <text x="451" y="168" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">.001%</text>
-<rect x="451" y="179" width="1.00" height="1684" rx="0" fill="#d3dfe7"/>
+<rect x="451" y="179" width="1.00" height="1714" rx="0" fill="#d3dfe7"/>
 <text x="505" y="168" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">.01%</text>
-<rect x="505" y="179" width="1.00" height="1684" rx="0" fill="#d3dfe7"/>
+<rect x="505" y="179" width="1.00" height="1714" rx="0" fill="#d3dfe7"/>
 <text x="559" y="168" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">.1%</text>
-<rect x="559" y="179" width="1.00" height="1684" rx="0" fill="#d3dfe7"/>
+<rect x="559" y="179" width="1.00" height="1714" rx="0" fill="#d3dfe7"/>
 <text x="613" y="168" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">1%</text>
-<rect x="613" y="179" width="1.00" height="1684" rx="0" fill="#d3dfe7"/>
+<rect x="613" y="179" width="1.00" height="1714" rx="0" fill="#d3dfe7"/>
 <text x="667" y="168" text-anchor="middle" font-size="14" font-weight="500" fill="#4b6477">10%</text>
-<rect x="667" y="179" width="1.00" height="1684" rx="0" fill="#d3dfe7"/>
+<rect x="667" y="179" width="1.00" height="1714" rx="0" fill="#d3dfe7"/>
 <text x="59" y="204" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1</text>
 <text x="77" y="204" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">ro-bert  †</text>
 <circle cx="397.00" cy="198" r="4" fill="#627f94"/>
 <text x="811" y="204" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.00000%</text>
 <text x="919" y="204" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4441</text>
-<text x="1005" y="204" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">19</text>
+<text x="1005" y="204" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">20</text>
 <text x="59" y="234" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1</text>
 <text x="77" y="234" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">xlm-r  †</text>
 <circle cx="397.00" cy="228" r="4" fill="#627f94"/>
 <text x="811" y="234" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.00000%</text>
 <text x="919" y="234" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6879</text>
-<text x="1005" y="234" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">37</text>
+<text x="1005" y="234" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">38</text>
 <text x="59" y="264" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">3</text>
 <text x="77" y="264" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">gemma-2</text>
 <circle cx="446.64" cy="258" r="4" fill="#627f94"/>
 <text x="811" y="264" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.00083%</text>
 <text x="919" y="264" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9732</text>
-<text x="1005" y="264" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">48</text>
+<text x="1005" y="264" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">49</text>
 <text x="59" y="294" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">4</text>
 <text x="77" y="294" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">umt5</text>
 <circle cx="450.46" cy="288" r="4" fill="#627f94"/>
 <text x="811" y="294" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.00098%</text>
 <text x="919" y="294" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7838</text>
-<text x="1005" y="294" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">42</text>
+<text x="1005" y="294" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">43</text>
 <text x="59" y="324" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">5</text>
 <text x="77" y="324" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">qwen3</text>
 <circle cx="517.74" cy="318" r="4" fill="#627f94"/>
 <text x="811" y="324" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.01722%</text>
 <text x="919" y="324" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.2889</text>
-<text x="1005" y="324" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">54</text>
+<text x="1005" y="324" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">55</text>
 <text x="59" y="354" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">6</text>
 <text x="77" y="354" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">llmic  †</text>
 <circle cx="519.02" cy="348" r="4" fill="#627f94"/>
 <text x="811" y="354" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.01818%</text>
 <text x="919" y="354" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4028</text>
-<text x="1005" y="354" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">18</text>
-<text x="59" y="384" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">7</text>
-<text x="77" y="384" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-spm-64k</text>
-<circle cx="525.21" cy="378" r="4" fill="#627f94"/>
-<text x="811" y="384" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.02367%</text>
-<text x="919" y="384" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6728</text>
-<text x="1005" y="384" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">35</text>
+<text x="1005" y="354" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">19</text>
+<text x="59" y="384" text-anchor="end" font-size="16" font-weight="700" fill="#087462">7</text>
+<text x="77" y="384" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode + regional*</text>
+<circle cx="523.47" cy="378" r="6" fill="#087462"/>
+<text x="811" y="384" text-anchor="end" font-size="16" font-weight="700" fill="#087462">0.02198%</text>
+<text x="919" y="384" text-anchor="end" font-size="16" font-weight="700" fill="#087462">1.2659</text>
+<text x="1005" y="384" text-anchor="end" font-size="16" font-weight="700" fill="#087462">4</text>
 <text x="59" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">8</text>
-<text x="77" y="414" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-spm-96k</text>
-<circle cx="525.97" cy="408" r="4" fill="#627f94"/>
-<text x="811" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.02445%</text>
-<text x="919" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6259</text>
-<text x="1005" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">34</text>
+<text x="77" y="414" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-spm-64k</text>
+<circle cx="525.21" cy="408" r="4" fill="#627f94"/>
+<text x="811" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.02367%</text>
+<text x="919" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6728</text>
+<text x="1005" y="414" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">36</text>
 <text x="59" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">9</text>
-<text x="77" y="444" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-spm-128k</text>
-<circle cx="526.48" cy="438" r="4" fill="#627f94"/>
-<text x="811" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.02499%</text>
-<text x="919" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5914</text>
-<text x="1005" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">33</text>
-<text x="59" y="474" text-anchor="end" font-size="16" font-weight="700" fill="#087462">10</text>
-<text x="77" y="474" text-anchor="start" font-size="16" font-weight="700" fill="#087462">SuperBPE B Unicode*</text>
-<circle cx="538.14" cy="468" r="6" fill="#087462"/>
-<text x="811" y="474" text-anchor="end" font-size="16" font-weight="700" fill="#087462">0.04108%</text>
-<text x="919" y="474" text-anchor="end" font-size="16" font-weight="700" fill="#087462">1.2669</text>
-<text x="1005" y="474" text-anchor="end" font-size="16" font-weight="700" fill="#087462">4</text>
-<text x="59" y="504" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">11</text>
-<text x="77" y="504" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-uni-128k</text>
-<circle cx="551.64" cy="498" r="4" fill="#627f94"/>
-<text x="811" y="504" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.07307%</text>
-<text x="919" y="504" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7478</text>
-<text x="1005" y="504" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">39</text>
+<text x="77" y="444" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-spm-96k</text>
+<circle cx="525.97" cy="438" r="4" fill="#627f94"/>
+<text x="811" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.02445%</text>
+<text x="919" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6259</text>
+<text x="1005" y="444" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">35</text>
+<text x="59" y="474" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">10</text>
+<text x="77" y="474" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-spm-128k</text>
+<circle cx="526.48" cy="468" r="4" fill="#627f94"/>
+<text x="811" y="474" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.02499%</text>
+<text x="919" y="474" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5914</text>
+<text x="1005" y="474" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">34</text>
+<text x="59" y="504" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">11</text>
+<text x="77" y="504" text-anchor="start" font-size="16" font-weight="700" fill="#3466af">SuperBPE B Unicode*</text>
+<circle cx="538.14" cy="498" r="6" fill="#3466af"/>
+<text x="811" y="504" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">0.04108%</text>
+<text x="919" y="504" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">1.2669</text>
+<text x="1005" y="504" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">5</text>
 <text x="59" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">12</text>
-<text x="77" y="534" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-code-math-128k</text>
-<circle cx="551.89" cy="528" r="4" fill="#627f94"/>
-<text x="811" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.07384%</text>
-<text x="919" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4887</text>
-<text x="1005" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">20</text>
+<text x="77" y="534" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-uni-128k</text>
+<circle cx="551.64" cy="528" r="4" fill="#627f94"/>
+<text x="811" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.07307%</text>
+<text x="919" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7478</text>
+<text x="1005" y="534" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">40</text>
 <text x="59" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">13</text>
-<text x="77" y="564" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-hybrid-96k</text>
-<circle cx="554.71" cy="558" r="4" fill="#627f94"/>
-<text x="811" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.08328%</text>
-<text x="919" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6765</text>
-<text x="1005" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">36</text>
+<text x="77" y="564" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-code-math-128k</text>
+<circle cx="551.89" cy="558" r="4" fill="#627f94"/>
+<text x="811" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.07384%</text>
+<text x="919" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4887</text>
+<text x="1005" y="564" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">21</text>
 <text x="59" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">14</text>
-<text x="77" y="594" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-uni-96k</text>
-<circle cx="555.09" cy="588" r="4" fill="#627f94"/>
-<text x="811" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.08465%</text>
-<text x="919" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7682</text>
-<text x="1005" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">40</text>
+<text x="77" y="594" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-hybrid-96k</text>
+<circle cx="554.71" cy="588" r="4" fill="#627f94"/>
+<text x="811" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.08328%</text>
+<text x="919" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.6765</text>
+<text x="1005" y="594" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">37</text>
 <text x="59" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">15</text>
-<text x="77" y="624" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-code-math-96k</text>
-<circle cx="557.79" cy="618" r="4" fill="#627f94"/>
-<text x="811" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.09496%</text>
-<text x="919" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5192</text>
-<text x="1005" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">25</text>
+<text x="77" y="624" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-uni-96k</text>
+<circle cx="555.09" cy="618" r="4" fill="#627f94"/>
+<text x="811" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.08465%</text>
+<text x="919" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7682</text>
+<text x="1005" y="624" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">41</text>
 <text x="59" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">16</text>
-<text x="77" y="654" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-uni-64k</text>
-<circle cx="559.19" cy="648" r="4" fill="#627f94"/>
-<text x="811" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10079%</text>
-<text x="919" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.8130</text>
-<text x="1005" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">43</text>
+<text x="77" y="654" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-code-math-96k</text>
+<circle cx="557.79" cy="648" r="4" fill="#627f94"/>
+<text x="811" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.09496%</text>
+<text x="919" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5192</text>
+<text x="1005" y="654" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">26</text>
 <text x="59" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">17</text>
-<text x="77" y="684" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 65% · standard</text>
-<circle cx="559.40" cy="678" r="4" fill="#627f94"/>
-<text x="811" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10174%</text>
-<text x="919" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3322</text>
-<text x="1005" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">17</text>
-<text x="59" y="714" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">18</text>
-<text x="77" y="714" text-anchor="start" font-size="16" font-weight="700" fill="#3466af">SuperBPE B Reuse*</text>
-<circle cx="559.95" cy="708" r="6" fill="#3466af"/>
-<text x="811" y="714" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">0.10412%</text>
-<text x="919" y="714" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">1.2675</text>
-<text x="1005" y="714" text-anchor="end" font-size="16" font-weight="700" fill="#3466af">5</text>
-<text x="59" y="744" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">19</text>
-<text x="77" y="744" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 65% · digits + hyphens</text>
-<circle cx="561.08" cy="738" r="4" fill="#627f94"/>
-<text x="811" y="744" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10929%</text>
-<text x="919" y="744" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2877</text>
-<text x="1005" y="744" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">8</text>
+<text x="77" y="684" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-uni-64k</text>
+<circle cx="559.19" cy="678" r="4" fill="#627f94"/>
+<text x="811" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10079%</text>
+<text x="919" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.8130</text>
+<text x="1005" y="684" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">44</text>
+<text x="59" y="714" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">18</text>
+<text x="77" y="714" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 65% · standard</text>
+<circle cx="559.40" cy="708" r="4" fill="#627f94"/>
+<text x="811" y="714" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10174%</text>
+<text x="919" y="714" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3322</text>
+<text x="1005" y="714" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">18</text>
+<text x="59" y="744" text-anchor="end" font-size="16" font-weight="700" fill="#71539b">19</text>
+<text x="77" y="744" text-anchor="start" font-size="16" font-weight="700" fill="#71539b">SuperBPE B Reuse*</text>
+<circle cx="559.95" cy="738" r="6" fill="#71539b"/>
+<text x="811" y="744" text-anchor="end" font-size="16" font-weight="700" fill="#71539b">0.10412%</text>
+<text x="919" y="744" text-anchor="end" font-size="16" font-weight="700" fill="#71539b">1.2675</text>
+<text x="1005" y="744" text-anchor="end" font-size="16" font-weight="700" fill="#71539b">6</text>
 <text x="59" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">20</text>
-<text x="77" y="774" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE B · 65% · standard</text>
-<circle cx="561.14" cy="768" r="4" fill="#627f94"/>
-<text x="811" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10956%</text>
-<text x="919" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3109</text>
-<text x="1005" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">15</text>
-<text x="59" y="804" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">21</text>
-<text x="77" y="804" text-anchor="start" font-size="16" font-weight="700" fill="#162f43">SuperBPE B (96k)</text>
-<circle cx="562.64" cy="798" r="6" fill="#162f43"/>
-<text x="811" y="804" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">0.11679%</text>
-<text x="919" y="804" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">1.2675</text>
-<text x="1005" y="804" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">5</text>
-<text x="59" y="834" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">22</text>
-<text x="77" y="834" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-128k</text>
-<circle cx="570.26" cy="828" r="4" fill="#627f94"/>
-<text x="811" y="834" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.16162%</text>
-<text x="919" y="834" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4895</text>
-<text x="1005" y="834" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">21</text>
+<text x="77" y="774" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 65% · digits + hyphens</text>
+<circle cx="561.08" cy="768" r="4" fill="#627f94"/>
+<text x="811" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10929%</text>
+<text x="919" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2877</text>
+<text x="1005" y="774" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">9</text>
+<text x="59" y="804" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">21</text>
+<text x="77" y="804" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE B · 65% · standard</text>
+<circle cx="561.14" cy="798" r="4" fill="#627f94"/>
+<text x="811" y="804" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.10956%</text>
+<text x="919" y="804" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3109</text>
+<text x="1005" y="804" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">16</text>
+<text x="59" y="834" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">22</text>
+<text x="77" y="834" text-anchor="start" font-size="16" font-weight="700" fill="#162f43">SuperBPE B · 96k</text>
+<circle cx="562.64" cy="828" r="6" fill="#162f43"/>
+<text x="811" y="834" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">0.11679%</text>
+<text x="919" y="834" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">1.2675</text>
+<text x="1005" y="834" text-anchor="end" font-size="16" font-weight="700" fill="#162f43">6</text>
 <text x="59" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">23</text>
-<text x="77" y="864" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 65% · standard</text>
-<circle cx="570.54" cy="858" r="4" fill="#627f94"/>
-<text x="811" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.16359%</text>
-<text x="919" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3013</text>
-<text x="1005" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">13</text>
+<text x="77" y="864" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-128k</text>
+<circle cx="570.26" cy="858" r="4" fill="#627f94"/>
+<text x="811" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.16162%</text>
+<text x="919" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4895</text>
+<text x="1005" y="864" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">22</text>
 <text x="59" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">24</text>
-<text x="77" y="894" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-en-sb-200k</text>
-<circle cx="570.87" cy="888" r="4" fill="#627f94"/>
-<text x="811" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.16588%</text>
-<text x="919" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.2263</text>
-<text x="1005" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">52</text>
+<text x="77" y="894" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 65% · standard</text>
+<circle cx="570.54" cy="888" r="4" fill="#627f94"/>
+<text x="811" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.16359%</text>
+<text x="919" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3013</text>
+<text x="1005" y="894" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">14</text>
 <text x="59" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">25</text>
-<text x="77" y="924" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-bpe80m-128k</text>
-<circle cx="571.89" cy="918" r="4" fill="#627f94"/>
-<text x="811" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.17326%</text>
-<text x="919" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5017</text>
-<text x="1005" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">23</text>
+<text x="77" y="924" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-en-sb-200k</text>
+<circle cx="570.87" cy="918" r="4" fill="#627f94"/>
+<text x="811" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.16588%</text>
+<text x="919" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.2263</text>
+<text x="1005" y="924" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">53</text>
 <text x="59" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">26</text>
-<text x="77" y="954" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 65% · digits + hyphens</text>
-<circle cx="572.03" cy="948" r="4" fill="#627f94"/>
-<text x="811" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.17427%</text>
-<text x="919" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2597</text>
-<text x="1005" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2</text>
+<text x="77" y="954" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-bpe80m-128k</text>
+<circle cx="571.89" cy="948" r="4" fill="#627f94"/>
+<text x="811" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.17326%</text>
+<text x="919" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5017</text>
+<text x="1005" y="954" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">24</text>
 <text x="59" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">27</text>
-<text x="77" y="984" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rai-bpe-128k</text>
-<circle cx="572.50" cy="978" r="4" fill="#627f94"/>
-<text x="811" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.17780%</text>
-<text x="919" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4897</text>
-<text x="1005" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">22</text>
+<text x="77" y="984" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 65% · digits + hyphens</text>
+<circle cx="572.03" cy="978" r="4" fill="#627f94"/>
+<text x="811" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.17427%</text>
+<text x="919" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2597</text>
+<text x="1005" y="984" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2</text>
 <text x="59" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">28</text>
-<text x="77" y="1014" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-96k</text>
-<circle cx="573.97" cy="1008" r="4" fill="#627f94"/>
-<text x="811" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.18931%</text>
-<text x="919" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5191</text>
-<text x="1005" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">24</text>
+<text x="77" y="1014" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rai-bpe-128k</text>
+<circle cx="572.50" cy="1008" r="4" fill="#627f94"/>
+<text x="811" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.17780%</text>
+<text x="919" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.4897</text>
+<text x="1005" y="1014" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">23</text>
 <text x="59" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">29</text>
-<text x="77" y="1044" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-sb-128k</text>
-<circle cx="574.71" cy="1038" r="4" fill="#627f94"/>
-<text x="811" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.19543%</text>
-<text x="919" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2894</text>
-<text x="1005" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">11</text>
+<text x="77" y="1044" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-96k</text>
+<circle cx="573.97" cy="1038" r="4" fill="#627f94"/>
+<text x="811" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.18931%</text>
+<text x="919" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5191</text>
+<text x="1005" y="1044" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">25</text>
 <text x="59" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">30</text>
-<text x="77" y="1074" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-bpe80m-96k</text>
-<circle cx="574.84" cy="1068" r="4" fill="#627f94"/>
-<text x="811" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.19650%</text>
-<text x="919" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5358</text>
-<text x="1005" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">27</text>
+<text x="77" y="1074" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-sb-128k</text>
+<circle cx="574.71" cy="1068" r="4" fill="#627f94"/>
+<text x="811" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.19543%</text>
+<text x="919" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2894</text>
+<text x="1005" y="1074" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">12</text>
 <text x="59" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">31</text>
-<text x="77" y="1104" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">mistral-nemo</text>
-<circle cx="575.23" cy="1098" r="4" fill="#627f94"/>
-<text x="811" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.19977%</text>
-<text x="919" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.0667</text>
-<text x="1005" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">50</text>
-<text x="59" y="1134" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">32</text>
-<text x="77" y="1134" text-anchor="start" font-size="16" font-weight="700" fill="#a55a0c">RAI BPE 96k</text>
-<circle cx="575.86" cy="1128" r="6" fill="#a55a0c"/>
-<text x="811" y="1134" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">0.20520%</text>
-<text x="919" y="1134" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">1.5199</text>
-<text x="1005" y="1134" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">26</text>
-<text x="59" y="1164" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">33</text>
-<text x="77" y="1164" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-64k</text>
-<circle cx="577.11" cy="1158" r="4" fill="#627f94"/>
-<text x="811" y="1164" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.21644%</text>
-<text x="919" y="1164" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5727</text>
-<text x="1005" y="1164" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">29</text>
+<text x="77" y="1104" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-bpe80m-96k</text>
+<circle cx="574.84" cy="1098" r="4" fill="#627f94"/>
+<text x="811" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.19650%</text>
+<text x="919" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5358</text>
+<text x="1005" y="1104" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">28</text>
+<text x="59" y="1134" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">32</text>
+<text x="77" y="1134" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">mistral-nemo</text>
+<circle cx="575.23" cy="1128" r="4" fill="#627f94"/>
+<text x="811" y="1134" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.19977%</text>
+<text x="919" y="1134" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.0667</text>
+<text x="1005" y="1134" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">51</text>
+<text x="59" y="1164" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">33</text>
+<text x="77" y="1164" text-anchor="start" font-size="16" font-weight="700" fill="#a55a0c">RAI BPE 96k</text>
+<circle cx="575.86" cy="1158" r="6" fill="#a55a0c"/>
+<text x="811" y="1164" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">0.20520%</text>
+<text x="919" y="1164" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">1.5199</text>
+<text x="1005" y="1164" text-anchor="end" font-size="16" font-weight="700" fill="#a55a0c">27</text>
 <text x="59" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">34</text>
-<text x="77" y="1194" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-sb80m-128k</text>
-<circle cx="578.85" cy="1188" r="4" fill="#627f94"/>
-<text x="811" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.23318%</text>
-<text x="919" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2884</text>
-<text x="1005" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">10</text>
+<text x="77" y="1194" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-64k</text>
+<circle cx="577.11" cy="1188" r="4" fill="#627f94"/>
+<text x="811" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.21644%</text>
+<text x="919" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5727</text>
+<text x="1005" y="1194" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">30</text>
 <text x="59" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">35</text>
-<text x="77" y="1224" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-ent-sb-128k</text>
-<circle cx="578.86" cy="1218" r="4" fill="#627f94"/>
-<text x="811" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.23320%</text>
-<text x="919" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2883</text>
-<text x="1005" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">9</text>
+<text x="77" y="1224" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-sb80m-128k</text>
+<circle cx="578.85" cy="1218" r="4" fill="#627f94"/>
+<text x="811" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.23318%</text>
+<text x="919" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2884</text>
+<text x="1005" y="1224" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">11</text>
 <text x="59" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">36</text>
-<text x="77" y="1254" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rollama-3.1</text>
-<circle cx="579.35" cy="1248" r="4" fill="#627f94"/>
-<text x="811" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.23816%</text>
-<text x="919" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.2390</text>
-<text x="1005" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">53</text>
+<text x="77" y="1254" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-ent-sb-128k</text>
+<circle cx="578.86" cy="1248" r="4" fill="#627f94"/>
+<text x="811" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.23320%</text>
+<text x="919" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2883</text>
+<text x="1005" y="1254" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">10</text>
 <text x="59" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">37</text>
-<text x="77" y="1284" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 70% · standard</text>
-<circle cx="579.63" cy="1278" r="4" fill="#627f94"/>
-<text x="811" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.24103%</text>
-<text x="919" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3305</text>
-<text x="1005" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">16</text>
+<text x="77" y="1284" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rollama-3.1</text>
+<circle cx="579.35" cy="1278" r="4" fill="#627f94"/>
+<text x="811" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.23816%</text>
+<text x="919" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.2390</text>
+<text x="1005" y="1284" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">54</text>
 <text x="59" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">38</text>
-<text x="77" y="1314" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-bpe80m-64k</text>
-<circle cx="580.25" cy="1308" r="4" fill="#627f94"/>
-<text x="811" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.24747%</text>
-<text x="919" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5872</text>
-<text x="1005" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">31</text>
+<text x="77" y="1314" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 70% · standard</text>
+<circle cx="579.63" cy="1308" r="4" fill="#627f94"/>
+<text x="811" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.24103%</text>
+<text x="919" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3305</text>
+<text x="1005" y="1314" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">17</text>
 <text x="59" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">39</text>
-<text x="77" y="1344" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-ent-64k</text>
-<circle cx="580.32" cy="1338" r="4" fill="#627f94"/>
-<text x="811" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.24822%</text>
-<text x="919" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5795</text>
-<text x="1005" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">30</text>
+<text x="77" y="1344" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-bpe80m-64k</text>
+<circle cx="580.25" cy="1338" r="4" fill="#627f94"/>
+<text x="811" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.24747%</text>
+<text x="919" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5872</text>
+<text x="1005" y="1344" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">32</text>
 <text x="59" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">40</text>
-<text x="77" y="1374" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 70% · digits + hyphens</text>
-<circle cx="580.64" cy="1368" r="4" fill="#627f94"/>
-<text x="811" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.25164%</text>
-<text x="919" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2860</text>
-<text x="1005" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">7</text>
+<text x="77" y="1374" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">roen-ent-64k</text>
+<circle cx="580.32" cy="1368" r="4" fill="#627f94"/>
+<text x="811" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.24822%</text>
+<text x="919" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5795</text>
+<text x="1005" y="1374" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">31</text>
 <text x="59" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">41</text>
-<text x="77" y="1404" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE B · 70% · standard</text>
-<circle cx="580.95" cy="1398" r="4" fill="#627f94"/>
-<text x="811" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.25493%</text>
-<text x="919" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3083</text>
-<text x="1005" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">14</text>
+<text x="77" y="1404" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE C · 70% · digits + hyphens</text>
+<circle cx="580.64" cy="1398" r="4" fill="#627f94"/>
+<text x="811" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.25164%</text>
+<text x="919" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2860</text>
+<text x="1005" y="1404" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">8</text>
 <text x="59" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">42</text>
-<text x="77" y="1434" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-bilingual</text>
-<circle cx="581.38" cy="1428" r="4" fill="#627f94"/>
-<text x="811" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.25968%</text>
-<text x="919" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9001</text>
-<text x="1005" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">45</text>
+<text x="77" y="1434" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE B · 70% · standard</text>
+<circle cx="580.95" cy="1428" r="4" fill="#627f94"/>
+<text x="811" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.25493%</text>
+<text x="919" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3083</text>
+<text x="1005" y="1434" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">15</text>
 <text x="59" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">43</text>
-<text x="77" y="1464" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">superbpe-olmo2</text>
-<circle cx="581.74" cy="1458" r="4" fill="#627f94"/>
-<text x="811" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.26371%</text>
-<text x="919" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.1980</text>
-<text x="1005" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">51</text>
+<text x="77" y="1464" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-bilingual</text>
+<circle cx="581.38" cy="1458" r="4" fill="#627f94"/>
+<text x="811" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.25968%</text>
+<text x="919" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9001</text>
+<text x="1005" y="1464" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">46</text>
 <text x="59" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">44</text>
-<text x="77" y="1494" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rai-bpe-64k</text>
-<circle cx="581.94" cy="1488" r="4" fill="#627f94"/>
-<text x="811" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.26594%</text>
-<text x="919" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5726</text>
-<text x="1005" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">28</text>
+<text x="77" y="1494" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">superbpe-olmo2</text>
+<circle cx="581.74" cy="1488" r="4" fill="#627f94"/>
+<text x="811" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.26371%</text>
+<text x="919" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.1980</text>
+<text x="1005" y="1494" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">52</text>
 <text x="59" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">45</text>
-<text x="77" y="1524" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE B · 70% · digits + hyphens</text>
-<circle cx="582.12" cy="1518" r="4" fill="#627f94"/>
-<text x="811" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.26800%</text>
-<text x="919" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2652</text>
-<text x="1005" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">3</text>
+<text x="77" y="1524" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rai-bpe-64k</text>
+<circle cx="581.94" cy="1518" r="4" fill="#627f94"/>
+<text x="811" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.26594%</text>
+<text x="919" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5726</text>
+<text x="1005" y="1524" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">29</text>
 <text x="59" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">46</text>
-<text x="77" y="1554" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 70% · standard</text>
-<circle cx="585.81" cy="1548" r="4" fill="#627f94"/>
-<text x="811" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.31368%</text>
-<text x="919" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3002</text>
-<text x="1005" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">12</text>
+<text x="77" y="1554" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE B · 70% · digits + hyphens</text>
+<circle cx="582.12" cy="1548" r="4" fill="#627f94"/>
+<text x="811" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.26800%</text>
+<text x="919" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2652</text>
+<text x="1005" y="1554" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">3</text>
 <text x="59" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">47</text>
-<text x="77" y="1584" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 70% · digits + hyphens</text>
-<circle cx="587.00" cy="1578" r="4" fill="#627f94"/>
-<text x="811" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.32999%</text>
-<text x="919" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2586</text>
-<text x="1005" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1</text>
+<text x="77" y="1584" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 70% · standard</text>
+<circle cx="585.81" cy="1578" r="4" fill="#627f94"/>
+<text x="811" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.31368%</text>
+<text x="919" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.3002</text>
+<text x="1005" y="1584" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">13</text>
 <text x="59" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">48</text>
-<text x="77" y="1614" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">openeurollm-128k-v2</text>
-<circle cx="591.27" cy="1608" r="4" fill="#627f94"/>
-<text x="811" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.39592%</text>
-<text x="919" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9850</text>
-<text x="1005" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">49</text>
+<text x="77" y="1614" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">SuperBPE A · 70% · digits + hyphens</text>
+<circle cx="587.00" cy="1608" r="4" fill="#627f94"/>
+<text x="811" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.32999%</text>
+<text x="919" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.2586</text>
+<text x="1005" y="1614" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1</text>
 <text x="59" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">49</text>
-<text x="77" y="1644" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">openeurollm-256k-v2</text>
-<circle cx="592.97" cy="1638" r="4" fill="#627f94"/>
-<text x="811" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.42575%</text>
-<text x="919" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.8477</text>
-<text x="1005" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">44</text>
+<text x="77" y="1644" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">openeurollm-128k-v2</text>
+<circle cx="591.27" cy="1638" r="4" fill="#627f94"/>
+<text x="811" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.39592%</text>
+<text x="919" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9850</text>
+<text x="1005" y="1644" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">50</text>
 <text x="59" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">50</text>
-<text x="77" y="1674" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">salamandra</text>
-<circle cx="593.91" cy="1668" r="4" fill="#627f94"/>
-<text x="811" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.44303%</text>
-<text x="919" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7743</text>
-<text x="1005" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">41</text>
+<text x="77" y="1674" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">openeurollm-256k-v2</text>
+<circle cx="592.97" cy="1668" r="4" fill="#627f94"/>
+<text x="811" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.42575%</text>
+<text x="919" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.8477</text>
+<text x="1005" y="1674" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">45</text>
 <text x="59" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">51</text>
-<text x="77" y="1704" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">neurograf-80k</text>
-<circle cx="607.32" cy="1698" r="4" fill="#627f94"/>
-<text x="811" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.78485%</text>
-<text x="919" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7339</text>
-<text x="1005" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">38</text>
+<text x="77" y="1704" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">salamandra</text>
+<circle cx="593.91" cy="1698" r="4" fill="#627f94"/>
+<text x="811" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.44303%</text>
+<text x="919" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7743</text>
+<text x="1005" y="1704" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">42</text>
 <text x="59" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">52</text>
-<text x="77" y="1734" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rogpt2</text>
-<circle cx="617.11" cy="1728" r="4" fill="#627f94"/>
-<text x="811" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.19162%</text>
-<text x="919" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5893</text>
-<text x="1005" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">32</text>
+<text x="77" y="1734" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">neurograf-80k</text>
+<circle cx="607.32" cy="1728" r="4" fill="#627f94"/>
+<text x="811" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">0.78485%</text>
+<text x="919" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.7339</text>
+<text x="1005" y="1734" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">39</text>
 <text x="59" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">53</text>
-<text x="77" y="1764" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-ro-raw</text>
-<circle cx="620.36" cy="1758" r="4" fill="#627f94"/>
-<text x="811" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.36856%</text>
-<text x="919" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9170</text>
-<text x="1005" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">47</text>
+<text x="77" y="1764" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rogpt2</text>
+<circle cx="617.11" cy="1758" r="4" fill="#627f94"/>
+<text x="811" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.19162%</text>
+<text x="919" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.5893</text>
+<text x="1005" y="1764" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">33</text>
 <text x="59" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">54</text>
-<text x="77" y="1794" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-ro-normalized</text>
-<circle cx="620.45" cy="1788" r="4" fill="#627f94"/>
-<text x="811" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.37380%</text>
-<text x="919" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9099</text>
-<text x="1005" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">46</text>
+<text x="77" y="1794" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-ro-raw</text>
+<circle cx="620.36" cy="1788" r="4" fill="#627f94"/>
+<text x="811" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.36856%</text>
+<text x="919" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9170</text>
+<text x="1005" y="1794" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">48</text>
 <text x="59" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">55</text>
-<text x="77" y="1824" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">utf8-bytes</text>
-<circle cx="662.40" cy="1818" r="4" fill="#627f94"/>
-<text x="811" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">8.22012%</text>
-<text x="919" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">6.7853</text>
-<text x="1005" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">56</text>
+<text x="77" y="1824" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-ro-normalized</text>
+<circle cx="620.45" cy="1818" r="4" fill="#627f94"/>
+<text x="811" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.37380%</text>
+<text x="919" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">1.9099</text>
+<text x="1005" y="1824" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">47</text>
 <text x="59" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">56</text>
-<text x="77" y="1854" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-ro-stripped</text>
-<circle cx="684.23" cy="1848" r="4" fill="#627f94"/>
-<text x="811" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">20.85208%</text>
-<text x="919" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.5212</text>
-<text x="1005" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">55</text>
-<text x="32" y="1899" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Local additions to the 54 registered candidates. The three highlighted B profiles use 65% Romanian.</text>
-<text x="32" y="1929" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">† Unknown IDs or text lost on decoding. A zero fallback rate can hide lost characters.</text>
-<text x="32" y="1959" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">FR ranks tokens per word. Ties share a rank. The separate JSON controls are excluded from both rankings.</text>
+<text x="77" y="1854" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">utf8-bytes</text>
+<circle cx="662.40" cy="1848" r="4" fill="#627f94"/>
+<text x="811" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">8.22012%</text>
+<text x="919" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">6.7853</text>
+<text x="1005" y="1854" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">57</text>
+<text x="59" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">57</text>
+<text x="77" y="1884" text-anchor="start" font-size="16" font-weight="450" fill="#162f43">rost-tok-ro-stripped</text>
+<circle cx="684.23" cy="1878" r="4" fill="#627f94"/>
+<text x="811" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">20.85208%</text>
+<text x="919" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">2.5212</text>
+<text x="1005" y="1884" text-anchor="end" font-size="16" font-weight="450" fill="#162f43">56</text>
+<text x="32" y="1929" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">* Local additions to the original 54 entries. The v1.4.0 default is SuperBPE B Unicode + regional.</text>
+<text x="32" y="1959" text-anchor="start" font-size="16" font-weight="500" fill="#162f43">† Unknown IDs or text lost on decoding. A zero fallback rate can hide lost characters.</text>
+<text x="32" y="1989" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">FR ranks tokens per word. Ties share a rank. The separate JSON controls are excluded from both rankings.</text>
 </svg>

@@ -2,17 +2,18 @@
 
 [Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [JSON](gate.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, SuperBPE B and SuperBPE C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. SuperBPE B Reuse changes boundaries using existing IDs. SuperBPE B Unicode adds 512 IDs to the SuperBPE B vocabulary. SuperBPE B Unicode + regional keeps all 96,512 Unicode IDs and adds 1,792 entries for a total of 98,304. In the tables, bold marks the package default, **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens**, when present.
 
-**26 of 27 passed.** The curated check requires at least 20% fewer pooled tokens than each reference tokenizer, exact round trips, preserved Romanian diacritics and no emitted control IDs. This run covers Wikipedia, legal texts and books only. It makes no claim about web or English holdouts.
+**27 of 28 passed.** The curated check requires at least 20% fewer pooled tokens than each reference tokenizer, exact round trips, preserved Romanian diacritics and no emitted control IDs. This run covers Wikipedia, legal texts and books only. It makes no claim about web or English holdouts.
 
 Each cell gives the point reduction and a 95% paired interval from 1,000 document resamples. Only the point estimate enters the threshold test. Positive values mean fewer tokens.
 
 | Tokenizer | Tokens | Llama 3 8B | Gemma 3 4B | EuroLLM 9B | Result |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 41.45% [39.11%, 43.43%] | 35.58% [33.03%, 37.95%] | 35.58% [33.17%, 37.83%] | Pass |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 2,236,619 | 41.41% [39.23%, 43.27%] | 35.54% [33.16%, 37.85%] | 35.54% [33.26%, 37.74%] | Pass |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 41.34% [39.10%, 43.39%] | 35.46% [33.07%, 37.54%] | 35.46% [33.22%, 37.45%] | Pass |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,240,189 | 41.32% [39.11%, 43.19%] | 35.44% [33.04%, 37.76%] | 35.44% [33.14%, 37.66%] | Pass |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,240,189 | 41.32% [39.11%, 43.19%] | 35.44% [33.04%, 37.76%] | 35.44% [33.14%, 37.66%] | Pass |
 | SuperBPE B · 65% Romanian · digits + hyphens | 2,241,911 | 41.27% [39.06%, 43.15%] | 35.39% [32.92%, 37.70%] | 35.39% [33.09%, 37.62%] | Pass |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,241,911 | 41.27% [39.06%, 43.15%] | 35.39% [32.92%, 37.70%] | 35.39% [33.09%, 37.62%] | Pass |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,242,420 | 41.26% [39.07%, 43.22%] | 35.37% [33.06%, 37.43%] | 35.38% [33.24%, 37.34%] | Pass |
@@ -47,8 +48,9 @@ Domain columns give characters per token. Errors count failed document round tri
 | Tokenizer | Wikipedia | Legal | Books | Errors | Δ diacritics | Controls |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 4.611 | 5.655 | 4.723 | 0 | 0 | 0 |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 4.625 | 5.627 | 4.710 | 0 | 0 | 0 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 4.615 | 5.615 | 4.723 | 0 | 0 | 0 |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 4.612 | 5.625 | 4.708 | 0 | 0 | 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 4.612 | 5.625 | 4.708 | 0 | 0 | 0 |
 | SuperBPE B · 65% Romanian · digits + hyphens | 4.607 | 5.623 | 4.707 | 0 | 0 | 0 |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 4.607 | 5.623 | 4.707 | 0 | 0 | 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 4.615 | 5.595 | 4.717 | 0 | 0 | 0 |
@@ -81,8 +83,9 @@ Runs of at least two spaces, tabs or nonbreaking spaces become one ordinary spac
 | Tokenizer | Collapsed tokens | Llama 3 8B | Gemma 3 4B | EuroLLM 9B |
 | --- | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,195,082 | 41.91% | 35.47% | 35.13% |
+| **SuperBPE B Unicode + regional · 65% Romanian · digits + hyphens** | 2,196,903 | 41.86% | 35.41% | 35.08% |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,190,249 | 42.03% | 35.61% | 35.27% |
-| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,200,474 | 41.76% | 35.31% | 34.97% |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,200,474 | 41.76% | 35.31% | 34.97% |
 | SuperBPE B · 65% Romanian · digits + hyphens | 2,202,194 | 41.72% | 35.26% | 34.92% |
 | SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,202,194 | 41.72% | 35.26% | 34.92% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,195,476 | 41.90% | 35.46% | 35.12% |

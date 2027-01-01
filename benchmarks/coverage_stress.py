@@ -4,25 +4,27 @@ from hashlib import sha256
 from itertools import islice
 from pathlib import Path
 
-from rai_superbpe import B96, load, normalize
+from rai_superbpe import B96, REGIONAL, load, normalize
 
 from .common import COVERAGE, ROOT, read, write
 from .json_stress import cases
 
+PROFILES = (*COVERAGE, REGIONAL)
+
 
 def verify(count, seed=742909):
     base = load(B96)
-    engines = [(load(name, backend="cython"), load(name, backend="portable")) for name in COVERAGE]
+    engines = [(load(name, backend="cython"), load(name, backend="portable")) for name in PROFILES]
     stream = iter(cases([base.id_to_token(i) for i in range(128)], seed, count))
     digest = sha256()
-    results = {name: {"checked": 0, "changed": 0, "saved": 0} for name in COVERAGE}
+    results = {name: {"checked": 0, "changed": 0, "saved": 0} for name in PROFILES}
     while batch := list(islice(stream, 256)):
         texts = [text for _, text in batch]
         for text in texts:
             digest.update(text.encode("utf-8") + b"\0")
         old = base.raw_batch(texts)
         first = base._raw.encode_batch_fast(texts, add_special_tokens=False)
-        for name, (tok, portable) in zip(COVERAGE, engines, strict=True):
+        for name, (tok, portable) in zip(PROFILES, engines, strict=True):
             ids = tok.raw_batch(texts)
             if ids != portable.raw_batch(texts):
                 raise ValueError(f"{name} Cython and portable ID mismatch")

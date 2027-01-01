@@ -6,14 +6,16 @@ import json
 from pathlib import Path
 
 from rai_superbpe import normalize
-from rai_superbpe.names import COVERAGE
+from rai_superbpe.names import COVERAGE, REGIONAL
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENT = ROOT / "reports" / "experiment"
 PUBLIC = ("wiki", "books", "legal")
 PARENTS = ("ro70-both", "ro70-baseline", "quota-both", "quota-baseline")
 MATRIX = tuple(parent + suffix for parent in PARENTS for suffix in ("", "-A", "-B", "-C"))
-MODELS = MATRIX + COVERAGE + ("ro70-digits", "ro70-hyphen", "quota-digits", "quota-hyphen")
+# Only the original 12 fits have calibrated single-stage boundary programs.
+NATIVE_FITS = tuple(sorted(set(MATRIX) - set(PARENTS)))
+MODELS = MATRIX + COVERAGE + (REGIONAL, "ro70-digits", "ro70-hyphen", "quota-digits", "quota-hyphen")
 
 
 def report_name(name: str) -> str:

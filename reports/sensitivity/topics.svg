@@ -3,7 +3,7 @@
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect x="0" y="0" width="1040.00" height="793" rx="18" fill="#f4f7f9"/>
 <text x="30" y="42" text-anchor="start" font-size="29" font-weight="700" fill="#162f43">Where does the token cost change most?</text>
-<text x="30" y="78" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">SuperBPE B Unicode minus RAI BPE 96k   /   tokens per rewrite   /   95% family intervals</text>
+<text x="30" y="78" text-anchor="start" font-size="17" font-weight="400" fill="#4b6477">SuperBPE B Unicode + regional minus RAI BPE 96k   /   tokens per rewrite   /   95% family intervals</text>
 <text x="30" y="123" text-anchor="start" font-size="16" font-weight="650" fill="#162f43">Topic</text>
 <text x="285" y="123" text-anchor="end" font-size="16" font-weight="650" fill="#4b6477">Families</text>
 <text x="448" y="123" text-anchor="middle" font-size="17" font-weight="650" fill="#162f43">Net change</text>
@@ -116,78 +116,78 @@
 <path d="M832.67 422.00 L832.67 430.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
 <circle cx="792.67" cy="426" r="4.5" fill="#3466af"/>
 <text x="1003" y="431" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.17</text>
-<text x="30" y="469" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Forum, chat and SMS</text>
-<text x="285" y="469" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">7</text>
-<path d="M413.71 464.00 L505.14 464.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M413.71 460.00 L413.71 468.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M505.14 460.00 L505.14 468.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="459.43" cy="464" r="4.5" fill="#a55a0c"/>
-<text x="645" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.14</text>
-<path d="M783.14 464.00 L863.14 464.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M783.14 460.00 L783.14 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M863.14 460.00 L863.14 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="826.57" cy="464" r="4.5" fill="#3466af"/>
-<text x="1003" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.26</text>
-<text x="30" y="507" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Legacy cedillas</text>
-<text x="285" y="507" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">9</text>
-<path d="M448.00 502.00 L448.00 502.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<text x="30" y="469" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Legacy cedillas</text>
+<text x="285" y="469" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">9</text>
+<path d="M448.00 464.00 L448.00 464.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M448.00 460.00 L448.00 468.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M448.00 460.00 L448.00 468.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="448.00" cy="464" r="4.5" fill="#a55a0c"/>
+<text x="645" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.00</text>
+<path d="M806.00 464.00 L806.00 464.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M806.00 460.00 L806.00 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M806.00 460.00 L806.00 468.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="806.00" cy="464" r="4.5" fill="#3466af"/>
+<text x="1003" y="469" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.00</text>
+<text x="30" y="507" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Contractions</text>
+<text x="285" y="507" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">8</text>
+<path d="M418.00 502.00 L448.00 502.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M418.00 498.00 L418.00 506.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M448.00 498.00 L448.00 506.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M448.00 498.00 L448.00 506.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="448.00" cy="502" r="4.5" fill="#a55a0c"/>
-<text x="645" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">+0.00</text>
-<path d="M806.00 502.00 L806.00 502.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="438.00" cy="502" r="4.5" fill="#a55a0c"/>
+<text x="645" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.12</text>
+<path d="M806.00 502.00 L836.00 502.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
 <path d="M806.00 498.00 L806.00 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M806.00 498.00 L806.00 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="806.00" cy="502" r="4.5" fill="#3466af"/>
-<text x="1003" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.00</text>
-<text x="30" y="545" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Punctuation</text>
-<text x="285" y="545" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">5</text>
-<path d="M438.40 540.00 L448.00 540.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M438.40 536.00 L438.40 544.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M448.00 536.00 L448.00 544.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="444.80" cy="540" r="4.5" fill="#a55a0c"/>
-<text x="645" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.04</text>
-<path d="M806.00 540.00 L815.60 540.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M806.00 536.00 L806.00 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M815.60 536.00 L815.60 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="809.20" cy="540" r="4.5" fill="#3466af"/>
-<text x="1003" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.04</text>
-<text x="30" y="583" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Contractions</text>
-<text x="285" y="583" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">8</text>
-<path d="M418.00 578.00 L448.00 578.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M418.00 574.00 L418.00 582.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M836.00 498.00 L836.00 506.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="816.00" cy="502" r="4.5" fill="#3466af"/>
+<text x="1003" y="507" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.12</text>
+<text x="30" y="545" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Forum, chat and SMS</text>
+<text x="285" y="545" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">7</text>
+<path d="M390.86 540.00 L482.29 540.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M390.86 536.00 L390.86 544.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M482.29 536.00 L482.29 544.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="436.57" cy="540" r="4.5" fill="#a55a0c"/>
+<text x="645" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.14</text>
+<path d="M783.14 540.00 L863.14 540.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M783.14 536.00 L783.14 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M863.14 536.00 L863.14 544.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="826.57" cy="540" r="4.5" fill="#3466af"/>
+<text x="1003" y="545" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.26</text>
+<text x="30" y="583" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Simulated OCR</text>
+<text x="285" y="583" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">6</text>
+<path d="M408.00 578.00 L448.00 578.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M408.00 574.00 L408.00 582.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M448.00 574.00 L448.00 582.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="438.00" cy="578" r="4.5" fill="#a55a0c"/>
-<text x="645" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.12</text>
-<path d="M806.00 578.00 L836.00 578.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="434.67" cy="578" r="4.5" fill="#a55a0c"/>
+<text x="645" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.17</text>
+<path d="M766.00 578.00 L806.00 578.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M766.00 574.00 L766.00 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M806.00 574.00 L806.00 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M836.00 574.00 L836.00 582.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="816.00" cy="578" r="4.5" fill="#3466af"/>
-<text x="1003" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">+0.12</text>
-<text x="30" y="621" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Simulated OCR</text>
-<text x="285" y="621" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">6</text>
-<path d="M408.00 616.00 L448.00 616.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M408.00 612.00 L408.00 620.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="792.67" cy="578" r="4.5" fill="#3466af"/>
+<text x="1003" y="583" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.17</text>
+<text x="30" y="621" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Dates and times</text>
+<text x="285" y="621" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">3</text>
+<path d="M416.00 616.00 L448.00 616.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M416.00 612.00 L416.00 620.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M448.00 612.00 L448.00 620.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="434.67" cy="616" r="4.5" fill="#a55a0c"/>
-<text x="645" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.17</text>
-<path d="M766.00 616.00 L806.00 616.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M766.00 612.00 L766.00 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="426.67" cy="616" r="4.5" fill="#a55a0c"/>
+<text x="645" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.27</text>
+<path d="M774.00 616.00 L806.00 616.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M774.00 612.00 L774.00 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M806.00 612.00 L806.00 620.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="792.67" cy="616" r="4.5" fill="#3466af"/>
-<text x="1003" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.17</text>
-<text x="30" y="659" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Dates and times</text>
-<text x="285" y="659" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">3</text>
-<path d="M416.00 654.00 L448.00 654.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
-<path d="M416.00 650.00 L416.00 658.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="784.67" cy="616" r="4.5" fill="#3466af"/>
+<text x="1003" y="621" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.27</text>
+<text x="30" y="659" text-anchor="start" font-size="16" font-weight="600" fill="#162f43">Punctuation</text>
+<text x="285" y="659" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">5</text>
+<path d="M348.80 654.00 L448.00 654.00" fill="none" stroke="#a55a0c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M348.80 650.00 L348.80 658.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
 <path d="M448.00 650.00 L448.00 658.00" fill="none" stroke="#a55a0c" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="426.67" cy="654" r="4.5" fill="#a55a0c"/>
-<text x="645" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.27</text>
-<path d="M774.00 654.00 L806.00 654.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
-<path d="M774.00 650.00 L774.00 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<path d="M806.00 650.00 L806.00 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
-<circle cx="784.67" cy="654" r="4.5" fill="#3466af"/>
-<text x="1003" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.27</text>
-<text x="30" y="741" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Right of zero means a larger change for SuperBPE B Unicode. Topics contain 3 to 11 families each.</text>
+<circle cx="412.80" cy="654" r="4.5" fill="#a55a0c"/>
+<text x="645" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#a55a0c">-0.44</text>
+<path d="M710.00 654.00 L815.60 654.00" fill="none" stroke="#3466af" stroke-width="2" stroke-dasharray="none"/>
+<path d="M710.00 650.00 L710.00 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M815.60 650.00 L815.60 658.00" fill="none" stroke="#3466af" stroke-width="1.5" stroke-dasharray="none"/>
+<circle cx="777.20" cy="654" r="4.5" fill="#3466af"/>
+<text x="1003" y="659" text-anchor="end" font-size="16" font-weight="650" fill="#3466af">-0.36</text>
+<text x="30" y="741" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Right of zero means a larger change for the default. Topics contain 3 to 11 families each.</text>
 <text x="30" y="770" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">These exploratory intervals do not account for the number of topics inspected.</text>
 </svg>

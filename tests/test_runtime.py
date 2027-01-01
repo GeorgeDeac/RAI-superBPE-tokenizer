@@ -3,7 +3,7 @@ import shutil
 
 import pytest
 
-from rai_superbpe import B96, DEFAULT, MODELS, SuperBPE, available, load, load_path, normalize, raw_batch
+from rai_superbpe import B96, DEFAULT, UNICODE, MODELS, SuperBPE, available, load, load_path, normalize, raw_batch
 
 
 @pytest.fixture(scope="module")
@@ -12,8 +12,8 @@ def tok():
 
 
 def test_catalog_and_modes(tok):
-    assert len(available()) == 27
-    assert tok.get_vocab_size() == 96_512
+    assert len(available()) == 28
+    assert tok.get_vocab_size() == 98_304
     base = load("bpe-96k-ro70")
     assert [base.id_to_token(i) for i in range(128)] == [tok.id_to_token(i) for i in range(128)]
     for model in [base, tok]:
@@ -82,8 +82,15 @@ def test_embeddings_and_alignment(tok):
         torch.testing.assert_close(w[i], .8 * old[parts].sum(0)/len(parts)**.5 + .6*old[i])
 
 
-def test_unicode_default_and_legacy_ids(tok):
-    assert DEFAULT == "quota-both-B-unicode"
+def test_regional_default_and_legacy_ids(tok):
+    assert DEFAULT == "quota-both-B-unicode-regional"
+    previous = load(UNICODE)
+    assert previous.get_vocab_size() == 96_512
+    assert tok.rules[:16_512] == previous.rules
+    assert tok._surface[:96_512] == previous._surface
+    assert tok.encode("🙂").ids == [96516]
+    assert tok.encode("нд").ids == [98303]
+    assert previous.encode("🙂").ids != [96516]
     assert tok.encode(" Č").ids == [96106]
     legacy = load(B96)
     assert legacy.get_vocab_size() == 96000
@@ -99,3 +106,20 @@ def test_cli_default_and_legacy_ids(monkeypatch, capsys):
         monkeypatch.setattr(sys, "argv", ["rai-superbpe", *args, "encode", " Č"])
         main()
         assert capsys.readouterr().out.strip() == expected
+
+    for args, model in (([], DEFAULT), (["--model", UNICODE], UNICODE)):
+        monkeypatch.setattr(sys, "argv", ["rai-superbpe", *args, "encode", "🙂нд"])
+        main()
+        assert capsys.readouterr().out.strip() == str(load(model).encode("🙂нд").ids)
+
+
+def test_release_is_the_reproducible_append_only_fit(tmp_path):
+    from training.selection import build
+
+    dest = tmp_path / "regional"
+    build("append", dest)
+    for filename in ("manifest.json", "stage1.json", "rules.tsv", "alignment.json", "fit_to_aligned.json"):
+        assert (dest / filename).read_bytes() == (MODELS / DEFAULT / filename).read_bytes()
+    current, old = load(aligned=True), load(UNICODE, aligned=True)
+    assert current._surface[:96_512] == old._surface
+    assert current.perm == old.perm + list(range(96_512, 98_304))
