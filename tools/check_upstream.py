@@ -39,12 +39,13 @@ def check(dest, checkpoint, revision, all_variants=False):
         from huggingface_hub import hf_hub_download
         path = hf_hub_download(checkpoint, "catalog.json", token=False, **options)
         catalog = json.loads(Path(path).read_bytes())
-        assert len({v["id"] for v in catalog["variants"]}) == 12
+        assert len({v["id"] for v in catalog["variants"]}) == len(catalog["variants"]) == 14
         for variant in catalog["variants"]:
             tok = AutoTokenizer.from_pretrained(checkpoint, subfolder=variant["subfolder"] or "",
                                                  trust_remote_code=False, **options)
             assert type(tok) is type(tokenizer) and tok._digests == variant["sha256"]
-            probes = [text, " de la", "🇷🇴! Şi S\u0327"] + [tok.engine.id_to_token(i) for i in range(128)]
+            probes = [text, " de la", "🇷🇴! Şi S\u0327", " Č", " ■"] + [tok.engine.id_to_token(i) for i in range(128)]
+            assert tok.vocab_size == variant["vocabulary"]
             reference = tok.engine.encode_batch(probes, literal=True)
             batch = tok(probes, return_offsets_mapping=True)
             assert batch.is_fast and batch.input_ids == [r.ids for r in reference]
@@ -60,6 +61,6 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("--checkpoint", default="XooR/RAI-superBPE-tokenizer")
     parser.add_argument("--revision")
-    parser.add_argument("--all", action="store_true", help="Also check all 12 published Hub bundles")
+    parser.add_argument("--all", action="store_true", help="Also check all 14 published Hub bundles")
     args = parser.parse_args()
     check(args.destination, args.checkpoint, args.revision, args.all)

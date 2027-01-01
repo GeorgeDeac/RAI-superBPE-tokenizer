@@ -5,7 +5,7 @@ The wheel includes 12 trained SuperBPE variants, two byte coverage profiles and 
 No model weights or network connection are required to use the bundled tokenizers.
 
 ```sh
-python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@main"
+python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.2.0"
 ```
 
 Python 3.11 or newer is required. The core
@@ -16,7 +16,7 @@ registers the fast tokenizer when AutoTokenizer is imported.
 import rai_superbpe
 from transformers import AutoTokenizer
 
-tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer")
+tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer", revision="v1.2.0", trust_remote_code=False)
 assert tok.is_fast
 print(tok("Și-a luat o carte de la bibliotecă în 2026.").tokens())
 ```
@@ -30,6 +30,11 @@ span multiple words. Use original strings and character offsets for annotations.
 Plain text keeps control spellings literal. Use `apply_chat_template` to insert
 trusted chat controls. Text is normalized to NFC and Romanian cedillas are mapped
 to comma-below letters. Pair checkpoints with their exact tokenizer and ID layout.
+
+Version 1.2.0 keeps B as the default. For new training, use
+`subfolder="variants/ro65-digits-hyphens-b-reuse"` to keep 96,000 rows or
+`subfolder="variants/ro65-digits-hyphens-b-unicode"` for 96,512 rows. Both
+profiles can change input IDs. See the [coverage measurements](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/v1.2.0/reports/coverage).
 
 [Documentation and benchmarks](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/main)
 · [Tokenizer files](https://huggingface.co/XooR/RAI-superBPE-tokenizer)

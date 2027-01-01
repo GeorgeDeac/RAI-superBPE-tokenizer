@@ -8,7 +8,7 @@ SuperBPE learns its vocabulary in **two stages**. The first starts with UTF-8 by
 
 This repository includes **12 trained SuperBPE variants** developed at [capablanca.ai](https://capablanca.ai), two [byte coverage options](#byte-fallback-on-the-shared-g2-corpus) for B, the original RAI BPE tokenizer and the code to train and compare them locally with Python and a CPU.
 
-**Using Transformers?** [Load SuperBPE B with `AutoTokenizer`](#hugging-face-transformers). The default fast tokenizer runs both trained stages and supports batching, character offsets and chat templates.
+**New in [v1.2.0](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0)** · [B Reuse and B Unicode](#byte-fallback-on-the-shared-g2-corpus) reduce split characters. The default B and all 12 original fits keep their existing token IDs. [Load any of the 14 configurations with Transformers](#hugging-face-transformers).
 
 > **Why SuperBPE B is the default.** B uses one integer ID per token, which fits standard training and serving tools. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
 
@@ -408,14 +408,14 @@ Use **`RAISuperBPETokenizerFast`** for training and inference. Both loading meth
 Install the release with the `[hf]` extra, which lets Transformers load the tokenizer without running Python code from the Hub. From a local checkout, you can use `python -m pip install -e ".[hf]"` instead.
 
 ```sh
-python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.1.0"
+python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.2.0"
 ```
 
 ```python
 import rai_superbpe  # Registers the fast tokenizer with Transformers
 from transformers import AutoTokenizer
 
-tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer", trust_remote_code=False)
+tok = AutoTokenizer.from_pretrained("XooR/RAI-superBPE-tokenizer", revision="v1.2.0", trust_remote_code=False)
 text = "Și-a luat o carte de la bibliotecă în 2026."
 row = tok(text)
 assert tok.is_fast and len(row.input_ids) == 9
@@ -425,18 +425,29 @@ assert tok.decode(row.input_ids) == text
 
 To work offline, use `tok = rai_superbpe.RAISuperBPETokenizerFast.from_rai()` to load the bundled SuperBPE B checkpoint. For preprocessing that only needs IDs, use `tok.encode_batch_fast(texts)`.
 
-**Reuse and Unicode** ship in this checkout. Install it with `python -m pip install -e ".[hf]"` for these profiles. The pinned v1.1.0 release and Hub revision below contain the original 12 fits.
+**Choose a byte coverage profile for new training.** Both profiles are available from the Hub and in the installed package. The default B lives at the repository root.
+
+| Profile | Hugging Face `subfolder` | Offline `from_rai()` ID | Vocabulary |
+|---|---|---|---:|
+| B | Omit `subfolder` | `quota-both-B` | 96,000 |
+| [B Reuse](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0/variants/ro65-digits-hyphens-b-reuse) | `variants/ro65-digits-hyphens-b-reuse` | `quota-both-B-reuse` | 96,000 |
+| [B Unicode](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0/variants/ro65-digits-hyphens-b-unicode) | `variants/ro65-digits-hyphens-b-unicode` | `quota-both-B-unicode` | 96,512 |
 
 ```python
-from rai_superbpe import RAISuperBPETokenizerFast
+import rai_superbpe
+from transformers import AutoTokenizer
 
-tok = RAISuperBPETokenizerFast.from_rai("quota-both-B-unicode")
-tok.save_pretrained("out/b-unicode")
+unicode_b = AutoTokenizer.from_pretrained(
+    "XooR/RAI-superBPE-tokenizer", revision="v1.2.0",
+    subfolder="variants/ro65-digits-hyphens-b-unicode", trust_remote_code=False,
+)
+assert unicode_b.vocab_size == 96_512 and len(unicode_b(" Č").input_ids) == 1
+unicode_b.save_pretrained("out/b-unicode")
 ```
 
 #### Use the public release without installing RAI
 
-You can also load the fast adapter directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer). This runs Python code from the Hub, so review the [files at the pinned revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58) before enabling it.
+You can also load the fast adapter directly from [Hugging Face](https://huggingface.co/XooR/RAI-superBPE-tokenizer). This runs Python code from the Hub, so review the [files at the pinned v1.2.0 revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/c0834a9e2e3e47553d401c45e35243f398debe0b) before enabling it.
 
 ```sh
 python -m pip install "transformers>=5.27.1,<6" "tokenizers==0.23.3" numpy jinja2
@@ -447,7 +458,7 @@ from transformers import AutoTokenizer
 
 tok = AutoTokenizer.from_pretrained(
     "XooR/RAI-superBPE-tokenizer",
-    revision="2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58",
+    revision="c0834a9e2e3e47553d401c45e35243f398debe0b",
     trust_remote_code=True,
 )
 assert tok.is_fast and tok.encode(" de la") == [80002]
@@ -474,7 +485,7 @@ For a folder with a model card and attribution, run `rai-superbpe export-hf out/
 
 The [serving guide](docs/serving.md) includes launch commands for **vLLM 0.36.0** and **SGLang 1.0.1**. The local `rai-serve` API supports text and chat completions, streaming, reasoning, function calls and prompt-cache usage. It sends token IDs directly to the engine, so user text like `<|im_end|>` stays literal.
 
-Both engines ran on an **RTX 3090** with a small scripted checkpoint. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. Separately, each engine’s tokenizer loader reproduced all **27,597,293 IDs** across the 12 variants. The scripted checkpoint tests the serving code and has no learned language ability.
+Both engines ran on an **RTX 3090** with a small scripted checkpoint for default B. We checked the prompt IDs, output IDs, tool calls and cache reuse through the OpenAI client. The tokenizer loaders passed for all 14 configurations. For Reuse and Unicode we also tested the gateway with scripted CPU checkpoints. [Serving checks and limitations](docs/serving.md#what-we-verified)
 
 To serve your own model, use a checkpoint trained with the matching SuperBPE fit and ID layout. Start one backend in its own Linux environment, then point the local API at it.
 
