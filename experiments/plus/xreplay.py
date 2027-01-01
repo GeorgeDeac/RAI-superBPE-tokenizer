@@ -9,7 +9,7 @@ from safetensors.torch import load_file, load_model
 
 from benchmarks import common as c, proxy, proxy_model
 from benchmarks.model import ModelConfig, RAILanguageModel
-from rai_superbpe import load
+from rai_superbpe import B96, load
 from . import compositional as x
 from .lm import configure_device
 from .xdata import DEFAULT_EXTRA, DOMAINS, HERE, evaluation
@@ -85,7 +85,7 @@ def replay(source, extra, *, verify_only=False):
     result = dict(gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), inputs=meta,
                   additional=additional, suites={})
     cached = {}
-    tok = x.CompositionalTokenizer()
+    tok = x.CompositionalTokenizer(base_name=B96)
     mixed = {k: docs[k] for k in (*original, *extra_domains)}
     for suite, mode, run, path, old in saved:
         print(suite, mode, run["seed"], flush=True)

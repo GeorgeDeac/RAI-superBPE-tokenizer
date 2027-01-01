@@ -2,8 +2,10 @@
 import json
 from pathlib import Path
 
-from rai_superbpe import DEFAULT
-from rai_superbpe.names import RELEASE, X_KEYS
+from rai_superbpe import B96, DEFAULT
+from rai_superbpe.names import COVERAGE, RELEASE, X_KEYS, label_for
+from .common import ROOT, read
+from .efficiency_figures import translation_rates
 from .parallel_figures import plots
 from .parallel_stats import ARMS, FOCUS, NEURO, PARENT, RAI128, label
 from .pruning import GRID
@@ -21,7 +23,7 @@ def headline(data, table):
         for name in (DEFAULT, *X_KEYS):
             row = src["models"][name]
             savings = row["vs_parent"]
-            rows.append([title, "SuperBPE B" if name == DEFAULT else label(name),
+            rows.append([title, label_for(name).title,
                          f'{row["ro"]["tokens"]:,}', f'{row["en"]["tokens"]:,}',
                          f'{row["gap"][0]:+.2f}%', *(interval(savings[s]["saved"]) for s in ("ro","en"))])
     return table(["Corpus", "Configuration", "RO", "EN", "RO vs EN", "Saved vs parent · RO", "Saved vs parent · EN"], rows)
@@ -37,7 +39,7 @@ def scores(src, table):
         r = src["models"][name]
         ro, en = r["ro"], r["en"]
         rows.append([f"**{label(name)}**" if name == DEFAULT else label(name),
-                     f'{ro["tokens"]:,}', f'{en["tokens"]:,}', f'{ro["mean"][0]:.2f}', f'{en["mean"][0]:.2f}',
+                     f'{ro["tokens"]:,}', f'{en["tokens"]:,}', f'{ro["mean"][0]:.3f}', f'{en["mean"][0]:.3f}',
                      interval(r["gap"], True), f'{r["per_char_gap"]:+.2f}%',
                      f'{ro["changed"]} / {en["changed"]}', f'{ro["failures"]} / {en["failures"]}'])
     return table(["Configuration", "RO positions", "EN positions", "RO mean", "EN mean", "RO vs EN [95%]",
@@ -55,24 +57,51 @@ def savings(src, table, *, x_vs_b=False):
                   "More RO text", "More EN text"], rows)
 
 
-def main_report(data, table):
+def rates(src, totals, table):
+    for lang in ("ro", "en"):
+        if totals[lang]["records"] != src["n"] or totals[lang]["characters"] != src[lang + "_chars"]:
+            raise ValueError("Different text in translation denominators")
+    rows = []
+    for name in names(src):
+        row = src["models"][name]
+        tokens = [row[side]["tokens"] for side in ("ro", "en")]
+        rows.append([label(name), *(f'{totals[s]["characters"]/n:.3f}' for s, n in zip(("ro", "en"), tokens)),
+                     *(f'{n/totals[s]["words"]:.3f}' for s, n in zip(("ro", "en"), tokens))])
+    return table(["Configuration", "RO chars/position ↑", "EN chars/position ↑", "RO positions/word ↓",
+                  "EN positions/word ↓"], rows)
+
+
+def main_report(data, table, totals):
     corpora = data["corpora"]
     primary, news, raw = (corpora[key] for key in ("flores","wmt","raw"))
+    count = len(primary["models"])
+    removed = data["layout"]["removed"]
+    total_removed = sum(removed.values())
     sections = [
         "# Romanian and English on the same content",
         "[Project](../../README.md) · [Method and replay](../../docs/parallel.md) · "
         "[Offline calculator](index.html) · [Matched vocabulary](vocabulary.md) · [Estimates](summary.json)",
         "How many input positions do translations of the same sentence take? The paired tests encode each side "
-        "separately, without a template or added control tokens. **B** below means **" + label(DEFAULT) +
-        "**. Its single-stage parent is **" + label(PARENT) + "**. Both have 96,000 entries.",
-        "A flat token occupies one position. [SuperBPE+ X](../../docs/plus-x.md) packs a B base ID and "
+        "separately, without a template or added control tokens. The default **" + label(DEFAULT) +
+        "** has 96,512 entries. Its single-stage parent **" + label(PARENT) + "** has 96,000.",
+        "A flat token occupies one position. [SuperBPE+ X](../../docs/plus-x.md) packs a B Unicode ID and "
         "three modifiers into one structured position. X uses fixed endings, X learned uses learned endings "
         "and X adaptive adds a fallback policy. X parallel changes the prediction head and shares X adaptive’s "
-        "encoding. The 69 configurations include 68 encoders. X has no assumed token price.",
+        f"encoding. We compare {count - len(X_KEYS)} flat tokenizers and {len(X_KEYS)} X configurations. "
+        "X has no assumed token price.",
         headline(data, table),
         "The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. "
         "Brackets give 95% percentile intervals over 10,000 paired resamples of articles. "
         "A small language gap can also come from expensive English. Check both lengths.",
+        "![Pooled character and word rates in Romanian and English on FLORES-200 and WMT16](../figures/translation-rates.svg)",
+        f"[All {count} on FLORES-200](#flores-200-compression-and-fertility) · "
+        f"[All {count} on WMT16](#wmt16-news-compression-and-fertility)",
+        "## How the coverage variants compare with B",
+        ("Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. "
+         "The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens."),
+        table(["Configuration", "FLORES RO", "FLORES EN", "WMT16 RO", "WMT16 EN"], [
+            [label(n), *(f'{src["models"][n][s]["tokens"] - src["models"][B96][s]["tokens"]:,}'
+                         for src in (primary, news) for s in ("ro", "en"))] for n in COVERAGE]),
         "![Selected translations and the separate spacing control](../figures/parallel.svg)",
         "## Reading the tables",
         "Counts are total positions and means are positions per sentence. The language gap is "
@@ -80,22 +109,30 @@ def main_report(data, table):
         "way. **Changed** counts decoded strings differing from their input. **Failed** counts differences "
         "that remain after NFC and Romanian cedilla mapping on both sides. Treat any row with failures as "
         "a diagnostic. No sentences were dropped. Ties can reflect shared vocabularies.",
-        "![Position savings for X against B and for B against other references](../figures/paired-savings.svg)",
+        "Each **compression and fertility** table divides pooled Unicode characters by positions (CR) and positions "
+        "by whitespace words (FR), separately per language. Translation changes both denominators. "
+        "The [G2 spelling experiment](../efficiency/comparisons.md#spelling) instead keeps the words fixed.",
+        "![X savings against B Unicode and B Unicode savings against other references](../figures/paired-savings.svg)",
         "**Fewer positions** measures `100 × (1 − candidate / reference)`. **More text** is the corresponding "
         "nominal capacity gain, `100 × (reference / candidate − 1)`. Negative values favor the reference. "
-        "These use pooled totals. X preserves literal input bytes. B applies its default normalization, "
-        "changing one string per side on FLORES. The [X audit](../x2/coverage.json) also measures literal B.",
+        "Both use pooled totals. Each X savings table uses B Unicode as the reference. Each B Unicode "
+        "savings table uses it as the candidate. X keeps literal input bytes. B Unicode normalizes one "
+        "sentence per side on FLORES and none on WMT16. The [X audit](../structured/coverage.json) "
+        "also measures literal B Unicode.",
     ]
-    for title, src in (("FLORES-200", primary), ("WMT16 news", news)):
+    for key, title, src in (("flores", "FLORES-200", primary), ("wmt", "WMT16 news", news)):
         sections += [
             f"## {title}",
             f'{src["n"]:,} pairs from {src["articles"]} articles. The Romanian side has {src["ro_chars"]:,} '
             f'characters and the English side has {src["en_chars"]:,} '
             f'({100*(src["ro_chars"]/src["en_chars"]-1):+.2f}% for Romanian). Ordered by Romanian count.',
             scores(src, table),
-            f"### X savings against SuperBPE B on {title}",
+            f"### {title} compression and fertility",
+            f'{totals[key]["ro"]["words"]:,} Romanian words and {totals[key]["en"]["words"]:,} English words.',
+            rates(src, totals[key], table),
+            f"### X savings against SuperBPE B Unicode on {title}",
             savings(src, table, x_vs_b=True),
-            f"### SuperBPE B savings on {title}",
+            f"### SuperBPE B Unicode savings on {title}",
             savings(src, table)]
     sections += [
         "## Direction and whitespace controls",
@@ -109,10 +146,13 @@ def main_report(data, table):
              f'{raw["models"][n]["gap"][0]:+.2f}%'] for n in names(primary)]),
         "### FLORES with original edge whitespace",
         scores(raw, table),
+        "### Untrimmed compression and fertility",
+        rates(raw, totals["raw"], table),
         "### Repeated spaces in Romanian documents",
-        "These are 3,126 separate Romanian documents from the [public comparison](../comparison.md). "
-        "Collapsing repeated spaces, tabs and nonbreaking spaces removed 576,881 characters. "
-        "Legal documents contributed 570,416 of them (98.88%). Intervals resample documents.",
+        f'These are {data["layout"]["n"]:,} separate Romanian documents from the [public comparison](../comparison.md). '
+        f"Collapsing repeated spaces, tabs and nonbreaking spaces removed {total_removed:,} characters. "
+        f'Legal documents contributed {removed["legal"]:,} of them ({removed["legal"]/total_removed:.2%}). '
+        "Intervals resample documents.",
         table(["Configuration", "Original positions", "Collapsed positions", "Saved [95%]"], [
             [label(n), f'{r["original"]:,}', f'{r["collapsed"]:,}', interval(r["saved"])]
             for n, r in sorted(data["layout"]["models"].items(), key=lambda p:p[1]["original"])]),
@@ -142,6 +182,9 @@ def sweep_report(data, table):
         "The RAI models reserve another 128 controls. We prune the learned vocabulary in order without "
         "retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing "
         "fits. A separately trained model at that size may behave differently.",
+        "The sweep uses prefixes of the 96k SuperBPE B fit. B Reuse and B Unicode apply coverage rules "
+        "after the learned merges. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-b) "
+        "measures both coverage variants and runs X on B Unicode.",
         "Means count flat tokens or X structured positions per sentence. At every size X uses the pruned "
         "B sequence and only retained stems. Its endings and routing policy stay frozen. The horizontal "
         "budget excludes modifier fields and their model parameters. X adaptive and X parallel share counts.",
@@ -162,7 +205,7 @@ def sweep_report(data, table):
         "The stage two column counts retained B rules. X can pack positions even before any of these rules are active.",
         table(["Base entries", "Configuration", "Stage two", "RO mean", "EN mean", "Saved RO", "Saved EN"], [
             [f"{k:,}", label(name), f'{r["stage_two"]:,}', f'{r["ro"]["mean"][0]:.3f}',
-             f'{r["en"]["mean"][0]:.3f}', *(interval(r["vs_default"][s]["saved"]) for s in ("ro", "en"))]
+             f'{r["en"]["mean"][0]:.3f}', *(interval(r["vs_b96"][s]["saved"]) for s in ("ro", "en"))]
             for k in GRID for name in X_KEYS for r in [sweep[name][str(k)]]]),
     ]
     for parent in (PARENT, "ro70-both"):
@@ -187,12 +230,15 @@ def calculator(data):
                                             for s in ("ro", "en")}) for k,r in src["models"].items()}
         payload["corpora"][key] = dict(n=src["n"], articles=src["articles"], rows=rows)
     template = Path(__file__).with_name("parallel_explorer.html").read_text(encoding="utf-8")
+    template = template.replace("__COUNT__", str(len(labels)))
     return template.replace("__DATA__", json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("<",r"\u003c"))
 
 
 def outputs(data, directory, table):
+    totals = read(ROOT / "reports/efficiency/denominators.json")["translations"]
     return {
-        directory / "README.md": main_report(data, table),
+        directory.parent / "figures/translation-rates.svg": translation_rates(data["corpora"], totals),
+        directory / "README.md": main_report(data, table, totals),
         directory / "vocabulary.md": sweep_report(data, table),
         directory / "index.html": calculator(data),
         **{directory.parent / "figures" / (name+".svg"): svg for name, svg in plots(data).items()},

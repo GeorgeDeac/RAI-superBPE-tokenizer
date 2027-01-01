@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict, replace
+from dataclasses import asdict
 import math
 from pathlib import Path
 from statistics import mean
@@ -13,7 +13,7 @@ import torch
 from benchmarks import common as c, proxy, proxy_model
 from benchmarks.model import RAILanguageModel
 from rai_superbpe import DEFAULT, load
-from .compositional import _x_batches, _losses
+from .compositional import BASE_VOCABS, _x_batches, _losses, resolve_base
 from .lm import model_config, configure_device
 from .xcodec import XTokenizer
 from .xdata import evaluation, describe, DOMAINS, DEFAULT_EXTRA, HERE
@@ -25,20 +25,20 @@ OUT = c.ROOT / "out/x2"
 BUDGET = 96
 
 
-def tokenizer(mode, specs):
+def tokenizer(mode, specs, *, base_name=DEFAULT):
     if mode == "B":
-        return load(DEFAULT, backend="portable")
+        return load(resolve_base(base_name), backend="portable")
     if mode not in NAMES:
         raise ValueError(mode)
     key = "adaptive" if mode == "parallel" else mode
-    return XTokenizer(None if mode == "X" else c.read(specs/f"{key}.json"))
+    return XTokenizer(None if mode == "X" else c.read(specs/f"{key}.json"), base_name=base_name)
 
 
-def fixed_lengths(texts, specs):
+def fixed_lengths(texts, specs, *, base_name=DEFAULT):
     """Use one common target count per paired window, even on very repetitive text."""
     limits = [BUDGET]*len(texts)
     for name in NAMES[:-1]:
-        tok = tokenizer(name, specs)
+        tok = tokenizer(name, specs, base_name=base_name)
         for start in range(0,len(texts),64):
             batch = texts[start:start+64]
             rows = tok.raw_batch(batch) if name == "B" else tok.encode_batch(batch)
@@ -120,6 +120,9 @@ def bpb(rows):
 
 
 def training_run(folder, name, seed, cfg, tok, groups, lr, settings, device):
+    base_name = resolve_base(getattr(tok, "base_name", None), cfg.vocab_size)
+    if name == "B":
+        resolve_base(base_name, tok.get_vocab_size())
     report = folder/"summary.json"
     weights, config = folder/"model.safetensors", folder/"config.json"
     if report.exists():
@@ -142,7 +145,8 @@ def training_run(folder, name, seed, cfg, tok, groups, lr, settings, device):
     save_checkpoint(folder,net,compact=True)
     del net
     net, restored = load_checkpoint(folder,device)
-    if getattr(restored,"spec",None) != getattr(tok,"spec",None):
+    if (getattr(restored,"spec",None) != getattr(tok,"spec",None)
+            or getattr(restored, "base_name", base_name) != base_name):
         raise ValueError("Reloaded tokenizer differs")
     windows = score(net,groups,device)
     values = {k:bpb(v) for k,v in windows.items()}
@@ -169,12 +173,12 @@ def summarize(results, meta):
     return dict(**meta,models=models)
 
 
-def run(size, fixed, out, specs, extra, cache, report, smoke=False):
+def run(size, fixed, out, specs, extra, cache, report, smoke=False, *, base_name=DEFAULT):
     device = "cpu" if smoke else "cuda"
     configure_device(device)
     torch.set_num_threads(2)
     protocol = proxy.SMOKE if smoke else proxy.Protocol()
-    cfg = model_config("smoke" if smoke else size,protocol)
+    cfg = model_config("smoke" if smoke else size, protocol, base_name=base_name)
     rate = .001 if size == "large" else .002
     seeds = [42] if smoke else [42,73]
     data_spec = c.read(specs/"data.json")
@@ -187,8 +191,8 @@ def run(size, fixed, out, specs, extra, cache, report, smoke=False):
         if hashes != data_spec["evaluation"] or describe(rows)!=data_spec["folds"]["training"]:
             raise ValueError("Data do not match the recorded folds")
     samples["train"] = [s for _,s in rows]
-    limits = fixed_lengths(samples["train"],specs) if fixed else None
-    meta = dict(size=size,decoder=asdict(cfg),seeds=seeds,peak_lr=rate,protocol=asdict(protocol),
+    limits = fixed_lengths(samples["train"], specs, base_name=base_name) if fixed else None
+    meta = dict(size=size,base_name=base_name,decoder=asdict(cfg),seeds=seeds,peak_lr=rate,protocol=asdict(protocol),
                 budget="matched_targets" if fixed else "matched_bytes", compact="FP16 checkpoint, BF16 autocast on GPU",
                 data_sha256=c.sha(specs/"data.json"),source={p.name:c.sha(p) for p in (
                     Path(__file__),Path(__file__).with_name("xmodel.py"),Path(__file__).with_name("xcodec.py"))},
@@ -196,7 +200,7 @@ def run(size, fixed, out, specs, extra, cache, report, smoke=False):
     results = {}
     for name in ORDER:
         print(name,"preparing",flush=True)
-        tok = tokenizer(name,specs)
+        tok = tokenizer(name, specs, base_name=base_name)
         groups = (proxy_model.batches if name=="B" else _x_batches)(tok,samples,protocol,device)
         total_bytes = sum(len(s.encode()) for s in samples["train"])
         if limits is not None:
@@ -213,6 +217,7 @@ def run(size, fixed, out, specs, extra, cache, report, smoke=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--base", choices=tuple(BASE_VOCABS), default=DEFAULT)
     p.add_argument("--size",choices=["proxy","large"],default="proxy")
     p.add_argument("--fixed",action="store_true")
     p.add_argument("--smoke",action="store_true")
@@ -226,4 +231,5 @@ if __name__ == "__main__":
     tag = "smoke" if args.smoke else args.size+("-fixed" if args.fixed else "")
     target = args.out or OUT/tag
     run(args.size,args.fixed,target,args.specs,args.extra,args.cache,
-        target/"results.json" if args.smoke or args.out else HERE/(tag+".json"),args.smoke)
+        target/"results.json" if args.smoke or args.out else HERE/(tag+".json"),args.smoke,
+        base_name=args.base)

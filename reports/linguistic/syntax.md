@@ -1,10 +1,10 @@
 # Dependency distances
 
-[Overview](README.md) · [Romanian G2](g2.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](syntax.json) · [X coverage](../x2/coverage.json) · [X packing and gate](x.json)
+[Overview](README.md) · [Romanian G2](g2.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](syntax.json) · [X coverage](../structured/coverage.json) · [X packing and gate](x.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
 
-One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
+One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows and use SuperBPE B Unicode as their base. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
 
 Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 non-root arcs in the pinned splits. Distance runs from the first position of the earlier word to the last position of the later word. Both endpoints can share a position, giving distance zero.
 
@@ -15,7 +15,9 @@ Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 n
 | SuperBPE A · 70% Romanian · digits + hyphens | 209,878 | 22.04 | 3.20 | 12 | 23 | 42 | 130 | 20,818 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 211,468 | 22.20 | 3.23 | 12 | 24 | 42 | 133 | 20,314 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 211,537 | 22.21 | 3.21 | 12 | 24 | 43 | 132 | 17,792 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 212,926 | 22.36 | 3.23 | 12 | 24 | 43 | 137 | 17,357 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 212,913 | 22.36 | 3.23 | 12 | 24 | 43 | 137 | 17,357 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 212,926 | 22.36 | 3.23 | 12 | 24 | 43 | 137 | 17,357 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 212,926 | 22.36 | 3.23 | 12 | 24 | 43 | 137 | 17,357 |
 | SuperBPE A · 70% Romanian · standard | 213,858 | 22.45 | 3.28 | 12 | 24 | 44 | 128 | 20,829 |
 | SuperBPE A · 65% Romanian · standard | 215,435 | 22.62 | 3.31 | 12 | 24 | 44 | 133 | 20,339 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 215,661 | 22.64 | 3.27 | 12 | 24 | 43 | 134 | 14,273 |
@@ -68,10 +70,10 @@ Romanian-RRT contains **9,524 sentences**, 218,464 syntactic words and 208,940 n
 | RoLlama 3.1 8B · OpenLLM-Ro | 422,682 | 44.38 | 7.50 | 25 | 49 | 89 | 309 | 121 |
 | Qwen 2.5 7B | 428,115 | 44.95 | 7.62 | 25 | 49 | 90 | 312 | 120 |
 | Qwen 3 8B | 428,115 | 44.95 | 7.62 | 25 | 49 | 90 | 312 | 120 |
-| SuperBPE+ X | 193,307 | 20.30 | 3.01 | 11 | 22 | 40 | 128 | 17,970 |
-| SuperBPE+ X learned | 191,077 | 20.06 | 2.96 | 11 | 22 | 40 | 126 | 17,988 |
-| SuperBPE+ X adaptive | 191,571 | 20.11 | 2.97 | 11 | 22 | 40 | 126 | 17,988 |
-| SuperBPE+ X parallel | 191,571 | 20.11 | 2.97 | 11 | 22 | 40 | 126 | 17,988 |
+| SuperBPE+ X | 193,292 | 20.30 | 3.01 | 11 | 22 | 40 | 128 | 17,970 |
+| SuperBPE+ X learned | 191,062 | 20.06 | 2.96 | 11 | 22 | 40 | 126 | 17,988 |
+| SuperBPE+ X adaptive | 191,556 | 20.11 | 2.97 | 11 | 22 | 40 | 126 | 17,988 |
+| SuperBPE+ X parallel | 191,556 | 20.11 | 2.97 | 11 | 22 | 40 | 126 | 17,988 |
 
 ## Window misses
 
@@ -82,7 +84,9 @@ A causal sliding window of W positions includes the current position. The table 
 | SuperBPE A · 70% Romanian · digits + hyphens | 6,326 | 655 | 42 | 1 | 0 | 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 6,403 | 684 | 40 | 1 | 0 | 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 6,436 | 686 | 42 | 1 | 0 | 0 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 6,514 | 703 | 40 | 1 | 0 | 0 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 6,510 | 703 | 40 | 1 | 0 | 0 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 6,514 | 703 | 40 | 1 | 0 | 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 6,514 | 703 | 40 | 1 | 0 | 0 |
 | SuperBPE A · 70% Romanian · standard | 6,628 | 750 | 49 | 1 | 0 | 0 |
 | SuperBPE A · 65% Romanian · standard | 6,734 | 770 | 47 | 1 | 0 | 0 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 6,674 | 736 | 45 | 1 | 0 | 0 |
@@ -135,10 +139,10 @@ A causal sliding window of W positions includes the current position. The table 
 | RoLlama 3.1 8B · OpenLLM-Ro | 20,691 | 6,735 | 734 | 50 | 1 | 0 |
 | Qwen 2.5 7B | 21,099 | 6,937 | 788 | 51 | 1 | 0 |
 | Qwen 3 8B | 21,099 | 6,937 | 788 | 51 | 1 | 0 |
-| SuperBPE+ X | 5,452 | 515 | 31 | 1 | 0 | 0 |
-| SuperBPE+ X learned | 5,306 | 496 | 28 | 0 | 0 | 0 |
-| SuperBPE+ X adaptive | 5,341 | 499 | 28 | 0 | 0 | 0 |
-| SuperBPE+ X parallel | 5,341 | 499 | 28 | 0 | 0 | 0 |
+| SuperBPE+ X | 5,446 | 515 | 31 | 1 | 0 | 0 |
+| SuperBPE+ X learned | 5,301 | 495 | 28 | 0 | 0 | 0 |
+| SuperBPE+ X adaptive | 5,336 | 498 | 28 | 0 | 0 | 0 |
+| SuperBPE+ X parallel | 5,336 | 498 | 28 | 0 | 0 | 0 |
 
 ## Relations
 
@@ -149,7 +153,9 @@ A causal sliding window of W positions includes the current position. The table 
 | SuperBPE A · 70% Romanian · digits + hyphens | 4 | 8 | 19 | 27 | 31 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 4 | 8 | 19 | 26 | 31 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 4 | 8 | 19 | 26 | 31 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 4 | 8 | 19 | 27 | 32 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 4 | 8 | 19 | 27 | 32 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 4 | 8 | 19 | 27 | 32 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 4 | 8 | 19 | 27 | 32 |
 | SuperBPE A · 70% Romanian · standard | 4 | 9 | 19 | 27 | 32 |
 | SuperBPE A · 65% Romanian · standard | 5 | 9 | 19 | 27 | 32 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 4 | 8 | 19 | 27 | 32 |
@@ -216,7 +222,9 @@ A position crosses a hyphen when it covers both surrounding letters. Among lette
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,647 | 84.30% | 92 | 19.62% |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,642 | 84.14% | 84 | 17.91% |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,692 | 85.73% | 98 | 20.90% |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 2,695 | 85.83% | 96 | 20.47% |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,695 | 85.83% | 96 | 20.47% |
+| SuperBPE B · 65% Romanian · digits + hyphens | 2,695 | 85.83% | 96 | 20.47% |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,695 | 85.83% | 96 | 20.47% |
 | SuperBPE A · 70% Romanian · standard | 2,367 | 75.38% | 70 | 14.93% |
 | SuperBPE A · 65% Romanian · standard | 2,370 | 75.48% | 71 | 15.14% |
 | SuperBPE C · 70% Romanian · digits + hyphens | 2,703 | 86.08% | 106 | 22.60% |

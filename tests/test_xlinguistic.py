@@ -2,7 +2,7 @@
 import pytest
 
 from benchmarks import gate, linguistic, linguistic_report, xlinguistic
-from benchmarks.common import read
+from benchmarks.common import ROOT, read
 from benchmarks.xvariants import X_KEYS, load_x
 from rai_superbpe import DEFAULT, display_name
 
@@ -17,6 +17,9 @@ def test_full_render_keeps_flat_snapshots_and_separates_structured_rows():
     assert data == snapshots()
     labels = list(map(display_name, X_KEYS))
     for path, text in pages.items():
+        assert "[X coverage](../structured/coverage.json)" in text
+        if path.stem == "g2":
+            assert "96,512 base IDs" in text
         tables = [block for block in text.split("\n\n") if block.startswith("| Tokenizer |")]
         if path.stem == "diagnostics":
             # Flat pair rules and frequent merges have separate X packing tables.
@@ -25,14 +28,17 @@ def test_full_render_keeps_flat_snapshots_and_separates_structured_rows():
         assert len(tables) == {"README": 1, "g2": 4, "syntax": 4, "diagnostics": 4, "gate": 3}[path.stem]
         for table in tables:
             rows = [line.split(" | ") for line in table.splitlines()[2:]]
+            if path.stem != "diagnostics":
+                expected_flat = 58 if path.stem in ("g2", "syntax") else 27
+                assert len(rows) == expected_flat + len(X_KEYS)
             assert [r[0] for r in rows[-4:]] == [f"| {label}" for label in labels]
             assert rows[-1][1:] == rows[-2][1:]  # parallel and adaptive
             assert all(len(r) == len(table.splitlines()[0].split(" | ")) for r in rows)
         if path.stem == "gate":
             assert all(line.endswith("| — |") for line in tables[0].splitlines()[-4:])
-            assert "24 of 25 flat tokenizers passed" in text
+            assert "26 of 27 flat tokenizers passed" in text
         if path.stem == "diagnostics":
-            assert f"| {labels[0]} | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.30% | 4 |" in text
+            assert f"| {labels[0]} | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.29% | 4 |" in text
 
 
 def test_subset_excludes_x_and_full_render_rejects_mismatched_protocol():
@@ -50,13 +56,24 @@ def test_subset_excludes_x_and_full_render_rejects_mismatched_protocol():
     assert all(display_name(DEFAULT) in body and display_name("x-fixed") not in body for body in pages.values())
 
 
+def test_render_rejects_stale_x_tuple_digest(monkeypatch):
+    audit = read(xlinguistic.PUBLISHED)
+    audit["models"]["X"]["domains"]["wiki"]["ids_sha256"] = "stale"
+    monkeypatch.setattr(linguistic_report, "read", lambda path: audit if path == xlinguistic.PUBLISHED else read(path))
+    with pytest.raises(ValueError, match="Inconsistent X measurements for x-fixed"):
+        linguistic_report.structured(snapshots())
+
+
 def test_archived_packing_and_gate_totals():
     results = snapshots()
     x = linguistic_report.structured(results)
     assert tuple(x) == X_KEYS
+    assert all(r["g2"]["vocab_size"] == r["syntax"]["vocab_size"] == 96_512 for r in x.values())
     assert x["x-adaptive"] == x["x-parallel"]
     control = results["gate"]["models"][DEFAULT]["tokens"]
-    for row in x.values():
+    public = read(ROOT / "reports/structured/public.json")
+    for name, row in x.items():
+        evidence = public["models"][public["aliases"].get(name, name)]
         audit = row["audit"]
         assert "pass" not in audit
         assert sum(audit["widths"].values()) == row["public"]["collapsed_spans"]
@@ -65,7 +82,9 @@ def test_archived_packing_and_gate_totals():
         assert row["numbers"]["triples"] == row["numbers"]["isolated"] == 1000
         assert row["g2"]["literal_changes"]["cedilla_exact_id_match_pct"] == 0
         assert row["g2"]["literal_changes"]["nfd_exact_id_match_pct"] == 0
-        for domain in audit["domains"].values():
+        for key, domain in audit["domains"].items():
+            assert domain["ids_sha256"] == row["domains"][key]["ids_sha256"]
+            assert domain["collapsed_positions"] == evidence["domains"][key]["collapsed"]
             assert domain["diacritics_in"] == domain["diacritics_out"]
             assert domain["roundtrip_failures"] == domain["docs_with_control_ids"] == 0
         for view, field in (("original", "positions"), ("collapsed", "collapsed_positions")):

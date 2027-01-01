@@ -1,4 +1,5 @@
 """Offline CPU checks for the matched X evaluation and its text-free summary."""
+import csv
 import json
 from statistics import median
 from types import SimpleNamespace
@@ -6,15 +7,33 @@ from types import SimpleNamespace
 import pytest
 
 from benchmarks.common import PUBLIC, read, sha
+from benchmarks.xvariants import coverage_key
 from experiments.plus import xeval as ev
 from experiments.plus.compositional import MARKS, Position
-from rai_superbpe import DEFAULT, normalize
+from rai_superbpe import B96, DEFAULT, normalize
 
 
 @pytest.fixture(scope="module")
 def models():
     x = ev.xcodec.XTokenizer()
     return {"B": x.b, "X": x}
+
+
+def test_default_and_historical_x_bases_are_distinct(models, monkeypatch):
+    current = models["X"]
+    legacy = ev.xcodec.XTokenizer(base_name=B96)
+    assert current.base_name == DEFAULT and current.b.get_vocab_size() == 96_512
+    assert legacy.b.get_vocab_size() == 96_000
+    text = " ¡"
+    assert current.encode(text) == [Position(96_000)]
+    assert len(legacy.encode(text)) == 2
+    for tok in (current, legacy):
+        assert tok.decode(tok.encode(text)) == text
+    assert read(ev.SPECS / "coverage.json")["tokenizer"] == B96
+    monkeypatch.setattr(ev, "run", lambda *_: pytest.fail("Refuse archive writes before measuring"))
+    with pytest.raises(SystemExit) as exc:
+        ev.main(["--output", str(ev.SPECS / "coverage.json")])
+    assert exc.value.code == 2
 
 
 def test_project_requires_exact_whole_spans_and_handles_byte_fragments():
@@ -46,6 +65,25 @@ def test_both_views_preserve_literal_controls_and_detect_archive_drift(models):
     with pytest.raises(ValueError, match="archive"):
         ev.both_views(models, docs, [expected[0]+1, expected[1]-1, expected[2]])
     assert docs[1] not in json.dumps(rows, ensure_ascii=False)
+
+
+def test_heldout_digest_checks_document_order(models, monkeypatch, tmp_path):
+    tok = models["B"]
+    domain = "web"
+    texts = ["Salut", "București, România."]
+    controls = ev.evaluate.coverage_domains
+    reference, pairs = controls.score(tok, controls.piece_tables(tok), texts, domain)
+    assert pairs[0, 0] != pairs[1, 0]
+    fixture = tmp_path / "domains.csv"
+    fixture.write_text(
+        f"domain,model,document_counts_sha256\n{domain},{DEFAULT},{reference['document_counts_sha256']}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(ev.evaluate, "HELDOUT", fixture)
+    monkeypatch.setattr(ev.evaluate, "EXTRA", (domain,))
+    assert ev.evaluate.heldout_counts(DEFAULT, tok, {domain: texts}) == {domain: pairs[:, 0].tolist()}
+    with pytest.raises(ValueError, match="heldout counts changed"):
+        ev.evaluate.heldout_counts(DEFAULT, tok, {domain: texts[::-1]})
 
 
 def test_offsets_cover_complete_form_and_original_character_boundaries(models):
@@ -90,34 +128,60 @@ def test_aggregate_compares_pooled_totals_and_preserves_alignment():
     assert pooled["B"]["vs_B"]["ci95"] == [0, 0]
 
 
+def test_live_x_inputs_match_independent_measurements():
+    models = read(ev.DEST / "coverage.json")["models"]
+    public = read(ev.DEST / "public.json")
+    parallel = ev.parallel.read_counts(ev.parallel.DEST / "x-counts.json.gz")
+    for name, measurements in parallel["models"].items():
+        row = models[coverage_key(name)]
+        documents = public["models"][public["aliases"].get(name, name)]
+        assert row["public"]["positions"] == documents["tokens"]
+        for domain, data in documents["domains"].items():
+            assert row["domains"][domain]["ids_sha256"] == data["ids_sha256"]
+        for key, sides in measurements.items():
+            for side, data in sides.items():
+                assert row["parallel"][key][side]["positions"] == sum(data["counts"])
+
+
 def test_summary_matches_control_archives_and_documents_all_views():
     report = read(ev.DEST / "coverage.json")
     models = report["models"]
     assert set(models) == {"B", "X", "learned", "adaptive"}
-    old_b = read(ev.ARCHIVE / f"eval-{DEFAULT}.json")
-    old_x = read(ev.ARCHIVE / "x-coverage.json")
-    ev.check_diagnostics(models["B"], old_b, read(ev.ARCHIVE / f"verify-{DEFAULT}.json")["stream"])
+    pins, base = ev.reference()
+    assert report["tokenizer"] == DEFAULT
+    assert report["inputs"] == pins
+    ev.check_diagnostics(models["B"], base)
     assert report["environment"]["rayon_threads"] <= 3
     assert report["source_sha256"] == ev.provenance()
-    assert report["bundle_sha256"] == old_b["metadata"]["model_sha256"]
+    assert report["bundle_sha256"] == ev.bundle_hashes()
     for mode in ("learned", "adaptive"):
-        assert report["source_sha256"][f"reports/x2/{mode}.json"] == sha(ev.DEST / f"{mode}.json")
-    expected, _ = ev.evaluate.control_counts(DEFAULT)
-    for d, row in models["B"]["domains"].items():
-        assert row["positions"] == sum(expected[d])
+        assert report["source_sha256"][f"reports/x2/{mode}.json"] == sha(ev.SPECS / f"{mode}.json")
+    expected = ev.evaluate.control_counts(DEFAULT)
+    sizes = {d: len(v) for d, v in expected.items()}
+    for d, vector in expected.items():
+        row = models["B"]["domains"][d]
+        assert row["positions"] == sum(vector)
         if d in PUBLIC:
-            ev.check_x({k: r["domains"][d] for k, r in models.items()}, old_x["domains"][d])
+            assert row["ids_sha256"] == base["public"]["domains"][d]["ids_sha256"]
+    with ev.evaluate.HELDOUT.open(encoding="utf-8", newline="") as stream:
+        for record in csv.DictReader(stream):
+            d = record["domain"]
+            if record["model"] == DEFAULT and d in ev.evaluate.EXTRA:
+                sizes[d] = int(record["docs"])
+                assert models["B"]["domains"][d]["positions"] == int(record["tokens"])
+    archived = ev.parallel.read_counts(ev.PARALLEL_COUNTS)["models"][DEFAULT]
     for key in ("flores", "raw", "wmt"):
         for side in ("ro", "en"):
-            ev.check_x({k: r["parallel"][key][side] for k, r in models.items()},
-                       old_x["parallel"][key][side], parallel_view=True)
+            row = models["B"]["parallel"][key][side]
+            assert row["normalized"]["positions"] == sum(archived[key][side]["counts"])
+            assert row["changed_by_normalization"] == archived[key][side]["changed"]
     for name, model in models.items():
         total, domains = model["public"], model["domains"]
         assert set(domains) == {*PUBLIC, *ev.evaluate.EXTRA, "rai108", "rai108_plain"}
         assert total["positions"] == sum(domains[d]["positions"] for d in PUBLIC)
         assert total["inputs"] == 3126 and total["utf8_bytes"] == 11670415
         for d, row in domains.items():
-            assert row["inputs"] == len(expected[d])
+            assert row["inputs"] == sizes[d]
             assert row["round_trip_failures"] == row["literal"]["round_trip_failures"] == 0
             for ref in ("B", "X"):
                 paired = row["vs_" + ref]
@@ -132,6 +196,7 @@ def test_summary_matches_control_archives_and_documents_all_views():
             assert row["gap_pct"] == pytest.approx(gap, abs=1e-6)
             for lang in ("ro", "en"):
                 assert row[lang]["round_trip_failures"] == row[lang]["normalized"]["round_trip_failures"] == 0
+        assert model["syntax"]["vocab_size"] == model["g2"]["vocab_size"] == 96_512
         assert model["syntax"]["inputs"] == 9524 and model["syntax"]["overall"]["count"] == 208940
         assert model["g2"]["overall"]["words"] == 704
         assert model["numbers"]["triples"] == model["numbers"]["isolated"] == 1000

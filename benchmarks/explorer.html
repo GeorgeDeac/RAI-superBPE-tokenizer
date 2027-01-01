@@ -54,7 +54,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <header><div>
 <div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
 <h1>How much Romanian fits?</h1>
-<p>Explore 60 configurations on the same 3,126 documents. Compare the number of positions with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
+<p>Explore __COUNT__ configurations on the same 3,126 documents. Compare the number of positions with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
 <nav><a href="parallel/index.html">RO / EN calculator</a><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="figures/training-mix.svg">Training mix</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
 </div></header>
 <main>
@@ -100,7 +100,7 @@ const byId=id=>document.getElementById(id);
 const data=JSON.parse(byId("evidence").textContent);
 const fields={
  tokens:["Public positions",0],wiki:["Wikipedia positions",0],books:["Book positions",0],legal:["Legal positions",0],
- collapsed:["Positions after space collapse",0],fertility:["Public positions / word",3],bpt:["UTF-8 bytes / position",3,true],
+ collapsed:["Positions after space collapse",0],fertility:["Public positions / word",3],cr:["Characters / position",3,true],bpt:["UTF-8 bytes / position",3,true],
  window:["Words per 256 positions",1,true],triples:["Single-position triples",0,true],
  g2:["G2 positions / word",4],rai108:["RAI108 positions",0],plain108:["RAI108 stripped positions",0],
  clitics:["Contextual clitic positions",2],inflections:["Contextual inflection positions",2],
@@ -113,7 +113,7 @@ for(const [k,v] of Object.entries(data)){
  for(const id of ["candidate","reference"]) option(id,k,v.label);
 }
 for(const [k,[label,,up]] of Object.entries(fields)) option("metric",k,label+(up?" ↑":" ↓"));
-byId("candidate").value="x-learned";byId("reference").value="quota-both-B";
+byId("candidate").value="x-learned";byId("reference").value="__DEFAULT__";
 function show(){
  const a=data[byId("candidate").value],b=data[byId("reference").value];
  byId("ids").textContent="Candidate ID "+byId("candidate").value+"  ·  Reference ID "+byId("reference").value;
@@ -125,7 +125,7 @@ function show(){
  div.append(value,s);return div;
  }));
  let note="The reference uses "+fmt(b.tokens)+" positions. The candidate uses "+fmt(a.fertility,3)+" positions per word. ";
- const p={"quota-both-B":b.default_vs_row,"x-learned":b.learned_vs_row}[byId("candidate").value];
+ const p={"__DEFAULT__":b.default_vs_row,"x-learned":b.learned_vs_row}[byId("candidate").value];
  if(p){note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }
  if(a.failures||b.failures) note+="At least one tokenizer failed exact decoding. Check the lossy documents column.";

@@ -16,7 +16,7 @@ weights, a 3 MB position table and the engine's kernel caches.
 
 ```bash
 export PYTHONPATH="$PWD/src:$PWD"
-model=out/x2/proxy/parallel-42
+model=out/x-unicode/proxy/parallel-42
 .venv-vllm/bin/python -m experiments.plus.xserve vllm "$model" \
     --prompt 'Cărților! În România' --prompt '' --steps 8 --stream
 .venv-sglang/bin/python -m experiments.plus.xserve sglang "$model" \
@@ -25,7 +25,7 @@ model=out/x2/proxy/parallel-42
 
 The checkpoint directory needs the `config.json` and `model.safetensors` written by
 [`save_checkpoint`](../experiments/plus/xmodel.py). The source stays unchanged.
-To run the serial model with learned endings, set `model=out/x2/proxy/learned-42`.
+To run the serial model with learned endings, set `model=out/x-unicode/proxy/learned-42`.
 The default memory fraction is 0.18. Adjust `--memory-fraction` for the available GPU.
 Each streamed JSON record gives a request index, a position and its decoded delta.
 The final record contains the continuation positions and text. Engines may also
@@ -37,7 +37,7 @@ For programmatic use, run the following in a fresh script.
 from experiments.plus.xserve.runner import open_engine
 
 if __name__ == "__main__":
-    with open_engine("sglang", "out/x2/proxy/parallel-42") as session:
+    with open_engine("sglang", "out/x-unicode/proxy/parallel-42") as session:
         for pos in session.generate("Cărților!", 8):
             print(session.tok.decode([pos]), end="", flush=True)
 ```
@@ -105,6 +105,8 @@ The controlled fixture biases the three modifier heads to exercise nonzero
 endings, shapes and marks. The checkpoint check uses unchanged trained weights.
 
 ## Live checkpoint results
+
+These live engine traces cover the archived 96k B checkpoints. The B Unicode adapter has CPU tests for both head layouts. The older traces do not measure Unicode deployment.
 
 Each engine processed seven requests per trained 27.7M checkpoint, including an
 empty string, decomposed accents, an emoji and a repeat of the first prompt. Each

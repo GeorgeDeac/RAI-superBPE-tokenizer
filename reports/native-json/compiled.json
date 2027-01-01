@@ -1,0 +1,3065 @@
+{
+  "corpus": {
+    "wiki": {
+      "docs": 2759,
+      "chars": 5021630,
+      "words": 758588,
+      "bytes": 5254853,
+      "sha256": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513"
+    },
+    "books": {
+      "docs": 235,
+      "chars": 2009651,
+      "words": 340450,
+      "bytes": 2163009,
+      "sha256": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb"
+    },
+    "legal": {
+      "docs": 132,
+      "chars": 4075814,
+      "words": 502113,
+      "bytes": 4252553,
+      "sha256": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3"
+    }
+  },
+  "tokenizers": "0.23.3",
+  "transformers": "5.27.1",
+  "models": {
+    "quota-both-B": {
+      "compiler": {
+        "model": "quota-both-B",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 346,
+        "phrase_probes": 600,
+        "unresolved_phrases": 15,
+        "regex_chars": 145810
+      },
+      "json_bytes": 7350430,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 34,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1090105,
+          "trained_tokens": 1090105
+        },
+        "books": {
+          "samples": 235,
+          "before": 5,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 426974,
+          "trained_tokens": 426974
+        },
+        "legal": {
+          "samples": 132,
+          "before": 48,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 724832,
+          "trained_tokens": 724832
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3340,
+          "trained_tokens": 3340
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3398,
+          "trained_tokens": 3398
+        },
+        "indent": {
+          "samples": 217,
+          "before": 43,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 558,
+          "trained_tokens": 558
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 39,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1092,
+          "trained_tokens": 1092
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 22,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1482535,
+          "trained_tokens": 1482535
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2941,
+          "trained_tokens": 2941
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 212926,
+          "trained_tokens": 212926
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 11496,
+          "trained_tokens": 11496
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 28,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 114074,
+          "trained_tokens": 114074
+        },
+        "web": {
+          "samples": 1526,
+          "before": 26,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 878970,
+          "trained_tokens": 878970
+        },
+        "en": {
+          "samples": 230,
+          "before": 7,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 183407,
+          "trained_tokens": 183407
+        },
+        "code": {
+          "samples": 299,
+          "before": 102,
+          "after": 10,
+          "newly_failing": 1,
+          "offset_errors": 10,
+          "decode_errors": 0,
+          "compiled_tokens": 266474,
+          "trained_tokens": 266468
+        },
+        "maths": {
+          "samples": 195,
+          "before": 46,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 245446,
+          "trained_tokens": 245446
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 12,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 674692,
+          "trained_tokens": 674692
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47984,
+          "trained_tokens": 47984
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46006,
+          "trained_tokens": 46006
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48075,
+          "trained_tokens": 48075
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46006,
+          "trained_tokens": 46006
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 43938,
+          "trained_tokens": 43938
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 44980,
+          "trained_tokens": 44980
+        }
+      }
+    },
+    "quota-baseline-A": {
+      "compiler": {
+        "model": "quota-baseline-A",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 571,
+        "phrase_probes": 1085,
+        "unresolved_phrases": 21,
+        "regex_chars": 227329
+      },
+      "json_bytes": 7590604,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 42,
+          "after": 16,
+          "newly_failing": 8,
+          "offset_errors": 16,
+          "decode_errors": 0,
+          "compiled_tokens": 1156419,
+          "trained_tokens": 1156418
+        },
+        "books": {
+          "samples": 235,
+          "before": 4,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 426432,
+          "trained_tokens": 426432
+        },
+        "legal": {
+          "samples": 132,
+          "before": 52,
+          "after": 7,
+          "newly_failing": 0,
+          "offset_errors": 7,
+          "decode_errors": 0,
+          "compiled_tokens": 750107,
+          "trained_tokens": 750055
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3553,
+          "trained_tokens": 3553
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3631,
+          "trained_tokens": 3631
+        },
+        "indent": {
+          "samples": 217,
+          "before": 52,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 552,
+          "trained_tokens": 552
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 16,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1079,
+          "trained_tokens": 1079
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 6,
+          "after": 3,
+          "newly_failing": 0,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 1549253,
+          "trained_tokens": 1549252
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2966,
+          "trained_tokens": 2966
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 1,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 215436,
+          "trained_tokens": 215435
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 23451,
+          "trained_tokens": 23451
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 24,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 120281,
+          "trained_tokens": 120281
+        },
+        "web": {
+          "samples": 1526,
+          "before": 9,
+          "after": 2,
+          "newly_failing": 0,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "compiled_tokens": 886312,
+          "trained_tokens": 886310
+        },
+        "en": {
+          "samples": 230,
+          "before": 2,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 186490,
+          "trained_tokens": 186490
+        },
+        "code": {
+          "samples": 299,
+          "before": 122,
+          "after": 33,
+          "newly_failing": 4,
+          "offset_errors": 33,
+          "decode_errors": 0,
+          "compiled_tokens": 275710,
+          "trained_tokens": 275686
+        },
+        "maths": {
+          "samples": 195,
+          "before": 47,
+          "after": 16,
+          "newly_failing": 3,
+          "offset_errors": 16,
+          "decode_errors": 0,
+          "compiled_tokens": 257123,
+          "trained_tokens": 257122
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 10,
+          "after": 3,
+          "newly_failing": 0,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 735084,
+          "trained_tokens": 735080
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48233,
+          "trained_tokens": 48233
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46454,
+          "trained_tokens": 46454
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48325,
+          "trained_tokens": 48325
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46454,
+          "trained_tokens": 46454
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 44078,
+          "trained_tokens": 44078
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45273,
+          "trained_tokens": 45273
+        }
+      }
+    },
+    "quota-baseline-B": {
+      "compiler": {
+        "model": "quota-baseline-B",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 339,
+        "phrase_probes": 591,
+        "unresolved_phrases": 15,
+        "regex_chars": 145813
+      },
+      "json_bytes": 7359081,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 21,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1159024,
+          "trained_tokens": 1159024
+        },
+        "books": {
+          "samples": 235,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 428976,
+          "trained_tokens": 428976
+        },
+        "legal": {
+          "samples": 132,
+          "before": 46,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 754521,
+          "trained_tokens": 754521
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3595,
+          "trained_tokens": 3595
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3648,
+          "trained_tokens": 3648
+        },
+        "indent": {
+          "samples": 217,
+          "before": 43,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 551,
+          "trained_tokens": 551
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1117,
+          "trained_tokens": 1117
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 5,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1556871,
+          "trained_tokens": 1556871
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2969,
+          "trained_tokens": 2969
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 216973,
+          "trained_tokens": 216973
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 23451,
+          "trained_tokens": 23451
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 24,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 120139,
+          "trained_tokens": 120139
+        },
+        "web": {
+          "samples": 1526,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 896951,
+          "trained_tokens": 896951
+        },
+        "en": {
+          "samples": 230,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 188546,
+          "trained_tokens": 188546
+        },
+        "code": {
+          "samples": 299,
+          "before": 96,
+          "after": 10,
+          "newly_failing": 1,
+          "offset_errors": 10,
+          "decode_errors": 0,
+          "compiled_tokens": 274325,
+          "trained_tokens": 274319
+        },
+        "maths": {
+          "samples": 195,
+          "before": 35,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 260774,
+          "trained_tokens": 260774
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 6,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 735423,
+          "trained_tokens": 735423
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48854,
+          "trained_tokens": 48854
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46866,
+          "trained_tokens": 46866
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48945,
+          "trained_tokens": 48945
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46866,
+          "trained_tokens": 46866
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 44748,
+          "trained_tokens": 44748
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45765,
+          "trained_tokens": 45765
+        }
+      }
+    },
+    "quota-baseline-C": {
+      "compiler": {
+        "model": "quota-baseline-C",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 183,
+        "phrase_probes": 295,
+        "unresolved_phrases": 1,
+        "regex_chars": 68159
+      },
+      "json_bytes": 7195922,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 22,
+          "after": 2,
+          "newly_failing": 0,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "compiled_tokens": 1171193,
+          "trained_tokens": 1171195
+        },
+        "books": {
+          "samples": 235,
+          "before": 4,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 435243,
+          "trained_tokens": 435244
+        },
+        "legal": {
+          "samples": 132,
+          "before": 42,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 764654,
+          "trained_tokens": 764654
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3677,
+          "trained_tokens": 3677
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3704,
+          "trained_tokens": 3704
+        },
+        "indent": {
+          "samples": 217,
+          "before": 38,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 557,
+          "trained_tokens": 557
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1142,
+          "trained_tokens": 1142
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 7,
+          "after": 2,
+          "newly_failing": 0,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "compiled_tokens": 1575556,
+          "trained_tokens": 1575558
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2990,
+          "trained_tokens": 2990
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 221179,
+          "trained_tokens": 221179
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 23451,
+          "trained_tokens": 23451
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 24,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 121413,
+          "trained_tokens": 121413
+        },
+        "web": {
+          "samples": 1526,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 917079,
+          "trained_tokens": 917079
+        },
+        "en": {
+          "samples": 230,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 192346,
+          "trained_tokens": 192346
+        },
+        "code": {
+          "samples": 299,
+          "before": 73,
+          "after": 6,
+          "newly_failing": 2,
+          "offset_errors": 6,
+          "decode_errors": 0,
+          "compiled_tokens": 275760,
+          "trained_tokens": 275756
+        },
+        "maths": {
+          "samples": 195,
+          "before": 25,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 266031,
+          "trained_tokens": 266031
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 4,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 743703,
+          "trained_tokens": 743703
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49972,
+          "trained_tokens": 49972
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47735,
+          "trained_tokens": 47735
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 50063,
+          "trained_tokens": 50063
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47735,
+          "trained_tokens": 47735
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45979,
+          "trained_tokens": 45979
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46708,
+          "trained_tokens": 46708
+        }
+      }
+    },
+    "quota-both-A": {
+      "compiler": {
+        "model": "quota-both-A",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 568,
+        "phrase_probes": 1089,
+        "unresolved_phrases": 21,
+        "regex_chars": 222825
+      },
+      "json_bytes": 7576824,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 53,
+          "after": 18,
+          "newly_failing": 10,
+          "offset_errors": 18,
+          "decode_errors": 0,
+          "compiled_tokens": 1089046,
+          "trained_tokens": 1089042
+        },
+        "books": {
+          "samples": 235,
+          "before": 6,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 425473,
+          "trained_tokens": 425473
+        },
+        "legal": {
+          "samples": 132,
+          "before": 54,
+          "after": 7,
+          "newly_failing": 0,
+          "offset_errors": 7,
+          "decode_errors": 0,
+          "compiled_tokens": 720804,
+          "trained_tokens": 720752
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3298,
+          "trained_tokens": 3298
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3374,
+          "trained_tokens": 3374
+        },
+        "indent": {
+          "samples": 217,
+          "before": 52,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 552,
+          "trained_tokens": 552
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 45,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1057,
+          "trained_tokens": 1057
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 22,
+          "after": 5,
+          "newly_failing": 2,
+          "offset_errors": 5,
+          "decode_errors": 0,
+          "compiled_tokens": 1476612,
+          "trained_tokens": 1476608
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2942,
+          "trained_tokens": 2942
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 3,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 211469,
+          "trained_tokens": 211468
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 12468,
+          "trained_tokens": 12468
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 28,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 114476,
+          "trained_tokens": 114476
+        },
+        "web": {
+          "samples": 1526,
+          "before": 30,
+          "after": 5,
+          "newly_failing": 2,
+          "offset_errors": 5,
+          "decode_errors": 0,
+          "compiled_tokens": 869337,
+          "trained_tokens": 869332
+        },
+        "en": {
+          "samples": 230,
+          "before": 9,
+          "after": 1,
+          "newly_failing": 1,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 181420,
+          "trained_tokens": 181419
+        },
+        "code": {
+          "samples": 299,
+          "before": 127,
+          "after": 36,
+          "newly_failing": 6,
+          "offset_errors": 36,
+          "decode_errors": 0,
+          "compiled_tokens": 268542,
+          "trained_tokens": 268514
+        },
+        "maths": {
+          "samples": 195,
+          "before": 54,
+          "after": 17,
+          "newly_failing": 3,
+          "offset_errors": 17,
+          "decode_errors": 0,
+          "compiled_tokens": 242161,
+          "trained_tokens": 242158
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 16,
+          "after": 30,
+          "newly_failing": 27,
+          "offset_errors": 30,
+          "decode_errors": 0,
+          "compiled_tokens": 675628,
+          "trained_tokens": 675579
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47397,
+          "trained_tokens": 47397
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45610,
+          "trained_tokens": 45610
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47489,
+          "trained_tokens": 47489
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45610,
+          "trained_tokens": 45610
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 43264,
+          "trained_tokens": 43264
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 44496,
+          "trained_tokens": 44496
+        }
+      }
+    },
+    "quota-both-C": {
+      "compiler": {
+        "model": "quota-both-C",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 190,
+        "phrase_probes": 303,
+        "unresolved_phrases": 1,
+        "regex_chars": 69702
+      },
+      "json_bytes": 7187681,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 33,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1101840,
+          "trained_tokens": 1101840
+        },
+        "books": {
+          "samples": 235,
+          "before": 5,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 432426,
+          "trained_tokens": 432426
+        },
+        "legal": {
+          "samples": 132,
+          "before": 44,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 734961,
+          "trained_tokens": 734961
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3407,
+          "trained_tokens": 3407
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3436,
+          "trained_tokens": 3436
+        },
+        "indent": {
+          "samples": 217,
+          "before": 38,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 557,
+          "trained_tokens": 557
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 39,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1117,
+          "trained_tokens": 1117
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 22,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1500709,
+          "trained_tokens": 1500709
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2961,
+          "trained_tokens": 2961
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 216972,
+          "trained_tokens": 216972
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 11496,
+          "trained_tokens": 11496
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 28,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 115296,
+          "trained_tokens": 115296
+        },
+        "web": {
+          "samples": 1526,
+          "before": 26,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 898765,
+          "trained_tokens": 898765
+        },
+        "en": {
+          "samples": 230,
+          "before": 7,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 187026,
+          "trained_tokens": 187026
+        },
+        "code": {
+          "samples": 299,
+          "before": 78,
+          "after": 7,
+          "newly_failing": 2,
+          "offset_errors": 7,
+          "decode_errors": 0,
+          "compiled_tokens": 267723,
+          "trained_tokens": 267719
+        },
+        "maths": {
+          "samples": 195,
+          "before": 38,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 250527,
+          "trained_tokens": 250527
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 10,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 683039,
+          "trained_tokens": 683039
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49094,
+          "trained_tokens": 49094
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46877,
+          "trained_tokens": 46877
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49185,
+          "trained_tokens": 49185
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46877,
+          "trained_tokens": 46877
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45136,
+          "trained_tokens": 45136
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45892,
+          "trained_tokens": 45892
+        }
+      }
+    },
+    "ro70-baseline-A": {
+      "compiler": {
+        "model": "ro70-baseline-A",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 980,
+        "phrase_probes": 1735,
+        "unresolved_phrases": 28,
+        "regex_chars": 420958
+      },
+      "json_bytes": 7848203,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 110,
+          "after": 61,
+          "newly_failing": 32,
+          "offset_errors": 61,
+          "decode_errors": 0,
+          "compiled_tokens": 1154878,
+          "trained_tokens": 1154869
+        },
+        "books": {
+          "samples": 235,
+          "before": 5,
+          "after": 3,
+          "newly_failing": 0,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 426638,
+          "trained_tokens": 426632
+        },
+        "legal": {
+          "samples": 132,
+          "before": 55,
+          "after": 54,
+          "newly_failing": 1,
+          "offset_errors": 54,
+          "decode_errors": 0,
+          "compiled_tokens": 754949,
+          "trained_tokens": 754753
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3534,
+          "trained_tokens": 3534
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3588,
+          "trained_tokens": 3588
+        },
+        "indent": {
+          "samples": 217,
+          "before": 61,
+          "after": 2,
+          "newly_failing": 0,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "compiled_tokens": 548,
+          "trained_tokens": 546
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 16,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1071,
+          "trained_tokens": 1071
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 9,
+          "after": 3,
+          "newly_failing": 0,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 1545720,
+          "trained_tokens": 1545719
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2945,
+          "trained_tokens": 2945
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 1,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 213859,
+          "trained_tokens": 213858
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 22951,
+          "trained_tokens": 22951
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 37,
+          "after": 18,
+          "newly_failing": 6,
+          "offset_errors": 18,
+          "decode_errors": 0,
+          "compiled_tokens": 120100,
+          "trained_tokens": 120086
+        },
+        "web": {
+          "samples": 1526,
+          "before": 8,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 880230,
+          "trained_tokens": 880230
+        },
+        "en": {
+          "samples": 230,
+          "before": 3,
+          "after": 1,
+          "newly_failing": 1,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 194247,
+          "trained_tokens": 194247
+        },
+        "code": {
+          "samples": 299,
+          "before": 144,
+          "after": 50,
+          "newly_failing": 3,
+          "offset_errors": 50,
+          "decode_errors": 0,
+          "compiled_tokens": 276242,
+          "trained_tokens": 276153
+        },
+        "maths": {
+          "samples": 195,
+          "before": 9,
+          "after": 5,
+          "newly_failing": 1,
+          "offset_errors": 5,
+          "decode_errors": 0,
+          "compiled_tokens": 285367,
+          "trained_tokens": 285367
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 4,
+          "after": 2,
+          "newly_failing": 0,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "compiled_tokens": 736207,
+          "trained_tokens": 736205
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47902,
+          "trained_tokens": 47902
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48468,
+          "trained_tokens": 48468
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47994,
+          "trained_tokens": 47994
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48468,
+          "trained_tokens": 48468
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 43919,
+          "trained_tokens": 43919
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47125,
+          "trained_tokens": 47125
+        }
+      }
+    },
+    "ro70-baseline-B": {
+      "compiler": {
+        "model": "ro70-baseline-B",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 542,
+        "phrase_probes": 920,
+        "unresolved_phrases": 19,
+        "regex_chars": 168070
+      },
+      "json_bytes": 7410031,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 47,
+          "after": 11,
+          "newly_failing": 10,
+          "offset_errors": 11,
+          "decode_errors": 0,
+          "compiled_tokens": 1156126,
+          "trained_tokens": 1156130
+        },
+        "books": {
+          "samples": 235,
+          "before": 4,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 427916,
+          "trained_tokens": 427915
+        },
+        "legal": {
+          "samples": 132,
+          "before": 47,
+          "after": 10,
+          "newly_failing": 1,
+          "offset_errors": 10,
+          "decode_errors": 0,
+          "compiled_tokens": 757858,
+          "trained_tokens": 757840
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3580,
+          "trained_tokens": 3580
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3620,
+          "trained_tokens": 3620
+        },
+        "indent": {
+          "samples": 217,
+          "before": 54,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 549,
+          "trained_tokens": 548
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 16,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1122,
+          "trained_tokens": 1122
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 8,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1551535,
+          "trained_tokens": 1551535
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2958,
+          "trained_tokens": 2958
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 215735,
+          "trained_tokens": 215735
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 23451,
+          "trained_tokens": 23451
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 23,
+          "after": 3,
+          "newly_failing": 1,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 120020,
+          "trained_tokens": 120019
+        },
+        "web": {
+          "samples": 1526,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 890662,
+          "trained_tokens": 890662
+        },
+        "en": {
+          "samples": 230,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 195753,
+          "trained_tokens": 195753
+        },
+        "code": {
+          "samples": 299,
+          "before": 122,
+          "after": 22,
+          "newly_failing": 3,
+          "offset_errors": 22,
+          "decode_errors": 0,
+          "compiled_tokens": 275471,
+          "trained_tokens": 275440
+        },
+        "maths": {
+          "samples": 195,
+          "before": 3,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 285718,
+          "trained_tokens": 285719
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 736023,
+          "trained_tokens": 736023
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48510,
+          "trained_tokens": 48510
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48710,
+          "trained_tokens": 48710
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48601,
+          "trained_tokens": 48601
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48710,
+          "trained_tokens": 48710
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 44602,
+          "trained_tokens": 44602
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47515,
+          "trained_tokens": 47515
+        }
+      }
+    },
+    "ro70-baseline-C": {
+      "compiler": {
+        "model": "ro70-baseline-C",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 304,
+        "phrase_probes": 481,
+        "unresolved_phrases": 5,
+        "regex_chars": 105389
+      },
+      "json_bytes": 7249248,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 22,
+          "after": 7,
+          "newly_failing": 7,
+          "offset_errors": 7,
+          "decode_errors": 0,
+          "compiled_tokens": 1169804,
+          "trained_tokens": 1169808
+        },
+        "books": {
+          "samples": 235,
+          "before": 4,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 434207,
+          "trained_tokens": 434206
+        },
+        "legal": {
+          "samples": 132,
+          "before": 43,
+          "after": 8,
+          "newly_failing": 3,
+          "offset_errors": 8,
+          "decode_errors": 0,
+          "compiled_tokens": 769152,
+          "trained_tokens": 769135
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3647,
+          "trained_tokens": 3647
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3675,
+          "trained_tokens": 3675
+        },
+        "indent": {
+          "samples": 217,
+          "before": 43,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 557,
+          "trained_tokens": 557
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1158,
+          "trained_tokens": 1158
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 8,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1571987,
+          "trained_tokens": 1571987
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2976,
+          "trained_tokens": 2976
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 220013,
+          "trained_tokens": 220013
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 23451,
+          "trained_tokens": 23451
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 23,
+          "after": 1,
+          "newly_failing": 1,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 121503,
+          "trained_tokens": 121504
+        },
+        "web": {
+          "samples": 1526,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 911649,
+          "trained_tokens": 911649
+        },
+        "en": {
+          "samples": 230,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 199050,
+          "trained_tokens": 199050
+        },
+        "code": {
+          "samples": 299,
+          "before": 95,
+          "after": 10,
+          "newly_failing": 1,
+          "offset_errors": 10,
+          "decode_errors": 0,
+          "compiled_tokens": 276859,
+          "trained_tokens": 276855
+        },
+        "maths": {
+          "samples": 195,
+          "before": 3,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 288114,
+          "trained_tokens": 288115
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 1,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 744905,
+          "trained_tokens": 744905
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49719,
+          "trained_tokens": 49719
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49434,
+          "trained_tokens": 49434
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49810,
+          "trained_tokens": 49810
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 49434,
+          "trained_tokens": 49434
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 45789,
+          "trained_tokens": 45789
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48302,
+          "trained_tokens": 48302
+        }
+      }
+    },
+    "ro70-both-A": {
+      "compiler": {
+        "model": "ro70-both-A",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 976,
+        "phrase_probes": 1725,
+        "unresolved_phrases": 27,
+        "regex_chars": 428826
+      },
+      "json_bytes": 7848083,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 120,
+          "after": 63,
+          "newly_failing": 32,
+          "offset_errors": 63,
+          "decode_errors": 0,
+          "compiled_tokens": 1088013,
+          "trained_tokens": 1088001
+        },
+        "books": {
+          "samples": 235,
+          "before": 7,
+          "after": 3,
+          "newly_failing": 0,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 425479,
+          "trained_tokens": 425473
+        },
+        "legal": {
+          "samples": 132,
+          "before": 57,
+          "after": 54,
+          "newly_failing": 1,
+          "offset_errors": 54,
+          "decode_errors": 0,
+          "compiled_tokens": 726086,
+          "trained_tokens": 725892
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3280,
+          "trained_tokens": 3280
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3334,
+          "trained_tokens": 3334
+        },
+        "indent": {
+          "samples": 217,
+          "before": 61,
+          "after": 2,
+          "newly_failing": 0,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "compiled_tokens": 548,
+          "trained_tokens": 546
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 54,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1054,
+          "trained_tokens": 1054
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 23,
+          "after": 6,
+          "newly_failing": 2,
+          "offset_errors": 6,
+          "decode_errors": 0,
+          "compiled_tokens": 1473689,
+          "trained_tokens": 1473685
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2920,
+          "trained_tokens": 2920
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 3,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 209879,
+          "trained_tokens": 209878
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 13421,
+          "trained_tokens": 13421
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 41,
+          "after": 18,
+          "newly_failing": 6,
+          "offset_errors": 18,
+          "decode_errors": 0,
+          "compiled_tokens": 114241,
+          "trained_tokens": 114227
+        },
+        "web": {
+          "samples": 1526,
+          "before": 26,
+          "after": 5,
+          "newly_failing": 1,
+          "offset_errors": 5,
+          "decode_errors": 0,
+          "compiled_tokens": 863286,
+          "trained_tokens": 863281
+        },
+        "en": {
+          "samples": 230,
+          "before": 7,
+          "after": 1,
+          "newly_failing": 1,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 189229,
+          "trained_tokens": 189229
+        },
+        "code": {
+          "samples": 299,
+          "before": 147,
+          "after": 51,
+          "newly_failing": 3,
+          "offset_errors": 51,
+          "decode_errors": 0,
+          "compiled_tokens": 268916,
+          "trained_tokens": 268816
+        },
+        "maths": {
+          "samples": 195,
+          "before": 20,
+          "after": 7,
+          "newly_failing": 2,
+          "offset_errors": 7,
+          "decode_errors": 0,
+          "compiled_tokens": 270676,
+          "trained_tokens": 270633
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 9,
+          "after": 9,
+          "newly_failing": 7,
+          "offset_errors": 9,
+          "decode_errors": 0,
+          "compiled_tokens": 677647,
+          "trained_tokens": 677620
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47055,
+          "trained_tokens": 47055
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47620,
+          "trained_tokens": 47620
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47147,
+          "trained_tokens": 47147
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47620,
+          "trained_tokens": 47620
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 43124,
+          "trained_tokens": 43124
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46317,
+          "trained_tokens": 46317
+        }
+      }
+    },
+    "ro70-both-B": {
+      "compiler": {
+        "model": "ro70-both-B",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 553,
+        "phrase_probes": 939,
+        "unresolved_phrases": 18,
+        "regex_chars": 171005
+      },
+      "json_bytes": 7406237,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 62,
+          "after": 11,
+          "newly_failing": 9,
+          "offset_errors": 11,
+          "decode_errors": 0,
+          "compiled_tokens": 1087997,
+          "trained_tokens": 1088001
+        },
+        "books": {
+          "samples": 235,
+          "before": 6,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 426006,
+          "trained_tokens": 426005
+        },
+        "legal": {
+          "samples": 132,
+          "before": 49,
+          "after": 10,
+          "newly_failing": 1,
+          "offset_errors": 10,
+          "decode_errors": 0,
+          "compiled_tokens": 728432,
+          "trained_tokens": 728414
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3318,
+          "trained_tokens": 3318
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3354,
+          "trained_tokens": 3354
+        },
+        "indent": {
+          "samples": 217,
+          "before": 54,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 549,
+          "trained_tokens": 548
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 63,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1089,
+          "trained_tokens": 1089
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 24,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1477836,
+          "trained_tokens": 1477836
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2920,
+          "trained_tokens": 2920
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 211537,
+          "trained_tokens": 211537
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 12371,
+          "trained_tokens": 12371
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 27,
+          "after": 3,
+          "newly_failing": 1,
+          "offset_errors": 3,
+          "decode_errors": 0,
+          "compiled_tokens": 114005,
+          "trained_tokens": 114004
+        },
+        "web": {
+          "samples": 1526,
+          "before": 21,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 872851,
+          "trained_tokens": 872851
+        },
+        "en": {
+          "samples": 230,
+          "before": 7,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 190441,
+          "trained_tokens": 190441
+        },
+        "code": {
+          "samples": 299,
+          "before": 125,
+          "after": 24,
+          "newly_failing": 3,
+          "offset_errors": 24,
+          "decode_errors": 0,
+          "compiled_tokens": 267768,
+          "trained_tokens": 267735
+        },
+        "maths": {
+          "samples": 195,
+          "before": 14,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 270470,
+          "trained_tokens": 270471
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 15,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 676066,
+          "trained_tokens": 676066
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47617,
+          "trained_tokens": 47617
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47862,
+          "trained_tokens": 47862
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47708,
+          "trained_tokens": 47708
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47862,
+          "trained_tokens": 47862
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 43731,
+          "trained_tokens": 43731
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 46712,
+          "trained_tokens": 46712
+        }
+      }
+    },
+    "ro70-both-C": {
+      "compiler": {
+        "model": "ro70-both-C",
+        "aligned": false,
+        "approximate": true,
+        "alternate_merges": 312,
+        "phrase_probes": 496,
+        "unresolved_phrases": 5,
+        "regex_chars": 105013
+      },
+      "json_bytes": 7240283,
+      "controls": {
+        "cases": 128,
+        "bare_json_errors": 128,
+        "flagged_json_errors": 0,
+        "hf_literal_errors": 0,
+        "skip_errors": 0,
+        "keep_errors": 0,
+        "chat_errors": 0
+      },
+      "groups": {
+        "wiki": {
+          "samples": 2759,
+          "before": 37,
+          "after": 7,
+          "newly_failing": 7,
+          "offset_errors": 7,
+          "decode_errors": 0,
+          "compiled_tokens": 1100082,
+          "trained_tokens": 1100086
+        },
+        "books": {
+          "samples": 235,
+          "before": 6,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 431463,
+          "trained_tokens": 431462
+        },
+        "legal": {
+          "samples": 132,
+          "before": 45,
+          "after": 8,
+          "newly_failing": 3,
+          "offset_errors": 8,
+          "decode_errors": 0,
+          "compiled_tokens": 739764,
+          "trained_tokens": 739747
+        },
+        "rai108": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3387,
+          "trained_tokens": 3387
+        },
+        "rai108_plain": {
+          "samples": 108,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 3414,
+          "trained_tokens": 3414
+        },
+        "indent": {
+          "samples": 217,
+          "before": 44,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 556,
+          "trained_tokens": 556
+        },
+        "hyphen": {
+          "samples": 418,
+          "before": 48,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1124,
+          "trained_tokens": 1124
+        },
+        "collapsed": {
+          "samples": 1056,
+          "before": 24,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 1497059,
+          "trained_tokens": 1497059
+        },
+        "g2": {
+          "samples": 223,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 2939,
+          "trained_tokens": 2939
+        },
+        "ud": {
+          "samples": 9524,
+          "before": 3,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 215661,
+          "trained_tokens": 215661
+        },
+        "numeric": {
+          "samples": 1000,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 11753,
+          "trained_tokens": 11753
+        },
+        "prompts": {
+          "samples": 5000,
+          "before": 27,
+          "after": 1,
+          "newly_failing": 1,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 115417,
+          "trained_tokens": 115418
+        },
+        "web": {
+          "samples": 1526,
+          "before": 22,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 893088,
+          "trained_tokens": 893088
+        },
+        "en": {
+          "samples": 230,
+          "before": 7,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 193741,
+          "trained_tokens": 193741
+        },
+        "code": {
+          "samples": 299,
+          "before": 99,
+          "after": 10,
+          "newly_failing": 1,
+          "offset_errors": 10,
+          "decode_errors": 0,
+          "compiled_tokens": 269003,
+          "trained_tokens": 268999
+        },
+        "maths": {
+          "samples": 195,
+          "before": 14,
+          "after": 1,
+          "newly_failing": 0,
+          "offset_errors": 1,
+          "decode_errors": 0,
+          "compiled_tokens": 272994,
+          "trained_tokens": 272995
+        },
+        "lab_wiki": {
+          "samples": 1000,
+          "before": 13,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 684173,
+          "trained_tokens": 684173
+        },
+        "flores_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48800,
+          "trained_tokens": 48800
+        },
+        "flores_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48616,
+          "trained_tokens": 48616
+        },
+        "raw_ro": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48891,
+          "trained_tokens": 48891
+        },
+        "raw_en": {
+          "samples": 2009,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 48616,
+          "trained_tokens": 48616
+        },
+        "wmt_ro": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 44927,
+          "trained_tokens": 44927
+        },
+        "wmt_en": {
+          "samples": 1999,
+          "before": 0,
+          "after": 0,
+          "newly_failing": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "compiled_tokens": 47518,
+          "trained_tokens": 47518
+        }
+      }
+    }
+  }
+}

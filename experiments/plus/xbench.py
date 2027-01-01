@@ -115,7 +115,7 @@ def run(source, reports, suites):
     c.require_cuda()
     torch.set_num_threads(2)
     torch.cuda.set_per_process_memory_fraction(.29)
-    complete = torch.tensor(XTokenizer().complete, device="cuda")
+    masks = {}
     prompt = c.ROOT / "data/toy.txt"
     result = dict(gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),prompt=c.sha(prompt),
                   precision="FP32 weights, BF16 autocast",suites={})
@@ -131,7 +131,11 @@ def run(source, reports, suites):
                     raise ValueError("Model or tokenizer changed")
                 net,tok = load_checkpoint(folder,device="cuda")
                 if name=="B":
-                    net = Flat(net,complete)
+                    from .compositional import resolve_base
+                    base = resolve_base(None, tok.get_vocab_size())
+                    if base not in masks:
+                        masks[base] = torch.tensor(XTokenizer(base_name=base).complete, device="cuda")
+                    net = Flat(net, masks[base])
                 with torch.autocast("cuda",dtype=torch.bfloat16):
                     timing = measure(net,tok,prompt.read_text(encoding="utf-8")) if seed==42 and suite!="proxy-fixed" else None
                     tests = probes(net,tok)

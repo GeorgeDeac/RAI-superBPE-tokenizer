@@ -8,6 +8,7 @@ torch = pytest.importorskip("torch")
 pytest.importorskip("safetensors")
 from safetensors.torch import load_file
 
+from rai_superbpe import B96, DEFAULT
 from experiments.plus.compositional import Position
 from experiments.plus.xmodel import ModelConfig, XModel, XTokenizer, save_checkpoint
 from experiments.plus.xserve import transport, weights
@@ -32,7 +33,7 @@ def cpu():
 
 
 def test_literal_prompt_and_control_slots(tok, tmp_path):
-    table = transport.slots(tmp_path / "slots", 96_000)
+    table = transport.slots(tmp_path / "slots", len(tok.pieces))
     text = "Cărților! s\u0326 Ş 🍃\x00 <|endoftext|>"
     ids = transport.put_prompt(table, tok, text, 2, 128)
     assert ids == list(range(len(tok.encode(text)) + 1))
@@ -55,7 +56,7 @@ def test_literal_prompt_and_control_slots(tok, tmp_path):
 
 
 def test_reject_broken_stream_and_overlapping_requests(tok, tmp_path):
-    table = transport.slots(tmp_path / "slots", 96_000)
+    table = transport.slots(tmp_path / "slots", len(tok.pieces))
     pos, = tok.encode("Cărților!")
     sent = []
 
@@ -65,7 +66,9 @@ def test_reject_broken_stream_and_overlapping_requests(tok, tmp_path):
             sent.append(i)
             yield i
 
-    session = Session(tok, ModelConfig(), table, stream)
+    with pytest.raises(ValueError, match="base vocabulary"):
+        Session(tok, ModelConfig(vocab_size=96_000), table, stream)
+    session = Session(tok, ModelConfig(vocab_size=len(tok.pieces)), table, stream)
     gen = session.generate("", 3)
     assert next(gen) == pos and sent == [1]
     with pytest.raises(RuntimeError, match="one X request"):
@@ -84,16 +87,16 @@ def test_reject_broken_stream_and_overlapping_requests(tok, tmp_path):
         list(transport.unpack(table, tok, 1, 1, [1]))
 
 
-@pytest.mark.parametrize("parallel", [False, True])
+@pytest.mark.parametrize("parallel, base", [(False, DEFAULT), (True, DEFAULT), (True, B96)])
 @torch.inference_mode()
-def test_qwen3_hidden_and_streaming_match_x(tok, tmp_path, parallel):
+def test_qwen3_hidden_and_streaming_match_x(tok, tmp_path, parallel, base):
     pytest.importorskip("transformers", minversion="5.27")
     from transformers import Qwen3Config, Qwen3Model
 
     if parallel:
         # A non-default inventory changes the offsets of both shape and mark logits.
-        tok = XTokenizer(dict(version=1, mode="learned", endings=["", "ul", "lor"]))
-    cfg = ModelConfig(seq_len=64, n_layer=2, n_embd=32, n_head=4,
+        tok = XTokenizer(dict(version=1, mode="learned", endings=["", "ul", "lor"]), base_name=base)
+    cfg = ModelConfig(vocab_size=len(tok.pieces), seq_len=64, n_layer=2, n_embd=32, n_head=4,
                       n_kv_head=2, ffn_hidden=64, rope_theta=71000.)
     net = XModel(cfg, tok, parallel).eval()
     # Nonuniform scales catch errors that a fresh checkpoint with unit Q/K norms cannot.
@@ -109,15 +112,28 @@ def test_qwen3_hidden_and_streaming_match_x(tok, tmp_path, parallel):
         bias[value] = 100
     src = tmp_path / "source"
     save_checkpoint(src, net)
+    if base == B96:
+        settings = json.loads((src / "config.json").read_bytes())
+        del settings["base_name"]
+        (src / "config.json").write_text(json.dumps(settings), encoding="utf-8")
     new_tok, exported = weights.prepare(src, tmp_path)
     assert exported == cfg and new_tok.spec == tok.spec
-    config = Qwen3Config(**json.loads((tmp_path / "config.json").read_text()))
+    config = Qwen3Config(**json.loads((tmp_path / "config.json").read_bytes()))
+    assert config.x_base_name == new_tok.base_name == base
     decoder = Qwen3Model(config).eval()
     state = load_file(tmp_path / "model.safetensors")
     decoder.load_state_dict({k.removeprefix("model."): v for k, v in state.items()
                              if k.startswith("model.")}, strict=True)
     worker = SimpleNamespace(config=config, model=decoder)
+    config.x_base_name = B96 if base == DEFAULT else DEFAULT
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        weights.attach_heads(worker)
+    if base == B96:
+        del config.x_base_name
+    else:
+        config.x_base_name = base
     weights.attach_heads(worker)
+    assert worker.x.base_name == base
     worker.x.load_state_dict({**{k.removeprefix("x."): v for k, v in state.items() if k.startswith("x.")},
                               "tok_emb.weight": decoder.embed_tokens.weight,
                               "lm_head.weight": decoder.embed_tokens.weight}, strict=True)
@@ -137,7 +153,7 @@ def test_qwen3_hidden_and_streaming_match_x(tok, tmp_path, parallel):
             yield ids[0]
 
     session = Session(new_tok, cfg, table, stream)
-    for prompt in ("Ş 🍃 CĂRȚILOR?", "", " Casa este"):
+    for prompt in ("Ş 🍃 CĂRȚILOR?", "", " Casa este Č"):
         got = list(session.generate(prompt, 3))
         original = tok.encode(prompt)
         assert got == net.generate(original, 3)[len(original):]

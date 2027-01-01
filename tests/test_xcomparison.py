@@ -7,7 +7,7 @@ import pytest
 from benchmarks.common import ROOT, PUBLIC, read, sha
 from benchmarks.report import REPORTS, matched_proxy
 from benchmarks.xcomparison import DEST, with_aliases
-from benchmarks.xvariants import X_KEYS, X_DIR, coverage_key
+from benchmarks.xvariants import X_KEYS, coverage_key
 from rai_superbpe import DEFAULT, display_name
 
 
@@ -15,7 +15,7 @@ def test_matched_position_counts_and_speed():
     raw = read(DEST / "public.json")
     assert raw["corpus"] == read(REPORTS / "public.json")["corpus"]
     assert raw["aliases"] == {"x-parallel": "x-adaptive"}
-    coverage = read(X_DIR / "coverage.json")["models"]
+    coverage = read(DEST / "coverage.json")["models"]
     metrics = read(REPORTS / "metrics.json")
     paired = read(REPORTS / "parallel/summary.json")["layout"]["models"]
     sample = read(DEST / "throughput.json")
@@ -28,7 +28,7 @@ def test_matched_position_counts_and_speed():
         source = coverage[coverage_key(k)]
         assert row["tokens"] == source["public"]["positions"] == paired[k]["original"] == metrics[k]["tokens"]
         assert row["collapsed"] == paired[k]["collapsed"] == metrics[k]["collapsed"]
-        assert row["active"] <= row["vocab"] == 96000 and row["failures"] == 0
+        assert row["active"] <= row["vocab"] == 96512 and row["failures"] == 0
         assert metrics[k]["distinct"] == row["distinct_tuples"]
         assert metrics[k]["triples"] == 1000
         expected = 0
@@ -47,7 +47,7 @@ def test_matched_position_counts_and_speed():
 def test_joint_loss_uses_all_matching_windows():
     merged = matched_proxy()
     matched = read(DEST / "proxy.json")
-    assert len(merged) == 26 and set(matched["models"]) == set(X_KEYS)
+    assert len(merged) == 30 and set(matched["models"]) == set(X_KEYS)
     assert matched["inputs"]["train"]["n"] == 4096
     for key in X_KEYS:
         entry = merged[key]
@@ -57,7 +57,7 @@ def test_joint_loss_uses_all_matching_windows():
             params = trial["params"]
             assert params["inputs"] == matched["inputs"] and not params["smoke"]
             assert params["name"] == key and params["seed"] == run["seed"]
-            assert trial["sha256"] == run["sha256"] and trial["parameters"] == 27741986
+            assert trial["sha256"] == run["sha256"] and trial["parameters"] == 27873058
             for name, digest in params["code"].items():
                 directory = "benchmarks" if name in {"xproxy.py", "proxy_model.py"} else "experiments/plus"
                 assert sha(ROOT / directory / name) == digest
@@ -79,4 +79,4 @@ def test_x_variants_displayed_in_comparisons():
             assert display_name(key) in contents
     page = (ROOT / "README.md").read_text("utf8")
     assert page.index("What X costs") < page.index("## Romanian leaderboard")
-    assert "X parallel" in page and "23.10%" in page
+    assert "X parallel" in page and "23.17%" in page

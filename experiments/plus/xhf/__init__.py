@@ -19,7 +19,8 @@ def export_checkpoint(source, destination):
     if Path(source).resolve() == Path(destination).resolve():
         raise ValueError("Use a separate directory for the Transformers export")
     model = XForCausalLM.from_checkpoint(source)
-    tok = XHFTokenizer(model.config.tokenizer_spec, model_max_length=model.config.max_position_embeddings)
+    tok = XHFTokenizer(model.config.tokenizer_spec, base_name=model.config.base_name,
+                       model_max_length=model.config.max_position_embeddings)
     model.save_pretrained(destination)
     tok.save_pretrained(destination)
 

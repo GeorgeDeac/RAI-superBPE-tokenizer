@@ -14,87 +14,90 @@
   ],
   "models": {
     "X": {
-      "positions": 2058032,
-      "collapsed_positions": 2018483,
+      "positions": 2056297,
+      "collapsed_positions": 2016750,
       "domains": {
         "wiki": {
           "docs": 2759,
-          "positions": 1010159,
-          "collapsed_positions": 1006439,
+          "positions": 1008818,
+          "collapsed_positions": 1005100,
+          "ids_sha256": "181e0b21f3bb1ceb5eebfddecc8c45f507d055aaa8f22cee3e29124b46a0ecbc",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 198720,
           "diacritics_out": 198720,
-          "chars_per_position": 4.971128307523865
+          "chars_per_position": 4.977736321120361
         },
         "legal": {
           "docs": 132,
-          "positions": 656488,
-          "collapsed_positions": 621318,
+          "positions": 656190,
+          "collapsed_positions": 621020,
+          "ids_sha256": "362eed8e55334814073e6f5a3d456d5c3a74ae3feb057e0c7ec9dabfd9c3a528",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 151406,
           "diacritics_out": 151406,
-          "chars_per_position": 6.208512569917501
+          "chars_per_position": 6.211332083695271
         },
         "books": {
           "docs": 235,
-          "positions": 391385,
-          "collapsed_positions": 390726,
+          "positions": 391289,
+          "collapsed_positions": 390630,
+          "ids_sha256": "b26a8a97388d62108f6ff5ac981126a7913b8bb52eeaf546e27c750ffc5cfa50",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 143817,
           "diacritics_out": 143817,
-          "chars_per_position": 5.1347164556638605
+          "chars_per_position": 5.135976222178492
         }
       },
       "vs": {
         "llama-3-8b": {
           "original": {
-            "reduction": 0.46090410581412955,
-            "lo": 0.44086106832576133,
-            "hi": 0.4776565975666196
+            "reduction": 0.46135858435305044,
+            "lo": 0.4413052240245987,
+            "hi": 0.47804433505285093
           },
           "collapsed": {
-            "reduction": 0.46580769973826075,
-            "lo": 0.44607963513598803,
-            "hi": 0.48231177137332726
+            "reduction": 0.4662663388530581,
+            "lo": 0.4467501536178695,
+            "hi": 0.4827183768540665
           }
         },
         "gemma-3-4b-pt": {
           "original": {
-            "reduction": 0.40686464244840626,
-            "lo": 0.38505692742105035,
-            "hi": 0.42870090082020673
+            "reduction": 0.4073646783299436,
+            "lo": 0.38577994251038006,
+            "hi": 0.4290128077961374
           },
           "collapsed": {
-            "reduction": 0.4065929446143851,
-            "lo": 0.3898376675948366,
-            "hi": 0.42063782950213036
+            "reduction": 0.40710242347894987,
+            "lo": 0.3908569669075941,
+            "hi": 0.4210868442167427
           }
         },
         "eurollm-9b": {
           "original": {
-            "reduction": 0.40689917125678643,
-            "lo": 0.38529713135126464,
-            "hi": 0.427417758371188
+            "reduction": 0.40739917802921255,
+            "lo": 0.38608153266781287,
+            "hi": 0.4278123951399565
           },
           "collapsed": {
-            "reduction": 0.4034887851400816,
-            "lo": 0.38699058088259164,
-            "hi": 0.4173488576445019
+            "reduction": 0.40400092912908336,
+            "lo": 0.38781140547280557,
+            "hi": 0.4178464394910243
           }
         }
       },
       "widths": {
-        "2": 158326,
-        "3": 9881,
+        "2": 158341,
+        "3": 9880,
         "4": 1644,
         "5": 173,
         "6": 31,
         "7": 2
       },
-      "packed_types": 49930,
+      "packed_types": 49934,
       "most_used": [
         {
           "text": "1.",
@@ -119,87 +122,90 @@
       ]
     },
     "learned": {
-      "positions": 2039676,
-      "collapsed_positions": 2000141,
+      "positions": 2037968,
+      "collapsed_positions": 1998435,
       "domains": {
         "wiki": {
           "docs": 2759,
-          "positions": 1000880,
-          "collapsed_positions": 997165,
+          "positions": 999564,
+          "collapsed_positions": 995851,
+          "ids_sha256": "0da5090639f63dadad80827fb9496d8c98f9f9026f2e577b7bd0a6a077a96108",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 198720,
           "diacritics_out": 198720,
-          "chars_per_position": 5.017214850931181
+          "chars_per_position": 5.02382038568816
         },
         "legal": {
           "docs": 132,
-          "positions": 652168,
-          "collapsed_positions": 617008,
+          "positions": 651872,
+          "collapsed_positions": 616712,
+          "ids_sha256": "14e7ca3ae1d93c5415b4195e859dab2e84396510d31927fd5e86da1f8f5b6dbf",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 151406,
           "diacritics_out": 151406,
-          "chars_per_position": 6.24963813005238
+          "chars_per_position": 6.252475946198027
         },
         "books": {
           "docs": 235,
-          "positions": 386628,
-          "collapsed_positions": 385968,
+          "positions": 386532,
+          "collapsed_positions": 385872,
+          "ids_sha256": "6d33e919fb1287331fcb843006721ca77d7fb8e69e9eb7bfd8df72274418be65",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 143817,
           "diacritics_out": 143817,
-          "chars_per_position": 5.197893065168586
+          "chars_per_position": 5.199184026160835
         }
       },
       "vs": {
         "llama-3-8b": {
           "original": {
-            "reduction": 0.4657124101717274,
-            "lo": 0.44581614466002684,
-            "hi": 0.4820201943585183
+            "reduction": 0.46615981613396196,
+            "lo": 0.4462525932869691,
+            "hi": 0.4824151029264908
           },
           "collapsed": {
-            "reduction": 0.4706619170744488,
-            "lo": 0.45109268671747715,
-            "hi": 0.48677767816700646
+            "reduction": 0.4711134106288887,
+            "lo": 0.4519538183749463,
+            "hi": 0.4871273612569057
           }
         },
         "gemma-3-4b-pt": {
           "original": {
-            "reduction": 0.41215493561353533,
-            "lo": 0.39052855293265043,
-            "hi": 0.4339715192095742
+            "reduction": 0.41264718995685856,
+            "lo": 0.39104611300658754,
+            "hi": 0.4342797161620019
           },
           "collapsed": {
-            "reduction": 0.41198524774989964,
-            "lo": 0.3954318541595645,
-            "hi": 0.4261316122903477
+            "reduction": 0.41248678897491264,
+            "lo": 0.3962956089308851,
+            "hi": 0.4264961018669797
           }
         },
         "eurollm-9b": {
           "original": {
-            "reduction": 0.4121891564525514,
-            "lo": 0.3909155259100977,
-            "hi": 0.43264839403185407
+            "reduction": 0.41268138213975813,
+            "lo": 0.39168435187308537,
+            "hi": 0.43307340483428525
           },
           "collapsed": {
-            "reduction": 0.40890929584191094,
-            "lo": 0.3926085641697662,
-            "hi": 0.42240786454223644
+            "reduction": 0.40941346066893747,
+            "lo": 0.3935268944121413,
+            "hi": 0.4227951716805304
           }
         }
       },
       "widths": {
-        "2": 171897,
-        "3": 12063,
+        "2": 171889,
+        "3": 12060,
         "4": 1766,
         "5": 184,
         "6": 32,
         "7": 3
       },
-      "packed_types": 56751,
+      "packed_types": 56744,
       "most_used": [
         {
           "text": "1.",
@@ -224,87 +230,90 @@
       ]
     },
     "adaptive": {
-      "positions": 2048338,
-      "collapsed_positions": 2008799,
+      "positions": 2046606,
+      "collapsed_positions": 2007069,
       "domains": {
         "wiki": {
           "docs": 2759,
-          "positions": 1005901,
-          "collapsed_positions": 1002186,
+          "positions": 1004564,
+          "collapsed_positions": 1000851,
+          "ids_sha256": "1bc77a74c19b5c82088321cd2f4a0f5ef62df5a67775c99a204445c21c30e688",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 198720,
           "diacritics_out": 198720,
-          "chars_per_position": 4.992171197762007
+          "chars_per_position": 4.998815406484804
         },
         "legal": {
           "docs": 132,
-          "positions": 654880,
-          "collapsed_positions": 619715,
+          "positions": 654582,
+          "collapsed_positions": 619417,
+          "ids_sha256": "1af8a41b12c37dcf485331d6603213cb9933a9aca8e522a0e5d6f0dae894c23a",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 151406,
           "diacritics_out": 151406,
-          "chars_per_position": 6.223757024187638
+          "chars_per_position": 6.226590404257984
         },
         "books": {
           "docs": 235,
-          "positions": 387557,
-          "collapsed_positions": 386898,
+          "positions": 387460,
+          "collapsed_positions": 386801,
+          "ids_sha256": "3ec9eefad114fb88ea87f6491a633b7c3c8f27bbdc1e892625fd432ac185c4a7",
           "roundtrip_failures": 0,
           "docs_with_control_ids": 0,
           "diacritics_in": 143817,
           "diacritics_out": 143817,
-          "chars_per_position": 5.185433368510955
+          "chars_per_position": 5.186731533577659
         }
       },
       "vs": {
         "llama-3-8b": {
           "original": {
-            "reduction": 0.4634434227918237,
-            "lo": 0.44331020450572545,
-            "hi": 0.48001769189568166
+            "reduction": 0.46389711548889057,
+            "lo": 0.44380946708368607,
+            "hi": 0.4803296505334793
           },
           "collapsed": {
-            "reduction": 0.4683705740531471,
-            "lo": 0.4486229571222462,
-            "hi": 0.4846696664238872
+            "reduction": 0.46882841921679363,
+            "lo": 0.449643477590684,
+            "hi": 0.48505992501168016
           }
         },
         "gemma-3-4b-pt": {
           "original": {
-            "reduction": 0.40965850287239636,
-            "lo": 0.38794238113462587,
-            "hi": 0.4317105248861751
+            "reduction": 0.4101576741385765,
+            "lo": 0.38846710692387243,
+            "hi": 0.43202322686714223
           },
           "collapsed": {
-            "reduction": 0.40943991133362634,
-            "lo": 0.39276434591536746,
-            "hi": 0.423830014831147
+            "reduction": 0.4099485082382409,
+            "lo": 0.3935107441346394,
+            "hi": 0.42410661175705466
           }
         },
         "eurollm-9b": {
           "original": {
-            "reduction": 0.40969286903886015,
-            "lo": 0.38827036692881867,
-            "hi": 0.4302515144297311
+            "reduction": 0.4101920112462618,
+            "lo": 0.38905145434035393,
+            "hi": 0.43068677195740723
           },
           "collapsed": {
-            "reduction": 0.4063506445685253,
-            "lo": 0.3898137533124095,
-            "hi": 0.42011607980486587
+            "reduction": 0.4068619019839743,
+            "lo": 0.39077064312888266,
+            "hi": 0.42056588904872094
           }
         }
       },
       "widths": {
-        "2": 163235,
-        "3": 12063,
+        "2": 163251,
+        "3": 12060,
         "4": 1766,
         "5": 184,
         "6": 32,
         "7": 3
       },
-      "packed_types": 53951,
+      "packed_types": 53957,
       "most_used": [
         {
           "text": "1.",

@@ -123,6 +123,8 @@ low-level API raises on context overflow.
 
 ## CPU measurement
 
+The timings below are for the historical 96k B checkpoints. For B Unicode, use the [current cached decoder measurements](../reports/structured/mixed/README.md#decoding-and-small-task-probes).
+
 The two seed-42 mixed-domain proxy checkpoints produced **identical greedy
 tuples on all 32 steps** with and without caching, checked separately for
 each checkpoint. The prompt was the complete [toy text](../data/toy.txt).

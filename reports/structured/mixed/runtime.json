@@ -1,0 +1,814 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.8.0+cu126",
+  "prompt": "ad3d7fff1bdea6e5ca049af250981348e00933767eb76942a86afdddd520bb1c",
+  "precision": "FP32 weights, BF16 autocast",
+  "suites": {
+    "proxy": {
+      "B": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 191,
+            "generated": 32,
+            "generated_bytes": 32,
+            "first_ms": [
+              10.456500109285116,
+              8.874800056219101,
+              11.06170006096363,
+              8.478899952024221,
+              9.382099844515324
+            ],
+            "step_ms": [
+              8.884203229700365,
+              9.38701290156572,
+              8.750422572296474,
+              9.299151614428528,
+              8.547183877277758
+            ],
+            "median_first": 9.382099844515324,
+            "median_step": 8.884203229700365
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "fb30785f102f61fc3ebfcc1fc052644162bf22253803ce1e295c5d2c1e880e48"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "420c0fec45f90b02909fda2d90b80b4616f02341995c5662109c936ef131ed5c"
+        }
+      ],
+      "X": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 181,
+            "generated": 32,
+            "generated_bytes": 107,
+            "first_ms": [
+              9.835999924689531,
+              9.60310036316514,
+              15.7022001221776,
+              11.131600011140108,
+              9.822200052440166
+            ],
+            "step_ms": [
+              9.836970978686887,
+              10.29859354058581,
+              9.609845151463825,
+              9.391387098378711,
+              9.300312898572415
+            ],
+            "median_first": 9.835999924689531,
+            "median_step": 9.609845151463825
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 1
+            }
+          },
+          "checkpoint": "b7ac61d697ec2c9588d278a63ae6ce82c51024ad0c69597898d880c6635edf8f"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "b659d99bc38b1de0590e37035b458c579866aa564574324887f1807be0a29362"
+        }
+      ],
+      "learned": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 182,
+            "generated": 32,
+            "generated_bytes": 43,
+            "first_ms": [
+              10.796200018376112,
+              16.14149985834956,
+              9.492999874055386,
+              10.261000134050846,
+              9.321799967437983
+            ],
+            "step_ms": [
+              11.099912902160037,
+              10.2912709717789,
+              9.842229030665852,
+              9.178532257435783,
+              9.441783862008203
+            ],
+            "median_first": 10.261000134050846,
+            "median_step": 9.842229030665852
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "297f1d22eb43c4284f75d2591aabd004406047e98df30b7bac3a1b196770dec4"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "3e0c7bea847025396a033c974ac7580896e3601797486893705a8481905e8e02"
+        }
+      ],
+      "adaptive": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 182,
+            "generated": 32,
+            "generated_bytes": 32,
+            "first_ms": [
+              15.023999847471714,
+              11.070899665355682,
+              9.905400220304728,
+              15.447299927473068,
+              10.768599808216095
+            ],
+            "step_ms": [
+              9.372651622059845,
+              9.777019356167123,
+              9.875745167054477,
+              10.186016123982206,
+              9.551841930876817
+            ],
+            "median_first": 11.070899665355682,
+            "median_step": 9.777019356167123
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "379286aba56360331be959dc2be9dc999f728d2a36f82d937dab377bb175baa8"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 7
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 42
+            }
+          },
+          "checkpoint": "88795147a0a2a7ccb7c7774323f125a49b18c13953c7f37f07ddb7b09d86dde3"
+        }
+      ],
+      "parallel": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 182,
+            "generated": 32,
+            "generated_bytes": 32,
+            "first_ms": [
+              10.309299919754267,
+              16.119900159537792,
+              10.125500150024891,
+              9.767599869519472,
+              9.103800170123577
+            ],
+            "step_ms": [
+              9.628732268127703,
+              8.981751608512093,
+              9.149687094313483,
+              9.337132255877219,
+              10.409806449446947
+            ],
+            "median_first": 10.125500150024891,
+            "median_step": 9.337132255877219
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 9
+            }
+          },
+          "checkpoint": "2e6a8b82b66172af936b67d8cca5d43e78323dd56eb651ec26ef2b1681c82c92"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 3
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "5f27833590354f7ed6b28962ee711166a6997f210f802012cdf71d0d25f32326"
+        }
+      ]
+    },
+    "large": {
+      "B": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 191,
+            "generated": 32,
+            "generated_bytes": 32,
+            "first_ms": [
+              36.830900236964226,
+              21.366100292652845,
+              55.78680010512471,
+              53.73889999464154,
+              35.356900189071894
+            ],
+            "step_ms": [
+              21.014603230381205,
+              24.062964509451582,
+              47.442212911142455,
+              29.71192258560369,
+              32.528561284585344
+            ],
+            "median_first": 36.830900236964226,
+            "median_step": 29.71192258560369
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "e9d167fcd4348109817e084cfed4c6e15b8f3ffc7ed5284f669d11243adb9915"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "3169781c912e0212b8f310ab5c6a4ad1a93462e327cad975f0d63e9ffadd2b3a"
+        }
+      ],
+      "X": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 181,
+            "generated": 32,
+            "generated_bytes": 199,
+            "first_ms": [
+              23.90659973025322,
+              23.004999849945307,
+              23.3754999935627,
+              22.483399603515863,
+              23.914100136607885
+            ],
+            "step_ms": [
+              30.08893871259305,
+              24.535445165970632,
+              24.37995160899816,
+              26.622896773680562,
+              25.842932263208972
+            ],
+            "median_first": 23.3754999935627,
+            "median_step": 25.842932263208972
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "e61dce44440d1a38fa20ab7ff037f551c554f645bc12da4a2b7bf54885a85bea"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "e070762c4a3c25818b2a47d3d27d9c9855d5b5c37591db6b01d4d83af0cf3e1e"
+        }
+      ],
+      "learned": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 182,
+            "generated": 32,
+            "generated_bytes": 125,
+            "first_ms": [
+              23.49509997293353,
+              22.4329000338912,
+              22.15959969907999,
+              21.959899924695492,
+              62.96700006350875
+            ],
+            "step_ms": [
+              21.764945163722,
+              23.05389999321872,
+              21.838761295282072,
+              50.749270966456784,
+              39.771590321775406
+            ],
+            "median_first": 22.4329000338912,
+            "median_step": 23.05389999321872
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "15a1736207244873b72160e208811724dec81c9a1dfa7b8474bd9e62f5a9389a"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "c75e10c27303a54b09b6de46d99f630146428513ad92b29471a1ecc64f26e176"
+        }
+      ],
+      "adaptive": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 182,
+            "generated": 32,
+            "generated_bytes": 36,
+            "first_ms": [
+              50.29080016538501,
+              39.233199786394835,
+              23.221100214868784,
+              35.4029000736773,
+              24.239900056272745
+            ],
+            "step_ms": [
+              25.425080645589098,
+              28.69045483549276,
+              28.356796761433923,
+              25.39079676892969,
+              23.837406458633563
+            ],
+            "median_first": 35.4029000736773,
+            "median_step": 25.425080645589098
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "73549224bcb2a85813c60ca709ad603b18984006b95e4d428071d72bc4424da7"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "efca9cfc9aeeb4893dad09319ff92da1d1801105ce5263742275dcfab51b946c"
+        }
+      ],
+      "parallel": [
+        {
+          "seed": 42,
+          "timing": {
+            "prompt": 182,
+            "generated": 32,
+            "generated_bytes": 32,
+            "first_ms": [
+              22.334400098770857,
+              23.190000094473362,
+              46.265899669378996,
+              24.348500184714794,
+              22.798600140959024
+            ],
+            "step_ms": [
+              27.04595805956952,
+              31.690109671363906,
+              39.060906462010834,
+              24.527990319315464,
+              25.10282903489086
+            ],
+            "median_first": 23.190000094473362,
+            "median_step": 27.04595805956952
+          },
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "ec46183f8bf6e674777294d3dc164caf9cca94d39f3de386ffe664ce19244d80"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 18
+            }
+          },
+          "checkpoint": "751364ed9230990d7f866505320c8a15019b0fa91c7fa57b01848d71384600d1"
+        }
+      ]
+    },
+    "proxy-fixed": {
+      "B": [
+        {
+          "seed": 42,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "7313bc8db600b9caf58908c1cb5955642c93d019e565551cdb832bead62e1503"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "bed895ac7d38eaa4c3cfa38e3d72db6d852bfb95b31b0a585edfee3db7579798"
+        }
+      ],
+      "X": [
+        {
+          "seed": 42,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 3
+            }
+          },
+          "checkpoint": "fb4eca36e7e6d89586e4a410acfd3e01b1f6e3747184535fd389622ff3eeabee"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "8f94ad2151cf9c5640daf5849866d8ad7e359fee52386ae33d117a2ef4517dad"
+        }
+      ],
+      "learned": [
+        {
+          "seed": 42,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 4
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "510e6888a5209c38e89804b79e3aa34f9dcbce14558240640641c752e1e83127"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "2d3f05003133b58609707f9c6c848d4e03676b9037c993aac8b38b6cdc2cdc79"
+        }
+      ],
+      "adaptive": [
+        {
+          "seed": 42,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 0
+            }
+          },
+          "checkpoint": "65708e5a723f75c39b8c17fad82eab44b7031973cc5b4c84ff5a64bfeab382e5"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 9
+            }
+          },
+          "checkpoint": "137fa2d494b62d6ce4b8de950bb9dfc072d188bbd14809041ffa47c1f4c01b8e"
+        }
+      ],
+      "parallel": [
+        {
+          "seed": 42,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 1
+            }
+          },
+          "checkpoint": "2d2a8aa520c52731f303ee4850f9947304c498894104e68e4ab37b25ed18e5f8"
+        },
+        {
+          "seed": 73,
+          "timing": null,
+          "probes": {
+            "copy": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 256,
+              "correct_digits": 0
+            },
+            "addition": {
+              "examples": 64,
+              "exact": 0,
+              "digits": 170,
+              "correct_digits": 1
+            }
+          },
+          "checkpoint": "935bf73d6a06c7ef77ba90e9a009577edebf1fe8406f6c9324c3e1985d770c06"
+        }
+      ]
+    }
+  }
+}

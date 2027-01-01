@@ -1,0 +1,1250 @@
+{
+  "bakeoff": "cc28cd6499370bc70490d8c93be0cb66bc6f7cf4143e1b59cd10ae2e8a9b40e7",
+  "manifest_sha256": "cf655fd4830dabd4e4cd78247cc2417f6e5eb64cfd85058765be5bb12f6d7997",
+  "registry_sha256": "4871dd6466e003404d6f004f538e808ccf1a050314f2169579ee9e4211e5bfb4",
+  "versions": {
+    "python": "3.12.8",
+    "unicode": "15.0.0",
+    "tokenizers": "0.23.3",
+    "transformers": "5.27.1",
+    "sentencepiece": "0.2.3",
+    "tiktoken": "0.14.0"
+  },
+  "documents": 3806,
+  "words": 1899833,
+  "romanian_diacritics": 540020,
+  "replicates": 1000,
+  "seed": 20260101,
+  "intervals": [
+    "estimate",
+    "low_95",
+    "high_95"
+  ],
+  "models": {
+    "quota-both-B": {
+      "registry_id": "rai-superbpe-ro65-dh-b",
+      "vocab": 96000,
+      "sha256": {
+        "manifest.json": "2363277257a38463e11dbef903825c12442f1d7604c9e2a3719252c54c69d3fc"
+      },
+      "document_counts_sha256": "4756942eec7b9ebfbf2011838df36d5cdcbab52723640b5ab34c252aa7cfb62f",
+      "normalised": {
+        "tokens": 2570711,
+        "partial": 4922,
+        "splits": 2414,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 264,
+        "macro_fr": [
+          1.26747553,
+          1.23275279,
+          1.32491036
+        ],
+        "pooled_fr": [
+          1.35312472,
+          1.30294475,
+          1.40899401
+        ],
+        "macro_fallback_pct": [
+          0.11678976,
+          0.07363296,
+          0.17405282
+        ],
+        "pooled_fallback_pct": [
+          0.19146454,
+          0.11789104,
+          0.30304248
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "original": {
+        "tokens": 2570711,
+        "partial": 4922,
+        "splits": 2414,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 289,
+        "lossy": 0,
+        "affected": 264,
+        "macro_fr": [
+          1.26747553,
+          1.23275279,
+          1.32491036
+        ],
+        "pooled_fr": [
+          1.35312472,
+          1.30294475,
+          1.40899401
+        ],
+        "macro_fallback_pct": [
+          0.11678976,
+          0.07363296,
+          0.17405282
+        ],
+        "pooled_fallback_pct": [
+          0.19146454,
+          0.11789104,
+          0.30304248
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cedilla": {
+        "tokens": 2570711,
+        "partial": 4922,
+        "splits": 2414,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 3375,
+        "lossy": 0,
+        "affected": 264,
+        "macro_fr": [
+          1.26747553,
+          1.23275279,
+          1.32491036
+        ],
+        "pooled_fr": [
+          1.35312472,
+          1.30294475,
+          1.40899401
+        ],
+        "macro_fallback_pct": [
+          0.11678976,
+          0.07363296,
+          0.17405282
+        ],
+        "pooled_fallback_pct": [
+          0.19146454,
+          0.11789104,
+          0.30304248
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "stripped": {
+        "tokens": 2598725,
+        "partial": 4922,
+        "splits": 2414,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 264,
+        "macro_fr": [
+          1.28009374,
+          1.24661047,
+          1.33538164
+        ],
+        "pooled_fr": [
+          1.36787023,
+          1.31898267,
+          1.42159518
+        ],
+        "macro_fallback_pct": [
+          0.11558886,
+          0.07289404,
+          0.17238849
+        ],
+        "pooled_fallback_pct": [
+          0.18940057,
+          0.11651042,
+          0.29995258
+        ],
+        "macro_overhead_pct": [
+          0.98560574,
+          0.80135871,
+          1.14102028
+        ],
+        "pooled_overhead_pct": [
+          1.08973743,
+          0.89413814,
+          1.28480951
+        ]
+      }
+    },
+    "quota-both-B-reuse": {
+      "registry_id": null,
+      "vocab": 96000,
+      "sha256": {
+        "manifest.json": "4a3394f3f6f306adc4193bdcd5c2f1ca2eda5915eb6ff97129a69889f5f0dc1a"
+      },
+      "document_counts_sha256": "4199c7258458527325ce989888d9b88a5111eabcc91cf5c6d4a8b64f2d9c9cb1",
+      "normalised": {
+        "tokens": 2570711,
+        "partial": 4522,
+        "splits": 2214,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 239,
+        "macro_fr": [
+          1.26747553,
+          1.23275279,
+          1.32491036
+        ],
+        "pooled_fr": [
+          1.35312472,
+          1.30294475,
+          1.40899401
+        ],
+        "macro_fallback_pct": [
+          0.10411812,
+          0.06430726,
+          0.15857895
+        ],
+        "pooled_fallback_pct": [
+          0.17590464,
+          0.10634634,
+          0.28509351
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "original": {
+        "tokens": 2570711,
+        "partial": 4522,
+        "splits": 2214,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 289,
+        "lossy": 0,
+        "affected": 239,
+        "macro_fr": [
+          1.26747553,
+          1.23275279,
+          1.32491036
+        ],
+        "pooled_fr": [
+          1.35312472,
+          1.30294475,
+          1.40899401
+        ],
+        "macro_fallback_pct": [
+          0.10411812,
+          0.06430726,
+          0.15857895
+        ],
+        "pooled_fallback_pct": [
+          0.17590464,
+          0.10634634,
+          0.28509351
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cedilla": {
+        "tokens": 2570711,
+        "partial": 4522,
+        "splits": 2214,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 3375,
+        "lossy": 0,
+        "affected": 239,
+        "macro_fr": [
+          1.26747553,
+          1.23275279,
+          1.32491036
+        ],
+        "pooled_fr": [
+          1.35312472,
+          1.30294475,
+          1.40899401
+        ],
+        "macro_fallback_pct": [
+          0.10411812,
+          0.06430726,
+          0.15857895
+        ],
+        "pooled_fallback_pct": [
+          0.17590464,
+          0.10634634,
+          0.28509351
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "stripped": {
+        "tokens": 2598725,
+        "partial": 4522,
+        "splits": 2214,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 239,
+        "macro_fr": [
+          1.28009374,
+          1.24661047,
+          1.33538164
+        ],
+        "pooled_fr": [
+          1.36787023,
+          1.31898267,
+          1.42159518
+        ],
+        "macro_fallback_pct": [
+          0.10301066,
+          0.06361971,
+          0.15727035
+        ],
+        "pooled_fallback_pct": [
+          0.17400841,
+          0.1050108,
+          0.28229354
+        ],
+        "macro_overhead_pct": [
+          0.98560574,
+          0.80135871,
+          1.14102028
+        ],
+        "pooled_overhead_pct": [
+          1.08973743,
+          0.89413814,
+          1.28480951
+        ]
+      }
+    },
+    "quota-both-B-unicode": {
+      "registry_id": null,
+      "vocab": 96512,
+      "sha256": {
+        "manifest.json": "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c"
+      },
+      "document_counts_sha256": "5b812ca9e5b016d8086f7383c4a0aa9c0e91ec30b5f34b37f6f728d06901be2b",
+      "normalised": {
+        "tokens": 2568982,
+        "partial": 1464,
+        "splits": 685,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 114,
+        "macro_fr": [
+          1.26694143,
+          1.23218408,
+          1.32417096
+        ],
+        "pooled_fr": [
+          1.35221464,
+          1.30245068,
+          1.40754319
+        ],
+        "macro_fallback_pct": [
+          0.04108211,
+          0.02591995,
+          0.06639071
+        ],
+        "pooled_fallback_pct": [
+          0.05698755,
+          0.03841015,
+          0.07915439
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "original": {
+        "tokens": 2568982,
+        "partial": 1464,
+        "splits": 685,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 289,
+        "lossy": 0,
+        "affected": 114,
+        "macro_fr": [
+          1.26694143,
+          1.23218408,
+          1.32417096
+        ],
+        "pooled_fr": [
+          1.35221464,
+          1.30245068,
+          1.40754319
+        ],
+        "macro_fallback_pct": [
+          0.04108211,
+          0.02591995,
+          0.06639071
+        ],
+        "pooled_fallback_pct": [
+          0.05698755,
+          0.03841015,
+          0.07915439
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cedilla": {
+        "tokens": 2568982,
+        "partial": 1464,
+        "splits": 685,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 3375,
+        "lossy": 0,
+        "affected": 114,
+        "macro_fr": [
+          1.26694143,
+          1.23218408,
+          1.32417096
+        ],
+        "pooled_fr": [
+          1.35221464,
+          1.30245068,
+          1.40754319
+        ],
+        "macro_fallback_pct": [
+          0.04108211,
+          0.02591995,
+          0.06639071
+        ],
+        "pooled_fallback_pct": [
+          0.05698755,
+          0.03841015,
+          0.07915439
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "stripped": {
+        "tokens": 2596996,
+        "partial": 1464,
+        "splits": 685,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 114,
+        "macro_fr": [
+          1.27955964,
+          1.24600539,
+          1.33464229
+        ],
+        "pooled_fr": [
+          1.36696015,
+          1.31840985,
+          1.420315
+        ],
+        "macro_fallback_pct": [
+          0.04072517,
+          0.02567871,
+          0.0658552
+        ],
+        "pooled_fallback_pct": [
+          0.05637282,
+          0.03797056,
+          0.07843206
+        ],
+        "macro_overhead_pct": [
+          0.98603348,
+          0.80181618,
+          1.14150684
+        ],
+        "pooled_overhead_pct": [
+          1.09047086,
+          0.89466715,
+          1.28588994
+        ]
+      }
+    },
+    "ro70-baseline": {
+      "registry_id": "rai-bpe-96k",
+      "vocab": 96000,
+      "sha256": {
+        "tokenizer.json": "ff8c655d120cee11d2414599a857ce5b5d1ec8c0736a1dadccde7e72114d7d1a"
+      },
+      "document_counts_sha256": "f6736a1e2eeb2ee055a3950bdf4d88e8b46f865a015826233fc47509df778a16",
+      "normalised": {
+        "tokens": 3059690,
+        "partial": 9417,
+        "splits": 4650,
+        "ro_splits": 1,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 259,
+        "macro_fr": [
+          1.51994852,
+          1.48668957,
+          1.57088996
+        ],
+        "pooled_fr": [
+          1.61050471,
+          1.56126397,
+          1.66358708
+        ],
+        "macro_fallback_pct": [
+          0.20519629,
+          0.09054147,
+          0.34195191
+        ],
+        "pooled_fallback_pct": [
+          0.30777628,
+          0.14132674,
+          0.55448649
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "original": {
+        "tokens": 3059690,
+        "partial": 9417,
+        "splits": 4650,
+        "ro_splits": 1,
+        "unknown": 0,
+        "inexact": 289,
+        "lossy": 0,
+        "affected": 259,
+        "macro_fr": [
+          1.51994852,
+          1.48668957,
+          1.57088996
+        ],
+        "pooled_fr": [
+          1.61050471,
+          1.56126397,
+          1.66358708
+        ],
+        "macro_fallback_pct": [
+          0.20519629,
+          0.09054147,
+          0.34195191
+        ],
+        "pooled_fallback_pct": [
+          0.30777628,
+          0.14132674,
+          0.55448649
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cedilla": {
+        "tokens": 3059690,
+        "partial": 9417,
+        "splits": 4650,
+        "ro_splits": 1,
+        "unknown": 0,
+        "inexact": 3375,
+        "lossy": 0,
+        "affected": 259,
+        "macro_fr": [
+          1.51994852,
+          1.48668957,
+          1.57088996
+        ],
+        "pooled_fr": [
+          1.61050471,
+          1.56126397,
+          1.66358708
+        ],
+        "macro_fallback_pct": [
+          0.20519629,
+          0.09054147,
+          0.34195191
+        ],
+        "pooled_fallback_pct": [
+          0.30777628,
+          0.14132674,
+          0.55448649
+        ],
+        "macro_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pooled_overhead_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "stripped": {
+        "tokens": 3070933,
+        "partial": 9415,
+        "splits": 4649,
+        "ro_splits": 0,
+        "unknown": 0,
+        "inexact": 0,
+        "lossy": 0,
+        "affected": 259,
+        "macro_fr": [
+          1.52465355,
+          1.49171346,
+          1.57368594
+        ],
+        "pooled_fr": [
+          1.6164226,
+          1.56763886,
+          1.66825036
+        ],
+        "macro_fallback_pct": [
+          0.20426109,
+          0.09012256,
+          0.34086548
+        ],
+        "pooled_fallback_pct": [
+          0.30658435,
+          0.1409352,
+          0.55209691
+        ],
+        "macro_overhead_pct": [
+          0.29840237,
+          0.1932889,
+          0.37236469
+        ],
+        "pooled_overhead_pct": [
+          0.36745553,
+          0.25276331,
+          0.47730279
+        ]
+      }
+    }
+  },
+  "paired": [
+    {
+      "model": "quota-both-B-reuse",
+      "reference": "quota-both-B",
+      "macro_savings_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pooled_savings_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "macro_fallback_delta_pp": [
+        -0.01267163,
+        -0.02793015,
+        -0.00514897
+      ],
+      "macro_fallback_reduction_pct": [
+        10.84995337,
+        4.45481708,
+        21.64422605
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.0155599,
+        -0.02723631,
+        -0.00819276
+      ],
+      "pooled_fallback_reduction_pct": [
+        8.12677773,
+        4.03616542,
+        15.31412044
+      ]
+    },
+    {
+      "model": "quota-both-B-unicode",
+      "reference": "quota-both-B",
+      "macro_savings_pct": [
+        0.03786706,
+        0.02046427,
+        0.06503994
+      ],
+      "pooled_savings_pct": [
+        0.06725766,
+        0.03508687,
+        0.1206153
+      ],
+      "macro_fallback_delta_pp": [
+        -0.07570765,
+        -0.13004208,
+        -0.04091682
+      ],
+      "macro_fallback_reduction_pct": [
+        64.8238764,
+        48.30640761,
+        78.97354377
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.13447699,
+        -0.24116949,
+        -0.0701588
+      ],
+      "pooled_fallback_reduction_pct": [
+        70.23597491,
+        54.31924865,
+        82.61885887
+      ]
+    },
+    {
+      "model": "quota-both-B-unicode",
+      "reference": "quota-both-B-reuse",
+      "macro_savings_pct": [
+        0.03786706,
+        0.02046427,
+        0.06503994
+      ],
+      "pooled_savings_pct": [
+        0.06725766,
+        0.03508687,
+        0.1206153
+      ],
+      "macro_fallback_delta_pp": [
+        -0.06303601,
+        -0.11432245,
+        -0.02733393
+      ],
+      "macro_fallback_reduction_pct": [
+        60.54278721,
+        36.16071453,
+        77.4568205
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.11891709,
+        -0.22669999,
+        -0.05427508
+      ],
+      "pooled_fallback_reduction_pct": [
+        67.60315536,
+        47.7759819,
+        81.80239262
+      ]
+    },
+    {
+      "model": "quota-both-B",
+      "reference": "ro70-baseline",
+      "macro_savings_pct": [
+        16.75661056,
+        15.74532813,
+        17.48403075
+      ],
+      "pooled_savings_pct": [
+        15.98132491,
+        15.05561663,
+        16.96257428
+      ],
+      "macro_fallback_delta_pp": [
+        -0.08840654,
+        -0.22576468,
+        0.00603027
+      ],
+      "macro_fallback_reduction_pct": [
+        43.08388588,
+        -4.98005939,
+        69.33589929
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.11631174,
+        -0.35967664,
+        0.01841095
+      ],
+      "pooled_fallback_reduction_pct": [
+        37.79100144,
+        -8.97519389,
+        70.35503335
+      ]
+    },
+    {
+      "model": "quota-both-B-reuse",
+      "reference": "ro70-baseline",
+      "macro_savings_pct": [
+        16.75661056,
+        15.74532813,
+        17.48403075
+      ],
+      "pooled_savings_pct": [
+        15.98132491,
+        15.05561663,
+        16.96257428
+      ],
+      "macro_fallback_delta_pp": [
+        -0.10107817,
+        -0.23838528,
+        -0.00452003
+      ],
+      "macro_fallback_reduction_pct": [
+        49.25925772,
+        3.80049989,
+        72.35445778
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.13187164,
+        -0.37852073,
+        0.00241747
+      ],
+      "pooled_fallback_reduction_pct": [
+        42.84658848,
+        -1.32488338,
+        73.1401425
+      ]
+    },
+    {
+      "model": "quota-both-B-unicode",
+      "reference": "ro70-baseline",
+      "macro_savings_pct": [
+        16.78846056,
+        15.78797358,
+        17.51851967
+      ],
+      "pooled_savings_pct": [
+        16.0378339,
+        15.13421933,
+        17.00295706
+      ],
+      "macro_fallback_delta_pp": [
+        -0.16411418,
+        -0.29789736,
+        -0.05703882
+      ],
+      "macro_fallback_reduction_pct": [
+        79.97911735,
+        55.71476381,
+        89.73804045
+      ],
+      "pooled_fallback_delta_pp": [
+        -0.25078872,
+        -0.49839677,
+        -0.08726973
+      ],
+      "pooled_fallback_reduction_pct": [
+        81.48409806,
+        58.81185268,
+        91.49608916
+      ]
+    }
+  ],
+  "document_order": [
+    "fewer",
+    "equal",
+    "more"
+  ],
+  "documents_vs_B": {
+    "quota-both-B-reuse": {
+      "normalised": {
+        "tokens": [
+          0,
+          3806,
+          0
+        ],
+        "partial": [
+          70,
+          3736,
+          0
+        ],
+        "splits": [
+          70,
+          3736,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          70,
+          3736,
+          0
+        ]
+      },
+      "original": {
+        "tokens": [
+          0,
+          3806,
+          0
+        ],
+        "partial": [
+          70,
+          3736,
+          0
+        ],
+        "splits": [
+          70,
+          3736,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          70,
+          3736,
+          0
+        ]
+      },
+      "cedilla": {
+        "tokens": [
+          0,
+          3806,
+          0
+        ],
+        "partial": [
+          70,
+          3736,
+          0
+        ],
+        "splits": [
+          70,
+          3736,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          70,
+          3736,
+          0
+        ]
+      },
+      "stripped": {
+        "tokens": [
+          0,
+          3806,
+          0
+        ],
+        "partial": [
+          70,
+          3736,
+          0
+        ],
+        "splits": [
+          70,
+          3736,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          70,
+          3736,
+          0
+        ]
+      }
+    },
+    "quota-both-B-unicode": {
+      "normalised": {
+        "tokens": [
+          204,
+          3602,
+          0
+        ],
+        "partial": [
+          204,
+          3602,
+          0
+        ],
+        "splits": [
+          204,
+          3602,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          204,
+          3602,
+          0
+        ]
+      },
+      "original": {
+        "tokens": [
+          204,
+          3602,
+          0
+        ],
+        "partial": [
+          204,
+          3602,
+          0
+        ],
+        "splits": [
+          204,
+          3602,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          204,
+          3602,
+          0
+        ]
+      },
+      "cedilla": {
+        "tokens": [
+          204,
+          3602,
+          0
+        ],
+        "partial": [
+          204,
+          3602,
+          0
+        ],
+        "splits": [
+          204,
+          3602,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          204,
+          3602,
+          0
+        ]
+      },
+      "stripped": {
+        "tokens": [
+          204,
+          3602,
+          0
+        ],
+        "partial": [
+          204,
+          3602,
+          0
+        ],
+        "splits": [
+          204,
+          3602,
+          0
+        ],
+        "ro_splits": [
+          0,
+          3806,
+          0
+        ],
+        "unknown": [
+          0,
+          3806,
+          0
+        ],
+        "inexact": [
+          0,
+          3806,
+          0
+        ],
+        "lossy": [
+          0,
+          3806,
+          0
+        ],
+        "fallback": [
+          204,
+          3602,
+          0
+        ]
+      }
+    }
+  }
+}

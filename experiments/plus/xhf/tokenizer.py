@@ -8,9 +8,9 @@ from types import SimpleNamespace
 from tokenizers import AddedToken
 from transformers import BatchEncoding, PreTrainedTokenizer
 
-from rai_superbpe import DEFAULT
+from rai_superbpe import B96
 from rai_superbpe.tokenization_rai import RAISuperBPETokenizer
-from ..compositional import Position
+from ..compositional import Position, resolve_base
 from ..xcodec import XTokenizer
 from ..xstream import XStream
 
@@ -28,6 +28,15 @@ def unpack(ids, sizes):
     mods = ids // vocab
     rest = mods // endings
     return Position(ids % vocab, mods % endings, rest % shapes, rest // shapes)
+
+
+def _saved_base(config, spec):
+    """Verify the two HF vocabulary fields and the separately saved policy."""
+    if config.get("model_type") != "rai-superbpe-x" or config.get("tokenizer_spec") != spec:
+        raise ValueError("Expected an X Transformers export with its matching X specification")
+    vocab = config["model"]["vocab_size"]
+    base = resolve_base(config.get("base_name"), vocab)
+    return resolve_base(base, config.get("vocab_size", vocab))
 
 
 class _PackedEngine:
@@ -94,14 +103,14 @@ class XHFTokenizer(RAISuperBPETokenizer):
 
     @classmethod
     def from_rai(cls, name=None, **kwargs):
-        if name not in (None, DEFAULT):
-            raise ValueError("X requires the default SuperBPE B vocabulary")
+        if name is not None and kwargs.setdefault("base_name", name) != name:
+            raise ValueError("Conflicting X tokenizer base")
         return cls(**kwargs)
 
     def _codec(self, spec):
-        return XTokenizer(spec)
+        return XTokenizer(spec, base_name=self.base_name)
 
-    def __init__(self, spec=None, *, x_spec_file=None, chat_template=None,
+    def __init__(self, spec=None, *, x_spec_file=None, base_name=None, base_vocab_size=None, chat_template=None,
                  padding_side="left", truncation_side="right", **kwargs):
         if kwargs.pop("aligned", False):
             raise ValueError("X uses the original unaligned B IDs")
@@ -110,8 +119,18 @@ class XHFTokenizer(RAISuperBPETokenizer):
             if spec is not None and spec != saved:
                 raise ValueError("Conflicting X tokenizer specifications")
             spec = saved
+            config = Path(x_spec_file).with_name("config.json")
+            if config.is_file():
+                saved_base = _saved_base(json.loads(config.read_bytes()), spec)
+                if base_name is not None and saved_base != base_name:
+                    raise ValueError("Conflicting X model and tokenizer bases")
+                base_name = saved_base
+            elif base_name is None and base_vocab_size is None and kwargs.get("name_or_path"):
+                # Tokenizer-only exports predating base metadata always used B96.
+                base_name = B96
         elif spec is None and kwargs.get("name_or_path"):
             raise ValueError("Missing x_spec.json in X tokenizer directory")
+        self.base_name = resolve_base(base_name, base_vocab_size)
         self.engine = _PackedEngine(self._codec(spec))
         self.spec = self.engine.codec.spec
         controls = [self.engine.id_to_token(i) for i in range(128)]
@@ -134,7 +153,8 @@ class XHFTokenizer(RAISuperBPETokenizer):
             chat_template = template.read_text(encoding="utf-8")
         # The parent constructor would open a second B bundle and install
         # its standalone Hub export settings. X uses the installed catalog.
-        PreTrainedTokenizer.__init__(self, chat_template=chat_template, padding_side=padding_side,
+        PreTrainedTokenizer.__init__(self, base_name=self.base_name, base_vocab_size=self.vocab_size,
+                                    chat_template=chat_template, padding_side=padding_side,
                                     truncation_side=truncation_side, **kwargs)
 
     def pack(self, pos):
@@ -160,6 +180,9 @@ class XHFTokenizer(RAISuperBPETokenizer):
 
         if stream.tokenizer is not self.engine.codec:
             raise ValueError("Stream belongs to a different tokenizer")
+        net = getattr(cache, "_net", None)
+        if net is not None and (net.base_name != self.base_name or net.spec != self.spec):
+            raise ValueError("Cache belongs to a different X tokenizer")
         row = stream.positions
         if not row:
             raise ValueError("Expected a nonempty stream")
@@ -182,4 +205,5 @@ class XHFTokenizer(RAISuperBPETokenizer):
 
     def __setstate__(self, state):
         vars(self).update(state)
+        self.base_name = state.get("base_name", B96)
         self.engine = _PackedEngine(self._codec(self.spec))

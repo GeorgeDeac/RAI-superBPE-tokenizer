@@ -14,7 +14,7 @@ SOURCES = ("wiki", "books", "legal", "web", "en", "code", "maths")
 
 
 def test_report_and_plots():
-    outputs = report.files(include_root=False)
+    outputs = report.archived()
     assert set(outputs) == {HERE / name for name in ("README.md", "savings.svg", "loss.svg")}
     for path, content in outputs.items():
         assert path.read_text("utf-8") == content
@@ -26,24 +26,38 @@ def test_report_and_plots():
 
 def test_root_report():
     root = ROOT / "README.md"
-    assert report.files()[root] == root.read_text("utf-8")
+    for path, content in report.files().items():
+        assert path.read_text("utf-8") == content
+        if path.parent == report.MIXED and path.suffix == ".svg":
+            assert set(report.UNICODE_LABELS.values()) <= {el.text for el in ET.fromstring(content).findall(".//{*}text")}
+    text = root.read_text("utf-8")
+    assert "B Unicode" in text
+    assert "| 47,976 | 45,998 |" in text
+    assert "| 43,207 | 42,010 |" in text
 
 
 @pytest.mark.parametrize("tag", report.SUITES)
-def test_checkpoint_lineage_and_scores(tag):
-    suite = read(HERE / f"{tag}.json")
-    runtime = read(HERE / "runtime.json")
+@pytest.mark.parametrize("folder", (HERE, report.MIXED))
+def test_checkpoint_lineage_and_scores(tag, folder):
+    suite = read(folder / f"{tag}.json")
+    runtime = read(folder / "runtime.json")
     assert runtime["prompt"] == sha(ROOT / "data/toy.txt")
     assert suite["data_sha256"] == sha(HERE / "data.json")
-    for name, digest in suite["source"].items():
-        assert sha(ROOT / "experiments/plus" / name) == digest
+    if folder == HERE:
+        # Source from the 96k archive at 86030cf.
+        assert suite["source"] == {'xtrain.py': '10a48f405fac92e6df28f94f588cd0464485aec5c17a5063b16e1af51f137891', 'xmodel.py': '7d1ca3055b254b0e6357e7f19791d17ad13c08cc3bdfac49593c80bb442a70e4', 'xcodec.py': '3b395dfaa57929c2e65aa213a8e73aec6e990fd2e3b7a0d8f905899dbec6ce2b'}
+    else:
+        assert suite["base_name"] == report.DEFAULT
+        assert suite["decoder"]["vocab_size"] == 96512
+        for name, digest in suite["source"].items():
+            assert sha(ROOT / "experiments/plus" / name) == digest
     models = suite["models"]
     assert set(models) == set(report.LABEL) == set(runtime["suites"][tag])
     assert models["parallel"]["train"] == models["adaptive"]["train"]
     for key, model in models.items():
         train = model["train"]
         if tag.endswith("fixed"):
-            assert (train["positions"], train["padded"]) == (259194, 393216)
+            assert (train["positions"], train["padded"]) == (259194 if folder == HERE else 259164, 393216)
         else:
             assert train["bytes"] == 1556480
         assert [r["seed"] for r in model["runs"]] == [42, 73]
@@ -65,7 +79,9 @@ def test_checkpoint_lineage_and_scores(tag):
                     assert len(values) == 5 and min(values) > 0
                     assert timing["median_" + k] == median(values)
     for a,b in zip(models["learned"]["runs"],models["B"]["runs"],strict=True):
-        assert all(a["bpb"][k] < b["bpb"][k] for k in SOURCES)
+        assert a["bpb"]["all"] < b["bpb"]["all"]
+        if folder == HERE:
+            assert all(a["bpb"][k] < b["bpb"][k] for k in SOURCES)
 
 
 def test_historical_replay():

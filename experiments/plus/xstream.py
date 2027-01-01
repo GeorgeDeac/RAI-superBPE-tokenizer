@@ -255,6 +255,8 @@ class XSession:
     """Single editable literal prompt and its current greedy continuation."""
 
     def __init__(self, net, tokenizer, text=""):
+        if net.base_name != tokenizer.base_name or net.spec != tokenizer.spec:
+            raise ValueError("X session requires the model's tokenizer")
         self.net = net
         self.prompt = XStream(tokenizer, text)
         self.cache = XCache()
@@ -357,9 +359,11 @@ def main(argv=None):
     from time import perf_counter
 
     import torch
+    from safetensors import safe_open
     from safetensors.torch import load_model
     from benchmarks.common import ROOT, sha
     from benchmarks.model import ModelConfig
+    from .compositional import resolve_base
     from .xcodec import XTokenizer
     from .xmodel import XModel, load_checkpoint
 
@@ -380,8 +384,15 @@ def main(argv=None):
             parser.error("Expected an X checkpoint")
         path = path / "model.safetensors"
     else:
-        tok = XTokenizer()
-        net = XModel(ModelConfig(), tok, parallel=path is None).eval()
+        vocab = None
+        if path:
+            # Original serial snapshots predate config.json. Tied weights
+            # can be saved under either name, depending on the writer.
+            with safe_open(path, framework="pt", device="cpu") as weights:
+                key = "tok_emb.weight" if "tok_emb.weight" in weights.keys() else "lm_head.weight"
+                vocab = weights.get_slice(key).get_shape()[0]
+        tok = XTokenizer(base_name=resolve_base(vocab_size=vocab))
+        net = XModel(ModelConfig(vocab_size=len(tok.pieces)), tok, parallel=path is None).eval()
         if path:
             load_model(net, str(path))
     prompt = tok.encode((ROOT / "data/toy.txt").read_bytes().decode())

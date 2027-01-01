@@ -1,0 +1,388 @@
+{
+  "tokenizers": "0.23.3",
+  "corpus": {
+    "wiki": {
+      "docs": 2759,
+      "chars": 5021630,
+      "words": 758588,
+      "bytes": 5254853,
+      "sha256": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513"
+    },
+    "books": {
+      "docs": 235,
+      "chars": 2009651,
+      "words": 340450,
+      "bytes": 2163009,
+      "sha256": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb"
+    },
+    "legal": {
+      "docs": 132,
+      "chars": 4075814,
+      "words": 502113,
+      "bytes": 4252553,
+      "sha256": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3"
+    }
+  },
+  "models": {
+    "quota-both-B": {
+      "split": {
+        "id_mismatches": 3120,
+        "tokens": 2575157,
+        "roundtrip_failures": 0,
+        "probe_errors": 4,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1622,
+        "tokens": 2233892,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1015,
+        "tokens": 2233442,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1397,
+        "tokens": 2253541,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      }
+    },
+    "quota-baseline-A": {
+      "split": {
+        "id_mismatches": 3125,
+        "tokens": 2736569,
+        "roundtrip_failures": 0,
+        "probe_errors": 5,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1012,
+        "tokens": 2324956,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1011,
+        "tokens": 2324956,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1412,
+        "tokens": 2344642,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    },
+    "quota-baseline-B": {
+      "split": {
+        "id_mismatches": 3120,
+        "tokens": 2688580,
+        "roundtrip_failures": 0,
+        "probe_errors": 5,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1012,
+        "tokens": 2334062,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1011,
+        "tokens": 2334062,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1395,
+        "tokens": 2354170,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    },
+    "quota-baseline-C": {
+      "split": {
+        "id_mismatches": 3111,
+        "tokens": 2665649,
+        "roundtrip_failures": 0,
+        "probe_errors": 5,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1013,
+        "tokens": 2362233,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1012,
+        "tokens": 2362233,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1388,
+        "tokens": 2382703,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    },
+    "quota-both-A": {
+      "split": {
+        "id_mismatches": 3125,
+        "tokens": 2622714,
+        "roundtrip_failures": 0,
+        "probe_errors": 5,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1621,
+        "tokens": 2227591,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1013,
+        "tokens": 2227323,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1414,
+        "tokens": 2246972,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    },
+    "quota-both-C": {
+      "split": {
+        "id_mismatches": 3111,
+        "tokens": 2551634,
+        "roundtrip_failures": 0,
+        "probe_errors": 4,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1622,
+        "tokens": 2260754,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1015,
+        "tokens": 2260304,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1391,
+        "tokens": 2280779,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      }
+    },
+    "ro70-baseline-A": {
+      "split": {
+        "id_mismatches": 3125,
+        "tokens": 2743844,
+        "roundtrip_failures": 0,
+        "probe_errors": 5,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1012,
+        "tokens": 2328571,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1011,
+        "tokens": 2328571,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1430,
+        "tokens": 2349663,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    },
+    "ro70-baseline-B": {
+      "split": {
+        "id_mismatches": 3120,
+        "tokens": 2693526,
+        "roundtrip_failures": 0,
+        "probe_errors": 4,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1012,
+        "tokens": 2333118,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1011,
+        "tokens": 2333118,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1406,
+        "tokens": 2353623,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    },
+    "ro70-baseline-C": {
+      "split": {
+        "id_mismatches": 3112,
+        "tokens": 2671425,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1012,
+        "tokens": 2363915,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1011,
+        "tokens": 2363915,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1396,
+        "tokens": 2384868,
+        "roundtrip_failures": 0,
+        "probe_errors": 0,
+        "probes": 139
+      }
+    },
+    "ro70-both-A": {
+      "split": {
+        "id_mismatches": 3124,
+        "tokens": 2630290,
+        "roundtrip_failures": 0,
+        "probe_errors": 4,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1605,
+        "tokens": 2231671,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1015,
+        "tokens": 2231598,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1431,
+        "tokens": 2252701,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      }
+    },
+    "ro70-both-B": {
+      "split": {
+        "id_mismatches": 3119,
+        "tokens": 2580544,
+        "roundtrip_failures": 0,
+        "probe_errors": 4,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1605,
+        "tokens": 2233994,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1015,
+        "tokens": 2233682,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1407,
+        "tokens": 2254118,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      }
+    },
+    "ro70-both-C": {
+      "split": {
+        "id_mismatches": 3112,
+        "tokens": 2557638,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "flat": {
+        "id_mismatches": 1605,
+        "tokens": 2262446,
+        "roundtrip_failures": 0,
+        "probe_errors": 3,
+        "probes": 139
+      },
+      "numeric": {
+        "id_mismatches": 1015,
+        "tokens": 2262020,
+        "roundtrip_failures": 0,
+        "probe_errors": 2,
+        "probes": 139
+      },
+      "guarded": {
+        "id_mismatches": 1397,
+        "tokens": 2282949,
+        "roundtrip_failures": 0,
+        "probe_errors": 1,
+        "probes": 139
+      }
+    }
+  }
+}

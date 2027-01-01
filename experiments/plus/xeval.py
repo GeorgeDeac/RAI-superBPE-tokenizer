@@ -23,14 +23,16 @@ import numpy as np
 import tokenizers
 
 from benchmarks import g2, parallel, parallel_inputs, parallel_stats, public, robustness, syntax
-from benchmarks.common import PUBLIC, ROOT, read, sha, write
-from rai_superbpe import DEFAULT, MODELS, SuperBPE, load, normalize
+from benchmarks.common import EXPERIMENT, PUBLIC, ROOT, read, sha, write
+from rai_superbpe import B96, DEFAULT, MODELS, SuperBPE, load, normalize
 from rai_superbpe.runtime import Encoding
 from rai_superbpe.train_bpe import N_SPECIAL, SPECIAL_TOKENS
 from . import evaluate, performance, xcodec
 
-DEST = ROOT / "reports/x2"
-ARCHIVE = ROOT / "reports/plus"
+REPORTS = ROOT / "reports"
+DEST = REPORTS / "structured"
+SPECS = REPORTS / "x2"
+PARALLEL_COUNTS = parallel.DEST / "counts.json.gz"
 BATCH = 64
 REPEATS = 3
 
@@ -156,24 +158,11 @@ def public_totals(domains, lengths):
     return pooled
 
 
-def check_x(rows, old, *, parallel_view=False):
-    """The original parallel archive used normalized B alongside literal X."""
-    b, x = rows["B"], rows["X"]
-    default, literal = (b["normalized"], b) if parallel_view else (b, b["literal"])
-    expected = dict(b_positions=default["positions"], b_literal_positions=literal["positions"],
-                    x_positions=x["positions"], b_changed=b["changed_by_normalization"] if parallel_view else 0)
-    for key in ("inputs", "utf8_bytes", "modified", "collapsed_spans", "endings", "shapes", "marks"):
-        expected[key] = x[key]
-    if any(old[key] != value for key, value in expected.items()):
-        raise ValueError("Original X coverage differs from the archive")
-
-
-def parallel_scores(models, pairs, archive, old):
+def parallel_scores(models, pairs, archive):
     sides, lengths = {}, {}
     for lang in parallel_stats.LANGS:
         sides[lang], lengths[lang] = both_views(
             models, getattr(pairs, lang), archive[lang]["counts"], literal_first=True)
-        check_x(sides[lang], old[lang], parallel_view=True)
     vectors = {name: {s: lengths[s][name] for s in sides} for name in models}
     stats, means = parallel_stats.paired(vectors, pairs.articles)
     result = {}
@@ -208,7 +197,7 @@ class OffsetView:
             raise ValueError("Content-only probes")
         if self.literal:
             first = self.b._normalized.encode_batch(texts, add_special_tokens=False)
-            source = [Encoding(e, ids, self.b._widths)
+            source = [Encoding(e, ids, self.b._widths, self.b._shifts)
                       for e, ids in zip(first, self.b._second(first), strict=True)]
             target = texts
         else:
@@ -294,7 +283,7 @@ def numbers(tok):
                 round_trip_failures=0)
 
 
-def check_diagnostics(row, old, stream):
+def check_diagnostics(row, old):
     for topic in ("g2", "syntax"):
         if any(row[topic][k] != v for k, v in old[topic].items()):
             raise ValueError(f"B {topic} differs from the archive")
@@ -304,10 +293,6 @@ def check_diagnostics(row, old, stream):
     for key, ref in old["diagnostics"]["prompts"].items():
         if any(row["prompts"][key][k.replace("_ids", "_positions")] != v for k, v in ref.items()):
             raise ValueError("B prompt rollback differs from the archive")
-    extended = row["prompts"]["extended"]
-    if (extended["previous_positions"] != stream["prefix_tokens"] or
-            extended["rollback"] != stream["rollback"]):
-        raise ValueError("B extended rollback differs from the archive")
 
 
 def speed(models, docs, domains):
@@ -349,6 +334,29 @@ def speed(models, docs, domains):
             for name, measurements in times.items()}
 
 
+def reference():
+    """Read the Unicode baseline from the flat reports, independently of any X run."""
+    public_data = read(REPORTS / "public.json")
+    probes = {topic: read(REPORTS / f"linguistic/{topic}.json") for topic in ("g2", "syntax", "diagnostics")}
+    hashes = read(EXPERIMENT / "input_hashes.json")
+    pins = dict(public=public_data["corpus"], supplement={k: hashes[k] for k in ("rai108", *evaluate.EXTRA)},
+                g2=probes["g2"]["sha256"], ud=probes["syntax"]["file_sha256"],
+                parallel={k: v["sha256"] for k, v in parallel_inputs.LOCK["archives"].items()},
+                parallel_counts=sha(PARALLEL_COUNTS), b_scores=sha(evaluate.HELDOUT))
+    base = {k: v["models"][DEFAULT] for k, v in probes.items()}
+    base["public"] = public_data["models"][DEFAULT]
+    return pins, base
+
+
+def bundle_hashes():
+    """The Unicode manifest extends the original B bundle in place."""
+    expected = read(REPORTS / "coverage/domains.json")["files_sha256"]
+    bundle = {k: sha(MODELS / k) for k in expected if k.startswith((DEFAULT + "/", B96 + "/"))}
+    if any(v != expected[k] for k, v in bundle.items()) or DEFAULT + "/manifest.json" not in bundle:
+        raise ValueError("Expected the frozen B Unicode bundle")
+    return bundle
+
+
 def inputs(extra, archives, pins):
     paths = {d: ROOT / f"data/public/{d}.jsonl" for d in PUBLIC}
     paths.update({d: extra / f"{d}.jsonl" for d in evaluate.EXTRA})
@@ -365,55 +373,46 @@ def inputs(extra, archives, pins):
         else:
             docs[domain] = [r.get("text", r.get("t")) for r in rows]
     docs["rai108_plain"] = [normalize(t).translate(g2.PLAIN) for t in docs["rai108"]]
-    counts, digest = evaluate.control_counts(DEFAULT)
-    if digest != pins["control_scores"][DEFAULT] or sha(g2.PROBES) != pins["g2"] or syntax.SHA256 != pins["ud"]:
-        raise ValueError("Reference counts or linguistic inputs changed")
+    if sha(g2.PROBES) != pins["g2"] or syntax.SHA256 != pins["ud"]:
+        raise ValueError("Linguistic inputs changed")
     pairs = parallel_inputs.corpora(archives)
-    path = parallel.DEST / "counts.json.gz"
-    if sha(path) != pins["parallel_counts"]:
-        raise ValueError("Parallel reference counts changed")
-    reference = parallel.read_counts(path)
-    if (reference["inputs"] != {k: parallel.identify(p) for k, p in pairs.items()} or
-            reference["archives"] != pins["parallel"] or
-            pins["parallel"] != {k: v["sha256"] for k, v in parallel_inputs.LOCK["archives"].items()}):
+    reference = parallel.read_counts(PARALLEL_COUNTS)
+    if (reference["inputs"] != {k: parallel.identify(p) for k, p in pairs.items()}
+            or reference["archives"] != pins["parallel"]):
         raise ValueError("Parallel inputs or article order changed")
-    return docs, counts, pairs, reference["models"][DEFAULT]
+    return docs, pairs, reference["models"][DEFAULT]
 
 
 def provenance():
-    files = [Path(__file__), Path(xcodec.__file__), ARCHIVE / "x-coverage.json",
-             ARCHIVE / f"eval-{DEFAULT}.json", ARCHIVE / f"verify-{DEFAULT}.json",
-             DEST / "learned.json", DEST / "adaptive.json"]
+    files = [Path(__file__), Path(xcodec.__file__), SPECS / "learned.json", SPECS / "adaptive.json",
+             EXPERIMENT / "input_hashes.json", ROOT / "data/parallel.json", PARALLEL_COUNTS, evaluate.HELDOUT]
+    files += [REPORTS / f"{name}.json" for name in (
+        "public", "rai108", "coverage/domains", "linguistic/g2", "linguistic/syntax", "linguistic/diagnostics")]
     files += [ROOT / f"experiments/plus/{name}.py" for name in ("compositional", "evaluate", "performance")]
     files += [ROOT / f"benchmarks/{name}.py" for name in (
-        "common", "g2", "parallel", "parallel_inputs", "parallel_stats", "public", "robustness", "syntax")]
+        "common", "coverage_domains", "g2", "parallel", "parallel_inputs", "parallel_stats", "public", "robustness", "syntax")]
     files += [ROOT / f"src/rai_superbpe/{name}.py" for name in ("runtime", "text", "train_bpe")]
     return {path.resolve().relative_to(ROOT).as_posix(): sha(path) for path in files}
 
 
 def run(extra, archives):
     source = provenance()
-    old_b = read(ARCHIVE / f"eval-{DEFAULT}.json")
-    old_x = read(ARCHIVE / "x-coverage.json")
-    stream = read(ARCHIVE / f"verify-{DEFAULT}.json")["stream"]
-    pins = old_b["metadata"]["inputs"]
-    bundle = {f: sha(MODELS / DEFAULT / f) for f in old_b["metadata"]["model_sha256"]}
-    if bundle != old_b["metadata"]["model_sha256"]:
-        raise ValueError("Expected the frozen B bundle")
-    docs, counts, pairs, reference = inputs(extra, archives, pins)
+    pins, base = reference()
+    bundle = bundle_hashes()
+    docs, pairs, archived = inputs(extra, archives, pins)
     models = {"B": load(DEFAULT, backend="portable"), "X": xcodec.XTokenizer()}
+    counts = evaluate.control_counts(DEFAULT)
+    counts.update(evaluate.heldout_counts(DEFAULT, models["B"], docs))
     for name in ("learned", "adaptive"):
-        models[name] = xcodec.XTokenizer(read(DEST / f"{name}.json"))
+        models[name] = xcodec.XTokenizer(read(SPECS / f"{name}.json"))
         if models[name].mode != name:
             raise ValueError(f"Incorrect specification for {name}")
     domains, lengths = {}, {}
     for domain, texts in docs.items():
         print("Measuring", domain, len(texts), flush=True)
         rows, vectors = both_views(models, texts, counts[domain])
-        if domain in PUBLIC:
-            check_x(rows, old_x["domains"][domain])
-            if rows["B"]["ids_sha256"] != old_b["public"]["domains"][domain]["ids_sha256"]:
-                raise ValueError(f"B IDs changed in {domain}")
+        if domain in PUBLIC and rows["B"]["ids_sha256"] != base["public"]["domains"][domain]["ids_sha256"]:
+            raise ValueError(f"B IDs changed in {domain}")
         compare(rows, vectors)
         domains[domain], lengths[domain] = rows, vectors
     pooled = public_totals(domains, lengths)
@@ -423,7 +422,7 @@ def run(extra, archives):
                for name, tok in models.items()}
     for key, data in pairs.items():
         print("Measuring", key, len(data.ro), flush=True)
-        for name, record in parallel_scores(models, data, reference[key], old_x["parallel"][key]).items():
+        for name, record in parallel_scores(models, data, archived[key]).items():
             results[name]["parallel"][key] = record
 
     canonical = {k: [normalize(t) for t in docs[k]] for k in (*PUBLIC, "web")}
@@ -436,14 +435,13 @@ def run(extra, archives):
         row.update(linguistic(tok, probes, sentences), numbers=numbers(tok),
                    prompts={k: stability(tok, p) for k, p in prompts.items()})
         if name == "B":
-            check_diagnostics(row, old_b, stream)
+            check_diagnostics(row, base)
     for name, timing in speed(models, canonical, domains).items():
         results[name]["speed"] = timing
-    if source != provenance():
+    if source != provenance() or bundle != bundle_hashes():
         raise ValueError("Inputs or implementation changed during evaluation")
     return dict(schema=1, tokenizer=DEFAULT, backend="portable", models=results,
-                inputs={**{k: pins[k] for k in ("public", "supplement", "g2", "ud", "parallel", "parallel_counts")},
-                        "b_scores": pins["control_scores"][DEFAULT]},
+                inputs=pins,
                 source_sha256=source, bundle_sha256=bundle,
                 environment=dict(python=platform.python_version(), numpy=np.__version__,
                                  tokenizers=tokenizers.__version__, processor=platform.processor(),
@@ -465,6 +463,8 @@ def main(argv=None):
     parser.add_argument("--archives", type=Path, default=ROOT.parent / "rai-superbpe/out/parallel-inputs")
     parser.add_argument("--output", type=Path, default=ROOT / "out/x-eval/coverage.json")
     args = parser.parse_args(argv)
+    if args.output.resolve().is_relative_to(SPECS.resolve()):
+        parser.error("Keep the 96k archive intact. Use reports/structured/coverage.json for B Unicode.")
     write(args.output, run(args.extra, args.archives))
     print("Wrote", args.output)
 

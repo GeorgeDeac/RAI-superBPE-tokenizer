@@ -3,6 +3,7 @@
 The parallel model changes the head, not the tokenizer. Keep this alias explicit
 so its encoder can be measured once and both models have the same input counts.
 """
+from rai_superbpe import DEFAULT
 from rai_superbpe.names import X_KEYS
 from .common import ROOT, read
 
@@ -14,9 +15,9 @@ def coverage_key(key):
     return _ENCODINGS[key]
 
 
-def load_x(key, backend="portable"):
+def load_x(key, backend="portable", *, base_name=DEFAULT):
     from experiments.plus.xcodec import XTokenizer
 
     kind = coverage_key(key)
     spec = None if kind == "X" else read(X_DIR / f"{kind}.json")
-    return XTokenizer(spec, backend=backend)
+    return XTokenizer(spec, backend=backend, base_name=base_name)

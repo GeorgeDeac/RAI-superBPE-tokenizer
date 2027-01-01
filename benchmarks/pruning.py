@@ -8,7 +8,7 @@ import json
 import numpy as np
 from tokenizers import Tokenizer
 
-from rai_superbpe import SuperBPE, raw_batch
+from rai_superbpe import B96, SuperBPE, raw_batch
 from rai_superbpe.names import RELEASE
 from rai_superbpe.train_bpe import MIN_VOCAB, N_SPECIAL, prefix
 from .parallel import PARENT, RAI128, identify
@@ -84,7 +84,9 @@ def prefix_ids(ids, rules, cutoff):
 
 
 def x_curve(tok, texts, grid):
-    """Apply frozen X modifiers to each pruned B encoding and stem inventory."""
+    """Apply frozen X modifiers to each pruned 96k B encoding and stem inventory."""
+    if tok.base_name != B96:
+        raise ValueError("The matched sweep requires the 96k B merge prefix")
     rules = rai_rules(tok.b)
     rows = tok.b.raw_batch(texts, normalized=True)
     expected = [prefix_lengths(ids, rules, grid) for ids in rows]
@@ -110,7 +112,7 @@ def x_sweep(pairs):
     split = len(pairs.ro)
     for name in X_KEYS:
         print("WMT16 vocabulary sweep", name, flush=True)
-        counts = x_curve(load_x(name), texts, GRID)
+        counts = x_curve(load_x(name, base_name=B96), texts, GRID)
         data["models"][name] = {str(size): dict(ro=row[:split], en=row[split:])
                                 for size, row in zip(GRID, counts, strict=True)}
     return data

@@ -36,6 +36,10 @@ throughput interpretation. To run the regression tests, install `.[test]` and
 run `python -m pytest -q tests/test_benchmarks.py`. The proxy integration test
 skips when the optional model dependencies are missing.
 
+For the two optional B profiles, the [byte coverage report](../reports/coverage/README.md)
+compares both seeds, CPU throughput, streaming, Transformers and CUDA estimates.
+It includes separate commands for replaying this experiment alongside the original matrix.
+
 ## What the reports cover
 
 Fresh results go under `out/benchmarks/` or `out/smoke/`. Use `--out DIR` to
@@ -119,7 +123,7 @@ tokens/s by each tokenizer's tokens per whitespace-delimited word. The
 records the GPU, timing file hash and ratios. `projection.json` contains
 **estimated words/s**, excluding tokenizer time. Use `--cuda-json` to choose
 an existing timing file explicitly. These projections assume one flat ID prediction per step.
-For X, use the [measured structured generation timings](../reports/x2/README.md#decoding-and-small-task-probes).
+For X, use the [measured structured generation timings](../reports/structured/mixed/README.md#decoding-and-small-task-probes).
 The three additional predictions change the work per step.
 
 ## Equal-byte language-model proxy
@@ -158,22 +162,22 @@ digits + hyphens also run with composed embeddings. The chart separates these
 initializations because the token sequences stay identical in each pair.
 Allow about 5 GB for flat checkpoints.
 
-The chart also includes **eight X runs** from [the structured runner](../benchmarks/xproxy.py).
+The chart also includes eight Unicode and Reuse runs from the [coverage study](../reports/coverage/README.md) and **eight X runs** from [the structured runner](../benchmarks/xproxy.py).
 Use a CPU smoke test for the code path, or supply the same training partition and held-out web file to reproduce the full GPU experiment.
 
 ```sh
 python -m benchmarks.xproxy --smoke
-python -m benchmarks.xproxy --train data/local/train.jsonl --extra-domains data/local/eval --out out/x-proxy
+python -m benchmarks.xproxy --train data/local/train.jsonl --extra-domains data/local/eval --coverage out/quality --out out/x-proxy
 ```
 
 The second command checks the [original window hashes](../reports/experiment/proxy.json)
-before training. Each X model uses 27,741,986 parameters and the same Transformer,
+before training. Each X model uses 27,873,058 parameters and the same Transformer,
 full batches, update schedule, Romanian windows and seeds as the flat models.
 The input for each position adds three modifier embeddings. Training uses teacher
 forcing and averages joint negative log likelihood over real positions. The runner
 saves FP32 weights, reloads them and scores all four fields including neutral choices.
 The greedy X probes mask incomplete UTF-8 pieces. These constraints differ from flat
-generation. All 52 runs scored zero exact copy and addition answers.
+generation. See each run summary for copy and addition probes.
 
 [Eight X results](../reports/structured/proxy.json) link to per-run summaries with
 the position totals, input hashes, window losses and checkpoint digests. The extra
@@ -186,7 +190,7 @@ a separate chart.
    trailing character. The plain view strips Romanian diacritics. Training
    takes the first 4,096 accepted windows of at least 350 bytes. All variants
    receive the same windows in the same order. Their token counts can differ.
-2. Each fresh flat decoder has 27,724,544 parameters, a 96,000-row tied embedding,
+2. Each 96k flat decoder has 27,724,544 parameters, a 96,000-row tied embedding,
    four layers, width 256, four query heads, two KV heads and a 768-wide
    SwiGLU. It uses RoPE, RMSNorm and query/key normalization. Composition
    initializes a merged row as 0.8 times the sum of its stage-one rows divided
@@ -213,6 +217,23 @@ a separate chart.
    `vs_released` uses the released BPE. `vs_uncomposed` uses the same
    tokenizer with random embeddings.
    This short screen cannot establish downstream quality or full-scale BPB.
+
+## Experimental branch
+
+**SuperBPE+ X** lives on `experimental/superbpe-plus`. X learned represents
+`Cărților!` in one context position by combining a base ID with an ending,
+a spelling pattern for capitalization and spacing, and punctuation. SuperBPE B
+uses four IDs for the same text.
+
+On the [Romanian documents](../README.md#romanian-leaderboard), X learned used
+2,037,968 positions versus 2,240,189 for B Unicode. The Transformer still runs once per
+generated position, but the model must also predict the three extra fields.
+The [mixed experiments](../reports/structured/mixed/README.md) include timings on an RTX 3090 for both decoder sizes. Measure end-to-end speed on your workload
+before choosing X.
+
+See the [experimental branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) for all four variants and their matched results.
+The [tokenizer specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) accompany the branch.
+X parallel uses the adaptive tokenizer and changes the model’s output head.
 
 ## Attribution
 

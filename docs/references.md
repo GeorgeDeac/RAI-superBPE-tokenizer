@@ -72,6 +72,12 @@ Training provides the correct earlier fields at each step. Generation uses the m
 | Petrov et al. (2023). [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425) · Ahia et al. (2023). [Do All Languages Cost the Same?](https://aclanthology.org/2023.emnlp-main.614/) | Motivate comparing translation lengths, character counts and input costs across languages. |
 | Koehn (2004). [Statistical Significance Tests for Machine Translation Evaluation](https://aclanthology.org/W04-3250/) | Background on paired bootstrap resampling. Our [compression intervals](evaluation.md#evidence-and-definitions) resample matched documents. The [loss comparison](benchmarks.md#equal-byte-language-model-proxy) resamples matched windows after averaging over seeds. |
 
+### Paired efficiency and context tests
+
+Alostad, H. and Almutairi, Y. (2026), [Evaluating LLM Tokenization Efficiency on Kuwaiti Dialect, MSA and Other Arabic Dialects](https://doi.org/10.3390/bdcc10100356), *Big Data and Cognitive Computing* 10(10), 356. [Full article](https://www.mdpi.com/2504-2289/10/10/356) · [Companion code](https://github.com/hanaalostad/KuwaitiTokenizationEval).
+
+Equation 7 and section 3.7 motivate the [spelling overhead and paired tests](../reports/efficiency/README.md#paired-tests). We adapt the reference condition to normalized Romanian and compare two spelling transformations. The paper compares classification macro-F1 across eight models. Our [prediction and generation experiment](../reports/efficiency/README.md#rai-150m-at-four-prompt-lengths) instead varies the visible context of [Rai-150M-Base](https://huggingface.co/rai-llm/rai-150m-base/tree/9f8cf0dc50568a07ee6d65f01e64c20fe9cd6a6a). Its released vocabulary stays fixed.
+
 ## The small language-model experiment
 
 The matched Romanian runs share a [four-layer Transformer](../benchmarks/model.py). X adds field embeddings and output heads. The [mixed-domain experiment](x-training.md#decoder-and-loss) also tests a 12-layer model. These papers describe the components behind the [training protocol](benchmarks.md#equal-byte-language-model-proxy).

@@ -12,7 +12,7 @@ from statistics import mean
 from time import perf_counter
 from typing import NamedTuple
 
-from rai_superbpe import DEFAULT, load
+from rai_superbpe import B96, DEFAULT, load
 from benchmarks import common, proxy
 
 # Stable wire order. Zero always means "unchanged". Keep diacritics in the stem.
@@ -23,6 +23,22 @@ MARKS = ("", ",", ".", ":", ";", "!", "?", "…")
 MODIFIERS = (ENDINGS, SHAPES, MARKS)
 WORD = re.compile(r" ?[a-zA-ZăâîșțĂÂÎȘȚ]+")
 DEST = common.ROOT / "reports" / "plus"
+
+# The base is the low digit of packed X IDs. Only these two fit-ID layouts
+# are supported. In particular, a same-sized alternative is not interchangeable.
+BASE_VOCABS = {B96: 96_000, DEFAULT: 96_512}
+
+
+def resolve_base(base_name=None, vocab_size=None):
+    """Recover a missing checkpoint identity from its decoder vocabulary."""
+    if base_name is None:
+        if vocab_size is None:
+            return DEFAULT
+        base_name = next((name for name, size in BASE_VOCABS.items() if size == vocab_size), None)
+    if (base_name not in BASE_VOCABS or (vocab_size is not None and
+            (type(vocab_size) is not int or BASE_VOCABS[base_name] != vocab_size))):
+        raise ValueError(f"Unsupported X base or vocabulary mismatch: {base_name!r}, {vocab_size!r}")
+    return base_name
 
 
 class Position(NamedTuple):
@@ -35,8 +51,10 @@ class Position(NamedTuple):
 class CompositionalTokenizer:
     """Pack only whole B spans. Decode with no offset map, lexicon fit or side text."""
 
-    def __init__(self):
-        self.b = load(DEFAULT, backend="portable")
+    def __init__(self, base_name=DEFAULT, *, backend="portable"):
+        self.base_name = resolve_base(base_name)
+        self.b = self._load_base(backend)
+        resolve_base(self.base_name, self.b.get_vocab_size())
         # A B piece can be an incomplete code point. Never store U+FFFD in its place.
         self.pieces = self.b._pieces
         self.words = {}
@@ -58,6 +76,9 @@ class CompositionalTokenizer:
                     self.lexicon[s[1:]] = i
             lexical = i in self.words and s.startswith(" ") and s.islower()
             self.allowed[i] = (lexical and len(s) >= 4, lexical, s[-1].isalnum())
+
+    def _load_base(self, backend):
+        return load(self.base_name, backend=backend)
 
     def _factor(self, surface):
         word = surface.removeprefix(" ")
@@ -148,6 +169,7 @@ if find_spec("torch") is not None:
             if cfg.vocab_size != len(tokenizer.pieces):
                 raise ValueError("X uses the complete B vocabulary")
             super().__init__(cfg)
+            self.base_name = resolve_base(tokenizer.base_name, cfg.vocab_size)
             d = cfg.n_embd
             self.register_buffer("allowed", torch.tensor(tokenizer.allowed), persistent=False)
             self.register_buffer("complete", torch.tensor(tokenizer.complete), persistent=False)
@@ -318,9 +340,9 @@ def _trial(kind, groups, seed, tok, cfg, device, peak_lr=.002, save_dir=None):
                 train_ce=curve, bpb=bpb, **hashes), windows
 
 
-def language_proxy(train, extra_domains, device="cuda", seeds=(42, 73), *, large=False):
-    from benchmarks.model import ModelConfig
+def language_proxy(train, extra_domains, device="cuda", seeds=(42, 73), *, large=False, base_name=DEFAULT):
     from benchmarks.proxy_model import batches
+    from .lm import model_config
     import tokenizers
 
     if device == "cuda":
@@ -331,18 +353,14 @@ def language_proxy(train, extra_domains, device="cuda", seeds=(42, 73), *, large
     if not seeds or len(set(seeds)) != len(seeds):
         raise ValueError("Require distinct seeds")
     protocol = proxy.Protocol()
-    if large:
-        from .lm import model_config
-        cfg = model_config("large", protocol)
-    else:
-        cfg = ModelConfig()
+    cfg = model_config("large" if large else "proxy", protocol, base_name=base_name)
     peak_lr = .001 if large else .002
     save_dir = common.ROOT / "out/plus" / ("x-large" if large else "x-small")
     samples, meta = proxy.sample_inputs(common.domains(extra_domains, proxy=True),
                                         common.texts(train), protocol)
     if meta != common.read(common.EXPERIMENT / "proxy.json")["inputs"]:
         raise ValueError("Expected historical Romanian proxy windows")
-    tok = CompositionalTokenizer()
+    tok = CompositionalTokenizer(base_name=base_name)
     models, readings = {}, {}
     for key in ("B", "X"):
         print("Preparing", key, flush=True)
@@ -359,7 +377,7 @@ def language_proxy(train, extra_domains, device="cuda", seeds=(42, 73), *, large
     paired = {d: proxy.paired_delta([w[d] for w in readings["X"]], [w[d] for w in readings["B"]])
               for d in readings["B"][0]}
     return dict(
-        tokenizer=DEFAULT, backend=tok.b.backend, tokenizers=tokenizers.__version__,
+        tokenizer=tok.base_name, backend=tok.b.backend, tokenizers=tokenizers.__version__,
         torch=torch.__version__, gpu=torch.cuda.get_device_name() if device == "cuda" else None,
         protocol=asdict(protocol), config=asdict(cfg), inputs=meta, matches_historical_inputs=True,
         method="Same B fit IDs, random tied initialization and byte windows. AdamW as in benchmarks.proxy_model, "
@@ -417,10 +435,10 @@ def _rates(counts):
                 modified_pct=100 * counts["modified"] / counts["x_positions"])
 
 
-def coverage(inputs):
+def coverage(inputs, *, base_name=DEFAULT):
     from benchmarks import parallel, parallel_inputs, public
 
-    tok = CompositionalTokenizer()
+    tok = CompositionalTokenizer(base_name=base_name)
     observed = {}
     docs, meta = public.corpus()
     archived = common.read(common.ROOT / "reports/public.json")
@@ -429,7 +447,7 @@ def coverage(inputs):
     domains = {}
     total = Counter()
     for name, texts in docs.items():
-        counts = _measure(tok, texts, archived["models"][DEFAULT]["domains"][name]["counts"], observed)
+        counts = _measure(tok, texts, archived["models"][tok.base_name]["domains"][name]["counts"], observed)
         total.update(counts)
         domains[name] = _rates(counts)
         print(name, domains[name]["savings_pct"], flush=True)
@@ -441,14 +459,14 @@ def coverage(inputs):
         if parallel.identify(pairs) != archived["inputs"][name]:
             raise ValueError("Unexpected parallel inputs")
         for lang in ("ro", "en"):
-            expected = archived["models"][DEFAULT][name][lang]["counts"]
+            expected = archived["models"][tok.base_name][name][lang]["counts"]
             by_lang[lang] = _rates(_measure(tok, getattr(pairs, lang), expected, observed))
         for model in ("b", "x"):
             key = model + "_positions"
             by_lang[model + "_ro_en_gap_pct"] = 100 * (by_lang["ro"][key] / by_lang["en"][key] - 1)
     aliases = Counter(observed.values())
     return dict(
-        tokenizer=DEFAULT, backend=tok.b.backend,
+        tokenizer=tok.base_name, backend=tok.b.backend,
         method="Verified B against archived per-input counts. Public documents use benchmark normalization. "
                "Parallel inputs keep original bytes. X bypasses B normalization. "
                "Compare each X tuple with its source B bytes across all datasets, including raw FLORES.",
@@ -473,6 +491,8 @@ def main(argv=None):
     audit = modes.add_parser("coverage")
     audit.add_argument("--inputs", type=Path, required=True)
     lm = modes.add_parser("proxy")
+    for subparser in (lm, audit):
+        subparser.add_argument("--base", choices=tuple(BASE_VOCABS), default=DEFAULT)
     lm.add_argument("--train", type=Path, required=True)
     lm.add_argument("--extra-domains", type=Path, required=True)
     lm.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
@@ -480,9 +500,10 @@ def main(argv=None):
     lm.add_argument("--large", action="store_true", help="Run the 12-layer, width-640 comparison")
     args = parser.parse_args(argv)
     if args.mode == "proxy":
-        result = language_proxy(args.train, args.extra_domains, args.device, args.seeds, large=args.large)
+        result = language_proxy(args.train, args.extra_domains, args.device, args.seeds,
+                                large=args.large, base_name=args.base)
     else:
-        result = coverage(args.inputs)
+        result = coverage(args.inputs, base_name=args.base)
     suffix = "-large" if args.mode == "proxy" and args.large else ""
     common.write(DEST / f"x-{args.mode}{suffix}.json", result)
 

@@ -7,7 +7,7 @@ from transformers.generation.utils import GenerateDecoderOnlyOutput
 from transformers.modeling_outputs import CausalLMOutputWithPast
 
 from benchmarks.model import ModelConfig
-from ..compositional import _nll
+from ..compositional import BASE_VOCABS, _nll, resolve_base
 from ..xcodec import XTokenizer
 from ..xmodel import XModel, load_checkpoint
 from ..xstream import cached_hidden
@@ -15,13 +15,14 @@ from .tokenizer import pack, unpack
 
 
 def _layout(config):
-    return XTokenizer(config.tokenizer_spec)
+    return XTokenizer(config.tokenizer_spec, base_name=config.base_name)
 
 
 class XConfig(PreTrainedConfig):
     model_type = "rai-superbpe-x"
 
     model: dict | None = None
+    base_name: str | None = None
     tokenizer_spec: dict | None = None
     parallel: bool = True
     bos_token_id: int = 0
@@ -31,8 +32,16 @@ class XConfig(PreTrainedConfig):
     use_cache: bool = True
 
     def __post_init__(self, **kwargs):
+        vocab = kwargs.pop("vocab_size", None)
         super().__post_init__(**kwargs)
-        cfg = ModelConfig(**(self.model or {}))
+        params = dict(self.model or {})
+        self.base_name = resolve_base(self.base_name, params.get("vocab_size", vocab))
+        resolve_base(self.base_name, vocab)
+        if (self.tokenizer_spec is not None
+                and self.tokenizer_spec.get("base_name", self.base_name) != self.base_name):
+            raise ValueError("Conflicting X model and tokenizer bases")
+        params.setdefault("vocab_size", BASE_VOCABS[self.base_name])
+        cfg = ModelConfig(**params)
         self.model = asdict(cfg)
         self.vocab_size = cfg.vocab_size
         self.hidden_size = cfg.n_embd
@@ -56,6 +65,10 @@ class XForCausalLM(PreTrainedModel, GenerationMixin):
         super().__init__(config)
         if native is None:
             native = XModel(ModelConfig(**config.model), _layout(config), config.parallel)
+        if (config.base_name != native.base_name or config.vocab_size != native.cfg.vocab_size
+                or config.model != asdict(native.cfg) or config.parallel != native.parallel
+                or config.tokenizer_spec is not None and config.tokenizer_spec != native.spec):
+            raise ValueError("X config and decoder layout differ")
         self.model = native
         config.tokenizer_spec = native.spec
         self.sizes = (native.cfg.vocab_size, *native.sizes)
@@ -79,7 +92,7 @@ class XForCausalLM(PreTrainedModel, GenerationMixin):
         net, tok = load_checkpoint(directory)
         if not isinstance(net, XModel):
             raise ValueError("Expected a structured X checkpoint")
-        config = XConfig(model=asdict(net.cfg), tokenizer_spec=tok.spec, parallel=net.parallel)
+        config = XConfig(model=asdict(net.cfg), base_name=tok.base_name, tokenizer_spec=tok.spec, parallel=net.parallel)
         return cls(config, native=net).eval()
 
     def _positions(self, ids):

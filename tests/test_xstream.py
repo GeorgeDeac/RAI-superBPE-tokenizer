@@ -7,6 +7,7 @@ import pytest
 from experiments.plus.compositional import Position
 from experiments.plus.xcodec import XTokenizer
 from experiments.plus.xstream import XCache, XSession, XStream, cached_hidden, greedy_batch
+from rai_superbpe import B96
 
 
 @pytest.fixture(scope="module")
@@ -100,7 +101,7 @@ def net(request, tok):
     try:
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(7)
-            cfg = ModelConfig(seq_len=24, n_layer=2, n_embd=32, n_head=4,
+            cfg = ModelConfig(vocab_size=len(tok.pieces), seq_len=24, n_layer=2, n_embd=32, n_head=4,
                               n_kv_head=2, ffn_hidden=64, use_qk_norm=request.param)
             yield XModel(cfg, tok, parallel=request.param).eval()
     finally:
@@ -210,6 +211,17 @@ def test_session_reuses_prompt_and_continues(tok, net):
     assert list(s.generate(0)) == []
     with pytest.raises(ValueError):
         list(s.generate(-1))
+
+
+def test_session_rejects_mismatched_codec(tok, net):
+    foreign = copy(tok)
+    foreign.base_name = B96
+    with pytest.raises(ValueError, match="tokenizer"):
+        XSession(net, foreign)
+    foreign = copy(tok)
+    foreign.spec = dict(tok.spec, mode="learned")
+    with pytest.raises(ValueError, match="tokenizer"):
+        XSession(net, foreign)
 
 
 @pytest.mark.parametrize("overflow", [False, True])

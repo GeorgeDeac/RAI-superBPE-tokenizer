@@ -6,13 +6,13 @@ from html import escape
 from statistics import mean
 
 from benchmarks.common import ROOT, read
-from rai_superbpe import DEFAULT
+from rai_superbpe import B96, DEFAULT
 from rai_superbpe.names import X_KEYS, label_for
 
 HERE = ROOT / "reports/x2"
 SUITES = {"proxy":"27.7M · equal bytes", "large":"117.5M · equal bytes",
           "proxy-fixed":"27.7M · equal targets"}
-LABEL = {"B": label_for(DEFAULT).title}
+LABEL = {"B": label_for(B96).title}
 LABEL.update({mode: label_for(key).title for mode, key in
               zip(("X", "learned", "adaptive", "parallel"), X_KEYS, strict=True)})
 DOMAINS = {"ro":"Romanian", "en":"English", "code":"Code", "maths":"Maths"}
@@ -48,15 +48,15 @@ def encoding(coverage, name):
     return coverage["adaptive" if name == "parallel" else name]
 
 
-def savings_chart(coverage):
-    title = "Positions saved relative to SuperBPE B"
+def savings_chart(coverage, labels=LABEL):
+    title = "Positions saved relative to " + labels["B"]
     desc = "B shows the number of input positions. The bars show reductions on the same text, from 0 to 10%."
     parts = [text(34, 44, title, 28, NAVY, 700), text(34, 77, desc, 17, GRAY)]
     columns = {"public": "Romanian public", "web": "Romanian web", "en": "English",
                "code": "Code", "maths": "Maths"}
     for i, label in enumerate(columns.values()):
         parts.append(text(346 + i*160, 122, label, 16, NAVY, 700, "middle"))
-    for j, (name, label) in enumerate(LABEL.items()):
+    for j, (name, label) in enumerate(labels.items()):
         y = 138 + j*50
         row = encoding(coverage, name)
         parts.append(text(34, y+28, label, 18, NAVY, 600))
@@ -75,13 +75,13 @@ def savings_chart(coverage):
     return canvas(447, title, desc, parts)
 
 
-def loss_chart(groups):
-    title = "Held-out loss relative to SuperBPE B"
+def loss_chart(groups, labels=LABEL, suites=SUITES):
+    title = "Held-out loss relative to " + labels["B"]
     desc = "B shows bits per UTF-8 byte across seven sources. Dots show changes from B. Further left means lower loss."
     parts = [text(34, 44, title, 28, NAVY, 700), text(34, 76, desc, 17, GRAY)]
-    for j, label in enumerate(LABEL.values()):
+    for j, label in enumerate(labels.values()):
         parts.append(text(34, 163 + j*49, label, 18, NAVY, 600))
-    for i, (tag, trial) in enumerate(SUITES.items()):
+    for i, (tag, trial) in enumerate(suites.items()):
         right = 509 + i*271
         parts.append(text(right-100, 121, trial, 16, NAVY, 700, "middle"))
         baseline = groups[tag]["B"]["mean_bpb"]["all"]
@@ -91,7 +91,7 @@ def loss_chart(groups):
             color = "#8BA0B2" if tick == 0 else "#DBE4EC"
             parts += [f'<path d="M {x} 182 v 193" stroke="{color}" stroke-width="1.5"/>',
                       text(x, 399, f"{tick:g}", 14, GRAY, 400, "middle")]
-        for j, key in enumerate(LABEL):
+        for j, key in enumerate(labels):
             if key == "B":
                 continue
             y = 157 + 49*j
@@ -107,22 +107,25 @@ def loss_chart(groups):
     return canvas(470, title, desc, parts)
 
 
-def quick(coverage, groups):
+def quick(coverage, groups, labels=LABEL, *, normalized=None):
     sizes = groups["large"]
     rows = []
-    for key in sorted(LABEL,key=lambda k:sizes[k]["mean_bpb"]["all"]):
+    for key in sorted(labels,key=lambda k:sizes[k]["mean_bpb"]["all"]):
         row = encoding(coverage, key)
         public, pairs = row["public"],row["parallel"]["flores"]
-        name = f"**{LABEL[key]}**" if not rows else LABEL[key]
+        if normalized is not None:
+            study = normalized[{"B": DEFAULT, "X": "x-fixed"}.get(key, f"x-{key}")]
+            pairs = {side: {"positions": study[side]["tokens"]} for side in ("ro", "en")}
+        name = f"**{labels[key]}**" if not rows else labels[key]
         rows.append([name, f"{public['positions']:,}",f"{public['vs_B']['savings_pct']:.2f}%" if key!="B" else "—",
                      f"{pairs['ro']['positions']:,}",f"{pairs['en']['positions']:,}",
                      *(f"{groups[s][key]['mean_bpb']['all']:.4f}" for s in ("proxy","large"))])
-    return table(["Model","RO positions","Saved vs B","FLORES RO","FLORES EN","27.7M BPB ↓","117.5M BPB ↓"],rows)
+    return table(["Model","RO positions","Saved vs B","FLORES RO","FLORES EN","Small BPB ↓","Large BPB ↓"],rows)
 
 
-def domains(models):
+def domains(models, labels=LABEL):
     return table(["Model",*DOMAINS.values(),"Pooled ↓","Seed 42","Seed 73"],[
-        [LABEL[name],*(f"{r['mean_bpb'][k]:.4f}" for k in (*DOMAINS,"all")),
+        [labels[name],*(f"{r['mean_bpb'][k]:.4f}" for k in (*DOMAINS,"all")),
          *(f"{run['bpb']['all']:.4f}" for run in r["runs"])]
         for name,r in sorted(models.items(),key=lambda z:z[1]["mean_bpb"]["all"])])
 
@@ -142,9 +145,9 @@ def history(groups, historical):
     return table(["Decoder", "Training", "Model", "English ↓", "Code ↓", "Maths ↓"], rows)
 
 
-def cpu_timings(coverage):
+def cpu_timings(coverage, labels=LABEL):
     rows = []
-    for name, label in LABEL.items():
+    for name, label in labels.items():
         row = encoding(coverage, name)
         public = row["public"]
         modified = f"{100 * public['modified'] / public['positions']:.2f}%" if name != "B" else "—"
@@ -154,18 +157,18 @@ def cpu_timings(coverage):
     return table(["Model", "Modified positions", "Encode MB/s", "Decode MB/s", "Prefix reuse"], rows)
 
 
-def timings(runtime):
+def timings(runtime, labels=LABEL):
     rows = []
-    for name in LABEL:
-        row = [LABEL[name]]
+    for name in labels:
+        row = [labels[name]]
         for tag in ("proxy","large"):
             t = runtime[tag][name][0]["timing"]
             row.extend([f"{t['median_first']:.2f}",f"{t['median_step']:.2f}",str(t["generated_bytes"])])
         rows.append(row)
-    return table(["Model", "27.7M first (ms)", "Step (ms)", "Bytes", "117.5M first (ms)", "Step (ms)", "Bytes"], rows)
+    return table(["Model", "Small first (ms)", "Step (ms)", "Bytes", "Large first (ms)", "Step (ms)", "Bytes"], rows)
 
 
-def files(*, include_root=True):
+def archived():
     coverage = read(HERE/"coverage.json")["models"]
     groups = {tag:read(HERE/f"{tag}.json")["models"] for tag in SUITES}
     historical = read(HERE/"historical.json")
@@ -179,35 +182,14 @@ def files(*, include_root=True):
     probes = (f"Across all 30 checkpoints, the copy and addition probes returned "
               f"**{sum(p['exact'] for p in tasks):,} exact answers in {sum(p['examples'] for p in tasks):,} attempts**.")
     note = f"""**SuperBPE+ X learned used {public['savings_pct']:.2f}% fewer positions than SuperBPE B** on 3,126 Romanian documents. It shortened {public['shorter']:,}, tied on {public['same']} and lengthened {public['longer']}. It also shortened English by {learn['domains']['en']['vs_B']['savings_pct']:.2f}%, code by {learn['domains']['code']['vs_B']['savings_pct']:.2f}% and maths by {learn['domains']['maths']['vs_B']['savings_pct']:.2f}% on the separate evaluation sets."""
-    lead = f"""### Results on mixed training data
-
-**Does the saving carry over to other kinds of text?** Relative to B, X learned used **{learn['domains']['en']['vs_B']['savings_pct']:.2f}% fewer positions on English**, **{learn['domains']['code']['vs_B']['savings_pct']:.2f}% fewer on code** and **{learn['domains']['maths']['vs_B']['savings_pct']:.2f}% fewer on maths** in the separate evaluation samples.
-
-For this model test we trained on 1,556,480 bytes per run, split between Romanian (65%), English (20%), Python (10%) and maths (5%). The loss columns pool 448 held-out windows from seven sources. Compare BPB **within this table**. The Romanian-only test above uses different training and evaluation windows.
-
-{quick(coverage,groups)}
-
-The FLORES columns count positions across 2,009 pairs with outer whitespace removed and literal Unicode preserved. That explains the small difference in B’s totals from the [translation leaderboard](#romanian-and-english-on-the-same-content).
-
-#### Loss by source at 117.5M parameters
-
-{domains(large)}
-
-**X learned reduced pooled loss by {abs(delta['delta_bpb']):.4f} BPB** relative to B. The last two columns show independent training seeds. X learned also led a [separate 27.7M trial](reports/x2/proxy-fixed.json) that held the number of target positions constant. {probes}
-
-The first figure measures context positions saved. The second shows changes in model loss under three training budgets. See [CPU and GPU timings](reports/x2/README.md#cpu-encoding-and-decoding) for the cost of the extra predictions.
-
-[![Position savings on Romanian, English, code and maths](reports/x2/savings.svg)](reports/x2/savings.svg)
-
-[![Pooled held-out loss relative to B with intervals for each X variant](reports/x2/loss.svg)](reports/x2/loss.svg)
-
-[All X results and timings](reports/x2/README.md) · [Data and training](docs/x-training.md) · [FLORES, WMT16, syntax and stability](docs/x-eval.md)"""
     trials = "\n\n".join(f"### [{label}]({tag}.json)\n\n{domains(groups[tag])}" for tag,label in SUITES.items())
     budgets = table(["Model","Equal-byte positions","Equal-byte padded","Fixed positions","Fixed bytes"],[
         [LABEL[k],*(f"{groups[tag][k]['train'][field]:,}" for tag,field in (
             ("proxy","positions"),("proxy","padded"),("proxy-fixed","positions"),("proxy-fixed","bytes")))]
         for k in LABEL])
-    body = f"""# SuperBPE+ X on mixed training data
+    body = f"""# SuperBPE+ X on mixed training data · 96k archive
+
+This page records the [96k B implementation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/86030cf07c0e16095d03dc280bfd6aa0ac1a62c8). See [the B Unicode rerun](../structured/mixed/README.md) for the current checkpoints.
 
 [Main guide](../../README.md) · [How to reproduce](../../docs/x-training.md) · [Detailed text evaluation](../../docs/x-eval.md) · [First B and X study](../../docs/plus-x.md)
 
@@ -281,13 +263,106 @@ The [base tokenizer replay](replay/) includes [CPU throughput](replay/throughput
 """
     outputs = {HERE / "README.md": body, HERE / "savings.svg": savings_chart(coverage),
                HERE / "loss.svg": loss_chart(groups)}
+    return outputs
+
+
+MIXED = ROOT / "reports/structured/mixed"
+UNICODE_LABELS = {**LABEL, "B": label_for(DEFAULT).title}
+UNICODE_SUITES = {"proxy": "27.9M · equal bytes", "large": "117.9M · equal bytes",
+                  "proxy-fixed": "27.9M · equal targets"}
+
+
+def files(*, include_root=True):
+    outputs = archived()
+    raw = read(MIXED.parent / "coverage.json")
+    coverage = raw["models"]
+    suites = {k: read(MIXED / f"{k}.json") for k in UNICODE_SUITES}
+    if raw["tokenizer"] != DEFAULT or any(s["base_name"] != DEFAULT or s["decoder"]["vocab_size"] != 96512
+                                          for s in suites.values()):
+        raise ValueError("Mixed X reports require the Unicode tokenizer and checkpoint layout")
+    groups = {k: v["models"] for k, v in suites.items()}
+    runtime = read(MIXED / "runtime.json")["suites"]
+    labels = UNICODE_LABELS
+    lead = coverage["learned"]
+    scores = groups["large"]
+    change = scores["learned"]["vs_B"]["all"]
+    lo, hi = change["paired_windows_ci95"]
+    paired = read(ROOT / "reports/parallel/summary.json")["corpora"]["flores"]["models"]
+    summary = quick(coverage, groups, labels, normalized=paired)
+    text_scores = "\n\n".join(f"### [{title}]({key}.json)\n\n{domains(groups[key], labels)}"
+                              for key, title in UNICODE_SUITES.items())
+    budgets = table(["Model", "Equal-byte positions", "Padded positions", "Fixed positions", "Fixed bytes"], [
+        [label, *(f"{groups[tag][k]['train'][field]:,}" for tag, field in (
+            ("proxy", "positions"), ("proxy", "padded"), ("proxy-fixed", "positions"), ("proxy-fixed", "bytes")))]
+        for k, label in labels.items()])
+    probes = [p for suite in runtime.values() for trials in suite.values() for t in trials for p in t["probes"].values()]
+    findings = (
+        f"X learned shortened English by **{lead['domains']['en']['vs_B']['savings_pct']:.2f}%**, "
+        f"code by **{lead['domains']['code']['vs_B']['savings_pct']:.2f}%** and "
+        f"maths by **{lead['domains']['maths']['vs_B']['savings_pct']:.2f}%** relative to B Unicode. "
+        f"On the larger decoder, pooled loss fell from **{scores['B']['mean_bpb']['all']:.4f}** "
+        f"to **{scores['learned']['mean_bpb']['all']:.4f}** bits per byte. "
+        "These two-seed trials measure early prediction after 256 steps. They cannot establish final model quality."
+    )
+    body = f"""# SuperBPE+ X and B Unicode on mixed text
+
+[Protocol and source data](../../../docs/x-training.md) · [Position counts](../coverage.json) · [Earlier 96k experiments](../../x2/README.md) · [Romanian-only runs](../../experiments.md#language-model-screen)
+
+All 30 decoders were trained from scratch with **96,512** base IDs. We kept the ending lists and routing rules fixed across the move from 96k B. FLORES figures use the same normalized [paired inputs](../../parallel/README.md) as the leaderboard. The position-count archive also records literal text before normalization. The four X variants predict a base ID, an ending, a shape and a punctuation mark. A position in the flat control holds one ID.
+
+{findings}
+
+{summary}
+
+![Positions by domain](savings.svg)
+
+## Training budgets and loss
+
+Small models use four layers of width 256 and large models use twelve layers of width 640. Each uses tied input and output weights. X adds 17,442 or 43,554 parameters respectively. The equal-byte runs see 1,556,480 bytes with 65% Romanian, 20% English, 10% code and 5% maths. The equal-target run shortens each window to match the number of predictions. Padded positions count decoder slots, including padding. Additional field predictions still cost compute.
+
+{budgets}
+
+![Differences in joint negative log likelihood](loss.svg)
+
+Scores include all four fields for X. We pool by UTF-8 bytes over 448 held-out windows from seven sources, then average seeds 42 and 73. The 95% paired window interval for large X learned minus B Unicode is **{lo:+.4f} to {hi:+.4f} BPB**. It describes variation across windows. Two seeds give limited evidence about training variance.
+
+{text_scores}
+
+## CPU encoding and decoding
+
+{cpu_timings(coverage, labels)}
+
+Medians over three full passes on Romanian text. Prefix reuse covers 14,633 continuations. Adaptive and parallel use the same tokenizer. The [eight-domain benchmark](../../experiments.md#cpu-and-cache-behavior) uses a separate sample and implementations.
+
+## Decoding and small task probes
+
+{timings(runtime, labels)}
+
+The [single-stream RTX 3090 run](runtime.json) uses one [prompt](../../../data/toy.txt) and seed 42. First measures time through the first position and step measures cached time per subsequent position. Both are medians of five synchronized trials after warm-up. Output bytes vary over 32 generated positions. These timings exclude tokenization. Training and CPU measurements were collected on a shared machine and should only be used as rough speed estimates.
+
+Across 30 checkpoints, four-digit copy and two-digit addition produced **{sum(p['exact'] for p in probes):,} exact answers out of {sum(p['examples'] for p in probes):,}**. These are research models with no instruction tuning.
+"""
+    outputs.update({MIXED / "README.md": body, MIXED / "savings.svg": savings_chart(coverage, labels),
+                    MIXED / "loss.svg": loss_chart(groups, labels, UNICODE_SUITES)})
     if include_root:
-        root = ROOT/"README.md"
-        start, stop = "<!-- mixed-x -->","<!-- /mixed-x -->"
-        before,rest = root.read_text("utf-8").split(start)
-        _,after = rest.split(stop)
-        main = f"{before}{start}\n{lead}\n{stop}{after}"
-        outputs[root] = main
+        path = ROOT / "README.md"
+        before, tail = path.read_text("utf-8").split("<!-- mixed-x -->")
+        _, after = tail.split("<!-- /mixed-x -->")
+        outputs[path] = f"""{before}<!-- mixed-x -->
+## Results on mixed training data
+
+{findings}
+
+{summary}
+
+Small and large refer to roughly 28M and 118M parameters. Lower BPB means lower prediction loss. FLORES columns count positions across 2,009 normalized sentence pairs.
+
+![X positions saved relative to B Unicode](reports/structured/mixed/savings.svg)
+
+![X loss versus B Unicode across three training budgets](reports/structured/mixed/loss.svg)
+
+[Scores by source, timings and uncertainty](reports/structured/mixed/README.md) · [Historical 96k comparison](reports/x2/README.md)
+<!-- /mixed-x -->{after}"""
     return outputs
 
 

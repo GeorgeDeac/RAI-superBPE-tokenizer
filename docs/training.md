@@ -262,6 +262,66 @@ for file in ("stage1.json", "rules.tsv", "fit_to_aligned.json"):
     assert (Path("out") / name / file).read_bytes() == (MODELS / name / file).read_bytes()
 ~~~
 
+## Rebuild the byte coverage profiles
+
+Both profiles start from the same **SuperBPE B** fit with the 65% Romanian
+mixture, digit grouping and hyphen splitting. They share its 80,000 stage-one
+entries, 16,000 learned merges, 128 reserved IDs, normalization and decoding.
+The [implementation](../training/fit_coverage.py) considers pairs of incomplete
+UTF-8 pieces that form valid text together. It skips pairs whose concatenation
+already has a vocabulary entry. Control IDs are excluded.
+
+**Reuse** enumerates pairs from the frozen vocabulary. For each pair it tries
+every byte boundary from left to right and takes the first split into two
+complete, existing pieces. This yields 311 two-to-two rules. A lookup after
+the learned merges can shift the boundary without adding rows or changing
+the token count. The runtime adjusts character offsets as well. To recover
+the original first-stage segmentation, `expand()` may need to re-encode
+complete spans containing a replacement pair.
+
+**Unicode** appends 512 two-to-one merges at ranks below every learned
+merge. IDs 96,000 through 96,511 represent whole UTF-8 strings. Each rule
+can save one token. The added symbols cannot trigger an earlier merge.
+The existing ID meanings and the aligned permutation below 96,000 stay
+fixed. The selection has three parts.
+
+1. Reserve 307 missing pairs for U+00A0–U+017F. Check both the bare
+   character and the character preceded by a space. Skip control,
+   unassigned and normalization-changing characters.
+2. Take 178 observed pairs from U+0180–U+052F, U+2000–U+206F,
+   U+2190–U+22FF and U+2500–U+25FF, using the same two forms.
+3. Fill the remaining 27 slots with other observed pairs. Rank observed
+   pairs by descending document count, then descending occurrence count,
+   then ascending ID pair. Remove duplicates while preserving priority.
+
+The counts use the first 8,192 records in the [65% training
+sample](training-data.md) in file order. That prefix contains 6,222
+Romanian web, 1,343 English educational, 314 mathematics and 313 code
+records. Its exact JSONL bytes, including line endings, have SHA-256
+`4592e01ddea99ddf2b515d0b35749918c350a50cfcd934c022d821d4e9514ead`.
+G2 diagnostics motivated the design. Neither builder uses evaluation text
+to count or rank pairs. Treat G2 as a targeted regression check.
+
+~~~sh
+python -m training.fit_coverage /path/to/sample.jsonl --output src/rai_superbpe/models --check
+python -m training.fit_coverage /path/to/sample.jsonl --output out/coverage-fits
+~~~
+
+The first command verifies the bundled manifests byte for byte. The second
+writes self-contained folders to a new destination. Open one with
+`load_path("out/coverage-fits/quota-both-B-unicode")`. The installed package
+shares the four immutable B files across profiles to keep the wheel small.
+
+**Training a model** requires using the same profile to encode the training
+shards, validation set and prompts. Rebuild cached token IDs and prompt
+caches when changing profiles. Reuse changes some sequences even though
+the vocabulary size stays fixed. Unicode requires at least 96,512 usable
+embedding and output rows. If the model pads to 98,304, enable and train
+the new IDs and keep unused padding masked. With tied embeddings of width
+`d`, an unpadded model adds `512 × d` parameters. Untied input and output
+matrices of that width add twice as many. Neither profile needs another
+decoder. See the [measured costs and model tests](../reports/coverage/README.md).
+
 ## Plan memory and disk space
 
 * **Toy runs** fit on a normal laptop. The Python learner keeps all expanded

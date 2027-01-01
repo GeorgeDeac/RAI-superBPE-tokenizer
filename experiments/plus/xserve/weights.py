@@ -62,7 +62,7 @@ def prepare(checkpoint, directory):
         max_position_embeddings=cfg.seq_len, hidden_act="silu", rms_norm_eps=net.norm_f.eps,
         rope_parameters={"rope_type": "default", "rope_theta": cfg.rope_theta},
         tie_word_embeddings=True, attention_bias=False, bos_token_id=0, eos_token_id=None,
-        x_model=asdict(cfg), x_tokenizer=tok.spec, x_parallel=net.parallel,
+        x_model=asdict(cfg), x_base_name=tok.base_name, x_tokenizer=tok.spec, x_parallel=net.parallel,
         x_slots=str(directory / "positions.bin"),
     )
     (directory / "config.json").write_text(json.dumps(config), encoding="utf-8")
@@ -73,14 +73,18 @@ def prepare(checkpoint, directory):
 def attach_heads(model):
     """Retain the actual X embedding and modifier methods, sharing the native tied weights."""
     from benchmarks.model import ModelConfig
+    from ..compositional import resolve_base
     from ..xcodec import XTokenizer
     from ..xmodel import XModel
     from .transport import slots
 
     config = model.config
     cfg = ModelConfig(**config.x_model)
+    base_name = resolve_base(getattr(config, "x_base_name", None), cfg.vocab_size)
+    resolve_base(base_name, config.vocab_size)
+    tok = XTokenizer(config.x_tokenizer, base_name=base_name)
     # Omit the decoder. Qwen3 owns its layers, final norm and embedding table.
-    x = XModel(replace(cfg, n_layer=0), XTokenizer(config.x_tokenizer), parallel=config.x_parallel)
+    x = XModel(replace(cfg, n_layer=0), tok, parallel=config.x_parallel)
     del x.norm_f
     x.tok_emb = model.model.embed_tokens
     if x.tok_emb.weight.shape != x.lm_head.weight.shape:

@@ -1,10 +1,10 @@
 # Merges and robustness
 
-[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](diagnostics.json) · [X coverage](../x2/coverage.json) · [X packing and gate](x.json)
+[Overview](README.md) · [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md) · [Flat JSON](diagnostics.json) · [X coverage](../structured/coverage.json) · [X packing and gate](x.json)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. In the tables, bold marks the package default, **SuperBPE B Unicode · 65% Romanian · digits + hyphens**, when present.
 
-One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
+One position holds one flat ID or a structured X tuple (base, ending, shape, mark). The four X rows follow the flat rows and use SuperBPE B Unicode as their base. X parallel and X adaptive use the same encoding and tie on all input measurements. Position counts measure sequence length only.
 
 ## Second-stage savings
 
@@ -14,7 +14,9 @@ For flat SuperBPE, each merge replaces two IDs with one. **Gross savings** compa
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,633,135 | 2,235,267 | 397,868 | 69.4% | 17,940 / 32,000 | 17 |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,641,444 | 2,239,366 | 402,078 | 70.0% | 18,736 / 32,000 | 17 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 2,575,158 | 2,240,189 | 334,969 | 69.8% | 9,973 / 16,512 | 17 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,575,158 | 2,241,911 | 333,247 | 70.1% | 9,803 / 16,000 | 17 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,580,545 | 2,242,420 | 338,125 | 70.9% | 10,383 / 16,000 | 17 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 2,551,634 | 2,269,227 | 282,407 | 67.9% | 5,256 / 8,000 | 14 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 2,557,638 | 2,271,295 | 286,343 | 68.6% | 5,555 / 8,000 | 14 |
@@ -25,7 +27,9 @@ For flat SuperBPE, each merge replaces two IDs with one. **Gross savings** compa
 | SuperBPE C · 65% Romanian · standard | 2,665,649 | 2,371,093 | 294,556 | 65.8% | 5,302 / 8,000 | 14 |
 | SuperBPE C · 70% Romanian · standard | 2,671,425 | 2,373,149 | 298,276 | 66.5% | 5,596 / 8,000 | 14 |
 
-All 37,512 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,152 complete encodings. Width counts stage-one pieces.
+The Unicode count includes 512 additional merge rules. Reuse moves the boundary between two tokens while keeping both positions, so it adds no tail entries or token savings.
+
+All 43,764 model-document pairs matched both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. An independent priority queue reproduced 1,344 complete encodings. Width counts stage-one pieces.
 
 ### Frequent merges
 
@@ -35,7 +39,9 @@ The five most frequent final stage-two tokens per model. The visible ␠ marks a
 | --- | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | `,␠` 3,799 | `,␠în` 2,853 | `␠din␠` 2,500 | `␠la␠` 2,323 | `␠a␠fost` 2,244 |
 | SuperBPE A · 70% Romanian · digits + hyphens | `,␠` 3,796 | `,␠în` 2,833 | `␠din␠` 2,502 | `␠la␠` 2,302 | `␠a␠fost` 2,149 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| SuperBPE B · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | `,␠` 3,912 | `,␠în` 3,097 | `␠din␠` 2,500 | `␠a␠fost` 2,469 | `␠de␠la` 2,421 |
 | SuperBPE B · 70% Romanian · digits + hyphens | `,␠` 3,934 | `,␠în` 3,036 | `␠din␠` 2,507 | `␠a␠fost` 2,450 | `␠de␠la` 2,383 |
 | SuperBPE C · 65% Romanian · digits + hyphens | `,␠` 3,939 | `,␠în` 3,595 | `␠a␠fost` 2,876 | `␠de␠la` 2,683 | `␠din␠` 2,517 |
 | SuperBPE C · 70% Romanian · digits + hyphens | `,␠` 3,935 | `,␠în` 3,564 | `␠a␠fost` 2,876 | `␠de␠la` 2,684 | `␠din␠` 2,519 |
@@ -48,14 +54,14 @@ The five most frequent final stage-two tokens per model. The visible ␠ marks a
 
 ## Structured X packing
 
-X starts from the 2,241,911 final IDs of **SuperBPE B · 65% Romanian · digits + hyphens** on the same documents. It packs whole spans into tuples, so there is no additional ranked merge table. Each packed position covers at least two B IDs. The table counts these positions, their distinct tuple types and their maximum width in B IDs. Modified positions include all tuples with a nonzero modifier, even those covering just one B ID.
+X starts from the 2,240,189 final IDs of **SuperBPE B Unicode · 65% Romanian · digits + hyphens** on the same documents. It packs whole spans into tuples, so there is no additional ranked merge table. Each packed position covers at least two B IDs. The table counts these positions, their distinct tuple types and their maximum width in B IDs. Modified positions include all tuples with a nonzero modifier, even those covering just one B ID.
 
 | Tokenizer | B IDs | Positions | Positions saved | Packed | Types | Max width | Modified |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| SuperBPE+ X | 2,241,911 | 2,058,032 | 183,879 | 170,057 | 49,930 | 7 | 346,834 |
-| SuperBPE+ X learned | 2,241,911 | 2,039,676 | 202,235 | 185,945 | 56,751 | 7 | 485,032 |
-| SuperBPE+ X adaptive | 2,241,911 | 2,048,338 | 193,573 | 177,283 | 53,951 | 7 | 177,283 |
-| SuperBPE+ X parallel | 2,241,911 | 2,048,338 | 193,573 | 177,283 | 53,951 | 7 | 177,283 |
+| SuperBPE+ X | 2,240,189 | 2,056,297 | 183,892 | 170,071 | 49,934 | 7 | 346,388 |
+| SuperBPE+ X learned | 2,240,189 | 2,037,968 | 202,221 | 185,934 | 56,744 | 7 | 484,561 |
+| SuperBPE+ X adaptive | 2,240,189 | 2,046,606 | 193,583 | 177,296 | 53,957 | 7 | 177,296 |
+| SuperBPE+ X parallel | 2,240,189 | 2,046,606 | 193,583 | 177,296 | 53,957 | 7 | 177,296 |
 
 ### Frequent packed spans
 
@@ -89,7 +95,9 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | SuperBPE C · 65% Romanian · standard | 11.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.69% | 4 |
 | BPE 96k · 65% Romanian · digits + hyphens | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.94% | 4 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 16.0% | 94.2% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.51% | 4 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 14.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.50% | 4 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 11.4% | 94.8% | 0.0% | 0.0% | 0.0% | 98.62% | 4 |
 | BPE 96k · 65% Romanian · digits | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.95% | 4 |
 | BPE 96k · 65% Romanian · hyphens | 0.0% | 95.2% | 0.0% | 0.0% | 0.0% | 98.99% | 4 |
@@ -103,8 +111,8 @@ Word (500) · Inside (500) · Sentence (500) · Colon (500) · Newline (500)
 | SuperBPE C · 70% Romanian · digits + hyphens | 11.4% | 95.8% | 0.0% | 0.0% | 0.0% | 98.60% | 4 |
 | BPE 96k · 70% Romanian · digits | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.93% | 4 |
 | BPE 96k · 70% Romanian · hyphens | 0.0% | 95.8% | 0.0% | 0.0% | 0.0% | 98.98% | 4 |
-| SuperBPE+ X | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.30% | 4 |
-| SuperBPE+ X learned | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.31% | 4 |
+| SuperBPE+ X | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.29% | 4 |
+| SuperBPE+ X learned | 14.4% | 97.0% | 0.0% | 0.0% | 0.0% | 98.30% | 4 |
 | SuperBPE+ X adaptive | 14.4% | 96.0% | 0.0% | 0.0% | 0.0% | 98.32% | 4 |
 | SuperBPE+ X parallel | 14.4% | 96.0% | 0.0% | 0.0% | 0.0% | 98.32% | 4 |
 
@@ -127,7 +135,9 @@ X control checks examine the base ID. Each string from 000 to 999 fits in one po
 | SuperBPE C · 65% Romanian · standard | 128 | 1,000 | 23,451 | 0 | 0 |
 | BPE 96k · 65% Romanian · digits + hyphens | 128 | 1,000 | 12,996 | — | 0 |
 | SuperBPE A · 65% Romanian · digits + hyphens | 128 | 1,000 | 12,468 | 0 | 0 |
-| **SuperBPE B · 65% Romanian · digits + hyphens** | 128 | 1,000 | 11,496 | 0 | 0 |
+| SuperBPE B · 65% Romanian · digits + hyphens | 128 | 1,000 | 11,496 | 0 | 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 128 | 1,000 | 11,496 | 0 | 0 |
+| **SuperBPE B Unicode · 65% Romanian · digits + hyphens** | 128 | 1,000 | 11,496 | 0 | 0 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 128 | 1,000 | 11,496 | 0 | 0 |
 | BPE 96k · 65% Romanian · digits | 128 | 1,000 | 12,996 | — | 0 |
 | BPE 96k · 65% Romanian · hyphens | 128 | 1,000 | 24,951 | — | 0 |

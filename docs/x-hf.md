@@ -4,11 +4,11 @@ Use this adapter with the [SuperBPE+ X decoder](../experiments/plus/xmodel.py) a
 
 ## Load from the Hub
 
-The [Transformers quick start](../README.md#load-x-from-hugging-face) downloads **X learned, 117.5M, seed 42** with its tokenizer, vocabulary and model code. The only installation is the standard Python dependencies in that example. The revision is important. Leaving it out selects the flat SuperBPE B tokenizer on `main`.
+The [Transformers quick start](../README.md#load-x-from-hugging-face) downloads **X learned, 117.9M, seed 42** with its tokenizer, vocabulary and model code. The only installation is the standard Python dependencies in that example. The revision is important. Leaving it out selects the flat SuperBPE B Unicode tokenizer on `main`.
 
-The Auto classes use `trust_remote_code=True` to execute [the pinned implementation](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/d3fbb2fe15183b05231f3afc59a583d1e2752498). Review it before running. For environments that disallow Hub code, use [local registration](#export-and-load-locally).
+The Auto classes use `trust_remote_code=True` to execute [the experimental implementation](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus). Review it before running. For environments that disallow Hub code, use [local registration](#export-and-load-locally).
 
-**Choose another checkpoint.** The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/checkpoints.json) lists all 24 native two-file checkpoints. Use the [selective download example](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/README.md#run-any-of-the-24-checkpoints-without-a-git-checkout) to fetch the shared Python code, vocabulary and one checkpoint with `snapshot_download`. Importing the downloaded `load_native` function runs that code and returns the same Transformers interface. Only the branch root is packaged for direct `from_pretrained` loading.
+**Choose another checkpoint.** The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/checkpoints.json) lists all 24 Unicode two-file checkpoints under `checkpoints/unicode/`. For the [older 96k files](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/bee8fbe9ea669d5565f4d86867dffacbac5e0d9c), load the bundle from that revision as well. Use the [selective download example](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/experimental%2Fsuperbpe-plus/README.md#run-any-of-the-24-checkpoints-without-a-git-checkout) to fetch the shared Python code, vocabulary and one checkpoint with `snapshot_download`. Importing the downloaded `load_native` function runs that code and returns the same Transformers interface. Only the branch root is packaged for direct `from_pretrained` loading.
 
 **Save for offline use.** After either download, keep the model and tokenizer together. Each one saves part of the implementation. To load this copy in a fresh process, run the second block with the same standard dependencies.
 
@@ -67,11 +67,15 @@ python -m experiments.plus.xhf.portable out/xhf/parallel-42 out/xhf/portable-par
 
 The exporter bundles the frozen B vocabulary, both tokenization stages, the X decoder and Auto class mappings. It checks the specification and mask shapes, then copies the existing Transformers weights byte for byte. It runs locally and uploads nothing. Use the [offline loading example](#load-from-the-hub) with the new path and include the project license and notice when distributing the bundle.
 
+## Package the complete Unicode branch
+
+After the [mixed training runs](x-training.md), install `resvg-py` and run `python -m tools.prepare_x_hub out/x-unicode out/x-release` in this checkout. It checks the hashes of all 24 native X checkpoints, exports the root model, and builds the catalog and figures. Choose an unused destination. No credentials or uploads are involved.
+
 ## Packed IDs and training
 
 Each integer transports one `(base, ending, shape, mark)` position. For base vocabulary size `V`, ending count `E` and shape count `S`, its value is `base + V * (ending + E * (shape + S * mark))`. Use `tok.unpack(i)` and `tok.pack(position)` for validated conversion. Packed values depend on the exact spec. Base IDs 0–127 are controls with zero modifiers. Plain text preserves original UTF-8 bytes and treats control spellings literally. Slicing through a partial UTF-8 character can produce replacement characters when decoding that slice.
 
-**Packed IDs can exceed 95,999.** The 96,000 rows reported by `len(tok)`, `get_vocab()` and `config.vocab_size` describe the base table. Only the X wrapper unpacks IDs before embedding. Avoid vocabulary resizing, generic flat-ID sampling, label smoothing and losses computed directly against the returned logits. The logits cover the base head only.
+**Packed IDs can exceed 96,511.** The 96,512 rows reported by `len(tok)`, `get_vocab()` and `config.vocab_size` describe the base table. Only the X wrapper unpacks IDs before embedding. Avoid vocabulary resizing, generic flat-ID sampling, label smoothing and losses computed directly against the returned logits. The logits cover the base head only.
 
 Plain text gets no automatic BOS or EOS. Prepend BOS explicitly to train from the first content position or match native `XModel.generate` prompts. Both training and generation accept padded batches. Each training row, including BOS, must fit in `config.max_position_embeddings`.
 

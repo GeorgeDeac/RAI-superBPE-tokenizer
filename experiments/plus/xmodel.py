@@ -10,7 +10,8 @@ from safetensors.torch import load_model, save_model
 
 from benchmarks import common as c
 from benchmarks.model import ModelConfig, RAILanguageModel
-from .compositional import CompositionalLM
+from rai_superbpe import load
+from .compositional import CompositionalLM, resolve_base
 from .xcodec import XTokenizer
 
 
@@ -21,6 +22,7 @@ class XModel(CompositionalLM):
         # Match the B control's RNG sequence for the shared decoder, and the
         # original X model's RNG sequence for serial heads of the same size.
         RAILanguageModel.__init__(self, cfg)
+        self.base_name = resolve_base(tok.base_name, cfg.vocab_size)
         self.register_buffer("allowed", torch.tensor(tok.allowed), persistent=False)
         self.register_buffer("complete", torch.tensor(tok.complete), persistent=False)
         self.parallel = parallel
@@ -64,7 +66,8 @@ def save_checkpoint(directory, net, *, compact=False):
     """Persist the tokenizer policy and tied weights. Compact mode stores FP16."""
     dest = Path(directory)
     dest.mkdir(parents=True, exist_ok=True)
-    spec = dict(model=asdict(net.cfg), tokenizer=getattr(net, "spec", None),
+    base_name = resolve_base(getattr(net, "base_name", None), net.cfg.vocab_size)
+    spec = dict(model=asdict(net.cfg), base_name=base_name, tokenizer=getattr(net, "spec", None),
                 parallel=getattr(net, "parallel", False), dtype="float16" if compact else "float32")
     tmp = dest / "model.tmp"
     if compact:
@@ -77,15 +80,16 @@ def save_checkpoint(directory, net, *, compact=False):
 
 
 def load_checkpoint(directory, device="cpu"):
-    from rai_superbpe import DEFAULT, load
     directory = Path(directory)
     spec = c.read(directory/"config.json")
     cfg = ModelConfig(**spec["model"])
+    base_name = resolve_base(spec.get("base_name"), cfg.vocab_size)
     if spec["tokenizer"] is None:
-        tok = load(DEFAULT, backend="portable")
+        tok = load(base_name, backend="portable")
+        resolve_base(base_name, tok.get_vocab_size())
         net = RAILanguageModel(cfg)
     else:
-        tok = XTokenizer(spec["tokenizer"])
+        tok = XTokenizer(spec["tokenizer"], base_name=base_name)
         net = XModel(cfg, tok, spec["parallel"])
     load_model(net, str(directory/"model.safetensors"))
     return net.to(device).eval(), tok

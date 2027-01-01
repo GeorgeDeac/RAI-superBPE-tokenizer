@@ -15,12 +15,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e ".[test,native]"
+      - run: python -m pip install -e ".[test,native,analysis]"
       - if: matrix.python == '3.12'
         run: python -m rai_superbpe._native.build
       - run: python -m pytest -q
-      - run: python -m benchmarks.public --check --models quota-both-A quota-both-B ro70-baseline
+      - run: python -m benchmarks.public --check --models quota-both-A quota-both-B quota-both-B-reuse quota-both-B-unicode ro70-baseline
       - run: python -m benchmarks.report --check
+      - run: python -m experiments.plus.xreport --check
+      - run: python -m benchmarks.efficiency_stats --check
+      - run: python -m benchmarks.coverage_report --check
 
   transformers:
     runs-on: ubuntu-latest
@@ -37,5 +40,42 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e ".[test,native,integration,onnx,serve]"
       - run: python -m rai_superbpe._native.build
-      - run: python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py tests/test_serving.py
+      - run: python -m pytest -q tests/test_transformers.py tests/test_ecosystem.py tests/test_serving.py tests/test_native_fast.py tests/test_json_compiler.py tests/test_coverage.py tests/test_hub_release.py tests/test_xhf.py tests/test_xtraining.py tests/test_xserve.py tests/test_xstream.py
+      - run: python -m benchmarks.json_compiler --check --exports out/stock
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
+      - run: python -m benchmarks.json_stress --exports out/stock --count 4096
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
       - run: python -m benchmarks.hf_parity --all
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
+      - run: python -m benchmarks.hf_parity --all --engine fast
+      - run: python -m benchmarks.hf_parity --all --fast-export
+        env:
+          RAI_SUPERBPE_AUTO_REGISTER: '0'
+
+  distributions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: |
+          wheel=$(echo dist/*.whl)
+          python -m pip install "${wheel}[hf]" "transformers==5.27.1"
+      - run: python -I -c "from rai_superbpe import RAISuperBPETokenizerFast as F; t=F.from_rai(); assert t.is_fast and t(' de la').input_ids == [80002]"
+      - name: Check the proposed Transformers integration without the RAI package
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          python -I -m rai_superbpe export-hf out/fixture
+          python -I -c "import sys, rai_superbpe; assert 'transformers' not in sys.modules and 'torch' not in sys.modules; from transformers import AutoTokenizer; t=AutoTokenizer.from_pretrained('out/fixture', trust_remote_code=False); assert t.is_fast and t(' de la').word_ids() == [0]"
+          python -m pip uninstall -y rai-superbpe
+          python -I tools/prepare_upstream.py out/upstream
+          git -C out/upstream apply --reverse --check rai-superbpe.patch
+          python -I tools/check_upstream.py out/upstream --checkpoint out/fixture

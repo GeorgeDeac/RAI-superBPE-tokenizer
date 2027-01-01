@@ -6,6 +6,8 @@
 
 Each row keeps the indicated number of non-special vocabulary entries, including the alphabet. The RAI models reserve another 128 controls. We prune the learned vocabulary in order without retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing fits. A separately trained model at that size may behave differently.
 
+The sweep uses prefixes of the 96k SuperBPE B fit. B Reuse and B Unicode apply coverage rules after the learned merges. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-b) measures both coverage variants and runs X on B Unicode.
+
 Means count flat tokens or X structured positions per sentence. At every size X uses the pruned B sequence and only retained stems. Its endings and routing policy stay frozen. The horizontal budget excludes modifier fields and their model parameters. X adaptive and X parallel share counts.
 
 ## Common budget of 80,174 entries

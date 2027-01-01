@@ -1,10 +1,8 @@
 """Training, policy and loss checks for the multilingual X experiments."""
-from collections import Counter
-import json
-
 import pytest
 
 from benchmarks import common as c, proxy
+from rai_superbpe import B96, DEFAULT
 from experiments.plus import xcodec, xdata
 from experiments.plus.compositional import Position, CompositionalTokenizer
 
@@ -13,6 +11,72 @@ from experiments.plus.compositional import Position, CompositionalTokenizer
 def codecs():
     return [xcodec.XTokenizer(), *[xcodec.XTokenizer(c.read(xdata.HERE / f"{n}.json"))
                                  for n in ("learned", "adaptive")]]
+
+
+@pytest.mark.parametrize("base_name, vocab", [(DEFAULT, 96_512), (B96, 96_000)])
+def test_training_base_selection(base_name, vocab):
+    pytest.importorskip("torch")
+    pytest.importorskip("safetensors")
+    from experiments.plus.lm import model_config
+    from experiments.plus.xtrain import NAMES, tokenizer
+
+    kwargs = {} if base_name == DEFAULT else dict(base_name=base_name)
+    for size in ("smoke", "proxy", "large"):
+        assert model_config(size, proxy.SMOKE, **kwargs).vocab_size == vocab
+    for mode in NAMES:
+        tok = tokenizer(mode, xdata.HERE, **kwargs)
+        if mode == "B":
+            assert tok.get_vocab_size() == vocab
+        else:
+            assert tok.base_name == base_name and len(tok.pieces) == vocab
+            assert tok.spec["version"] == 1 and "base_name" not in tok.spec
+            assert tok.decode(tok.encode("Cărților! 東京")) == "Cărților! 東京"
+            covered = tok.encode(" Č")
+            assert (len(covered) == 1 and covered[0].base >= 96_000) == (base_name == DEFAULT)
+
+
+@pytest.mark.parametrize("base_name, vocab", [(B96, 96_000), (DEFAULT, 96_512)])
+def test_plain_b_checkpoint_base_identity(tmp_path, base_name, vocab):
+    pytest.importorskip("torch")
+    pytest.importorskip("safetensors")
+    from benchmarks.model import ModelConfig, RAILanguageModel
+    from experiments.plus.xmodel import load_checkpoint, save_checkpoint
+
+    cfg = ModelConfig(vocab_size=vocab, n_layer=0, n_embd=8)
+    save_checkpoint(tmp_path, RAILanguageModel(cfg))
+    path = tmp_path / "config.json"
+    settings = c.read(path)
+    assert settings.pop("base_name") == base_name
+    c.write(path, settings)  # Only the decoder vocabulary identifies this checkpoint.
+    model, tok = load_checkpoint(tmp_path)
+    assert model.cfg.vocab_size == tok.get_vocab_size() == vocab
+    assert tok.coverage == ("unicode" if base_name == DEFAULT else None)
+    c.write(path, dict(settings, base_name=B96 if base_name == DEFAULT else DEFAULT))
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        load_checkpoint(tmp_path)
+
+
+def test_unsupported_and_conflicting_layouts(codecs):
+    from experiments.plus.compositional import resolve_base
+    for name in (B96 + "-reuse", "quota-baseline-B", "unknown"):
+        with pytest.raises(ValueError, match="Unsupported X base"):
+            xcodec.XTokenizer(base_name=name)
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        resolve_base(vocab_size=96_001)
+    with pytest.raises(ValueError, match="Conflicting"):
+        xcodec.XTokenizer(dict(codecs[1].spec, base_name=B96))
+
+
+@pytest.mark.parametrize("base_name", [DEFAULT, B96])
+def test_backend_uses_requested_base(codecs, base_name):
+    spec = codecs[-1].spec
+    portable = xcodec.XTokenizer(spec, base_name=base_name)
+    automatic = xcodec.XTokenizer(spec, "auto", base_name=base_name)
+    texts = [" Č", "Cărților! Čadca. Ţară", "東京 🚀"]
+    assert automatic.encode_batch(texts) == portable.encode_batch(texts)
+    assert automatic.base_name == base_name and automatic.pieces is automatic.b._pieces
+    assert automatic.sizes == portable.sizes
+    assert automatic.allowed == portable.allowed and automatic.complete == portable.complete
 
 
 def test_exact_training_budget_and_distinct_folds():
@@ -78,7 +142,7 @@ def test_round_trip_and_spans(codecs):
             assert tok.decode(seq) == text and len(seq) <= len(raw)
             start = 0
             for pos,end in tok.spans(raw):
-                assert start < end and 128 <= pos.base < 96000
+                assert start < end and 128 <= pos.base < len(tok.pieces)
                 assert tok.piece(pos) == b"".join(tok.pieces[i] for i in raw[start:end])
                 start = end
             assert start == len(raw)
@@ -96,7 +160,7 @@ def test_training_mask_and_reload(codecs, parallel, tmp_path):
     from experiments.plus.xmodel import XModel, load_checkpoint, save_checkpoint
     from experiments.plus.compositional import _x_batches
     tok = codecs[-1]
-    cfg = ModelConfig(seq_len=64,n_layer=1,n_head=2,n_kv_head=1,n_embd=16,ffn_hidden=32)
+    cfg = ModelConfig(vocab_size=len(tok.pieces),seq_len=64,n_layer=1,n_head=2,n_kv_head=1,n_embd=16,ffn_hidden=32)
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(11)
         net = XModel(cfg,tok,parallel=parallel)
@@ -108,9 +172,16 @@ def test_training_mask_and_reload(codecs, parallel, tmp_path):
     assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in net.parameters())
     save_checkpoint(tmp_path,net,compact=True)
     restored,codec = load_checkpoint(tmp_path)
+    assert restored.base_name == codec.base_name == DEFAULT
     assert restored.parallel == parallel and codec.spec == tok.spec
     assert restored.tok_emb.weight is restored.lm_head.weight
     torch.testing.assert_close(restored(inputs,targets),net.half().float()(inputs,targets))
+    path = tmp_path / "config.json"
+    settings = c.read(path)
+    assert settings["base_name"] == DEFAULT
+    c.write(path, dict(settings, base_name=B96))
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        load_checkpoint(tmp_path)
 
 
 def test_parallel_decisions_condition_only_on_base(codecs):
@@ -118,7 +189,7 @@ def test_parallel_decisions_condition_only_on_base(codecs):
     from benchmarks.model import ModelConfig
     from experiments.plus.xmodel import XModel
     tok = codecs[-1]
-    cfg = ModelConfig(seq_len=64,n_layer=1,n_head=2,n_kv_head=1,n_embd=16,ffn_hidden=32)
+    cfg = ModelConfig(vocab_size=len(tok.pieces),seq_len=64,n_layer=1,n_head=2,n_kv_head=1,n_embd=16,ffn_hidden=32)
     base = torch.tensor([tok.lexicon["orașe"]])
     h = torch.zeros((1,16))
     for parallel in (True,False):

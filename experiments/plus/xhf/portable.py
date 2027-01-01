@@ -11,10 +11,11 @@ from pathlib import Path
 import shutil
 from textwrap import dedent
 
+import torch
 from safetensors import safe_open
 
 from benchmarks import model as decoder
-from rai_superbpe import DEFAULT, _verified_path, runtime
+from rai_superbpe import B96, _verified_path, runtime
 from .. import compositional as comp, xcodec, xmodel, xstream
 from . import model, tokenizer
 
@@ -31,38 +32,17 @@ def _emit(dest, name, *blocks):
     (dest / name).write_text(code, encoding="utf-8", newline="\n")
 
 
-def _configuration(dest):
+def _configuration(dest, base_name):
+    # A portable revision contains exactly one verified vocabulary.
     _emit(dest, "configuration_rai_x.py", """
 from dataclasses import asdict, dataclass
 from transformers import PreTrainedConfig
-""", _definitions(decoder.ModelConfig, model.XConfig),
+""", f"""
+B96 = {B96!r}
+DEFAULT = {base_name!r}
+BASE_VOCABS = {{DEFAULT: {comp.BASE_VOCABS[base_name]}}}
+""", _definitions(comp.resolve_base, decoder.ModelConfig, model.XConfig),
           'XConfig.register_for_auto_class("AutoConfig")')
-
-
-def _codec_definitions():
-    """Inject a revision-local vocabulary without editing the recorded training sources."""
-    source = _definitions(comp.Position, comp.CompositionalTokenizer, xcodec.XTokenizer,
-                          xstream.PositionDelta, xstream._common, xstream.XStream,
-                          tokenizer.pack, tokenizer.unpack, tokenizer._PackedEngine)
-    # Fail on changes to either constructor instead of silently exporting a
-    # dependency on the installed catalog or using a different vocabulary.
-    for original, replacement in (
-        ('''    def __init__(self):
-        self.b = load(DEFAULT, backend="portable")''',
-         '''    def __init__(self, *, base=None, backend="portable"):
-        self.b = base if base is not None else load(DEFAULT, backend=backend)'''),
-        ('''    def __init__(self, spec=None, backend="portable"):
-        super().__init__()
-        if backend != "portable":
-            from rai_superbpe import DEFAULT, load
-            self.b = load(DEFAULT, backend=backend)''',
-         '''    def __init__(self, spec=None, backend="portable", *, base=None):
-        super().__init__(base=base, backend=backend)'''),
-    ):
-        if source.count(original) != 1:
-            raise ValueError("X tokenizer constructor changed. Review the portable export.")
-        source = source.replace(original, replacement)
-    return source
 
 
 def _tokenization(dest, manifest_sha):
@@ -81,11 +61,11 @@ from types import SimpleNamespace
 from typing import NamedTuple
 from tokenizers import AddedToken
 from transformers import BatchEncoding, PreTrainedTokenizer
+from .configuration_rai_x import B96, DEFAULT, resolve_base
 from .runtime import SuperBPE, _sha
 from .stream import _ANCHOR, _can_cut
 from .tokenization_rai import RAISuperBPETokenizer
 """, f"""
-DEFAULT = {DEFAULT!r}
 ENDINGS = {comp.ENDINGS!r}
 SHAPES = {comp.SHAPES!r}
 MARKS = {comp.MARKS!r}
@@ -97,12 +77,23 @@ MANIFEST_SHA256 = {manifest_sha!r}
 def load(name, backend):
     raise ValueError("Supply the SuperBPE B vocabulary from the same Hub revision")
 """,
-          _codec_definitions(),
+          _definitions(comp.Position, comp.CompositionalTokenizer, xcodec.XTokenizer,
+                       xstream.PositionDelta, xstream._common, xstream.XStream,
+                       tokenizer.pack, tokenizer.unpack, tokenizer._saved_base, tokenizer._PackedEngine),
           _definitions(tokenizer.XHFTokenizer).replace("class XHFTokenizer(", "class _XAdapter("),
           _HUB_TOKENIZER)
 
 
 _HUB_TOKENIZER = '''
+class _BundleCodec(XTokenizer):
+    def __init__(self, folder, spec, base_name):
+        self._folder = folder
+        super().__init__(spec, base_name=base_name)
+
+    def _load_base(self, backend):
+        return SuperBPE(self._folder, backend=backend)
+
+
 class XHFTokenizer(_XAdapter):
     """Use only the frozen B files resolved by Transformers at the chosen revision."""
     vocab_files_names = {
@@ -121,10 +112,9 @@ class XHFTokenizer(_XAdapter):
     def _codec(self, spec):
         if _sha(self._folder / "manifest.json") != MANIFEST_SHA256:
             raise ValueError("This X checkpoint requires its original SuperBPE B vocabulary")
-        base = SuperBPE(self._folder, backend="portable")
         self._digests = {name: _sha(self._folder / name)
                          for name in ("stage1.json", "rules.tsv", "manifest.json")}
-        return XTokenizer(spec, base=base)
+        return _BundleCodec(self._folder, spec, self.base_name)
 
     def save_vocabulary(self, save_directory, filename_prefix=None):
         return (super().save_vocabulary(save_directory, filename_prefix)
@@ -153,7 +143,7 @@ from safetensors.torch import load_model
 from transformers import GenerationMixin, PreTrainedModel
 from transformers.generation.utils import GenerateDecoderOnlyOutput
 from transformers.modeling_outputs import CausalLMOutputWithPast
-from .configuration_rai_x import ModelConfig, XConfig
+from .configuration_rai_x import ModelConfig, XConfig, resolve_base
 from .tokenization_rai_x import MODIFIERS, Position, XHFTokenizer, pack, unpack
 """,
           _definitions(decoder.RMSNorm, decoder.build_rope, decoder.apply_rope,
@@ -168,7 +158,7 @@ def _layout(config):
     """Allocate the shapes only. The trained checkpoint supplies both boolean masks."""
     n = config.vocab_size
     sizes = (len(config.tokenizer_spec["endings"]), len(MODIFIERS[1]), len(MODIFIERS[2]))
-    return SimpleNamespace(spec=config.tokenizer_spec, sizes=sizes, pieces=range(n),
+    return SimpleNamespace(spec=config.tokenizer_spec, sizes=sizes, pieces=range(n), base_name=config.base_name,
                            allowed=[(False, False, False)] * n, complete=[False] * n)
 '''
 
@@ -180,11 +170,14 @@ def load_native(directory, *, bundle=None):
     directory = Path(directory)
     settings = json.loads((directory / "config.json").read_bytes())
     cfg = ModelConfig(**settings["model"])
+    base_name = resolve_base(settings.get("base_name"), cfg.vocab_size)
+    if settings["tokenizer"] is None:
+        raise ValueError("Expected a structured X checkpoint")
     tok = XHFTokenizer(spec=settings["tokenizer"], manifest_file=root / "manifest.json",
-                       model_max_length=cfg.seq_len)
+                       base_name=base_name, model_max_length=cfg.seq_len)
     net = XModel(cfg, tok.engine.codec, settings["parallel"])
     load_model(net, str(directory / "model.safetensors"))
-    config = XConfig(model=asdict(cfg), tokenizer_spec=tok.spec, parallel=net.parallel)
+    config = XConfig(model=asdict(cfg), base_name=base_name, tokenizer_spec=tok.spec, parallel=net.parallel)
     return XForCausalLM(config, native=net).eval(), tok
 
 
@@ -199,23 +192,32 @@ def export_portable(source, destination):
     source, dest = Path(source), Path(destination)
     cfg = json.loads((source / "config.json").read_bytes())
     spec = json.loads((source / "x_spec.json").read_bytes())
-    if cfg["model_type"] != model.XConfig.model_type or cfg["tokenizer_spec"] != spec:
-        raise ValueError("Expected an X Transformers export with its matching X specification")
-    with safe_open(source / "model.safetensors", framework="numpy") as weights:
-        for key, shape in (("model.allowed", [96000, 3]), ("model.complete", [96000])):
-            tensor = weights.get_slice(key)
-            if tensor.get_shape() != shape or tensor.get_dtype() != "BOOL":
+    tok = json.loads((source / "tokenizer_config.json").read_bytes())
+    base_name = tokenizer._saved_base(cfg, spec)
+    vocab = comp.BASE_VOCABS[base_name]
+    if tok.get("base_name", base_name) != base_name or tok.get("base_vocab_size", vocab) != vocab:
+        raise ValueError("Conflicting X model and tokenizer bases")
+    cfg["base_name"] = tok["base_name"] = base_name
+    tok["base_vocab_size"] = vocab
+    codec = xcodec.XTokenizer(spec, base_name=base_name)
+    with safe_open(source / "model.safetensors", framework="pt", device="cpu") as weights:
+        embedding = weights.get_slice("model.tok_emb.weight")
+        if embedding.get_shape() != [vocab, cfg["model"]["n_embd"]]:
+            raise ValueError("Incorrect X base embedding shape")
+        for key, expected in (("model.allowed", codec.allowed), ("model.complete", codec.complete)):
+            tensor = weights.get_tensor(key)
+            if tensor.dtype != torch.bool or not torch.equal(tensor, torch.tensor(expected)):
                 raise ValueError(f"Incorrect vocabulary mask {key}")
-    base = _verified_path(DEFAULT)
+    base = _verified_path(base_name)
     dest.mkdir(parents=True, exist_ok=False)
-    for name in ("stage1.json", "rules.tsv", "manifest.json"):
-        shutil.copyfile(base / name, dest / name)
+    shutil.copyfile(base / "manifest.json", dest / "manifest.json")
+    for name in ("stage1.json", "rules.tsv"):
+        shutil.copyfile(runtime._data_folder(base) / name, dest / name)
     for name in ("generation_config.json", "model.safetensors", "x_spec.json", "chat_template.jinja"):
         shutil.copyfile(source / name, dest / name)
-    _configuration(dest)
+    _configuration(dest, base_name)
     _tokenization(dest, runtime._sha(base / "manifest.json"))
     _modeling(dest)
-    tok = json.loads((source / "tokenizer_config.json").read_bytes())
     tok["auto_map"] = {"AutoTokenizer": ["tokenization_rai_x.XHFTokenizer", None]}
     cfg["auto_map"] = {
         **tok["auto_map"], "AutoConfig": "configuration_rai_x.XConfig",

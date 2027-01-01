@@ -4,7 +4,9 @@
 
 The question is how much input space the same translated content takes. A community comparison of 12 tokenizers motivated this experiment. We retain its three controls, add SuperBPE, its single-stage parents and [SuperBPE+ X](plus-x.md), and test the savings in a second domain. The [training samples](training-data.md) and existing tokenizer files are unchanged.
 
-One position holds a flat token or an X tuple of base ID, ending, shape and mark. X uses a separate model. X adaptive and X parallel have the same encoder and different prediction heads, giving **69 configurations and 68 encoders**. Position savings measure sequence length. They do not establish lower prices, fewer bytes or faster decoding.
+The full comparison includes **67 flat tokenizers and four X configurations**. The default, SuperBPE B Unicode, adds 512 IDs to the 96,000-entry SuperBPE B fit. B Reuse keeps the 96,000 IDs. We report all three alongside X.
+
+One position holds a flat token or an X tuple of base ID, ending, shape and mark. X uses a separate model. The full-size X runs use B Unicode. X adaptive and X parallel share an encoder and use different prediction heads. Position savings measure sequence length. They do not establish lower prices, fewer bytes or faster decoding.
 
 ## Check the archived run offline
 
@@ -20,7 +22,7 @@ The first command after installation reads three original archives and three X a
 
 ### Export the chart for sharing
 
-The [2080 × 2596 PNG](../reports/parallel/romanian-english.png) is a 2× raster export of [the main SVG](../reports/figures/parallel.svg) for chat clients. After regenerating the SVG, this optional step refreshes the PNG. The rasterizer uses available system fonts, so the pixels can vary between computers. The offline checks use the SVG.
+The [shareable PNG](../reports/parallel/romanian-english.png) is a 2× raster export of [the main SVG](../reports/figures/parallel.svg) for chat clients. After regenerating the SVG, this optional step refreshes the PNG. The rasterizer uses available system fonts, so the pixels can vary between computers. The offline checks use the SVG.
 
 ```sh
 python -m pip install resvg-py==0.6.0
@@ -34,11 +36,11 @@ Check [terms and identities](../THIRD_PARTY.md#parallel-corpora-and-additional-r
 For a small replay, compare the default, its own BPE parent and RAI BPE 128k. The first command downloads both corpus archives. The second runs the whitespace control on bundled Romanian documents.
 
 ```sh
-python -m benchmarks.parallel --download --models quota-both-B quota-both bpe-128k-ro70 --check
-python -m benchmarks.parallel --spacing --models quota-both-B quota-both bpe-128k-ro70 --check
+python -m benchmarks.parallel --download --models quota-both-B-unicode quota-both bpe-128k-ro70 --check
+python -m benchmarks.parallel --spacing --models quota-both-B-unicode quota-both bpe-128k-ro70 --check
 ```
 
-For X alone, run the three commands below from the checkout. The default portable encoder uses the [fixed endings](../experiments/plus/compositional.py), [learned endings](../reports/x2/learned.json) and [adaptive policy](../reports/x2/adaptive.json). No external tokenizer or model weights are needed. To mix flat and structured rows, pass IDs such as `--models quota-both-B x-fixed x-learned x-adaptive x-parallel` for the translation or spacing measurement.
+For X alone, run the three commands below from the checkout. The default portable encoder uses the [fixed endings](../experiments/plus/compositional.py), [learned endings](../reports/x2/learned.json) and [adaptive policy](../reports/x2/adaptive.json). No external tokenizer or model weights are needed. To mix flat and structured rows, pass `--models quota-both-B quota-both-B-reuse quota-both-B-unicode x-fixed x-learned x-adaptive x-parallel` for translations or spacing. The matched sweep selects the 96k base automatically.
 
 ```sh
 python -m benchmarks.parallel --download --x-only --check
@@ -46,7 +48,7 @@ python -m benchmarks.parallel --x-only --sweep --check
 python -m benchmarks.parallel --x-only --spacing --check
 ```
 
-For the complete replay, the first measurement loads the corpora and all 69 configurations. The other two commands reuse the files. Each command compares every selected length with the checked-in measurements and writes separate flat and X archives under `out/parallel/`. Subset runs replace the corresponding scratch file. Run the full commands again to recreate the full scratch set.
+For the complete replay, the first measurement loads the corpora and all configurations. The other two commands reuse the files. Each command compares every selected length with the checked-in measurements and writes separate flat and X archives under `out/parallel/`. Subset runs replace the corresponding scratch file. Run the full commands again to recreate the full scratch set.
 
 ```sh
 python -m pip install -e ".[parallel]"
@@ -55,8 +57,8 @@ python -m benchmarks.parallel --external-dir external --extended --sweep --check
 python -m benchmarks.parallel --external-dir external --extended --spacing --check
 ```
 
-- **Default roster.** The 25 packaged, 19 historical and four X configurations run with the two archives alone. `--models` selects specific [stable IDs](model-index.md). The sweep has its own fixed roster.
-- **Earlier references.** `--external-dir external` enables 11 files at `external/<id>/tokenizer.json` and a second normalization policy for Neurograf. This takes the roster to 60. With `--download`, missing JSONs are requested from the external lock.
+- **Default roster.** The 27 packaged, 19 historical and four X configurations run with the two archives alone. `--models` selects specific [stable IDs](model-index.md). The sweep has its own fixed roster.
+- **Earlier references.** `--external-dir external` enables 11 files at `external/<id>/tokenizer.json` and a second normalization policy for Neurograf. With `--download`, missing JSONs are requested from the external lock.
 - **Nine extra references.** `--extended` adds the [additional references](model-index.md#additional-paired-references). The six standard Tokenizers files use `<id>.json`. The remaining files are `mistral5.json`, `o200k.tiktoken`, `kimi.tiktoken` and `kimi-pattern.txt`. Store these and `flores.tgz` and `wmt.tgz` in `out/parallel-inputs/` or set `--inputs DIR`.
 - **Adapters.** Mistral uses the pinned Tekken byte ranks and split expression. Kimi uses the pinned ranks and extracts literal regex strings from the locked source by parsing its syntax tree. The loader never imports downloaded Python. OpenAI uses the o200k_base ranks and the pattern from the installed tiktoken release. We used Tokenizers 0.23.3, tiktoken 0.14.0 and NumPy 2.6.0. All runs count ordinary content without a chat template, BOS or EOS.
 
@@ -69,11 +71,11 @@ python -m benchmarks.parallel --external-dir external --extended --spacing --che
 
 FLORES uses Python `str.strip()` on each side for the primary comparison. It removes 94 Romanian edge characters and zero English ones. The raw control retains all of them. WMT uses the exact contents of the segment tags and counts each pair once, without adding the reverse direction. Both tests retain every sentence, including repeated text at distinct positions. Different domains check whether the result carries to news. Training overlap with web-derived corpora remains possible.
 
-Each tokenizer receives the same strings before its own normalization. We record changes after decoding and failures after applying NFC and Romanian cedilla substitution to both input and decoded text. SuperBPE B changes one string per side on FLORES and zero on WMT, with zero normalized failures. Lab Unigram 32,768 · 5% stripped copies fails on one sentence per side in each main test. The raw control also exposes failures for Salamandra. The [full table](../reports/parallel/README.md) flags these counts. No scores are filtered by the outcome of decoding.
+Each tokenizer receives the same strings before its own normalization. We record changes after decoding and failures after applying NFC and Romanian cedilla substitution to both input and decoded text. SuperBPE B Unicode changes one string per side on FLORES and zero on WMT, with zero normalized failures. Lab Unigram 32,768 · 5% stripped copies fails on one sentence per side in each main test. The raw control also exposes failures for Salamandra. The [full table](../reports/parallel/README.md) flags these counts. No scores are filtered by the outcome of decoding.
 
-X preserves the exact input on each side, including original FLORES edge whitespace in the raw control. All four X configurations have zero changed strings and zero normalized failures. The [X audit](../reports/x2/coverage.json) independently verifies those totals. Its own savings use literal B, which takes 47,986 RO and 46,010 EN positions on trimmed FLORES. The comparison here uses B’s normal policy, giving 47,984 RO and 46,006 EN. On WMT the two B policies agree.
+X preserves the exact input on each side, including original FLORES edge whitespace in the raw control. All four X configurations have zero changed strings and zero normalized failures. The [X audit](../reports/structured/coverage.json) independently verifies those totals. Its savings use literal B Unicode, which takes 47,978 RO and 46,002 EN positions on trimmed FLORES. The comparison here uses the default B Unicode normalization, giving 47,976 RO and 45,998 EN. On WMT the two policies agree.
 
-**Spacing is a separate experiment.** On the [Romanian documents](evaluation.md), replace every run of two or more spaces, tabs or nonbreaking spaces with a single ordinary space. Newlines and isolated whitespace stay intact. For the original 56 configurations, the implementation reuses the saved per-document input counts, retokenizes the changed texts and verifies both aggregate totals. For the nine additional references and four X configurations, it measures the originals as well. For X it checks exact decoding on both views. This isolates layout sensitivity without changing either translation corpus.
+**Spacing is a separate experiment.** On the [Romanian documents](evaluation.md), replace every run of two or more spaces, tabs or nonbreaking spaces with a single ordinary space. Newlines and isolated whitespace stay intact. For flat tokenizers in the public benchmark, the implementation reuses the saved per-document input counts, retokenizes the changed texts and verifies both aggregate totals. For the nine additional references and four X configurations, it measures the originals as well. For X it checks exact decoding on both views. This isolates layout sensitivity without changing either translation corpus.
 
 ## Reading the estimates
 
@@ -82,6 +84,8 @@ Let `R` and `E` be total content positions over the Romanian and English sides, 
 | Quantity | Formula | Interpretation |
 |---|---|---|
 | Positions per sentence | `R / N` or `E / N` | Average input positions, counting each sentence equally |
+| Compression | `characters / positions` | Unicode code points per position, separately for each language |
+| Fertility | `positions / words` | Positions per whitespace-delimited word on the same side |
 | Language gap | `100 × (R / E − 1)` | A positive result means Romanian takes more positions for the same content |
 | Character-adjusted gap | `100 × ((R / RO characters) / (E / EN characters) − 1)` | Separates part of the length difference from segmentation. Characters are Unicode code points in the scored input. |
 | Positions saved | `100 × (1 − C / F)` | Also the input-only cost reduction when both sides bill flat tokens at the same positive rate |
@@ -89,11 +93,13 @@ Let `R` and `E` be total content positions over the Romanian and English sides, 
 | USD per million sentences | `price per million tokens × C / N` | Content only, flat tokens only. X is unpriced. |
 | Sentences per window | `(window − reserved positions) × N / C` | Mean-length estimate, ignoring packing boundaries |
 
-These are ratios of pooled totals. For example, on FLORES, Llama 3 8B uses 86.66% more tokens per Romanian sentence and 65.75% more tokens per Romanian character. For SuperBPE B the corresponding figures are +4.30% and −7.39%. A gap near zero alone says little about either total.
+These are ratios of pooled totals. The [character and word counts](../reports/efficiency/denominators.json) use the input strings for each side before tokenizer normalization. On FLORES, Llama 3 8B uses 86.66% more tokens per Romanian sentence and 65.75% more tokens per Romanian character. For SuperBPE B Unicode the corresponding figures are +4.30% and −7.39%. A gap near zero alone says little about either total.
 
 The [statistics code](../benchmarks/parallel_stats.py) draws 10,000 bootstrap samples per corpus with NumPy seed 42. Each draw samples as many articles with replacement as the corpus contains. All sentences in an article stay together. The same article weights apply to both languages, every tokenizer and every matched size on that corpus. Each replicate divides by its own sentence count and recomputes the ratios. The spacing test resamples whole documents. Brackets show the 2.5th and 97.5th percentiles. These pointwise intervals measure uncertainty from the sample of texts. They exclude training variation and carry no correction for selecting the best row among many.
 
 ## Matching vocabulary sizes
+
+This experiment uses the learned 96k SuperBPE B merge sequence (`quota-both-B`). B Reuse and B Unicode apply coverage rules after those merges, so we measure them separately at full size. For the sweep, `load_x(name, base_name=B96)` builds X on the same 96k sequence. The WMT counts agree sentence by sentence for the two B bases and for each X variant at the largest budget.
 
 The [sweep](../benchmarks/pruning.py) uses 25 evenly spaced integer budgets from 32,000 to 80,174 plus 63,872, 79,872, 87,872, 90,000, 92,000, 94,000 and 95,872. Eleven flat curves and four X curves cover all 32 budgets. Neurograf ends at 80,174 after 27 budgets. The [published grid](../reports/parallel/vocabulary.md) contains 379 flat and 128 X configuration–budget pairs. X adaptive and X parallel tie throughout.
 
@@ -109,7 +115,9 @@ The two 65% and 70% Romanian families use digits + hyphens. Their savings use th
 
 [Sentence counts](../reports/parallel/counts.json.gz) store ordered lengths, article groups, strata, corpus hashes and round-trip diagnostics. [Spacing counts](../reports/parallel/spacing.json.gz) store before and after lengths. [Sweep counts](../reports/parallel/sweep.json.gz) store the same ordered WMT pairs at every size. The hashes for the text sides cover UTF-8 compact JSON arrays, preserving sentence boundaries. Each estimate in [summary.json](../reports/parallel/summary.json) with three values is ordered `[point, lower, upper]`. Raw news, translations, external vocabularies and model weights are excluded.
 
-The original 65 controls are unchanged. The [X sentence](../reports/parallel/x-counts.json.gz), [X spacing](../reports/parallel/x-spacing.json.gz) and [X sweep](../reports/parallel/x-sweep.json.gz) archives follow the same schemas. The summary’s `structured` list identifies X keys. For those rows `tokens` counts positions, `usd_per_million_sentences` is null and `vs_default` compares X with B at the same base budget. The `vs_parent` field uses the single-stage BPE parent.
+The [X sentence](../reports/parallel/x-counts.json.gz), [X spacing](../reports/parallel/x-spacing.json.gz) and [X sweep](../reports/parallel/x-sweep.json.gz) archives follow the same schemas as the flat controls. The summary’s `structured` list identifies X keys. For those rows `tokens` counts positions and `usd_per_million_sentences` is null. The [flat-token paired tests](../reports/efficiency/comparisons.md#romanian-documents) continue to use only the 67 flat controls.
+
+In the full-size results, `default` identifies B Unicode. The `vs_default` field compares X with B Unicode and `default_vs_row` compares B Unicode with each row. In the sweep, `sweep_base` identifies the 96k B fit and `vs_b96` compares X with its matching prefix. The `vs_parent` field uses the single-stage BPE parent.
 
 The community graphic used short family names. All 12 FLORES language gaps agree at its displayed precision under the [documented mappings](../THIRD_PARTY.md#parallel-corpora-and-additional-references). This is an independent replay. The source revisions, exact pruning grid and resampling code behind the graphic were unavailable.
 

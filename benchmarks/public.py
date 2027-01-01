@@ -8,7 +8,7 @@ import re
 import numpy as np
 from tokenizers import __version__, normalizers
 
-from rai_superbpe import display_name, EXTERNAL, SuperBPE, available, load, load_path, normalize, raw_batch
+from rai_superbpe import DEFAULT, display_name, EXTERNAL, SuperBPE, available, load, load_path, normalize, raw_batch
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = ROOT / "data/controls"
@@ -114,7 +114,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--external-dir", type=Path, help="Local verified <name>/tokenizer.json directories")
     parser.add_argument("--models", nargs="+", metavar="ID", help="Tokenizer IDs from docs/model-index.md")
-    parser.add_argument("--path", type=Path, help="Score this new fit alongside the released BPE and default SuperBPE B")
+    parser.add_argument("--path", type=Path, help="Score this new fit alongside the released BPE and default SuperBPE B Unicode")
     parser.add_argument("--output", type=Path, default=ROOT / "out/public.json")
     parser.add_argument("--check", action="store_true", help="Compare every selected model to the saved run")
     args = parser.parse_args()
@@ -122,7 +122,7 @@ def main():
         parser.error("--check applies to published models only")
     datasets, metadata = corpus()
     if args.path and not args.models:
-        args.models = ["ro70-baseline", "quota-both-B"]
+        args.models = ["ro70-baseline", DEFAULT]
     names = args.models or [*available(), *EXTRA, *([*EXTERNAL, PATCH] if args.external_dir else [])]
     snapshot = dict(tokenizers=__version__, corpus=metadata, models={})
     measured = {}

@@ -63,7 +63,19 @@ class Audit:
         self.ranks = {pair: rank for rank, pair in enumerate(tok.rules, tok.cutoff)}
         self.hist = Counter()
         self.replays = self.documents = self.stage1_tokens = 0
-        for i in set(chain.from_iterable(tok.rules)):
+        # The learned 16k phrase rules exclude partial bytes. Optional coverage
+        # rules are a separate final set and must only complete UTF-8 fragments.
+        coverage = tok.manifest.get("coverage", {})
+        self.repairs = {}
+        learned = tok.rules
+        if tok.coverage == "unicode":
+            learned = tok.rules[:-len(coverage["pairs"])]
+            for a, b in coverage["pairs"]:
+                if any("\ufffd" not in tok.decode([i]) for i in (a, b)) or "\ufffd" in tok.decode([a, b]):
+                    raise ValueError("Invalid Unicode merge")
+        elif tok.coverage == "reuse":
+            self.repairs = {(a, b): [x, y] for a, b, x, y in coverage["pairs"]}
+        for i in set(chain.from_iterable(learned)):
             if i < tok.cutoff and not allowed(i, tok.base.decode([i], False)):
                 raise ValueError(f"Forbidden stage-one symbol {i} in stage-two rules")
 
@@ -75,7 +87,13 @@ class Audit:
             if self.tok.expand(b) != a or expected != a:
                 raise ValueError(f"Stage-one expansion mismatch on {domain} document {offset + j}")
             if offset + j < 32:
-                if replay(a, self.ranks) != b:
+                oracle = replay(a, self.ranks)
+                if self.repairs:
+                    for j in range(len(oracle) - 1):
+                        pair = tuple(oracle[j:j + 2])
+                        if pair in self.repairs:
+                            oracle[j:j + 2] = self.repairs[pair]
+                if oracle != b:
                     raise ValueError(f"Rank replay failed on {domain} document {offset + j}")
                 self.replays += 1
             self.hist.update(b)

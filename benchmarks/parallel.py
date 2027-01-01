@@ -18,8 +18,9 @@ from .xvariants import X_KEYS, load_x
 DEST = ROOT / "reports" / "parallel"
 PARENT = "quota-both"
 RAI128 = "bpe-128k-ro70"
-LOCAL = (*available(), *EXTRA, *X_KEYS)
-ALL = (*LOCAL, *EXTERNAL, PATCH, *REFS)
+LOCAL = (*available(), *EXTRA)
+FLAT = (*LOCAL, *EXTERNAL, PATCH, *REFS)
+ALL = (*FLAT, *X_KEYS)
 
 
 def save(path, data):
@@ -172,7 +173,7 @@ def main(argv=None):
     elif args.sweep:
         names = ["neurograf-80k"] if args.external_dir else []
     else:
-        names = args.models or [*LOCAL, *([*EXTERNAL, PATCH] if args.external_dir else []),
+        names = args.models or [*LOCAL, *X_KEYS, *([*EXTERNAL, PATCH] if args.external_dir else []),
                                 *(REFS if args.extended else [])]
     original = {"neurograf-80k" if n == PATCH else n for n in names} & EXTERNAL.keys()
     if original and not args.external_dir:

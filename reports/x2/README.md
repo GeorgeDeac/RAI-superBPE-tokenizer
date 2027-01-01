@@ -1,10 +1,12 @@
-# SuperBPE+ X on mixed training data
+# SuperBPE+ X on mixed training data · 96k archive
+
+This page records the [96k B implementation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/86030cf07c0e16095d03dc280bfd6aa0ac1a62c8). See [the B Unicode rerun](../structured/mixed/README.md) for the current checkpoints.
 
 [Main guide](../../README.md) · [How to reproduce](../../docs/x-training.md) · [Detailed text evaluation](../../docs/x-eval.md) · [First B and X study](../../docs/plus-x.md)
 
 **SuperBPE+ X learned used 9.02% fewer positions than SuperBPE B** on 3,126 Romanian documents. It shortened 3,068, tied on 58 and lengthened 0. It also shortened English by 7.62%, code by 5.98% and maths by 6.20% on the separate evaluation sets.
 
-| Model | RO positions | Saved vs B | FLORES RO | FLORES EN | 27.7M BPB ↓ | 117.5M BPB ↓ |
+| Model | RO positions | Saved vs B | FLORES RO | FLORES EN | Small BPB ↓ | Large BPB ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **SuperBPE+ X learned** | 2,039,676 | 9.02% | 43,215 | 42,018 | 2.8021 | 2.8126 |
 | SuperBPE+ X | 2,058,032 | 8.20% | 43,590 | 42,564 | 2.8202 | 2.8308 |
@@ -105,7 +107,7 @@ The [portable CPU benchmark](coverage.json) takes the median of three passes ove
 
 ## Decoding and small task probes
 
-| Model | 27.7M first (ms) | Step (ms) | Bytes | 117.5M first (ms) | Step (ms) | Bytes |
+| Model | Small first (ms) | Step (ms) | Bytes | Large first (ms) | Step (ms) | Bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SuperBPE B | 10.77 | 10.27 | 32 | 29.66 | 23.09 | 38 |
 | SuperBPE+ X | 11.21 | 10.35 | 82 | 23.13 | 27.83 | 94 |

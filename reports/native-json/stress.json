@@ -1,0 +1,1814 @@
+{
+  "count": 200000,
+  "seed": 742909,
+  "models": {
+    "quota-baseline-A": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 2134,
+          "after": 2134,
+          "offset_errors": 2134,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 2134,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 148,
+          "after": 148,
+          "offset_errors": 148,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 148,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 26,
+          "after": 26,
+          "offset_errors": 26,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 26,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 307,
+          "after": 307,
+          "offset_errors": 307,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 307,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "#\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tprintingasync",
+          "trained": [
+            130,
+            16013,
+            16013,
+            16013,
+            16013,
+            16013,
+            16013,
+            81728,
+            1716,
+            2091,
+            36829
+          ],
+          "compiled": [
+            130,
+            16013,
+            16013,
+            16013,
+            16013,
+            16013,
+            16013,
+            38590,
+            325,
+            1716,
+            2091,
+            36829
+          ]
+        },
+        "controls": {
+          "input": "de la  <|reserved_93|>   fața",
+          "trained": [
+            459,
+            64035,
+            2424,
+            219,
+            95461,
+            190,
+            152,
+            146,
+            219,
+            157,
+            384,
+            3167
+          ],
+          "compiled": [
+            79855,
+            92297,
+            219,
+            95461,
+            190,
+            152,
+            146,
+            219,
+            157,
+            384,
+            3167
+          ]
+        },
+        "code": {
+          "input": "foo =  test()  ",
+          "trained": [
+            7840,
+            64025,
+            1201,
+            2356,
+            384
+          ],
+          "compiled": [
+            7840,
+            556,
+            94780,
+            2356,
+            384
+          ]
+        },
+        "markup": {
+          "input": "[[r  `plecat va fi",
+          "trained": [
+            37993,
+            77233,
+            2379,
+            207,
+            1314,
+            397,
+            863,
+            639,
+            523
+          ],
+          "compiled": [
+            37993,
+            209,
+            87794,
+            207,
+            1314,
+            397,
+            863,
+            639,
+            523
+          ]
+        }
+      }
+    },
+    "quota-baseline-B": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 298,
+          "after": 298,
+          "offset_errors": 298,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 298,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 56,
+          "after": 56,
+          "offset_errors": 56,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 56,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "\n\t\tiffoo",
+          "trained": [
+            326,
+            86229,
+            7840
+          ],
+          "compiled": [
+            326,
+            325,
+            12779,
+            7840
+          ]
+        },
+        "code": {
+          "input": "List =  def += 1 ",
+          "trained": [
+            8563,
+            80025,
+            805,
+            82103,
+            144,
+            67662
+          ],
+          "compiled": [
+            8563,
+            556,
+            80350,
+            82103,
+            144,
+            67662
+          ]
+        }
+      }
+    },
+    "quota-baseline-C": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 197,
+          "after": 197,
+          "offset_errors": 197,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 197,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 56,
+          "after": 56,
+          "offset_errors": 56,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 56,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "\n\t\tiffoo",
+          "trained": [
+            326,
+            94198,
+            7840
+          ],
+          "compiled": [
+            326,
+            325,
+            12779,
+            7840
+          ]
+        },
+        "code": {
+          "input": "List =  def += 1 ",
+          "trained": [
+            8563,
+            88025,
+            805,
+            90091,
+            144,
+            67662
+          ],
+          "compiled": [
+            8563,
+            556,
+            88350,
+            90091,
+            144,
+            67662
+          ]
+        }
+      }
+    },
+    "quota-both-A": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 2130,
+          "after": 2130,
+          "offset_errors": 2130,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 2130,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 148,
+          "after": 148,
+          "offset_errors": 148,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 148,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 26,
+          "after": 26,
+          "offset_errors": 26,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 26,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 307,
+          "after": 307,
+          "offset_errors": 307,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 307,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "#\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tprintingasync",
+          "trained": [
+            130,
+            16261,
+            16261,
+            16261,
+            16261,
+            16261,
+            16261,
+            81466,
+            1736,
+            2119,
+            37370
+          ],
+          "compiled": [
+            130,
+            16261,
+            16261,
+            16261,
+            16261,
+            16261,
+            16261,
+            39166,
+            325,
+            1736,
+            2119,
+            37370
+          ]
+        },
+        "controls": {
+          "input": "de la  <|reserved_93|>   fața",
+          "trained": [
+            459,
+            64034,
+            2457,
+            219,
+            61074,
+            190,
+            13285,
+            219,
+            157,
+            384,
+            3212
+          ],
+          "compiled": [
+            79757,
+            92543,
+            219,
+            61074,
+            190,
+            13285,
+            219,
+            157,
+            384,
+            3212
+          ]
+        },
+        "code": {
+          "input": "foo =  test()  ",
+          "trained": [
+            8052,
+            64024,
+            1207,
+            2388,
+            384
+          ],
+          "compiled": [
+            8052,
+            556,
+            95158,
+            2388,
+            384
+          ]
+        },
+        "markup": {
+          "input": "[[r  `plecat va fi",
+          "trained": [
+            38556,
+            77028,
+            2411,
+            207,
+            1324,
+            397,
+            869,
+            640,
+            523
+          ],
+          "compiled": [
+            38556,
+            209,
+            87451,
+            207,
+            1324,
+            397,
+            869,
+            640,
+            523
+          ]
+        }
+      }
+    },
+    "quota-both-B": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 312,
+          "after": 312,
+          "offset_errors": 312,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 312,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 56,
+          "after": 56,
+          "offset_errors": 56,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 56,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "\n\t\tiffoo",
+          "trained": [
+            326,
+            86110,
+            8052
+          ],
+          "compiled": [
+            326,
+            325,
+            12992,
+            8052
+          ]
+        },
+        "code": {
+          "input": "List =  def += 1 ",
+          "trained": [
+            8692,
+            80024,
+            807,
+            82036,
+            144,
+            69121
+          ],
+          "compiled": [
+            8692,
+            556,
+            80333,
+            82036,
+            144,
+            69121
+          ]
+        }
+      }
+    },
+    "quota-both-C": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 197,
+          "after": 197,
+          "offset_errors": 197,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 197,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 56,
+          "after": 56,
+          "offset_errors": 56,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 56,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "\n\t\tiffoo",
+          "trained": [
+            326,
+            94073,
+            8052
+          ],
+          "compiled": [
+            326,
+            325,
+            12992,
+            8052
+          ]
+        },
+        "code": {
+          "input": "List =  def += 1 ",
+          "trained": [
+            8692,
+            88024,
+            807,
+            90023,
+            144,
+            69121
+          ],
+          "compiled": [
+            8692,
+            556,
+            88333,
+            90023,
+            144,
+            69121
+          ]
+        }
+      }
+    },
+    "ro70-baseline-A": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 839,
+          "after": 839,
+          "offset_errors": 839,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 839,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 256,
+          "after": 256,
+          "offset_errors": 256,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 256,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 158,
+          "after": 158,
+          "offset_errors": 158,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 158,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 140,
+          "after": 140,
+          "offset_errors": 140,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 140,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "controls": {
+          "input": "de la  <|reserved_93|>   fața",
+          "trained": [
+            445,
+            64035,
+            2251,
+            219,
+            385,
+            10522,
+            190,
+            152,
+            146,
+            219,
+            157,
+            384,
+            3047
+          ],
+          "compiled": [
+            76011,
+            78758,
+            219,
+            385,
+            10522,
+            190,
+            152,
+            146,
+            219,
+            157,
+            384,
+            3047
+          ]
+        },
+        "indentation": {
+          "input": "#        my_var pădure",
+          "trained": [
+            86885,
+            3761,
+            19764,
+            14589
+          ],
+          "compiled": [
+            130,
+            87898,
+            19764,
+            14589
+          ]
+        },
+        "code": {
+          "input": "self #  assert() ",
+          "trained": [
+            704,
+            65803,
+            1894,
+            1797,
+            348
+          ],
+          "compiled": [
+            704,
+            763,
+            83655,
+            1797,
+            348
+          ]
+        },
+        "markup": {
+          "input": "![D   ](url)cerul\r\nşoarece",
+          "trained": [
+            128,
+            90797,
+            384,
+            13829,
+            135,
+            2818,
+            136,
+            1134,
+            399,
+            1297,
+            417,
+            2083
+          ],
+          "compiled": [
+            128,
+            186,
+            163,
+            384,
+            13829,
+            135,
+            2818,
+            136,
+            1134,
+            399,
+            1297,
+            417,
+            2083
+          ]
+        }
+      }
+    },
+    "ro70-baseline-B": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 484,
+          "after": 484,
+          "offset_errors": 484,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 484,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 148,
+          "after": 148,
+          "offset_errors": 148,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 148,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 2,
+          "after": 2,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 2,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 71,
+          "after": 71,
+          "offset_errors": 71,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 71,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "controls": {
+          "input": "de la  <|reserved_93|>   fața",
+          "trained": [
+            445,
+            80035,
+            2251,
+            219,
+            65788,
+            190,
+            152,
+            146,
+            219,
+            157,
+            384,
+            3047
+          ],
+          "compiled": [
+            91996,
+            94503,
+            219,
+            65788,
+            190,
+            152,
+            146,
+            219,
+            157,
+            384,
+            3047
+          ]
+        },
+        "indentation": {
+          "input": "pe,            isingîntr-un",
+          "trained": [
+            474,
+            139,
+            93891,
+            475,
+            45739,
+            1179
+          ],
+          "compiled": [
+            474,
+            139,
+            571,
+            593,
+            475,
+            45739,
+            1179
+          ]
+        },
+        "code": {
+          "input": "foo =  test()  ",
+          "trained": [
+            5520,
+            80065,
+            1030,
+            1797,
+            384
+          ],
+          "compiled": [
+            5520,
+            518,
+            92386,
+            1797,
+            384
+          ]
+        },
+        "markup": {
+          "input": "## is  `el\r\nRomânia",
+          "trained": [
+            833,
+            82071,
+            1837,
+            601,
+            1297,
+            14736
+          ],
+          "compiled": [
+            833,
+            593,
+            90085,
+            601,
+            1297,
+            14736
+          ]
+        }
+      }
+    },
+    "ro70-baseline-C": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 388,
+          "after": 388,
+          "offset_errors": 388,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 388,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 56,
+          "after": 56,
+          "offset_errors": 56,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 56,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "\n\t\tiffoo",
+          "trained": [
+            326,
+            91145,
+            5520
+          ],
+          "compiled": [
+            326,
+            325,
+            8732,
+            5520
+          ]
+        },
+        "code": {
+          "input": "List =  def += 1 ",
+          "trained": [
+            5999,
+            88065,
+            726,
+            89265,
+            144,
+            469,
+            359
+          ],
+          "compiled": [
+            5999,
+            518,
+            88203,
+            89265,
+            144,
+            469,
+            359
+          ]
+        }
+      }
+    },
+    "ro70-both-A": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 839,
+          "after": 839,
+          "offset_errors": 839,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 839,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 256,
+          "after": 256,
+          "offset_errors": 256,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 256,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 158,
+          "after": 158,
+          "offset_errors": 158,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 158,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 140,
+          "after": 140,
+          "offset_errors": 140,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 140,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "controls": {
+          "input": "de la  <|reserved_93|>   fața",
+          "trained": [
+            445,
+            64034,
+            2277,
+            219,
+            385,
+            10696,
+            190,
+            15504,
+            219,
+            157,
+            384,
+            3086
+          ],
+          "compiled": [
+            75823,
+            78531,
+            219,
+            385,
+            10696,
+            190,
+            15504,
+            219,
+            157,
+            384,
+            3086
+          ]
+        },
+        "indentation": {
+          "input": "#        my_var pădure",
+          "trained": [
+            86536,
+            3810,
+            20035,
+            14812
+          ],
+          "compiled": [
+            130,
+            87550,
+            20035,
+            14812
+          ]
+        },
+        "code": {
+          "input": "self #  assert() ",
+          "trained": [
+            706,
+            65739,
+            1916,
+            1815,
+            348
+          ],
+          "compiled": [
+            706,
+            765,
+            83369,
+            1815,
+            348
+          ]
+        },
+        "markup": {
+          "input": "![D   ](url)cerul\r\nşoarece",
+          "trained": [
+            128,
+            90489,
+            384,
+            14040,
+            135,
+            2851,
+            136,
+            1139,
+            399,
+            1304,
+            417,
+            2108
+          ],
+          "compiled": [
+            128,
+            186,
+            163,
+            384,
+            14040,
+            135,
+            2851,
+            136,
+            1139,
+            399,
+            1304,
+            417,
+            2108
+          ]
+        }
+      }
+    },
+    "ro70-both-B": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 468,
+          "after": 468,
+          "offset_errors": 468,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 468,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 148,
+          "after": 148,
+          "offset_errors": 148,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 148,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 2,
+          "after": 2,
+          "offset_errors": 2,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 2,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 71,
+          "after": 71,
+          "offset_errors": 71,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 71,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "controls": {
+          "input": "de la  <|reserved_93|>   fața",
+          "trained": [
+            445,
+            80034,
+            2277,
+            219,
+            66782,
+            190,
+            15504,
+            219,
+            157,
+            384,
+            3086
+          ],
+          "compiled": [
+            91679,
+            94279,
+            219,
+            66782,
+            190,
+            15504,
+            219,
+            157,
+            384,
+            3086
+          ]
+        },
+        "indentation": {
+          "input": "pe,            isingîntr-un",
+          "trained": [
+            474,
+            139,
+            93657,
+            475,
+            1930,
+            1204
+          ],
+          "compiled": [
+            474,
+            139,
+            571,
+            593,
+            475,
+            1930,
+            1204
+          ]
+        },
+        "code": {
+          "input": "foo =  test()  ",
+          "trained": [
+            5635,
+            80062,
+            1036,
+            1815,
+            384
+          ],
+          "compiled": [
+            5635,
+            518,
+            92174,
+            1815,
+            384
+          ]
+        },
+        "markup": {
+          "input": "## is  `el\r\nRomânia",
+          "trained": [
+            837,
+            82004,
+            1856,
+            601,
+            1304,
+            14966
+          ],
+          "compiled": [
+            837,
+            593,
+            89905,
+            601,
+            1304,
+            14966
+          ]
+        }
+      }
+    },
+    "ro70-both-C": {
+      "sha256": "9f863f8cde1905a507fe68c0873324a1c1f2cb6c29cdcb35a2fc5aac1bdaf1bd",
+      "groups": {
+        "romanian": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "indentation": {
+          "samples": 25000,
+          "before": 393,
+          "after": 393,
+          "offset_errors": 393,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 393,
+          "verified_errors": 0
+        },
+        "clitics": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "unicode": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "code": {
+          "samples": 25000,
+          "before": 56,
+          "after": 56,
+          "offset_errors": 56,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 56,
+          "verified_errors": 0
+        },
+        "markup": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "numbers": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        },
+        "controls": {
+          "samples": 25000,
+          "before": 0,
+          "after": 0,
+          "offset_errors": 0,
+          "decode_errors": 0,
+          "reserved_errors": 0,
+          "fallback_rows": 0,
+          "verified_errors": 0
+        }
+      },
+      "examples": {
+        "indentation": {
+          "input": "\n\t\tiffoo",
+          "trained": [
+            326,
+            91075,
+            5635
+          ],
+          "compiled": [
+            326,
+            325,
+            8885,
+            5635
+          ]
+        },
+        "code": {
+          "input": "List =  def += 1 ",
+          "trained": [
+            6093,
+            88062,
+            728,
+            89210,
+            144,
+            469,
+            359
+          ],
+          "compiled": [
+            6093,
+            518,
+            88194,
+            89210,
+            144,
+            469,
+            359
+          ]
+        }
+      }
+    }
+  }
+}

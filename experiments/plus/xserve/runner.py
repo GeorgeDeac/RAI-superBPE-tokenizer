@@ -64,6 +64,8 @@ def _sglang(path, cfg, fraction):
 
 class Session:
     def __init__(self, tok, cfg, table, stream):
+        if len(tok.pieces) != cfg.vocab_size or tuple(table.shape) != (cfg.vocab_size, 4):
+            raise ValueError("X tokenizer, model and slot table must share one base vocabulary")
         self.tok, self.cfg, self.table, self.stream = tok, cfg, table, stream
         self._active = Lock()
 

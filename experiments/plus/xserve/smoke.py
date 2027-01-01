@@ -18,7 +18,8 @@ def fixture(directory, parallel):
     """Make all three nonzero decisions robust to FP16 and kernel rounding."""
     torch.manual_seed(73)
     tok = XTokenizer()
-    cfg = ModelConfig(seq_len=128, n_layer=1, n_embd=128, n_head=2, n_kv_head=1, ffn_hidden=384)
+    cfg = ModelConfig(vocab_size=len(tok.pieces), seq_len=128, n_layer=1,
+                      n_embd=128, n_head=2, n_kv_head=1, ffn_hidden=384)
     net = XModel(cfg, tok, parallel=parallel)
     with torch.no_grad():
         biases = (net.parallel_head.bias.split(tok.sizes) if parallel
@@ -45,7 +46,7 @@ def check(engine, checkpoint, controlled, memory_fraction):
             raise RuntimeError("The fixture failed to exercise all modifiers")
         rows.append(dict(prompt=prompt, encoded=positions, reference=ref))
     report = dict(
-        engine=engine, controlled=controlled, parallel=net.parallel, tokenizer=tok.mode,
+        engine=engine, controlled=controlled, parallel=net.parallel, tokenizer=tok.mode, base_name=tok.base_name,
         versions={k: version(k) for k in (engine, "torch", "tokenizers", "transformers")},
         weights_sha256=sha(checkpoint / "model.safetensors"), config_sha256=sha(checkpoint / "config.json"),
         steps=steps, memory_fraction=memory_fraction, requests=rows,

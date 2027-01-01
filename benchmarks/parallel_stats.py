@@ -6,18 +6,19 @@ from pathlib import Path
 
 import numpy as np
 
-from rai_superbpe import DEFAULT, display_name
-from rai_superbpe.names import RELEASE, X_KEYS
+from rai_superbpe import B96, DEFAULT, display_name
+from rai_superbpe.names import COVERAGE, RELEASE, X_KEYS
 from .common import ROOT, read, write
 from .parallel import ALL, DEST, PARENT, RAI128, archived
 from .parallel_inputs import LOCK, REFS
 from .pruning import GRID, RAI
+from .public import DOMAINS
 
 DRAWS, SEED = 10_000, 42
 LANGS = ("ro", "en")
 NEURO = "neurograf-80k"
-ARMS = (PARENT+"-A", DEFAULT, PARENT+"-C")
-FOCUS = (*X_KEYS, *ARMS, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
+ARMS = (PARENT+"-A", B96, PARENT+"-C")
+FOCUS = (*X_KEYS, *ARMS, *COVERAGE, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
          "qwen4", "o200k", "mistral5", "inkling", "glm54", "deepseek", "llama-3-8b", "kimi")
 
 
@@ -111,6 +112,7 @@ def summarize(data, key):
 
 
 def matched(data, sweep):
+    """Compare prefixes of the 96k fits, before any post-merge Unicode coverage."""
     if sweep["inputs"] != data["inputs"]["wmt"] or sweep["grid"] != GRID:
         raise ValueError("WMT sampling mismatch")
     if set(sweep["models"]) != {*RAI, *X_KEYS, NEURO, "ergo"}:
@@ -122,6 +124,10 @@ def matched(data, sweep):
             raise ValueError(f"Incomplete vocabulary curve for {name}")
         for size, by_lang in sizes.items():
             rows[name, int(size)] = by_lang
+        # WMT has identical counts with and without Unicode coverage. Check
+        # this property before using full-size X as a check on the B96 endpoint.
+        if name in X_KEYS and data["models"][B96]["wmt"] != data["models"][DEFAULT]["wmt"]:
+            raise ValueError("The WMT coverage control differs from the 96k B fit")
         if name not in ("ergo", RAI128):
             for lang in LANGS:
                 if sizes[str(max(map(int, sizes)))][lang] != data["models"][name]["wmt"][lang]["counts"]:
@@ -135,9 +141,9 @@ def matched(data, sweep):
         row["reference"] = parent
         if name in X_KEYS:
             row["stage_two"] = max(0, size - 79872)
-            row["vs_default"] = comparison(means[name, size], means[DEFAULT, size])
+            row["vs_b96"] = comparison(means[name, size], means[B96, size])
             for lang in LANGS:
-                if np.any(np.asarray(rows[name, size][lang]) > rows[DEFAULT, size][lang]):
+                if np.any(np.asarray(rows[name, size][lang]) > rows[B96, size][lang]):
                     raise ValueError(f"X exceeded its B prefix for {name} at {size}")
         elif name.endswith(("-A", "-B", "-C")):
             cutoff = {"A": 63872, "B": 79872, "C": 87872}[name[-1]]
@@ -162,7 +168,8 @@ def layout(layout_data):
         a, b = sum(row["before"]), sum(row["after"])
         if name in public["models"]:
             ref = public["models"][name]
-            if (a, b) != (ref["tokens"], ref["collapsed"]):
+            expected = [v for k in DOMAINS for v in ref["domains"][k]["counts"]]
+            if row["before"] != expected or (a, b) != (ref["tokens"], ref["collapsed"]):
                 raise ValueError(f"Layout disagreement for {name}")
         result[name] = dict(original=a, collapsed=b, saved=estimate(100*(1-after/before)))
     return dict(n=n, removed=layout_data["removed"], models=result)
@@ -175,6 +182,7 @@ def build():
     if data["inputs"]["flores"]["groups"] != data["inputs"]["raw"]["groups"]:
         raise ValueError("Different article ordering for untrimmed FLORES")
     return dict(draws=DRAWS, seed=SEED, usd_per_million_tokens=1, window=8192, structured=list(X_KEYS),
+                default=DEFAULT, sweep_base=B96,
                 corpora={k: summarize(data, k) for k in ("flores", "wmt", "raw")},
                 sweep=matched(data, archived("sweep.json.gz")),
                 layout=layout(archived("spacing.json.gz")))

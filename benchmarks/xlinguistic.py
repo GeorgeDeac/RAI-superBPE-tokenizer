@@ -4,12 +4,13 @@ from collections import Counter
 import hashlib
 from pathlib import Path
 
+from rai_superbpe import DEFAULT
 from rai_superbpe.train_bpe import N_SPECIAL
 from . import gate
 from .common import ROOT, domains, read, sha, write
 from .xvariants import X_KEYS, coverage_key, load_x
 
-COVERAGE = ROOT / "reports/x2/coverage.json"
+COVERAGE = ROOT / "reports/structured/coverage.json"
 PUBLISHED = ROOT / "reports/linguistic/x.json"
 
 
@@ -42,7 +43,8 @@ def measure(tok, data, collapsed, refs, coverage):
                 controls += any(pos.base < N_SPECIAL for pos in row)
                 dia_in += len(gate.DIACRITIC.findall(text))
                 dia_out += len(gate.DIACRITIC.findall(decoded))
-        if digest.hexdigest() != coverage["domains"][domain]["ids_sha256"]:
+        reference = coverage["domains"][domain]
+        if digest.hexdigest() != reference["ids_sha256"] or sum(original) != reference["positions"]:
             raise ValueError(f"X tuple digest changed on {domain}")
         layout = reduced[domain] = original.copy()
         for offset in range(0, len(collapsed[domain]), 32):
@@ -51,7 +53,7 @@ def measure(tok, data, collapsed, refs, coverage):
             for (index, _), row in zip(batch, rows, strict=True):
                 layout[index] = len(row)
         checks[domain] = dict(
-            docs=len(docs), positions=sum(original), collapsed_positions=sum(layout),
+            docs=len(docs), positions=sum(original), collapsed_positions=sum(layout), ids_sha256=digest.hexdigest(),
             roundtrip_failures=failures, docs_with_control_ids=controls,
             diacritics_in=dia_in, diacritics_out=dia_out,
             chars_per_position=sum(map(len, docs)) / sum(original),
@@ -70,7 +72,10 @@ def measure(tok, data, collapsed, refs, coverage):
 
 
 def evaluate():
-    coverage = read(COVERAGE)["models"]
+    report = read(COVERAGE)
+    if report["tokenizer"] != DEFAULT:
+        raise ValueError(f"Expected X coverage for {DEFAULT}")
+    coverage = report["models"]
     data = domains()
     refs = gate.references(data)
     collapsed = gate.prepare(data)

@@ -6,6 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import torch
+from rai_superbpe import DEFAULT
 
 from experiments.plus.compositional import _x_batches
 from experiments.plus.xmodel import XModel, load_checkpoint, save_checkpoint
@@ -18,7 +19,7 @@ from .xvariants import X_KEYS, load_x
 
 def run(key, seed, tok, batches, protocol, meta, out, device, smoke):
     cfg = ModelConfig(seq_len=protocol.width, n_layer=1, n_embd=32, n_head=2, n_kv_head=1,
-                      ffn_hidden=96) if smoke else ModelConfig()
+                      ffn_hidden=96, vocab_size=len(tok.pieces)) if smoke else ModelConfig(vocab_size=len(tok.pieces))
     folder = out/"proxy"/f"{key}-{seed}"
     path = folder/"summary.json"
     weights = folder/"model.safetensors"
@@ -57,6 +58,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train",type=Path)
     parser.add_argument("--extra-domains",type=Path)
+    parser.add_argument("--coverage", type=Path, help="Directory with full Unicode control runs")
     parser.add_argument("--out",type=Path)
     parser.add_argument("--smoke",action="store_true")
     args = parser.parse_args()
@@ -80,6 +82,18 @@ def main():
         for key in ("ro70-baseline-BPE","quota-both-B"):
             results[key] = [dict(read(EXPERIMENT/r["file"]), file=r["file"])
                             for r in control["models"][key]["runs"]]
+        if args.coverage is None:
+            parser.error("Pass --coverage with the matching B Unicode proxy runs")
+        source = read(args.coverage/"proxy.json")
+        published = read(ROOT/"reports/coverage/proxy.json")
+        if source["inputs"] != meta:
+            raise ValueError("Mismatched control windows")
+        results[DEFAULT] = []
+        for r, ref in zip(source["models"][DEFAULT]["runs"], published["models"][DEFAULT]["runs"], strict=True):
+            trial = read(args.coverage/r["file"])
+            if trial["sha256"] != ref["sha256"] or trial["metrics"]["public_web"]["bpb"] != ref["bpb"]:
+                raise ValueError("Different Unicode control")
+            results[DEFAULT].append(dict(trial, file=r["file"]))
     for key in X_KEYS:
         print("Preparing",key,flush=True)
         tok = load_x(key)
@@ -97,7 +111,7 @@ def main():
             def windows(name):
                 return [[(w["bits"], w["nbytes"]) for d in (*PUBLIC,"web") for w in r["metrics"][d]["rows"]]
                         for r in results[name]]
-            combined["models"][key]["vs_default"] = proxy.paired_delta(windows(key),windows("quota-both-B"))
+            combined["models"][key]["vs_default"] = dict(reference=DEFAULT, **proxy.paired_delta(windows(key),windows(DEFAULT)))
     write(out/"proxy.json",combined)
 
 

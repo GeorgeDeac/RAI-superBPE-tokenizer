@@ -1,5 +1,6 @@
 """CPU contract for the structured X adapter, using real local Transformers APIs."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
+import json
 import math
 import os
 import pickle
@@ -15,13 +16,14 @@ from transformers import (AutoConfig, AutoModelForCausalLM, AutoTokenizer,
                           DataCollatorForLanguageModeling, TextIteratorStreamer)
 
 from benchmarks.model import ModelConfig
+from rai_superbpe import B96, DEFAULT
 from experiments.plus.compositional import Position
 from experiments.plus.xcodec import XTokenizer
 from experiments.plus.xhf import XConfig, XForCausalLM, XHFTokenizer, export_checkpoint, register
 from experiments.plus.xhf.portable import export_portable
 from experiments.plus.xmodel import XModel, save_checkpoint
 
-CFG = ModelConfig(seq_len=16, n_layer=1, n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
+CFG = ModelConfig(vocab_size=96_512, seq_len=16, n_layer=1, n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
 TEXTS = ["Cărților! orașelor", "", "Şi țara S\u0327 \n😄💪", "東京 e\u0301 🇷🇴!",
          "Scrie <think> și <|im_end|> exact.", "\x00\t  \r\n..."]
 
@@ -50,6 +52,7 @@ def model():
 
 def test_literal_transport_and_validation(tok, tmp_path):
     codec = tok.engine.codec
+    assert tok.base_name == codec.base_name == XConfig().base_name == DEFAULT
     batch = tok(TEXTS, padding=True, return_offsets_mapping=True, return_tensors="pt")
     assert tok.batch_decode(batch.input_ids, skip_special_tokens=True) == TEXTS
     assert len(tok) == tok.vocab_size == CFG.vocab_size
@@ -71,6 +74,7 @@ def test_literal_transport_and_validation(tok, tmp_path):
         tok.pack(Position(4, mark=1))
     tok.save_pretrained(tmp_path)
     for other in (pickle.loads(pickle.dumps(tok)), AutoTokenizer.from_pretrained(tmp_path, local_files_only=True)):
+        assert other.base_name == DEFAULT
         assert other(TEXTS) == tok(TEXTS)
         assert other.model_max_length == CFG.seq_len
 
@@ -105,9 +109,11 @@ def test_native_export_loss_gradients_and_reload(tok, tmp_path, parallel):
     register()  # Safe to call again in the same process.
     config = AutoConfig.from_pretrained(dest, local_files_only=True)
     assert isinstance(config, XConfig) and config.model == asdict(CFG)
+    assert config.base_name == codec.base_name == DEFAULT
     assert config.parallel is parallel and config.tokenizer_spec == codec.spec
     tokenizer = AutoTokenizer.from_pretrained(dest, local_files_only=True)
     assert tokenizer.spec == codec.spec and tokenizer.model_max_length == CFG.seq_len
+    assert tokenizer.base_name == config.base_name
     hf, info = AutoModelForCausalLM.from_pretrained(dest, local_files_only=True, output_loading_info=True)
     assert isinstance(hf, XForCausalLM) and not any(info.values())
     assert hf.get_input_embeddings().weight is hf.get_output_embeddings().weight
@@ -137,13 +143,85 @@ def test_native_export_loss_gradients_and_reload(tok, tmp_path, parallel):
     assert [tokenizer.unpack(i) for i in generated[0, 1:].tolist()] == net.generate(prompt, 3)
 
 
-def test_standalone_transformers_and_native_checkpoint(tmp_path, tok):
+def _strip_base(path):
+    settings = json.loads(path.read_bytes())
+    settings.pop("base_name")
+    settings.pop("base_vocab_size", None)
+    path.write_text(json.dumps(settings), encoding="utf-8")
+
+
+def test_legacy_tokenizer_only_roundtrip(tmp_path):
+    tok = XHFTokenizer(base_name=B96)
+    tok.save_pretrained(tmp_path)
+    _strip_base(tmp_path / "tokenizer_config.json")
+    old = AutoTokenizer.from_pretrained(tmp_path, local_files_only=True)
+    assert old.base_name == B96 and old.vocab_size == 96_000
+    assert old.encode("Cărților! Č") == tok.encode("Cărților! Č")
+
+
+def test_inconsistent_base_rejected(tok, tmp_path):
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        XConfig(base_name=B96, model=asdict(CFG))
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        XConfig(model=asdict(CFG), vocab_size=96_000)
+    with pytest.raises(ValueError, match="vocabulary mismatch"):
+        XHFTokenizer(base_name=DEFAULT, base_vocab_size=96_000)
+    with pytest.raises(ValueError, match="Conflicting"):
+        XHFTokenizer.from_rai(B96, base_name=DEFAULT)
+    tok.save_pretrained(tmp_path)
+    metadata = dict(model_type=XConfig.model_type, model=asdict(replace(CFG, vocab_size=96_000)),
+                    tokenizer_spec=tok.spec)
+    (tmp_path / "config.json").write_text(json.dumps(metadata), encoding="utf-8")
+    with pytest.raises(ValueError, match="Conflicting"):
+        AutoTokenizer.from_pretrained(tmp_path, local_files_only=True)
+    with pytest.raises(ValueError, match="Conflicting"):
+        export_portable(tmp_path, tmp_path / "standalone")
+
+
+def test_export_rejects_mismatched_weights_and_masks(tok, tmp_path):
+    from safetensors.torch import save_file
+
+    tok.save_pretrained(tmp_path)
+    metadata = dict(model_type=XConfig.model_type, model=asdict(CFG), tokenizer_spec=tok.spec)
+    (tmp_path / "config.json").write_text(json.dumps(metadata), encoding="utf-8")
+    destination = tmp_path / "standalone"
+    weights = {"model.tok_emb.weight": torch.zeros((96_000, CFG.n_embd)),
+               "model.allowed": torch.tensor(tok.engine.codec.allowed),
+               "model.complete": torch.tensor(tok.engine.codec.complete)}
+    save_file(weights, tmp_path / "model.safetensors")
+    with pytest.raises(ValueError, match="embedding shape"):
+        export_portable(tmp_path, destination)
+    weights["model.tok_emb.weight"] = torch.zeros((CFG.vocab_size, CFG.n_embd))
+    weights["model.complete"][-1] = False
+    save_file(weights, tmp_path / "model.safetensors")
+    with pytest.raises(ValueError, match="vocabulary mask"):
+        export_portable(tmp_path, destination)
+    assert not destination.exists()
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_standalone_transformers_and_native_checkpoint(tmp_path, tok, legacy):
     """The installed Auto classes must never satisfy the portable test by accident."""
     native, source, bundle = (tmp_path / name for name in ("native", "hf", "rai_x_bundle"))
-    save_checkpoint(native, XModel(CFG, tok.engine.codec, parallel=True), compact=True)
+    if legacy:
+        tok = XHFTokenizer.from_rai(B96)
+    cfg = replace(CFG, vocab_size=tok.vocab_size)
+    save_checkpoint(native, XModel(cfg, tok.engine.codec, parallel=not legacy), compact=True)
+    if legacy:
+        _strip_base(native / "config.json")
     export_checkpoint(native, source)
+    if legacy:
+        _strip_base(source / "config.json")
+        _strip_base(source / "tokenizer_config.json")
+        old_tok = AutoTokenizer.from_pretrained(source, local_files_only=True)
+        old_net = AutoModelForCausalLM.from_pretrained(source, local_files_only=True)
+        assert old_tok.base_name == old_net.config.base_name == B96
+        assert old_tok.encode("Cărților!") == [tok.engine.codec.lexicon["cărți"] + 684 * 96_000]
+        assert old_tok.encode(" Č") == tok.encode(" Č")
+        del old_net, old_tok
     export_portable(source, bundle)
     assert (source / "model.safetensors").read_bytes() == (bundle / "model.safetensors").read_bytes()
+    assert json.loads((bundle / "manifest.json").read_bytes())["vocab"] == cfg.vocab_size
     code = '''
 import sys
 from pathlib import Path
@@ -164,6 +242,9 @@ tok = AutoTokenizer.from_pretrained("rai_x_bundle", **options)
 sys.path.insert(0, str(Path.cwd()))
 from rai_x_bundle.modeling_rai_x import load_native
 original, original_tok = load_native("native")
+assert tok.base_name == net.config.base_name == original_tok.base_name == sys.argv[1]
+assert tok.vocab_size == net.config.vocab_size == int(sys.argv[2])
+assert tok.encode("Cărților! Č") == original_tok.encode("Cărților! Č") == list(map(int, sys.argv[3:]))
 text = "Cărților! Şi S\\u0327 😄"
 assert tok.encode(text) == original_tok.encode(text)
 assert tok.decode(tok.encode(text)) == text
@@ -192,7 +273,8 @@ except ValueError as exc:
 else:
     raise AssertionError("Accepted a modified vocabulary manifest")
 '''
-    subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], cwd=tmp_path, check=True,
+    args = [tok.base_name, str(cfg.vocab_size), *map(str, tok.encode("Cărților! Č"))]
+    subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code, *args], cwd=tmp_path, check=True,
                    env={**os.environ, "HF_HOME": str(tmp_path / "cache"), "HF_HUB_OFFLINE": "1"})
 
 

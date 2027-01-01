@@ -58,7 +58,7 @@ def segments():
         if "".join(parts) != sentence:
             raise ValueError("Illustration needs byte-complete tokens")
         x, y = 32, 138 + j*91
-        heading = display_name(name) + ("   (80k + 16k)" if name == DEFAULT else "")
+        heading = display_name(name) + ("   (80k + 16k + 512)" if name == DEFAULT else "")
         chart.label(32, y-12, heading, 18, "#fff", 600)
         chart.label(1006, y-12, f"{len(parts)} positions", 18, "#fff", 600, "end")
         for i, piece in enumerate(parts):
@@ -81,7 +81,7 @@ def bars(title, subtitle, entries, fmt, unit):
     chart.label(30, 73, subtitle, 16, MUTED)
     chart.label(1008, 41, unit, 16, MUTED, 600, "end")
     if models:
-        chart.label(30, 103, budget_key(), 15, PINE, 600)
+        chart.label(30, 103, budget_key() + "     ·     B Reuse = 96k     ·     B Unicode = 96,512", 15, PINE, 600)
     maximum = max(v for _, v, _ in entries)
     for i, (name, value, color) in enumerate(entries):
         y = start+i*step
@@ -99,9 +99,9 @@ def bars(title, subtitle, entries, fmt, unit):
 
 def encoding_speed(runtime):
     """The same five configurations on two CPU paths, with the original B controls."""
-    chart = Chart(462, "CPU encoding · SuperBPE B and structured X",
+    chart = Chart(462, "CPU encoding · SuperBPE B Unicode and structured X",
                   "Decimal MB/s over the same mixed sample with and without Cython for B.")
-    chart.label(30, 43, "CPU encoding · SuperBPE B and structured X", 24, INK, 700)
+    chart.label(30, 43, "CPU encoding · SuperBPE B Unicode and structured X", 24, INK, 700)
     chart.label(1008, 41, "MB/s ↑", 16, MUTED, 600, "end")
     chart.label(30, 73, "1.94 MB · six workers · five repetitions · X packs fields in Python on both paths", 16, MUTED)
     methods = ((310, "portable", "Portable"), (684, "current", "Cython for B"))
@@ -119,7 +119,7 @@ def encoding_speed(runtime):
             chart.box(x, y-11, 250*value/ceiling, 18, color)
             chart.label(x+320, y+5, f"{value:.2f}", 18, color, 700, "end")
     chart.box(30, 355, 977, 1, "#ccd8de", 0)
-    chart.label(30, 390, "SuperBPE B controls", 17, INK, 650)
+    chart.label(30, 390, "B Unicode controls", 17, INK, 650)
     control = rates[DEFAULT]
     chart.label(310, 390, f'With offsets   {control["original"]:.2f} MB/s', 17, MUTED)
     chart.label(684, 390, f'Already normalized   {control["normalized"]:.2f} MB/s', 17, MUTED)
@@ -135,9 +135,9 @@ def quality(proxy):
                   "BPE, SuperBPE and SuperBPE+ X on the same passages. Each row has two seeds and their mean.")
     chart.label(26, 40, "Language-model loss across seeds", 26, INK, 700)
     chart.label(1014, 39, "Bits per UTF-8 byte ↓", 16, MUTED, 600, "end")
-    chart.label(26, 70, "27.7M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better",
+    chart.label(26, 70, "27.7–27.9M parameters · 1.57 MB training text · training mix refers to the tokenizer · lower BPB is better",
                 16, MUTED)
-    chart.label(26, 99, budget_key(), 15, PINE, 600)
+    chart.label(26, 99, budget_key() + "     ·     B Unicode and X use 96,512 base IDs", 15, PINE, 600)
     for x, color, name in [(26, BLUE, "BPE"), (118, PINE, "SuperBPE"), (256, GOLD, "SuperBPE · composed"), (492, PLUM, "SuperBPE+ X")]:
         chart.box(x, 122, 13, 13, color)
         chart.label(x+21, 134, name, 15, INK, 600)
@@ -172,7 +172,7 @@ def quality(proxy):
             PINE if model.title.startswith("SuperBPE") else BLUE)
         base = label_for(DEFAULT) if name in X_KEYS else model
         chart.items.append(f'<g><title>{escape(model.text)} · {init.lower()} embeddings</title>')
-        chart.label(26, y+5, model.title, 15, color, 700)
+        chart.label(26, y+5, model.title, 14, color, 700)
         chart.label(216, y+5, base.mixture, 15)
         chart.label(345, y+5, base.split, 15)
         chart.label(488, y+5, init, 15, color, 600)

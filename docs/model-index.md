@@ -1,8 +1,8 @@
 # Tokenizer names and stable IDs
 
-Use the ID column for commands, artifact paths and saved JSON keys. The 25 package entries load with `load(id)`. Load the X configurations from this checkout with `benchmarks.xvariants.load_x(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.
+Use the ID column for commands, artifact paths and saved JSON keys. The 27 package entries load with `load(id)`. Load the X configurations from this checkout with `benchmarks.xvariants.load_x(id)`. Historical controls live in `data/controls`. See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.
 
-The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
+The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (released) · 70% Romanian · standard** is the reference for savings. **SuperBPE B Unicode · 65% Romanian · digits + hyphens** loads by default. Use **BPE 96k · 65% Romanian · digits + hyphens** to compare the default with its own single-stage parent.
 
 | Tokenizer | Stable ID | Source |
 | --- | ---: | ---: |
@@ -12,7 +12,9 @@ The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (
 | SuperBPE+ X | `x-fixed` | SuperBPE+ X |
 | SuperBPE A · 65% Romanian · digits + hyphens | `quota-both-A` | Package |
 | SuperBPE A · 70% Romanian · digits + hyphens | `ro70-both-A` | Package |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | `quota-both-B-unicode` | Package |
 | SuperBPE B · 65% Romanian · digits + hyphens | `quota-both-B` | Package |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | `quota-both-B-reuse` | Package |
 | SuperBPE B · 70% Romanian · digits + hyphens | `ro70-both-B` | Package |
 | SuperBPE C · 65% Romanian · digits + hyphens | `quota-both-C` | Package |
 | SuperBPE C · 70% Romanian · digits + hyphens | `ro70-both-C` | Package |
@@ -69,7 +71,7 @@ The BPE reference and the SuperBPE default are different tokenizers. **BPE 96k (
 
 ## Additional paired references
 
-These nine references expand the 60-row document study to [69 bilingual configurations](../reports/parallel/README.md). Use these IDs with `python -m benchmarks.parallel --models`. See the [source lock](../data/parallel.json) for exact revisions.
+These nine references expand the 62-row document study to [71 bilingual configurations](../reports/parallel/README.md). Use these IDs with `python -m benchmarks.parallel --models`. See the [source lock](../data/parallel.json) for exact revisions.
 
 | Tokenizer | Stable ID |
 | --- | ---: |
@@ -85,7 +87,7 @@ These nine references expand the 60-row document study to [69 bilingual configur
 
 ## Language-model run keys
 
-[The loss chart](../reports/experiments.md#language-model-screen) separates the tokenizer from the embedding initialization. Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to six runs that change the embedding initialization. X uses separate base and modifier embeddings. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.
+[The loss chart](../reports/experiments.md#language-model-screen) separates the tokenizer from the embedding initialization. Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to eight runs that change the embedding initialization. X uses separate base and modifier embeddings. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.
 
 | Tokenizer | Embeddings | Archived key |
 | --- | ---: | ---: |
@@ -111,6 +113,10 @@ These nine references expand the 60-row document study to [69 bilingual configur
 | SuperBPE A · 65% Romanian · standard | Random | `quota-baseline-A` |
 | SuperBPE B · 65% Romanian · standard | Random | `quota-baseline-B` |
 | SuperBPE C · 65% Romanian · standard | Random | `quota-baseline-C` |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Random | `quota-both-B-reuse` |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Composed | `quota-both-B-reuse-composed` |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | Random | `quota-both-B-unicode` |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | Composed | `quota-both-B-unicode-composed` |
 | SuperBPE+ X | Structured | `x-fixed` |
 | SuperBPE+ X learned | Structured | `x-learned` |
 | SuperBPE+ X adaptive | Structured | `x-adaptive` |

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="heading info">
+<title id="heading">Held-out loss relative to SuperBPE B Unicode</title>
+<desc id="info">B shows bits per UTF-8 byte across seven sources. Dots show changes from B. Further left means lower loss.</desc>
+<rect width="1100" height="470" rx="16" fill="#F6F9FC"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="34" y="44" text-anchor="start" font-size="28" fill="#152C44" font-weight="700">Held-out loss relative to SuperBPE B Unicode</text>
+<text x="34" y="76" text-anchor="start" font-size="17" fill="#4A6073" font-weight="400">B shows bits per UTF-8 byte across seven sources. Dots show changes from B. Further left means lower loss.</text>
+<text x="34" y="163" text-anchor="start" font-size="18" fill="#152C44" font-weight="600">SuperBPE B Unicode</text>
+<text x="34" y="212" text-anchor="start" font-size="18" fill="#152C44" font-weight="600">SuperBPE+ X</text>
+<text x="34" y="261" text-anchor="start" font-size="18" fill="#152C44" font-weight="600">SuperBPE+ X learned</text>
+<text x="34" y="310" text-anchor="start" font-size="18" fill="#152C44" font-weight="600">SuperBPE+ X adaptive</text>
+<text x="34" y="359" text-anchor="start" font-size="18" fill="#152C44" font-weight="600">SuperBPE+ X parallel</text>
+<text x="409" y="121" text-anchor="middle" font-size="16" fill="#152C44" font-weight="700">27.9M · equal bytes</text>
+<text x="409" y="163" text-anchor="middle" font-size="17" fill="#152C44" font-weight="700">2.9522 BPB</text>
+<path d="M 309.0 182 v 193" stroke="#DBE4EC" stroke-width="1.5"/>
+<text x="309.0" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">-0.16</text>
+<path d="M 409.0 182 v 193" stroke="#DBE4EC" stroke-width="1.5"/>
+<text x="409.0" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">-0.08</text>
+<path d="M 509 182 v 193" stroke="#8BA0B2" stroke-width="1.5"/>
+<text x="509" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">0</text>
+<path d="M 343.6 206 H 377.6" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="361.2" cy="206" r="6" fill="#416783"/>
+<text x="390" y="211" text-anchor="start" font-size="15" fill="#416783" font-weight="700">-0.118</text>
+<path d="M 303.8 255 H 338.8" stroke="#00796C" stroke-width="3" stroke-linecap="round"/>
+<circle cx="321.9" cy="255" r="6" fill="#00796C"/>
+<text x="351" y="260" text-anchor="start" font-size="15" fill="#00796C" font-weight="700">-0.150</text>
+<path d="M 452.1 304 H 473.8" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="463.5" cy="304" r="6" fill="#416783"/>
+<text x="440" y="309" text-anchor="end" font-size="15" fill="#416783" font-weight="700">-0.036</text>
+<path d="M 445.7 353 H 467.7" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="457.3" cy="353" r="6" fill="#416783"/>
+<text x="434" y="358" text-anchor="end" font-size="15" fill="#416783" font-weight="700">-0.041</text>
+<text x="680" y="121" text-anchor="middle" font-size="16" fill="#152C44" font-weight="700">117.9M · equal bytes</text>
+<text x="680" y="163" text-anchor="middle" font-size="17" fill="#152C44" font-weight="700">2.9133 BPB</text>
+<path d="M 580.0 182 v 193" stroke="#DBE4EC" stroke-width="1.5"/>
+<text x="580.0" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">-0.16</text>
+<path d="M 680.0 182 v 193" stroke="#DBE4EC" stroke-width="1.5"/>
+<text x="680.0" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">-0.08</text>
+<path d="M 780 182 v 193" stroke="#8BA0B2" stroke-width="1.5"/>
+<text x="780" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">0</text>
+<path d="M 664.4 206 H 691.5" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="678.1" cy="206" r="6" fill="#416783"/>
+<text x="703" y="211" text-anchor="start" font-size="15" fill="#416783" font-weight="700">-0.081</text>
+<path d="M 637.6 255 H 667.8" stroke="#00796C" stroke-width="3" stroke-linecap="round"/>
+<circle cx="653.4" cy="255" r="6" fill="#00796C"/>
+<text x="680" y="260" text-anchor="start" font-size="15" fill="#00796C" font-weight="700">-0.101</text>
+<path d="M 729.2 304 H 747.1" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="738.8" cy="304" r="6" fill="#416783"/>
+<text x="717" y="309" text-anchor="end" font-size="15" fill="#416783" font-weight="700">-0.033</text>
+<path d="M 730.2 353 H 747.4" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="739.1" cy="353" r="6" fill="#416783"/>
+<text x="718" y="358" text-anchor="end" font-size="15" fill="#416783" font-weight="700">-0.033</text>
+<text x="951" y="121" text-anchor="middle" font-size="16" fill="#152C44" font-weight="700">27.9M · equal targets</text>
+<text x="951" y="163" text-anchor="middle" font-size="17" fill="#152C44" font-weight="700">2.9516 BPB</text>
+<path d="M 851.0 182 v 193" stroke="#DBE4EC" stroke-width="1.5"/>
+<text x="851.0" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">-0.16</text>
+<path d="M 951.0 182 v 193" stroke="#DBE4EC" stroke-width="1.5"/>
+<text x="951.0" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">-0.08</text>
+<path d="M 1051 182 v 193" stroke="#8BA0B2" stroke-width="1.5"/>
+<text x="1051" y="399" text-anchor="middle" font-size="14" fill="#4A6073" font-weight="400">0</text>
+<path d="M 901.8 206 H 935.8" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="919.7" cy="206" r="6" fill="#416783"/>
+<text x="948" y="211" text-anchor="start" font-size="15" fill="#416783" font-weight="700">-0.105</text>
+<path d="M 850.5 255 H 886.3" stroke="#00796C" stroke-width="3" stroke-linecap="round"/>
+<circle cx="869.2" cy="255" r="6" fill="#00796C"/>
+<text x="898" y="260" text-anchor="start" font-size="15" fill="#00796C" font-weight="700">-0.145</text>
+<path d="M 987.8 304 H 1009.2" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="999.1" cy="304" r="6" fill="#416783"/>
+<text x="976" y="309" text-anchor="end" font-size="15" fill="#416783" font-weight="700">-0.042</text>
+<path d="M 997.7 353 H 1019.5" stroke="#416783" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1008.8" cy="353" r="6" fill="#416783"/>
+<text x="986" y="358" text-anchor="end" font-size="15" fill="#416783" font-weight="700">-0.034</text>
+<text x="34" y="442" text-anchor="start" font-size="17" fill="#4A6073" font-weight="400">Dots show two-seed means. Lines show 95% intervals from paired resampling of 448 windows.</text>
+</g>
+</svg>

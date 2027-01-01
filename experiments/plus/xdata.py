@@ -11,6 +11,7 @@ import random
 
 from benchmarks import common as c, proxy
 from rai_superbpe import normalize
+from rai_superbpe import B96
 from .xcodec import XTokenizer, discover, fit_policy
 
 HERE = c.ROOT / "reports/x2"
@@ -119,8 +120,9 @@ def prepare(mix, extra, output, cache):
     data, samples, meta = evaluation(extra)
     folds = select(mix, (t for part in (data,samples) for texts in part.values() for t in texts))
     print("Selected", describe(folds[-1]), flush=True)
-    spec, ranked = discover(XTokenizer(), (text for _,text in folds[0]))
-    adaptive, counts = fit_policy(XTokenizer(spec), [s for _,s in folds[1]])
+    # Freeze the two modifier policies across the B96 and Unicode comparisons.
+    spec, ranked = discover(XTokenizer(base_name=B96), (text for _,text in folds[0]))
+    adaptive, counts = fit_policy(XTokenizer(spec, base_name=B96), [s for _,s in folds[1]])
     c.write(output/"learned.json", spec)
     c.write(output/"adaptive.json", adaptive)
     c.write(output/"data.json", dict(source_sha256=expected, evaluation=meta,

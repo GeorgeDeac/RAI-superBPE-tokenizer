@@ -1,0 +1,770 @@
+{
+  "inputs": {
+    "wiki": {
+      "n": 64,
+      "nbytes": 20699,
+      "sha256": "715a118b30bf665c6fe34cc1529f842e3ad8cc7f7cc1f043de8d06a05c07853b"
+    },
+    "wiki_plain": {
+      "n": 64,
+      "nbytes": 19908,
+      "sha256": "a11f8fd3c4671284c6ee9803c71072ee2e60e79e5c52577ea27fccf32014196a"
+    },
+    "books": {
+      "n": 64,
+      "nbytes": 23341,
+      "sha256": "9460ff7b280281c0c74002ea1562a86197e7e83c460f1a80eb73e49bb2229d9e"
+    },
+    "books_plain": {
+      "n": 64,
+      "nbytes": 21770,
+      "sha256": "f65a7c6f818816ebaa937449dd6049a9901cd592ed1efb817be695ce7951cfd3"
+    },
+    "legal": {
+      "n": 64,
+      "nbytes": 24573,
+      "sha256": "4be0033a346e6da8298a96b112555707eaee652cfcba022e842c2326ed213992"
+    },
+    "legal_plain": {
+      "n": 64,
+      "nbytes": 23897,
+      "sha256": "b3aaa844ae95e2f294f2a4402bbc059bcf2dcc3ccfe73189ff6c283534147124"
+    },
+    "web": {
+      "n": 64,
+      "nbytes": 24563,
+      "sha256": "cbe1d9071b14940fc4b68270e2e66b3b96390e41c9773ed7cb3678d17da0a95b"
+    },
+    "web_plain": {
+      "n": 64,
+      "nbytes": 23908,
+      "sha256": "ef48def0e1e00d6133cb0a0a6ee1b90943375b2bd756e726c9dc12d1906c8971"
+    },
+    "train": {
+      "n": 4096,
+      "nbytes": 1571728,
+      "sha256": "73b0220ecf93c02be5a2f3e7d2235ff0389df95cb71b86ad0633cac8f30915a6"
+    }
+  },
+  "pool": "public_web",
+  "models": {
+    "quota-both-B": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.795694857649077,
+          "plain": 2.9146770899799295,
+          "domains": {
+            "wiki": 3.161004104687501,
+            "books": 3.203064726103315,
+            "legal": 2.5248887838794807,
+            "web": 2.3716652784731442
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 10.423077200073749,
+          "sha256": "c49f55f95e489dab0b51fd8ef4fe02a578acfd8a9717e75ee0cb57833fed6682",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        },
+        {
+          "seed": 73,
+          "bpb": 2.8067176920318886,
+          "plain": 2.927496666496607,
+          "domains": {
+            "wiki": 3.1727254791538764,
+            "books": 3.2060615200441536,
+            "legal": 2.549736201444948,
+            "web": 2.3758959965110074
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 9.67001249967143,
+          "sha256": "42185a88d8c244a4bbe59e9f12ed9ec9515b4b81d7c92f8552be4d67ef49fa98",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        }
+      ],
+      "mean_bpb": 2.801206274840483,
+      "mean_plain": 2.921086878238268,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.04042379313402452,
+        "paired_windows_ci95": [
+          0.030925171620310138,
+          0.050922860932618365
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.043396664534540025,
+        "paired_windows_ci95": [
+          0.031193567239247846,
+          0.056558800571133064
+        ]
+      }
+    },
+    "quota-both-B-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.8027681777151465,
+          "plain": 2.923410353269119,
+          "domains": {
+            "wiki": 3.168737402103252,
+            "books": 3.208175597368193,
+            "legal": 2.5401507821825406,
+            "web": 2.371855247808033
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 10.250654799863696,
+          "sha256": "b5bde80b89697b398a14faef1b4cc81d9f3893db1be4179578e8003aa89955a4",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7669873924837103,
+          "plain": 2.883749863207914,
+          "domains": {
+            "wiki": 3.112338020809502,
+            "books": 3.1754069159590292,
+            "legal": 2.505807845927708,
+            "web": 2.349148864794408
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 10.347501600161195,
+          "sha256": "67843ea1db1167a45ceae346bef8a1b3189de1cd59fd6687f8ecb520d6e17851",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 3,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        }
+      ],
+      "mean_bpb": 2.7848777850994284,
+      "mean_plain": 2.9035801082385166,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.024095303392970245,
+        "paired_windows_ci95": [
+          0.014856471330722619,
+          0.03453671302079483
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.027068174793485743,
+        "paired_windows_ci95": [
+          0.01520789775327054,
+          0.03923104954578097
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-B",
+        "delta_bpb": -0.01632848974105428,
+        "paired_windows_ci95": [
+          -0.018670754448564433,
+          -0.014011349431933861
+        ]
+      }
+    },
+    "quota-both-B-reuse": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.804235001929689,
+          "plain": 2.9232262034035563,
+          "domains": {
+            "wiki": 3.1678226056197665,
+            "books": 3.209642606712741,
+            "legal": 2.54331656664752,
+            "web": 2.373629212659918
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 10.82579190004617,
+          "sha256": "1c2edee3cd004345424c4cc1b8066371d2241ffee94a1a95a507688e2ea95fe0",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        },
+        {
+          "seed": 73,
+          "bpb": 2.796848381953042,
+          "plain": 2.9158952249661523,
+          "domains": {
+            "wiki": 3.1597190334368905,
+            "books": 3.2044013560788613,
+            "legal": 2.5292966640168975,
+            "web": 2.3714441064455682
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 11.229091299697757,
+          "sha256": "7736e58b1bce577afe3bd52bc43db50f80b8bde5ad2d10f2806897ac13e7be14",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        }
+      ],
+      "mean_bpb": 2.8005416919413655,
+      "mean_plain": 2.919560714184854,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.03975921023490718,
+        "paired_windows_ci95": [
+          0.030386920066309216,
+          0.05012595816480684
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.04273208163542268,
+        "paired_windows_ci95": [
+          0.03032727527208343,
+          0.05526576298308856
+        ]
+      },
+      "vs_b": {
+        "reference": "quota-both-B",
+        "delta_bpb": -0.0006645828991173374,
+        "paired_windows_ci95": [
+          -0.0022377130427883086,
+          0.0008310634395230926
+        ]
+      }
+    },
+    "quota-both-B-reuse-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.797495303930559,
+          "plain": 2.9167152082936583,
+          "domains": {
+            "wiki": 3.1584502978377706,
+            "books": 3.2042429692898518,
+            "legal": 2.534491632844825,
+            "web": 2.3699206808614353
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 10.78092380007729,
+          "sha256": "9ee19adf9201a37d58d3bfe25efe112e3e52d27c668be745ddf0f87dd9471e03",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7693154890393004,
+          "plain": 2.8869413743526677,
+          "domains": {
+            "wiki": 3.119817571105429,
+            "books": 3.1786113511171665,
+            "legal": 2.5026393094043704,
+            "web": 2.351802011399064
+          },
+          "tokens": 269180,
+          "padded_positions": 382464,
+          "seconds": 10.600401300005615,
+          "sha256": "16c9a0d76d55b8bed9c1c5611cd901264ffd81305aec7dc4b9763edba0940ff4",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        }
+      ],
+      "mean_bpb": 2.7834053964849295,
+      "mean_plain": 2.901828291323163,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.02262291477847148,
+        "paired_windows_ci95": [
+          0.013244018833592412,
+          0.033015406905644036
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.025595786178986977,
+        "paired_windows_ci95": [
+          0.01392613638225701,
+          0.03771364171461336
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-B-reuse",
+        "delta_bpb": -0.017136295456435705,
+        "paired_windows_ci95": [
+          -0.01973734841105088,
+          -0.01464703397769834
+        ]
+      },
+      "vs_b": {
+        "reference": "quota-both-B-composed",
+        "delta_bpb": -0.0014723886144987657,
+        "paired_windows_ci95": [
+          -0.002940628242884967,
+          -4.859421966090627e-05
+        ]
+      }
+    },
+    "quota-both-B-unicode": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.81477615282064,
+          "plain": 2.9357232027617477,
+          "domains": {
+            "wiki": 3.1768181043740413,
+            "books": 3.217342715668688,
+            "legal": 2.5568612805349202,
+            "web": 2.3851677848703416
+          },
+          "tokens": 269142,
+          "padded_positions": 382208,
+          "seconds": 10.859871299937367,
+          "sha256": "1389679df9070d77beb51f6c3913a6d18f7017c27ff94698a460fd6621f43fac",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27855616,
+          "vocab": 96512
+        },
+        {
+          "seed": 73,
+          "bpb": 2.791969612843613,
+          "plain": 2.911352945587271,
+          "domains": {
+            "wiki": 3.1587040449575947,
+            "books": 3.192092577871971,
+            "legal": 2.529850745099728,
+            "web": 2.364934674115294
+          },
+          "tokens": 269142,
+          "padded_positions": 382208,
+          "seconds": 10.493362999986857,
+          "sha256": "90093af7cef6015d9d9e2730ef7677b690bf1716a9e0c27a34a89d80f55eff98",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27855616,
+          "vocab": 96512
+        }
+      ],
+      "mean_bpb": 2.8033728828321265,
+      "mean_plain": 2.9235380741745094,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.04259040112566819,
+        "paired_windows_ci95": [
+          0.0327210740413725,
+          0.05329212600634947
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.04556327252618369,
+        "paired_windows_ci95": [
+          0.032174393851506486,
+          0.059878185344844535
+        ]
+      },
+      "vs_b": {
+        "reference": "quota-both-B",
+        "delta_bpb": 0.0021666079916436713,
+        "paired_windows_ci95": [
+          -0.0036121675675959133,
+          0.006465111453646517
+        ]
+      }
+    },
+    "quota-both-B-unicode-composed": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.775282219305384,
+          "plain": 2.893711338083357,
+          "domains": {
+            "wiki": 3.129565598871714,
+            "books": 3.1798398145050966,
+            "legal": 2.5122494971920037,
+            "web": 2.355439878275873
+          },
+          "tokens": 269142,
+          "padded_positions": 382208,
+          "seconds": 11.033936199732125,
+          "sha256": "f9cb7030a5721e23ac56f0a623d7066b76bec8b4915aa367d8ec3da69529690e",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27855616,
+          "vocab": 96512
+        },
+        {
+          "seed": 73,
+          "bpb": 2.8020334349904945,
+          "plain": 2.923163224653364,
+          "domains": {
+            "wiki": 3.166345862724997,
+            "books": 3.2045075911202705,
+            "legal": 2.536765750401673,
+            "web": 2.3779553742283537
+          },
+          "tokens": 269142,
+          "padded_positions": 382208,
+          "seconds": 11.283871999941766,
+          "sha256": "0d1b45afab9bfec769e69410de02d23b43215193b7a5277c062e4d80513076fa",
+          "backend": "cython",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27855616,
+          "vocab": 96512
+        }
+      ],
+      "mean_bpb": 2.788657827147939,
+      "mean_plain": 2.9084372813683608,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.027875345441480844,
+        "paired_windows_ci95": [
+          0.01788786737015409,
+          0.03873391154282813
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.030848216841996342,
+        "paired_windows_ci95": [
+          0.01761282334284646,
+          0.04491085077058336
+        ]
+      },
+      "vs_uncomposed": {
+        "reference": "quota-both-B-unicode",
+        "delta_bpb": -0.014715055684187349,
+        "paired_windows_ci95": [
+          -0.01743313000580932,
+          -0.012041408604852224
+        ]
+      },
+      "vs_b": {
+        "reference": "quota-both-B-composed",
+        "delta_bpb": 0.0037800420485106013,
+        "paired_windows_ci95": [
+          -0.00194683794908123,
+          0.007399299269530763
+        ]
+      }
+    },
+    "ro70-baseline-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.7550608269688808,
+          "plain": 2.872411043065762,
+          "domains": {
+            "wiki": 3.088797257967807,
+            "books": 3.1492885481420703,
+            "legal": 2.5114867183503256,
+            "web": 2.342882629921842
+          },
+          "tokens": 329772,
+          "padded_positions": 443008,
+          "seconds": 10.737038400024176,
+          "sha256": "f45cbd579ca942f9a8d9172ff5d7d2eb06d0fd4b589d2857ec1bdb7dd935fd73",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7605583936430045,
+          "plain": 2.8776529533805317,
+          "domains": {
+            "wiki": 3.096921794236763,
+            "books": 3.1579331831934527,
+            "legal": 2.5016251758992896,
+            "web": 2.358541334156341
+          },
+          "tokens": 329772,
+          "padded_positions": 443008,
+          "seconds": 11.730736400000751,
+          "sha256": "c61d9633db647904ba1265de76bcdbc804e0873d0e8c84c54a3275b7c20b8ded",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 22,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        }
+      ],
+      "mean_bpb": 2.7578096103059426,
+      "mean_plain": 2.8750319982231467,
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.0,
+        "paired_windows_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "quota-both-BPE": {
+      "runs": [
+        {
+          "seed": 42,
+          "bpb": 2.769912936243294,
+          "plain": 2.8836810904127037,
+          "domains": {
+            "wiki": 3.116719242539338,
+            "books": 3.1449565728853415,
+            "legal": 2.5229687644980836,
+            "web": 2.3683220017243514
+          },
+          "tokens": 322196,
+          "padded_positions": 423808,
+          "seconds": 11.562142099719495,
+          "sha256": "a8b637ef058e4db556b8844d1687caa6c4c16580edaa67ea6203be1d37a1817b",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        },
+        {
+          "seed": 73,
+          "bpb": 2.7516520271696225,
+          "plain": 2.864913170940348,
+          "domains": {
+            "wiki": 3.0900414900896904,
+            "books": 3.133017202890623,
+            "legal": 2.5062243240926168,
+            "web": 2.349629753352291
+          },
+          "tokens": 322196,
+          "padded_positions": 423808,
+          "seconds": 11.314308600034565,
+          "sha256": "e990fc62d5befff6e2f3a292fb277989011765ad14b5f9e917cdbfacf0d58d80",
+          "backend": "BPE",
+          "probes": {
+            "copy": {
+              "exact": 0,
+              "correct_digits": 6,
+              "digits": 256
+            },
+            "addition": {
+              "exact": 0,
+              "correct_digits": 0,
+              "digits": 170
+            }
+          },
+          "parameters": 27724544,
+          "vocab": 96000
+        }
+      ],
+      "mean_bpb": 2.7607824817064586,
+      "mean_plain": 2.874297130676526,
+      "vs_improved": {
+        "reference": "quota-both-BPE",
+        "delta_bpb": 0.0,
+        "paired_windows_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_released": {
+        "reference": "ro70-baseline-BPE",
+        "delta_bpb": 0.002972871400515499,
+        "paired_windows_ci95": [
+          -0.008293513044054112,
+          0.012463246402374754
+        ]
+      }
+    }
+  },
+  "smoke": false,
+  "matches_historical_inputs": true,
+  "unicode_usage": {
+    "train": {
+      "tokens": 269142,
+      "occurrences": 38,
+      "distinct": 26
+    },
+    "clean": {
+      "tokens": 18985,
+      "occurrences": 18,
+      "distinct": 9
+    }
+  }
+}

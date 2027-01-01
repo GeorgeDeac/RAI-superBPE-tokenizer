@@ -52,18 +52,18 @@
       "runs": [
         {
           "seed": 42,
-          "bpb": 2.744209764138454,
-          "plain": 2.8682041512705294,
+          "bpb": 2.7304438819447445,
+          "plain": 2.852819658506607,
           "domains": {
-            "wiki": 3.0945606221805653,
-            "books": 3.163484118310104,
-            "legal": 2.480845826900824,
-            "web": 2.314028064769734
+            "wiki": 3.075233702590906,
+            "books": 3.1496142519971553,
+            "legal": 2.4664632498764303,
+            "web": 2.3056641712769297
           },
-          "tokens": 249458,
-          "padded_positions": 352128,
-          "seconds": 11.844833699986339,
-          "sha256": "f51b50709752947abffb736454f9fabfa30d6174950c85ab85ce11b0dff55b3a",
+          "tokens": 249420,
+          "padded_positions": 351744,
+          "seconds": 15.220578499604017,
+          "sha256": "f0098fc9ec1f9f4f2611894a0a9e02ed8a271757ffe5923f3c55942c3929426f",
           "file": "proxy/x-fixed-42/summary.json",
           "backend": "portable",
           "probes": {
@@ -77,24 +77,24 @@
               "examples": 64,
               "exact": 0,
               "digits": 170,
-              "correct_digits": 2
+              "correct_digits": 0
             }
           }
         },
         {
           "seed": 73,
-          "bpb": 2.714222697431923,
-          "plain": 2.8370585898103986,
+          "bpb": 2.7217878786948453,
+          "plain": 2.843491885640655,
           "domains": {
-            "wiki": 3.051289300397671,
-            "books": 3.1356986009419785,
-            "legal": 2.448152967771912,
-            "web": 2.2958503808712103
+            "wiki": 3.070094603943882,
+            "books": 3.133258028529188,
+            "legal": 2.4572934174058627,
+            "web": 2.301875682466409
           },
-          "tokens": 249458,
-          "padded_positions": 352128,
-          "seconds": 10.900214599911124,
-          "sha256": "5ffc11950ccb55bd4efd9751e08fe3d227351a7c91a9eef230462abb24a4016a",
+          "tokens": 249420,
+          "padded_positions": 351744,
+          "seconds": 17.916413200087845,
+          "sha256": "55b3f6ae52f162ba227472b383095ff78042b94c1149d91d109902fad2fd2577",
           "file": "proxy/x-fixed-73/summary.json",
           "backend": "portable",
           "probes": {
@@ -108,26 +108,27 @@
               "examples": 64,
               "exact": 0,
               "digits": 170,
-              "correct_digits": 2
+              "correct_digits": 0
             }
           }
         }
       ],
-      "mean_bpb": 2.7292162307851884,
-      "mean_plain": 2.852631370540464,
+      "mean_bpb": 2.726115880319795,
+      "mean_plain": 2.848155772073631,
       "vs_released": {
         "reference": "ro70-baseline-BPE",
-        "delta_bpb": -0.02899821985887261,
+        "delta_bpb": -0.03209857032426614,
         "paired_windows_ci95": [
-          -0.0448524398607041,
-          -0.012602245407206792
+          -0.04962932277522743,
+          -0.015212237230748304
         ]
       },
       "vs_default": {
-        "delta_bpb": -0.07199004405529455,
+        "reference": "quota-both-B-unicode",
+        "delta_bpb": -0.07725700251233175,
         "paired_windows_ci95": [
-          -0.08777498520681316,
-          -0.05823290603341956
+          -0.09349812153149091,
+          -0.06306139603522243
         ]
       }
     },
@@ -135,18 +136,18 @@
       "runs": [
         {
           "seed": 42,
-          "bpb": 2.701042182178217,
-          "plain": 2.8187256533106306,
+          "bpb": 2.693128228132191,
+          "plain": 2.810612910683071,
           "domains": {
-            "wiki": 3.038854881523655,
-            "books": 3.123697661497191,
-            "legal": 2.437579482291565,
-            "web": 2.2783121539967772
+            "wiki": 3.0279250644240183,
+            "books": 3.105464102733929,
+            "legal": 2.4357295816079985,
+            "web": 2.2766793243971133
           },
-          "tokens": 246890,
-          "padded_positions": 348416,
-          "seconds": 10.766433499753475,
-          "sha256": "3921a1f5d408d4fecc73cb830a7ff027847215e0e53f7dc87892057b070ff3a8",
+          "tokens": 246852,
+          "padded_positions": 348032,
+          "seconds": 19.04579110024497,
+          "sha256": "8450ef634996af496d6236d9cd518a678e1a8951f6314741d643cf8fec4c92af",
           "file": "proxy/x-learned-42/summary.json",
           "backend": "portable",
           "probes": {
@@ -166,18 +167,18 @@
         },
         {
           "seed": 73,
-          "bpb": 2.687694022926215,
-          "plain": 2.8033069442655316,
+          "bpb": 2.705318431193485,
+          "plain": 2.8200875504864937,
           "domains": {
-            "wiki": 3.0130403790526423,
-            "books": 3.1089918938645535,
-            "legal": 2.4305947823658856,
-            "web": 2.2703932781986285
+            "wiki": 3.0401537765268722,
+            "books": 3.1199004161338633,
+            "legal": 2.446261065611751,
+            "web": 2.2883621034196304
           },
-          "tokens": 246890,
-          "padded_positions": 348416,
-          "seconds": 10.17887970013544,
-          "sha256": "f084ca3734628fcfca476b003a67bb4d6c580e1861d0efd200bf1d234ac2ba06",
+          "tokens": 246852,
+          "padded_positions": 348032,
+          "seconds": 13.620091899763793,
+          "sha256": "c184cc73335d0be96dc1e53cc3438ed32c8b9290e0de034d409cb6c8b095825e",
           "file": "proxy/x-learned-73/summary.json",
           "backend": "portable",
           "probes": {
@@ -196,21 +197,22 @@
           }
         }
       ],
-      "mean_bpb": 2.6943681025522164,
-      "mean_plain": 2.811016298788081,
+      "mean_bpb": 2.6992233296628383,
+      "mean_plain": 2.8153502305847824,
       "vs_released": {
         "reference": "ro70-baseline-BPE",
-        "delta_bpb": -0.06384634809184493,
+        "delta_bpb": -0.05899112098122277,
         "paired_windows_ci95": [
-          -0.0790946859131038,
-          -0.04749076999638264
+          -0.07531000273292006,
+          -0.04209893876139891
         ]
       },
       "vs_default": {
-        "delta_bpb": -0.10683817228826686,
+        "reference": "quota-both-B-unicode",
+        "delta_bpb": -0.10414955316928838,
         "paired_windows_ci95": [
-          -0.1233775797009157,
-          -0.09234498191967039
+          -0.1211133089440605,
+          -0.0892697647492498
         ]
       }
     },
@@ -218,18 +220,18 @@
       "runs": [
         {
           "seed": 42,
-          "bpb": 2.7415298844241223,
-          "plain": 2.858531922926446,
+          "bpb": 2.7689849639521245,
+          "plain": 2.8909315488497267,
           "domains": {
-            "wiki": 3.0978445728954624,
-            "books": 3.1471340036930116,
-            "legal": 2.480025966056383,
-            "web": 2.3174518931985815
+            "wiki": 3.1394603047159557,
+            "books": 3.169798655217664,
+            "legal": 2.506649130828668,
+            "web": 2.33835828891419
           },
-          "tokens": 247781,
-          "padded_positions": 349824,
-          "seconds": 10.787887999787927,
-          "sha256": "82c0d580c612548dd229da3882e2f93b0f7df2f4efdb89d4845923c1bc363130",
+          "tokens": 247743,
+          "padded_positions": 349440,
+          "seconds": 18.852161400020123,
+          "sha256": "451295fbbdf9be6538a92346aecb3082db88ac442293fc5c28c609637030b4e8",
           "file": "proxy/x-adaptive-42/summary.json",
           "backend": "portable",
           "probes": {
@@ -249,18 +251,18 @@
         },
         {
           "seed": 73,
-          "bpb": 2.7364581342348293,
-          "plain": 2.8519082103683373,
+          "bpb": 2.757888756959607,
+          "plain": 2.8766157522075564,
           "domains": {
-            "wiki": 3.1024586102957814,
-            "books": 3.1445190547098463,
-            "legal": 2.4594697711578224,
-            "web": 2.3173741968940433
+            "wiki": 3.1346510208850806,
+            "books": 3.1430487428798846,
+            "legal": 2.497889071684216,
+            "web": 2.334501993694272
           },
-          "tokens": 247781,
-          "padded_positions": 349824,
-          "seconds": 10.139932499732822,
-          "sha256": "073e9f9dc7d5b9b509de359373620f9ede1e93115c93aa273edd8e1f826630a0",
+          "tokens": 247743,
+          "padded_positions": 349440,
+          "seconds": 16.814904499799013,
+          "sha256": "bbc339f656307ebfcead6100e7ca11be13d1d68530ea6a337b88e037f2f5056b",
           "file": "proxy/x-adaptive-73/summary.json",
           "backend": "portable",
           "probes": {
@@ -268,32 +270,33 @@
               "examples": 64,
               "exact": 0,
               "digits": 256,
-              "correct_digits": 28
+              "correct_digits": 0
             },
             "addition": {
               "examples": 64,
               "exact": 0,
               "digits": 170,
-              "correct_digits": 0
+              "correct_digits": 2
             }
           }
         }
       ],
-      "mean_bpb": 2.738994009329476,
-      "mean_plain": 2.8552200666473917,
+      "mean_bpb": 2.7634368604558657,
+      "mean_plain": 2.8837736505286413,
       "vs_released": {
         "reference": "ro70-baseline-BPE",
-        "delta_bpb": -0.019220441314585064,
+        "delta_bpb": 0.005222409811804721,
         "paired_windows_ci95": [
-          -0.032625222482325494,
-          -0.005412272270997192
+          -0.010324486372206967,
+          0.020560872899342494
         ]
       },
       "vs_default": {
-        "delta_bpb": -0.062212265511006996,
+        "reference": "quota-both-B-unicode",
+        "delta_bpb": -0.03993602237626088,
         "paired_windows_ci95": [
-          -0.073209598887581,
-          -0.052482639916190184
+          -0.050409640435427686,
+          -0.030319909296990487
         ]
       }
     },
@@ -301,18 +304,18 @@
       "runs": [
         {
           "seed": 42,
-          "bpb": 2.734066303067657,
-          "plain": 2.85184820303584,
+          "bpb": 2.756213356307361,
+          "plain": 2.8785399582219595,
           "domains": {
-            "wiki": 3.094558152789205,
-            "books": 3.1441051492859033,
-            "legal": 2.4600706858607304,
-            "web": 2.314750942348665
+            "wiki": 3.1194266813190934,
+            "books": 3.1532321609168554,
+            "legal": 2.494773848816805,
+            "web": 2.334415712890735
           },
-          "tokens": 247781,
-          "padded_positions": 349824,
-          "seconds": 10.366697499994189,
-          "sha256": "1a44aad40664fd960afc885253eaca7ed9b719649bb27533bed6afd2725aa1e9",
+          "tokens": 247743,
+          "padded_positions": 349440,
+          "seconds": 16.18914519995451,
+          "sha256": "b60624ea986d8c19efce984709570346c2d4d4403347bdd33c0926fcb52dcc99",
           "file": "proxy/x-parallel-42/summary.json",
           "backend": "portable",
           "probes": {
@@ -326,24 +329,24 @@
               "examples": 64,
               "exact": 0,
               "digits": 170,
-              "correct_digits": 0
+              "correct_digits": 2
             }
           }
         },
         {
           "seed": 73,
-          "bpb": 2.7414189139070095,
-          "plain": 2.857421849950325,
+          "bpb": 2.748336434259143,
+          "plain": 2.86774025427862,
           "domains": {
-            "wiki": 3.098589310833325,
-            "books": 3.1458889539595867,
-            "legal": 2.475752069565478,
-            "web": 2.321862105502475
+            "wiki": 3.1112599610684284,
+            "books": 3.138498941755521,
+            "legal": 2.491544664546472,
+            "web": 2.3286485699205484
           },
-          "tokens": 247781,
-          "padded_positions": 349824,
-          "seconds": 9.66039410000667,
-          "sha256": "41f426f74819018fcee354cd6aa6eac739326f9987551bb23363fd254eb32ba5",
+          "tokens": 247743,
+          "padded_positions": 349440,
+          "seconds": 18.062335399910808,
+          "sha256": "cdd9d506aacf86ef8db10a9000611a612963187065b891cffa2ca7bf3e360ac4",
           "file": "proxy/x-parallel-73/summary.json",
           "backend": "portable",
           "probes": {
@@ -357,26 +360,27 @@
               "examples": 64,
               "exact": 0,
               "digits": 170,
-              "correct_digits": 0
+              "correct_digits": 2
             }
           }
         }
       ],
-      "mean_bpb": 2.7377426084873333,
-      "mean_plain": 2.8546350264930824,
+      "mean_bpb": 2.752274895283252,
+      "mean_plain": 2.8731401062502897,
       "vs_released": {
         "reference": "ro70-baseline-BPE",
-        "delta_bpb": -0.020471842156727715,
+        "delta_bpb": -0.005939555360808688,
         "paired_windows_ci95": [
-          -0.03435928109164872,
-          -0.0068370992295314174
+          -0.020490378881154764,
+          0.00954568705905085
         ]
       },
       "vs_default": {
-        "delta_bpb": -0.06346366635314965,
+        "reference": "quota-both-B-unicode",
+        "delta_bpb": -0.05109798754887429,
         "paired_windows_ci95": [
-          -0.07499497863512518,
-          -0.05391807633519048
+          -0.06236197583414925,
+          -0.040743613286996744
         ]
       }
     }

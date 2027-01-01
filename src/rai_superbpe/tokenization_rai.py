@@ -12,7 +12,7 @@ from tokenizers import AddedToken
 from transformers import BatchEncoding, PreTrainedTokenizer
 from transformers.tokenization_utils_base import PaddingStrategy, TruncationStrategy
 
-from .runtime import SuperBPE, _sha
+from .runtime import SuperBPE, _data_folder, _sha
 from .stream import TokenStream
 from .rai_chat import RAIChatMixin, chat_batch
 
@@ -35,7 +35,7 @@ def _python_ids(ids):
     return ids
 
 
-class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
+class _RAIBundle(RAIChatMixin):
     """Two-stage tokenizer with a fixed vocabulary and literal plain-text inputs."""
 
     # Datasets fingerprints __dict__ directly. Keep the unpickleable engine
@@ -54,7 +54,7 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         from . import DEFAULT, _verified_path
 
         folder = _verified_path(DEFAULT if name is None else name)
-        if not (folder / "stage1.json").is_file():
+        if not (_data_folder(folder) / "stage1.json").is_file():
             raise ValueError("Expected a SuperBPE bundle. Use rai_superbpe.load for single-stage BPE.")
         return cls(manifest_file=folder / "manifest.json", **kwargs)
 
@@ -66,8 +66,8 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         self.aligned = aligned
         self.runtime_backend = runtime_backend
         self.engine = SuperBPE(self._folder, aligned=aligned, backend=runtime_backend)
-        self._digests = {name: _sha(self._folder / name) for name in self.vocab_files_names.values()
-                         if (self._folder / name).is_file()}
+        self._digests = {name: _sha(self._file(name)) for name in self.vocab_files_names.values()
+                         if self._file(name).is_file()}
         if bundle_sha256 is not None and bundle_sha256 != self._digests:
             raise ValueError("RAI bundle does not match tokenizer_config.json")
         if chat_template is None:
@@ -98,9 +98,13 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         # Encoding a rendered string would turn trusted control IDs into text.
         kwargs["sanitize_control_tokens"] = True
         kwargs["special_tokens_pattern"] = "none"
+        self._prepare_backend(kwargs)
         super().__init__(aligned=aligned, bundle_sha256=self._digests,
                          chat_template=chat_template, padding_side=padding_side,
                          truncation_side=truncation_side, **kwargs)
+
+    def _prepare_backend(self, kwargs):
+        """Only the fast adapter needs an additional tokenizers.Tokenizer."""
 
     @property
     def vocab_size(self):
@@ -291,8 +295,11 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         yield {k: take(v, len(a)) + (take(second[k], len(b or [])) if second is not None else [])
                for k, v in first.items()}
 
+    def _file(self, name):
+        return (self._folder if name == "manifest.json" else _data_folder(self._folder)) / name
+
     def _check_files(self):
-        if any(_sha(self._folder / name) != digest for name, digest in self._digests.items()):
+        if any(_sha(self._file(name)) != digest for name, digest in self._digests.items()):
             raise ValueError("Tokenizer files changed since loading")
 
     def save_pretrained(self, save_directory, legacy_format=None, filename_prefix=None,
@@ -307,6 +314,9 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
                for name in self.vocab_files_names.values()):
             raise ValueError("Destination contains files from a different tokenizer layout")
         self._check_files()
+        # register_for_auto_class resolves AutoTokenizer. Doing that at module
+        # scope can trigger local registration before the fast class exists.
+        type(self).register_for_auto_class("AutoTokenizer")
         return super().save_pretrained(target, push_to_hub=push_to_hub, **kwargs)
 
     def _save_pretrained(self, save_directory, file_names, **kwargs):
@@ -319,6 +329,8 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         # Transformers' default includes a nonexistent added_tokens.json and
         # omits the modules copied by custom_object_save.
         code = ("tokenization_rai.py", "runtime.py", "stream.py", "rai_chat.py")
+        if self.is_fast:
+            code += ("tokenization_rai_fast.py",)
         return (*file_names, *self.save_vocabulary(save_directory),
                 *(str(Path(save_directory) / name) for name in code))
 
@@ -326,7 +338,7 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         self._check_files()
         files = []
         for name in self._digests:
-            src = self._folder / name
+            src = self._file(name)
             dst = Path(save_directory) / ((filename_prefix + "-" if filename_prefix else "") + name)
             if src.resolve() != dst.resolve():
                 shutil.copyfile(src, dst)
@@ -342,4 +354,5 @@ class RAISuperBPETokenizer(RAIChatMixin, PreTrainedTokenizer):
         self.engine = SuperBPE(self._folder, aligned=self.aligned, backend=self.runtime_backend)
 
 
-RAISuperBPETokenizer.register_for_auto_class("AutoTokenizer")
+class RAISuperBPETokenizer(_RAIBundle, PreTrainedTokenizer):
+    """Python adapter with the original ID-only batch path."""

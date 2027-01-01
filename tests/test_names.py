@@ -5,9 +5,9 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 
 from benchmarks.common import EXPERIMENT, ROOT, read
-from rai_superbpe import DEFAULT, MODELS, available, display_name
+from rai_superbpe import B96, DEFAULT, MODELS, available, display_name
 from rai_superbpe.__main__ import main
-from rai_superbpe.names import BUDGETS, RELEASE, initialization, label_for
+from rai_superbpe.names import BUDGETS, COVERAGE, RELEASE, initialization, label_for
 from rai_superbpe.train_mix import SHARES
 
 
@@ -38,12 +38,13 @@ def test_report_tables_use_the_catalog():
 
 def test_catalog_covers_the_comparison_and_legacy_ids():
     metrics = read(ROOT / "reports/metrics.json")
-    assert len(set(map(display_name, metrics))) == len(metrics) == 60
-    assert display_name(DEFAULT) == "SuperBPE B · 65% Romanian · digits + hyphens"
+    assert len(set(map(display_name, metrics))) == len(metrics) == 62
+    assert display_name(DEFAULT) == "SuperBPE B Unicode · 65% Romanian · digits + hyphens"
+    assert display_name(B96) == "SuperBPE B · 65% Romanian · digits + hyphens"
     assert display_name("quota-baseline-C") == "SuperBPE C · 65% Romanian · standard"
     assert display_name("bpe-96k-ro70") == display_name(RELEASE) == display_name("ro70-baseline-BPE")
     assert display_name("quota-both-BPE") == display_name("quota-both")
-    assert display_name(DEFAULT + "-composed") == display_name(DEFAULT) + " · composed embeddings"
+    assert display_name(B96 + "-composed") == display_name(B96) + " · composed embeddings"
     index = (ROOT / "docs/model-index.md").read_text(encoding="utf-8")
     comparison = (ROOT / "reports/comparison.md").read_text(encoding="utf-8")
     for key, row in metrics.items():
@@ -74,14 +75,34 @@ def test_superbpe_names_match_parent_recipes_and_vocabulary_budgets():
     assert seen == {"A": 4, "B": 4, "C": 4}
 
 
+def test_coverage_names_and_budgets_match_the_shared_b_fit():
+    base = read(MODELS / B96 / "manifest.json")
+    assert set(COVERAGE) == {"quota-both-B-reuse", "quota-both-B-unicode"}
+    for key in COVERAGE:
+        manifest = read(MODELS / key / "manifest.json")
+        mode = key.removeprefix(B96 + "-")
+        label = label_for(key)
+        assert label.title == f"SuperBPE B {mode.title()}"
+        assert label.detail == label_for(B96).detail
+        assert manifest["coverage"]["mode"] == mode
+        extra = 512 if mode == "unicode" else 0
+        assert manifest["vocab"] == 96000 + extra
+        assert manifest["rules"] == 16000 + extra
+        for field in ("parent", "cutoff", "stage1_sha256", "rules_sha256", "train_sha256"):
+            assert manifest[field] == base[field]
+
+
 def test_loss_plot_and_table_match_archived_runs():
     trials = read(EXPERIMENT / "proxy.json")["models"]
     assert len(trials) == 22
     structured = read(ROOT / "reports/structured/proxy.json")["models"]
+    coverage = read(ROOT / "reports/coverage/proxy.json")["models"]
+    trials.update({k: coverage[k] for base in COVERAGE for k in (base, base + "-composed")})
     trials.update(structured)
     figure = ET.parse(ROOT / "reports/figures/quality.svg")
     plotted = figure.findall("{*}g")
-    assert len(plotted) == len(trials) == 26
+    assert len(plotted) == len(trials) == 30
+    assert set(COVERAGE) <= set(trials)
     report = (ROOT / "reports/experiments.md").read_text(encoding="utf-8")
     counts = Counter()
     for group, key in zip(plotted, sorted(trials, key=lambda k: trials[k]["mean_bpb"]), strict=True):
@@ -99,7 +120,7 @@ def test_loss_plot_and_table_match_archived_runs():
         assert fields[3:] == [init, mean]
         assert f"| {name} | {init} | {scores[42]:.4f} | {scores[73]:.4f} | {mean} |" in report
         counts[name.split()[0], init] += 1
-    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 12, ("SuperBPE", "Composed"): 6,
+    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 14, ("SuperBPE", "Composed"): 8,
                       ("SuperBPE+", "Structured"): 4}
 
 

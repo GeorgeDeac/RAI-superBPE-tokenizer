@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from copy import deepcopy
 from math import log2
 
+from rai_superbpe import DEFAULT
 from .compositional import CompositionalTokenizer, Position, ENDINGS, SHAPES, MARKS
 
 SUFFIX = re.compile(r"[a-zăâîșț]{1,6}")
@@ -15,14 +16,13 @@ WORDS = re.compile(r"(?<!\w)[a-zăâîșț]{4,}(?!\w)")
 class XTokenizer(CompositionalTokenizer):
     """Use a versioned JSON spec, with the original X as the no-argument control."""
 
-    def __init__(self, spec=None, backend="portable"):
-        super().__init__()
-        if backend != "portable":
-            from rai_superbpe import DEFAULT, load
-            self.b = load(DEFAULT, backend=backend)
+    def __init__(self, spec=None, backend="portable", *, base_name=DEFAULT):
+        super().__init__(base_name=base_name, backend=backend)
         self.spec = deepcopy(spec if spec is not None else
                              dict(version=1, mode="X", endings=list(ENDINGS)))
         spec = self.spec
+        if spec.get("base_name", self.base_name) != self.base_name:
+            raise ValueError("Conflicting X tokenizer base")
         self.mode = spec["mode"]
         self.endings = tuple(spec["endings"])
         if (spec.get("version") != 1 or self.mode not in {"X", "learned", "adaptive"}

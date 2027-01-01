@@ -1,17 +1,21 @@
 """Romanian BPE and SuperBPE. All shipped models are local and versioned."""
 import json
+import os
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 
 from tokenizers import Tokenizer
 
-from .names import display_name
-from .runtime import SuperBPE, _sha
+from .names import B96, COVERAGE, display_name
+from .runtime import SuperBPE, _data_folder, _sha
 from .stream import TokenStream, TokenDelta
 from .text import normalize
 
 __all__ = ["SuperBPE", "TokenStream", "TokenDelta", "normalize", "load", "available",
-           "display_name", "DEFAULT", "MODELS", "EXTERNAL", "load_path", "raw_batch"]
-DEFAULT = "quota-both-B"
+           "display_name", "DEFAULT", "B96", "MODELS", "EXTERNAL", "load_path", "raw_batch",
+           "register_transformers"]
+DEFAULT = COVERAGE[1]
 _ROOT = Path(__file__).resolve().parent
 MODELS = _ROOT / "models"
 EXTERNAL = json.loads((_ROOT / "external.json").read_bytes())
@@ -27,7 +31,8 @@ def available():
 def load_path(path, *, aligned=False, backend="auto"):
     """Read an explicit training output folder or a single BPE tokenizer.json."""
     path = Path(path)
-    if path.is_dir() and (path / "stage1.json").is_file():
+    if path.is_dir() and (_data_folder(path.resolve()) / "stage1.json").is_file():
+        path = path.resolve()
         return SuperBPE(path, aligned=aligned, backend=backend)
     if aligned or backend != "auto":
         raise ValueError("ID alignment and selectable backends require SuperBPE")
@@ -42,8 +47,9 @@ def _verified_path(name, external_dir=None):
     name = name.removesuffix("-BPE")
     if name in _NAMES:
         path = MODELS / name
+        prefixes = (name + "/", _data_folder(path).name + "/")
         for key, digest in _CHECKS.items():
-            if key.startswith(name + "/") and _sha(MODELS / key) != digest:
+            if key.startswith(prefixes) and _sha(MODELS / key) != digest:
                 raise ValueError(f"SHA-256 mismatch for {key}")
     elif name in EXTERNAL:
         if external_dir is None:
@@ -62,10 +68,13 @@ def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
 
 
 def __getattr__(name):
-    # Do not import Transformers (or torch) for core tokenizer calls.
+    # Keep Transformers optional for installations with only tokenizers.
     if name == "RAISuperBPETokenizer":
         from .tokenization_rai import RAISuperBPETokenizer
         return RAISuperBPETokenizer
+    if name == "RAISuperBPETokenizerFast":
+        from .tokenization_rai_fast import RAISuperBPETokenizerFast
+        return RAISuperBPETokenizerFast
     raise AttributeError(name)
 
 
@@ -83,3 +92,28 @@ def raw_batch(tokenizer, texts):
         return [e.ids for e in tokenizer.encode_batch_fast(texts, add_special_tokens=False)]
     finally:
         tokenizer.encode_special_tokens = previous
+
+
+def register_transformers():
+    """Resolve the public slow and fast class names without executing Hub code."""
+    from .registration import register
+    return register()
+
+
+def _register_on_import(module):
+    # This callback runs only after the user imports AutoTokenizer.
+    from importlib.metadata import version
+    from packaging.version import Version
+
+    if Version("5.27.1") <= Version(version("transformers")) < Version("6"):
+        from .registration import register
+        register(module.AutoTokenizer)
+
+
+if os.environ.get("RAI_SUPERBPE_AUTO_REGISTER", "1") != "0":
+    _auto_module = "transformers.models.auto.tokenization_auto"
+    if _auto_module in sys.modules and hasattr(sys.modules[_auto_module], "AutoTokenizer"):
+        _register_on_import(sys.modules[_auto_module])
+    elif find_spec("wrapt") is not None and find_spec("transformers") is not None:
+        from wrapt import register_post_import_hook
+        register_post_import_hook(_register_on_import, _auto_module)

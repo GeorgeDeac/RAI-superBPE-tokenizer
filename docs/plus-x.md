@@ -1,8 +1,10 @@
-# SuperBPE+ X
+# SuperBPE+ X · original 96k study
+
+For the current 96,512-row tokenizer and checkpoints, use the [Unicode study](../reports/structured/mixed/README.md) and [training guide](x-training.md). This page describes the historical 96k experiment.
 
 [Mixed training results](../reports/x2/README.md) · [Learned, adaptive and parallel variants](x-training.md) · [CPU evaluation](x-eval.md)
 
-The original SuperBPE+ X tokenizer and decoder use the frozen default SuperBPE B
+The original SuperBPE+ X tokenizer and decoder use the frozen 96k SuperBPE B
 (`quota-both-B`). Each transformer position carries one B base ID and three small
 integer fields. X requires its own model. Existing checkpoints expect plain B IDs.
 

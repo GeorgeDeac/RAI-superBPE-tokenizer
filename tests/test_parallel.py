@@ -1,19 +1,22 @@
 """Offline tests for article resampling, vocabulary prefixes and both paired corpora."""
 import json
 from hashlib import sha256
+from xml.etree import ElementTree as ET
 
 import numpy as np
 import pytest
 
 from benchmarks.common import ROOT, read
-from benchmarks.parallel import ALL, DEST, PARENT, RAI128, archived, check, read_counts, save, score_side
+from benchmarks.parallel import ALL, DEST, FLAT, PARENT, RAI128, archived, check, read_counts, save, score_side
 from benchmarks.parallel_inputs import LOCK, Pairs, parse_sgm, pattern_from_source, verified
+from benchmarks.parallel_report import calculator, outputs, rates
 from benchmarks.parallel_stats import FOCUS, comparison, draws, label, projection
 from benchmarks.pruning import GRID, prefix_ids, prefix_lengths, rai_curve, x_curve
 from benchmarks.public import DOMAINS
-from benchmarks.xcomparison import with_aliases
-from benchmarks.xvariants import X_DIR, X_KEYS, coverage_key, load_x
-from rai_superbpe import DEFAULT, load, raw_batch
+from benchmarks.xcomparison import DEST as STRUCTURED, with_aliases
+from benchmarks.xvariants import X_KEYS, coverage_key, load_x
+from rai_superbpe import B96, DEFAULT, load, raw_batch
+from rai_superbpe.names import COVERAGE
 
 
 def test_paired_article_bootstrap_preserves_ratios_and_weights():
@@ -91,7 +94,7 @@ def test_prefix_lengths_undo_each_binary_merge():
 
 
 def test_pruned_superbpe_matches_direct_stage_two():
-    tok = load()
+    tok = load(B96)
     texts = ["Am luat o carte de la bibliotecă în 2026.", "He was one of the first to do so."]
     lengths = rai_curve(tok, texts, [79872, 80174, 95872])
     for i, ids in enumerate(raw_batch(tok.base, texts)):
@@ -117,12 +120,18 @@ def test_pruned_superbpe_matches_direct_stage_two():
 def test_paired_evidence_and_offline_calculator():
     summary = read(DEST/"summary.json")
     data = archived("counts.json.gz")
-    html = (DEST/"index.html").read_text(encoding="utf-8")
+    html = calculator(summary)
+    assert html == (DEST/"index.html").read_text(encoding="utf-8")
     page = json.loads(html.split('<script type="application/json" id="evidence">')[1].split("</script>")[0])
     assert page["labels"] == {n: label(n) for n in ALL}
-    assert len(read_counts(DEST/"counts.json.gz")["models"]) == 65
-    assert len(set(ALL)) == 69 and len(set(page["labels"].values())) == 69
+    assert len(ALL) == len(set(ALL)) == len(set(page["labels"].values())) == len(FLAT) + len(X_KEYS)
+    assert {B96, *COVERAGE, *X_KEYS} <= set(FOCUS)
+    assert f"across {len(ALL)} configurations" in html
     assert page["structured"] == summary["structured"] == list(X_KEYS)
+    assert page["reference"] == summary["default"] == DEFAULT
+    assert page["candidate"] in X_KEYS
+    assert summary["sweep_base"] == B96
+    assert set(data["models"]) == set(summary["layout"]["models"]) == set(ALL)
     assert data["archives"] == {k:v["sha256"] for k,v in LOCK["archives"].items()}
     assert data["inputs"]["flores"]["groups"] == data["inputs"]["raw"]["groups"]
     for k, size, articles in (("flores", 2009, 562), ("raw", 2009, 562), ("wmt", 1999, 93)):
@@ -137,17 +146,47 @@ def test_paired_evidence_and_offline_calculator():
                 assert page["corpora"][k]["rows"][n][lang]["tokens"] == side["tokens"]
                 assert abs(side["mean"][0] - side["tokens"]/size) <= 0.000001
                 assert (side["usd_per_million_sentences"] is None) == (n in X_KEYS)
-                if n == DEFAULT:
+                if n in (B96, *COVERAGE, *X_KEYS):
                     assert side["failures"] == 0
     rows = summary["corpora"]["flores"]["models"]
     assert [round(rows[n]["gap"][0], 1) for n in FOCUS[-12:]] == [
         8.2, -12.7, 49.8, 57.0, 57.5, 62.8, 64.3, 54.8, 72.3, 85.8, 86.7, 89.6]
-    assert rows[DEFAULT]["ro"]["tokens"] == 47984
-    assert rows[DEFAULT]["en"]["tokens"] == 46006
+    assert rows[DEFAULT]["ro"]["tokens"] == 47976
+    assert rows[DEFAULT]["en"]["tokens"] == 45998
     assert rows[DEFAULT]["vs_parent"] == rows[PARENT]["default_vs_row"]
-    assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47984/59037))
+    assert rows[RAI128]["default_vs_row"]["ro"]["saved"][0] == pytest.approx(100*(1-47976/59037))
     assert summary["corpora"]["wmt"]["models"][DEFAULT]["gap"][2] < 0
     assert summary["layout"]["removed"]["legal"] == 570416
+
+
+def test_translation_rates_use_the_same_sentences_for_flat_and_structured_positions():
+    summary = read(DEST/"summary.json")
+    totals = read(ROOT/"reports/efficiency/denominators.json")["translations"]
+    for key, src in summary["corpora"].items():
+        sides = totals[key]
+        headings, rows = rates(src, sides, lambda head, body: (head, body))
+        assert all("position" in column for column in headings[1:])
+        by_name = {name: values for name, *values in rows}
+        assert set(by_name) == {label(n) for n in ALL}
+        for n in (B96, *COVERAGE, *X_KEYS):
+            for i, lang in enumerate(("ro", "en")):
+                count = src["models"][n][lang]["tokens"]
+                assert by_name[label(n)][i] == f'{sides[lang]["characters"]/count:.3f}'
+                assert by_name[label(n)][i+2] == f'{count/sides[lang]["words"]:.3f}'
+        with pytest.raises(ValueError, match="translation denominators"):
+            rates(src, dict(sides, ro=dict(sides["ro"], records=0)), None)
+
+
+def test_parallel_figures_include_structured_and_unicode_comparisons():
+    summary = read(DEST/"summary.json")
+    rendered = outputs(summary, DEST, lambda header, rows: "")
+    for chart in ("parallel", "paired-savings", "capacity", "translation-rates"):
+        svg = ET.fromstring(rendered[DEST.parent/"figures"/f"{chart}.svg"])
+        labels = {node.text for node in svg.iterfind(".//{*}text")}
+        assert {label(n) for n in X_KEYS} <= labels
+        assert any("SuperBPE B Unicode" in text for text in labels)
+        if chart != "translation-rates":
+            assert {"SuperBPE B", "SuperBPE B Reuse"} <= labels
 
 
 def test_x_archive_requires_same_inputs_and_shared_encoder(tmp_path):
@@ -163,11 +202,13 @@ def test_x_archive_requires_same_inputs_and_shared_encoder(tmp_path):
 
 
 def test_x_matches_literal_coverage_and_document_counts():
-    coverage = read(X_DIR/"coverage.json")["models"]
+    evidence = read(STRUCTURED/"coverage.json")
+    assert evidence["tokenizer"] == DEFAULT
+    coverage = evidence["models"]
     summary = read(DEST/"summary.json")
     layout = archived("spacing.json.gz")["models"]
-    documents = with_aliases(read(ROOT/"reports/structured/public.json"))
-    assert len(layout) == 69
+    documents = with_aliases(read(STRUCTURED/"public.json"))
+    assert set(layout) == set(ALL)
     for name in X_KEYS:
         audit = coverage[coverage_key(name)]
         row = summary["layout"]["models"][name]
@@ -183,41 +224,71 @@ def test_x_matches_literal_coverage_and_document_counts():
                 assert x[lang]["tokens"] == verified[lang]["positions"]
                 assert x[lang]["changed"] == x[lang]["failures"] == 0
                 base = src["models"][DEFAULT][lang]["tokens"]
+                assert coverage["B"]["parallel"][key][lang]["normalized"]["positions"] == base
                 assert x["vs_default"][lang]["saved"][0] == round(100*(1-x[lang]["tokens"]/base), 6)
+                assert x["vs_default"][lang]["capacity_gain"][0] == round(100*(base/x[lang]["tokens"]-1), 6)
 
 
 def test_pruned_x_keeps_only_retained_stems_and_round_trips_literal_text():
-    tok = load_x("x-fixed")
+    tok = load_x("x-fixed", base_name=B96)
     texts = ["Cărților!", "şcoală", "școală", "<|im_end|>", "A word."]
     full = score_side(tok, texts)
     assert full["changed"] == full["failures"] == 0
     smallest, largest = x_curve(tok, texts, [256, 95872])
     assert largest == full["counts"] == list(map(len, tok.encode_batch(texts)))
     assert smallest[0] > largest[0] == 1
+    unicode_x = load_x("x-fixed")
+    assert unicode_x.base_name == DEFAULT
+    with pytest.raises(ValueError, match="96k B"):
+        list(x_curve(unicode_x, texts, [95872]))
 
 
 def test_x_sweep_matches_full_fit_and_never_extends_b():
     data = archived("sweep.json.gz")["models"]
     full = archived("counts.json.gz")["models"]
     summary = read(DEST/"summary.json")["sweep"]
-    assert sum(map(len, data.values())) == 379 + 32*4
+    assert sum(map(len, data.values())) == 379 + len(GRID)*len(X_KEYS)
+    assert set(COVERAGE).isdisjoint(data)
+    assert full[DEFAULT]["wmt"] == full[B96]["wmt"]
     for name in X_KEYS:
         assert set(data[name]) == set(map(str, GRID))
         for lang in ("ro", "en"):
             assert data[name]["95872"][lang] == full[name]["wmt"][lang]["counts"]
             for size, row in data[name].items():
                 assert len(row[lang]) == 1999
-                assert np.all(np.asarray(row[lang]) <= data[DEFAULT][size][lang])
+                base = data[B96][size][lang]
+                assert np.all(np.asarray(row[lang]) <= base)
                 estimate = summary[name][size]
                 assert estimate[lang]["tokens"] == sum(row[lang])
+                assert estimate["vs_b96"][lang]["saved"][0] == round(100*(1-sum(row[lang])/sum(base)), 6)
                 assert estimate[lang]["usd_per_million_sentences"] is None
                 assert estimate["stage_two"] == max(0, int(size) - 79872)
+
+
+def test_coverage_length_changes_on_matched_inputs():
+    pairs = read_counts(DEST / "counts.json.gz")["models"]
+    spacing = read_counts(DEST / "spacing.json.gz")["models"]
+    assert set(spacing) == set(pairs) == set(FLAT) == set(ALL) - set(X_KEYS)
+    reuse, unicode = COVERAGE
+    assert pairs[reuse] == pairs[B96]
+    assert spacing[reuse] == spacing[B96]
+
+    def check_reduction(before, after, saved):
+        assert all(0 < y <= x for x, y in zip(before, after, strict=True))
+        assert sum(before) - sum(after) == saved
+
+    for corpus, saved in (("flores", 8), ("raw", 8), ("wmt", 0)):
+        for lang in ("ro", "en"):
+            check_reduction(pairs[B96][corpus][lang]["counts"], pairs[unicode][corpus][lang]["counts"], saved)
+    for field, saved in (("before", 1722), ("after", 1720)):
+        check_reduction(spacing[B96][field], spacing[unicode][field], saved)
 
 
 def test_saved_sweep_shares_parent_until_second_stage():
     data = read_counts(DEST/"sweep.json.gz")
     assert data["grid"] == GRID and len(GRID) == 32
     assert sum(map(len, data["models"].values())) == 379
+    assert set(COVERAGE).isdisjoint(data["models"])
     for parent in (PARENT, "ro70-both"):
         for letter, cutoff in zip("ABC", (63872, 79872, 87872), strict=True):
             rows = data["models"][parent + "-" + letter]
@@ -239,7 +310,17 @@ def test_readme_leaderboards_use_full_field_ranks():
     docs, translations = rows("documents"), rows("translations")
     highlights = rows("highlights")
     assert all(row in docs for row in highlights)
-    assert any(label(DEFAULT) in row[1] for row in highlights)
+    corpus = read(ROOT / "reports/public.json")["corpus"]
+    for row in docs:
+        tokens = int(row[2].replace(",", ""))
+        assert row[3] == f"{tokens/sum(d['words'] for d in corpus.values()):.3f}"
+        assert row[4] == f"{sum(d['chars'] for d in corpus.values())/tokens:.3f}"
+    assert {label(n) for n in (B96, *COVERAGE, *X_KEYS)} <= {
+        row[1].removesuffix(" †").strip("*") for row in highlights}
+    means = {label(n): [f'{summary["corpora"][c]["models"][n][s]["mean"][0]:.3f}'
+                        for c in ("flores", "wmt") for s in ("ro", "en")] for n in ALL}
+    for row in translations:
+        assert [field.strip() for field in row[2:]] == means[row[1].removesuffix(" †").strip("*")]
     for ranking, totals in (
         (docs, {label(n): r["original"] for n, r in summary["layout"]["models"].items()}),
         (translations, {label(n): r["ro"]["tokens"] for n, r in summary["corpora"]["flores"]["models"].items()}),

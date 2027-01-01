@@ -33,6 +33,19 @@ def test_literal_bytes_and_span_boundaries(tok):
         assert start == len(ids)
 
 
+def test_unicode_extensions_and_explicit_legacy_layout(tok):
+    legacy = x.CompositionalTokenizer(base_name=x.B96)
+    assert tok.base_name == x.DEFAULT and len(tok.pieces) == 96_512
+    assert len(legacy.pieces) == 96_000
+    assert tok.encode("Cărților!") == legacy.encode("Cărților!")
+    assert len(legacy.encode(" Č")) == 2
+    covered, = tok.encode(" Č")
+    assert covered.base >= 96_000
+    assert all(tok.complete[i] for i in range(96_000, 96_512))
+    with pytest.raises(ValueError):
+        legacy.piece(covered)
+
+
 def test_composition_reuses_stems_and_endings(tok):
     forms = [" cărți", " cărțile", "Cărților!", " CĂRȚILOR?", " orașelor"]
     rows = tok.encode_batch(forms)
@@ -53,7 +66,7 @@ def test_composition_reuses_stems_and_endings(tok):
 
 def test_illegal_positions(tok):
     number = tok.b.raw_batch(["123"])[0][0]
-    for pos in [x.Position(0), x.Position(-1), x.Position(96000), x.Position(number, 1),
+    for pos in [x.Position(0), x.Position(-1), x.Position(len(tok.pieces)), x.Position(number, 1),
                 x.Position(number, shape=1), x.Position(number, mark=-1),
                 x.Position(number, mark=len(x.MARKS))]:
         with pytest.raises(ValueError):
@@ -70,7 +83,8 @@ def model(tok):
     try:
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(7)
-            cfg = x.ModelConfig(seq_len=16, n_layer=1, n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
+            cfg = x.ModelConfig(vocab_size=len(tok.pieces), seq_len=16, n_layer=1,
+                                n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
             yield x.CompositionalLM(cfg, tok)
     finally:
         torch.set_num_threads(previous)
@@ -153,7 +167,8 @@ def test_joint_checkpoint_reload(tok, tmp_path):
     samples = {d + s: ["Iași!"] for d in (*x.common.PUBLIC, "web") for s in ("", "_plain")}
     samples["train"] = ["Cărților!"]
     groups = x._x_batches(tok, samples, x.proxy.SMOKE, "cpu")
-    config = x.ModelConfig(seq_len=16, n_layer=1, n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
+    config = x.ModelConfig(vocab_size=len(tok.pieces), seq_len=16, n_layer=1,
+                           n_embd=16, n_head=2, n_kv_head=1, ffn_hidden=32)
     with torch.random.fork_rng(devices=[]):
         run, windows = x._trial("X", groups, 42, tok, config, "cpu", save_dir=tmp_path)
     assert run["checkpoint_sha256"] == x.common.sha(tmp_path / "X-42.safetensors")
@@ -165,7 +180,8 @@ def test_joint_checkpoint_reload(tok, tmp_path):
 def test_coverage_and_matched_proxy_reports(filename):
     data = x.common.read(x.DEST / "x-coverage.json")
     total = data["public"]
-    assert total["inputs"] == 3126 and total["b_positions"] == 2241911
+    archived = x.common.read(x.common.ROOT / "reports/public.json")["models"][data["tokenizer"]]
+    assert total["inputs"] == 3126 and total["b_positions"] == archived["tokens"]
     assert total["x_positions"] == sum(d["x_positions"] for d in data["domains"].values())
     assert data["observed_feature_tuples"] >= data["distinct_span_bytes"]
     assert set(data["bases_per_ending"]) == set(x.ENDINGS[1:])
@@ -175,6 +191,7 @@ def test_coverage_and_matched_proxy_reports(filename):
         assert d["lexical_savings"] + d["mark_savings"] == d["b_literal_positions"] - d["x_positions"]
         assert d["shorter"] + d["same"] + d["longer"] == d["inputs"]
     report = x.common.read(x.DEST / filename)
+    assert report["config"]["vocab_size"] == x.BASE_VOCABS[report["tokenizer"]]
     assert report["inputs"] == x.common.read(x.common.EXPERIMENT / "proxy.json")["inputs"]
     b, candidate = (report["models"][key] for key in ("B", "X"))
     for arm in (b, candidate):

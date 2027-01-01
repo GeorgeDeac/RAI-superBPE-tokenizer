@@ -152,7 +152,7 @@
 <text x="25" y="618" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">A, B and C first share their parent’s BPE merges. Cross-word rules begin after 63,872, 79,872 and 87,872 content entries.</text>
 <text x="25" y="641" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Whiskers and shading above show 95% article bootstrap intervals. Lines connect measured prefixes.</text>
 <path d="M25.00 665.00 L1015.00 665.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
-<text x="25" y="699" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">C    Positions saved by X over the same SuperBPE B prefix</text>
+<text x="25" y="699" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">C    Positions saved by X over the same 96k SuperBPE B prefix</text>
 <circle cx="475.00" cy="729" r="4" fill="#a55a0c"/>
 <text x="487" y="734" text-anchor="start" font-size="15" font-weight="650" fill="#a55a0c">X fixed</text>
 <circle cx="590.00" cy="729" r="4" fill="#3466af"/>

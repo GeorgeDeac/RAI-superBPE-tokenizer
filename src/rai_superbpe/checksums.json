@@ -26,6 +26,8 @@
   "quota-both-A/manifest.json": "1c4777025d5b5f7ef908be2cf5f6adbf0d26a3b20d41ceedc9c5d050a0d4afff",
   "quota-both-A/rules.tsv": "2ad61b8eb9c072ffb16158385e25ddfab3a5aeff8e50146afccd336e0a657c80",
   "quota-both-A/stage1.json": "1d6320306faedda98f3c43da9458115b09124e5cfc0c71e97b510ef8239c0f98",
+  "quota-both-B-reuse/manifest.json": "4a3394f3f6f306adc4193bdcd5c2f1ca2eda5915eb6ff97129a69889f5f0dc1a",
+  "quota-both-B-unicode/manifest.json": "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c",
   "quota-both-B/alignment.json": "12df4be9b96e044560f4dc9b2b6ef4a9b6faf8534a8e29031dd48a2900815ca9",
   "quota-both-B/fit_to_aligned.json": "73daeae23115c8e940a5cdb872d25c5d1ae0bc6d53867aabd1aabca09af36950",
   "quota-both-B/manifest.json": "2363277257a38463e11dbef903825c12442f1d7604c9e2a3719252c54c69d3fc",

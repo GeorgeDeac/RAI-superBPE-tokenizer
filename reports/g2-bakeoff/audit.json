@@ -1,0 +1,310 @@
+{
+  "corpus": "cf655fd4830dabd4e4cd78247cc2417f6e5eb64cfd85058765be5bb12f6d7997",
+  "registry": "4871dd6466e003404d6f004f538e808ccf1a050314f2169579ee9e4211e5bfb4",
+  "documents": 3806,
+  "romanian_diacritics": 540020,
+  "models": {
+    "rai-superbpe-ro65-dh-b": {
+      "tokens": 2570711,
+      "partial": 4922,
+      "affected_docs": 264,
+      "document_counts_sha256": "4756942eec7b9ebfbf2011838df36d5cdcbab52723640b5ab34c252aa7cfb62f",
+      "split_characters": 2414,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64,
+        "BLACK SQUARE": 59,
+        "LATIN CAPITAL LETTER C WITH CEDILLA": 56,
+        "LATIN CAPITAL LETTER D WITH STROKE": 45,
+        "LATIN CAPITAL LETTER SCHWA": 42
+      }
+    },
+    "rai-bpe-96k": {
+      "tokens": 3059690,
+      "partial": 9417,
+      "affected_docs": 259,
+      "document_counts_sha256": "f6736a1e2eeb2ee055a3950bdf4d88e8b46f865a015826233fc47509df778a16",
+      "split_characters": 4650,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "SOFT HYPHEN": 83,
+        "GREEK SMALL LETTER OMEGA": 69,
+        "LATIN CAPITAL LETTER Z WITH CARON": 61,
+        "BLACK SQUARE": 59
+      }
+    },
+    "rai-superbpe-ro65-dh-a": {
+      "tokens": 2560300,
+      "partial": 7297,
+      "affected_docs": 319,
+      "document_counts_sha256": "c3c26ab5d76924dc8d8c2bd1d7178c9095eceadda7a744f8e9b42a4a71d519ad",
+      "split_characters": 3598,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER Y WITH ACUTE": 197,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN CAPITAL LETTER S WITH CARON": 139,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN SMALL LETTER N WITH ACUTE": 78,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64
+      }
+    },
+    "rai-superbpe-ro65-dh-c": {
+      "tokens": 2605503,
+      "partial": 4638,
+      "affected_docs": 251,
+      "document_counts_sha256": "ab2105c6d77b85342be0917b1e65297c701635f266b3dd9835fc5b213d75193f",
+      "split_characters": 2275,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64,
+        "BLACK SQUARE": 59,
+        "LATIN CAPITAL LETTER C WITH CEDILLA": 56,
+        "LATIN CAPITAL LETTER D WITH STROKE": 45,
+        "LATIN CAPITAL LETTER SCHWA": 42
+      }
+    },
+    "rai-superbpe-ro65-std-a": {
+      "tokens": 2666696,
+      "partial": 7117,
+      "affected_docs": 316,
+      "document_counts_sha256": "d87a6a8cf89eddfd491ec3622fa7c8d5e523c18074c984347a6baaa986e39ad2",
+      "split_characters": 3508,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER Y WITH ACUTE": 197,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN CAPITAL LETTER S WITH CARON": 139,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64,
+        "HORIZONTAL BAR": 61
+      }
+    },
+    "rai-superbpe-ro65-std-b": {
+      "tokens": 2680564,
+      "partial": 4806,
+      "affected_docs": 260,
+      "document_counts_sha256": "8668963535c63c935a328a54926582b98e9be5e95d1ccf7591ddc124f6a71384",
+      "split_characters": 2356,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64,
+        "BLACK SQUARE": 59,
+        "LATIN CAPITAL LETTER C WITH CEDILLA": 56,
+        "LATIN CAPITAL LETTER D WITH STROKE": 45,
+        "LATIN CAPITAL LETTER SCHWA": 42
+      }
+    },
+    "rai-superbpe-ro65-std-c": {
+      "tokens": 2716944,
+      "partial": 4505,
+      "affected_docs": 246,
+      "document_counts_sha256": "8a6e0bc2cf990853a47524c849db72790b39fb612eac7183957642d2630e6bc4",
+      "split_characters": 2209,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN CAPITAL LETTER Z WITH CARON": 61,
+        "BLACK SQUARE": 59,
+        "LATIN CAPITAL LETTER C WITH CEDILLA": 56,
+        "LATIN CAPITAL LETTER D WITH STROKE": 45,
+        "LATIN CAPITAL LETTER SCHWA": 42
+      }
+    },
+    "rai-superbpe-ro70-dh-a": {
+      "tokens": 2562271,
+      "partial": 13140,
+      "affected_docs": 340,
+      "document_counts_sha256": "d96270fa1389b31b2c6605026bf03b57db2cfe1592365de3baa4a44e5bf4ec7f",
+      "split_characters": 6476,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER Y WITH ACUTE": 197,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN CAPITAL LETTER S WITH CARON": 139,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "GREEK SMALL LETTER RHO": 87
+      }
+    },
+    "rai-superbpe-ro70-dh-b": {
+      "tokens": 2569289,
+      "partial": 10652,
+      "affected_docs": 289,
+      "document_counts_sha256": "43918c78513c5bd5266202a65eadc5bd3fb8a38f53869fd19c5463dad7645d04",
+      "split_characters": 5255,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "SOFT HYPHEN": 83,
+        "GREEK SMALL LETTER OMEGA": 69,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64
+      }
+    },
+    "rai-superbpe-ro70-dh-c": {
+      "tokens": 2605642,
+      "partial": 10074,
+      "affected_docs": 272,
+      "document_counts_sha256": "fcf08ab596133ded876d7f28d4ed9dccd4f3ef0a56460c853d048ca82cbc5854",
+      "split_characters": 4970,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "SOFT HYPHEN": 83,
+        "GREEK SMALL LETTER OMEGA": 69,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64
+      }
+    },
+    "rai-superbpe-ro70-std-a": {
+      "tokens": 2668053,
+      "partial": 12983,
+      "affected_docs": 339,
+      "document_counts_sha256": "384ce64c86e2534a60b332c974c217d5646d67ae8670a1b3cfb8504647a1c057",
+      "split_characters": 6398,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER Y WITH ACUTE": 197,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN CAPITAL LETTER S WITH CARON": 139,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "GREEK SMALL LETTER RHO": 87
+      }
+    },
+    "rai-superbpe-ro70-std-b": {
+      "tokens": 2677950,
+      "partial": 10551,
+      "affected_docs": 282,
+      "document_counts_sha256": "16fea60ad13626e9fc13b7359819d7a1cae6ab860b06cdfcae8c166183b6d8b9",
+      "split_characters": 5205,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "SOFT HYPHEN": 83,
+        "GREEK SMALL LETTER OMEGA": 69,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64
+      }
+    },
+    "rai-superbpe-ro70-std-c": {
+      "tokens": 2717138,
+      "partial": 10057,
+      "affected_docs": 271,
+      "document_counts_sha256": "258cd2734cbc40c8d08b2d7d7b888bff64d1f92fda673a49a770e7764ec1b750",
+      "split_characters": 4962,
+      "split_romanian_diacritics": 1,
+      "frequent_splits": {
+        "NO-BREAK SPACE": 1872,
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER SCHWA": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "SOFT HYPHEN": 83,
+        "GREEK SMALL LETTER OMEGA": 69,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64
+      }
+    }
+  },
+  "local_profiles": {
+    "local-rai-superbpe-ro65-dh-b-reuse": {
+      "tokens": 2570711,
+      "partial": 4522,
+      "affected_docs": 239,
+      "document_counts_sha256": "4199c7258458527325ce989888d9b88a5111eabcc91cf5c6d4a8b64f2d9c9cb1",
+      "split_characters": 2214,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "LATIN SMALL LETTER L WITH CARON": 228,
+        "LATIN SMALL LETTER I WITH BREVE": 149,
+        "LATIN SMALL LETTER N WITH CARON": 130,
+        "LATIN CAPITAL LETTER C WITH CARON": 124,
+        "LATIN SMALL LETTER U WITH BREVE": 96,
+        "LATIN CAPITAL LETTER Z WITH CARON": 64,
+        "LATIN CAPITAL LETTER C WITH CEDILLA": 56,
+        "LATIN CAPITAL LETTER D WITH STROKE": 45,
+        "LATIN CAPITAL LETTER SCHWA": 42,
+        "LATIN CAPITAL LETTER I WITH DOT ABOVE": 39
+      }
+    },
+    "local-rai-superbpe-ro65-dh-b-unicode": {
+      "tokens": 2568982,
+      "partial": 1464,
+      "affected_docs": 114,
+      "document_counts_sha256": "5b812ca9e5b016d8086f7383c4a0aa9c0e91ec30b5f34b37f6f728d06901be2b",
+      "split_characters": 685,
+      "split_romanian_diacritics": 0,
+      "frequent_splits": {
+        "BLACK SQUARE": 59,
+        "LATIN CAPITAL LETTER SCHWA": 42,
+        "LEFT RIGHT ARROW": 35,
+        "LEFT-TO-RIGHT MARK": 17,
+        "SOFT HYPHEN": 14,
+        "GREEK CAPITAL LETTER EPSILON": 12,
+        "U+F02A": 11,
+        "ARABIC LETTER SEEN": 10,
+        "HEBREW LETTER QOF": 9,
+        "GREEK CAPITAL LETTER GAMMA": 8
+      }
+    }
+  }
+}

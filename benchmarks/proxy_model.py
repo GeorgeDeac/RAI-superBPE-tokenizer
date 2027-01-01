@@ -152,10 +152,10 @@ def probes(net, tok, examples, device):
 
 
 def run(out, name, tok, seed, compose, samples, meta, protocol, device, smoke):
-    config = (ModelConfig(seq_len=protocol.width, n_layer=1, n_embd=32, n_head=2, n_kv_head=1, ffn_hidden=96)
-              if smoke else ModelConfig())
-    if tok.get_vocab_size() != config.vocab_size:
-        raise ValueError("Proxy requires a 96000-token vocabulary")
+    vocab_size = tok.get_vocab_size()
+    config = (ModelConfig(vocab_size=vocab_size, seq_len=protocol.width, n_layer=1, n_embd=32,
+                          n_head=2, n_kv_head=1, ffn_hidden=96)
+              if smoke else ModelConfig(vocab_size=vocab_size))
     tag = f"{report_name(name)}-{seed}" + ("-composed" if compose else "")
     run_label = f"{display_name(name)} · {'composed' if compose else 'random'} embeddings · seed {seed}"
     target = out / "proxy" / tag

@@ -12,7 +12,7 @@ from time import perf_counter
 
 import numpy as np
 
-from rai_superbpe import DEFAULT, load
+from rai_superbpe import B96, DEFAULT, load
 from . import public, runtime
 from .common import PUBLIC, ROOT, domains, read, write
 from .xvariants import X_KEYS, X_DIR, load_x, coverage_key
@@ -54,16 +54,20 @@ def measure_documents(out):
     docs, meta = public.corpus()
     if meta != read(ROOT/"reports/public.json")["corpus"]:
         raise ValueError("Public corpus differs")
-    controls = read(X_DIR/"coverage.json")["models"]
     rows = {}
     for key in ENCODERS:
         print("Counting", key, flush=True)
-        result = rows[key] = documents(load_x(key), docs)
+        rows[key] = documents(load_x(key), docs)
+    write(out/"public.json", dict(corpus=meta, models=rows, aliases={X_KEYS[-1]: X_KEYS[-2]}))
+
+
+def verify_controls(rows):
+    controls = read(DEST/"coverage.json")["models"]
+    for key, result in rows.items():
         for domain, row in result["domains"].items():
             ref = controls[coverage_key(key)]["domains"][domain]
             if row["ids_sha256"] != ref["ids_sha256"] or row["tokens"] != ref["positions"]:
                 raise ValueError(f"{key} encoding differs on {domain}")
-    write(out/"public.json", dict(corpus=meta, models=rows, aliases={X_KEYS[-1]: X_KEYS[-2]}))
 
 
 def with_aliases(data):
@@ -112,7 +116,7 @@ def timing(extra, out):
     digest = sha256("\0".join(texts).encode()).hexdigest()
     replay = X_DIR/"replay"
     if (hashes != read(replay/"runtime.json")["samples_sha256"]
-            or digest != read(replay/"streaming.json")[DEFAULT]["samples_sha256"]):
+            or digest != read(replay/"streaming.json")[B96]["samples_sha256"]):
         raise ValueError("Runtime input drift")
     result = dict(samples_sha256=hashes, stream_sha256=digest, workers=os.environ.get("RAYON_NUM_THREADS"),
                   repetitions=5, models={}, aliases={X_KEYS[-1]:X_KEYS[-2]})
@@ -149,6 +153,8 @@ def main():
     parser.add_argument("--check",action="store_true",help="Verify deterministic counts and ordered tuples")
     args = parser.parse_args()
     measure_documents(args.out)
+    if args.check:
+        verify_controls(read(args.out/"public.json")["models"])
     if args.check and read(args.out/"public.json") != read(DEST/"public.json"):
         raise ValueError("X document evidence differs")
     if args.extra:

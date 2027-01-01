@@ -2,6 +2,7 @@
 from contextvars import ContextVar
 import hashlib
 from importlib import import_module
+from itertools import pairwise
 import json
 import re
 from pathlib import Path
@@ -64,16 +65,69 @@ def _sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _data_folder(folder):
+    """Only bundled profiles share files. Standalone exports are self-contained."""
+    catalog = Path(__file__).resolve().parent / "models"
+    if folder.parent == catalog and folder.name in ("quota-both-B-reuse", "quota-both-B-unicode"):
+        return catalog / "quota-both-B"
+    return folder
+
+
+def _complete(piece):
+    try:
+        piece.decode("utf8")
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
+def _coverage_rules(profile, surface, cutoff):
+    # A rule consumes two incomplete atoms only. No ordinary token or control
+    # can be touched, and the complete replacement must carry the same bytes.
+    mode = profile.get("mode")
+    if mode not in ("reuse", "unicode") or not profile.get("pairs"):
+        raise ValueError("Invalid coverage profile")
+    alphabet = _byte_map()
+    seen = set()
+    for row in profile["pairs"]:
+        if (len(row) != (4 if mode == "reuse" else 2) or
+                any(type(i) is not int or not 128 <= i < cutoff for i in row)):
+            raise ValueError("Bad coverage rule")
+        a, b, *out = row
+        x, y, *new = [bytes(map(alphabet.__getitem__, surface[i])) for i in row]
+        if ((a, b) in seen or _complete(x) or _complete(y) or not _complete(x + y)
+                or b"\xef\xbf\xbd" in x + y
+                or (out and (b"".join(new) != x + y or not all(map(_complete, new))))):
+            raise ValueError("Invalid UTF-8 coverage replacement")
+        seen.add((a, b))
+        yield a, b, out
+
+
+def _spans(first, shifts):
+    spans = first.offsets
+    if shifts:
+        ids = first.ids
+        for i, a in enumerate(ids[:-1]):
+            if a in shifts and (move_left := shifts[a].get(ids[i + 1])) is not None:
+                # ByteLevel gives both fragments the shared character. Assign
+                # it to the side which now contains all of its UTF-8 bytes.
+                cut = spans[i + 1][0] if move_left else spans[i][1]
+                spans[i] = (spans[i][0], cut)
+                spans[i + 1] = (cut, spans[i + 1][1])
+    return spans
+
+
 class Encoding:
     """IDs in the output vocabulary and character offsets in the original text."""
-    def __init__(self, base, ids, widths):
+    def __init__(self, base, ids, widths, shifts=None):
         self._base = base
         self.ids = ids
         self._widths = widths
+        self._shifts = shifts
 
     @property
     def offsets(self):
-        offsets = self._base.offsets
+        offsets = _spans(self._base, self._shifts)
         spans = []
         p = 0
         for token in self.ids:
@@ -99,6 +153,7 @@ class SuperBPE:
             raise ImportError("Run python -m rai_superbpe._native.build first")
         folder = Path(folder)
         self.manifest = meta = json.loads((folder/"manifest.json").read_bytes())
+        folder = _data_folder(folder)
         stage1, rules = folder/"stage1.json", folder/"rules.tsv"
         if (_sha(stage1), _sha(rules)) != (meta["stage1_sha256"], meta["rules_sha256"]):
             raise ValueError("Damaged SuperBPE bundle")
@@ -128,7 +183,22 @@ class SuperBPE:
             self.rules.append((a,b))
             surface.append(surface[a]+surface[b])
             self.parts.append(self.parts[a]+self.parts[b])
+        fitted = len(surface)
+        self._shifts = {}
+        self._repairs = {}
+        profile = meta.get("coverage")
+        self.coverage = None if profile is None else profile["mode"]
+        if profile is not None:
+            for a, b, out in _coverage_rules(profile, surface, n):
+                if out:
+                    self._shifts.setdefault(a, {})[b] = len(surface[out[0]]) < len(surface[a])
+                else:
+                    self.rules.append((a, b))
+                    surface.append(surface[a] + surface[b])
+                    self.parts.append((a, b))
         size = len(surface)
+        if profile is not None and meta.get("rules") != len(self.rules):
+            raise ValueError("Coverage rule count differs from the manifest")
         if size!=meta["vocab"] or len(set(surface))!=size:
             raise ValueError("Invalid or duplicate token")
         perm = list(range(size))
@@ -138,9 +208,15 @@ class SuperBPE:
             if alignment["rules_sha256"]!=_sha(rules) or alignment["permutation_sha256"]!=_sha(path):
                 raise ValueError("Alignment for a different bundle")
             perm = json.loads(path.read_bytes())
-            if sorted(perm)!=list(range(size)) or perm[:128]!=list(range(128)):
+            if sorted(perm)!=list(range(fitted)) or perm[:128]!=list(range(128)):
                 raise ValueError("Invalid ID permutation")
+            perm.extend(range(fitted, size))
         self.perm = perm
+        if self.coverage == "reuse":
+            for a, b, x, y in profile["pairs"]:
+                self._repairs.setdefault(perm[a], {})[perm[b]] = (perm[x], perm[y])
+        self._starts = frozenset(self._repairs)
+        self._reused = frozenset(pair for table in self._repairs.values() for pair in table.values())
         self._vocab = dict(zip(surface,perm))
         self._surface = [""]*size
         self._expansion = [()] * size
@@ -191,22 +267,39 @@ class SuperBPE:
 
     def _second(self, first):
         if self._merger is not None:
-            return [self._merger.merge(e.ids) for e in first]
-        symbols = [self._symbols(e) for e in first]
-        if len(symbols)==1:
-            return [self.tail.encode(symbols[0], add_special_tokens=False).ids]
-        return [e.ids for e in self.tail.encode_batch_fast(symbols, add_special_tokens=False)]
+            rows = [self._merger.merge(e.ids) for e in first]
+        else:
+            symbols = [self._symbols(e) for e in first]
+            if len(symbols)==1:
+                rows = [self.tail.encode(symbols[0], add_special_tokens=False).ids]
+            else:
+                rows = [e.ids for e in self.tail.encode_batch_fast(symbols, add_special_tokens=False)]
+        if self._repairs:
+            for row in rows:
+                self._repair(row)
+        return rows
+
+    def _repair(self, row):
+        if not self._starts.isdisjoint(row):
+            for i in range(len(row) - 1):
+                right = self._repairs.get(row[i])
+                if right and (replacement := right.get(row[i + 1])):
+                    row[i], row[i + 1] = replacement
+        return row
+
+    def _offsets(self, first):
+        return _spans(first, self._shifts)
 
     def encode(self, text, add_special_tokens=False):
         model = self._raw if self.encode_special_tokens else self.base
         base = model.encode(text, add_special_tokens=add_special_tokens)
-        return Encoding(base,self._second([base])[0],self._widths)
+        return Encoding(base,self._second([base])[0],self._widths,self._shifts)
 
     def encode_batch(self, texts, add_special_tokens=False, *, literal=False):
         model = self._raw if literal or self.encode_special_tokens else self.base
         first = model.encode_batch(texts, add_special_tokens=add_special_tokens)
         second = self._second(first)
-        return [Encoding(e,ids,self._widths) for e,ids in zip(first,second,strict=True)]
+        return [Encoding(e,ids,self._widths,self._shifts) for e,ids in zip(first,second,strict=True)]
 
     def raw_batch(self, texts, *, normalized=False):
         """Fast IDs without offsets. Set normalized only for already-normalized corpus text."""
@@ -239,6 +332,27 @@ class SuperBPE:
         return TokenStream(self,text)
 
     def expand(self, ids):
+        # Reuse moves a byte boundary without creating a new ID. The original
+        # stage-one segmentation can only be recovered from the complete text.
+        if self._reused:
+            ids = list(ids)
+            if not self._reused.isdisjoint(pairwise(ids)) and all(0 <= i < len(self._expansion) for i in ids):
+                result, chunk = [], bytearray()
+                for i in [*ids, None]:
+                    if i is not None and i >= 128:
+                        chunk.extend(self._pieces[i])
+                        continue
+                    if chunk:
+                        try:
+                            text = chunk.decode("utf8")
+                        except UnicodeDecodeError:
+                            break  # Fragmentary input: preserve its raw bytes below.
+                        result.extend(self._normalized.encode(text, add_special_tokens=False).ids)
+                        chunk.clear()
+                    if i is not None:
+                        result.append(i)
+                else:
+                    return result
         result = []
         for i in ids:
             if not 0 <= i < len(self._expansion):

@@ -2,10 +2,11 @@
 import os
 
 from rai_superbpe import DEFAULT, available, display_name
+from rai_superbpe.names import COVERAGE
 from .common import ROOT, read
 from .gate import BASELINES, ORDER
 from .syntax import FAMILIES, WINDOWS
-from .xlinguistic import COVERAGE, PUBLISHED
+from .xlinguistic import COVERAGE as X_COVERAGE, PUBLISHED
 from .xvariants import X_KEYS, coverage_key
 
 PAGES = {
@@ -34,7 +35,7 @@ def structured(results):
     packaged = set(available())
     if any(not packaged.issubset(results[topic]["models"]) for topic in PAGES):
         return {}
-    coverage, audit = read(COVERAGE), read(PUBLISHED)
+    coverage, audit = read(X_COVERAGE), read(PUBLISHED)
     if (coverage["tokenizer"] != DEFAULT or coverage["inputs"]["g2"] != results["g2"]["sha256"]
             or coverage["inputs"]["ud"] != results["syntax"]["file_sha256"]
             or any(results["gate"][k] != v for k, v in audit.items() if k != "models")
@@ -45,14 +46,16 @@ def structured(results):
             for field, value in results[k]["models"][DEFAULT].items())
             or base["public"]["positions"] != results["gate"]["models"][DEFAULT]["tokens"]
             or base["public"]["positions"] != results["diagnostics"]["models"][DEFAULT]["stage2"]["final_tokens"]):
-        raise ValueError("SuperBPE B differs from the X reference")
+        raise ValueError("SuperBPE B Unicode differs from the X reference")
     rows = {}
     for name in X_KEYS:
         key = coverage_key(name)
         row, extra = coverage["models"][key], audit["models"][key]
         if (row["public"]["positions"] != extra["positions"]
-                or any(row["domains"][d]["positions"] != extra["domains"][d]["positions"] for d in ORDER)):
-            raise ValueError(f"Inconsistent X counts for {name}")
+                or any(row[k]["vocab_size"] != base[k]["vocab_size"] for k in ("g2", "syntax"))
+                or any(row["domains"][d][k] != extra["domains"][d][k]
+                       for d in ORDER for k in ("positions", "ids_sha256"))):
+            raise ValueError(f"Inconsistent X measurements for {name}")
         rows[name] = dict(row, audit=extra)
     return rows
 
@@ -82,7 +85,7 @@ def overview(results, x):
             f"**{model('x-learned')}** used {probes['x-learned']['overall']['tokens']:,} positions "
             f"on G2 and {ud['x-learned']['tokens']:,} on Romanian-RRT. "
             f"It missed {ud['x-learned']['overall']['missed']['64']} arcs at width 64, "
-            f"compared with {ud[DEFAULT]['overall']['missed']['64']} for its SuperBPE B base."
+            f"compared with {ud[DEFAULT]['overall']['missed']['64']} for its SuperBPE B Unicode base."
         )
     yield table(["Evaluation", "Flat", "Structured", "Flat data"], (
         [f"[{title}]({key}.md)", len(results[key]["models"]), len(x), f"[JSON]({key}.json)"]
@@ -130,8 +133,9 @@ def g2(data, x):
     )
     if x:
         yield (
-            "For X, vocabulary size counts only the 96,000 base IDs. The ending, shape and mark "
-            "fields are separate. X uses the same Romanian normalization as its SuperBPE B base."
+            f"For X, vocabulary size counts only the {data['models'][DEFAULT]['vocab_size']:,} base IDs. "
+            "The ending, shape and mark fields are separate. X uses the Romanian normalization of "
+            "SuperBPE B Unicode."
         )
     yield "[Domains](#domains) · [Forms](#forms) · [Spelling](#spelling)"
     yield table(["Tokenizer", "Vocab", "Positions", "Pos./word ↓", "Bytes/pos. ↑", "Words/1k pos. ↑"], (
@@ -241,6 +245,11 @@ def diagnostics(data, x):
              f"{r['savings']['letters_across_whitespace'] / sum(r['savings'].values()):.1%}",
              f"{r['types_used']:,} / {r['rules']:,}", r["max_width"]] for n, r in tails
         ))
+        if any(n in models for n in COVERAGE):
+            yield (
+                "The Unicode count includes 512 additional merge rules. Reuse moves the boundary between two "
+                "tokens while keeping both positions, so it adds no tail entries or token savings."
+            )
         yield (
             f"All {sum(r['verified_documents'] for _, r in tails):,} model-document pairs matched "
             "both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. "
@@ -392,7 +401,7 @@ def pages(directory, results):
     try:
         methods = os.path.relpath(ROOT / "docs/linguistic.md", directory).replace(os.sep, "/")
         index = os.path.relpath(ROOT / "docs/model-index.md", directory).replace(os.sep, "/")
-        coverage = os.path.relpath(ROOT / "reports/x2/coverage.json", directory).replace(os.sep, "/")
+        coverage = os.path.relpath(ROOT / "reports/structured/coverage.json", directory).replace(os.sep, "/")
         audit = os.path.relpath(ROOT / "reports/linguistic/x.json", directory).replace(os.sep, "/")
     except ValueError:  # output on a separate Windows drive
         methods = None
@@ -407,13 +416,16 @@ def pages(directory, results):
         if x and methods:
             links.extend([f"[X coverage]({coverage})", f"[X packing and gate]({audit})"])
         key = ("Romanian shares refer to the tokenizer training mix by character count. "
-               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. "
-               f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present.")
+               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. ")
+        if any(n in results["g2"]["models"] for n in COVERAGE):
+            key += "B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. "
+        key += f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present."
         if x:
             key += (
                 "\n\nOne position holds one flat ID or a structured X tuple (base, ending, shape, mark). "
-                "The four X rows follow the flat rows. X parallel and X adaptive use the same encoding "
-                "and tie on all input measurements. Position counts measure sequence length only."
+                "The four X rows follow the flat rows and use SuperBPE B Unicode as their base. "
+                "X parallel and X adaptive use the same encoding and tie on all input measurements. "
+                "Position counts measure sequence length only."
             )
         documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
     return documents
