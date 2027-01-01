@@ -149,7 +149,7 @@
 <circle cx="972.00" cy="262.75" r="3" fill="#8051a4"/>
 <text x="984" y="267.7522935" text-anchor="start" font-size="17" font-weight="700" fill="#8051a4">C</text>
 <text x="771" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#162f43">Content entries retained</text>
-<text x="25" y="618" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">A, B and C first share their parent’s BPE merges. Cross-word rules begin after 63,872, 79,872 and 87,872 content entries.</text>
+<text x="25" y="618" text-anchor="start" font-size="15" font-weight="400" fill="#162f43">At 0%, the variant ties its parent. A, B and C share the first 63,872, 79,872 and 87,872 entries with it, respectively.</text>
 <text x="25" y="641" text-anchor="start" font-size="14" font-weight="400" fill="#4b6477">Whiskers and shading above show 95% article bootstrap intervals. Lines connect measured prefixes.</text>
 <path d="M25.00 665.00 L1015.00 665.00" fill="none" stroke="#ccd9e1" stroke-width="1" stroke-dasharray="none"/>
 <text x="25" y="699" text-anchor="start" font-size="20" font-weight="700" fill="#162f43">C    Positions saved by X over the same 96k SuperBPE B prefix</text>

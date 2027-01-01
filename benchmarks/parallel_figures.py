@@ -115,11 +115,20 @@ def parallel(data):
     return c.svg()
 
 
+def percent_number(value, places):
+    """Keep small measured differences visible at the scale of the paired comparisons."""
+    if 0 < abs(value) < 0.001:
+        return f"{value:.2g}"
+    if 0 < abs(value) < 0.1:
+        places = 3
+    return f"{value:.{places}f}"
+
+
 def savings(data):
     names = [*X_KEYS, B96, COVERAGE[0], PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4", "qwen4", "o200k", "mistral5",
              "inkling", "glm54", "deepseek", "llama-3-8b", "kimi"]
     bottom = 206 + 45*len(names)
-    c = Chart(bottom+75, "Positions saved by X and SuperBPE B Unicode on two parallel corpora",
+    c = Chart(bottom+100, "Positions saved by X and SuperBPE B Unicode on two parallel corpora",
               "Savings against each named reference, separately for Romanian and English.")
     c.label(24, 40, "Does the advantage hold on news?", 26, INK, 700)
     c.label(24, 71, "Fewer input positions   /   a flat token or a structured X position   /   no price assumed", 17, MUTED)
@@ -143,14 +152,18 @@ def savings(data):
                 name_at(c, name, mid)
             for key, dy, color in (("flores", -8, BLUE), ("wmt", 8, GOLD)):
                 comparison = "vs_default" if name in X_KEYS else "default_vs_row"
-                value = data["corpora"][key]["models"][name][comparison][lang]["saved"]
+                models = data["corpora"][key]["models"]
+                tied = models[name][lang]["tokens"] == models[DEFAULT][lang]["tokens"]
+                value = models[name][comparison][lang]["saved"]
                 y = mid+dy
                 line(c, offset, y, offset+5*value[0], y, color+"44", 4)
                 whisker(c, lambda a, x=offset: x+5*a, y, value, color, dy > 0)
-                places = 3 if 0 < abs(value[0]) < 0.1 else 1
-                c.label(offset+350, y+5, f"{value[0]:.{places}f}%", 14, color, 600, "end")
+                text = "Tie" if tied else percent_number(value[0], 1) + "%"
+                c.label(offset+350, y+5, text, 14, color, 600, "end")
     c.label(24, bottom+43, "Paired 95% intervals resample whole articles. X adaptive and X parallel share an encoder.", 14, MUTED)
     c.label(24, bottom+64, "B Unicode and X normalize one sentence per language on FLORES and none on WMT16.", 14, MUTED)
+    news = data["corpora"]["wmt"]
+    c.label(24, bottom+85, f'Tie means equal totals in that language. WMT16 covers {news["n"]:,} pairs from {news["articles"]} articles.', 15, INK, 600)
     return c.svg()
 
 
@@ -220,7 +233,7 @@ def vocabulary(data):
             dot(c, px, round(py,2), color, r=3)
         c.label(984, v(saved[-1][0])+5, name[-1], 17, color, 700)
     c.label(771, 586, "Content entries retained", 16, INK, 600, "middle")
-    c.label(25, 618, "A, B and C first share their parent’s BPE merges. Cross-word rules begin after 63,872, 79,872 and 87,872 content entries.", 15, INK)
+    c.label(25, 618, "At 0%, the variant ties its parent. A, B and C share the first 63,872, 79,872 and 87,872 entries with it, respectively.", 15, INK)
     c.label(25, 641, "Whiskers and shading above show 95% article bootstrap intervals. Lines connect measured prefixes.", 14, MUTED)
     line(c, 25, 665, 1015, 665)
     c.label(25, 699, "C    Positions saved by X over the same 96k SuperBPE B prefix", 20, INK, 700)

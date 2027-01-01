@@ -27,12 +27,12 @@ The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold th
 
 ## How the coverage variants compare with B
 
-Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens.
+Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens. **Tie** means equal totals in that language. We omit the interval for a tie only when both bounds are zero.
 
 | Configuration | FLORES RO | FLORES EN | WMT16 RO | WMT16 EN |
 | --- | ---: | ---: | ---: | ---: |
-| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0 | 0 | 0 | 0 |
-| SuperBPE B Unicode · 65% Romanian · digits + hyphens | -8 | -8 | 0 | 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Tie | Tie | Tie | Tie |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | -8 | -8 | Tie | Tie |
 
 ![Selected translations and the separate spacing control](../figures/parallel.svg)
 
@@ -223,8 +223,8 @@ Each **compression and fertility** table divides pooled Unicode characters by po
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.22% [-1.44, -1.00] | -0.85% [-1.07, -0.64] | -1.21% [-1.42, -0.99] | -0.84% [-1.05, -0.63] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.75% [-0.90, -0.61] | 3.89% [3.69, 4.11] | -0.75% [-0.89, -0.60] | 4.05% [3.83, 4.29] |
 | SuperBPE A · 70% Romanian · standard | -0.15% [-0.53, 0.22] | 5.10% [4.73, 5.47] | -0.15% [-0.53, 0.22] | 5.37% [4.96, 5.79] |
-| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.02% [0.00, 0.04] | 0.02% [0.00, 0.04] | 0.02% [0.00, 0.04] | 0.02% [0.00, 0.04] |
-| SuperBPE B · 65% Romanian · digits + hyphens | 0.02% [0.00, 0.04] | 0.02% [0.00, 0.04] | 0.02% [0.00, 0.04] | 0.02% [0.00, 0.04] |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.017% [0.002, 0.035] | 0.017% [0.002, 0.037] | 0.017% [0.002, 0.035] | 0.017% [0.002, 0.037] |
+| SuperBPE B · 65% Romanian · digits + hyphens | 0.017% [0.002, 0.035] | 0.017% [0.002, 0.037] | 0.017% [0.002, 0.035] | 0.017% [0.002, 0.037] |
 | SuperBPE A · 65% Romanian · standard | 0.53% [0.18, 0.89] | 0.98% [0.61, 1.35] | 0.54% [0.18, 0.90] | 0.99% [0.62, 1.37] |
 | SuperBPE B · 70% Romanian · standard | 1.10% [0.79, 1.42] | 5.57% [5.25, 5.89] | 1.11% [0.80, 1.44] | 5.90% [5.54, 6.26] |
 | SuperBPE C · 70% Romanian · digits + hyphens | 1.69% [1.47, 1.91] | 5.39% [5.17, 5.61] | 1.72% [1.50, 1.94] | 5.69% [5.45, 5.94] |
@@ -462,10 +462,10 @@ Each **compression and fertility** table divides pooled Unicode characters by po
 | SuperBPE A · 70% Romanian · digits + hyphens | -1.89% [-2.26, -1.51] | 2.89% [2.58, 3.22] | -1.85% [-2.21, -1.49] | 2.97% [2.64, 3.33] |
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.56% [-1.84, -1.28] | -1.09% [-1.41, -0.75] | -1.53% [-1.81, -1.26] | -1.08% [-1.39, -0.75] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.47% [-0.66, -0.28] | 3.71% [3.44, 4.00] | -0.47% [-0.65, -0.28] | 3.85% [3.56, 4.16] |
-| SuperBPE A · 70% Romanian · standard | -0.04% [-0.65, 0.68] | 4.55% [4.03, 5.18] | -0.04% [-0.65, 0.68] | 4.77% [4.20, 5.47] |
-| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] |
-| SuperBPE B · 65% Romanian · digits + hyphens | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] |
-| SuperBPE A · 65% Romanian · standard | 0.32% [-0.28, 1.04] | 0.65% [0.04, 1.37] | 0.32% [-0.27, 1.05] | 0.65% [0.04, 1.39] |
+| SuperBPE A · 70% Romanian · standard | -0.043% [-0.65, 0.68] | 4.55% [4.03, 5.18] | -0.043% [-0.65, 0.68] | 4.77% [4.20, 5.47] |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Tie | Tie | Tie | Tie |
+| SuperBPE B · 65% Romanian · digits + hyphens | Tie | Tie | Tie | Tie |
+| SuperBPE A · 65% Romanian · standard | 0.32% [-0.28, 1.04] | 0.65% [0.040, 1.37] | 0.32% [-0.27, 1.05] | 0.65% [0.040, 1.39] |
 | SuperBPE B · 70% Romanian · standard | 1.49% [0.97, 2.13] | 5.34% [4.85, 5.92] | 1.51% [0.98, 2.18] | 5.64% [5.09, 6.30] |
 | SuperBPE B · 65% Romanian · standard | 1.81% [1.36, 2.36] | 1.72% [1.29, 2.23] | 1.84% [1.38, 2.42] | 1.75% [1.31, 2.28] |
 | SuperBPE C · 70% Romanian · digits + hyphens | 2.20% [1.93, 2.47] | 5.34% [5.04, 5.65] | 2.25% [1.97, 2.53] | 5.64% [5.30, 5.99] |

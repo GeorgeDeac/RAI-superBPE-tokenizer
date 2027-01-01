@@ -109,7 +109,8 @@ def render_assets(dest):
         "training-mix": "figures/training-mix",
         "segmentation": "figures/segmentation",
         **{name: "figures/" + name for name in (
-            "g2-rates", "g2-paired", "translation-rates", "compression-loss", "prompt-savings", "rai-context"
+            "g2-rates", "g2-paired", "translation-rates", "paired-savings", "vocabulary",
+            "compression-loss", "prompt-savings", "rai-context"
         )},
         "byte-coverage": "coverage/g2",
     }.items():

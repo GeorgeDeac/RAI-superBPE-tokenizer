@@ -429,7 +429,9 @@ Against the ten multilingual references from Amazon Ergo through Kimi in this ch
 
 [![SuperBPE B Unicode compared with the reference and X configurations on FLORES-200 and WMT16.](reports/figures/paired-savings.svg)](reports/figures/paired-savings.svg)
 
-We also shortened each vocabulary to the same **80,174 content entries**. A retains 16,302 second-stage entries, B retains 302 and C has yet to reach its second stage. With 65% Romanian training text and the digit and hyphen rules, they save **18.06%, 6.70% and 0%** on Romanian news against the matching BPE. [All 507 measurements](reports/parallel/vocabulary.md)
+**Tie** means equal token totals. On [WMT16](reports/parallel/README.md#wmt16-news), B, B Reuse and B Unicode each used **43,938 Romanian tokens** and **44,980 English tokens** across 1,999 pairs. On FLORES-200, B Unicode saved **eight tokens in each language** compared with both other variants (about 0.017%).
+
+We also shortened each vocabulary to the same **80,174 content entries**. A retains 16,302 second-stage entries, B retains 302 and C has yet to reach its second stage. On Romanian news, A and B save **18.06%** and **6.70%** against the matching BPE. C ties its parent because they still share the same vocabulary. [All 507 measurements](reports/parallel/vocabulary.md)
 
 [![Romanian and English token lengths as the vocabulary grows, with the three SuperBPE allocations compared at equal sizes.](reports/figures/vocabulary.svg)](reports/figures/vocabulary.svg)
 

@@ -286,6 +286,31 @@ def test_coverage_length_changes_on_matched_inputs():
         check_reduction(spacing[B96][field], spacing[unicode][field], saved)
 
 
+def test_savings_distinguish_ties_from_small_differences():
+    from xml.etree import ElementTree
+    from benchmarks.parallel_report import savings_interval
+
+    models = read(DEST/"summary.json")["corpora"]["wmt"]["models"]
+    base, unicode = models[B96], models[DEFAULT]
+    for lang, total in (("ro", 43938), ("en", 44980)):
+        assert all(models[n][lang]["tokens"] == total for n in (B96, *COVERAGE))
+        assert savings_interval(base["default_vs_row"][lang]["saved"], base, unicode, lang) == "Tie"
+    assert savings_interval([0, -0.02, 0.02], base, unicode, "ro") == "Tie [-0.020, 0.020]"
+    different = {"ro": {"tokens": 43939}}
+    for x in (-0.002, 0.002):
+        assert savings_interval([x, x, x], base, different, "ro").startswith(f"{x:.3f}%")
+
+    svg = ElementTree.parse(DEST.parent/"figures/paired-savings.svg")
+    labels = [node.text for node in svg.iterfind(".//{*}text")]
+    assert labels.count("Tie") == 4
+    assert labels.count("0.017%") == 4
+    assert "0.0%" not in labels
+    report = (DEST/"README.md").read_text(encoding="utf-8")
+    for n in (B96, COVERAGE[0]):
+        assert f"| {label(n)} | Tie | Tie | Tie | Tie |" in report
+        assert f"| {label(n)} | 0.017%" in report
+
+
 def test_saved_sweep_shares_parent_until_second_stage():
     data = read_counts(DEST/"sweep.json.gz")
     assert data["grid"] == GRID and len(GRID) == 32

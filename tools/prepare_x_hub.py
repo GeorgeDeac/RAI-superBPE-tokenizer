@@ -58,8 +58,11 @@ def assemble(source, destination):
         for name in ("config.json", "model.safetensors"):
             shutil.copyfile(source / relative.removeprefix("checkpoints/unicode/") / name, folder / name)
     (destination / "assets").mkdir()
-    for name in ("savings", "loss"):
-        svg = (MIXED / (name + ".svg")).read_text("utf-8")
+    figures = ROOT / "reports" / "figures"
+    for name, folder in (("savings", MIXED), ("loss", MIXED), ("romanian-english", figures),
+                         ("paired-savings", figures), ("vocabulary", figures)):
+        source = "parallel" if name == "romanian-english" else name
+        svg = (folder / (source + ".svg")).read_text("utf-8")
         (destination / "assets" / (name + ".png")).write_bytes(resvg_py.svg_to_bytes(svg_string=svg, width=2160))
     for name in ("LICENSE", "NOTICE"):
         shutil.copyfile(ROOT / name, destination / name)
