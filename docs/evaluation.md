@@ -1,5 +1,7 @@
 # Reproduce the comparisons
 
+Start with the [benchmark and test index](benchmark-index.md) to select a study. The [experiment guide](experiments.md) covers incremental runs against saved comparisons, including how to test a new checkpoint without rerunning the whole field.
+
 Use the repository root. The installed package alone includes the model catalog. All evaluation inputs, comparison code and reports below live in the source checkout. The commands write fresh runs under `out/` unless you choose another path.
 
 ## Offline path

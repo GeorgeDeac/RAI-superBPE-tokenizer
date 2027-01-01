@@ -168,6 +168,11 @@ The same 1,601,151 whitespace-separated words go through every tokenizer with th
 
 ## Benchmark plots
 
+[**Benchmark and test index**](docs/benchmark-index.md) · [Evaluate a new checkpoint](docs/experiments.md) · [Reproduce the published results](#reproduce-the-results)
+
+<!-- benchmark-candidates -->
+<!-- /benchmark-candidates -->
+
 [Compare tokenizers by task](reports/leaderboards/README.md) to see how the rankings change with spelling, text type, prompt length and CPU workload. The tables use the full set of tokenizers measured on each task. The expandable charts below follow the corresponding RAI comparisons.
 
 [Romanian documents](#romanian-documents) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Informal Romanian](#informal-romanian-and-spelling) · [Translations](#romanian-and-english-on-the-same-content) · [FLORES+](#flores-bake-off) · [Rai-150M transfer](#rai-150m-after-vocabulary-transfer) · [Model loss](#compression-and-model-quality) · [Prompt savings](#how-much-space-does-superbpe-save-on-long-prompts) · [Generation](#rai-150m-generation) · [CPU speed](#cpu-speed-and-streaming)
@@ -809,6 +814,30 @@ To [rebuild the coverage profiles](docs/training.md#rebuild-the-byte-coverage-pr
 
 ## Reproduce the results
 
+The [benchmark and test index](docs/benchmark-index.md) lists the question each study answers, the data it needs, its results and the corresponding test modules. From a source checkout, use `rai-bench` to evaluate a fit or replay the original studies.
+
+~~~sh
+python -m pip install -e ".[test,analysis]"
+rai-bench run superBPE-unicode --preset quick
+rai-bench replay --mode check
+~~~
+
+**Rerunning one study?** Use `rai-bench replay --mode check --suite sensitivity` for focused tests. To regenerate the supported sensitivity charts and shared tables from saved counts, run `rai-bench replay --mode render --suite sensitivity reports`. Each replay writes a job table to `jobs/README.md` in its output directory. Preview a fresh measurement with `rai-bench replay --mode measure --suite sensitivity --dry-run`.
+
+**Trying a different training mix?** After [training a checkpoint](docs/training.md#train-and-load-a-small-model) in `out/super`, register its directory once. The following commands measure only that checkpoint and compare it with archived tokenizers on matching inputs.
+
+~~~sh
+rai-bench register newmix --path out/super
+rai-bench run newmix --suite compression linguistic sensitivity
+rai-bench compare newmix superBPE-unicode
+rai-bench status newmix
+~~~
+
+Open `out/bench/experiments/newmix/report/README.md` for rankings, charts and confidence intervals. Repeat the run to resume it. A change to a checkpoint, input or benchmark implementation invalidates the affected measurements. The [experiment guide](docs/experiments.md) covers presets, private inputs, regression checks and explicit promotion. Local experiments leave the published comparisons and tokenizer files untouched.
+
+<details>
+<summary><strong>Run individual checks directly with Python</strong></summary>
+
 Run the tests and rebuild the statistics from the included counts without downloading any language models.
 
 ```sh
@@ -831,6 +860,8 @@ python -m benchmarks.compare_noise --check
 python -m benchmarks.compare_domains --check
 python -m benchmarks.compare_context --check
 ```
+
+</details>
 
 The [cross-tokenizer comparison guide](reports/leaderboards/README.md#reproduce) lists the pinned inputs and commands for re-encoding each panel.
 

@@ -1,5 +1,7 @@
 # Runtime and language-model benchmarks
 
+See the [benchmark and test index](benchmark-index.md) for all published studies and the [experiment guide](experiments.md) for CPU, Transformers, proxy training and CUDA measurements on new checkpoints.
+
 Run these commands from the repository root with Python 3.11 or newer. The checkout
 contains the drivers, tokenizer bundles and public Romanian documents. The drivers
 do not download data or weights.

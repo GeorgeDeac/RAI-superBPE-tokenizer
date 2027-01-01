@@ -8,6 +8,7 @@ NumPy. The optional compiled learner is for large samples.
 See [how SuperBPE works](../README.md#how-superbpe-works) for the vocabulary
 allocations and [training data](training-data.md) for the source mixtures.
 The [model index](model-index.md) lists the IDs used in commands.
+After training, [register the output directory](experiments.md) to compare a new fit with the published tokenizers.
 
 ## Train and load a small model
 

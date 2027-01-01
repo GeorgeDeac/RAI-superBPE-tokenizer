@@ -219,6 +219,11 @@ assert raw.decode(raw.encode(source)) == source
 
 ## Romanian documents
 
+See the [benchmark and test index](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/benchmark-index.md) for all studies, or [compare a local checkpoint](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/experiments.md) with the published results.
+
+<!-- benchmark-candidates -->
+<!-- /benchmark-candidates -->
+
 On Wikipedia, books and legislation, SuperBPE B Unicode shortened **3,049 of 3,126 documents** compared with RAI BPE 96k. It tied on 37 and needed more tokens on 40. With this mix of text, 256 tokens hold about **183 words** with SuperBPE B Unicode and **155** with RAI BPE. That gives the same window room for roughly **18.4% more text**. [Capacity calculation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#matched-romanian-evaluation)
 
 ### Which tokenizer should I use?

@@ -43,6 +43,7 @@ Issues = "https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/issues"
 
 [project.scripts]
 rai-superbpe = "rai_superbpe.__main__:main"
+rai-bench = "rai_superbpe.bench:main"
 rai-train = "rai_superbpe.train:main"
 rai-serve = "rai_superbpe.serving.server:main"
 
