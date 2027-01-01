@@ -22,6 +22,11 @@ def check(directory):
     }[info["model"]]
     assert not info["aligned"] and info["vocab"] == raw.get_vocab_size() == size
     assert isinstance(raw.model, models.SuperBPE) and raw.encode_special_tokens
+    mode = info.get("normalization", "romanian")
+    probe = "Şi a\u0306 <|im_end|> Ţară"
+    expected_text = {"romanian": "Și ă <|im_end|> Țară", "literal": probe}[mode]
+    probe_ids = raw.encode(probe).ids
+    assert all(i >= 128 for i in probe_ids) and raw.decode(probe_ids) == expected_text
     assert raw.encode(sample).ids == raw.encode_batch_fast([sample])[0].ids == expected
     assert raw.encode(sample).offsets == offsets and raw.decode(expected) == sample
     assert raw.encode(text).ids == ids
@@ -34,6 +39,7 @@ def check(directory):
         tokenizer.save_pretrained(temp)
         reloaded = AutoTokenizer.from_pretrained(temp, local_files_only=True, trust_remote_code=False)
         assert reloaded.encode(text) == ids and len(reloaded) == size
+        assert reloaded.encode(probe) == probe_ids and reloaded.decode(probe_ids) == expected_text
         row = reloaded(sample, return_offsets_mapping=True)
         assert row.input_ids == expected and row.offset_mapping == offsets
         for i in range(128):

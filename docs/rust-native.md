@@ -50,6 +50,7 @@ The [preparation script](../tools/prepare_rust.py) checks out [Tokenizers v0.23.
 
 ```sh
 python -m rai_superbpe export-rust out/romanian
+python -m rai_superbpe --normalization literal export-rust out/literal
 python -m rai_superbpe list
 # Optional example with the saved embedding permutation
 python -m rai_superbpe --aligned export-rust out/romanian-aligned
@@ -57,13 +58,15 @@ python -m rai_superbpe --model quota-both-B-reuse export-rust out/reuse
 python -m rai_superbpe --model quota-both-B export-rust out/b96
 ```
 
+The default `--normalization romanian` applies NFC and maps Romanian cedillas to comma-below letters. Choose `--normalization literal` to preserve the original UTF-8 bytes, including decomposed accents. The exporter stores that choice in the tokenizer itself. Both modes treat control spellings in ordinary text as text. Use the same normalization as your training data when comparing IDs or reusing a cache.
+
 Exporting checks the stored model hashes, vocabulary, literal controls and reload behavior. The exporter refuses to overwrite an existing folder. It produces these files.
 
 | File | Purpose |
 |---|---|
 | `tokenizer.json` | All model data, normalization, splits, both stages, decoder and control policy |
 | `tokenizer_config.json` | Transformers metadata, control roles and left padding |
-| `rust_native.json` | Source model, manifest digest, profile, vocabulary size, ID layout, Tokenizers version and file hashes |
+| `rust_native.json` | Source model, manifest digest, profile, vocabulary size, ID layout, normalization, Tokenizers version and file hashes |
 | `README.md`, `LICENSE`, `NOTICE` | Distribution and attribution |
 
 For the following example a second environment only needs Transformers, NumPy and the compatible Tokenizers wheel. No RAI import, class registration or model-specific Python code is required. Keep both JSON files together for Transformers.
@@ -84,13 +87,19 @@ raw = Tokenizer.from_file("out/romanian/tokenizer.json")
 assert raw.encode(text).ids == tok.encode(text)
 assert raw.encode(" de la").ids == [80002]
 assert raw.decode(raw.encode(text).ids) == text
+
+probe = "Şi a\u0306 <|im_end|>"
+literal = Tokenizer.from_file("out/literal/tokenizer.json")
+assert raw.decode(raw.encode(probe).ids) == "Și ă <|im_end|>"
+assert literal.decode(literal.encode(probe).ids) == probe
+assert all(i >= 128 for i in literal.encode(probe).ids)
 ```
 
 Use `python -I tools/check_rust.py out/romanian` to test the default export independently. It checks all 128 control spellings and verifies that no RAI or remote modules were imported. Loading from a Hub ID will require a repository revision containing these exported files. Passing a local directory is sufficient today.
 
 ## What runs inside the model
 
-1. Tokenizers applies the saved Unicode normalizer and split expression, then the original byte-level BPE. A word boundary can still stop a first-stage merge.
+1. Tokenizers applies the saved Unicode normalizer in Romanian mode and skips normalization in literal mode. Both modes use the same split expression and original byte-level BPE. A word boundary can still stop a first-stage merge.
 2. The [Rust implementation](../native/hf/superbpe.rs) takes the ordered first-stage IDs for one sequence. A priority queue chooses the lowest rank among adjacent pairs, breaking ties by leftmost position. Neighbor links invalidate obsolete candidates and avoid rescanning the sequence after each merge.
 3. Each merge retains the start and end of the contributing spans. Final word groups follow the existing fast adapter. A phrase can cover several words. A pre-split list passed with `is_split_into_words=True` deliberately keeps the supplied boundaries. Pair members stay separate.
 4. For B Unicode the ranked list includes the 512 additional merges. For B Reuse, 311 two-for-two rules run on the surviving IDs after all ranked merges. Each rule moves a byte boundary to one side of the shared character. The two outputs are complete UTF-8 pieces with exactly the original bytes. Rust adjusts both spans and leaves the token count unchanged.
@@ -118,7 +127,13 @@ assert ids == engine.raw_batch([" de la Čadca"])[0]
 
 adapter = RAISuperBPETokenizerFast.from_rai("quota-both-B-reuse", runtime_backend="rust")
 assert adapter(" ■", return_offsets_mapping=True).offset_mapping == [(0, 1), (1, 2)]
+
+literal = load(backend="rust", normalization="literal")
+assert literal.encode("<|im_end|>").ids == [4]
+assert literal.decode(literal.raw_batch(["Şi <|im_end|>"])[0]) == "Şi <|im_end|>"
 ```
+
+The same `normalization` keyword works with `load_path`, `RAISuperBPETokenizerFast.from_rai` and `rai_superbpe.rust_native.export_rust`. Calling `rust_tokenizer(engine)` copies the engine’s mode. The `literal=True` argument to `engine.encode_batch` controls recognition of reserved strings independently of normalization.
 
 The Python stream selects which text needs re-encoding and computes cache deltas. Rust encodes each selected chunk with both stages. The standalone JSON has no append or cache API. As in the standard package, `engine.encode()` recognizes controls by default. Use `raw_batch()` or `stream()` for untrusted text. The adapter and standalone JSON treat control spellings literally. The package keeps its existing `auto` selection. Request `rust` again when reopening a standard RAI bundle. Use `export-rust` to create the standalone JSON.
 

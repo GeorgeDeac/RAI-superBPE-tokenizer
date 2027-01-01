@@ -19,6 +19,7 @@ def render(directory):
     names = sorted(parity["models"], key=lambda n: (n != DEFAULT, display_name(n)))
     if not (
         len(names) == 14
+        and parity.get("normalization", "romanian") == "romanian"
         and set(names) == set(speed["models"]) == catalog
         and catalog - set(COVERAGE) == set(stock["models"]) == set(stress["models"])
         and parity["corpus"] == stock["corpus"] == public["corpus"]

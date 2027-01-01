@@ -2,6 +2,7 @@
 
 import json
 import pickle
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -81,6 +82,7 @@ def test_json_alone_and_special_tokens(folder):
     assert raw.encode(" Č").offsets == [(0, 2)]
     meta = json.loads((folder / "rust_native.json").read_bytes())
     assert meta["model"] == DEFAULT and meta["coverage"] == "unicode" and not meta["aligned"]
+    assert meta["normalization"] == "romanian" and raw.normalizer is not None
     assert raw.encode("    def").ids == [80023]
     assert raw.encode(" de la").ids == [80002]
     assert raw.encode("\n\t\tiffoo").ids == [326, 86110, 8052]
@@ -95,6 +97,36 @@ def test_json_alone_and_special_tokens(folder):
     assert Tokenizer.from_str(raw.to_str()).encode_special_tokens
     assert raw.add_tokens(["<new_piece>"]) == 1
     assert raw.encode("<new_piece>").ids == [raw.get_vocab_size() - 1]
+
+
+@native
+def test_literal_cli_export_and_reload(tmp_path, monkeypatch):
+    pytest.importorskip("transformers", minversion="5.27.1")
+    from transformers import AutoTokenizer
+
+    from rai_superbpe import RAISuperBPETokenizerFast
+    from rai_superbpe.__main__ import main
+    from rai_superbpe.native_json import native_chat_ids
+
+    dest = tmp_path / "literal"
+    args = ["rai-superbpe", "--aligned", "--normalization", "literal", "export-rust", str(dest)]
+    monkeypatch.setattr(sys, "argv", args)
+    main()
+    meta = json.loads((dest / "rust_native.json").read_bytes())
+    assert meta["normalization"] == "literal" and meta["aligned"]
+    raw = Tokenizer.from_file(str(dest / "tokenizer.json"))
+    assert raw.normalizer is None and raw.encode_special_tokens
+    hf = AutoTokenizer.from_pretrained(dest, local_files_only=True, trust_remote_code=False)
+    ref = RAISuperBPETokenizerFast.from_rai(aligned=True, runtime_backend="portable", normalization="literal")
+    text = "Şi a\u0306 <|im_end|> Ţară"
+    gold = ref(text, return_offsets_mapping=True)
+    row = raw.encode(text)
+    assert (row.ids, row.offsets) == (gold.input_ids, gold.offset_mapping)
+    assert hf(text, return_offsets_mapping=True).data == gold.data
+    assert all(i >= 128 for i in row.ids)
+    assert hf.decode(row.ids) == raw.decode(row.ids) == text
+    messages = [{"role": "user", "content": text}]
+    assert native_chat_ids(hf, messages) == ref.apply_chat_template(messages, return_dict=False)
 
 
 @native
@@ -172,11 +204,12 @@ def test_trusted_chat_delimiters(folder):
 @native
 @pytest.mark.parametrize("name", [B96, *COVERAGE])
 @pytest.mark.parametrize("aligned", [False, True])
-def test_native_runtime_rules_spans_and_stream(name, aligned):
+@pytest.mark.parametrize("normalization", ["romanian", "literal"])
+def test_native_runtime_rules_spans_and_stream(name, aligned, normalization):
     from tokenizers.decoders import DecodeStream
 
-    engine = load(name, aligned=aligned, backend="rust")
-    gold = load(name, aligned=aligned, backend="portable")
+    engine = load(name, aligned=aligned, backend="rust", normalization=normalization)
+    gold = load(name, aligned=aligned, backend="portable", normalization=normalization)
     assert engine.backend == "rust" and not hasattr(engine, "tail")
     assert engine.encode("<|im_end|>").ids == [4]
     engine.encode_special_tokens = True
@@ -187,21 +220,28 @@ def test_native_runtime_rules_spans_and_stream(name, aligned):
     model = raw.model
     for i, (a, b, *out) in enumerate(pairs):
         assert model.merge_ids([a, b]) == [gold.perm[idx] for idx in (out or [96000 + i])]
-    texts = ["", " Č", " ■", "Şi eu Ţi-am zis.", "a\u0306 ■ 🇷🇴", " <|im_end|>", TEXT]
+    mixed = "Şi a\u0306<|im_end|>Ţară"
+    trusted = engine.encode_batch([mixed])[0]
+    assert trusted.ids == engine.encode(mixed).ids == gold.encode(mixed).ids
+    assert trusted.offsets == gold.encode(mixed).offsets
+    assert trusted.ids.count(4) == 1
+    texts = ["", " Č", " ■", "Şi eu Ţi-am zis.", "a\u0306 ■ 🇷🇴", mixed, TEXT]
     texts.extend(gold.decode([gold.perm[a], gold.perm[b]]) for a, b, *_ in pairs)
     refs = gold.encode_batch(texts, literal=True)
     actual = engine.encode_batch(texts, literal=True)
     ids = [row.ids for row in refs]
-    assert engine.raw_batch(texts) == engine.raw_batch(list(map(normalize, texts)), normalized=True) == ids
+    decoded = texts if normalization == "literal" else list(map(normalize, texts))
+    assert engine.raw_batch(texts) == engine.raw_batch(decoded, normalized=True) == ids
+    assert all(i >= 128 for row in ids for i in row)
     assert engine.get_vocab() == raw.get_vocab() == gold.get_vocab()
-    for text, ref, row in zip(texts, refs, actual, strict=True):
+    for text, ref, row in zip(decoded, refs, actual, strict=True):
         assert (ref.ids, ref.offsets) == (row.ids, row.offsets)
         assert engine.expand(row.ids) == ref._base.ids
         stream = DecodeStream()
-        assert "".join(stream.step(raw, i) or "" for i in row.ids) == normalize(text)
+        assert "".join(stream.step(raw, i) or "" for i in row.ids) == text
     state = engine.stream()
     text, current = "", []
-    for char in "În ■ Žilina. Încă o zi la Čadca. 👩‍💻\nAzi <think> ş":
+    for char in "În ■ Žilina. Încă o zi la Čadca. 👩‍💻\nAzi <think> ş a\u0306":
         text += char
         delta = state.append(char)
         keep, tail = state.cache_update(delta, len(current))
@@ -214,12 +254,13 @@ def test_native_runtime_rules_spans_and_stream(name, aligned):
 
 @native
 @pytest.mark.parametrize("name", COVERAGE)
-def test_rust_fast_adapter_alignment_and_state(name):
+@pytest.mark.parametrize("normalization", ["romanian", "literal"])
+def test_rust_fast_adapter_alignment_and_state(name, normalization):
     pytest.importorskip("transformers", minversion="5.27.1")
     from rai_superbpe import RAISuperBPETokenizerFast as Fast
 
-    adapter = Fast.from_rai(name, runtime_backend="rust", aligned=True)
-    reference = Fast.from_rai(name, runtime_backend="portable", aligned=True)
+    adapter = Fast.from_rai(name, runtime_backend="rust", aligned=True, normalization=normalization)
+    reference = Fast.from_rai(name, runtime_backend="portable", aligned=True, normalization=normalization)
     assert isinstance(adapter.backend_tokenizer.model, models.SuperBPE)
     texts = [" de la ■", " Čadca ■. Și eu.", "a\u0306 <|im_end|>"]
     actual = adapter(texts, return_offsets_mapping=True, padding=True)
@@ -230,8 +271,9 @@ def test_rust_fast_adapter_alignment_and_state(name):
         assert actual.tokens(i) == expected.tokens(i)
     adapter(texts, truncation=True, max_length=2)
     assert adapter.engine.raw_batch(texts) == reference.engine.raw_batch(texts)
-    chat = [{"role": "user", "content": " Č ■ <|im_end|>"}]
+    chat = [{"role": "user", "content": "Şi a\u0306 Č ■ <|im_end|>"}]
     assert adapter.apply_chat_template(chat).input_ids == reference.apply_chat_template(chat).input_ids
     restored = pickle.loads(pickle.dumps(adapter))
+    assert restored.normalization == restored.engine.normalization == normalization
     assert isinstance(restored.backend_tokenizer.model, models.SuperBPE)
     assert restored(texts).input_ids == reference(texts).input_ids

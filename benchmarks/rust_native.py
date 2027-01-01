@@ -12,7 +12,7 @@ import transformers
 from transformers import AutoTokenizer
 
 from rai_superbpe import DEFAULT, MODELS, RAISuperBPETokenizerFast, normalize
-from rai_superbpe.runtime import _sha
+from rai_superbpe.runtime import _NORMALIZATIONS, _sha
 from rai_superbpe.rust_native import export_rust, require_backend
 
 from .common import ROOT, read, write
@@ -26,11 +26,12 @@ def variants():
     return sorted(p.parent.name for p in MODELS.glob("*/manifest.json"))
 
 
-def exported(folder, name, aligned):
+def exported(folder, name, aligned, normalization="romanian"):
     if not folder.exists():
-        export_rust(folder, name=name, aligned=aligned)
+        export_rust(folder, name=name, aligned=aligned, normalization=normalization)
     info = read(folder / "rust_native.json")
-    if (info["model"], info["aligned"]) != (name, aligned):
+    settings = info["model"], info["aligned"], info.get("normalization", "romanian")
+    if settings != (name, aligned, normalization):
         raise ValueError(f"Incorrect export at {folder}")
     if (
         info.get("manifest_sha256") != _sha(MODELS / name / "manifest.json")
@@ -65,6 +66,7 @@ def compare(batch, engine, raw, hf, aligned, hf_aligned, permutation):
     for i, text in enumerate(batch):
         expected = ids[i]
         spans = gold[i].offsets
+        decoded_text = text if engine.normalization == "literal" else normalize(text)
         checks = {
             "ids": rows[i].ids == fast[i].ids == call.input_ids[i] == expected,
             "offsets": rows[i].offsets
@@ -78,21 +80,25 @@ def compare(batch, engine, raw, hf, aligned, hf_aligned, permutation):
             == mapped_call.input_ids[i]
             == [permutation[idx] for idx in expected],
             "words": rows[i].word_ids == mapped[i].word_ids,
-            "decode": decoded[i] == aligned_decoded[i] == normalize(text),
+            "decode": decoded[i] == aligned_decoded[i] == decoded_text,
         }
         if not all(checks.values()):
             raise ValueError(f"{[k for k, ok in checks.items() if not ok]} failed on {text[:90]!r}")
     return ids
 
 
-def measure(name, directory, groups, expected, seed, count):
+def measure(name, directory, groups, expected, seed, count, normalization):
     with TemporaryDirectory() as temp:
         dest = directory or Path(temp)
-        reference = RAISuperBPETokenizerFast.from_rai(name, runtime_backend="portable")
-        mapped = RAISuperBPETokenizerFast.from_rai(name, aligned=True, runtime_backend="portable")
+        reference = RAISuperBPETokenizerFast.from_rai(
+            name, runtime_backend="portable", normalization=normalization
+        )
+        mapped = RAISuperBPETokenizerFast.from_rai(
+            name, aligned=True, runtime_backend="portable", normalization=normalization
+        )
         folder, other = dest / name, dest / (name + "-aligned")
-        raw, hf = exported(folder, name, False)
-        aligned, hf_aligned = exported(other, name, True)
+        raw, hf = exported(folder, name, False, normalization)
+        aligned, hf_aligned = exported(other, name, True, normalization)
         result = {"groups": {}, "stress": {}, "json_bytes": (folder / "tokenizer.json").stat().st_size}
         for key, ref, tok, path in (
             ("controls", reference, hf, folder),
@@ -156,6 +162,7 @@ def measure(name, directory, groups, expected, seed, count):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--normalization", choices=_NORMALIZATIONS, default="romanian")
     parser.add_argument("--extra-domains", type=Path)
     parser.add_argument("--lab-wiki", type=Path)
     parser.add_argument("--parallel-dir", type=Path)
@@ -163,13 +170,17 @@ def main():
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--seed", type=int, default=742909)
     parser.add_argument("--count", type=int, default=200_000)
-    parser.add_argument("--output", type=Path, default=ROOT / "out/rust/parity.json")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.output is None:
+        folder = "rust" if args.normalization == "romanian" else "rust-literal"
+        args.output = ROOT / "out" / folder / "parity.json"
     require_backend()
     if args.workers < 1 or args.count < 0:
         parser.error("Use positive workers and a nonnegative stress count")
     groups, metadata = datasets(args)
     report = {
+        "normalization": args.normalization,
         "corpus": metadata,
         "seed": args.seed,
         "count": args.count,
@@ -182,7 +193,14 @@ def main():
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         runs = {
             pool.submit(
-                measure, name, args.exports, groups, expected[name]["domains"], args.seed, args.count
+                measure,
+                name,
+                args.exports,
+                groups,
+                expected[name]["domains"],
+                args.seed,
+                args.count,
+                args.normalization,
             ): name
             for name in sorted(names, key=lambda x: x != DEFAULT)
         }

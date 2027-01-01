@@ -37,7 +37,7 @@ def main():
         if args.path:
             parser.error("Use a bundled SuperBPE model for this experiment")
         try:
-            export_rust(args.output, name=args.model, aligned=args.aligned)
+            export_rust(args.output, name=args.model, aligned=args.aligned, normalization=args.normalization)
         except (OSError, ValueError, TypeError, ImportError) as exc:
             parser.error(str(exc))
         print(f"Saved {args.output}. Loading requires SuperBPE-enabled Tokenizers.")

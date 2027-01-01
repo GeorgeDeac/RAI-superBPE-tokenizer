@@ -23,15 +23,15 @@ def rust_tokenizer(engine: SuperBPE) -> tokenizers.Tokenizer:
     return engine._rust_tokenizer()
 
 
-def export_rust(output, *, name=DEFAULT, aligned=False):
-    """Save a standalone tokenizer.json and a standard Transformers configuration."""
+def export_rust(output, *, name=DEFAULT, aligned=False, normalization="romanian"):
+    """Save both stages and the chosen text normalization with literal control spellings."""
     target = Path(output)
     if target.exists():
         raise FileExistsError(f"Choose a new directory. {target} already exists.")
     require_backend()
     from transformers import PreTrainedTokenizerFast
 
-    engine = load(name, aligned=aligned)
+    engine = load(name, aligned=aligned, normalization=normalization)
     backend = rust_tokenizer(engine)
     controls = [engine.id_to_token(i) for i in range(128)]
     hf = PreTrainedTokenizerFast(
@@ -60,6 +60,7 @@ def export_rust(output, *, name=DEFAULT, aligned=False):
             "Žilina ← Ệ",
             "\n\t\tiffoo",
             "Şi eu am fost la Iaşi.",
+            "a\u0306 <|im_end|> t\u0327",
         ]
         rows = raw.encode_batch(probes, add_special_tokens=False)
         reference = engine.encode_batch(probes, literal=True)
@@ -76,6 +77,7 @@ def export_rust(output, *, name=DEFAULT, aligned=False):
             "coverage": engine.coverage,
             "manifest_sha256": _sha(MODELS / name / "manifest.json"),
             "aligned": aligned,
+            "normalization": engine.normalization,
             "tokenizers": tokenizers.__version__,
             "stage1_sha256": engine.manifest["stage1_sha256"],
             "rules_sha256": engine.manifest["rules_sha256"],
@@ -88,7 +90,8 @@ def export_rust(output, *, name=DEFAULT, aligned=False):
             "Requires the [SuperBPE build of Tokenizers](https://github.com/GeorgeDeac/"
             "RAI-superBPE-tokenizer/blob/experimental/rust-native/docs/rust-native.md). "
             "Use AutoTokenizer.from_pretrained('.', trust_remote_code=False) or load tokenizer.json "
-            "directly in Tokenizers. Control spellings are literal text by default. Insert trusted "
+            f'directly in Tokenizers. This export uses `normalization="{engine.normalization}"`. '
+            "Control spellings are literal text by default. Insert trusted "
             "chat delimiters by ID. Use the same ID layout as your model (see rust_native.json).\n",
             encoding="utf-8",
         )

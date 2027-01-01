@@ -8,6 +8,7 @@ Run the [build steps](../../docs/rust-native.md) first. Use a fresh directory fo
 python -m pip install psutil
 python -m pytest -q tests native/hf/test_superbpe.py
 python -m benchmarks.rust_native --all --workers 4 --exports out/rust/exports
+python -m benchmarks.rust_native --normalization literal --all --workers 2 --count 4096 --exports out/rust-literal/exports --parallel-dir out/parallel-inputs
 python -m benchmarks.rust_speed --all --exports out/rust/exports --repeats 5 --output out/rust/speed.json
 python -m benchmarks.rust_memory --exports out/rust/exports
 python -m benchmarks.runtime streaming --stream-backend rust --models quota-both-B quota-both-B-reuse quota-both-B-unicode --extra-domains data/local/eval --out out/rust
@@ -15,7 +16,9 @@ python -m benchmarks.hf_parity --all --rust-exports out/rust/exports
 python -m benchmarks.rust_report --check
 ```
 
-The first benchmark command works with the bundled data. The streaming command also needs the pinned web data under `data/local/eval`. To reproduce the full 23 groups, pass the same optional inputs as for the [stock compiler](../native-json/README.md). The runner verifies corpus hashes and writes each result after the corresponding variant succeeds. The report generator compares input counts and stress hashes against the stock record. The `--check` command above checks the committed tables. To render a new report from local measurements, run the following with the three data directories available.
+The first benchmark command works with the bundled data. The literal run above includes the pinned FLORES and WMT archives. Omit `--parallel-dir` to use just the bundled data. Keep separate export directories for the two modes. The runner compares each export to a portable tokenizer in the same mode and requires literal decoding to reproduce its inputs exactly. Some groups, including the three public corpora, are already normalized by the dataset loader. Generated inputs include legacy cedillas and decomposed accents. Literal results default to `out/rust-literal/parity.json`. The published tables use Romanian normalization.
+
+The streaming command also needs the pinned web data under `data/local/eval`. To reproduce the full 23 groups, pass the same optional inputs as for the [stock compiler](../native-json/README.md). The runner verifies corpus hashes and writes each result after the corresponding variant succeeds. The report generator compares input counts and stress hashes against the stock record. The `--check` command above checks the committed tables. To render a new report from local measurements, run the following with the three data directories available.
 
 ```sh
 python -m benchmarks.rust_native --all --workers 4 --exports out/rust/exports --extra-domains data/local/eval --lab-wiki data/local/clean.jsonl --parallel-dir out/parallel-inputs
