@@ -85,7 +85,7 @@ These 9 references expand the 58-row document study to [67 bilingual configurati
 
 ## Language-model run keys
 
-[The loss chart](../reports/experiments.md#language-model-screen) separates the tokenizer from the embedding initialization. Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.
+[The loss chart](../reports/experiments.md#language-model-screen) separates the tokenizer from the embedding initialization. Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` to eight runs that change the embedding initialization. Use the plain tokenizer ID for encoding. The released BPE also accepts `bpe-96k-ro70`.
 
 | Tokenizer | Embeddings | Archived key |
 | --- | ---: | ---: |
@@ -111,3 +111,7 @@ These 9 references expand the 58-row document study to [67 bilingual configurati
 | SuperBPE A · 65% Romanian · standard | Random | `quota-baseline-A` |
 | SuperBPE B · 65% Romanian · standard | Random | `quota-baseline-B` |
 | SuperBPE C · 65% Romanian · standard | Random | `quota-baseline-C` |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Random | `quota-both-B-reuse` |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Composed | `quota-both-B-reuse-composed` |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | Random | `quota-both-B-unicode` |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | Composed | `quota-both-B-unicode-composed` |

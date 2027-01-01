@@ -1,24 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="256" viewBox="0 0 1040 256" role="img" aria-labelledby="name description">
-<title id="name">SuperBPE B · 65% Romanian · digits + hyphens · CPU encoding</title><desc id="description">80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="552" viewBox="0 0 1040 552" role="img" aria-labelledby="name description">
+<title id="name">CPU encoding of the three SuperBPE B profiles</title><desc id="description">1.94 MB batch · 6 workers · 5 repetitions per method · normalized skips input normalization</desc>
 <style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="1040.00" height="256" rx="18" fill="#f4f7f9"/>
-<text x="30" y="43" text-anchor="start" font-size="24" font-weight="700" fill="#162f43">SuperBPE B · 65% Romanian · digits + hyphens · CPU encoding</text>
-<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method</text>
+<rect x="0" y="0" width="1040.00" height="552" rx="18" fill="#f4f7f9"/>
+<text x="30" y="43" text-anchor="start" font-size="24" font-weight="700" fill="#162f43">CPU encoding of the three SuperBPE B profiles</text>
+<text x="30" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">1.94 MB batch · 6 workers · 5 repetitions per method · normalized skips input normalization</text>
 <text x="1008" y="41" text-anchor="end" font-size="16" font-weight="600" fill="#4b6477">MB/s ↑</text>
-<text x="30" y="114" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">SuperBPE with offsets</text>
+<text x="30" y="114" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B · with offsets</text>
 <rect x="316" y="98" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="98" width="347.87" height="19" rx="4" fill="#4b6477"/>
-<text x="1006" y="114" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3.52</text>
-<text x="30" y="151" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Portable</text>
+<rect x="316" y="98" width="348.20" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="114" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">3.73</text>
+<text x="30" y="151" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B Reuse · with offsets</text>
 <rect x="316" y="135" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="135" width="404.99" height="19" rx="4" fill="#3466af"/>
-<text x="1006" y="151" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">4.10</text>
-<text x="30" y="188" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">Cython</text>
+<rect x="316" y="135" width="352.33" height="19" rx="4" fill="#3466af"/>
+<text x="1006" y="151" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">3.78</text>
+<text x="30" y="188" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode · with offsets</text>
 <rect x="316" y="172" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="172" width="488.43" height="19" rx="4" fill="#087462"/>
-<text x="1006" y="188" text-anchor="end" font-size="18" font-weight="700" fill="#087462">4.95</text>
-<text x="30" y="225" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">Cython · normalized input</text>
+<rect x="316" y="172" width="344.69" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="188" text-anchor="end" font-size="18" font-weight="700" fill="#087462">3.70</text>
+<text x="30" y="225" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B · portable</text>
 <rect x="316" y="209" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
-<rect x="316" y="209" width="560.00" height="19" rx="4" fill="#a55a0c"/>
-<text x="1006" y="225" text-anchor="end" font-size="18" font-weight="700" fill="#a55a0c">5.67</text>
+<rect x="316" y="209" width="408.20" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="225" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">4.38</text>
+<text x="30" y="262" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B Reuse · portable</text>
+<rect x="316" y="246" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="246" width="403.95" height="19" rx="4" fill="#3466af"/>
+<text x="1006" y="262" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">4.33</text>
+<text x="30" y="299" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode · portable</text>
+<rect x="316" y="283" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="283" width="411.18" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="299" text-anchor="end" font-size="18" font-weight="700" fill="#087462">4.41</text>
+<text x="30" y="336" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B · Cython</text>
+<rect x="316" y="320" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="320" width="476.93" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="336" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">5.11</text>
+<text x="30" y="373" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B Reuse · Cython</text>
+<rect x="316" y="357" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="357" width="468.24" height="19" rx="4" fill="#3466af"/>
+<text x="1006" y="373" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">5.02</text>
+<text x="30" y="410" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode · Cython</text>
+<rect x="316" y="394" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="394" width="478.54" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="410" text-anchor="end" font-size="18" font-weight="700" fill="#087462">5.13</text>
+<text x="30" y="447" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B · Cython normalized</text>
+<rect x="316" y="431" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="431" width="555.34" height="19" rx="4" fill="#4b6477"/>
+<text x="1006" y="447" text-anchor="end" font-size="18" font-weight="700" fill="#4b6477">5.95</text>
+<text x="30" y="484" text-anchor="start" font-size="17" font-weight="400" fill="#162f43">B Reuse · Cython normalized</text>
+<rect x="316" y="468" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="468" width="530.35" height="19" rx="4" fill="#3466af"/>
+<text x="1006" y="484" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">5.69</text>
+<text x="30" y="521" text-anchor="start" font-size="17" font-weight="600" fill="#162f43">B Unicode · Cython normalized</text>
+<rect x="316" y="505" width="560.00" height="19" rx="4" fill="#e0e8ed"/>
+<rect x="316" y="505" width="560.00" height="19" rx="4" fill="#087462"/>
+<text x="1006" y="521" text-anchor="end" font-size="18" font-weight="700" fill="#087462">6.00</text>
 </svg>

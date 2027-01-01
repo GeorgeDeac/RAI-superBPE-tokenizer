@@ -8,7 +8,7 @@ from pathlib import Path
 from rai_superbpe import B96, DEFAULT, EXTERNAL, available, display_name
 from rai_superbpe.names import COVERAGE, RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
-from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
+from .figures import bars, quality, segments, BLUE, PINE, MUTED
 from . import efficiency_report, linguistic_report, parallel_report, training_data
 from .parallel_inputs import REFS
 from .parallel_stats import PARENT, RAI128, label
@@ -193,6 +193,15 @@ def readme_tables(rows, parallel, corpus):
     }
 
 
+def matched_proxy():
+    original = read(REPORTS / "experiment/proxy.json")
+    coverage = read(REPORTS / "coverage/proxy.json")
+    if original["inputs"] != coverage["inputs"] or coverage["pool"] != "public_web":
+        raise ValueError("Coverage models used different evaluation windows")
+    additions = {k: coverage["models"][k] for base in COVERAGE for k in (base, base + "-composed")}
+    return {**original["models"], **additions}
+
+
 def loss_table(proxy):
     header = ["Tokenizer", "Embeddings", "Seed 42", "Seed 73", "Mean BPB ↓",
               "Stripped", "Δ vs released", "Training IDs"]
@@ -211,7 +220,7 @@ def loss_table(proxy):
 
 def experiments():
     stats = read(REPORTS/"experiment/summary.json")
-    proxy = read(REPORTS/"experiment/proxy.json")["models"]
+    proxy = matched_proxy()
     matrix = []
     for k, v in stats.items():
         name = k.removesuffix("-BPE")
@@ -235,14 +244,17 @@ def experiments():
              """Savings compare each configuration against its own 96k BPE. Longer counts documents where the parent wins. The word probe appends text to 500 prompts. Tail counts learned entries observed at least once on public data. Phrase share is the fraction of gross second-stage replacements attributable to tokens containing letters on both sides of whitespace.""",
              table(["Tokenizer", "Saved", "95% interval (%)", "Longer", "Triples", "Changed / 500", "Tail used", "Phrase share"], effects),
              "## CPU and cache behavior",
+             "The latest [eight-domain timings](coverage/runtime.json) compare all three B profiles on the same input.",
+             "![CPU encoding by profile and implementation](figures/runtime.svg)",
+             "### Original 96k timing study",
              """Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.""",
              table(["Tokenizer", "Original", "Portable", "Compiled", "Normalized", "Decode", "Append", "Reuse"], timing),
              "## Language-model screen",
-             """The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
+             """The chart and table rank 26 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fourteen green rows use SuperBPE with random embeddings. The eight orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).""",
              "![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)",
              loss_table(proxy),
              "## Does better compression predict lower loss?",
-             "Across the 16 distinct tokenizers with random initialization, higher compression correlated with "
+             "Across the original 16 distinct tokenizers with random initialization, higher compression correlated with "
              "**higher** early loss. The [paired analysis](efficiency/README.md#compression-and-model-loss) "
              "uses the exact evaluation windows scored by the models. It keeps both seeds together.",
              "![Characters per token versus mean loss across four training recipes](figures/compression-loss.svg)",
@@ -252,7 +264,7 @@ def experiments():
 
 def figures(rows):
     focused = sorted(SHORT, key=lambda n: rows[n]["tokens"])
-    prompt = read(REPORTS / "experiment/summary.json")[B96]["speed"]["encode"]
+    rates = read(REPORTS / "coverage/runtime.json")["runs"]
     def bar_group(names, key):
         return [(label_for(n), rows[n][key], PINE if rows[n]["group"] == "SuperBPE" else
                  BLUE if rows[n]["group"] == "RAI BPE" else MUTED) for n in names]
@@ -271,18 +283,19 @@ def figures(rows):
         "ud": bars("Romanian RRT · syntactic distance",
                    "99th percentile of dependency distances · a proxy for local coverage",
                    bar_group(sorted([*focused, "ro70-both-A"], key=lambda n: rows[n]["p99"]), "p99"), ".0f", "Tokens ↓"),
-        "runtime": bars(f"{display_name(B96)} · CPU encoding",
-                        "80k BPE + 16k learned entries · 1.94 MB batch · 6 workers · 5 repetitions per method",
-                        [(name, prompt[k], color) for k, name, color in [
-                            ("original", "SuperBPE with offsets", MUTED), ("portable", "Portable", BLUE),
-                            ("current", "Cython", PINE), ("normalized", "Cython · normalized input", GOLD)]],
+        "runtime": bars("CPU encoding of the three SuperBPE B profiles",
+                        "1.94 MB batch · 6 workers · 5 repetitions per method · normalized skips input normalization",
+                        [(f"{label_for(key).title.removeprefix('SuperBPE ')} · {name}", rates[key]["encode_MBps"][method], color)
+                         for method, name in (("original", "with offsets"), ("portable", "portable"),
+                                              ("current", "Cython"), ("normalized", "Cython normalized"))
+                         for key, color in ((B96, MUTED), (COVERAGE[0], BLUE), (DEFAULT, PINE))],
                         ".2f", "MB/s ↑"),
-        "quality": quality(read(REPORTS / "experiment/proxy.json")["models"]),
+        "quality": quality(matched_proxy()),
     }
 
 
 def model_index(rows):
-    proxy = read(REPORTS / "experiment/proxy.json")["models"]
+    proxy = matched_proxy()
     packaged = set(available())
     return "\n\n".join([
         "# Tokenizer names and stable IDs",
@@ -310,7 +323,7 @@ def model_index(rows):
         "## Language-model run keys",
         "[The loss chart](../reports/experiments.md#language-model-screen) separates the tokenizer from the embedding initialization. "
         "Each run key has two seeds, 42 and 73. The archive adds `-BPE` to parent IDs and `-composed` "
-        "to six runs that change the embedding initialization. Use the plain tokenizer ID for encoding. "
+        "to eight runs that change the embedding initialization. Use the plain tokenizer ID for encoding. "
         "The released BPE also accepts `bpe-96k-ro70`.",
         table(["Tokenizer", "Embeddings", "Archived key"], [
             [label_for(k).text, initialization(k), f"`{k}`"] for k in proxy

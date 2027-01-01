@@ -48,6 +48,12 @@ Savings compare each configuration against its own 96k BPE. Longer counts docume
 
 ## CPU and cache behavior
 
+The latest [eight-domain timings](coverage/runtime.json) compare all three B profiles on the same input.
+
+![CPU encoding by profile and implementation](figures/runtime.svg)
+
+### Original 96k timing study
+
 Same-run encoding and direct decoding in MB/s. The original implementation retains offsets. Portable and compiled paths request IDs only. Normalized skips text normalization. Append compares a batch of 512 cached prompts against full re-encoding. Reuse comes from a distinct 14,633-word-continuation test. These are CPU operations.
 
 | Tokenizer | Original | Portable | Compiled | Normalized | Decode | Append | Reuse |
@@ -67,7 +73,7 @@ Same-run encoding and direct decoding in MB/s. The original implementation retai
 
 ## Language-model screen
 
-The chart and table rank 22 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The twelve green rows use SuperBPE with random embeddings. The six orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. All 44 runs scored zero exact copy and addition answers. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).
+The chart and table rank 26 training configurations by mean bits per UTF-8 byte (BPB). Lower is better. Each has two runs, seeds 42 and 73, on the same text windows. All 4,096 decoder training windows came from FineWeb-2. See [training sources and shared documents](../docs/training-data.md#what-trained-the-small-language-models). The four blue rows use BPE. The fourteen green rows use SuperBPE with random embeddings. The eight orange rows repeat a SuperBPE tokenizer with composed embeddings. Composition changes the initial model weights and leaves the token IDs unchanged. The 44 original 96k runs scored zero exact copy and addition answers. The [coverage study](coverage/README.md) adds eight runs with the same windows and seeds. Token counts and padding vary. See the [training protocol](../docs/benchmarks.md#equal-byte-language-model-proxy).
 
 ![Two seeds for each BPE and SuperBPE tokenizer and embedding initialization](figures/quality.svg)
 
@@ -85,12 +91,16 @@ The chart and table rank 22 training configurations by mean bits per UTF-8 byte 
 | BPE 96k · 70% Romanian · digits + hyphens | Random | 2.7890 | 2.7692 | 2.7791 | 2.8974 | +0.0209 | 321,647 |
 | SuperBPE C · 65% Romanian · digits + hyphens | Composed | 2.7847 | 2.7758 | 2.7802 | 2.8983 | +0.0220 | 275,355 |
 | SuperBPE A · 70% Romanian · standard | Random | 2.7824 | 2.7781 | 2.7803 | 2.9047 | +0.0220 | 269,871 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Composed | 2.7975 | 2.7693 | 2.7834 | 2.9018 | +0.0256 | 269,180 |
 | SuperBPE B · 65% Romanian · digits + hyphens | Composed | 2.8028 | 2.7670 | 2.7849 | 2.9036 | +0.0267 | 269,180 |
 | SuperBPE C · 70% Romanian · digits + hyphens | Random | 2.7914 | 2.7804 | 2.7859 | 2.9071 | +0.0277 | 273,830 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | Composed | 2.7753 | 2.8020 | 2.7887 | 2.9084 | +0.0308 | 269,142 |
 | SuperBPE C · 65% Romanian · digits + hyphens | Random | 2.7874 | 2.7987 | 2.7931 | 2.9106 | +0.0349 | 275,355 |
 | SuperBPE B · 70% Romanian · digits + hyphens | Random | 2.7921 | 2.8002 | 2.7961 | 2.9195 | +0.0379 | 267,520 |
 | SuperBPE A · 65% Romanian · standard | Random | 2.8041 | 2.7965 | 2.8003 | 2.9238 | +0.0421 | 271,498 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | Random | 2.8042 | 2.7968 | 2.8005 | 2.9196 | +0.0427 | 269,180 |
 | SuperBPE B · 65% Romanian · digits + hyphens | Random | 2.7957 | 2.8067 | 2.8012 | 2.9211 | +0.0430 | 269,180 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | Random | 2.8148 | 2.7920 | 2.8034 | 2.9235 | +0.0456 | 269,142 |
 | SuperBPE A · 65% Romanian · digits + hyphens | Random | 2.8175 | 2.8194 | 2.8185 | 2.9432 | +0.0603 | 266,154 |
 | SuperBPE A · 65% Romanian · digits + hyphens | Composed | 2.8241 | 2.8212 | 2.8227 | 2.9480 | +0.0645 | 266,154 |
 | SuperBPE A · 70% Romanian · digits + hyphens | Composed | 2.8228 | 2.8228 | 2.8228 | 2.9506 | +0.0646 | 264,484 |
@@ -98,7 +108,7 @@ The chart and table rank 22 training configurations by mean bits per UTF-8 byte 
 
 ## Does better compression predict lower loss?
 
-Across the 16 distinct tokenizers with random initialization, higher compression correlated with **higher** early loss. The [paired analysis](efficiency/README.md#compression-and-model-loss) uses the exact evaluation windows scored by the models. It keeps both seeds together.
+Across the original 16 distinct tokenizers with random initialization, higher compression correlated with **higher** early loss. The [paired analysis](efficiency/README.md#compression-and-model-loss) uses the exact evaluation windows scored by the models. It keeps both seeds together.
 
 ![Characters per token versus mean loss across four training recipes](figures/compression-loss.svg)
 

@@ -14,7 +14,7 @@ This repository includes **12 trained SuperBPE variants** developed at [capablan
 
 > **Using a model trained with the previous default?** Keep `load("quota-both-B")`, `--model quota-both-B` or the [v1.2.0 Hub root](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/v1.2.0). The [v1.3.0 catalog](#hugging-face-transformers) also provides the same 96k B tokenizer in a named folder.
 
-**Why B Unicode?** It had the lowest byte fallback among our 14 SuperBPE configurations on G2, keeps every three-digit string intact and uses one integer per token. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.02% fewer context positions than 96k B** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
+**Why B Unicode?** It had the lowest byte fallback among our 14 SuperBPE configurations on G2, keeps every three-digit string intact and uses one integer per token. The learned variant of [experimental SuperBPE+ X](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) used **9.03% fewer context positions than B Unicode** on 3,126 Romanian documents. X [packs three extra fields into each position](docs/benchmarks.md#experimental-branch), so existing models need additional embeddings, output heads, training and custom serving adapters.
 
 [Quick start](#quick-start) · [Leaderboards](#romanian-leaderboard) · [G2 bake-off](#byte-fallback-on-the-shared-g2-corpus) · [Benchmark plots](#benchmark-plots) · [Model quality](#compression-and-model-quality) · [Transformers](#hugging-face-transformers) · [Serving](#vllm-and-sglang) · [Training](#training) · [Reproduce](#reproduce-the-results)
 
@@ -379,16 +379,16 @@ At USD 1 per million input tokens, a million Romanian sentences like those in FL
 
 **The shortest sequences and the lowest model loss came from different fits.** SuperBPE A leads the Romanian token count. SuperBPE C with 65% Romanian and standard splitting achieved the lowest mean loss at **2.7518 bits per byte**. The 96k B fit scored **2.8012** against **2.7605** for its matching BPE. Lower loss means better prediction.
 
-Across 16 distinct tokenizers with random embeddings, higher compression correlated with **higher early loss** (Spearman ρ = +0.837, permutation p = 0.000344). Each model saw the same text for 256 steps. Shorter sequences meant fewer prediction targets. Two seeds and a short run give limited evidence about a fully trained model. [Matched evaluation windows and statistical tests](reports/efficiency/README.md#compression-and-model-loss)
+Across the original 16 distinct tokenizers with random embeddings, higher compression correlated with **higher early loss** (Spearman ρ = +0.837, permutation p = 0.000344). Each model saw the same text for 256 steps. Shorter sequences meant fewer prediction targets. Two seeds and a short run give limited evidence about a fully trained model. [Matched evaluation windows and statistical tests](reports/efficiency/README.md#compression-and-model-loss)
 
 [![Compression against early loss for four BPE and twelve SuperBPE fits](reports/figures/compression-loss.svg)](reports/efficiency/README.md#compression-and-model-loss)
 
 <details>
-<summary><strong>All 44 training runs and the separate coverage experiment</strong></summary>
+<summary><strong>All 52 matched training runs, including the coverage experiment</strong></summary>
 
-All 44 models trained on the same 4,096 Romanian text samples. The two dots on each row show how much results changed when training started from different random weights. Six configurations also tested initializing phrase embeddings from the words that make them up.
+All 52 models trained on the same 4,096 Romanian text samples. The two dots on each row show how much results changed when training started from different random weights. Eight configurations also tested initializing phrase embeddings from the words that make them up.
 
-[![Held-out loss for four BPE models, twelve SuperBPE variants and six additional embedding experiments, each with two seeds.](reports/figures/quality.svg)](reports/figures/quality.svg)
+[![Held-out loss for four BPE models, fourteen SuperBPE variants and eight additional embedding experiments, each with two seeds.](reports/figures/quality.svg)](reports/figures/quality.svg)
 
 In the [follow-up with the two byte coverage options](reports/coverage/README.md#what-did-the-models-learn), B averaged **2.8012**, Reuse **2.8005** and Unicode **2.8034** with random embeddings. Each comparison changed direction between seeds. Only 26 of Unicode’s 512 added IDs appeared in training. The lower fallback rate has yet to translate into a consistent improvement in prediction.
 
@@ -427,11 +427,11 @@ The only exact match at the longer settings was a legal passage already visible 
 
 ### CPU speed and streaming
 
-The [CPU comparison](reports/comparison.md#cpu-throughput) measures 58 tokenizers on the same batch of 90 documents. The chart below uses a separate workload to compare implementations of 96k B. The fastest path assumes the input has already been normalized.
+The [CPU comparison](reports/comparison.md#cpu-throughput) measures 58 tokenizers on the same batch of 90 documents. The chart below uses a separate workload to compare implementations of B Unicode, B Reuse and 96k B. The fastest path assumes the input has already been normalized.
 
 In the [eight-domain comparison](reports/coverage/README.md#runtime-and-integration), B, Reuse and Unicode encoded **5.11**, **5.02** and **5.13 MB/s** respectively with Cython. All three reused **99.86%** of existing IDs when appending 80 characters to each of 512 prompts.
 
-[![CPU speed for SuperBPE B with offsets, portable encoding, Cython and pre-normalized input.](reports/figures/runtime.svg)](reports/figures/runtime.svg)
+[![CPU speed for B Unicode, B Reuse and B with offsets, portable encoding, Cython and pre-normalized input.](reports/figures/runtime.svg)](reports/figures/runtime.svg)
 
 Adding text can change the last tokens of a prompt. Across 14,633 continuations the streaming API reused **99.62%** of existing token IDs. In a separate [timing test](reports/experiments.md#cpu-and-cache-behavior), appending 80 characters to each of 512 prompts was **7.02× faster** than re-encoding each prompt in full. [Streaming example](docs/runtime.md#exact-appends)
 
