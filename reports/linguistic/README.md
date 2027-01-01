@@ -2,16 +2,16 @@
 
 [Romanian G2](g2.md) · [Dependency distances](syntax.md) · [Merges and robustness](diagnostics.md) · [Curated gate](gate.md) · [Methods](../../docs/linguistic.md) · [Stable IDs](../../docs/model-index.md)
 
-Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
+Romanian shares refer to the tokenizer training mix by character count. SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. In the tables, bold marks the package default, **SuperBPE B · 65% Romanian · digits + hyphens**, when present.
 
-**SuperBPE A · 70% Romanian · digits + hyphens** produced the shortest sequences on both benchmarks, with 776 tokens for 704 G2 words and 209,878 tokens on Romanian-RRT. **24 of 25** packaged models met the curated gate.
+**SuperBPE A · 70% Romanian · digits + hyphens** produced the shortest sequences on both benchmarks, with 776 tokens for 704 G2 words and 209,878 tokens on Romanian-RRT. **26 of 27** packaged models met the curated gate.
 
 | Evaluation | Configurations | Data |
 | --- | ---: | ---: |
-| [Romanian G2](g2.md) | 56 | [JSON](g2.json) |
-| [Dependency distances](syntax.md) | 56 | [JSON](syntax.json) |
-| [Merges and robustness](diagnostics.md) | 25 | [JSON](diagnostics.json) |
-| [Curated gate](gate.md) | 25 | [JSON](gate.json) |
+| [Romanian G2](g2.md) | 58 | [JSON](g2.json) |
+| [Dependency distances](syntax.md) | 58 | [JSON](syntax.json) |
+| [Merges and robustness](diagnostics.md) | 27 | [JSON](diagnostics.json) |
+| [Curated gate](gate.md) | 27 | [JSON](gate.json) |
 
 ## Packaged models
 
@@ -24,6 +24,8 @@ Ordered by G2 token count. Clitics and inflections count tokens overlapping a fo
 | SuperBPE B · 70% Romanian · digits + hyphens | 783 | 1.1122 | 1.53 | 1.35 | 211,537 | 24 | 42 |
 | SuperBPE C · 70% Romanian · digits + hyphens | 787 | 1.1179 | 1.47 | 1.31 | 215,661 | 24 | 45 |
 | **SuperBPE B · 65% Romanian · digits + hyphens** | 789 | 1.1207 | 1.50 | 1.35 | 212,926 | 24 | 40 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 789 | 1.1207 | 1.50 | 1.35 | 212,926 | 24 | 40 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 789 | 1.1207 | 1.50 | 1.35 | 212,913 | 24 | 40 |
 | SuperBPE A · 70% Romanian · standard | 789 | 1.1207 | 1.67 | 1.38 | 213,858 | 24 | 49 |
 | SuperBPE A · 65% Romanian · standard | 792 | 1.1250 | 1.67 | 1.40 | 215,435 | 24 | 47 |
 | SuperBPE C · 65% Romanian · digits + hyphens | 794 | 1.1278 | 1.47 | 1.33 | 216,972 | 24 | 49 |

@@ -1,0 +1,28 @@
+{
+  "corpus": "cf655fd4830dabd4e4cd78247cc2417f6e5eb64cfd85058765be5bb12f6d7997",
+  "seed": 20260101,
+  "replicates": 1000,
+  "candidate": "rai-superbpe-ro65-dh-b",
+  "reference": "rai-bpe-96k",
+  "estimates": "[value, lower 95%, upper 95%], paired bootstrap over documents within domains",
+  "macro_fallback_delta_pp": [
+    -0.08840654,
+    -0.22576468,
+    0.00603027
+  ],
+  "macro_fallback_reduction_pct": [
+    43.08388588,
+    -4.98005939,
+    69.33589929
+  ],
+  "macro_token_savings_pct": [
+    16.75661056,
+    15.74532813,
+    17.48403075
+  ],
+  "pooled_token_savings_pct": [
+    15.98132491,
+    15.05561663,
+    16.96257428
+  ]
+}

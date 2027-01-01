@@ -15,6 +15,7 @@ from time import perf_counter
 
 import tokenizers
 from rai_superbpe import display_name, SuperBPE, TokenStream, load, raw_batch
+from rai_superbpe.names import COVERAGE
 
 from . import cuda
 from .common import MATRIX, MODELS, PUBLIC, domains, output_dir, read, report_name, require_cuda, sha, write
@@ -164,7 +165,7 @@ def streaming(corpus, models, out, smoke):
     digest = hashlib.sha256("\0".join(texts).encode()).hexdigest()
     results = {}
     for name in models:
-        if name.endswith(("-A", "-B", "-C")):
+        if name.endswith(("-A", "-B", "-C")) or name in COVERAGE:
             row = results[name] = time_stream(load(name), texts, 1 if smoke else 5)
             row.update(smoke=smoke, samples_sha256=digest)
             print(display_name(name), row["prompts"], "prompts, speedup", round(row["speedup"], 2), flush=True)

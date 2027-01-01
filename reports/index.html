@@ -54,7 +54,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <header><div>
 <div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
 <h1>How much Romanian fits?</h1>
-<p>Explore 56 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
+<p>Explore 58 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
 <nav><a href="parallel/index.html">RO / EN calculator</a><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="figures/training-mix.svg">Training mix</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
 </div></header>
 <main>
@@ -62,7 +62,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <h2>Compare two tokenizers</h2>
 <div class="key">
 <p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
-<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. All three have 96k entries. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
+<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. <strong>B Reuse</strong> keeps B’s 96,000 IDs and can change token boundaries without changing the count. <strong>B Unicode</strong> appends 512 IDs for a total of 96,512. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
 </div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>
@@ -119,8 +119,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.4,
     "syntax": 211468,
     "p99": 24,
-    "encode": 4.406443727652624,
-    "decode": 31.929294595541993,
+    "encode": 5.333031404605733,
+    "decode": 38.31720776007126,
     "vs_release": 15.730310392095658,
     "default_vs_row": {
       "savings_pct": -0.2972351848794741,
@@ -158,8 +158,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.38,
     "syntax": 209878,
     "p99": 23,
-    "encode": 4.527261218564848,
-    "decode": 35.91582780535325,
+    "encode": 4.874461313749131,
+    "decode": 35.88627909941019,
     "vs_release": 15.575777865241902,
     "default_vs_row": {
       "savings_pct": -0.11364823793877932,
@@ -170,6 +170,45 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
       "shorter": 1091,
       "same": 404,
       "longer": 1631
+    }
+  },
+  "quota-both-B-unicode": {
+    "label": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
+    "kind": "SuperBPE",
+    "group": "SuperBPE",
+    "vocab": 96512,
+    "active": 62159,
+    "tokens": 2240189,
+    "failures": 0,
+    "wiki": 1088770,
+    "books": 426878,
+    "legal": 724541,
+    "collapsed": 2200474,
+    "fertility": 1.3991116390646479,
+    "bpt": 5.2095671392012015,
+    "window": 182.97324734654086,
+    "triples": 1000,
+    "g2": 1.1207,
+    "stripped": 1.52,
+    "rai108": 3340,
+    "plain108": 3398,
+    "cedilla": 100.0,
+    "clitics": 1.5,
+    "inflections": 1.35,
+    "syntax": 212913,
+    "p99": 24,
+    "encode": 4.725325529376223,
+    "decode": 38.32289758946691,
+    "vs_release": 15.544750719694056,
+    "default_vs_row": {
+      "savings_pct": -0.07686851421910834,
+      "ci95": [
+        -0.13992662727418503,
+        -0.04011023133419112
+      ],
+      "shorter": 0,
+      "same": 2927,
+      "longer": 199
     }
   },
   "quota-both-B": {
@@ -197,8 +236,47 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 212926,
     "p99": 24,
-    "encode": 5.098078271662655,
-    "decode": 38.61918894652833,
+    "encode": 5.39976705827379,
+    "decode": 34.906617373564316,
+    "vs_release": 15.479831224392237,
+    "default_vs_row": {
+      "savings_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "shorter": 0,
+      "same": 3126,
+      "longer": 0
+    }
+  },
+  "quota-both-B-reuse": {
+    "label": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
+    "kind": "SuperBPE",
+    "group": "SuperBPE",
+    "vocab": 96000,
+    "active": 62002,
+    "tokens": 2241911,
+    "failures": 0,
+    "wiki": 1090105,
+    "books": 426974,
+    "legal": 724832,
+    "collapsed": 2202194,
+    "fertility": 1.4001871153938636,
+    "bpt": 5.205565698192301,
+    "window": 182.83270656150043,
+    "triples": 1000,
+    "g2": 1.1207,
+    "stripped": 1.52,
+    "rai108": 3340,
+    "plain108": 3398,
+    "cedilla": 100.0,
+    "clitics": 1.5,
+    "inflections": 1.35,
+    "syntax": 212926,
+    "p99": 24,
+    "encode": 4.932532945137626,
+    "decode": 39.172147735896786,
     "vs_release": 15.479831224392237,
     "default_vs_row": {
       "savings_pct": 0.0,
@@ -236,8 +314,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 211537,
     "p99": 24,
-    "encode": 4.1566953134751845,
-    "decode": 30.57115781368765,
+    "encode": 5.09166626934478,
+    "decode": 37.52241446156829,
     "vs_release": 15.460641896222304,
     "default_vs_row": {
       "savings_pct": 0.022698691592115683,
@@ -275,8 +353,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 216972,
     "p99": 24,
-    "encode": 4.123394952254656,
-    "decode": 35.27719873788288,
+    "encode": 5.354719127738999,
+    "decode": 41.17737003058104,
     "vs_release": 14.450016512624241,
     "default_vs_row": {
       "savings_pct": 1.2037579316657165,
@@ -314,8 +392,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 215661,
     "p99": 24,
-    "encode": 4.353335760482543,
-    "decode": 38.55284451636997,
+    "encode": 5.577868992707408,
+    "decode": 37.856322120086055,
     "vs_release": 14.372052798173506,
     "default_vs_row": {
       "savings_pct": 1.293711296859279,
@@ -353,8 +431,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.4,
     "syntax": 215435,
     "p99": 24,
-    "encode": 5.093022758630897,
-    "decode": 36.86274743194505,
+    "encode": 4.642024716894874,
+    "decode": 38.18586471357057,
     "vs_release": 12.049352388449307,
     "default_vs_row": {
       "savings_pct": 3.9004588699496967,
@@ -392,8 +470,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.38,
     "syntax": 213858,
     "p99": 24,
-    "encode": 4.424296451219808,
-    "decode": 37.17916396552138,
+    "encode": 4.765044289316866,
+    "decode": 35.20221424024734,
     "vs_release": 11.923094903103316,
     "default_vs_row": {
       "savings_pct": 4.038216734995426,
@@ -431,8 +509,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 215735,
     "p99": 24,
-    "encode": 5.2832206842196845,
-    "decode": 37.04884497134859,
+    "encode": 4.850322002681268,
+    "decode": 38.784596117720724,
     "vs_release": 11.71080589146305,
     "default_vs_row": {
       "savings_pct": 4.2689542825544375,
@@ -470,8 +548,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 216973,
     "p99": 24,
-    "encode": 4.725880756946638,
-    "decode": 37.12345516224542,
+    "encode": 4.705237985268736,
+    "decode": 35.88586326767091,
     "vs_release": 11.68682865626447,
     "default_vs_row": {
       "savings_pct": 4.294945488215474,
@@ -509,8 +587,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 221179,
     "p99": 25,
-    "encode": 5.189668087131527,
-    "decode": 37.60579456728959,
+    "encode": 5.364987908227256,
+    "decode": 40.96007089103149,
     "vs_release": 10.60966267498481,
     "default_vs_row": {
       "savings_pct": 5.448204688723724,
@@ -548,8 +626,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 220013,
     "p99": 25,
-    "encode": 4.7815386705656575,
-    "decode": 37.86743128240243,
+    "encode": 5.005155538891187,
+    "decode": 38.23206261419189,
     "vs_release": 10.532151361198194,
     "default_vs_row": {
       "savings_pct": 5.530120527619631,
@@ -587,8 +665,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 250429,
     "p99": 28,
-    "encode": 5.146794876056132,
-    "decode": 16.716325263811296,
+    "encode": 5.588175323937156,
+    "decode": 17.66657159155733,
     "vs_release": 4.568379606381267,
     "default_vs_row": {
       "savings_pct": 11.433790574869661,
@@ -626,8 +704,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 249911,
     "p99": 28,
-    "encode": 5.131767762632439,
-    "decode": 16.03283237473015,
+    "encode": 6.164654877262268,
+    "decode": 16.91897118757034,
     "vs_release": 4.286910993185334,
     "default_vs_row": {
       "savings_pct": 11.694241976047781,
@@ -665,8 +743,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 252927,
     "p99": 28,
-    "encode": 4.637034286458653,
-    "decode": 17.13720499128462,
+    "encode": 5.9833344925385825,
+    "decode": 17.31551992127657,
     "vs_release": 3.9691749267487975,
     "default_vs_row": {
       "savings_pct": 11.986418203595829,
@@ -704,8 +782,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 252474,
     "p99": 28,
-    "encode": 5.659465366509751,
-    "decode": 17.666672371205767,
+    "encode": 5.5564127636288605,
+    "decode": 17.168365791326426,
     "vs_release": 3.6850673096788134,
     "default_vs_row": {
       "savings_pct": 12.246038682949422,
@@ -743,8 +821,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 250869,
     "p99": 28,
-    "encode": 5.254197318059665,
-    "decode": 16.346280725645126,
+    "encode": 5.5757098927689235,
+    "decode": 17.264937729264457,
     "vs_release": 2.163568476118527,
     "default_vs_row": {
       "savings_pct": 13.610740437751211,
@@ -782,8 +860,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 253798,
     "p99": 29,
-    "encode": 4.902882726281111,
-    "decode": 16.19362597714973,
+    "encode": 5.5725997128184455,
+    "decode": 16.600823354095866,
     "vs_release": 1.664608243644905,
     "default_vs_row": {
       "savings_pct": 14.049085211331857,
@@ -821,8 +899,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.25,
     "syntax": 252139,
     "p99": 28,
-    "encode": 5.896503927892799,
-    "decode": 16.91536717917907,
+    "encode": 5.178473788674059,
+    "decode": 15.96184968714888,
     "vs_release": 1.2003320620874725,
     "default_vs_row": {
       "savings_pct": 14.452982950588723,
@@ -860,8 +938,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 254418,
     "p99": 29,
-    "encode": 5.804096855204468,
-    "decode": 17.438468858569877,
+    "encode": 5.461010541313556,
+    "decode": 16.100848986467167,
     "vs_release": 0.852473651431318,
     "default_vs_row": {
       "savings_pct": 14.753124068407065,
@@ -899,8 +977,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 253960,
     "p99": 29,
-    "encode": 4.809249685926234,
-    "decode": 16.781089135735574,
+    "encode": 6.1814628966519365,
+    "decode": 17.46659748346089,
     "vs_release": 0.5883847637488282,
     "default_vs_row": {
       "savings_pct": 14.979584050871686,
@@ -938,8 +1016,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 255635,
     "p99": 29,
-    "encode": 5.447533442977634,
-    "decode": 14.818580704432248,
+    "encode": 5.52027222137059,
+    "decode": 16.010122158635628,
     "vs_release": 0.3045033470109093,
     "default_vs_row": {
       "savings_pct": 15.221678397573168,
@@ -977,8 +1055,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 256905,
     "p99": 29,
-    "encode": 5.102000471164254,
-    "decode": 16.06176905323756,
+    "encode": 5.654939067367352,
+    "decode": 18.065812653856476,
     "vs_release": 0.2620153846385809,
     "default_vs_row": {
       "savings_pct": 15.257793606358716,
@@ -1016,8 +1094,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.31,
     "syntax": 256491,
     "p99": 29,
-    "encode": 5.7311656827729145,
-    "decode": 16.96521991596685,
+    "encode": 6.112759233928829,
+    "decode": 16.846540066255788,
     "vs_release": 0.0,
     "default_vs_row": {
       "savings_pct": 15.479831224392237,
@@ -1055,8 +1133,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.35,
     "syntax": 260343,
     "p99": 29,
-    "encode": 5.164105138009061,
-    "decode": 14.268700039162386,
+    "encode": 5.397912959209107,
+    "decode": 17.01050746727745,
     "vs_release": -0.6904011135088428,
     "default_vs_row": {
       "savings_pct": 16.059358349036945,
@@ -1094,8 +1172,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 257510,
     "p99": 29,
-    "encode": 5.101496210467708,
-    "decode": 17.07352706062661,
+    "encode": 5.4205785777796445,
+    "decode": 17.05378333581132,
     "vs_release": -0.8603152629428124,
     "default_vs_row": {
       "savings_pct": 16.20076880062915,
@@ -1133,8 +1211,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 261712,
     "p99": 30,
-    "encode": 5.353654615419189,
-    "decode": 16.77927073738961,
+    "encode": 5.23848428260193,
+    "decode": 17.33985431375733,
     "vs_release": -1.9887533194898666,
     "default_vs_row": {
       "savings_pct": 17.127951833237965,
@@ -1172,8 +1250,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.4,
     "syntax": 266183,
     "p99": 30,
-    "encode": 4.654596883158264,
-    "decode": 15.227781192378611,
+    "encode": 5.1677932982801,
+    "decode": 16.67294761153612,
     "vs_release": -3.750062205091309,
     "default_vs_row": {
       "savings_pct": 18.534825927593413,
@@ -1211,8 +1289,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.38,
     "syntax": 266995,
     "p99": 30,
-    "encode": 4.680823729453996,
-    "decode": 15.740053670536096,
+    "encode": 5.6072473529454365,
+    "decode": 15.679965571363475,
     "vs_release": -4.461763849869338,
     "default_vs_row": {
       "savings_pct": 19.089851003206583,
@@ -1250,8 +1328,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 271527,
     "p99": 31,
-    "encode": 5.045601767373964,
-    "decode": 15.801813385581697,
+    "encode": 5.596688557415326,
+    "decode": 16.63631577816455,
     "vs_release": -4.728529441481211,
     "default_vs_row": {
       "savings_pct": 19.295946170203038,
@@ -1289,8 +1367,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.56,
     "syntax": 272776,
     "p99": 31,
-    "encode": 4.727107046204898,
-    "decode": 15.375583358157085,
+    "encode": 5.594797855985374,
+    "decode": 16.6952382492628,
     "vs_release": -5.898550659072366,
     "default_vs_row": {
       "savings_pct": 20.187605732480453,
@@ -1328,8 +1406,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.83,
     "syntax": 306141,
     "p99": 35,
-    "encode": 10.27051316915281,
-    "decode": 5.328251025408099,
+    "encode": 11.472862186362002,
+    "decode": 5.680694681118402,
     "vs_release": -14.307623403591151,
     "default_vs_row": {
       "savings_pct": 26.0590271593798,
@@ -1367,8 +1445,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 252724,
     "p99": 28,
-    "encode": 5.058466493856077,
-    "decode": 14.380206350238204,
+    "encode": 5.669131201227203,
+    "decode": 14.836612579466026,
     "vs_release": -16.146594403200588,
     "default_vs_row": {
       "savings_pct": 27.22974856912491,
@@ -1406,8 +1484,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 255041,
     "p99": 29,
-    "encode": 4.65460387884909,
-    "decode": 11.704536006107471,
+    "encode": 5.6716644781782986,
+    "decode": 14.63586956521739,
     "vs_release": -16.73501686700476,
     "default_vs_row": {
       "savings_pct": 27.59655924674179,
@@ -1445,8 +1523,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.33,
     "syntax": 265385,
     "p99": 30,
-    "encode": 6.427421062025511,
-    "decode": 14.93636148796921,
+    "encode": 6.626362951678335,
+    "decode": 15.018791978855992,
     "vs_release": -19.623444307216253,
     "default_vs_row": {
       "savings_pct": 29.344812578257194,
@@ -1484,8 +1562,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 256740,
     "p99": 29,
-    "encode": 5.212053383597839,
-    "decode": 13.6756646957259,
+    "encode": 4.98290467647603,
+    "decode": 14.6695624165143,
     "vs_release": -19.884404090305207,
     "default_vs_row": {
       "savings_pct": 29.498612086405053,
@@ -1523,8 +1601,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.23,
     "syntax": 249882,
     "p99": 28,
-    "encode": 6.778001015512834,
-    "decode": 13.975910682696126,
+    "encode": 7.434476169442537,
+    "decode": 14.59118578266933,
     "vs_release": -20.250207727304947,
     "default_vs_row": {
       "savings_pct": 29.71307877714713,
@@ -1562,8 +1640,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.23,
     "syntax": 249880,
     "p99": 28,
-    "encode": 6.084978878082326,
-    "decode": 13.638865890394067,
+    "encode": 6.540562915655577,
+    "decode": 14.037548896513899,
     "vs_release": -20.250207727304947,
     "default_vs_row": {
       "savings_pct": 29.71307877714713,
@@ -1601,8 +1679,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.29,
     "syntax": 259066,
     "p99": 29,
-    "encode": 5.3945468385563915,
-    "decode": 14.434765180752093,
+    "encode": 5.983265134215092,
+    "decode": 14.48655399684724,
     "vs_release": -20.4697351495712,
     "default_vs_row": {
       "savings_pct": 29.84115996381137,
@@ -1640,8 +1718,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.71,
     "syntax": 296826,
     "p99": 34,
-    "encode": 6.283744985807069,
-    "decode": 16.67555110436253,
+    "encode": 6.867079836358194,
+    "decode": 15.577749162500126,
     "vs_release": -26.611300365388946,
     "default_vs_row": {
       "savings_pct": 33.24437192281409,
@@ -1679,8 +1757,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.6,
     "syntax": 287195,
     "p99": 32,
-    "encode": 5.834066449526127,
-    "decode": 13.63754458584702,
+    "encode": 7.321792910725642,
+    "decode": 14.663241874008664,
     "vs_release": -26.667775048293763,
     "default_vs_row": {
       "savings_pct": 33.274134843385916,
@@ -1718,8 +1796,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.6,
     "syntax": 287195,
     "p99": 32,
-    "encode": 5.687287779204061,
-    "decode": 14.140613941765482,
+    "encode": 6.344921829382973,
+    "decode": 14.329571586550252,
     "vs_release": -26.667775048293763,
     "default_vs_row": {
       "savings_pct": 33.274134843385916,
@@ -1757,8 +1835,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.62,
     "syntax": 287411,
     "p99": 32,
-    "encode": 4.851925369696989,
-    "decode": 13.171168412501967,
+    "encode": 6.702121903978705,
+    "decode": 13.489809519246267,
     "vs_release": -26.704419502087838,
     "default_vs_row": {
       "savings_pct": 33.29343277231538,
@@ -1796,8 +1874,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.62,
     "syntax": 287899,
     "p99": 32,
-    "encode": 6.6539687041417706,
-    "decode": 14.812768745844753,
+    "encode": 6.755630692043409,
+    "decode": 15.204007992419966,
     "vs_release": -26.797576338842056,
     "default_vs_row": {
       "savings_pct": 33.34244138094255,
@@ -1835,8 +1913,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 286695,
     "p99": 32,
-    "encode": 5.523698601306304,
-    "decode": 13.72706762584826,
+    "encode": 5.530919715537903,
+    "decode": 13.650468319559229,
     "vs_release": -27.35712056025299,
     "default_vs_row": {
       "savings_pct": 33.63530173750979,
@@ -1874,8 +1952,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.71,
     "syntax": 353740,
     "p99": 40,
-    "encode": 10.279069458688891,
-    "decode": 5.404280566437777,
+    "encode": 9.74708165083042,
+    "decode": 5.261588593874237,
     "vs_release": -27.38339749882752,
     "default_vs_row": {
       "savings_pct": 33.648991599250046,
@@ -1913,8 +1991,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 288789,
     "p99": 32,
-    "encode": 5.036641057500277,
-    "decode": 13.815924481838703,
+    "encode": 5.174554215901193,
+    "decode": 13.850836117409758,
     "vs_release": -27.819813339485975,
     "default_vs_row": {
       "savings_pct": 33.87553418567083,
@@ -1952,8 +2030,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.81,
     "syntax": 359501,
     "p99": 41,
-    "encode": 10.184554874820362,
-    "decode": 5.173828059741388,
+    "encode": 9.370641008184693,
+    "decode": 5.368466122819729,
     "vs_release": -30.80980472879333,
     "default_vs_row": {
       "savings_pct": 35.38697733641405,
@@ -1991,8 +2069,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.65,
     "syntax": 350021,
     "p99": 40,
-    "encode": 8.887125655712302,
-    "decode": 5.342147933485131,
+    "encode": 8.678722354866553,
+    "decode": 5.219247317445578,
     "vs_release": -30.817420139972775,
     "default_vs_row": {
       "savings_pct": 35.3907387218213,
@@ -2030,8 +2108,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 290076,
     "p99": 33,
-    "encode": 5.118773325752292,
-    "decode": 11.910292551043561,
+    "encode": 5.391325692161996,
+    "decode": 14.08524050356571,
     "vs_release": -30.828240055856405,
     "default_vs_row": {
       "savings_pct": 35.39608211535802,
@@ -2069,8 +2147,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 1.52,
     "syntax": 292184,
     "p99": 33,
-    "encode": 5.08538728057932,
-    "decode": 12.820783500374652,
+    "encode": 5.130288573037803,
+    "decode": 13.548885272294553,
     "vs_release": -31.292516237413825,
     "default_vs_row": {
       "savings_pct": 35.624534285890675,
@@ -2108,8 +2186,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 2.83,
     "syntax": 373629,
     "p99": 43,
-    "encode": 5.576914765646947,
-    "decode": 14.618667069469291,
+    "encode": 7.114028438196311,
+    "decode": 15.330600808866844,
     "vs_release": -32.57149061494822,
     "default_vs_row": {
       "savings_pct": 36.24559218309218,
@@ -2147,8 +2225,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 422682,
     "p99": 49,
-    "encode": 6.248524602071307,
-    "decode": 13.665466451333916,
+    "encode": 6.104517652531632,
+    "decode": 13.876032206176884,
     "vs_release": -43.92229867793447,
     "default_vs_row": {
       "savings_pct": 41.273750105433784,
@@ -2186,8 +2264,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 422682,
     "p99": 49,
-    "encode": 5.030848354104667,
-    "decode": 12.572311239754638,
+    "encode": 6.4787173731588075,
+    "decode": 14.610115439230468,
     "vs_release": -43.92229867793447,
     "default_vs_row": {
       "savings_pct": 41.273750105433784,
@@ -2225,8 +2303,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 428115,
     "p99": 49,
-    "encode": 6.008548301980506,
-    "decode": 14.108790232568735,
+    "encode": 6.475520381386499,
+    "decode": 14.401471326798237,
     "vs_release": -48.21610878124769,
     "default_vs_row": {
       "savings_pct": 42.97504537759039,
@@ -2264,8 +2342,8 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
     "inflections": 3.85,
     "syntax": 428115,
     "p99": 49,
-    "encode": 5.055997257277195,
-    "decode": 12.184417699755679,
+    "encode": 6.235804606958763,
+    "decode": 13.90568943608533,
     "vs_release": -48.21610878124769,
     "default_vs_row": {
       "savings_pct": 42.97504537759039,
@@ -2310,6 +2388,7 @@ function show(){
  div.append(value,s);return div;
  }));
  let note="The reference uses "+fmt(b.tokens)+" tokens. The candidate uses "+fmt(a.fertility,3)+" tokens per word. ";
+ note+="Vocabulary sizes are "+fmt(a.vocab)+" for the candidate and "+fmt(b.vocab)+" for the reference. ";
  if(byId("candidate").value==="quota-both-B"){
  const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }

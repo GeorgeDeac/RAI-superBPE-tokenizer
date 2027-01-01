@@ -1,11 +1,11 @@
 # RAI SuperBPE for Python
 
 A two-stage Romanian tokenizer for the [Romanian AI initiative](https://www.romania-ai.com/).
-The wheel includes all 12 SuperBPE variants and the single-stage BPE comparisons.
+The wheel includes 12 trained SuperBPE variants, two byte coverage profiles and the single-stage BPE comparisons.
 No model weights or network connection are required to use the bundled tokenizers.
 
 ```sh
-python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@v1.1.0"
+python -m pip install "rai-superbpe[hf] @ git+https://github.com/GeorgeDeac/RAI-superBPE-tokenizer.git@main"
 ```
 
 Python 3.11 or newer is required. The core

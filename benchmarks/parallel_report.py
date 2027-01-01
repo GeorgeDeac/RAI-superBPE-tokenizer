@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from rai_superbpe import DEFAULT
-from rai_superbpe.names import RELEASE
+from rai_superbpe.names import COVERAGE, RELEASE
 from .parallel_figures import plots
 from .parallel_stats import ARMS, FOCUS, NEURO, PARENT, RAI128, label
 from .pruning import GRID
@@ -65,6 +65,12 @@ def main_report(data, table):
         "The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. "
         "Brackets give 95% percentile intervals over 10,000 paired resamples of articles. "
         "A small language gap can also come from expensive English. Check both lengths.",
+        "## How the coverage variants compare with B",
+        ("Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. "
+         "The table gives the change in total token count from B on each side. Negative values mean fewer tokens."),
+        table(["Configuration", "FLORES RO", "FLORES EN", "WMT16 RO", "WMT16 EN"], [
+            [label(n), *(f'{src["models"][n][s]["tokens"] - src["models"][DEFAULT][s]["tokens"]:,}'
+                         for src in (primary, news) for s in ("ro", "en"))] for n in COVERAGE]),
         "![Selected translations and the separate spacing control](../figures/parallel.svg)",
         "## Reading the tables",
         "ID counts are totals and means are tokens per sentence. The language gap is "
@@ -128,7 +134,9 @@ def sweep_report(data, table):
         "Each row keeps the indicated number of non-special vocabulary entries, including the alphabet. "
         "The RAI models reserve another 128 controls. We prune the learned vocabulary in order without "
         "retraining. The same 1,999 pairs are scored at every size. Use this to compare prefixes of existing "
-        "fits. A separately trained model at that size may behave differently.",
+        "fits. A separately trained model at that size may behave differently. "
+        "The sweep uses B’s trained prefixes. The [full-size comparison](README.md#how-the-coverage-variants-compare-with-b) "
+        "measures B Reuse and B Unicode separately. Their coverage rules apply after B’s learned merges.",
         "## Common budget of 80,174 entries",
         table(["Configuration", "RO mean", "EN mean", "RO vs EN", "Stage two entries"], [
             [label(n), f'{r["ro"]["mean"][0]:.2f}', f'{r["en"]["mean"][0]:.2f}', interval(r["gap"], True),
@@ -162,6 +170,7 @@ def calculator(data):
                                             for s in ("ro", "en")}) for k,r in src["models"].items()}
         payload["corpora"][key] = dict(n=src["n"], articles=src["articles"], rows=rows)
     template = Path(__file__).with_name("parallel_explorer.html").read_text(encoding="utf-8")
+    template = template.replace("__COUNT__", str(len(labels)))
     return template.replace("__DATA__", json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("<",r"\u003c"))
 
 

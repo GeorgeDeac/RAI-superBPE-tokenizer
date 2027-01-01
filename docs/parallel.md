@@ -18,7 +18,7 @@ The first command after installation reads the three compressed count files, val
 
 ### Export the chart for sharing
 
-The [2080 × 2210 PNG](../reports/parallel/romanian-english.png) is a 2× raster export of [the main SVG](../reports/figures/parallel.svg) for chat clients. After regenerating the SVG, this optional step refreshes the PNG. The rasterizer uses available system fonts, so the pixels can vary between computers. The offline checks use the SVG.
+The [2080 × 2378 PNG](../reports/parallel/romanian-english.png) is a 2× raster export of [the main SVG](../reports/figures/parallel.svg) for chat clients. After regenerating the SVG, this optional step refreshes the PNG. The rasterizer uses available system fonts, so the pixels can vary between computers. The offline checks use the SVG.
 
 ```sh
 python -m pip install resvg-py==0.6.0
@@ -36,7 +36,7 @@ python -m benchmarks.parallel --download --models quota-both-B quota-both bpe-12
 python -m benchmarks.parallel --spacing --models quota-both-B quota-both bpe-128k-ro70 --check
 ```
 
-For the complete replay, the first measurement loads the corpora and all 65 configurations. The other two commands reuse the files. Each command writes its own output under `out/parallel/` and compares every selected length with the checked-in measurements. Subset runs replace the corresponding scratch file. Run the full commands again to recreate the full scratch set.
+For the complete replay, the first measurement loads the corpora and all 67 configurations. The other two commands reuse the files. Each command writes its own output under `out/parallel/` and compares every selected length with the checked-in measurements. Subset runs replace the corresponding scratch file. Run the full commands again to recreate the full scratch set.
 
 ```sh
 python -m pip install -e ".[parallel]"
@@ -45,8 +45,8 @@ python -m benchmarks.parallel --external-dir external --extended --sweep --check
 python -m benchmarks.parallel --external-dir external --extended --spacing --check
 ```
 
-- **Default roster.** The 25 packaged and 19 historical configurations run with the two archives alone. `--models` selects specific [stable IDs](model-index.md). The sweep has its own fixed roster.
-- **Earlier references.** `--external-dir external` enables 11 files at `external/<id>/tokenizer.json` and a second normalization policy for Neurograf. This takes the roster to 56. With `--download`, missing JSONs are requested from the external lock.
+- **Default roster.** The 27 packaged and 19 historical configurations run with the two archives alone. `--models` selects specific [stable IDs](model-index.md). The sweep has its own fixed roster.
+- **Earlier references.** `--external-dir external` enables 11 files at `external/<id>/tokenizer.json` and a second normalization policy for Neurograf. This takes the roster to 58. With `--download`, missing JSONs are requested from the external lock.
 - **Nine extra references.** `--extended` adds the [additional references](model-index.md#additional-paired-references). The six standard Tokenizers files use `<id>.json`. The remaining files are `mistral5.json`, `o200k.tiktoken`, `kimi.tiktoken` and `kimi-pattern.txt`. Store these and `flores.tgz` and `wmt.tgz` in `out/parallel-inputs/` or set `--inputs DIR`.
 - **Adapters.** Mistral uses the pinned Tekken byte ranks and split expression. Kimi uses the pinned ranks and extracts literal regex strings from the locked source by parsing its syntax tree. The loader never imports downloaded Python. OpenAI uses the o200k_base ranks and the pattern from the installed tiktoken release. We used Tokenizers 0.23.3, tiktoken 0.14.0 and NumPy 2.6.0. All runs count ordinary content without a chat template, BOS or EOS.
 
@@ -61,7 +61,7 @@ FLORES uses Python `str.strip()` on each side for the primary comparison. It rem
 
 Each tokenizer receives the same strings before its own normalization. We record changes after decoding and failures after applying NFC and Romanian cedilla substitution to both input and decoded text. SuperBPE B changes one string per side on FLORES and zero on WMT, with zero normalized failures. Lab Unigram 32,768 · 5% stripped copies fails on one sentence per side in each main test. The raw control also exposes failures for Salamandra. The [full table](../reports/parallel/README.md) flags these counts. No scores are filtered by the outcome of decoding.
 
-**Spacing is a separate experiment.** On the [Romanian documents](evaluation.md), replace every run of two or more spaces, tabs or nonbreaking spaces with a single ordinary space. Newlines and isolated whitespace stay intact. For the original 56 configurations, the implementation reuses the saved per-document input counts, retokenizes the changed texts and verifies both aggregate totals. For the additional nine, it measures the originals as well. This isolates layout sensitivity without changing either translation corpus.
+**Spacing is a separate experiment.** On the [Romanian documents](evaluation.md), replace every run of two or more spaces, tabs or nonbreaking spaces with a single ordinary space. Newlines and isolated whitespace stay intact. For the 58 configurations in the public benchmark, the implementation reuses the saved per-document input counts, retokenizes the changed texts and verifies both aggregate totals. For the additional nine, it measures the originals as well. This isolates layout sensitivity without changing either translation corpus.
 
 ## Reading the estimates
 

@@ -1224,6 +1224,370 @@
         ]
       }
     },
+    "quota-both-B-reuse": {
+      "prompts": {
+        "word": {
+          "n": 500,
+          "changed": 72,
+          "max_rollback": 1,
+          "rolled_back_ids": 72,
+          "previous_ids": 4992
+        },
+        "inside": {
+          "n": 500,
+          "changed": 474,
+          "max_rollback": 4,
+          "rolled_back_ids": 609,
+          "previous_ids": 4631
+        },
+        "sentence": {
+          "n": 500,
+          "changed": 0,
+          "max_rollback": 0,
+          "rolled_back_ids": 0,
+          "previous_ids": 11800
+        },
+        "colon": {
+          "n": 500,
+          "changed": 0,
+          "max_rollback": 0,
+          "rolled_back_ids": 0,
+          "previous_ids": 12933
+        },
+        "newline": {
+          "n": 500,
+          "changed": 0,
+          "max_rollback": 0,
+          "rolled_back_ids": 0,
+          "previous_ids": 11245
+        }
+      },
+      "literal_controls": 128,
+      "numeric_templates": 1000,
+      "numeric_tokens": 11496,
+      "numeric_roundtrip_failures": 0,
+      "stage2_grouping_checked": true,
+      "stage2": {
+        "parent": "quota-both",
+        "cutoff": 80000,
+        "rules": 16000,
+        "types_used": 9803,
+        "stage2_occurrences": 289677,
+        "max_width": 17,
+        "stage1_tokens": 2575158,
+        "final_tokens": 2241911,
+        "verified_documents": 3126,
+        "rank_replays": 96,
+        "savings": {
+          "letters_across_whitespace": 233764,
+          "other": 99483
+        },
+        "most_used": [
+          {
+            "text": ", ",
+            "n": 3912
+          },
+          {
+            "text": ", în",
+            "n": 3097
+          },
+          {
+            "text": " din ",
+            "n": 2500
+          },
+          {
+            "text": " a fost",
+            "n": 2469
+          },
+          {
+            "text": " de la",
+            "n": 2421
+          },
+          {
+            "text": " la ",
+            "n": 2348
+          },
+          {
+            "text": " în ",
+            "n": 2126
+          },
+          {
+            "text": ", și",
+            "n": 1837
+          },
+          {
+            "text": ", cu",
+            "n": 1697
+          },
+          {
+            "text": " de ",
+            "n": 1594
+          },
+          {
+            "text": " și a",
+            "n": 1577
+          },
+          {
+            "text": ", care",
+            "n": 1463
+          },
+          {
+            "text": ", la",
+            "n": 1323
+          },
+          {
+            "text": ", a",
+            "n": 1305
+          },
+          {
+            "text": " articolul ",
+            "n": 1281
+          },
+          {
+            "text": " este un",
+            "n": 1254
+          },
+          {
+            "text": ", de",
+            "n": 1242
+          },
+          {
+            "text": ", iar",
+            "n": 1177
+          },
+          {
+            "text": " de la ",
+            "n": 1157
+          },
+          {
+            "text": " și de",
+            "n": 1145
+          },
+          {
+            "text": " este o",
+            "n": 1111
+          },
+          {
+            "text": " de către",
+            "n": 1034
+          },
+          {
+            "text": ", dar",
+            "n": 1021
+          },
+          {
+            "text": " au fost",
+            "n": 968
+          },
+          {
+            "text": " și ",
+            "n": 921
+          },
+          {
+            "text": ", o",
+            "n": 854
+          },
+          {
+            "text": ", pe",
+            "n": 852
+          },
+          {
+            "text": ") și",
+            "n": 787
+          },
+          {
+            "text": " și în",
+            "n": 777
+          },
+          {
+            "text": ", se",
+            "n": 759
+          }
+        ]
+      }
+    },
+    "quota-both-B-unicode": {
+      "prompts": {
+        "word": {
+          "n": 500,
+          "changed": 72,
+          "max_rollback": 1,
+          "rolled_back_ids": 72,
+          "previous_ids": 4990
+        },
+        "inside": {
+          "n": 500,
+          "changed": 474,
+          "max_rollback": 4,
+          "rolled_back_ids": 609,
+          "previous_ids": 4630
+        },
+        "sentence": {
+          "n": 500,
+          "changed": 0,
+          "max_rollback": 0,
+          "rolled_back_ids": 0,
+          "previous_ids": 11777
+        },
+        "colon": {
+          "n": 500,
+          "changed": 0,
+          "max_rollback": 0,
+          "rolled_back_ids": 0,
+          "previous_ids": 12912
+        },
+        "newline": {
+          "n": 500,
+          "changed": 0,
+          "max_rollback": 0,
+          "rolled_back_ids": 0,
+          "previous_ids": 11239
+        }
+      },
+      "literal_controls": 128,
+      "numeric_templates": 1000,
+      "numeric_tokens": 11496,
+      "numeric_roundtrip_failures": 0,
+      "stage2_grouping_checked": true,
+      "stage2": {
+        "parent": "quota-both",
+        "cutoff": 80000,
+        "rules": 16512,
+        "types_used": 9973,
+        "stage2_occurrences": 291399,
+        "max_width": 17,
+        "stage1_tokens": 2575158,
+        "final_tokens": 2240189,
+        "verified_documents": 3126,
+        "rank_replays": 96,
+        "savings": {
+          "letters_across_whitespace": 233764,
+          "other": 101205
+        },
+        "most_used": [
+          {
+            "text": ", ",
+            "n": 3912
+          },
+          {
+            "text": ", în",
+            "n": 3097
+          },
+          {
+            "text": " din ",
+            "n": 2500
+          },
+          {
+            "text": " a fost",
+            "n": 2469
+          },
+          {
+            "text": " de la",
+            "n": 2421
+          },
+          {
+            "text": " la ",
+            "n": 2348
+          },
+          {
+            "text": " în ",
+            "n": 2126
+          },
+          {
+            "text": ", și",
+            "n": 1837
+          },
+          {
+            "text": ", cu",
+            "n": 1697
+          },
+          {
+            "text": " de ",
+            "n": 1594
+          },
+          {
+            "text": " și a",
+            "n": 1577
+          },
+          {
+            "text": ", care",
+            "n": 1463
+          },
+          {
+            "text": ", la",
+            "n": 1323
+          },
+          {
+            "text": ", a",
+            "n": 1305
+          },
+          {
+            "text": " articolul ",
+            "n": 1281
+          },
+          {
+            "text": " este un",
+            "n": 1254
+          },
+          {
+            "text": ", de",
+            "n": 1242
+          },
+          {
+            "text": ", iar",
+            "n": 1177
+          },
+          {
+            "text": " de la ",
+            "n": 1157
+          },
+          {
+            "text": " și de",
+            "n": 1145
+          },
+          {
+            "text": " este o",
+            "n": 1111
+          },
+          {
+            "text": " de către",
+            "n": 1034
+          },
+          {
+            "text": ", dar",
+            "n": 1021
+          },
+          {
+            "text": " au fost",
+            "n": 968
+          },
+          {
+            "text": " și ",
+            "n": 921
+          },
+          {
+            "text": ", o",
+            "n": 854
+          },
+          {
+            "text": ", pe",
+            "n": 852
+          },
+          {
+            "text": ") și",
+            "n": 787
+          },
+          {
+            "text": " și în",
+            "n": 777
+          },
+          {
+            "text": ", se",
+            "n": 759
+          }
+        ]
+      }
+    },
     "quota-both-C": {
       "prompts": {
         "word": {

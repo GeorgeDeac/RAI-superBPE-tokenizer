@@ -4663,6 +4663,204 @@
             }
           }
         },
+        "quota-both-B-reuse": {
+          "gap": [
+            4.299439,
+            3.686299,
+            4.943186
+          ],
+          "ro": {
+            "tokens": 47984,
+            "mean": [
+              23.88452,
+              23.448065,
+              24.332682
+            ],
+            "usd_per_million_sentences": 23.88452,
+            "sentences_per_window": 342.983661,
+            "changed": 1,
+            "failures": 0
+          },
+          "en": {
+            "tokens": 46006,
+            "mean": [
+              22.89995,
+              22.496805,
+              23.313351
+            ],
+            "usd_per_million_sentences": 22.89995,
+            "sentences_per_window": 357.730035,
+            "changed": 1,
+            "failures": 0
+          },
+          "label": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
+          "per_char_gap": -7.387984,
+          "vs_parent": {
+            "ro": {
+              "saved": [
+                18.693236,
+                18.306106,
+                19.089032
+              ],
+              "capacity_gain": [
+                22.990997,
+                22.408169,
+                23.592638
+              ]
+            },
+            "en": {
+              "saved": [
+                14.918721,
+                14.512293,
+                15.315713
+              ],
+              "capacity_gain": [
+                17.534669,
+                16.975883,
+                18.085661
+              ]
+            }
+          },
+          "default_vs_row": {
+            "ro": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "en": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "strata": {
+            "dev": {
+              "n": 997,
+              "ro": 23403,
+              "en": 22433,
+              "gap": 4.323987
+            },
+            "devtest": {
+              "n": 1012,
+              "ro": 24581,
+              "en": 23573,
+              "gap": 4.276079
+            }
+          }
+        },
+        "quota-both-B-unicode": {
+          "gap": [
+            4.300187,
+            3.687086,
+            4.943748
+          ],
+          "ro": {
+            "tokens": 47976,
+            "mean": [
+              23.880538,
+              23.44421,
+              24.328399
+            ],
+            "usd_per_million_sentences": 23.880538,
+            "sentences_per_window": 343.040854,
+            "changed": 1,
+            "failures": 0
+          },
+          "en": {
+            "tokens": 45998,
+            "mean": [
+              22.895968,
+              22.493952,
+              23.309044
+            ],
+            "usd_per_million_sentences": 22.895968,
+            "sentences_per_window": 357.792252,
+            "changed": 1,
+            "failures": 0
+          },
+          "label": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
+          "per_char_gap": -7.38732,
+          "vs_parent": {
+            "ro": {
+              "saved": [
+                18.706791,
+                18.320996,
+                19.10284
+              ],
+              "capacity_gain": [
+                23.011506,
+                22.430484,
+                23.613733
+              ]
+            },
+            "en": {
+              "saved": [
+                14.933516,
+                14.523727,
+                15.330297
+              ],
+              "capacity_gain": [
+                17.555111,
+                16.99153,
+                18.106
+              ]
+            }
+          },
+          "default_vs_row": {
+            "ro": {
+              "saved": [
+                -0.016675,
+                -0.035271,
+                -0.002137
+              ],
+              "capacity_gain": [
+                -0.016672,
+                -0.035259,
+                -0.002137
+              ]
+            },
+            "en": {
+              "saved": [
+                -0.017392,
+                -0.03675,
+                -0.00223
+              ],
+              "capacity_gain": [
+                -0.017389,
+                -0.036736,
+                -0.00223
+              ]
+            }
+          },
+          "strata": {
+            "dev": {
+              "n": 997,
+              "ro": 23401,
+              "en": 22431,
+              "gap": 4.324373
+            },
+            "devtest": {
+              "n": 1012,
+              "ro": 24575,
+              "en": 23567,
+              "gap": 4.277167
+            }
+          }
+        },
         "quota-both-C": {
           "gap": [
             4.729398,
@@ -11038,6 +11236,204 @@
             "failures": 0
           },
           "label": "SuperBPE B · 65% Romanian · digits + hyphens",
+          "per_char_gap": -8.888251,
+          "vs_parent": {
+            "ro": {
+              "saved": [
+                18.716122,
+                18.250566,
+                19.188991
+              ],
+              "capacity_gain": [
+                23.025627,
+                22.325006,
+                23.745515
+              ]
+            },
+            "en": {
+              "saved": [
+                15.111254,
+                14.420475,
+                15.821399
+              ],
+              "capacity_gain": [
+                17.801245,
+                16.85038,
+                18.795037
+              ]
+            }
+          },
+          "default_vs_row": {
+            "ro": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "en": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "strata": {
+            "en": {
+              "n": 1000,
+              "ro": 22660,
+              "en": 22898,
+              "gap": -1.039392
+            },
+            "ro": {
+              "n": 999,
+              "ro": 21278,
+              "en": 22082,
+              "gap": -3.640975
+            }
+          }
+        },
+        "quota-both-B-reuse": {
+          "gap": [
+            -2.316585,
+            -3.388781,
+            -1.208458
+          ],
+          "ro": {
+            "tokens": 43938,
+            "mean": [
+              21.97999,
+              20.756336,
+              23.286271
+            ],
+            "usd_per_million_sentences": 21.97999,
+            "sentences_per_window": 372.702626,
+            "changed": 0,
+            "failures": 0
+          },
+          "en": {
+            "tokens": 44980,
+            "mean": [
+              22.501251,
+              21.301391,
+              23.787369
+            ],
+            "usd_per_million_sentences": 22.501251,
+            "sentences_per_window": 364.068653,
+            "changed": 0,
+            "failures": 0
+          },
+          "label": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
+          "per_char_gap": -8.888251,
+          "vs_parent": {
+            "ro": {
+              "saved": [
+                18.716122,
+                18.250566,
+                19.188991
+              ],
+              "capacity_gain": [
+                23.025627,
+                22.325006,
+                23.745515
+              ]
+            },
+            "en": {
+              "saved": [
+                15.111254,
+                14.420475,
+                15.821399
+              ],
+              "capacity_gain": [
+                17.801245,
+                16.85038,
+                18.795037
+              ]
+            }
+          },
+          "default_vs_row": {
+            "ro": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "en": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "strata": {
+            "en": {
+              "n": 1000,
+              "ro": 22660,
+              "en": 22898,
+              "gap": -1.039392
+            },
+            "ro": {
+              "n": 999,
+              "ro": 21278,
+              "en": 22082,
+              "gap": -3.640975
+            }
+          }
+        },
+        "quota-both-B-unicode": {
+          "gap": [
+            -2.316585,
+            -3.388781,
+            -1.208458
+          ],
+          "ro": {
+            "tokens": 43938,
+            "mean": [
+              21.97999,
+              20.756336,
+              23.286271
+            ],
+            "usd_per_million_sentences": 21.97999,
+            "sentences_per_window": 372.702626,
+            "changed": 0,
+            "failures": 0
+          },
+          "en": {
+            "tokens": 44980,
+            "mean": [
+              22.501251,
+              21.301391,
+              23.787369
+            ],
+            "usd_per_million_sentences": 22.501251,
+            "sentences_per_window": 364.068653,
+            "changed": 0,
+            "failures": 0
+          },
+          "label": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
           "per_char_gap": -8.888251,
           "vs_parent": {
             "ro": {
@@ -17546,6 +17942,204 @@
               "ro": 24615,
               "en": 23573,
               "gap": 4.420311
+            }
+          }
+        },
+        "quota-both-B-reuse": {
+          "gap": [
+            4.497239,
+            3.883234,
+            5.143363
+          ],
+          "ro": {
+            "tokens": 48075,
+            "mean": [
+              23.929816,
+              23.493068,
+              24.378901
+            ],
+            "usd_per_million_sentences": 23.929816,
+            "sentences_per_window": 342.334436,
+            "changed": 1,
+            "failures": 0
+          },
+          "en": {
+            "tokens": 46006,
+            "mean": [
+              22.89995,
+              22.496805,
+              23.313351
+            ],
+            "usd_per_million_sentences": 22.89995,
+            "sentences_per_window": 357.730035,
+            "changed": 1,
+            "failures": 0
+          },
+          "label": "SuperBPE B Reuse · 65% Romanian · digits + hyphens",
+          "per_char_gap": -7.242455,
+          "vs_parent": {
+            "ro": {
+              "saved": [
+                18.664456,
+                18.277757,
+                19.059209
+              ],
+              "capacity_gain": [
+                22.947478,
+                22.365707,
+                23.5471
+              ]
+            },
+            "en": {
+              "saved": [
+                14.918721,
+                14.512293,
+                15.315713
+              ],
+              "capacity_gain": [
+                17.534669,
+                16.975883,
+                18.085661
+              ]
+            }
+          },
+          "default_vs_row": {
+            "ro": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "en": {
+              "saved": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "capacity_gain": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "strata": {
+            "dev": {
+              "n": 997,
+              "ro": 23460,
+              "en": 22433,
+              "gap": 4.578077
+            },
+            "devtest": {
+              "n": 1012,
+              "ro": 24615,
+              "en": 23573,
+              "gap": 4.420311
+            }
+          }
+        },
+        "quota-both-B-unicode": {
+          "gap": [
+            4.498022,
+            3.884041,
+            5.144211
+          ],
+          "ro": {
+            "tokens": 48067,
+            "mean": [
+              23.925834,
+              23.490362,
+              24.374252
+            ],
+            "usd_per_million_sentences": 23.925834,
+            "sentences_per_window": 342.391412,
+            "changed": 1,
+            "failures": 0
+          },
+          "en": {
+            "tokens": 45998,
+            "mean": [
+              22.895968,
+              22.493952,
+              23.309044
+            ],
+            "usd_per_million_sentences": 22.895968,
+            "sentences_per_window": 357.792252,
+            "changed": 1,
+            "failures": 0
+          },
+          "label": "SuperBPE B Unicode · 65% Romanian · digits + hyphens",
+          "per_char_gap": -7.241761,
+          "vs_parent": {
+            "ro": {
+              "saved": [
+                18.677991,
+                18.292742,
+                19.07238
+              ],
+              "capacity_gain": [
+                22.967941,
+                22.388148,
+                23.567207
+              ]
+            },
+            "en": {
+              "saved": [
+                14.933516,
+                14.523727,
+                15.330297
+              ],
+              "capacity_gain": [
+                17.555111,
+                16.99153,
+                18.106
+              ]
+            }
+          },
+          "default_vs_row": {
+            "ro": {
+              "saved": [
+                -0.016643,
+                -0.035207,
+                -0.002133
+              ],
+              "capacity_gain": [
+                -0.016641,
+                -0.035195,
+                -0.002133
+              ]
+            },
+            "en": {
+              "saved": [
+                -0.017392,
+                -0.03675,
+                -0.00223
+              ],
+              "capacity_gain": [
+                -0.017389,
+                -0.036736,
+                -0.00223
+              ]
+            }
+          },
+          "strata": {
+            "dev": {
+              "n": 997,
+              "ro": 23458,
+              "en": 22431,
+              "gap": 4.578485
+            },
+            "devtest": {
+              "n": 1012,
+              "ro": 24609,
+              "en": 23567,
+              "gap": 4.421437
             }
           }
         },
@@ -40447,6 +41041,24 @@
           1.771569,
           1.222952,
           2.360235
+        ]
+      },
+      "quota-both-B-reuse": {
+        "original": 2241911,
+        "collapsed": 2202194,
+        "saved": [
+          1.771569,
+          1.222952,
+          2.360235
+        ]
+      },
+      "quota-both-B-unicode": {
+        "original": 2240189,
+        "collapsed": 2200474,
+        "saved": [
+          1.772841,
+          1.223577,
+          2.361523
         ]
       },
       "quota-both-C": {

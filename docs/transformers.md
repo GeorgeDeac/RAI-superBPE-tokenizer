@@ -11,7 +11,22 @@ assert tok.is_fast
 assert tok(" de la").word_ids() == [0]
 ```
 
-Use `RAISuperBPETokenizerFast` for native alignment or `RAISuperBPETokenizer` for the lighter Python batch API. Both run [the same two stages](../README.md#how-superbpe-works) as the [standalone API](runtime.md). They work with all 12 SuperBPE variants and new fits from `rai-train superbpe`.
+Use `RAISuperBPETokenizerFast` for native alignment or `RAISuperBPETokenizer` for the lighter Python batch API. Both run [the same two stages](../README.md#how-superbpe-works) as the [standalone API](runtime.md). They work with all 12 SuperBPE fits, the two B byte coverage profiles and new fits from `rai-train superbpe`.
+
+For [Reuse or Unicode](../reports/coverage/README.md), install this checkout with `.[hf]`. Select the fitted profile locally. The public v1.1.0 files contain the 12 earlier fits.
+
+```python
+from rai_superbpe import RAISuperBPETokenizerFast
+from transformers import AutoTokenizer
+
+tok = RAISuperBPETokenizerFast.from_rai("quota-both-B-unicode")  # or quota-both-B-reuse
+tok.save_pretrained("out/unicode-hf")
+restored = AutoTokenizer.from_pretrained("out/unicode-hf", trust_remote_code=False)
+assert restored(" Č").input_ids == tok(" Č").input_ids
+assert restored.vocab_size == 96_512
+```
+
+Keep the complete export together. The tokenizer uses the two-stage adapter for both profiles. The experimental single-file JSON compiler rejects them.
 
 **Match the model to the tokenizer.** Both the original RAI BPE and SuperBPE B have 96,000 entries. Their IDs have different meanings. A checkpoint trained with the original BPE still needs that BPE. The [alignment option](runtime.md#encoding-and-decoding) preserves some IDs for migration, but the changed rows still need training.
 
@@ -77,7 +92,7 @@ Keep the directory intact. The bundle includes `stage1.json`, `rules.tsv`, `mani
 
 ### Sharing on the Hugging Face Hub
 
-The [public release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) contains all 12 SuperBPE tokenizers. The root holds the default B fit. Each other fit has a complete folder under [`variants/`](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/variants). The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json) gives the folder name and SHA-256 digests for each fit. All use learned merge-order IDs.
+The [public release](https://huggingface.co/XooR/RAI-superBPE-tokenizer) contains the original 12 SuperBPE tokenizers. The root holds the default B fit. Each other fit has a complete folder under [`variants/`](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/variants). The [catalog](https://huggingface.co/XooR/RAI-superBPE-tokenizer/blob/main/catalog.json) gives the folder name and SHA-256 digests for each fit. All use learned merge-order IDs.
 
 Choose the [reviewed revision](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/2f6b4d8431e8bc5e6c92fb0e86ba233b4b94ba58) and loader for your application. This example uses the installed package and disables Hub code. For a Transformers-only environment, follow the [standalone instructions](../README.md#use-the-public-release-without-installing-rai).
 

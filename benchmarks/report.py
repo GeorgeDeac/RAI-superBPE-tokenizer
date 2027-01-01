@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from rai_superbpe import DEFAULT, EXTERNAL, available, display_name
-from rai_superbpe.names import RELEASE, initialization, label_for
+from rai_superbpe.names import COVERAGE, RELEASE, initialization, label_for
 from .common import ROOT, read, report_name
 from .figures import bars, quality, segments, BLUE, PINE, GOLD, MUTED
 from . import linguistic_report, parallel_report, training_data
@@ -18,7 +18,7 @@ REPORTS = ROOT / "reports"
 FROZEN = RELEASE
 A = "quota-both-A"
 C = "quota-both-C"
-SHORT = [A, DEFAULT, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
+SHORT = [A, DEFAULT, *COVERAGE, C, "quota-both", "ro70-both", "bpe-128k-ro70", FROZEN,
          "bpe-64k-ro70", "neurograf-80k", "rai-300m-bpe-32k",
          "eurollm-9b", "gemma-3-4b-pt", "llama-3-8b", "qwen3-152k",
          "mistral-tekken-131k", "salamandra-2b-256k"]
@@ -91,8 +91,20 @@ def leaderboard(rows, names):
 
 
 def extended(rows):
+    speed = read(REPORTS / "throughput.json")
     contents = ["# Matched Romanian evaluation", COMPARISON, """Every row uses the same original document boundaries, raw whitespace and RAI normalization. W256 is the number of whitespace words implied by the pooled fertility at 256 IDs. P99 measures dependency distance in tokens on Romanian RRT. G2 is tokens per word on 704 words. The saved column compares token counts with the released BPE reference above. A lossy document failed exact decoding against its normalized input.""",
                 leaderboard(rows, rows),
+                "## Coverage variants of SuperBPE B",
+                ("Reuse replaces selected pairs of partial UTF-8 tokens with two complete tokens from the existing vocabulary. "
+                 "Unicode adds 512 IDs for complete UTF-8 sequences. The token counts below show changes from the default B. "
+                 "Negative values mean fewer tokens. The last two columns count documents whose original text took "
+                 "fewer or more tokens than B."),
+                table(["Tokenizer", "Vocab", "Wiki", "Books", "Legal", "Total", "Collapsed", "Shorter", "Longer"], [
+                    [display_name(k), f'{rows[k]["vocab"]:,}',
+                     *(f'{rows[k][field] - rows[DEFAULT][field]:,}' for field in (*DOMAINS, "tokens", "collapsed")),
+                     rows[k]["default_vs_row"]["longer"], rows[k]["default_vs_row"]["shorter"]] for k in COVERAGE]),
+                ("Reuse matched B’s length on every document, but its [ordered ID digests](public.json) differ "
+                 "from B’s in all three domains. Equal lengths do not imply identical token sequences."),
                 "## Layout sensitivity and coverage",
                 """Collapsed replaces every run of at least two spaces, tabs or nonbreaking spaces by one ASCII space. Active counts distinct IDs on the original documents. Triples counts standalone ASCII strings `000`–`999` encoded as one ID.""",
                 table(["Tokenizer", "Wiki", "Books", "Legal", "Collapsed", "Active", "Triples", "UD tokens"],
@@ -110,11 +122,16 @@ def extended(rows):
                         p["shorter"], p["same"], p["longer"]]
                        for k, p in ((n, v["default_vs_row"]) for n, v in rows.items())]),
                 "## CPU throughput",
-                """Decimal MB/s of original UTF-8 input. Warm-up followed by five repetitions in each direction on one mixed batch. Each method uses a fresh tokenizer instance per configuration. Timing excludes loading and includes materializing all outputs. Serialization, model inference and concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. See [measurements](throughput.json) and [protocol](../docs/evaluation.md).""",
+                (f"Decimal MB/s of original UTF-8 input. The mixed batch contains {sum(speed['documents'].values())} "
+                 f"documents ({speed['source_bytes']:,} bytes). Each configuration used a fresh tokenizer, a warm-up "
+                 f"and {speed['repeats']} repetitions in each direction with {speed['workers']} Rayon workers. "
+                 "Timing excludes loading and includes materializing all outputs. Serialization, model inference and "
+                 "concurrency are outside this comparison. Rows with round-trip failures may spend less time decoding. "
+                 "See [measurements](throughput.json) and [protocol](../docs/evaluation.md)."),
                 table(["Tokenizer", "Backend", "Encode MB/s ↑", "Decode MB/s ↑", "Lossy sample docs"],
                       [[display_name(k), v["backend"], f"{v['encode_MBps']:.2f}", f"{v['decode_MBps']:.2f}",
                         v["roundtrip_failures"]] for k, v in sorted(
-                            read(REPORTS/"throughput.json")["models"].items(), key=lambda p:-p[1]["encode_MBps"])]),
+                            speed["models"].items(), key=lambda p:-p[1]["encode_MBps"])]),
                 "[G2 and UD breakdown](linguistic/README.md) · [Raw public evidence](public.json) · [All joined metrics](metrics.json)"]
     return "\n\n".join(contents)
 
@@ -146,7 +163,7 @@ def readme_tables(rows, parallel, corpus):
             or any(counts[k] != r["tokens"] for k, r in rows.items())):
         raise ValueError("Inconsistent inputs for the README leaderboards")
     words = sum(d["words"] for d in corpus.values())
-    highlights = {A, DEFAULT, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
+    highlights = {A, DEFAULT, *COVERAGE, C, "ro70-both-A", "ro70-both-B", "ro70-both-C",
                   PARENT, RAI128, RELEASE, "bpe-64k-ro70", "neurograf-80k",
                   "rai-300m-bpe-32k", "o200k", "gemma4", "eurollm-9b", "mistral-tekken-131k",
                   "deepseek", "llama-3-8b", "qwen3-152k"}
@@ -161,7 +178,7 @@ def readme_tables(rows, parallel, corpus):
     for key, rank in ranked({k: r["ro"]["tokens"] for k, r in flores.items()}):
         title = ranked_title(key, any(study[key][lang]["failures"]
                                       for study in (flores, news) for lang in ("ro", "en")))
-        translations.append([rank, title, *(f'{study[key][lang]["mean"][0]:.2f}'
+        translations.append([rank, title, *(f'{study[key][lang]["mean"][0]:.3f}'
                                             for study in (flores, news) for lang in ("ro", "en"))])
     return {
         "highlights": table(header, [row for key, row in documents.items() if key in highlights], left=2),
@@ -256,21 +273,27 @@ def figures(rows):
 
 def model_index(rows):
     proxy = read(REPORTS / "experiment/proxy.json")["models"]
+    packaged = set(available())
     return "\n\n".join([
         "# Tokenizer names and stable IDs",
         "Use the ID column for commands, artifact paths and saved JSON keys. "
-        "The 25 package entries load with `load(id)`. Historical controls live in `data/controls`. "
+        f"The {len(packaged)} package entries load with `load(id)`. Historical controls live in `data/controls`. "
         "See [sources](../THIRD_PARTY.md) for external references. Both Neurograf variants use one file.",
         "The BPE reference and the SuperBPE default are different tokenizers. "
         f"**{display_name(RELEASE)}** is the reference for savings. "
         f"**{display_name(DEFAULT)}** loads by default. "
         f"Use **{display_name('quota-both')}** to compare the default with its own single-stage parent.",
+        ("Two optional variants share the default B fit. **SuperBPE B Reuse** keeps all 96,000 IDs. "
+         "**SuperBPE B Unicode** appends 512 IDs for a total of 96,512. "
+         "See the [document counts](../reports/comparison.md#coverage-variants-of-superbpe-b) "
+         "and [translation counts](../reports/parallel/README.md#how-the-coverage-variants-compare-with-b)."),
         table(["Tokenizer", "Stable ID", "Source"], [
-            [v["label"], f"`{k}`", "Package" if k in available() else v["group"]]
+            [v["label"], f"`{k}`", "Package" if k in packaged else v["group"]]
             for k, v in rows.items()
         ]),
         "## Additional paired references",
-        "These nine references expand the 56-row document study to [65 bilingual configurations](../reports/parallel/README.md). "
+        f"These {len(REFS)} references expand the {len(rows)}-row document study to "
+        f"[{len(rows) + len(REFS)} bilingual configurations](../reports/parallel/README.md). "
         "Use these IDs with `python -m benchmarks.parallel --models`. "
         "See the [source lock](../data/parallel.json) for exact revisions.",
         table(["Tokenizer", "Stable ID"], [[v["name"], f"`{k}`"] for k, v in REFS.items()]),
@@ -305,6 +328,7 @@ def render():
         training = replace_section(training, training_data.section(key), counts)
     metrics = json.dumps(rows, indent=2, ensure_ascii=False, allow_nan=False)
     template = Path(__file__).with_name("explorer.html").read_text(encoding="utf-8")
+    template = template.replace("__COUNT__", str(len(rows)))
     page = template.replace("__DATA__", metrics.replace("<", r"\u003c"))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     parallel = read(REPORTS / "parallel/summary.json")

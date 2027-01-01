@@ -7,17 +7,18 @@ from pathlib import Path
 import numpy as np
 
 from rai_superbpe import DEFAULT, display_name
-from rai_superbpe.names import RELEASE
+from rai_superbpe.names import COVERAGE, RELEASE
 from .common import ROOT, read, write
 from .parallel import ALL, DEST, PARENT, RAI128, read_counts
 from .parallel_inputs import LOCK, REFS
 from .pruning import GRID, RAI
+from .public import DOMAINS
 
 DRAWS, SEED = 10_000, 42
 LANGS = ("ro", "en")
 NEURO = "neurograf-80k"
 ARMS = (PARENT+"-A", DEFAULT, PARENT+"-C")
-FOCUS = (*ARMS, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
+FOCUS = (*ARMS, *COVERAGE, "ro70-both-A", PARENT, RELEASE, RAI128, NEURO, "ergo", "gemma4",
          "qwen4", "o200k", "mistral5", "inkling", "glm54", "deepseek", "llama-3-8b", "kimi")
 
 
@@ -150,7 +151,8 @@ def layout(layout_data):
         a, b = sum(row["before"]), sum(row["after"])
         if name in public["models"]:
             ref = public["models"][name]
-            if (a, b) != (ref["tokens"], ref["collapsed"]):
+            expected = [v for k in DOMAINS for v in ref["domains"][k]["counts"]]
+            if row["before"] != expected or (a, b) != (ref["tokens"], ref["collapsed"]):
                 raise ValueError(f"Layout disagreement for {name}")
         result[name] = dict(original=a, collapsed=b, saved=estimate(100*(1-after/before)))
     return dict(n=n, removed=layout_data["removed"], models=result)

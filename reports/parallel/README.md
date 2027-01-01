@@ -11,6 +11,15 @@ How many input tokens do translations of the same sentence take? The paired test
 
 The **RO vs EN** column holds the tokenizer fixed. The **saved** columns hold the language fixed. Brackets give 95% percentile intervals over 10,000 paired resamples of articles. A small language gap can also come from expensive English. Check both lengths.
 
+## How the coverage variants compare with B
+
+Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. The table gives the change in total token count from B on each side. Negative values mean fewer tokens.
+
+| Configuration | FLORES RO | FLORES EN | WMT16 RO | WMT16 EN |
+| --- | ---: | ---: | ---: | ---: |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0 | 0 | 0 | 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | -8 | -8 | 0 | 0 |
+
 ![Selected translations and the separate spacing control](../figures/parallel.svg)
 
 ## Reading the tables
@@ -31,6 +40,8 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | SuperBPE A · 65% Romanian · digits + hyphens | 47,397 | 45,610 | 23.59 | 22.70 | +3.92% [3.28, 4.57] | -7.73% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47,617 | 47,862 | 23.70 | 23.82 | -0.51% [-1.09, 0.09] | -11.66% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 70% Romanian · standard | 47,902 | 48,468 | 23.84 | 24.13 | -1.17% [-1.75, -0.57] | -12.24% | 1 / 1 | 0 / 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 47,976 | 45,998 | 23.88 | 22.90 | +4.30% [3.69, 4.94] | -7.39% | 1 / 1 | 0 / 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 47,984 | 46,006 | 23.88 | 22.90 | +4.30% [3.69, 4.94] | -7.39% | 1 / 1 | 0 / 0 |
 | **SuperBPE B · 65% Romanian · digits + hyphens** | 47,984 | 46,006 | 23.88 | 22.90 | +4.30% [3.69, 4.94] | -7.39% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 65% Romanian · standard | 48,233 | 46,454 | 24.01 | 23.12 | +3.83% [3.22, 4.46] | -7.81% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · standard | 48,510 | 48,710 | 24.15 | 24.25 | -0.41% [-0.98, 0.19] | -11.57% | 1 / 1 | 0 / 0 |
@@ -101,6 +112,8 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.24% [-1.46, -1.02] | -0.87% [-1.08, -0.65] | -1.22% [-1.44, -1.01] | -0.86% [-1.07, -0.65] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.77% [-0.91, -0.63] | 3.88% [3.68, 4.09] | -0.76% [-0.91, -0.62] | 4.03% [3.82, 4.27] |
 | SuperBPE A · 70% Romanian · standard | -0.17% [-0.55, 0.21] | 5.08% [4.71, 5.45] | -0.17% [-0.54, 0.21] | 5.35% [4.95, 5.77] |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | -0.02% [-0.04, -0.00] | -0.02% [-0.04, -0.00] | -0.02% [-0.04, -0.00] | -0.02% [-0.04, -0.00] |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] |
 | SuperBPE A · 65% Romanian · standard | 0.52% [0.16, 0.87] | 0.96% [0.60, 1.34] | 0.52% [0.16, 0.88] | 0.97% [0.60, 1.35] |
 | SuperBPE B · 70% Romanian · standard | 1.08% [0.78, 1.40] | 5.55% [5.23, 5.87] | 1.10% [0.79, 1.42] | 5.88% [5.52, 6.24] |
 | SuperBPE C · 70% Romanian · digits + hyphens | 1.67% [1.46, 1.89] | 5.37% [5.15, 5.59] | 1.70% [1.48, 1.93] | 5.67% [5.43, 5.92] |
@@ -172,6 +185,8 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | SuperBPE A · 65% Romanian · digits + hyphens | 43,264 | 44,496 | 21.64 | 22.26 | -2.77% [-3.85, -1.67] | -9.31% | 0 / 0 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 43,731 | 46,712 | 21.88 | 23.37 | -6.38% [-7.42, -5.30] | -12.68% | 0 / 0 | 0 / 0 |
 | SuperBPE A · 70% Romanian · standard | 43,919 | 47,125 | 21.97 | 23.57 | -6.80% [-7.87, -5.71] | -13.07% | 0 / 0 | 0 / 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 43,938 | 44,980 | 21.98 | 22.50 | -2.32% [-3.39, -1.21] | -8.89% | 0 / 0 | 0 / 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 43,938 | 44,980 | 21.98 | 22.50 | -2.32% [-3.39, -1.21] | -8.89% | 0 / 0 | 0 / 0 |
 | **SuperBPE B · 65% Romanian · digits + hyphens** | 43,938 | 44,980 | 21.98 | 22.50 | -2.32% [-3.39, -1.21] | -8.89% | 0 / 0 | 0 / 0 |
 | SuperBPE A · 65% Romanian · standard | 44,078 | 45,273 | 22.05 | 22.65 | -2.64% [-3.73, -1.54] | -9.19% | 0 / 0 | 0 / 0 |
 | SuperBPE B · 70% Romanian · standard | 44,602 | 47,515 | 22.31 | 23.77 | -6.13% [-7.16, -5.05] | -12.45% | 0 / 0 | 0 / 0 |
@@ -242,6 +257,8 @@ ID counts are totals and means are tokens per sentence. The language gap is `100
 | SuperBPE A · 65% Romanian · digits + hyphens | -1.56% [-1.84, -1.28] | -1.09% [-1.41, -0.75] | -1.53% [-1.81, -1.26] | -1.08% [-1.39, -0.75] |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.47% [-0.66, -0.28] | 3.71% [3.44, 4.00] | -0.47% [-0.65, -0.28] | 3.85% [3.56, 4.16] |
 | SuperBPE A · 70% Romanian · standard | -0.04% [-0.65, 0.68] | 4.55% [4.03, 5.18] | -0.04% [-0.65, 0.68] | 4.77% [4.20, 5.47] |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] | 0.00% [0.00, 0.00] |
 | SuperBPE A · 65% Romanian · standard | 0.32% [-0.28, 1.04] | 0.65% [0.04, 1.37] | 0.32% [-0.27, 1.05] | 0.65% [0.04, 1.39] |
 | SuperBPE B · 70% Romanian · standard | 1.49% [0.97, 2.13] | 5.34% [4.85, 5.92] | 1.51% [0.98, 2.18] | 5.64% [5.09, 6.30] |
 | SuperBPE B · 65% Romanian · standard | 1.81% [1.36, 2.36] | 1.72% [1.29, 2.23] | 1.84% [1.38, 2.42] | 1.75% [1.31, 2.28] |
@@ -313,6 +330,8 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 | SuperBPE A · 65% Romanian · digits + hyphens | +4.25% | +3.60% | -3.83% | -1.76% | +4.12% |
 | SuperBPE B · 70% Romanian · digits + hyphens | -0.33% | -0.68% | -7.71% | -5.10% | -0.32% |
 | SuperBPE A · 70% Romanian · standard | -0.81% | -1.51% | -7.91% | -5.75% | -0.98% |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | +4.32% | +4.28% | -3.64% | -1.04% | +4.50% |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | +4.32% | +4.28% | -3.64% | -1.04% | +4.50% |
 | SuperBPE B · 65% Romanian · digits + hyphens | +4.32% | +4.28% | -3.64% | -1.04% | +4.50% |
 | SuperBPE A · 65% Romanian · standard | +4.17% | +3.51% | -3.76% | -1.58% | +4.03% |
 | SuperBPE B · 70% Romanian · standard | -0.22% | -0.59% | -7.42% | -4.90% | -0.22% |
@@ -383,6 +402,8 @@ Each cell is a within-tokenizer gap. The FLORES splits use trimmed input. The WM
 | SuperBPE A · 65% Romanian · digits + hyphens | 47,489 | 45,610 | 23.64 | 22.70 | +4.12% [3.49, 4.77] | -7.58% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · digits + hyphens | 47,708 | 47,862 | 23.75 | 23.82 | -0.32% [-0.90, 0.28] | -11.52% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 70% Romanian · standard | 47,994 | 48,468 | 23.89 | 24.13 | -0.98% [-1.57, -0.38] | -12.10% | 1 / 1 | 0 / 0 |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 48,067 | 45,998 | 23.93 | 22.90 | +4.50% [3.88, 5.14] | -7.24% | 1 / 1 | 0 / 0 |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 48,075 | 46,006 | 23.93 | 22.90 | +4.50% [3.88, 5.14] | -7.24% | 1 / 1 | 0 / 0 |
 | **SuperBPE B · 65% Romanian · digits + hyphens** | 48,075 | 46,006 | 23.93 | 22.90 | +4.50% [3.88, 5.14] | -7.24% | 1 / 1 | 0 / 0 |
 | SuperBPE A · 65% Romanian · standard | 48,325 | 46,454 | 24.05 | 23.12 | +4.03% [3.41, 4.66] | -7.66% | 1 / 1 | 0 / 0 |
 | SuperBPE B · 70% Romanian · standard | 48,601 | 48,710 | 24.19 | 24.25 | -0.22% [-0.79, 0.37] | -11.43% | 1 / 1 | 0 / 0 |
@@ -453,7 +474,9 @@ These are 3,126 separate Romanian documents from the [public comparison](../comp
 | --- | ---: | ---: | ---: |
 | SuperBPE A · 65% Romanian · digits + hyphens | 2,235,267 | 2,195,082 | 1.80% [1.25, 2.39] |
 | SuperBPE A · 70% Romanian · digits + hyphens | 2,239,366 | 2,190,249 | 2.19% [1.25, 3.44] |
+| SuperBPE B Unicode · 65% Romanian · digits + hyphens | 2,240,189 | 2,200,474 | 1.77% [1.22, 2.36] |
 | SuperBPE B · 65% Romanian · digits + hyphens | 2,241,911 | 2,202,194 | 1.77% [1.22, 2.36] |
+| SuperBPE B Reuse · 65% Romanian · digits + hyphens | 2,241,911 | 2,202,194 | 1.77% [1.22, 2.36] |
 | SuperBPE B · 70% Romanian · digits + hyphens | 2,242,420 | 2,195,476 | 2.09% [1.24, 3.18] |
 | SuperBPE C · 65% Romanian · digits + hyphens | 2,269,227 | 2,229,449 | 1.75% [1.21, 2.34] |
 | SuperBPE C · 70% Romanian · digits + hyphens | 2,271,295 | 2,224,487 | 2.06% [1.22, 3.14] |

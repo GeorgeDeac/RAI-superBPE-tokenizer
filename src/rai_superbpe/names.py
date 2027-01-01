@@ -10,6 +10,7 @@ BUDGETS = {"A": (64, 32), "B": (80, 16), "C": (88, 8)}
 SPLITS = {"baseline": "standard", "digits": "digits", "hyphen": "hyphens", "both": "digits + hyphens"}
 MIXES = {"quota": "65% Romanian", "ro70": "70% Romanian", "ro48": "47.5% Romanian"}
 RELEASE = "ro70-baseline"
+COVERAGE = ("quota-both-B-reuse", "quota-both-B-unicode")
 
 
 @dataclass(frozen=True)
@@ -64,6 +65,8 @@ def _catalog():
                 for letter in BUDGETS:
                     labels[f"{key}-{letter}"] = Label(f"SuperBPE {letter}", MIXES[mix], split)
     labels["bpe-96k-ro70"] = labels[RELEASE]
+    for key in COVERAGE:
+        labels[key] = Label(f"SuperBPE B {key.rsplit('-', 1)[-1].title()}", MIXES["quota"], SPLITS["both"])
     return labels
 
 

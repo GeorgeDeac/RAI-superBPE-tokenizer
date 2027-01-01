@@ -2,6 +2,7 @@
 import os
 
 from rai_superbpe import DEFAULT, display_name
+from rai_superbpe.names import COVERAGE
 from .common import ROOT
 from .gate import BASELINES, ORDER
 from .syntax import FAMILIES, WINDOWS
@@ -183,6 +184,11 @@ def diagnostics(data):
              f"{r['savings']['letters_across_whitespace'] / sum(r['savings'].values()):.1%}",
              f"{r['types_used']:,} / {r['rules']:,}", r["max_width"]] for n, r in tails
         ))
+        if any(n in models for n in COVERAGE):
+            yield (
+                "The Unicode count includes 512 additional merge rules. Reuse moves the boundary between two "
+                "tokens while keeping both positions, so it adds no tail entries or token savings."
+            )
         yield (
             f"All {sum(r['verified_documents'] for _, r in tails):,} model-document pairs matched "
             "both stage-one expansions, from the full BPE parent and from the final SuperBPE IDs. "
@@ -294,8 +300,10 @@ def pages(directory, results):
         if stem != "README":
             links.append(f"[JSON]({stem}.json)")
         key = ("Romanian shares refer to the tokenizer training mix by character count. "
-               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. "
-               f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present.")
+               "SuperBPE A, B and C reserve 32k, 16k and 8k of their 96k entries for second-stage merges. ")
+        if any(n in results["g2"]["models"] for n in COVERAGE):
+            key += "B Reuse changes boundaries using existing IDs. B Unicode adds 512 IDs to B’s vocabulary. "
+        key += f"In the tables, bold marks the package default, **{display_name(DEFAULT)}**, when present."
         documents[directory / f"{stem}.md"] = "\n\n".join([f"# {title}", " · ".join(links), key, *body])
     return documents
 

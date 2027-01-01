@@ -24,7 +24,7 @@ _PACKED = tokenizers.__version__ in {"0.23.2", "0.23.3"}
 
 def _pack(engine, ids, first):
     """Construct one native alignment in bulk, in original character coordinates."""
-    groups, spans = first.word_ids, first.offsets
+    groups, spans = first.word_ids, engine._offsets(first)
     words, offsets = [], []
     start = word = 0
     for idx in ids:
@@ -116,7 +116,7 @@ class _TwoStage:
         def split(_, text):
             first = engine._normalized.encode(str(text), add_special_tokens=False)
             ids = engine._second([first])[0]
-            words, offsets = first.word_ids, first.offsets
+            words, offsets = first.word_ids, engine._offsets(first)
             cuts = []
             start = end = 0
             for i, idx in enumerate(ids):

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="638" viewBox="0 0 1040 638" role="img" aria-labelledby="name description">
+<title id="name">Byte fallback on translations and heldout text</title><desc id="description">Partial tokens as a percentage of all tokens. The two groups use different scales. Lower is better.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="638" rx="18" fill="#f4f7f9"/>
+<text x="32" y="42" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI   /   COVERAGE</text>
+<text x="1008" y="42" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">2,009 translation pairs    /    2,250 heldout documents</text>
+<text x="32" y="88" text-anchor="start" font-size="32" font-weight="700" fill="#162f43">Byte fallback on translations and heldout text</text>
+<text x="32" y="122" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Share of tokens that start or end inside a UTF-8 character. Lower is better.</text>
+<text x="206" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#162f43">Default B</text>
+<text x="412" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#3466af">B Reuse</text>
+<text x="618" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#087462">B Unicode</text>
+<text x="824" y="168" text-anchor="start" font-size="18" font-weight="700" fill="#a55a0c">RAI BPE</text>
+<text x="32" y="201" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Scale   0 – 0.05%</text>
+<rect x="206" y="195" width="791.00" height="1" rx="0" fill="#c8d4dc"/>
+<rect x="18" y="213" width="1004.00" height="54" rx="6" fill="#ffffff"/>
+<text x="32" y="243" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">FLORES RO</text>
+<text x="206" y="235" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">0.0333%</text>
+<rect x="206" y="244" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="206" y="244" width="115.37" height="8" rx="4" fill="#162f43"/>
+<text x="412" y="235" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">0.0333%</text>
+<rect x="412" y="244" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="412" y="244" width="115.37" height="8" rx="4" fill="#3466af"/>
+<text x="618" y="235" text-anchor="start" font-size="18" font-weight="650" fill="#087462">0.0000%</text>
+<rect x="618" y="244" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="618" y="244" width="0.00" height="8" rx="4" fill="#087462"/>
+<text x="824" y="235" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">0.0266%</text>
+<rect x="824" y="244" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="824" y="244" width="91.92" height="8" rx="4" fill="#a55a0c"/>
+<text x="32" y="299" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">FLORES EN</text>
+<text x="206" y="291" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">0.0391%</text>
+<rect x="206" y="300" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="206" y="300" width="135.37" height="8" rx="4" fill="#162f43"/>
+<text x="412" y="291" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">0.0348%</text>
+<rect x="412" y="300" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="412" y="300" width="120.33" height="8" rx="4" fill="#3466af"/>
+<text x="618" y="291" text-anchor="start" font-size="18" font-weight="650" fill="#087462">0.0043%</text>
+<rect x="618" y="300" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="618" y="300" width="15.04" height="8" rx="4" fill="#087462"/>
+<text x="824" y="291" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">0.0359%</text>
+<rect x="824" y="300" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="824" y="300" width="124.05" height="8" rx="4" fill="#a55a0c"/>
+<rect x="18" y="325" width="1004.00" height="54" rx="6" fill="#ffffff"/>
+<text x="32" y="355" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Web</text>
+<text x="206" y="347" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">0.0374%</text>
+<rect x="206" y="356" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="206" y="356" width="129.51" height="8" rx="4" fill="#162f43"/>
+<text x="412" y="347" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">0.0279%</text>
+<rect x="412" y="356" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="412" y="356" width="96.44" height="8" rx="4" fill="#3466af"/>
+<text x="618" y="347" text-anchor="start" font-size="18" font-weight="650" fill="#087462">0.0158%</text>
+<rect x="618" y="356" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="618" y="356" width="54.72" height="8" rx="4" fill="#087462"/>
+<text x="824" y="347" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">0.0273%</text>
+<rect x="824" y="356" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="824" y="356" width="94.31" height="8" rx="4" fill="#a55a0c"/>
+<text x="32" y="410" text-anchor="start" font-size="16" font-weight="600" fill="#4b6477">Scale   0 – 2.5%</text>
+<rect x="206" y="404" width="791.00" height="1" rx="0" fill="#c8d4dc"/>
+<text x="32" y="452" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">English</text>
+<text x="206" y="444" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">0.2475%</text>
+<rect x="206" y="453" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="206" y="453" width="17.13" height="8" rx="4" fill="#162f43"/>
+<text x="412" y="444" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">0.2454%</text>
+<rect x="412" y="453" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="412" y="453" width="16.98" height="8" rx="4" fill="#3466af"/>
+<text x="618" y="444" text-anchor="start" font-size="18" font-weight="650" fill="#087462">0.1974%</text>
+<rect x="618" y="453" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="618" y="453" width="13.66" height="8" rx="4" fill="#087462"/>
+<text x="824" y="444" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">0.1994%</text>
+<rect x="824" y="453" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="824" y="453" width="13.80" height="8" rx="4" fill="#a55a0c"/>
+<rect x="18" y="478" width="1004.00" height="54" rx="6" fill="#ffffff"/>
+<text x="32" y="508" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Code</text>
+<text x="206" y="500" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">0.8008%</text>
+<rect x="206" y="509" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="206" y="509" width="55.42" height="8" rx="4" fill="#162f43"/>
+<text x="412" y="500" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">0.7933%</text>
+<rect x="412" y="509" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="412" y="509" width="54.90" height="8" rx="4" fill="#3466af"/>
+<text x="618" y="500" text-anchor="start" font-size="18" font-weight="650" fill="#087462">0.6662%</text>
+<rect x="618" y="509" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="618" y="509" width="46.10" height="8" rx="4" fill="#087462"/>
+<text x="824" y="500" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">0.7916%</text>
+<rect x="824" y="509" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="824" y="509" width="54.78" height="8" rx="4" fill="#a55a0c"/>
+<text x="32" y="564" text-anchor="start" font-size="18" font-weight="600" fill="#162f43">Mathematics</text>
+<text x="206" y="556" text-anchor="start" font-size="18" font-weight="650" fill="#162f43">1.7022%</text>
+<rect x="206" y="565" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="206" y="565" width="117.79" height="8" rx="4" fill="#162f43"/>
+<text x="412" y="556" text-anchor="start" font-size="18" font-weight="650" fill="#3466af">1.6664%</text>
+<rect x="412" y="565" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="412" y="565" width="115.31" height="8" rx="4" fill="#3466af"/>
+<text x="618" y="556" text-anchor="start" font-size="18" font-weight="650" fill="#087462">1.4369%</text>
+<rect x="618" y="565" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="618" y="565" width="99.43" height="8" rx="4" fill="#087462"/>
+<text x="824" y="556" text-anchor="start" font-size="18" font-weight="650" fill="#a55a0c">2.2915%</text>
+<rect x="824" y="565" width="173.00" height="8" rx="4" fill="#dce6ec"/>
+<rect x="824" y="565" width="158.57" height="8" rx="4" fill="#a55a0c"/>
+<text x="32" y="613" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">The scale changes after Web. All four tokenizers reconstruct every normalized input exactly.</text>
+</svg>

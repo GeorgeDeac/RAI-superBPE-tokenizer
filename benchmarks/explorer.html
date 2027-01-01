@@ -54,7 +54,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <header><div>
 <div class="eyebrow">RAI &nbsp; / &nbsp; ROMANIAN TOKENIZERS</div>
 <h1>How much Romanian fits?</h1>
-<p>Explore 56 configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
+<p>Explore __COUNT__ configurations on the same 3,126 documents. Compare the number of tokens with CPU throughput, exact decoding, spelling, and syntactic distance.</p>
 <nav><a href="parallel/index.html">RO / EN calculator</a><a href="#compare">Compare two</a><a href="#ranking">Rank all</a><a href="figures/training-mix.svg">Training mix</a><a href="experiments.md">Language-model runs</a><a href="linguistic/README.md">Romanian probes</a><a href="../docs/evaluation.md">Method</a></nav>
 </div></header>
 <main>
@@ -62,7 +62,7 @@ tr.chosen,tr.chosen td,tr.chosen button{background:#e2f5ee}tr.chosen button{colo
 <h2>Compare two tokenizers</h2>
 <div class="key">
 <p><strong>Reading the names.</strong> “65% Romanian” means 65% of tokenizer training characters come from Romanian text. “Digits + hyphens” groups up to three digits and keeps hyphenated words together before BPE.</p>
-<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. All three have 96k entries. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
+<p>SuperBPE uses a BPE prefix plus learned entries. A uses 64k + 32k, B uses 80k + 16k and C uses 88k + 8k. <strong>B Reuse</strong> keeps B’s 96,000 IDs and can change token boundaries without changing the count. <strong>B Unicode</strong> appends 512 IDs for a total of 96,512. <a href="../README.md#how-superbpe-works">How SuperBPE works</a> · <a href="../docs/training-data.md">Dataset counts and sources</a></p>
 </div>
 <div class="controls">
 <label>Candidate<select id="candidate"></select></label>
@@ -125,6 +125,7 @@ function show(){
  div.append(value,s);return div;
  }));
  let note="The reference uses "+fmt(b.tokens)+" tokens. The candidate uses "+fmt(a.fertility,3)+" tokens per word. ";
+ note+="Vocabulary sizes are "+fmt(a.vocab)+" for the candidate and "+fmt(b.vocab)+" for the reference. ";
  if(byId("candidate").value==="quota-both-B"){
  const p=b.default_vs_row;note+="Paired 95% interval for savings ["+p.ci95.map(n=>fmt(n,2)+"%").join(", ")+"]. "+fmt(p.longer)+" documents grew longer. ";
  }

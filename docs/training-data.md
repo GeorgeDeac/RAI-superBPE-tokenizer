@@ -6,11 +6,13 @@
 
 [![Default tokenizer training mix by dataset and comparison of the three character budgets](../reports/figures/training-mix.svg)](../reports/figures/training-mix.svg)
 
+The two [byte coverage profiles](training.md#rebuild-the-byte-coverage-profiles) share this exact B fit. Reuse needs only the fitted vocabulary. Unicode ranks candidate merges using a Unicode inventory and the first 8,192 records already in this sample. Those records count once in the totals below.
+
 **Counting rule.** Count Python `len(text)` on the selected document strings before tokenization. A Unicode code point counts once, including spaces, punctuation and newlines inside documents. UTF-8 bytes measure the same text encoded without JSON, delimiters, length prefixes or special tokens. “Romanian” describes the source partition. A page may contain several languages. Percentages use each sample's actual total, with rounding only for display.
 
 ## The three training samples
 
-Every recipe had a **2,000,000,000-character ceiling**. The sampler accepts whole documents, skips an item if it would exceed the remaining allowance, and stops filling each bucket within 0.1% of its target. The tables count the sample once, even when several tokenizers use it. Both stages of a SuperBPE fit use the same documents. The second stage counts pairs inside document boundaries, with at least 100 supporting documents per learned entry. [Training algorithm](training.md#how-the-second-stage-works) · [25 primary model IDs](model-index.md)
+Every recipe had a **2,000,000,000-character ceiling**. The sampler accepts whole documents, skips an item if it would exceed the remaining allowance, and stops filling each bucket within 0.1% of its target. The tables count the sample once, even when several tokenizers use it. Both stages of a SuperBPE fit use the same documents. The second stage counts pairs inside document boundaries, with at least 100 supporting documents per learned entry. [Training algorithm](training.md#how-the-second-stage-works) · [25 fitted tokenizers and two coverage options](model-index.md)
 
 ### 65% Romanian
 

@@ -12,7 +12,7 @@ def tok():
 
 
 def test_catalog_and_modes(tok):
-    assert len(available()) == 25
+    assert len(available()) == 27
     assert tok.get_vocab_size() == 96_000
     base = load("bpe-96k-ro70")
     assert [base.id_to_token(i) for i in range(128)] == [tok.id_to_token(i) for i in range(128)]

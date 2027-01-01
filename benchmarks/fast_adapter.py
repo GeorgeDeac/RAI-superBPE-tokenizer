@@ -92,7 +92,8 @@ def run(repeats, destination):
                   cpu=platform.processor(), platform=platform.system(), python=platform.python_version(),
                   rayon_threads=os.environ.get("RAYON_NUM_THREADS"), tokenizers=tokenizers.__version__,
                   transformers=transformers.__version__, models={})
-    for name in sorted(p.parent.name for p in MODELS.glob("*/stage1.json")):
+    from rai_superbpe.names import COVERAGE
+    for name in sorted([p.parent.name for p in MODELS.glob("*/stage1.json")] + list(COVERAGE)):
         row = reference["models"][name]
         expected = sum(sum(row["domains"][d]["counts"][:n]) for d, n in counts.items())
         measurement = benchmark(name, samples, expected, size, repeats)

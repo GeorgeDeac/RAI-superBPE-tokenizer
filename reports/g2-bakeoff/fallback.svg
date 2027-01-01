@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="655" viewBox="0 0 1040 655" role="img" aria-labelledby="name description">
+<title id="name">Byte fallback in Romanian text</title><desc id="description">Share of tokens that start or end inside a UTF-8 character.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1040.00" height="655" rx="18" fill="#f4f7f9"/>
+<text x="32" y="38" text-anchor="start" font-size="16" font-weight="700" fill="#087462">RAI    /    G2     •     CORPUS v0</text>
+<text x="1006" y="38" text-anchor="end" font-size="16" font-weight="500" fill="#4b6477">3,806 documents     /     5 domains     /     96,000 vocabulary entries</text>
+<text x="32" y="87" text-anchor="start" font-size="34" font-weight="700" fill="#162f43">Byte fallback in Romanian text</text>
+<text x="32" y="120" text-anchor="start" font-size="18" font-weight="400" fill="#4b6477">Share of tokens that start or end inside a UTF-8 character.</text>
+<rect x="32" y="148" width="18.00" height="12" rx="3" fill="#087462"/>
+<text x="59" y="161" text-anchor="start" font-size="18" font-weight="700" fill="#087462">SuperBPE B</text>
+<rect x="220" y="148" width="18.00" height="12" rx="3" fill="#3466af"/>
+<text x="247" y="161" text-anchor="start" font-size="18" font-weight="700" fill="#3466af">RAI BPE</text>
+<text x="1006" y="161" text-anchor="end" font-size="16" font-weight="400" fill="#4b6477">All bars use a 0–0.6% scale</text>
+<rect x="18" y="463" width="1004.00" height="115" rx="10" fill="#e5edf2"/>
+<text x="32" y="212" text-anchor="start" font-size="19" font-weight="500" fill="#162f43">Legal texts</text>
+<rect x="238" y="189" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="189" width="100.60" height="12" rx="2" fill="#087462"/>
+<text x="997" y="201" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.0966%</text>
+<rect x="238" y="211" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="211" width="579.42" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="223" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.5562%</text>
+<text x="32" y="267" text-anchor="start" font-size="19" font-weight="500" fill="#162f43">Wikipedia</text>
+<rect x="238" y="244" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="244" width="344.00" height="12" rx="2" fill="#087462"/>
+<text x="997" y="256" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.3302%</text>
+<rect x="238" y="266" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="266" width="313.36" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="278" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.3008%</text>
+<text x="32" y="322" text-anchor="start" font-size="19" font-weight="500" fill="#162f43">Books</text>
+<rect x="238" y="299" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="299" width="143.94" height="12" rx="2" fill="#087462"/>
+<text x="997" y="311" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.1382%</text>
+<rect x="238" y="321" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="321" width="150.08" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="333" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.1441%</text>
+<text x="32" y="377" text-anchor="start" font-size="19" font-weight="500" fill="#162f43">News</text>
+<rect x="238" y="354" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="354" width="15.76" height="12" rx="2" fill="#087462"/>
+<text x="997" y="366" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.0151%</text>
+<rect x="238" y="376" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="376" width="22.60" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="388" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.0217%</text>
+<text x="32" y="432" text-anchor="start" font-size="19" font-weight="500" fill="#162f43">Forums</text>
+<rect x="238" y="409" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="409" width="3.98" height="12" rx="2" fill="#087462"/>
+<text x="997" y="421" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.0038%</text>
+<rect x="238" y="431" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="431" width="3.28" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="443" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.0031%</text>
+<text x="32" y="497" text-anchor="start" font-size="19" font-weight="650" fill="#162f43">Domain average</text>
+<rect x="238" y="474" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="474" width="121.66" height="12" rx="2" fill="#087462"/>
+<text x="997" y="486" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.1168%</text>
+<rect x="238" y="496" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="496" width="213.75" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="508" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.2052%</text>
+<text x="32" y="552" text-anchor="start" font-size="19" font-weight="650" fill="#162f43">Spaces replaced*</text>
+<rect x="238" y="529" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="529" width="121.75" height="12" rx="2" fill="#087462"/>
+<text x="997" y="541" text-anchor="end" font-size="18" font-weight="700" fill="#087462">0.1169%</text>
+<rect x="238" y="551" width="625.00" height="12" rx="2" fill="#d4e0e8"/>
+<rect x="238" y="551" width="122.21" height="12" rx="2" fill="#3466af"/>
+<text x="997" y="563" text-anchor="end" font-size="18" font-weight="700" fill="#3466af">0.1173%</text>
+<text x="32" y="610" text-anchor="start" font-size="17" font-weight="500" fill="#162f43">* We repeated the test after replacing only nonbreaking spaces (U+00A0) with ordinary spaces.</text>
+<text x="32" y="637" text-anchor="start" font-size="16" font-weight="400" fill="#4b6477">Both averages give each domain equal weight. Data from the RAI G2 tokenizer bake-off, revision cc28cd6.</text>
+</svg>

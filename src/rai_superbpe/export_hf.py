@@ -52,6 +52,11 @@ def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=F
 def _card(tok, title, source):
     license_line = "" if source else "license: apache-2.0\n"
     layout = "aligned" if tok.aligned else "learned merge order"
+    coverage = {
+        None: "",
+        "reuse": " Reuse redistributes split UTF-8 bytes between two existing token IDs.",
+        "unicode": " Unicode adds 512 UTF-8 completion merges. The model needs 96,512 usable input and output rows.",
+    }[tok.engine.coverage]
     return f"""---
 library_name: transformers
 {license_line}tags:
@@ -65,8 +70,8 @@ language:
 # RAI {title}
 
 Two-stage tokenizer for the [Romanian AI initiative](https://www.romania-ai.com/).
-The first stage has {tok.engine.cutoff:,} entries. Cross-word merges expand the vocabulary
-to {len(tok):,} entries. This export uses **{layout}** IDs. Pair it only with weights
+The first stage has {tok.engine.cutoff:,} entries. The final vocabulary has
+{len(tok):,} entries.{coverage} This export uses **{layout}** IDs. Pair it only with weights
 trained for this exact vocabulary and layout. This folder contains no model weights.
 
 Install `transformers>=5.27.1,<6`, `tokenizers==0.23.3`, NumPy and Jinja2.
@@ -81,7 +86,7 @@ print(ids, tok.decode(ids))
 ```
 
 For Hub loading, replace `"."` with the repository ID, remove `local_files_only` and
-pin `revision` to a reviewed commit. Keep both `stage1.json` and `rules.tsv`.
+pin `revision` to a reviewed commit. Keep `manifest.json`, `stage1.json` and `rules.tsv` together.
 Plain text treats control spellings literally. Use `apply_chat_template` for ChatML,
 reasoning and tools. Use `tok.stream()` for incremental prompts.
 
