@@ -1,0 +1,395 @@
+{
+  "engine": "sglang",
+  "controlled": true,
+  "parallel": false,
+  "tokenizer": "X",
+  "base_name": "quota-both-B-unicode",
+  "normalization": "romanian",
+  "versions": {
+    "sglang": "1.0.1",
+    "torch": "2.15.0",
+    "tokenizers": "0.23.2",
+    "transformers": "5.19.0"
+  },
+  "weights_sha256": "2e93d9ed2a9e73950d77d04c7e63a9827c4fd1d41c7f89fda5d488a7cc9115dc",
+  "config_sha256": "57e9f7882ea887f6513022a5f79a461e08e0c76076d545228d0cb179d9e88b71",
+  "steps": 8,
+  "memory_fraction": 0.18,
+  "requests": [
+    {
+      "prompt": "Hello, copil",
+      "encoded": [
+        [
+          31443,
+          0,
+          0,
+          1
+        ],
+        [
+          1900,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference": [
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ]
+      ],
+      "positions": [
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ]
+      ],
+      "fragments": [
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,"
+      ],
+      "text": " COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL,",
+      "matches": true
+    },
+    {
+      "prompt": "",
+      "encoded": [],
+      "reference": [
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ]
+      ],
+      "positions": [
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ]
+      ],
+      "fragments": [
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,"
+      ],
+      "text": " COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL,",
+      "matches": true
+    },
+    {
+      "prompt": "Hello, copil",
+      "encoded": [
+        [
+          31443,
+          0,
+          0,
+          1
+        ],
+        [
+          1900,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reference": [
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ]
+      ],
+      "positions": [
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ],
+        [
+          1900,
+          1,
+          2,
+          1
+        ]
+      ],
+      "fragments": [
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,",
+        " COPILUL,"
+      ],
+      "text": " COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL, COPILUL,",
+      "matches": true
+    }
+  ],
+  "matches": 3
+}

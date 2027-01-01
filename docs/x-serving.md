@@ -117,9 +117,31 @@ endings, shapes and marks. The checkpoint check uses unchanged trained weights.
 
 ## Live checkpoint results
 
-These live engine traces cover the archived 96k B checkpoints with literal
-text input. The [B Unicode cache measurements](x-stream.md#cpu-measurement)
-cover CPU generation. Live GPU engine results for B Unicode remain unverified.
+### B Unicode with both input modes
+
+On an RTX 3090 we compared every streamed position against PyTorch. The two
+trained models use 96,512 base rows and seed 42. Each row below links to the
+request traces, including prompt positions, output tuples and checkpoint hashes.
+Both engines used the same weights and the same seven prompts per trained run.
+Each prompt generated eight positions.
+
+| Checkpoint | Spelling | vLLM 0.36.0 | SGLang 1.0.1 |
+| --- | --- | ---: | ---: |
+| X learned | Romanian | [56/56](../reports/structured/serving/vllm-romanian-learned.json) | [56/56](../reports/structured/serving/sglang-romanian-learned.json) |
+| X learned | Literal | [56/56](../reports/structured/serving/vllm-literal-learned.json) | [56/56](../reports/structured/serving/sglang-literal-learned.json) |
+| X parallel | Romanian | [56/56](../reports/structured/serving/vllm-romanian-parallel.json) | [56/56](../reports/structured/serving/sglang-romanian-parallel.json) |
+| X parallel | Literal | [56/56](../reports/structured/serving/vllm-literal-parallel.json) | [56/56](../reports/structured/serving/sglang-literal-parallel.json) |
+| Controlled serial fixture | Romanian | [24/24](../reports/structured/serving/vllm-romanian-fixture.json) | [24/24](../reports/structured/serving/sglang-romanian-fixture.json) |
+
+The prompt `🍃 ș Ş i` includes a decomposed comma below and a legacy cedilla.
+Both trained tokenizers represented it in five positions by default and eight
+in literal mode. The controlled serial fixture uses three prompts and forces
+all three modifiers at every step. These checks measure prompt handling and
+greedy decoding agreement. They do not measure text quality or throughput.
+
+### Archived 96k runs
+
+The following results used the older 96,000-row checkpoints with literal input.
 
 Each engine processed seven requests per trained 27.7M checkpoint, including an
 empty string, decomposed accents, an emoji and a repeat of the first prompt. Each

@@ -149,11 +149,46 @@ def test_engine_output_and_checkpoint_identity(variant):
             assert all(all(pos[1:]) for q in result["requests"] for pos in q["positions"])
 
 
-def test_cpu_cache_timings():
+@pytest.mark.parametrize("mode,variant", [
+    ("romanian", "learned"), ("romanian", "parallel"), ("romanian", "fixture"),
+    ("literal", "learned"), ("literal", "parallel"),
+])
+def test_unicode_engine_traces(mode, variant):
+    from benchmarks.xvariants import load_x
+
+    directory = report.MIXED.parent / "serving"
+    runs = [read(directory / f"{engine}-{mode}-{variant}.json") for engine in ("vllm", "sglang")]
+    assert runs[0]["engine"] == "vllm" and runs[1]["engine"] == "sglang"
+    for field in ("weights_sha256", "config_sha256", "requests"):
+        assert runs[0][field] == runs[1][field]
+    fixture = variant == "fixture"
+    tok = load_x("x-fixed" if fixture else f"x-{variant}", normalization=mode)
+    for result in runs:
+        assert result["base_name"] == tok.base_name == report.DEFAULT
+        assert result["normalization"] == mode and result["tokenizer"] == tok.mode
+        assert result["controlled"] == fixture and result["parallel"] == (variant == "parallel")
+        assert result["steps"] == 8
+        assert result["matches"] == len(result["requests"]) == (3 if fixture else 7)
+        if not fixture:
+            run = read(report.MIXED / "proxy.json")["models"][variant]["runs"][0]
+            assert result["weights_sha256"] == run["checkpoint"]
+            assert result["config_sha256"] == run["config"]
+        for q in result["requests"]:
+            assert q["encoded"] == [list(p) for p in tok.encode(q["prompt"])]
+            assert q["matches"] and q["reference"] == q["positions"]
+            assert len(q["positions"]) == 8 and "".join(q["fragments"]) == q["text"]
+            if fixture:
+                assert all(all(pos[1:]) for pos in q["positions"])
+
+
+@pytest.mark.parametrize("directory", [HERE, report.MIXED])
+def test_cpu_cache_timings(directory):
     for name,tag in (("X","serial"),("parallel","parallel")):
-        recorded = read(HERE / f"cache-{tag}.json")
+        recorded = read(directory / f"cache-{tag}.json")
+        if directory == report.MIXED:
+            assert recorded["normalization"] == "romanian" and recorded["base_name"] == report.DEFAULT
         assert recorded["identical"] and recorded["steps"] == 32
-        assert recorded["checkpoint_sha256"] == read(HERE/"proxy.json")["models"][name]["runs"][0]["checkpoint"]
+        assert recorded["checkpoint_sha256"] == read(directory/"proxy.json")["models"][name]["runs"][0]["checkpoint"]
         assert recorded["speedup"] == pytest.approx(median(recorded["seconds"]["full"])
                                                     / median(recorded["seconds"]["cached"]))
 
