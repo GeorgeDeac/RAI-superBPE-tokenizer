@@ -94,10 +94,12 @@ def test_coverage_names_and_budgets_match_the_shared_b_fit():
 
 def test_loss_plot_and_table_match_archived_runs():
     trials = read(EXPERIMENT / "proxy.json")["models"]
+    coverage = read(ROOT / "reports/coverage/proxy.json")["models"]
+    trials.update({k: coverage[k] for base in COVERAGE for k in (base, base + "-composed")})
     figure = ET.parse(ROOT / "reports/figures/quality.svg")
     plotted = figure.findall("{*}g")
-    assert len(plotted) == len(trials) == 22
-    assert set(COVERAGE).isdisjoint(trials)
+    assert len(plotted) == len(trials) == 26
+    assert set(COVERAGE) <= set(trials)
     report = (ROOT / "reports/experiments.md").read_text(encoding="utf-8")
     counts = Counter()
     for group, key in zip(plotted, sorted(trials, key=lambda k: trials[k]["mean_bpb"]), strict=True):
@@ -112,7 +114,7 @@ def test_loss_plot_and_table_match_archived_runs():
         assert fields[3:] == [init, mean]
         assert f"| {name} | {init} | {scores[42]:.4f} | {scores[73]:.4f} | {mean} |" in report
         counts[name.split()[0], init] += 1
-    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 12, ("SuperBPE", "Composed"): 6}
+    assert counts == {("BPE", "Random"): 4, ("SuperBPE", "Random"): 14, ("SuperBPE", "Composed"): 8}
 
 
 def test_cli_lists_descriptions_and_preserves_id_only_output(monkeypatch, capsys):

@@ -126,6 +126,8 @@ an existing timing file explicitly.
 
 ## Equal-byte language-model proxy
 
+The [joint loss chart](../reports/experiments.md#language-model-screen) includes the original 44 runs and eight additional B Unicode and B Reuse runs from the [coverage study](../reports/coverage/README.md). B Unicode uses 96,512 rows, so at width 256 it adds 131,072 tied parameters. All rows use the same training and evaluation windows.
+
 The archived runs used the first 4,096 eligible windows from the Romanian
 partition. All came from FineWeb-2. Of those source documents, 2,300 also
 trained the 65% tokenizer family and 4,096 trained the 70% family. See
@@ -153,7 +155,7 @@ The second command checks the sampled counts, byte totals
 and SHA-256 digests against [the original inputs](../reports/experiment/proxy.json)
 and exits before building a model. It only succeeds with matching historical
 training and web inputs. The last command starts **44 training runs** by
-default, using seeds 42 and 73 for each of the 22 rows in the
+default, using seeds 42 and 73 for each of the original 22 rows in the
 [loss chart](../reports/experiments.md#language-model-screen). Four BPE and twelve
 SuperBPE tokenizers use random embeddings. The six SuperBPE tokenizers with
 digits + hyphens also run with composed embeddings. The chart separates these
@@ -165,7 +167,7 @@ Allow about 5 GB for checkpoints.
    trailing character. The plain view strips Romanian diacritics. Training
    takes the first 4,096 accepted windows of at least 350 bytes. All variants
    receive the same windows in the same order. Their token counts can differ.
-2. Each fresh decoder has 27,724,544 parameters, a 96,000-row tied embedding,
+2. Each original 96k decoder has 27,724,544 parameters, a 96,000-row tied embedding,
    four layers, width 256, four query heads, two KV heads and a 768-wide
    SwiGLU. It uses RoPE, RMSNorm and query/key normalization. Composition
    initializes a merged row as 0.8 times the sum of its stage-one rows divided
@@ -201,14 +203,13 @@ a spelling pattern for capitalization and spacing, and punctuation. SuperBPE B
 uses four IDs for the same text.
 
 On the [Romanian documents](../README.md#romanian-leaderboard), X learned used
-2,039,676 positions versus 2,241,911 for B. The Transformer still runs once per
+2,037,968 positions versus 2,240,189 for B Unicode. The Transformer still runs once per
 generated position, but the model must also predict the three extra fields.
-In the 117.5M model test on one RTX 3090 prompt, a cached step took 25.34 ms
-with X learned and 23.09 ms with B. Measure end-to-end speed on your workload
+See the [current Unicode timings](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/experimental/superbpe-plus/reports/structured/mixed/README.md) for the two decoder sizes. Measure end-to-end speed on your workload
 before choosing X.
 
 See the [experimental branch](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/tree/experimental/superbpe-plus) for all four variants and their matched results.
-The [tokenizer specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/main/experimental/x) accompany the branch.
+The [tokenizer specifications](https://huggingface.co/XooR/RAI-superBPE-tokenizer/tree/experimental%2Fsuperbpe-plus) accompany the branch.
 X parallel uses the adaptive tokenizer and changes the model’s output head.
 
 ## Attribution
