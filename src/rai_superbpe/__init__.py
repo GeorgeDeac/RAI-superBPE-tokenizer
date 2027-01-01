@@ -8,7 +8,7 @@ from pathlib import Path
 from tokenizers import Tokenizer
 
 from .names import B96, COVERAGE, display_name
-from .runtime import SuperBPE, _data_folder, _sha
+from .runtime import SuperBPE, _data_folder, _sha, _validate_normalization
 from .stream import TokenStream, TokenDelta
 from .text import normalize
 
@@ -28,17 +28,21 @@ def available():
     return _NAMES.copy()
 
 
-def load_path(path, *, aligned=False, backend="auto"):
+def load_path(path, *, aligned=False, backend="auto", normalization="romanian"):
     """Read an explicit training output folder or a single BPE tokenizer.json."""
     path = Path(path)
     if path.is_dir() and (_data_folder(path.resolve()) / "stage1.json").is_file():
         path = path.resolve()
-        return SuperBPE(path, aligned=aligned, backend=backend)
+        return SuperBPE(path, aligned=aligned, backend=backend, normalization=normalization)
+    _validate_normalization(normalization)
     if aligned or backend != "auto":
         raise ValueError("ID alignment and selectable backends require SuperBPE")
     if path.is_dir():
         path = path / "tokenizer.json"
-    return Tokenizer.from_file(str(path))
+    tokenizer = Tokenizer.from_file(str(path))
+    if normalization == "literal":
+        tokenizer.normalizer = None
+    return tokenizer
 
 
 def _verified_path(name, external_dir=None):
@@ -62,9 +66,12 @@ def _verified_path(name, external_dir=None):
     return path
 
 
-def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None):
-    """Load a verified named model. External tokenizers must be supplied locally."""
-    return load_path(_verified_path(name, external_dir), aligned=aligned, backend=backend)
+def load(name=DEFAULT, *, aligned=False, backend="auto", external_dir=None, normalization="romanian"):
+    """Open a verified tokenizer. Use normalization="literal" for byte-exact RAI text."""
+    if name.removesuffix("-BPE") in EXTERNAL and normalization != "romanian":
+        raise ValueError("External tokenizers retain their own normalization")
+    return load_path(_verified_path(name, external_dir), aligned=aligned, backend=backend,
+                     normalization=normalization)
 
 
 def __getattr__(name):

@@ -49,23 +49,24 @@ class _RAIBundle(RAIChatMixin):
     padding_side = "left"
 
     @classmethod
-    def from_rai(cls, name=None, **kwargs):
+    def from_rai(cls, name=None, *, normalization="romanian", **kwargs):
         """Open a verified SuperBPE from the installed RAI catalog."""
         from . import DEFAULT, _verified_path
 
         folder = _verified_path(DEFAULT if name is None else name)
         if not (_data_folder(folder) / "stage1.json").is_file():
             raise ValueError("Expected a SuperBPE bundle. Use rai_superbpe.load for single-stage BPE.")
-        return cls(manifest_file=folder / "manifest.json", **kwargs)
+        return cls(manifest_file=folder / "manifest.json", normalization=normalization, **kwargs)
 
     def __init__(self, manifest_file=None, *, aligned=False, runtime_backend="auto", bundle_sha256=None,
-                 chat_template=None, padding_side="left", truncation_side="right", **kwargs):
+                 normalization="romanian", chat_template=None, padding_side="left", truncation_side="right", **kwargs):
         if not manifest_file:
             raise ValueError("RAI SuperBPE requires manifest.json, stage1.json and rules.tsv")
         self._folder = Path(manifest_file).absolute().parent
         self.aligned = aligned
         self.runtime_backend = runtime_backend
-        self.engine = SuperBPE(self._folder, aligned=aligned, backend=runtime_backend)
+        self.normalization = normalization
+        self.engine = SuperBPE(self._folder, aligned=aligned, backend=runtime_backend, normalization=normalization)
         self._digests = {name: _sha(self._file(name)) for name in self.vocab_files_names.values()
                          if self._file(name).is_file()}
         if bundle_sha256 is not None and bundle_sha256 != self._digests:
@@ -99,7 +100,7 @@ class _RAIBundle(RAIChatMixin):
         kwargs["sanitize_control_tokens"] = True
         kwargs["special_tokens_pattern"] = "none"
         self._prepare_backend(kwargs)
-        super().__init__(aligned=aligned, bundle_sha256=self._digests,
+        super().__init__(aligned=aligned, bundle_sha256=self._digests, normalization=normalization,
                          chat_template=chat_template, padding_side=padding_side,
                          truncation_side=truncation_side, **kwargs)
 
@@ -351,7 +352,9 @@ class _RAIBundle(RAIChatMixin):
     def __setstate__(self, state):
         vars(self).update(state)
         self._check_files()
-        self.engine = SuperBPE(self._folder, aligned=self.aligned, backend=self.runtime_backend)
+        self.normalization = state.get("normalization", "romanian")
+        self.engine = SuperBPE(self._folder, aligned=self.aligned, backend=self.runtime_backend,
+                               normalization=self.normalization)
 
 
 class RAISuperBPETokenizer(_RAIBundle, PreTrainedTokenizer):
