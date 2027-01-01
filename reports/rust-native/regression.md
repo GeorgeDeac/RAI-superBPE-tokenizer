@@ -25,6 +25,16 @@ python -m benchmarks.rust_native --all --workers 4 --exports out/rust/exports --
 python -m benchmarks.rust_report --directory out/rust
 ```
 
+## Normalization checks
+
+The Romanian rerun reproduced all 3,304,896 [archived comparisons](parity.json) with zero mismatches. For all 14 configurations in both learned and aligned order, `tokenizer.json` and `tokenizer_config.json` were byte-identical to the previous exports. The new `rust_native.json` records the selected mode. A separate Transformers replay matched the public document ID digests for every configuration.
+
+The [literal run](parity-literal.json) passed **516,740 comparisons with zero mismatches**. Each of the 14 configurations saw 32,814 inputs from 18 groups and 4,096 generated inputs. Both ID layouts passed on each input, which counts once per configuration. Both layouts also passed the 128 control checks and trusted ChatML insertion.
+
+On the 3,126 public documents, B Unicode used 2,240,189 tokens in both modes. On the trimmed FLORES inputs, Romanian normalization used 47,976 tokens for Romanian and 45,998 for English. Literal mode used 47,978 and 46,002 respectively.
+
+The Windows Rust library passed 222 tests. The Python suite passed 282 tests and skipped one optional Cython test. That test passed in a separate Cython build alongside the two normalization checks. The later regression test for older stock exports passed separately. The independent loader passed on all three learned-order B profiles in both modes. The throughput, memory and streaming reruns passed their output checks. The published timing tables retain the earlier measurements because the reruns shared the CPU with other evaluations.
+
 ## v1.3.0 regression coverage
 
 - The Windows library run passed 222 tests with parity-aware BPE enabled. The isolated wheel environment passed 214 Python tests, including all 18 native integration and binding tests. The 21 skips involved optional framework or serving dependencies. A separate 31-test run with PyTorch included the runtime benchmark smoke tests and repeated the native and coverage checks. They exercise native encodings, trusted controls, pair boundaries, offsets, padding, truncation, incremental decoding, prompt rollback, aligned IDs and invalid repair rejection.
