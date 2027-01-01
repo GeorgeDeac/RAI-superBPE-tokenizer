@@ -6,7 +6,7 @@ from rai_superbpe import B96, DEFAULT
 from rai_superbpe.names import COVERAGE, RELEASE
 from .common import ROOT, read
 from .efficiency_figures import translation_rates
-from .parallel_figures import plots
+from .parallel_figures import percent_number, plots
 from .parallel_stats import ARMS, FOCUS, NEURO, PARENT, RAI128, label
 from .pruning import GRID
 
@@ -14,6 +14,21 @@ from .pruning import GRID
 def interval(values, signed=False):
     x, lo, hi = values
     return (f"{x:+.2f}" if signed else f"{x:.2f}") + f"% [{lo:.2f}, {hi:.2f}]"
+
+
+def savings_interval(values, row, reference, lang):
+    """Only equal counts tie. A tie can still have a nonzero bootstrap interval."""
+    x, lo, hi = values
+    tied = row[lang]["tokens"] == reference[lang]["tokens"]
+    if tied and lo == hi == 0:
+        return "Tie"
+    point = "Tie" if tied else percent_number(x, 2) + "%"
+    return f"{point} [{percent_number(lo, 2)}, {percent_number(hi, 2)}]"
+
+
+def count_delta(row, reference, lang):
+    delta = row[lang]["tokens"] - reference[lang]["tokens"]
+    return f"{delta:,}" if delta else "Tie"
 
 
 def headline(data, table):
@@ -49,7 +64,9 @@ def savings(src, table):
     for name in names(src):
         if name != DEFAULT:
             vs = src["models"][name]["default_vs_row"]
-            rows.append([label(name), *(interval(vs[s][v]) for v in ("saved", "capacity_gain") for s in ("ro", "en"))])
+            row, default = src["models"][name], src["models"][DEFAULT]
+            rows.append([label(name), *(savings_interval(vs[s][v], row, default, s)
+                                        for v in ("saved", "capacity_gain") for s in ("ro", "en"))])
     return table(["Reference", "Fewer RO IDs", "Fewer EN IDs", "More RO text", "More EN text"], rows)
 
 
@@ -85,9 +102,10 @@ def main_report(data, table, totals):
         "[All 67 on FLORES-200](#flores-200-compression-and-fertility) · [All 67 on WMT16](#wmt16-news-compression-and-fertility)",
         "## How the coverage variants compare with B",
         ("Reuse rearranges pairs of partial UTF-8 tokens using existing IDs. Unicode adds 512 IDs. "
-         "The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens."),
+         "The table gives the change in total token count from the 96k B fit on each side. Negative values mean fewer tokens. "
+         "**Tie** means equal totals in that language. We omit the interval for a tie only when both bounds are zero."),
         table(["Configuration", "FLORES RO", "FLORES EN", "WMT16 RO", "WMT16 EN"], [
-            [label(n), *(f'{src["models"][n][s]["tokens"] - src["models"][B96][s]["tokens"]:,}'
+            [label(n), *(count_delta(src["models"][n], src["models"][B96], s)
                          for src in (primary, news) for s in ("ro", "en"))] for n in COVERAGE]),
         "![Selected translations and the separate spacing control](../figures/parallel.svg)",
         "## Reading the tables",
@@ -180,10 +198,12 @@ def sweep_report(data, table):
             "## Savings against " + label(parent),
             "Each letter uses the same first-stage split and training mix as the named parent. "
             "Savings are relative to its prefix at the same size, with paired 95% intervals. "
-            "All smaller shared prefixes have zero savings on both sides.",
+            "**Tie** means equal totals in that language. Before the first cross-word rule, both encoders "
+            "use the same vocabulary and tie on every sentence.",
             table(["Content entries", "Variant", "Stage two", "RO mean", "EN mean", "Saved RO", "Saved EN"], [
                 [f"{int(k):,}", variant, f'{r["stage_two"]:,}', f'{r["ro"]["mean"][0]:.3f}',
-                 f'{r["en"]["mean"][0]:.3f}', *(interval(r["vs_parent"][s]["saved"]) for s in ("ro","en"))]
+                 f'{r["en"]["mean"][0]:.3f}', *(savings_interval(r["vs_parent"][s]["saved"], r, sweep[parent][k], s)
+                                               for s in ("ro", "en"))]
                 for variant in "ABC" for k,r in sweep[parent+"-"+variant].items() if int(k)>=63872])]
     return "\n\n".join(sections)
 

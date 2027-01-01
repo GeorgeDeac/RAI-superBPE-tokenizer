@@ -68,7 +68,7 @@ small{display:block;margin-top:12px}
 <thead><tr><th>Input</th><th>Total tokens</th><th>Mean per sentence</th><th>95% interval</th><th>USD / 1M sentences</th><th>Sentences / window</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
-<small>Intervals resample whole articles 10,000 times. Negative savings mean more tokens. Both sides use the same price and input budget.</small>
+<small>Tie means the two totals match for that language. Intervals resample whole articles 10,000 times. Negative savings mean more tokens. Both sides use the same price and input budget.</small>
 </section>
 </div>
 <p>Cost covers sentence content only. Reserved tokens leave room for a template or a response. Capacity divides the remaining window by the mean length, so fractional values are expected. These estimates cannot predict answer quality or long-context recall.</p>
@@ -85,7 +85,13 @@ for(const [id,value] of [["candidate",data.candidate],["reference",data.referenc
   menu.value=value;
 }
 const fmt=(x,n=0)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
-const pct=x=>(x>0?"+":"")+fmt(x,2)+"%";
+const pct=x=>{
+  const small=x!==0 && Math.abs(x)<0.1;
+  const number=small && Math.abs(x)<0.001 ? x.toPrecision(2) : fmt(x,small?3:2);
+  return (x>0?"+":"")+number+"%";
+};
+const savings=(candidate,reference,capacity=false)=>candidate===reference
+  ? "Tie" : pct(100*(reference-candidate)/(capacity?candidate:reference));
 function show(){
   const price=$("rate").valueAsNumber,available=$("window").valueAsNumber-$("reserve").valueAsNumber;
   const valid=$("settings").checkValidity() && available>0;
@@ -96,8 +102,8 @@ function show(){
   const largest=Math.max(a.ro.tokens,b.ro.tokens,a.en.tokens,b.en.tokens);
   $("scope").textContent=fmt(set.n)+" pairs from "+set.articles+" articles · "+fmt(available)+" available tokens";
   $("gap").textContent="Romanian relative to English within each tokenizer is "+pct(a.gap)+" for the candidate and "+pct(b.gap)+" for the reference.";
-  for(const lang of ["ro","en"]) $(lang).textContent=pct(100*(1-a[lang].tokens/b[lang].tokens));
-  $("gain").textContent=pct(100*(b.ro.tokens/a.ro.tokens-1));
+  for(const lang of ["ro","en"]) $(lang).textContent=savings(a[lang].tokens,b[lang].tokens);
+  $("gain").textContent=savings(a.ro.tokens,b.ro.tokens,true);
   $("rows").replaceChildren();
   let errors=0;
   for(const lang of ["ro","en"]){
