@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="393" viewBox="0 0 1140 393" role="img">
+<title>Batch encoding on 90 Romanian documents</title><desc>Selected rows from the 58-tokenizer replay. Five timed runs per tokenizer with six workers under concurrent CPU load.</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#17334b;font-size:16px;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="#f7fafc" rx="14"/>
+<text x="24" y="39" style="font-size:25px;font-weight:700">Batch encoding on 90 Romanian documents</text>
+<text x="24" y="70">Selected rows from the 58-tokenizer replay. Five timed runs per tokenizer with six workers under concurrent CPU load.</text>
+<text x="332.0" y="110" font-weight="600">Encode MB/s ↑</text>
+<text x="728.0" y="110" font-weight="600">Decode MB/s ↑</text>
+<g>
+<title>SuperBPE B</title>
+<text x="24" y="148" font-weight="600">SuperBPE B</text>
+<rect x="332.0" y="136" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="136" width="243.668" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="148" text-anchor="end">24.86</text>
+<rect x="728.0" y="136" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="136" width="244.330" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="148" text-anchor="end">20.78</text>
+</g>
+<g>
+<title>SuperBPE B Unicode</title>
+<text x="24" y="188" font-weight="600">SuperBPE B Unicode</text>
+<rect x="332.0" y="176" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="176" width="242.807" height="14" rx="3" fill="#0b837b"/>
+<text x="704.0" y="188" text-anchor="end">24.78</text>
+<rect x="728.0" y="176" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="176" width="231.792" height="14" rx="3" fill="#0b837b"/>
+<text x="1100.0" y="188" text-anchor="end">19.71</text>
+</g>
+<g>
+<title>SuperBPE B Reuse</title>
+<text x="24" y="228" font-weight="600">SuperBPE B Reuse</text>
+<rect x="332.0" y="216" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="216" width="198.790" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="228" text-anchor="end">20.28</text>
+<rect x="728.0" y="216" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="216" width="225.999" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="228" text-anchor="end">19.22</text>
+</g>
+<g>
+<title>Salamandra 2B</title>
+<text x="24" y="268" font-weight="600">Salamandra 2B</text>
+<rect x="332.0" y="256" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="256" width="75.089" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="268" text-anchor="end">7.66</text>
+<rect x="728.0" y="256" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="256" width="43.338" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="268" text-anchor="end">3.69</text>
+</g>
+<g>
+<title>Neurograf 80k</title>
+<text x="24" y="308" font-weight="600">Neurograf 80k</text>
+<rect x="332.0" y="296" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="296" width="34.868" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="308" text-anchor="end">3.56</text>
+<rect x="728.0" y="296" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="296" width="97.641" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="308" text-anchor="end">8.30</text>
+</g>
+<g>
+<title>RAI BPE 96k</title>
+<text x="24" y="348" font-weight="600">RAI BPE 96k</text>
+<rect x="332.0" y="336" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="336" width="31.384" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="348" text-anchor="end">3.20</text>
+<rect x="728.0" y="336" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="336" width="109.784" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="348" text-anchor="end">9.34</text>
+</g>
+</svg>

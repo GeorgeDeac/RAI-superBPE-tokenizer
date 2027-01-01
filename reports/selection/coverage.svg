@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="393" viewBox="0 0 1140 393" role="img">
+<title>How to spend 1,792 additional rows</title><desc>Public token savings versus SuperBPE B Unicode on 3,126 documents. Lower fallback is better on both tests.</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#17334b;font-size:16px;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="#f7fafc" rx="14"/>
+<text x="24" y="39" style="font-size:25px;font-weight:700">How to spend 1,792 additional rows</text>
+<text x="24" y="70">Public token savings versus SuperBPE B Unicode on 3,126 documents. Lower fallback is better on both tests.</text>
+<text x="332.0" y="110" font-weight="600">Tokens saved ↑</text>
+<text x="596.0" y="110" font-weight="600">G2 fallback ↓</text>
+<text x="860.0" y="110" font-weight="600">10% emoji edits ↓</text>
+<g>
+<title>SuperBPE B Unicode</title>
+<text x="24" y="148" font-weight="600">SuperBPE B Unicode</text>
+<rect x="332.0" y="136" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="136" width="0.000" height="14" rx="3" fill="#517bb3"/>
+<text x="572.0" y="148" text-anchor="end">0</text>
+<rect x="596.0" y="136" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="596.0" y="136" width="147.896" height="14" rx="3" fill="#517bb3"/>
+<text x="836.0" y="148" text-anchor="end">0.0411%</text>
+<rect x="860.0" y="136" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="860.0" y="136" width="155.007" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="148" text-anchor="end">8.612%</text>
+</g>
+<g>
+<title>SuperBPE B regional +512</title>
+<text x="24" y="188" font-weight="600">SuperBPE B regional +512</text>
+<rect x="332.0" y="176" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="176" width="88.246" height="14" rx="3" fill="#517bb3"/>
+<text x="572.0" y="188" text-anchor="end">2,996</text>
+<rect x="596.0" y="176" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="596.0" y="176" width="145.530" height="14" rx="3" fill="#517bb3"/>
+<text x="836.0" y="188" text-anchor="end">0.0404%</text>
+<rect x="860.0" y="176" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="860.0" y="176" width="155.148" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="188" text-anchor="end">8.619%</text>
+</g>
+<g>
+<title>SuperBPE B Unicode +1,792</title>
+<text x="24" y="228" font-weight="600">SuperBPE B Unicode +1,792</text>
+<rect x="332.0" y="216" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="216" width="10.604" height="14" rx="3" fill="#0b837b"/>
+<text x="572.0" y="228" text-anchor="end">360</text>
+<rect x="596.0" y="216" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="596.0" y="216" width="76.594" height="14" rx="3" fill="#0b837b"/>
+<text x="836.0" y="228" text-anchor="end">0.0213%</text>
+<rect x="860.0" y="216" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="860.0" y="216" width="0.766" height="14" rx="3" fill="#0b837b"/>
+<text x="1100.0" y="228" text-anchor="end">0.043%</text>
+</g>
+<g>
+<title>SuperBPE B Unicode + regional</title>
+<text x="24" y="268" font-weight="600">SuperBPE B Unicode + regional</text>
+<rect x="332.0" y="256" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="256" width="105.153" height="14" rx="3" fill="#0b837b"/>
+<text x="572.0" y="268" text-anchor="end">3,570</text>
+<rect x="596.0" y="256" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="596.0" y="256" width="79.118" height="14" rx="3" fill="#0b837b"/>
+<text x="836.0" y="268" text-anchor="end">0.0220%</text>
+<rect x="860.0" y="256" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="860.0" y="256" width="28.139" height="14" rx="3" fill="#0b837b"/>
+<text x="1100.0" y="268" text-anchor="end">1.563%</text>
+</g>
+<g>
+<title>SuperBPE B balanced + extensions</title>
+<text x="24" y="308" font-weight="600">SuperBPE B balanced + extensions</text>
+<rect x="332.0" y="296" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="296" width="152.810" height="14" rx="3" fill="#517bb3"/>
+<text x="572.0" y="308" text-anchor="end">5,188</text>
+<rect x="596.0" y="296" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="596.0" y="296" width="79.091" height="14" rx="3" fill="#517bb3"/>
+<text x="836.0" y="308" text-anchor="end">0.0220%</text>
+<rect x="860.0" y="296" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="860.0" y="296" width="28.137" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="308" text-anchor="end">1.563%</text>
+</g>
+<g>
+<title>SuperBPE B hybrid + extensions</title>
+<text x="24" y="348" font-weight="600">SuperBPE B hybrid + extensions</text>
+<rect x="332.0" y="336" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="336" width="135.285" height="14" rx="3" fill="#517bb3"/>
+<text x="572.0" y="348" text-anchor="end">4,593</text>
+<rect x="596.0" y="336" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="596.0" y="336" width="79.065" height="14" rx="3" fill="#517bb3"/>
+<text x="836.0" y="348" text-anchor="end">0.0220%</text>
+<rect x="860.0" y="336" width="162.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="860.0" y="336" width="28.133" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="348" text-anchor="end">1.563%</text>
+</g>
+</svg>

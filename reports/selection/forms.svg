@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="393" viewBox="0 0 1140 393" role="img">
+<title>Where word-form rules help</title><desc>Tokens per distinct inflected form on the Romanian-RRT test split. Lower is better on both measures.</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#17334b;font-size:16px;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="#f7fafc" rx="14"/>
+<text x="24" y="39" style="font-size:25px;font-weight:700">Where word-form rules help</text>
+<text x="24" y="70">Tokens per distinct inflected form on the Romanian-RRT test split. Lower is better on both measures.</text>
+<text x="332.0" y="110" font-weight="600">Isolated form ↓</text>
+<text x="728.0" y="110" font-weight="600">After a space ↓</text>
+<g>
+<title>SuperBPE B Unicode</title>
+<text x="24" y="148" font-weight="600">SuperBPE B Unicode</text>
+<rect x="332.0" y="136" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="136" width="266.746" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="148" text-anchor="end">2.178</text>
+<rect x="728.0" y="136" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="136" width="267.441" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="148" text-anchor="end">1.137</text>
+</g>
+<g>
+<title>SuperBPE B suffix families</title>
+<text x="24" y="188" font-weight="600">SuperBPE B suffix families</text>
+<rect x="332.0" y="176" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="176" width="266.746" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="188" text-anchor="end">2.178</text>
+<rect x="728.0" y="176" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="176" width="267.441" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="188" text-anchor="end">1.137</text>
+</g>
+<g>
+<title>SuperBPE B hybrid</title>
+<text x="24" y="228" font-weight="600">SuperBPE B hybrid</text>
+<rect x="332.0" y="216" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="216" width="259.237" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="228" text-anchor="end">2.116</text>
+<rect x="728.0" y="216" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="216" width="267.441" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="228" text-anchor="end">1.137</text>
+</g>
+<g>
+<title>SuperBPE B word forms</title>
+<text x="24" y="268" font-weight="600">SuperBPE B word forms</text>
+<rect x="332.0" y="256" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="256" width="254.700" height="14" rx="3" fill="#0b837b"/>
+<text x="704.0" y="268" text-anchor="end">2.079</text>
+<rect x="728.0" y="256" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="256" width="267.341" height="14" rx="3" fill="#0b837b"/>
+<text x="1100.0" y="268" text-anchor="end">1.137</text>
+</g>
+<g>
+<title>RAI BPE 96k</title>
+<text x="24" y="308" font-weight="600">RAI BPE 96k</text>
+<rect x="332.0" y="296" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="296" width="256.056" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="308" text-anchor="end">2.090</text>
+<rect x="728.0" y="296" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="296" width="258.330" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="308" text-anchor="end">1.098</text>
+</g>
+<g>
+<title>Neurograf 80k</title>
+<text x="24" y="348" font-weight="600">Neurograf 80k</text>
+<rect x="332.0" y="336" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="332.0" y="336" width="246.512" height="14" rx="3" fill="#517bb3"/>
+<text x="704.0" y="348" text-anchor="end">2.012</text>
+<rect x="728.0" y="336" width="294.000" height="14" rx="3" fill="#e1e9f1"/>
+<rect x="728.0" y="336" width="254.925" height="14" rx="3" fill="#517bb3"/>
+<text x="1100.0" y="348" text-anchor="end">1.084</text>
+</g>
+</svg>

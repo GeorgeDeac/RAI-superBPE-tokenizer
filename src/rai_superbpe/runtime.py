@@ -252,6 +252,10 @@ class SuperBPE:
             self.tail = Tokenizer(models.BPE(vocab=dict(zip(symbols,perm)), merges=merges, cache_capacity=0))
         self.backend = "cython" if self._merger is not None else "portable"
         byte = _byte_map()
+        # Older local builds provide only the stage-two merger.
+        self._native_ids = None
+        if self._rai_normalizer and hasattr(self._merger, "batch_encoder"):
+            self._native_ids = self._merger.batch_encoder(spec, byte)
         self._pieces = {i: (s.encode() if i<128 else bytes(map(byte.__getitem__,s)))
                         for i,s in enumerate(self._surface)}
         self._content = self._pieces.copy()
@@ -289,6 +293,9 @@ class SuperBPE:
                 rows = [self.tail.encode(symbols[0], add_special_tokens=False).ids]
             else:
                 rows = [e.ids for e in self.tail.encode_batch_fast(symbols, add_special_tokens=False)]
+        return self._repair_rows(rows)
+
+    def _repair_rows(self, rows):
         if self._repairs:
             for row in rows:
                 self._repair(row)
@@ -319,6 +326,17 @@ class SuperBPE:
 
     def raw_batch(self, texts, *, normalized=False):
         """Fast IDs without offsets. Set normalized only for already-normalized corpus text."""
+        if self._native_ids is not None:
+            texts = tuple(texts)
+            normalize = not normalized and self.normalization != "literal"
+            rows = self._native_ids.encode_batch(texts, normalize)
+            missing = [i for i, row in enumerate(rows) if row is None]
+            if missing:
+                model = self._raw if normalize else self._normalized
+                first = model.encode_batch_fast([texts[i] for i in missing], add_special_tokens=False)
+                for i, enc in zip(missing, first, strict=True):
+                    rows[i] = self._merger.merge(enc.ids)
+            return self._repair_rows(rows)
         if normalized or self.normalization == "literal":
             return self._second(self._normalized.encode_batch_fast(texts,add_special_tokens=False))
         if not self._rai_normalizer:

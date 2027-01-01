@@ -93,6 +93,8 @@ rai-bench validate newmix
 
 ## Replay the original studies
 
+The [merge selection study](selection.md) builds a family of SuperBPE checkpoints from checked training counts. Run `python -m benchmarks.selection --work out/selection` to reuse its own registry and refresh five suites per candidate, or `python -m benchmarks.selection --check` to verify the report offline. The `sensitivity` replay includes this study. The `fallback` replay includes [Unicode extensions](unicode-upgrade.md), `multilingual` checks the [regional fits](regional.md), and `gpu` includes [six training runs from scratch](scratch.md). Use a new replay directory for a fresh fit.
+
 ~~~sh
 rai-bench inventory --check
 rai-bench replay --mode check

@@ -18,6 +18,7 @@ TESTS = {
         "runner_romanian::test_smoke_flags_unexpected_content_loss",
     ),
     "fallback": (
+        "unicode_upgrade",
         "coverage",
         "coverage_g2",
         "coverage_domains",
@@ -29,6 +30,7 @@ TESTS = {
     ),
     "linguistic": ("linguistic", "runner_romanian::test_linguistic_replays_counts_offsets_and_short_probes"),
     "sensitivity": (
+        "selection",
         "romanian_pairs",
         "sensitivity",
         "sensitivity_merges",
@@ -45,7 +47,7 @@ TESTS = {
         "runner_panels::test_full_local_inputs_when_available[parallel]",
         "runner_panels::test_external_inputs_are_independent_and_locked",
     ),
-    "multilingual": ("flores_plus", "runner_panels::test_full_local_inputs_when_available[multilingual]"),
+    "multilingual": ("regional", "flores_plus", "runner_panels::test_full_local_inputs_when_available[multilingual]"),
     "domains": (
         "domain",
         "compare_domains",
@@ -77,6 +79,7 @@ TESTS = {
         "runner_systems::test_offline_export_and_parity",
     ),
     "quality": (
+        "scratch",
         "coverage_report",
         "g4",
         "benchmarks::test_public_samples_and_historical_windows",
@@ -122,6 +125,7 @@ def checks(out: Path) -> dict[str, list[Job]]:
             _job("noise", "sensitivity_noise", "--check"),
             _job("downstream", "sensitivity_downstream", "--check"),
             _job("compare-noise", "compare_noise", "--check"),
+            _job("selection", "selection", "--check"),
         ],
         "parallel": [_job("parallel", "parallel_stats", "--check")],
         "multilingual": [_job("flores-plus", "flores_plus_report", "--check")],
@@ -130,7 +134,8 @@ def checks(out: Path) -> dict[str, list[Job]]:
             _job("efficiency", "efficiency_stats", "--check"),
             _job("context", "compare_context", "--check"),
         ],
-        "quality": [_job("coverage", "coverage_report", "--check"), _job("g4", "g4_report", "--check")],
+        "quality": [_job("coverage", "coverage_report", "--check"), _job("g4", "g4_report", "--check"),
+                    _job("scratch", "scratch", "--check")],
         "reports": [_job("report", "report", "--check")],
     }
     for suite, selectors in TESTS.items():
@@ -153,6 +158,7 @@ def renders(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, list[Jo
             _job("pairs", "romanian_pairs", "report", "--out", reports / "romanian-pairs"),
             _job("sensitivity", "sensitivity"),
             _job("downstream", "sensitivity_downstream"),
+            _job("selection", "selection", "--render"),
             _job(
                 "compare-noise",
                 "compare_noise",
@@ -328,6 +334,12 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
                 "coverage-domains", "coverage_domains", "--flores", parallel / "flores.tgz", *extra, "--check"
             ),
             *_g2(out, external),
+            _job("unicode-build", "training.unicode_upgrade", "--output", out / "unicode"),
+            _job("unicode-padded", "training.unicode_upgrade", "--padded", "--output", out / "unicode"),
+            _job("unicode-scores", "training.unicode_upgrade", "--evaluate", "--output", out / "unicode",
+                 "--flores", parallel / "flores.tgz", "--heldout", heldout),
+            _job("unicode-usage", "training.unicode_upgrade", "--training-prefix", sample,
+                 "--output", out / "unicode"),
         ],
         "linguistic": [
             _job("linguistic", "linguistic", *controls, "--check", "--output", out / "linguistic"),
@@ -340,12 +352,16 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
             _job("compare-noise", "compare_noise", *panel, "--output", out / "leaderboards/noise"),
             prepare("pilot-inputs", out / "pilot"),
             _job("robust-pilot", "training/robust_pilot.py", "--train", out / "pilot/train.jsonl", "--check"),
+            _job("selection", "selection", "--work", out / "selection", "--output", out / "selection/report",
+                 "--external-dir", external, "--g2", inputs.get("g2", bakeoff / "corpus")),
         ],
         "parallel": [
             _job(name, "parallel", *panel, "--extended", *options, "--check", "--out", out / "parallel")
             for name, options in (("parallel", ()), ("sweep", ("--sweep",)), ("spacing", ("--spacing",)))
         ],
         "multilingual": [
+            _job("regional", "training.regional_eval", "--check", "--flores", parallel / "flores.tgz",
+                 "--web", heldout / "web.jsonl"),
             _job(
                 "flores-plus",
                 "flores_plus",
@@ -479,6 +495,11 @@ def measurements(root: Path, inputs: dict[str, Path], out: Path) -> dict[str, li
                 gpu / "rai150m.json",
             ),
             _job("g4", "g4", "--model", model, "--adapted", gpu / "adapted", "--output", gpu / "g4"),
+            _job("scratch-fit", "training.selection", "--out", gpu / "refit", "--recipes", "balanced"),
+            _job("scratch", "training.scratch", "--config", model / "config.json", *training,
+                 "--candidate", gpu / "refit/balanced", "--out", gpu / "scratch"),
+            _job("scratch-report", "scratch", "--source", gpu / "scratch", *training,
+                 "--candidate", gpu / "refit/balanced", "--out", gpu / "scratch-report"),
         ],
     }
     if inputs.get("parts") and inputs.get("capped"):

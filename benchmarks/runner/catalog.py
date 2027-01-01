@@ -52,6 +52,13 @@ CATALOG = {
     ),
     "fallback": (
         Study(
+            "Unicode extensions",
+            "docs/unicode-upgrade.md",
+            "Four append-only budgets and two padded variants, training exposure and partial UTF-8. "
+            "The separate Unicode 16 emoji inventory has its own replay instructions.",
+            "`sample`, `parallel`, `heldout`",
+        ),
+        Study(
             "Coverage profiles",
             "reports/coverage/README.md",
             "Refit SuperBPE B Reuse and SuperBPE B Unicode. Check byte recovery, old IDs and portable "
@@ -123,6 +130,13 @@ CATALOG = {
     ),
     "sensitivity": (
         Study(
+            "Full-size merge selection",
+            "reports/selection/README.md",
+            "Fixed-size and extended vocabularies, paired compression, edit survival, inflection families, "
+            "byte fallback and [deferred prefill](../docs/selection.md#deferred-prefill).",
+            "Archived training evidence, `external`, `g2`, joined pairs",
+        ),
+        Study(
             "Romanian pairs",
             "reports/romanian-pairs/README.md",
             "631 synthetic pairs and a separate 26-pair pilot. Compare 23 tokenizers, four literal runs "
@@ -185,6 +199,13 @@ CATALOG = {
     ),
     "multilingual": (
         Study(
+            "Regional vocabulary",
+            "docs/regional.md",
+            "Mixed and Romanian-only Wikipedia training with 512 and 1,024 new pairs. "
+            "Check 204 FLORES subsets and Romanian domains.",
+            "`parallel`, `heldout`",
+        ),
+        Study(
             "FLORES+ bake-off",
             "reports/flores-plus/README.md",
             "Frozen 55 and extended 57 tokenizers on 1,012 Romanian–English devtest pairs in 281 articles. "
@@ -225,6 +246,12 @@ CATALOG = {
         ),
     ),
     "runtime": (
+        Study(
+            "Native CPU optimization",
+            "docs/encoding-optimization.md",
+            "Interleaved Cython and Rust encoding trials, all-ID parity and a fresh 58-tokenizer comparison.",
+            "Manual native builds, `external` for the leaderboard",
+        ),
         Study(
             "CPU throughput",
             "reports/leaderboards/throughput.md",
@@ -291,6 +318,13 @@ CATALOG = {
         ),
     ),
     "quality": (
+        Study(
+            "Matched training from scratch",
+            "docs/scratch.md",
+            "Check six runs from identical initial weights within seed, including per-window bits per byte "
+            "and short-answer results. Fresh training runs in the GPU suite.",
+            "Saved counts for checks. Training needs `train`, `heldout`, `rai150m`, joined pairs and CUDA.",
+        ),
         Study(
             "Equal-byte decoder proxy",
             "reports/experiments.md#language-model-screen",

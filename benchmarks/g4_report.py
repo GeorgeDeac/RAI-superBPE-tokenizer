@@ -26,10 +26,11 @@ def label(run):
     return LABELS[key] + (f" · {seed}" if seed else "")
 
 
-def archive(source):
+def archive(source, input_dir=None):
+    input_dir = input_dir or source / "inputs"
     meta = read(source / "inputs.json")
-    pairs = inputs(source / "inputs")
-    if replay_reference(source / "inputs", pairs) != meta["reference_audit"]:
+    pairs = inputs(input_dir)
+    if replay_reference(input_dir, pairs) != meta["reference_audit"]:
         raise ValueError("Reference audit changed")
     batch = [*questions(), *retrieval()]
     if meta["prompt_sha256"] != hashlib.sha256(json.dumps(batch, ensure_ascii=False).encode()).hexdigest():
@@ -311,10 +312,13 @@ def markdown(stats):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, help="Raw run directory to validate and archive")
+    parser.add_argument("--inputs", type=Path, help="Pinned G4 files for runs written outside their input folder")
     parser.add_argument("--check", action="store_true", help="Compare against checked-in scores and figures")
     args = parser.parse_args()
     saved = REPORT / "scores.json.gz"
-    data = archive(args.source) if args.source else read_counts(saved)
+    if args.inputs and not args.source:
+        parser.error("--inputs requires --source")
+    data = archive(args.source, args.inputs) if args.source else read_counts(saved)
     stats = summarize(data)
     if args.source:
         if args.check:

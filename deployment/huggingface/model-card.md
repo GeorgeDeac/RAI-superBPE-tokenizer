@@ -44,11 +44,13 @@ Both tokenizers received the same Romanian text in each row. The 95% intervals r
 
 - **Byte fallback** on the [G2 bake-off](#fewer-split-characters) averaged **0.0411%** with SuperBPE B Unicode, down from **0.2052%** with released RAI BPE and **0.1168%** with SuperBPE B. All 540,020 Romanian diacritics stayed intact.
 - **Romanian normalization** composes accents and maps legacy `ş/ţ` to `ș/ț`. [Literal mode](#preserve-original-spelling) preserves the original bytes.
-- **CPU decoding** with Cython ran **2.27× as fast** as released RAI BPE on 90 documents. Encoding was slower.
+- **CPU encoding** with the optional [source build](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/encoding-optimization.md) ranked fourth of 58 in the new 90-document replay. This optimization requires a local native build.
 - **Streaming updates** reused **99.86%** of existing IDs. Extending 512 prompts was **6.63× as fast** as encoding the full inputs again. [CPU measurements](#alignment-and-performance)
 - **Ecosystem support** includes the Transformers fast API, Datasets, Trainer, PyTorch, NumPy, JAX, TensorFlow, MLX, ONNX Runtime, vLLM and SGLang. [Integration guide](#integration-notes)
 
 This repository provides vocabularies, merge rules and Python code for **12 trained tokenizers and two byte coverage profiles**. Language-model weights are separate.
+
+The [next vocabulary experiments](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/selection/README.md) compare 12 research candidates. One extension reduced G2 fallback to **0.02128%** while preserving existing ID meanings. It needs 1,792 additional trained rows. These experiments are separate from the Hub catalog.
 
 ## Try SuperBPE B Unicode
 
@@ -463,17 +465,17 @@ The same 40 sentences took 474 tokens with SuperBPE B Unicode, 490 with Neurogra
 
 Use `tok.encode_batch_fast(texts)` for IDs alone or `tok(texts, return_offsets_mapping=True)` for offsets. Word and character lookups build an alignment object on first access to each row. A token can span several words, so use character spans for annotations based on external word boundaries.
 
-In a [90-document Romanian benchmark](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/comparison.md#cpu-throughput), SuperBPE B Unicode with Cython decoded **2.27× as fast** as released RAI BPE. Encoding was slower.
+The [optional Cython implementation](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/docs/encoding-optimization.md) processes both stages for supported batches. In a separate interleaved comparison on 90 Romanian documents, it returned the same 58,514 IDs in 12.05 ms versus 103.52 ms for the previous Cython build. Hub-only loading uses the portable path. The table shows the new 58-tokenizer replay under concurrent CPU load.
 
 | CPU throughput | RAI BPE 96k | SuperBPE B Unicode with Cython |
 |---|---:|---:|
-| Encode | 6.11 MB/s | 4.73 MB/s |
-| Decode | 16.85 MB/s | 38.32 MB/s |
+| Encode | 3.20 MB/s | 24.78 MB/s |
+| Decode | 9.34 MB/s | 19.71 MB/s |
 
 <details>
 <summary>⚡ &nbsp;<strong>Compare batch encoding and decoding speeds</strong> &nbsp;<kbd>58 tokenizers</kbd></summary>
 
-SuperBPE B Unicode ranked fifth for decoding and 56th for encoding on this CPU workload. The [full timing table](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/throughput.md) includes the backend and decoding checks.
+SuperBPE B Unicode ranked sixth for decoding and fourth for encoding in the new replay. The chart below and [historical timing table](https://github.com/GeorgeDeac/RAI-superBPE-tokenizer/blob/main/reports/leaderboards/throughput.md) preserve the earlier implementation for comparison.
 
 ![CPU throughput on the same 90 Romanian documents](./assets/compare-throughput.png)
 

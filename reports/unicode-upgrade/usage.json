@@ -1,0 +1,48 @@
+{
+  "prefix_sha256": "4592e01ddea99ddf2b515d0b35749918c350a50cfcd934c022d821d4e9514ead",
+  "records": 8192,
+  "models": {
+    "2048": {
+      "tokens": 5834000,
+      "new_tokens": 1817,
+      "active_ids": 348,
+      "ids_with_10_hits": 55
+    },
+    "1792": {
+      "tokens": 5834050,
+      "new_tokens": 1775,
+      "active_ids": 332,
+      "ids_with_10_hits": 54
+    },
+    "1280": {
+      "tokens": 5834420,
+      "new_tokens": 1435,
+      "active_ids": 279,
+      "ids_with_10_hits": 44
+    },
+    "1024": {
+      "tokens": 5834477,
+      "new_tokens": 1379,
+      "active_ids": 259,
+      "ids_with_10_hits": 43
+    },
+    "512": {
+      "tokens": 5834863,
+      "new_tokens": 1038,
+      "active_ids": 176,
+      "ids_with_10_hits": 37
+    },
+    "256": {
+      "tokens": 5835473,
+      "new_tokens": 561,
+      "active_ids": 92,
+      "ids_with_10_hits": 21
+    },
+    "0": {
+      "tokens": 5836213,
+      "new_tokens": 0,
+      "active_ids": 0,
+      "ids_with_10_hits": 0
+    }
+  }
+}

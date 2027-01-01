@@ -1,13 +1,15 @@
 """Parity and append invariants on the actual frozen SuperBPE B bundle."""
 from concurrent.futures import ThreadPoolExecutor
+from itertools import islice, product
+import json
 import random
 import unittest
 from unittest.mock import patch
 
 from hypothesis import given, settings, strategies as st
-from rai_superbpe.runtime import SuperBPE, RankedPairs, _quick_normalize
+from rai_superbpe.runtime import SuperBPE, RankedPairs, _byte_map, _quick_normalize
 from rai_superbpe.stream import TokenStream
-from rai_superbpe import MODELS
+from rai_superbpe import DEFAULT, MODELS, load
 from rai_superbpe.train_bpe import SPECIAL_TOKENS
 from importlib.util import find_spec
 
@@ -55,6 +57,17 @@ class FastRuntime(unittest.TestCase):
         self.assert_raw(samples+complex_cases+[x*600 for x in complex_cases])
         normalized = [self.tok.base.normalizer.normalize_str(s) for s in samples]
         self.assertEqual(self.tok.raw_batch(normalized,normalized=True),self.tok.raw_batch(samples))
+
+    def test_repeated_cedilla_matches_saved_normalizer(self):
+        # Two rounds in the trained tokenizer. The standalone data preparation
+        # utility has a different rule for this adversarial sequence.
+        text = "\u015f\u0327\u0327"
+        ids = [420, 264, 228, 264, 227]
+        self.assertEqual(self.tok.base.normalizer.normalize_str(text), "\u0219\u0327\u0326")
+        self.assertEqual(self.tok.encode(text).ids, ids)
+        self.assertEqual(self.tok.encode_batch([text], literal=True)[0].ids, ids)
+        self.assertEqual(self.tok.raw_batch([text]), [ids])
+        self.assert_raw(["Ştiri", text, "ţ\u0327"*600, "S\u0327\u0327\u0327", text*512, "de la"])
 
     def test_all_vocabulary_bytes_and_controls(self):
         rnd=random.Random(67)
@@ -211,6 +224,78 @@ class FastRuntime(unittest.TestCase):
             TokenStream.append_batch([s,s],["x","y"])
         with self.assertRaises(ValueError):
             TokenStream.append_batch([s,self.reference.stream()],["x","y"])
+
+
+@unittest.skipUnless(hasattr(RankedPairs, "batch_encoder"), "Rebuild the optional CPU extension")
+class NativeBatch(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tok = load(DEFAULT, backend="cython")
+
+    def test_supported_alphabet_and_split_boundaries(self):
+        def examples():
+            for cp in range(0x2070):
+                c = chr(cp)
+                yield f"a{c}ana{c}-a{c}102{c}987{c} !{c}?{c} \n{c}ă"
+            yield from map("".join, product("a2! -\t\r\n", repeat=5))
+            rng = random.Random(9846)
+            for _ in range(20000):
+                chars = "!#,-/01  20034\n\r\t\v\u2002\u2060\x00\xa0\x85şȘâaazzbbbŢ\x1cΩЯ‘—ˇ⁉½ª²"
+                yield "".join(rng.choices(chars, k=rng.randint(0, 128)))
+
+        for name in (DEFAULT, "quota-baseline-A"):
+            engine = self.tok if name == DEFAULT else load(name, backend="cython")
+            self.assertIsNotNone(engine._native_ids)
+            portable = load(name, backend="portable")
+            stream = examples()
+            while batch := list(islice(stream, 512)):
+                rows = engine.raw_batch(batch)
+                gold = portable.encode_batch(batch, literal=True)
+                for text, row, expected in zip(batch, rows, gold, strict=True):
+                    self.assertEqual(row, expected.ids, ascii(text))
+                    self.assertGreaterEqual(min(row, default=128), 128)
+                    self.assertEqual(engine.decode(row, False), portable.base.normalizer.normalize_str(text))
+
+    def test_mixed_fallback_controls_and_literal_mode(self):
+        texts = ["", "Ştiri Ţară", "ş\u0327\u0327", "가", "🇷🇴", "a\u0306", "\x00",
+                 "Έλληνες", "a-"*3000 + "a", " "*8192, "1234-56", "".join(SPECIAL_TOKENS)]
+        native = self.tok._native_ids.encode_batch(tuple(texts), True)
+        self.assertEqual([i for i, row in enumerate(native) if row is None], [2, 3, 4, 5])
+        rows = self.tok.raw_batch(iter(texts))
+        self.assertEqual(rows, [e.ids for e in self.tok.encode_batch(texts, literal=True)])
+        self.assertEqual(rows[2], [420, 264, 228, 264, 227])
+        self.assertFalse(any(i < 128 for i in rows[-1]))
+        self.assertEqual(self.tok.encode(texts[-1]).ids, list(range(128)))
+        literal = load(normalization="literal", backend="cython", aligned=True)
+        expected = [e.ids for e in literal.encode_batch(texts, literal=True)]
+        self.assertEqual(literal.raw_batch(texts), expected)
+        self.assertEqual([literal.decode(row, False) for row in expected], texts)
+        self.assertEqual([[literal.perm[i] for i in row] for row in self.tok.raw_batch(texts, normalized=True)],
+                         expected)
+
+    def test_parallel_rows_stay_independent(self):
+        texts = ["a"*10000, "", "🧭", " de la "*2500, " titlu"*1200, "ş\u0327\u0327", "ĥ"*256]
+        expected = [e.ids for e in self.tok.encode_batch(texts, literal=True)]
+        with ThreadPoolExecutor(3) as pool:
+            for rows in pool.map(self.tok.raw_batch, [texts]*9):
+                self.assertEqual(rows, expected)
+
+    def test_reject_unsupported_stage_one(self):
+        spec = json.loads((MODELS/"quota-both-B"/"stage1.json").read_bytes())
+        split, byte = spec["pre_tokenizer"]["pretokenizers"]
+        for target, key, value in [
+            (split["pattern"], "Regex", r"\p{L}+"), (split, "invert", True),
+            (byte, "add_prefix_space", True), (byte, "use_regex", True),
+            (spec["added_tokens"][0], "special", False), (spec["added_tokens"][3], "content", "<im>"),
+            (spec["model"], "ignore_merges", True), (spec["model"], "dropout", 0.1),
+            (spec, "padding", {}), (spec, "truncation", {}), (spec, "post_processor", {}),
+        ]:
+            with self.subTest(key=key), patch.dict(target, {key: value}):
+                self.assertIsNone(self.tok._merger.batch_encoder(spec, _byte_map()))
+        with patch("rai_superbpe.runtime._NORMALIZER", {}):
+            unknown = load(backend="cython")
+            self.assertIsNone(unknown._native_ids)
+            self.assertEqual(unknown.raw_batch(["Ţară"]), [self.tok.encode("Ţară").ids])
 
 
 if __name__=="__main__":

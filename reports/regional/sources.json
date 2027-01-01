@@ -1,0 +1,85 @@
+{
+  "dataset": "wikimedia/wikipedia",
+  "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+  "license_metadata": [
+    "cc-by-sa-3.0",
+    "gfdl"
+  ],
+  "files": {
+    "ro": {
+      "path": "20231101.ro/train-00000-of-00002.parquet",
+      "tail": {
+        "bytes": 1048576,
+        "sha256": "3a4c6897cfc53e356169ee94bdd593676127efb86efe5eb897a4b2dee5b370a2"
+      },
+      "prefix": {
+        "bytes": 5779431,
+        "sha256": "964386c9669b8e0d39a89e9cade2fa7fd01e55606824c5a7ed3c6d23789c02d0"
+      }
+    },
+    "de": {
+      "path": "20231101.de/train-00000-of-00020.parquet",
+      "tail": {
+        "bytes": 1048576,
+        "sha256": "98e47b3eee8ce9a2fb7e5c47d36ddb9cecdb06e667b3168c18fe66834453bed2"
+      },
+      "prefix": {
+        "bytes": 14196267,
+        "sha256": "f51291a49935afe501c5fc8573cc73086af25d618d6de950c23c34c82b280d45"
+      }
+    },
+    "hu": {
+      "path": "20231101.hu/train-00000-of-00004.parquet",
+      "tail": {
+        "bytes": 1048576,
+        "sha256": "3901087ca5ee29946cab03cff59337f8764450ec80eb2db30edb87e280ca5bbd"
+      },
+      "prefix": {
+        "bytes": 7214145,
+        "sha256": "5466792071a2a805d0c732f5e86e02dc8023a4652160f019acb4a17306841860"
+      }
+    },
+    "uk": {
+      "path": "20231101.uk/train-00000-of-00010.parquet",
+      "tail": {
+        "bytes": 1048576,
+        "sha256": "f5d0cbeefd18332abb5c0712eaedf8cd2f46a8c800352e09f7e7ea1467169999"
+      },
+      "prefix": {
+        "bytes": 6495603,
+        "sha256": "b786d040cf61b95f22676dfbb33aa9d6cd03bc7846c7e6db99accd8c18f756b0"
+      }
+    },
+    "bg": {
+      "path": "20231101.bg/train-00000-of-00003.parquet",
+      "tail": {
+        "bytes": 1048576,
+        "sha256": "90959badea14a9eae66992d6f26f586d852cc2567dffed9919f7b805ffa403da"
+      },
+      "prefix": {
+        "bytes": 6960907,
+        "sha256": "a53ff0072d57ac548e6ceb2924dfe92d4e2acf370efa64c99099f3777917879f"
+      }
+    },
+    "sr": {
+      "path": "20231101.sr/train-00000-of-00004.parquet",
+      "tail": {
+        "bytes": 1048576,
+        "sha256": "50bd1d1796f18c187782856509c330a78aa97d684a27730d79b25d418b48e8a6"
+      },
+      "prefix": {
+        "bytes": 8629371,
+        "sha256": "50f8b72307fd06302350964d1dc78a26625897318d87ea5caf1e3e043a8af6bb"
+      }
+    }
+  },
+  "exclude_sha256": {
+    "manifest.jsonl": "cf655fd4830dabd4e4cd78247cc2417f6e5eb64cfd85058765be5bb12f6d7997",
+    "heldout_paragraphs.sha256": "5048f492a1e99e9ec8b4de021e6930d533036794bb2724a0928496ff93cb34d2"
+  },
+  "public_sha256": {
+    "wiki": "150a3b81dacaa004abadf8c3b01b52e562c6dd5fe5650e11d65e1bee4d478513",
+    "books": "5df806bee566ec3c2a84ea848a71ddc5d6f0e4eff30bf56a7fa948bffdb1becb",
+    "legal": "75152722a2eb9bdfd4b5201ef5eed70465719213e2280d40e3533f5ac00affa3"
+  }
+}

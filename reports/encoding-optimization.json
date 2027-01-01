@@ -1,0 +1,441 @@
+{
+  "order": [
+    [
+      "rust",
+      "before",
+      "after"
+    ],
+    [
+      "rust",
+      "after",
+      "before"
+    ],
+    [
+      "before",
+      "rust",
+      "after"
+    ],
+    [
+      "rust",
+      "before",
+      "after"
+    ],
+    [
+      "before",
+      "rust",
+      "after"
+    ],
+    [
+      "before",
+      "rust",
+      "after"
+    ],
+    [
+      "rust",
+      "before",
+      "after"
+    ],
+    [
+      "before",
+      "after",
+      "rust"
+    ],
+    [
+      "before",
+      "rust",
+      "after"
+    ],
+    [
+      "after",
+      "rust",
+      "before"
+    ],
+    [
+      "before",
+      "after",
+      "rust"
+    ],
+    [
+      "before",
+      "after",
+      "rust"
+    ],
+    [
+      "after",
+      "rust",
+      "before"
+    ],
+    [
+      "before",
+      "after",
+      "rust"
+    ],
+    [
+      "after",
+      "before",
+      "rust"
+    ]
+  ],
+  "results": {
+    "before": {
+      "model": "quota-both-B-unicode",
+      "build": "before",
+      "tokenizers": "0.23.3",
+      "python": "3.12.8",
+      "platform": "Windows",
+      "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+      "rayon": "6",
+      "openmp": "6",
+      "documents": {
+        "wiki": 69,
+        "books": 13,
+        "legal": 8
+      },
+      "source_bytes": 309695,
+      "ids_sha256": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b",
+      "repeated_cedilla_ids": [
+        420,
+        264,
+        228,
+        264,
+        227
+      ],
+      "tokens": 58514,
+      "nanoseconds": {
+        "encode": [
+          110147700,
+          94088300,
+          103715600,
+          112418500,
+          95608900,
+          102086100,
+          108465700,
+          105295300,
+          109471200,
+          101549000,
+          103520700,
+          111889900,
+          99934600,
+          86079600,
+          102802300
+        ],
+        "decode": [
+          16237900,
+          16628000,
+          18223800,
+          16041400,
+          14920700,
+          16614000,
+          10732200,
+          15511800,
+          14416400,
+          15629800,
+          16577400,
+          16145200,
+          15594800,
+          12614800,
+          22456500
+        ]
+      },
+      "encode_MBps": 2.9916238974427336,
+      "decode_MBps": 19.305983268293293,
+      "profile": {
+        "simple": 86,
+        "complex": 4,
+        "stage1_ids": 67562,
+        "nanoseconds": {
+          "normalization_screen": [
+            1396200,
+            1491100,
+            1390400,
+            1342400,
+            1569800,
+            1584300,
+            1561800,
+            1542300,
+            1544800,
+            1573700,
+            1527400,
+            2085500,
+            2085500,
+            1588900,
+            1645600
+          ],
+          "stage1_simple": [
+            67661000,
+            63588200,
+            65007900,
+            57371700,
+            67621800,
+            72181600,
+            74759700,
+            71910100,
+            65521100,
+            69372000,
+            54991800,
+            59150600,
+            71287100,
+            62239800,
+            61717600
+          ],
+          "stage1_complex": [
+            21683300,
+            20120100,
+            23054900,
+            20318700,
+            21359100,
+            20052200,
+            20190500,
+            22064900,
+            22972400,
+            23261800,
+            21660900,
+            20973200,
+            23762000,
+            24169500,
+            20922300
+          ],
+          "stage2_including_conversion": [
+            10292200,
+            8400400,
+            7192200,
+            8992800,
+            8867100,
+            9349000,
+            7492100,
+            7200500,
+            7528800,
+            8282600,
+            9303500,
+            10629500,
+            10179200,
+            9290300,
+            11452300
+          ],
+          "extract_ids": [
+            1378200,
+            1221900,
+            1057600,
+            1340400,
+            1262100,
+            1209400,
+            1176700,
+            1248100,
+            1430100,
+            1634000,
+            1260200,
+            1758900,
+            1320100,
+            1210800,
+            1226400
+          ],
+          "merge_prepared_ids": [
+            5622000,
+            5429800,
+            6642000,
+            7920600,
+            6695800,
+            5783400,
+            6965300,
+            6718700,
+            9095800,
+            8839400,
+            7188700,
+            5968700,
+            6317600,
+            4955200,
+            7412600
+          ]
+        }
+      },
+      "public": {
+        "wiki": {
+          "tokens": 1088770,
+          "failures": 0,
+          "ids_sha256": "6a00b9dbaa5989f9759ea4a41891b3d55c57005ab738249630d1399a86e62287",
+          "documents": 2759
+        },
+        "books": {
+          "tokens": 426878,
+          "failures": 0,
+          "ids_sha256": "f5fbed217712b5b71dd7af3b826904bed3c4f2854110b28dc9e53e806506e4b6",
+          "documents": 235
+        },
+        "legal": {
+          "tokens": 724541,
+          "failures": 0,
+          "ids_sha256": "e4a6d6fea44a4ff18b97c07d4da64c78591f393ac2d1cdcb5615b39c26226a40",
+          "documents": 132
+        }
+      }
+    },
+    "after": {
+      "model": "quota-both-B-unicode",
+      "build": "after",
+      "tokenizers": "0.23.3",
+      "python": "3.12.8",
+      "platform": "Windows",
+      "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+      "rayon": "6",
+      "openmp": "6",
+      "documents": {
+        "wiki": 69,
+        "books": 13,
+        "legal": 8
+      },
+      "source_bytes": 309695,
+      "ids_sha256": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b",
+      "repeated_cedilla_ids": [
+        420,
+        264,
+        228,
+        264,
+        227
+      ],
+      "tokens": 58514,
+      "nanoseconds": {
+        "encode": [
+          11445300,
+          11753900,
+          11496800,
+          11976800,
+          11724300,
+          12186400,
+          12639200,
+          12928000,
+          12579000,
+          12458200,
+          12727400,
+          12047500,
+          11485300,
+          11284800,
+          14130600
+        ],
+        "decode": [
+          15294300,
+          12949400,
+          16002900,
+          14207700,
+          15779500,
+          15391300,
+          16189200,
+          19352300,
+          15261100,
+          15307600,
+          15928600,
+          16185900,
+          12723800,
+          15784000,
+          13946800
+        ]
+      },
+      "encode_MBps": 25.7061631043785,
+      "decode_MBps": 20.121432237692723,
+      "fallback_rows": 0,
+      "public": {
+        "wiki": {
+          "tokens": 1088770,
+          "failures": 0,
+          "ids_sha256": "6a00b9dbaa5989f9759ea4a41891b3d55c57005ab738249630d1399a86e62287",
+          "documents": 2759
+        },
+        "books": {
+          "tokens": 426878,
+          "failures": 0,
+          "ids_sha256": "f5fbed217712b5b71dd7af3b826904bed3c4f2854110b28dc9e53e806506e4b6",
+          "documents": 235
+        },
+        "legal": {
+          "tokens": 724541,
+          "failures": 0,
+          "ids_sha256": "e4a6d6fea44a4ff18b97c07d4da64c78591f393ac2d1cdcb5615b39c26226a40",
+          "documents": 132
+        }
+      }
+    },
+    "rust": {
+      "model": "quota-both-B-unicode",
+      "build": "rust",
+      "tokenizers": "0.23.3+superbpe.2",
+      "python": "3.12.8",
+      "platform": "Windows",
+      "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+      "rayon": "6",
+      "openmp": "6",
+      "documents": {
+        "wiki": 69,
+        "books": 13,
+        "legal": 8
+      },
+      "source_bytes": 309695,
+      "ids_sha256": "bad8debef968c5bf6980e0de0d2b60b5d5e64d14a3f81840965890500f97d80b",
+      "repeated_cedilla_ids": [
+        420,
+        264,
+        228,
+        264,
+        227
+      ],
+      "tokens": 58514,
+      "nanoseconds": {
+        "encode": [
+          98710200,
+          103634600,
+          91391900,
+          82194500,
+          91794600,
+          88188000,
+          88602100,
+          91219300,
+          103070800,
+          79708200,
+          87320500,
+          83116600,
+          79638100,
+          94564600,
+          109436400
+        ],
+        "decode": [
+          26585700,
+          23902300,
+          27125500,
+          28457800,
+          24823200,
+          26317800,
+          26363600,
+          26590900,
+          26238700,
+          27050700,
+          36636700,
+          28108100,
+          24615700,
+          28800500,
+          27922900
+        ]
+      },
+      "encode_MBps": 3.3950600366369836,
+      "decode_MBps": 11.646653554411472,
+      "tokenizer_sha256": "23df2ed56bbdd7e5cac49adaa31ecb41cbf88ceccbb127e76461c2e44ff59035",
+      "public": {
+        "wiki": {
+          "tokens": 1088770,
+          "failures": 0,
+          "ids_sha256": "6a00b9dbaa5989f9759ea4a41891b3d55c57005ab738249630d1399a86e62287",
+          "documents": 2759
+        },
+        "books": {
+          "tokens": 426878,
+          "failures": 0,
+          "ids_sha256": "f5fbed217712b5b71dd7af3b826904bed3c4f2854110b28dc9e53e806506e4b6",
+          "documents": 235
+        },
+        "legal": {
+          "tokens": 724541,
+          "failures": 0,
+          "ids_sha256": "e4a6d6fea44a4ff18b97c07d4da64c78591f393ac2d1cdcb5615b39c26226a40",
+          "documents": 132
+        }
+      }
+    }
+  }
+}

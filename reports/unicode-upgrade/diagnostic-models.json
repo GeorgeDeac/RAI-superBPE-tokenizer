@@ -1,0 +1,87 @@
+{
+  "0": {
+    "vocab": 96512,
+    "manifest_sha256": "5a066d82404099c3efbdb74ad67809da3bdb5527047e84babd3fc7932b2d669c",
+    "rules_sha256": "0385523b257b63c58b7f306253cfdd7a213f0f02a84de7952d63cd2df41f5cd1",
+    "prefix_ids": 0,
+    "families": {}
+  },
+  "256": {
+    "vocab": 96768,
+    "manifest_sha256": "9564231cdf95571f36ac5eac273ae91e80ac91ed87fddb673c2ac349e71d59ed",
+    "rules_sha256": "6436e0ac28d78273992cf4700390e041e954f4ac8fed1e990e6f7beb992c07f2",
+    "prefix_ids": 34,
+    "families": {
+      "emoji": 97,
+      "science": 47,
+      "symbols": 23,
+      "regional": 23,
+      "scripts": 66
+    }
+  },
+  "512": {
+    "vocab": 97024,
+    "manifest_sha256": "e8917a8c837ff3d3efc3c45ff3092cc7fe77ca63fd2c8dffd0e3cadf7e2f3ba2",
+    "rules_sha256": "2b8476ab0c7e683b6c18bb477dc666e352298a5b354a51653e7e55207328ddc1",
+    "prefix_ids": 64,
+    "families": {
+      "emoji": 199,
+      "science": 94,
+      "symbols": 46,
+      "regional": 46,
+      "scripts": 127
+    }
+  },
+  "1024": {
+    "vocab": 97536,
+    "manifest_sha256": "c518d5c2cf26194ae1b03a7ff46a00038197293b8fe06821e30f4f8a3868f5e4",
+    "rules_sha256": "d2843721a2744226d98f237e46853a9ce3e19d936843088ecf6645f7192cd1bb",
+    "prefix_ids": 94,
+    "families": {
+      "emoji": 412,
+      "science": 193,
+      "symbols": 95,
+      "regional": 94,
+      "scripts": 230
+    }
+  },
+  "1280": {
+    "vocab": 97792,
+    "manifest_sha256": "be03d205177640d5d3115c5de39751d23b71bdca2dfde9c0cf7b6ccb85724179",
+    "rules_sha256": "b2ff3c1915b1c06904e2f65b5da07fee21a765d5a95b97381c6edbdd689f1b0f",
+    "prefix_ids": 96,
+    "families": {
+      "emoji": 516,
+      "science": 243,
+      "symbols": 122,
+      "regional": 119,
+      "scripts": 280
+    }
+  },
+  "1792": {
+    "vocab": 98304,
+    "manifest_sha256": "41bba5000cb5104d3123cef162bb3379b57c3bd46530659ced0705033ad15ce8",
+    "rules_sha256": "8da51bc6c19376a2145e63d5b478696e1e3f27f324690532eb838b7d4b81384e",
+    "prefix_ids": 110,
+    "families": {
+      "emoji": 714,
+      "science": 343,
+      "symbols": 175,
+      "regional": 169,
+      "scripts": 391
+    }
+  },
+  "2048": {
+    "vocab": 98560,
+    "manifest_sha256": "a85d835ba07bc25effde80998226d02692ad801b60c79e3322882ee7aaed65d2",
+    "rules_sha256": "7cc1a4f5da2ef030b5c31b32e9eb3763ba3c9e63f27c7aa2a5ffff2cc63a3a95",
+    "prefix_ids": 114,
+    "families": {
+      "emoji": 816,
+      "science": 393,
+      "symbols": 200,
+      "regional": 194,
+      "scripts": 445
+    }
+  }
+}

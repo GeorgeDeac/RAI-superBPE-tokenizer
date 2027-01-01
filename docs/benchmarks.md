@@ -61,6 +61,8 @@ Changing the corpus changes the sampled windows and aggregate rates.
 
 ## CPU and streaming
 
+See the [new CPU comparison](encoding-optimization.md) for interleaved Cython and Rust results and updated throughput on 90 documents. Earlier tables retain the original timing environment. The [deferred prefill experiment](selection.md#deferred-prefill) separately measures discarded IDs across 2,500 appends.
+
 ```sh
 python -m benchmarks.runtime cpu streaming --models quota-both quota-both-B ro70-baseline-A
 python -m benchmarks.runtime cpu streaming --extra-domains data/local/eval --out out/extended

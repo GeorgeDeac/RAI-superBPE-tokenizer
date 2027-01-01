@@ -75,6 +75,8 @@ Use one stream per request. Pass its delta to `stream.update_cache(delta, cache)
 
 The [append comparison](../reports/leaderboards/context.md#prefix-reuse-on-public-text) measures how often earlier IDs change and how many new IDs the model would process. The [streaming benchmark](benchmarks.md#cpu-and-streaming) measures elapsed time on longer inputs.
 
+For unfinished input, [defer the last open ID](selection.md#deferred-prefill) with `rai_superbpe.prefill.plan_prefill`. This reduces discarded cache work at the cost of more processing when the final chunk arrives. Always flush before generation.
+
 ## Structured messages
 
 ```python
@@ -93,6 +95,8 @@ print(stream.ids)
 Only the application inserts trusted controls. Message content follows the selected normalization mode. Control spellings inside it remain ordinary text, even when split across input chunks. `end_message()` appends the turn delimiter. `control(marker)` is for explicitly trusted markers. The [Jinja template](../src/rai_superbpe/chat_template.jinja) documents the underlying convention. The tokenizer supplies formatting, while the model needs its own training to use it.
 
 ## Acceleration
+
+The [optional CPU encoder](encoding-optimization.md) now applies both stages directly for supported ID-only batches. A batch can include mixed scripts and combining marks. Rows outside the accelerated character ranges use the saved Tokenizers model. Single calls and offset requests still use the original path. Rebuild the extension after updating a checkout. An older local extension continues to accelerate only the second stage.
 
 With an editable install and a C++ compiler, build the optional local Cython extension.
 

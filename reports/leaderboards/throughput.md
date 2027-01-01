@@ -1,5 +1,7 @@
 # CPU speed on the same Romanian documents
 
+This historical comparison predates the new two-stage Cython encoder. See the [updated 58-tokenizer replay](../selection/cpu.md) and [interleaved Rust comparison](../../docs/encoding-optimization.md).
+
 The [timing archive](../throughput.json) covers 90 normalized documents, with 69 from Wikipedia, 13 from books and 8 from legal text. The [harness](../../benchmarks/throughput.py) takes the first documents in each source through 100,000 UTF-8 bytes. Total input is 309,695 bytes. Speeds divide input bytes by median time in decimal MB/s, using five runs after warm-up.
 
 ![Selected tokenizers ordered by CPU encoding speed with paired decoding speeds](throughput.svg)

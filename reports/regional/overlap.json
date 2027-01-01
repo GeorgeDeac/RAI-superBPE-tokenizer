@@ -1,0 +1,22 @@
+{
+  "vocab_sha256": "21980effa819683fa84ebdd4242080de319a1ab30d2cc91dd4003eb1b9654f8e",
+  "flores_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "web_sha256": "ec2e46f6769ea8b62d541e192713e63294752b338deed11d931c1d46011e6131",
+  "training_strings": 686,
+  "heldout_paragraph_hashes": 64234,
+  "matching_paragraphs": 0,
+  "unique_flores_sentences": 407994,
+  "matching_full_records": 0,
+  "flores_substring_matches": [
+    {
+      "subset": "ckb_Arab",
+      "index": 244,
+      "bytes": 3
+    },
+    {
+      "subset": "taq_Tfng",
+      "index": 492,
+      "bytes": 3
+    }
+  ]
+}
