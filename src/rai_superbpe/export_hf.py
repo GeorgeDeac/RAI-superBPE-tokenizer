@@ -60,6 +60,14 @@ def export_tokenizer(output, *, name=DEFAULT, source=None, aligned=False, fast=F
 def _card(tok, title, source):
     license_line = "" if source else "license: apache-2.0\n"
     layout = "aligned" if tok.aligned else "learned merge order"
+    repair = ""
+    if tok.engine.repair_boundaries:
+        repair = (
+            "\n**UTF-8 boundary repair is enabled** (`repair_boundaries=True`). "
+            "This changes some ID sequences without changing their length. "
+            "Use the adapter included here or RAI SuperBPE v1.5.0 or newer. "
+            "Keep this setting consistent across training, inference and prompt caches.\n"
+        )
     coverage = {
         None: "",
         "reuse": " Reuse redistributes split UTF-8 bytes between two existing token IDs.",
@@ -86,7 +94,7 @@ Two-stage tokenizer for the [Romanian AI initiative](https://www.romania-ai.com/
 The first stage has {tok.engine.cutoff:,} entries. The final vocabulary has
 {len(tok):,} entries.{coverage} This export uses **{layout}** IDs. Pair it only with weights
 trained for this exact vocabulary and layout. This folder contains no model weights.
-
+{repair}
 Install `transformers>=5.27.1,<6`, `tokenizers==0.23.3`, NumPy and Jinja2.
 Review the Python files before enabling custom code. From this directory run
 

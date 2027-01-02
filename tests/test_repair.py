@@ -306,6 +306,9 @@ def test_cli_export_inheritance_and_legacy_guard(tmp_path, monkeypatch):
     export(saved, "--path", str(folder), "--repair-boundaries")
     export_tokenizer(inherited, source=saved)
     export(ordinary, "--path", str(inherited), "--no-repair-boundaries")
+    for folder in (saved, inherited, ordinary):
+        card = (folder / "README.md").read_text(encoding="utf-8")
+        assert ("repair_boundaries=True" in card) == (folder != ordinary)
     assert load_path(inherited).encode(" ⁄").ids == [348, 96324]
     assert load_path(ordinary).encode(" ⁄").ids == [96626, 354]
     config = json.loads((ordinary / "tokenizer_config.json").read_bytes())
